@@ -1,0 +1,375 @@
+id: biosphere
+group: histoire
+icon: farmersdelight:rich_soil
+order: 4
+title: {fr: "Ère 3 : Biosphère", en: "Era 3: Biosphere"}
+subtitle: {fr: "Faire naître la vie", en: "Bringing life into being"}
+quests:
+  - id: pluie
+    dependencies: [hydrosphere:palier2]
+    title: {fr: "Il pleut sur Ysora", en: "It rains on Ysora"}
+    subtitle: {fr: "Palier 3", en: "Stage 3"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    description:
+      fr:
+        - "L'eau reste. Les machines, elles, ont soif de plus que de l'eau. Pour son troisième palier, la &eBiosphère&r, le &eCœur de Genèse&r réclame :"
+        - ""
+        - "&e8&r graines de biosphère, &e4&r circuits organiques, &e16&r circuits de contrôle, &e2&r cadres de machine et &e16&r seaux d'eau, avec &e1 000 000 FE&r de courant."
+        - ""
+        - "&eMekanism&r, &eIndustrial Foregoing&r, l'agriculture, et vos premiers pas dans la &eRésonance&r. Lisez, puis cochez."
+      en:
+        - "The water stays. The machines thirst for more than water, though. For its third stage, &eBiosphere&r, the &eGenesis Core&r demands:"
+        - ""
+        - "&e8&r biosphere seeds, &e4&r organic circuits, &e16&r control circuits, &e2&r machine frames and &e16&r water buckets, plus &e1,000,000 FE&r of power."
+        - ""
+        - "&eMekanism&r, &eIndustrial Foregoing&r, farming, and your first steps into the &eResonance&r. Read, then check it off."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 2}
+
+  - id: eau
+    dependencies: [pluie]
+    title: {fr: "L'eau partout", en: "Water everywhere"}
+    icon: minecraft:water_bucket
+    description:
+      fr:
+        - "Versez un seau d'eau sur le sol, là où vous voulez. Regardez-la rester. Sur Ysora, c'est un miracle, et je vous autorise à le savourer une seconde."
+        - ""
+        - "Quand vous avez fini, remplissez &equatre seaux&r. Le Cœur en demandera seize, ne vous étonnez pas : un bassin ou une source infinie à deux blocs d'eau règle le problème."
+      en:
+        - "Pour a bucket of water on the ground, wherever you like. Watch it stay. On Ysora that is a miracle, and I allow you one second to savor it."
+        - ""
+        - "When you are done, fill &efour buckets&r. The Core will ask for sixteen, so do not be surprised: a pool or an infinite source of two water blocks solves it."
+    tasks:
+      - {type: checkmark, title: {fr: "Verser un seau d'eau", en: "Pour a bucket of water"}}
+      - {type: item, item: minecraft:water_bucket, count: 4}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: osmium
+    dependencies: [pluie]
+    title: {fr: "L'osmium", en: "Osmium"}
+    icon: exdeorum:osmium_ore_chunk
+    description:
+      fr:
+        - "&eMekanism&r repose sur l'&eosmium&r. Il sort du tamis à maille de fer, très rarement : environ un morceau sur seize passages de régolithe."
+        - ""
+        - "Huit morceaux. C'est long. Multipliez les tamis, ou mettez-en un sous la pluie et faites autre chose."
+      en:
+        - "&eMekanism&r rests on &eosmium&r. It comes from the iron mesh sieve, very rarely: about one chunk in sixteen passes of regolith."
+        - ""
+        - "Eight chunks. It is slow. Multiply the sieves, or set one up and do something else meanwhile."
+    tasks:
+      - {type: item, item: exdeorum:osmium_ore_chunk, count: 8}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: infuseur
+    dependencies: [osmium]
+    title: {fr: "Infuseur métallurgique", en: "Metallurgic infuser"}
+    icon: mekanism:metallurgic_infuser
+    description:
+      fr:
+        - "L'&einfuseur métallurgique&r mêle un objet à une infusion, ici la poudre de redstone. C'est lui qui donne naissance aux circuits de Mekanism."
+        - ""
+        - "Il demande de l'énergie. Branchez-le à votre réseau d'Immersive Engineering via un convertisseur, ou à un alternateur de Create Additions."
+      en:
+        - "The &emetallurgic infuser&r blends an item with an infusion, here redstone dust. It is what brings Mekanism's circuits into the world."
+        - ""
+        - "It needs power. Wire it to your Immersive Engineering network through a converter, or to a Create Additions alternator."
+    tasks:
+      - {type: item, item: mekanism:metallurgic_infuser}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: circuit_meka
+    dependencies: [infuseur, hydrosphere:circuit]
+    title: {fr: "Circuit de contrôle", en: "Control circuit"}
+    icon: mekanism:basic_control_circuit
+    description:
+      fr:
+        - "Ici, le pack change la règle de Mekanism : un &ecircuit de contrôle de base&r ne se fait plus avec un lingot d'osmium, mais avec un &ecircuit à lampes&r et de la &einfusion de redstone&r dans l'infuseur. Une pièce devient deux."
+        - ""
+        - "Seize circuits, donc huit circuits à lampes. Ce n'est pas un hasard si vous les avez appris à faire avant."
+      en:
+        - "Here the pack changes Mekanism's rule: a &ebasic control circuit&r is no longer made with an osmium ingot, but with a &evalve circuit&r and &eredstone infusion&r in the infuser. One piece becomes two."
+        - ""
+        - "Sixteen circuits, so eight valve circuits. It is no accident you learned to make them earlier."
+    tasks:
+      - {type: item, item: mekanism:basic_control_circuit, count: 16}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: enrichissement
+    dependencies: [circuit_meka]
+    title: {fr: "Doubler le minerai", en: "Doubling ore"}
+    icon: mekanism:enrichment_chamber
+    description:
+      fr:
+        - "La &echambre d'enrichissement&r est la première machine de la chaîne de traitement : un minerai y entre, deux poudres en sortent."
+        - ""
+        - "Pour le tamis et ses cailloux rares, c'est comme doubler votre production. Elle ouvre aussi la voie au biocarburant."
+      en:
+        - "The &eenrichment chamber&r is the first machine of the processing chain: one ore goes in, two dusts come out."
+        - ""
+        - "For the sieve and its rare chunks, it is like doubling your output. It also opens the way to biofuel."
+    tasks:
+      - {type: item, item: mekanism:enrichment_chamber}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: cadre
+    dependencies: [hydrosphere:cellule]
+    title: {fr: "Cadre de machine", en: "Machine frame"}
+    icon: industrialforegoing:machine_frame_pity
+    description:
+      fr:
+        - "&eIndustrial Foregoing&r bâtit tout autour d'un &ecadre de machine&r. Sa recette habituelle est ici changée : des &ecellules de pression&r aux coins, de l'&eacier&r sur les côtés et un &ebloc de redstone&r au centre."
+        - ""
+        - "La vie arrive par la machine. Faites-en deux : le Cœur en réclame autant, et vous en voudrez pour vos propres usines."
+      en:
+        - "&eIndustrial Foregoing&r builds everything around a &emachine frame&r. Its usual recipe is changed here: &epressure cells&r in the corners, &esteel&r on the sides and a &eredstone block&r in the middle."
+        - ""
+        - "Life arrives through the machine. Make two: the Core wants as many, and you will want some for your own factories."
+    tasks:
+      - {type: item, item: industrialforegoing:machine_frame_pity, count: 2}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: latex
+    dependencies: [cadre]
+    title: {fr: "Le caoutchouc", en: "Rubber"}
+    icon: industrialforegoing:fluid_extractor
+    description:
+      fr:
+        - "L'&eextracteur de fluides&r se place contre un arbre à caoutchouc et en tire du &elatex&r. C'est la première vraie machine verte du pack."
+        - ""
+        - "Le latex est la matière première du plastique, et le plastique celle du circuit organique."
+      en:
+        - "The &efluid extractor&r goes against a rubber tree and draws &elatex&r from it. It is the pack's first truly green machine."
+        - ""
+        - "Latex is the raw material for plastic, and plastic for the organic circuit."
+    tasks:
+      - {type: item, item: industrialforegoing:fluid_extractor}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: plastique
+    dependencies: [latex]
+    title: {fr: "Plastique", en: "Plastic"}
+    icon: industrialforegoing:plastic
+    description:
+      fr:
+        - "Le latex raffiné donne du &eplastique&r, léger et isolant. Il y en aura partout dans vos circuits."
+        - ""
+        - "Huit pièces. Le circuit organique en consomme deux, et les machines de l'ère suivante en voudront."
+      en:
+        - "Refined latex becomes &eplastic&r, light and insulating. It will be all over your circuits."
+        - ""
+        - "Eight pieces. The organic circuit uses two, and the next era's machines will want more."
+    tasks:
+      - {type: item, item: industrialforegoing:plastic, count: 8}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: sol_riche
+    dependencies: [pluie]
+    title: {fr: "Sol riche", en: "Rich soil"}
+    icon: farmersdelight:rich_soil
+    description:
+      fr:
+        - "Le régolithe nourrit mal. La &eterre riche&r de &eFarmer's Delight&r, faite de compost et de déchets organiques, nourrit tout : herbe, cultures, champignons, et la graine qui nous intéresse."
+        - ""
+        - "Quatre blocs. Posez-les là où vous voulez voir pousser quelque chose."
+      en:
+        - "Regolith feeds poorly. &eRich soil&r from &eFarmer's Delight&r, made of compost and organic waste, feeds everything: grass, crops, mushrooms, and the seed we care about."
+        - ""
+        - "Four blocks. Lay them where you want to see something grow."
+    tasks:
+      - {type: item, item: farmersdelight:rich_soil, count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: bio
+    dependencies: [enrichissement]
+    title: {fr: "Biocarburant", en: "Biofuel"}
+    icon: mekanism:bio_fuel
+    description:
+      fr:
+        - "Les restes de cultures passés au &ebroyeur&r de Mekanism donnent du &ebiocarburant&r : un combustible, et un ingrédient de la graine de biosphère."
+        - ""
+        - "Huit unités. Un champ de blé suffit largement."
+      en:
+        - "Crop leftovers run through Mekanism's &ecrusher&r give &ebiofuel&r: a fuel, and an ingredient of the biosphere seed."
+        - ""
+        - "Eight units. A wheat field is plenty."
+    tasks:
+      - {type: item, item: mekanism:bio_fuel, count: 8}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: livre
+    dependencies: [pluie]
+    title: {fr: "Le carnet de la Résonance", en: "The Resonance notebook"}
+    icon: ars_nouveau:worn_notebook
+    description:
+      fr:
+        - "Une chose que les ruines ont montrée : les Architectes n'utilisaient pas que des machines. Ils chantaient à l'eau, à la pierre, à l'air. Ce chant, nous l'appelons la &eRésonance&r."
+        - ""
+        - "Ce &ecarnet usé&r d'&eArs Nouveau&r en explique les bases. Fabriquez-le, ou trouvez-le."
+      en:
+        - "One thing the ruins revealed: the Architects did not only use machines. They sang to water, to stone, to air. That song, we call the &eResonance&r."
+        - ""
+        - "This &eworn notebook&r from &eArs Nouveau&r explains the basics. Craft it, or find it."
+    tasks:
+      - {type: item, item: ars_nouveau:worn_notebook}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: source
+    dependencies: [livre]
+    title: {fr: "La source", en: "Source"}
+    icon: ars_nouveau:source_jar
+    description:
+      fr:
+        - "La &eSource&r est l'énergie de la Résonance. Elle se stocke dans un &epot de Source&r et se cristallise en &egemmes de Source&r."
+        - ""
+        - "Posez le pot près d'un point de Source. Il se remplit lentement : c'est du temps que vous achetez, pas des watts."
+      en:
+        - "&eSource&r is the energy of the Resonance. It is stored in a &eSource jar&r and crystallizes into &eSource gems&r."
+        - ""
+        - "Place the jar near a Source spot. It fills slowly: it is time you are buying, not watts."
+    tasks:
+      - {type: item, item: ars_nouveau:source_jar}
+      - {type: item, item: ars_nouveau:source_gem}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: echo
+    dependencies: [source]
+    title: {fr: "Le premier Écho", en: "The first Echo"}
+    icon: minecraft:echo_shard
+    description:
+      fr:
+        - "La nuit, près du pot de Source, j'ai capté quelque chose. Pas un signal : un &eécho&r. Une voix très ancienne, en boucle, qui répète le même message."
+        - ""
+        - "&e\"Ne réveillez pas ce qui dort sous le cratère.\"&r"
+        - ""
+        - "Je ne sais pas qui l'a dit, ni à qui. Mais je note : les Architectes savaient que quelque chose arriverait. Cochez quand vous voulez continuer."
+      en:
+        - "At night, near the Source jar, I picked something up. Not a signal: an &eecho&r. A very old voice, on a loop, repeating the same message."
+        - ""
+        - "&e\"Do not wake what sleeps beneath the crater.\"&r"
+        - ""
+        - "I do not know who said it, nor to whom. But I note this: the Architects knew something was coming. Check it off when you are ready to go on."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: appareil
+    dependencies: [source]
+    title: {fr: "L'appareil d'enchantement", en: "The enchanting apparatus"}
+    icon: ars_nouveau:enchanting_apparatus
+    description:
+      fr:
+        - "L'&eappareil d'enchantement&r est une table au centre et des &epiédestaux&r autour : placez la pièce principale au milieu, les ingrédients sur les piédestaux, et la Source fait le reste."
+        - ""
+        - "C'est ici que naîtra le circuit organique."
+      en:
+        - "The &eenchanting apparatus&r is a table at the centre and &epedestals&r around it: put the main piece in the middle, the ingredients on the pedestals, and Source does the rest."
+        - ""
+        - "This is where the organic circuit will be born."
+    tasks:
+      - {type: item, item: ars_nouveau:enchanting_apparatus}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: imbuement
+    dependencies: [source]
+    title: {fr: "Chambre d'imprégnation", en: "Imbuement chamber"}
+    icon: ars_nouveau:imbuement_chamber
+    description:
+      fr:
+        - "La &echambre d'imprégnation&r charge un objet d'une essence particulière à l'aide de piédestaux autour d'elle, et d'une bonne dose de Source."
+        - ""
+        - "Elle est la clé de la graine de biosphère : une simple graine de blé en sort changée."
+      en:
+        - "The &eimbuement chamber&r charges an item with a particular essence using pedestals around it, and a good dose of Source."
+        - ""
+        - "It is the key to the biosphere seed: a plain wheat seed comes out changed."
+    tasks:
+      - {type: item, item: ars_nouveau:imbuement_chamber}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: circuit_org
+    dependencies: [appareil, plastique]
+    title: {fr: "Circuit organique", en: "Organic circuit"}
+    icon: galactic:organic_circuit
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Sur l'appareil d'enchantement : un &ecircuit à lampes&r au centre, et sur les piédestaux deux &egemmes de Source&r, deux &eplastiques&r et deux &etapis de spiruline&r."
+        - ""
+        - "La spiruline vient de vos spores, cultivées depuis le début. Il fallait bien qu'elles servent à quelque chose. Mille de Source par circuit, quatre circuits."
+      en:
+        - "On the enchanting apparatus: a &evalve circuit&r in the centre, and on the pedestals two &eSource gems&r, two &eplastics&r and two &espirulina mats&r."
+        - ""
+        - "The spirulina comes from your spores, grown from the very start. They had to be good for something. A thousand Source per circuit, four circuits."
+    tasks:
+      - {type: item, item: galactic:organic_circuit, count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: graine
+    dependencies: [imbuement, circuit_org, sol_riche, bio]
+    title: {fr: "Graine de biosphère", en: "Biosphere seed"}
+    icon: galactic:biosphere_seed
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Dans la chambre d'imprégnation, une &egraine de blé&r au centre, et sur les piédestaux : un &ecircuit organique&r, un bloc de &eterre riche&r et du &ebiocarburant&r. Deux mille de Source."
+        - ""
+        - "Ce qui en sort n'est ni tout à fait un végétal, ni tout à fait une machine. Huit graines, pour le Cœur."
+      en:
+        - "In the imbuement chamber, a &ewheat seed&r at the centre, and on the pedestals: an &eorganic circuit&r, a block of &erich soil&r and some &ebiofuel&r. Two thousand Source."
+        - ""
+        - "What comes out is neither quite a plant, nor quite a machine. Eight seeds, for the Core."
+    tasks:
+      - {type: item, item: galactic:biosphere_seed, count: 8}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: palier3
+    dependencies: [graine, circuit_meka, cadre]
+    title: {fr: "Biosphère", en: "Biosphere"}
+    subtitle: {fr: "Palier 3 du Cœur", en: "Core stage 3"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    description:
+      fr:
+        - "Déposez au Cœur &e8 graines&r, &e4 circuits organiques&r, &e16 circuits de contrôle&r, &e2 cadres&r et &e16 seaux d'eau&r, puis donnez-lui &e1 000 000 FE&r. Il travaille trois minutes."
+        - ""
+        - "Puis l'herbe perce. Des insectes, des oiseaux. Dans les zones terraformées, les &eanimaux reviennent&r : j'en ai compté trois espèces avant même la fin du jour."
+        - ""
+        - "Mais au fond du cratère, quelque chose a bougé. Le &eGardien du Cratère&r s'éveille. L'écho avait raison."
+      en:
+        - "Feed the Core &e8 seeds&r, &e4 organic circuits&r, &e16 control circuits&r, &e2 frames&r and &e16 water buckets&r, then give it &e1,000,000 FE&r. It works for three minutes."
+        - ""
+        - "Then grass breaks through. Insects, birds. In the terraformed zones, &eanimals return&r: I counted three species before the day was out."
+        - ""
+        - "But deep in the crater, something stirred. The &eCrater Guardian&r is waking. The echo was right."
+    tasks:
+      - {type: advancement, advancement: "gscore:genesis/stage_3"}
+    rewards:
+      - {type: item, item: minecraft:wheat_seeds, count: 8}
+      - {type: item, item: minecraft:pumpkin_seeds, count: 4}
+      - {type: item, item: minecraft:melon_seeds, count: 4}
+      - {type: xp_levels, amount: 10}

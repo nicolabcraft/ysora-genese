@@ -1,0 +1,371 @@
+id: hydrosphere
+group: histoire
+icon: immersiveengineering:ingot_steel
+order: 3
+title: {fr: "Ère 2 : Hydrosphère", en: "Era 2: Hydrosphere"}
+subtitle: {fr: "Acier, courant et pression", en: "Steel, current and pressure"}
+quests:
+  - id: annonce
+    dependencies: [atmosphere:palier1]
+    title: {fr: "La promesse de la pluie", en: "The promise of rain"}
+    subtitle: {fr: "Palier 2", en: "Stage 2"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    description:
+      fr:
+        - "L'air tient. Il reste à le charger d'eau. Pour son deuxième palier, l'&eHydrosphère&r, le &eCœur de Genèse&r réclame :"
+        - ""
+        - "&e6&r circuits à lampes, &e4&r cellules de pression, &e32&r lingots d'acier et &e16&r blindages. Il veut aussi &e100 000 FE&r : cette fois, il lui faut du courant, pas seulement du temps."
+        - ""
+        - "L'acier, l'électricité et l'air comprimé : &eImmersive Engineering&r, &eCreate Additions&r et &ePneumaticCraft&r. Du travail pour plusieurs heures. Lisez, puis cochez."
+      en:
+        - "The air holds. Now it must be loaded with water. For its second stage, &eHydrosphere&r, the &eGenesis Core&r demands:"
+        - ""
+        - "&e6&r valve circuits, &e4&r pressure cells, &e32&r steel ingots and &e16&r plating blocks. It also wants &e100,000 FE&r: this time it needs current, not just time."
+        - ""
+        - "Steel, electricity and compressed air: &eImmersive Engineering&r, &eCreate Additions&r and &ePneumaticCraft&r. Several hours of work. Read, then check it off."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 2}
+
+  - id: pylone
+    dependencies: [annonce]
+    title: {fr: "Une bulle d'air", en: "A bubble of air"}
+    icon: gscore:terraforming_pylon
+    description:
+      fr:
+        - "Un &epylône de terraformation&r étend la zone vivante autour de lui. L'air s'y fait plus dense, le sol cesse d'être mort. Il se fabrique avec du verre de régolithe, des plaques de coque, un mécanisme atmosphérique et un boîtier de laiton."
+        - ""
+        - "Posez-le près de votre base. Les prochaines machines seront plus à l'aise dans une zone terraformée."
+      en:
+        - "A &eterraforming pylon&r extends the living zone around it. The air grows thicker, the ground stops being dead. It is made from regolith glass, hull plates, an atmospheric mechanism and a brass casing."
+        - ""
+        - "Place it near your base. The next machines will feel better in a terraformed zone."
+    tasks:
+      - {type: item, item: gscore:terraforming_pylon}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: courant
+    dependencies: [annonce]
+    title: {fr: "Le premier courant", en: "The first current"}
+    icon: createaddition:alternator
+    description:
+      fr:
+        - "Le moulin tourne depuis longtemps. Un &ealternateur&r de &eCreate Additions&r transforme cette rotation en &eénergie électrique&r."
+        - ""
+        - "Collez-le à un arbre en mouvement, branchez un câble sur sa prise. Le Cœur ne comprend pas la rotation, il ne comprend que les watts."
+      en:
+        - "The windmill has been turning for a while. An &ealternator&r from &eCreate Additions&r turns that rotation into &eelectric power&r."
+        - ""
+        - "Fix it to a moving shaft, plug a wire into its socket. The Core does not understand rotation, only watts."
+    tasks:
+      - {type: item, item: createaddition:alternator}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: maille_fer
+    dependencies: [annonce]
+    title: {fr: "Maille de fer", en: "Iron mesh"}
+    icon: exdeorum:iron_mesh
+    description:
+      fr:
+        - "Le tamis a encore des choses à dire. Une &emaille de fer&r laisse passer les petits cailloux et retient des morceaux plus précieux : nickel, plomb, aluminium, argent, et même un peu d'or."
+        - ""
+        - "Fabriquez-la, montez-la sur votre tamis, et faites tomber le régolithe dessus. Cela deviendra votre mine."
+      en:
+        - "The sieve still has things to say. An &eiron mesh&r lets small gravel through and keeps back more precious chunks: nickel, lead, aluminum, silver, even a little gold."
+        - ""
+        - "Craft it, fit it to your sieve, and rain regolith onto it. This will be your mine."
+    tasks:
+      - {type: item, item: exdeorum:iron_mesh}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: nickel
+    dependencies: [maille_fer]
+    title: {fr: "Nickel et plomb", en: "Nickel and lead"}
+    icon: exdeorum:nickel_ore_chunk
+    description:
+      fr:
+        - "Le &enickel&r sert aux tubes électroniques, le &eplomb&r aux accumulateurs. Les deux sortent de la maille de fer, au compte-gouttes."
+        - ""
+        - "Quatre morceaux de chaque. Si le tamis est avare, ajoutez un deuxième tamis : la patience se parallélise."
+      en:
+        - "&eNickel&r goes into electron tubes, &elead&r into capacitors. Both come from the iron mesh, a trickle at a time."
+        - ""
+        - "Four chunks of each. If the sieve is stingy, add a second one: patience can be run in parallel."
+    tasks:
+      - {type: item, item: exdeorum:nickel_ore_chunk, count: 4}
+      - {type: item, item: exdeorum:lead_ore_chunk, count: 4}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: coke
+    dependencies: [annonce]
+    title: {fr: "Four à coke", en: "Coke oven"}
+    icon: immersiveengineering:cokebrick
+    description:
+      fr:
+        - "L'acier commence par le coke. Le &efour à coke&r d'Immersive Engineering est un multibloc de &e27 briques de coke&r : construisez-le, puis frappez-le avec le &emarteau d'ingénieur&r pour l'assembler."
+        - ""
+        - "Il cuit le charbon lentement, en silence. Vous reviendrez le vider."
+      en:
+        - "Steel starts with coke. Immersive Engineering's &ecoke oven&r is a multiblock of &e27 coke bricks&r: build it, then strike it with the &eengineer's hammer&r to assemble it."
+        - ""
+        - "It bakes coal slowly and silently. You will come back to empty it."
+    tasks:
+      - {type: item, item: immersiveengineering:cokebrick, count: 27}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: haut_fourneau
+    dependencies: [coke]
+    title: {fr: "Haut fourneau", en: "Blast furnace"}
+    icon: immersiveengineering:blastbrick
+    description:
+      fr:
+        - "Le &ehaut fourneau&r est l'autre multibloc : &e27 briques de haut fourneau&r, assemblées au marteau d'ingénieur comme le four à coke."
+        - ""
+        - "On y marie du fer et du coke. Ce qui en sort est plus dur que tout ce que Create a jamais fait."
+      en:
+        - "The &eblast furnace&r is the other multiblock: &e27 blast bricks&r, assembled with the engineer's hammer like the coke oven."
+        - ""
+        - "Iron and coke go in together. What comes out is tougher than anything Create ever made."
+    tasks:
+      - {type: item, item: immersiveengineering:blastbrick, count: 27}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: acier
+    dependencies: [haut_fourneau]
+    title: {fr: "L'acier", en: "Steel"}
+    icon: immersiveengineering:ingot_steel
+    description:
+      fr:
+        - "Du fer, du coke, du temps : le haut fourneau rend des &elingots d'acier&r. Trente-deux pour le Cœur, autant pour vos propres machines."
+        - ""
+        - "&eVESTA&r note : la Méridienne en était pleine. Je ne peux pas en dire plus."
+      en:
+        - "Iron, coke, time: the blast furnace yields &esteel ingots&r. Thirty-two for the Core, as many again for your own machines."
+        - ""
+        - "&eVESTA&r note: the Meridian was full of it. I cannot say more."
+    tasks:
+      - {type: item, item: immersiveengineering:ingot_steel, count: 32}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: marteau_ie
+    dependencies: [acier]
+    title: {fr: "Le marteau d'ingénieur", en: "The engineer's hammer"}
+    icon: immersiveengineering:hammer
+    description:
+      fr:
+        - "Le &emarteau d'ingénieur&r assemble les multiblocs d'Immersive Engineering d'un coup sur le bloc central. Il sert aussi à tourner et à démonter les machines et à plier les plaques de métal."
+        - ""
+        - "Il tient dans une poche et vous suivra dans tout le pack."
+      en:
+        - "The &eengineer's hammer&r assembles Immersive Engineering multiblocks with one strike on the central block. It also rotates and dismantles machines and bends metal sheets."
+        - ""
+        - "It fits in a pocket and will follow you through the whole pack."
+    tasks:
+      - {type: item, item: immersiveengineering:hammer}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: etabli
+    dependencies: [marteau_ie]
+    title: {fr: "L'établi d'ingénieur", en: "The engineer's workbench"}
+    icon: immersiveengineering:workbench
+    description:
+      fr:
+        - "L'&eétabli d'ingénieur&r fabrique ce qu'un établi ordinaire ne sait pas faire. Chaque recette demande un &eplan&r posé dans sa fente."
+        - ""
+        - "Le plan &eComposants&r vous intéresse : il contient la recette du circuit à lampes, que le Cœur réclame. Gardez-en un exemplaire."
+      en:
+        - "The &eengineer's workbench&r makes what an ordinary bench cannot. Each recipe needs a &eblueprint&r placed in its slot."
+        - ""
+        - "You want the &eComponents&r blueprint: it holds the recipe for the valve circuit, which the Core demands. Keep a copy."
+    tasks:
+      - {type: item, item: immersiveengineering:workbench}
+      - {type: item, item: immersiveengineering:blueprint}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: tubes
+    dependencies: [etabli, nickel]
+    title: {fr: "Tubes électroniques", en: "Electron tubes"}
+    icon: immersiveengineering:electron_tube
+    description:
+      fr:
+        - "Pas de silicium sur Ysora, mais des &etubes électroniques&r : du verre, du nickel, un filament. La technologie de nos grands-parents, qui tient très bien debout."
+        - ""
+        - "Huit tubes. Le circuit à lampes en consomme deux, et vous ne ferez pas qu'un seul circuit."
+      en:
+        - "No silicon on Ysora, but &eelectron tubes&r: glass, nickel, a filament. Our grandparents' technology, which stands up just fine."
+        - ""
+        - "Eight tubes. The valve circuit uses two, and you will not stop at a single circuit."
+    tasks:
+      - {type: item, item: immersiveengineering:electron_tube, count: 8}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: circuit
+    dependencies: [tubes, atmosphere:toles]
+    title: {fr: "Circuit à lampes", en: "Valve circuit"}
+    icon: galactic:valve_circuit
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Sur l'&eétabli d'ingénieur&r, avec le plan &eComposants&r : une &etôle d'acier&r, deux &etubes électroniques&r, un &efil de cuivre&r, une &eplaque de coque&r et une &etôle de laiton&r."
+        - ""
+        - "C'est votre composant d'ère : il relie l'épave, Create et Immersive Engineering. Le Cœur en veut six."
+      en:
+        - "On the &eengineer's workbench&r, with the &eComponents&r blueprint: one &esteel sheet&r, two &eelectron tubes&r, a &ecopper wire&r, a &ehull plate&r and a &ebrass sheet&r."
+        - ""
+        - "This is your era component: it ties the wreck, Create and Immersive Engineering together. The Core wants six."
+    tasks:
+      - {type: item, item: galactic:valve_circuit, count: 6}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: compresseur
+    dependencies: [annonce]
+    title: {fr: "Air comprimé", en: "Compressed air"}
+    icon: pneumaticcraft:air_compressor
+    description:
+      fr:
+        - "&ePneumaticCraft&r travaille avec de la pression, mesurée en bars. Le &ecompresseur d'air&r en est la source : il brûle un combustible solide, le charbon par exemple, ou prend de l'électricité avec un modèle avancé."
+        - ""
+        - "Raccordez-le par des tuyaux. Une jauge de pression vous évitera de faire exploser quelque chose."
+      en:
+        - "&ePneumaticCraft&r works with pressure, measured in bar. The &eair compressor&r is its source: it burns a solid fuel such as coal, or runs on electricity in an advanced model."
+        - ""
+        - "Connect it with pipes. A pressure gauge will keep you from blowing something up."
+    tasks:
+      - {type: item, item: pneumaticcraft:air_compressor}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: fer_comprime
+    dependencies: [compresseur]
+    title: {fr: "Fer comprimé", en: "Compressed iron"}
+    icon: pneumaticcraft:ingot_iron_compressed
+    description:
+      fr:
+        - "Le &efer comprimé&r est le métal de base de PneumaticCraft : un lingot de fer pressé dans une &echambre de pression&r."
+        - ""
+        - "Seize lingots. Chaque cellule de pression en prend deux."
+      en:
+        - "&eCompressed iron&r is PneumaticCraft's base metal: an iron ingot squeezed in a &epressure chamber&r."
+        - ""
+        - "Sixteen ingots. Each pressure cell takes two."
+    tasks:
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: chambre
+    dependencies: [fer_comprime]
+    title: {fr: "Chambre de pression", en: "Pressure chamber"}
+    icon: pneumaticcraft:pressure_chamber_valve
+    description:
+      fr:
+        - "Un cube creux de parois de pression, avec une &evalve&r sur l'une d'elles, une &einterface&r d'entrée et de sortie, et du verre si vous voulez voir travailler la chose."
+        - ""
+        - "Reliez la valve à votre compresseur : tant que la pression n'atteint pas la cible, la recette ne se déclenche pas. Une des recettes du pack demande &e2 bars&r."
+      en:
+        - "A hollow cube of pressure walls, with a &evalve&r on one of them, an input and output &einterface&r, and glass if you want to watch it work."
+        - ""
+        - "Connect the valve to your compressor: until pressure reaches the target, the recipe will not fire. One of the pack's recipes needs &e2 bar&r."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_chamber_valve}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: cellule
+    dependencies: [chambre]
+    title: {fr: "Cellule de pression", en: "Pressure cell"}
+    icon: galactic:pressure_cell
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Dans la chambre, à &e2 bars&r : &e2 lingots de fer comprimé&r, une &eplaque de coque&r et un &everre de régolithe&r. Fermez, laissez monter la pression, ouvrez."
+        - ""
+        - "La cellule de pression est le second composant d'ère. Quatre pour le Cœur, et d'autres plus tard pour l'Industrial Foregoing."
+      en:
+        - "In the chamber, at &e2 bar&r: &e2 compressed iron ingots&r, a &ehull plate&r and a piece of &eregolith glass&r. Close it, let pressure build, open it."
+        - ""
+        - "The pressure cell is the second era component. Four for the Core, and more later for Industrial Foregoing."
+    tasks:
+      - {type: item, item: galactic:pressure_cell, count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: energie
+    dependencies: [courant]
+    title: {fr: "Stocker l'énergie", en: "Storing energy"}
+    icon: immersiveengineering:capacitor_lv
+    description:
+      fr:
+        - "Le Cœur réclame &e100 000 FE&r d'un seul coup. Un alternateur n'y suffira pas : il vous faut une réserve. Le &eaccumulateur basse tension&r d'Immersive Engineering stocke l'énergie et la restitue à la demande."
+        - ""
+        - "Branchez l'alternateur dessus, laissez charger. Prévoyez-en plusieurs si le moulin est paresseux."
+      en:
+        - "The Core demands &e100,000 FE&r in one go. An alternator alone will not do: you need a reserve. Immersive Engineering's &elow-voltage capacitor&r stores energy and hands it back on demand."
+        - ""
+        - "Wire the alternator into it and let it charge. Make several if the windmill is lazy."
+    tasks:
+      - {type: item, item: immersiveengineering:capacitor_lv}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: livraison
+    dependencies: [circuit, cellule, acier, energie]
+    title: {fr: "Nourrir le Cœur", en: "Feeding the Core"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Tout est prêt. Déposez au Cœur &e6 circuits à lampes&r, &e4 cellules de pression&r, &e32 lingots d'acier&r et &e16 blindages&r, puis alimentez-le en courant : &e100 000 FE&r."
+        - ""
+        - "Il travaille deux minutes une fois chargé. Je n'ai jamais vu une machine aussi avide. Je l'aime bien."
+      en:
+        - "Everything is ready. Feed the Core &e6 valve circuits&r, &e4 pressure cells&r, &e32 steel ingots&r and &e16 plating blocks&r, then power it: &e100,000 FE&r."
+        - ""
+        - "It works for two minutes once charged. I have never seen a machine so greedy. I rather like it."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: palier2
+    dependencies: [livraison]
+    title: {fr: "Hydrosphère", en: "Hydrosphere"}
+    subtitle: {fr: "Palier 2 du Cœur", en: "Core stage 2"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    description:
+      fr:
+        - "Un grondement. Puis, sur la vitre de mon module, une goutte. Une deuxième. &eIl pleut sur Ysora.&r"
+        - ""
+        - "L'eau ne s'évapore plus : elle reste là où vous la versez. Et la pluie a lessivé le régolithe : sous la croûte grise, des murs. Des arches. Les &eruines&r de ceux qui sont venus avant nous."
+        - ""
+        - "Prenez ces seaux. Nous en aurons besoin. Ensuite, la &eBiosphère&r."
+      en:
+        - "A rumble. Then, on my module's glass, a drop. A second. &eIt is raining on Ysora.&r"
+        - ""
+        - "Water no longer evaporates: it stays where you pour it. And the rain has washed the regolith away: beneath the grey crust, walls. Arches. The &eruins&r of those who came before us."
+        - ""
+        - "Take these buckets. We will need them. Next, the &eBiosphere&r."
+    tasks:
+      - {type: advancement, advancement: "gscore:genesis/stage_2"}
+    rewards:
+      - {type: item, item: minecraft:bucket, count: 4}
+      - {type: xp_levels, amount: 8}
