@@ -21,3 +21,26 @@ ServerEvents.recipes(event => {
     totalEnergy: 500000000
   }).id('galactic:era6/synthesis_core')
 })
+
+// Moteur Stellaire (mod gscore) : socle, anneaux et noyau. Les exigences de chaque anneau
+// sont dans data/gscore/gscore/stellar_ring/<n>.json (matières des lunes, de Sylve, du Vide).
+ServerEvents.recipes(event => {
+  event.shaped('8x gscore:stellar_casing', ['PDP', 'DRD', 'PDP'], {
+    P: 'ad_astra:desh_plate',
+    D: '#c:ingots/draconium',
+    R: 'galactic:resonance_alloy'
+  }).id('galactic:era6/stellar_casing')
+
+  event.shaped('4x gscore:stellar_ring', ['OCO', 'CMC', 'OCO'], {
+    O: 'ad_astra:ostrum_plate',
+    C: 'galactic:magnetic_coil',
+    M: 'gscore:stellar_casing'
+  }).id('galactic:era6/stellar_ring')
+
+  event.shaped('gscore:stellar_engine_core', ['SGS', 'KYK', 'SGS'], {
+    S: 'gscore:stellar_casing',
+    G: 'galactic:gate_key',
+    K: 'galactic:synthesis_core',
+    Y: 'gscore:guardian_core'
+  }).id('galactic:era6/stellar_engine_core')
+})
