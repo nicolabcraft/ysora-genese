@@ -375,6 +375,21 @@ IGNORED = [
 ]
 
 
+def send_commands(p, commands, delay):
+    """Send console commands in a thread so stdout keeps draining. 'wait N' sleeps."""
+    for c in commands:
+        if c.startswith("wait "):
+            time.sleep(float(c.split()[1]))
+            continue
+        p.stdin.write(c + "\n")
+        p.stdin.flush()
+        time.sleep(delay)
+    p.stdin.write("stop\n")
+    p.stdin.flush()
+    # Some mods leave non-daemon threads behind: kill if the JVM does not exit.
+    threading.Timer(120, lambda: p.poll() is None and p.kill()).start()
+
+
 def cmd_boot(args) -> int:
     pack = load_pack()
     nf = pack["versions"]["neoforge"]
@@ -382,6 +397,10 @@ def cmd_boot(args) -> int:
     if args.fresh:
         for d in ("world", "logs", "local", "crash-reports"):
             shutil.rmtree(srv / d, ignore_errors=True)
+    props = srv / "server.properties"
+    if props.exists():
+        lines = [l for l in props.read_text(encoding="utf-8").splitlines() if not l.startswith("server-port=")]
+        props.write_text("\n".join(lines + [f"server-port={args.port}"]) + "\n", encoding="utf-8")
     argsfile = srv / "libraries" / "net" / "neoforged" / "neoforge" / nf / ("win_args.txt" if os.name == "nt" else "unix_args.txt")
     cmd = [java_bin(), f"-Xmx{args.mem}", f"-Xms{args.mem}", f"@{argsfile}", "nogui"]
     t0 = time.time()
@@ -398,14 +417,7 @@ def cmd_boot(args) -> int:
             sys.stdout.write(line)
         if done is None and re.search(r"Done \([0-9.]+s\)! For help", line):
             done = time.time() - t0
-            for c in commands:
-                p.stdin.write(c + "\n")
-                p.stdin.flush()
-                time.sleep(2)
-            p.stdin.write("stop\n")
-            p.stdin.flush()
-            # Some mods leave non-daemon threads behind: kill if the JVM does not exit.
-            threading.Timer(120, lambda: p.poll() is None and p.kill()).start()
+            threading.Thread(target=send_commands, args=(p, commands, args.cmd_delay), daemon=True).start()
         if "All dimensions are saved" in line:
             saved = True
         if time.time() - t0 > args.timeout:
@@ -528,10 +540,12 @@ def main() -> int:
     s = sp.add_parser("deps"); s.set_defaults(f=cmd_deps)
     s = sp.add_parser("server"); s.add_argument("--clean", action="store_true"); s.set_defaults(f=cmd_server)
     s = sp.add_parser("boot")
-    s.add_argument("--mem", default="6G"); s.add_argument("--timeout", type=int, default=900)
+    s.add_argument("--mem", default="4G")
+    s.add_argument("--port", type=int, default=25565, help="port du serveur de test")
+    s.add_argument("--cmd-delay", type=float, default=3.0, help="secondes entre deux commandes"); s.add_argument("--timeout", type=int, default=900)
     s.add_argument("--fresh", action="store_true", help="supprime le monde avant de démarrer")
     s.add_argument("--strict", action="store_true", help="échoue aussi sur les lignes ERROR du log")
-    s.add_argument("--cmd", action="append", help="commande console à lancer une fois démarré")
+    s.add_argument("--cmd", action="append", help="commande console à lancer une fois démarré ; 'wait N' attend N secondes")
     s.add_argument("--show", type=int, default=40); s.add_argument("-v", "--verbose", action="store_true")
     s.set_defaults(f=cmd_boot)
     s = sp.add_parser("export"); s.set_defaults(f=cmd_export)

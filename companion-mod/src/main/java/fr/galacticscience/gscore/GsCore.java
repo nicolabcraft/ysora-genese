@@ -1,0 +1,23 @@
+package fr.galacticscience.gscore;
+
+import fr.galacticscience.gscore.registry.ModBlockEntities;
+import fr.galacticscience.gscore.registry.ModBlocks;
+import fr.galacticscience.gscore.registry.ModCreativeTabs;
+import fr.galacticscience.gscore.registry.ModItems;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+
+@Mod(GsCore.MOD_ID)
+public final class GsCore {
+    public static final String MOD_ID = "gscore";
+
+    public GsCore(IEventBus modBus, ModContainer container) {
+        ModBlocks.BLOCKS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModCreativeTabs.TABS.register(modBus);
+        container.registerConfig(ModConfig.Type.SERVER, GsConfig.SPEC);
+    }
+}

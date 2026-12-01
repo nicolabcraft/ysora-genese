@@ -1,0 +1,49 @@
+package fr.galacticscience.gscore.registry;
+
+import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.core.GenesisCoreBlock;
+import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlocks {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GsCore.MOD_ID);
+
+    public static final DeferredBlock<ColoredFallingBlock> REGOLITH = BLOCKS.registerBlock("regolith",
+            props -> new ColoredFallingBlock(new ColorRGBA(0x8A8A8C), props),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.5F)
+                    .sound(SoundType.SAND));
+
+    public static final DeferredBlock<Block> REGOLITH_STONE = BLOCKS.registerSimpleBlock("regolith_stone",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .requiresCorrectToolForDrops()
+                    .strength(1.5F, 6.0F)
+                    .sound(SoundType.STONE));
+
+    public static final DeferredBlock<Block> COBBLED_REGOLITH_STONE = BLOCKS.registerSimpleBlock("cobbled_regolith_stone",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .requiresCorrectToolForDrops()
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.STONE));
+
+    public static final DeferredBlock<GenesisCoreBlock> GENESIS_CORE = BLOCKS.registerBlock("genesis_core",
+            GenesisCoreBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 1200.0F)
+                    .lightLevel(state -> 7)
+                    .sound(SoundType.METAL));
+
+    private ModBlocks() {
+    }
+}
