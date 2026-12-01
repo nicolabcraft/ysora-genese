@@ -3,6 +3,8 @@ package fr.galacticscience.gscore.registry;
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.core.GenesisCoreItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -18,6 +20,11 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> GATE_FRAME = ITEMS.registerSimpleBlockItem(ModBlocks.GATE_FRAME);
     public static final DeferredItem<BlockItem> GATE_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.GATE_CONTROLLER);
+
+    public static final DeferredItem<BlockItem> CRATER_BEACON = ITEMS.registerSimpleBlockItem(ModBlocks.CRATER_BEACON);
+    /** Dropped by the Crater Guardian: what stage 4 asks for. */
+    public static final DeferredItem<Item> GUARDIAN_CORE = ITEMS.registerSimpleItem("guardian_core",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(16));
 
     private ModItems() {
     }

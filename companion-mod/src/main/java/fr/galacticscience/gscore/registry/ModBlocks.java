@@ -1,6 +1,8 @@
 package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.boss.CraterBeaconBlock;
+import fr.galacticscience.gscore.boss.CrumblingRegolithBlock;
 import fr.galacticscience.gscore.core.GenesisCoreBlock;
 import fr.galacticscience.gscore.gate.GateControllerBlock;
 import fr.galacticscience.gscore.gate.GateFrameBlock;
@@ -87,6 +89,33 @@ public final class ModBlocks {
                     .lightLevel(state -> 11)
                     .pushReaction(PushReaction.BLOCK)
                     .sound(SoundType.GLASS));
+
+    /** One of the four pillars that hold the shell of the Crater Guardian. No drop. */
+    public static final DeferredBlock<Block> REGOLITH_PILLAR = BLOCKS.registerSimpleBlock("regolith_pillar",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0F, 4.0F)
+                    .lightLevel(state -> 6)
+                    .noLootTable()
+                    .sound(SoundType.STONE));
+
+    /** Regolith thrown by the Guardian, gone a few seconds after it lands. No drop. */
+    public static final DeferredBlock<CrumblingRegolithBlock> CRUMBLING_REGOLITH = BLOCKS.registerBlock("crumbling_regolith",
+            CrumblingRegolithBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.5F)
+                    .noLootTable()
+                    .sound(SoundType.SAND));
+
+    public static final DeferredBlock<CraterBeaconBlock> CRATER_BEACON = BLOCKS.registerBlock("crater_beacon",
+            CraterBeaconBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .requiresCorrectToolForDrops()
+                    .strength(4.0F, 1200.0F)
+                    .lightLevel(state -> state.getValue(CraterBeaconBlock.CHARGING) ? 15 : 8)
+                    .sound(SoundType.METAL));
 
     private ModBlocks() {
     }

@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.4.0 (jalons 1 à 4).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.5.0 (jalons 1 à 5). Il demande GeckoLib (même version que le pack, 4.9.3).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -13,6 +13,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Progrès** `gscore:genesis/root` et `gscore:genesis/stage_1` à `stage_6` : accordés à tous les joueurs à chaque palier atteint, retirés si le palier redescend. FTB Quests et KubeJS les lisent comme n'importe quel progrès.
 - **Portes des Architectes** (`gscore:gate_controller`, `gscore:gate_frame`) : multibloc qui s'active au palier 5 et mène au Vide, à Sylve et au Manteau (voir plus bas).
 - **Épave de la Méridienne** : à la création d'un monde neuf, cratère, fuselage brisé, capsule cryogénique, poste de VESTA et barils de butin au point d'apparition, où tous les joueurs se réveillent (voir plus bas).
+- **Gardien du Cratère** (`gscore:crater_guardian`) : premier boss du pack, invoqué par la **Balise du Cratère** (`gscore:crater_beacon`) à partir du palier 3. Il lâche le **Cœur de Gardien** (`gscore:guardian_core`) que le palier 4 exige (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -78,6 +79,7 @@ Main vide : l'état de la Porte. Accroupi, main vide, sur une Porte ouverte : la
 **Arrivée.**
 - Le Vide : plateforme d'obsidienne vanilla (obsidienne en 100, 48, 0, arrivée en 100, 49, 0), comme un portail de l'End, pour que le combat du dragon fonctionne.
 - Les autres : coordonnées de la Porte mises à l'échelle (1 pour 8 pour le Manteau), puis premier sol sûr trouvé dans 16 blocs. Seuls les chunks de l'arrivée et de la Porte de retour sont chargés.
+- Le Manteau a un plafond : la recherche du sol part de y = 32 (le niveau de la lave) et monte, pour prendre le sol sûr le plus bas au dessus de la lave et non le premier sous le plafond de roche.
 
 **Retour.** À l'arrivée, si aucune Porte de retour n'existe à moins de `returnGateSearchRadius` blocs, le mod en construit une : plateforme si besoin, volume dégagé, cadre complet, contrôleur déjà accordé sur la dimension d'origine et ouvert pour toujours. Elle est à 3 blocs devant le point d'arrivée. Dans le Vide, elle prolonge la plateforme d'obsidienne. Entrer dans une Porte de retour ramène à la Porte d'origine de ce joueur (mémorisée par joueur), sinon à la Porte qui a fait construire celle-ci, sinon au spawn.
 
@@ -107,6 +109,45 @@ Dans le pack, Lootr transforme ces barils en barils Lootr au chargement du chunk
 
 Sur un serveur dédié, le réglage `spawn-protection` de `server.properties` (16 par défaut) empêche les joueurs qui ne sont pas opérateurs de casser et de poser des blocs autour du point d'apparition, donc dans l'épave. Le mettre à 0.
 
+## Le Gardien du Cratère
+
+Le premier boss propre au pack. Son **Cœur de Gardien** est une exigence du palier 4 (le pack l'ajoute au Cœur de Genèse), et la Balise se fabrique avec une recette du pack.
+
+### Pour les joueurs
+
+**L'invoquer.** Poser la Balise du Cratère en terrain dégagé et faire un clic droit dessus. Il faut :
+1. la planète au palier 3 ou plus ;
+2. l'overworld, et le ciel ouvert au dessus de la Balise ;
+3. une arène libre : aucun bloc gênant dans un rayon de 12 blocs, sur 5 blocs de haut au dessus de la Balise (herbes et fleurs ne comptent pas) ;
+4. aucun autre Gardien en vie à proximité.
+
+Si quelque chose manque, le chat le dit ligne par ligne et rien n'est dépensé. Sinon, la Balise s'allume : pendant 5 secondes, sons, colonne de lumière, cercle de lumière au bord de l'arène et colonnes de lumière à l'emplacement des piliers. Puis elle est consommée et le Gardien se dresse. Casser la Balise pendant ce temps annule tout. Si l'arène n'est plus libre à la dernière seconde, la Balise s'éteint sans être consommée.
+
+**Le combat.** Il a environ 400 points de vie (200 coeurs), de l'armure, ne recule pas, ne disparaît jamais et ne sort pas de l'arène : à plus de 24 blocs de la Balise il revient, et s'il est coincé il est téléporté au centre. Une barre de boss s'affiche. Chaque attaque est annoncée par des particules au sol, un son et une animation.
+
+| Phase | Vie | Ce qui se passe |
+|---|---|---|
+| 1 : la carapace | 100 à 66 % | Quatre piliers de régolithe sont dressés autour de l'arène. Tant qu'ils tiennent, le Gardien ne prend que 20 % des dégâts. **Chaque pilier brisé retire un quart de la carapace** (4 piliers : 20 %, 3 : 40 %, 2 : 60 %, 1 : 80 %, 0 : 100 %), avec un message et un son. Un pilier se brise à la pioche ou à l'explosif ; casser un seul de ses blocs fait s'effondrer toute la colonne. La barre de boss indique les piliers qui restent. Attaques : **frappe au sol** (cercle orange de 5 blocs pendant 1 seconde, puis dégâts et recul) et **jet de blocs** (les blocs éclatent à l'arrivée et laissent du régolithe friable qui disparaît seul au bout de quelques secondes). |
+| 2 : la tempête locale | 66 à 33 % | **Éclairs** : des cercles de lumière cyan se posent sous les joueurs, la foudre tombe 1,5 seconde plus tard, il faut sortir du cercle. **Impulsion de cécité** : un anneau qui s'étend sur 14 blocs, cécité de 2,5 secondes. **Échos éteints** : 2 à 4 zombies (husks) surgissent quand il en reste peu. Ils disparaissent tous à sa mort. |
+| 3 : la rage | sous 33 % | Il est plus rapide. **Charge** : une ligne orange au sol pendant 1,25 seconde, puis il fonce droit devant lui sur 16 blocs et frappe tout ce qu'il touche. Il garde la frappe au sol, les jets (trois blocs à la fois) et les éclairs. **Il régénère 1 point de vie par seconde tant qu'il touche du régolithe** (`gscore:regolith` ou `gscore:regolith_stone`). |
+
+Un seul coup ne peut pas faire sauter une phase : la vie s'arrête au seuil de la phase en cours. Les phases ne reculent pas, même s'il se soigne.
+
+**Préparer l'arène (phase 3).** Le sol d'Ysora est du régolithe : sans préparation, le Gardien se soigne en continu. Avant l'invocation, convertir le sol de l'arène (un pylône de terraformation au palier 1 ou plus transforme le régolithe en terre ou en herbe), ou, pendant le combat, l'attirer hors du régolithe. Les piliers et les blocs de jet ne comptent pas comme régolithe.
+
+**Plusieurs joueurs.** Le Gardien gagne 50 % de points de vie de base par joueur au delà du premier présent dans l'arène (réglable). La vie est calculée à l'invocation, et augmentée (jamais réduite) si d'autres joueurs rejoignent le combat.
+
+**Butin et progrès.** À sa mort il lâche toujours 1 Cœur de Gardien (table `gscore:entities/crater_guardian`), de l'expérience, et accorde le progrès `gscore:boss/crater_guardian` à tous les joueurs dans un rayon de 64 blocs (FTB Quests et KubeJS le lisent comme n'importe quel progrès).
+
+### Pour les développeurs
+
+- Entité `gscore:crater_guardian` (GeckoLib : `geo/entity/crater_guardian.geo.json`, `animations/entity/crater_guardian.animation.json` avec idle, walk, slam, throw, charge, cast et death, texture 64x64 et couche lumineuse `crater_guardian_glowing.png`). Chaque attaque est un objectif (`GuardianGoals`) : annonce, impact, récupération, délai de rechargement propre.
+- Les piliers sont des colonnes de 4 blocs `gscore:regolith_pillar`. Le boss les surveille toutes les 5 ticks, garde leurs positions dans ses données et les piliers brisés dans un masque de bits.
+- Serviteurs : des `minecraft:husk` nommés « Écho éteint », marqués par le tag `gscore_echo:<uuid du boss>`.
+- `gscore:crumbling_regolith` : bloc sans butin qui se retire seul 4 à 7 secondes après sa pose (tick programmé).
+- Tag de blocs `gscore:regolith_ground` : le sol qui soigne le boss en phase 3 (régolithe et pierre de régolithe), remplaçable par un datapack.
+- Le journal du serveur trace le combat : éveil, piliers brisés, passages de phase, mort.
+
 ## API pour les autres mods et KubeJS
 
 Classe `fr.galacticscience.gscore.api.GenesisApi` :
@@ -133,6 +174,9 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/gscore/loot_table/chests/meridian_*.json` | tables de butin de l'épave, et `chests/parts/*.json` pour les objets du pack (conditionnées par `neoforge:item_exists`) |
 | `data/gscore/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
 | `data/gscore/advancement/genesis/` | progrès des paliers |
+| `data/gscore/advancement/boss/crater_guardian.json` | progrès accordé à la mort du Gardien du Cratère |
+| `data/gscore/loot_table/entities/crater_guardian.json` | butin du Gardien (un Cœur de Gardien) |
+| `data/gscore/tags/block/regolith_ground.json` | sol qui soigne le Gardien en phase 3 |
 
 ## Configuration
 
@@ -177,6 +221,21 @@ Section `[wreck]` (dans `gscore-server.toml`) :
 |---|---|---|
 | `enabled` | `true` | construit l'épave et fixe le point d'apparition à la création d'un monde. La commande `/gscore wreck place` marche dans tous les cas |
 
+Fichier serveur `serverconfig/gscore-boss-server.toml` (Gardien du Cratère), section `[crater_guardian]` :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `minStage` | `3` | palier pour utiliser une Balise, 1 à 6 |
+| `warningSeconds` | `5` | secondes entre le clic et l'arrivée du Gardien |
+| `arenaRadius` | `12` | rayon de l'arène qui doit être libre autour de la Balise (5 blocs de haut) |
+| `leashRadius` | `24` | le Gardien ne s'éloigne jamais de plus de ce rayon de la Balise |
+| `health` | `400.0` | points de vie pour un joueur |
+| `armor` | `12.0` | points d'armure |
+| `extraPlayerHealth` | `0.5` | vie gagnée par joueur au delà du premier, en part de la vie de base (0.5 : +50 %) |
+| `shellDamageMultiplier` | `0.2` | part des dégâts subis en phase 1 quand les quatre piliers tiennent |
+| `regenPerSecond` | `1.0` | vie régénérée par seconde en phase 3 sur du régolithe |
+| `meleeDamage`, `slamDamage`, `throwDamage`, `lightningDamage`, `chargeDamage` | `12`, `16`, `9`, `14`, `20` | dégâts de chaque attaque |
+
 ## Commandes
 
 Permission de niveau 2.
@@ -185,11 +244,12 @@ Permission de niveau 2.
 - `/gscore gate attune <x y z> <the_end|twilight_forest|the_nether>` : ouvre la Porte comme un objet d'accord, sans l'objet ni la clé (palier, cadre, intérieur et énergie sont vérifiés).
 - `/gscore gate close <x y z>` : referme la Porte.
 - `/gscore stage set <0-6>` : fixe le palier. Vers le bas, les progrès au dessus du palier sont retirés à tous les joueurs, et à la connexion de ceux qui étaient absents.
+- `/gscore guardian summon <x y z>` : fait ce que fait la Balise quand son compte à rebours se termine (piliers, vie selon les joueurs présents, barre de boss), tout de suite et sans les conditions. Refusée si un Gardien est déjà en vie à proximité. Pour tester.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
 
 ## Construire le mod
 
-Java 21, Gradle fourni (`gradlew`).
+Java 21, Gradle fourni (`gradlew`). GeckoLib est récupéré dans le dépôt Maven de GeckoLib (version `geckolib_version` de `gradle.properties`, la même que celle du pack) et déclaré dépendance requise dans `neoforge.mods.toml`.
 
 ```
 gradlew build
@@ -204,3 +264,5 @@ gradlew build -PbuildDirOverride=G:/dev-tmp/galactic/mod-build
 puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py server` y prend les jars `gscore-*.jar` pour les mettre dans le serveur de test.
 
 Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe. Celles des Portes (cadre, contrôleur, portail animé) le sont par `python tools/gen_gate_textures.py`.
+
+Le modèle, les animations et les textures du Gardien, de la Balise, des piliers et du Cœur de Gardien sont générés par `python tools/gen_guardian.py` (Pillow requis), de façon déterministe : aucun fichier n'est téléchargé.

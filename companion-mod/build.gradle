@@ -17,6 +17,21 @@ if (project.hasProperty('buildDirOverride')) {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+repositories {
+    // GeckoLib: animation engine of the Crater Guardian. The pack ships the same version.
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
+}
+
+dependencies {
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+}
+
 neoForge {
     version = neo_version
 
@@ -43,6 +58,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     var replaceProperties = [
             minecraft_version: minecraft_version,
             neo_version      : neo_version,
+            geckolib_version : geckolib_version,
             mod_id           : mod_id,
             mod_name         : mod_name,
             mod_license      : mod_license,

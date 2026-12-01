@@ -7,6 +7,8 @@ import com.mojang.brigadier.context.CommandContext;
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.api.GenesisApi;
 import fr.galacticscience.gscore.api.GenesisStage;
+import fr.galacticscience.gscore.boss.CraterGuardian;
+import fr.galacticscience.gscore.boss.GuardianArena;
 import fr.galacticscience.gscore.wreck.WreckBuilder;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
@@ -17,7 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** {@code /gscore stage get}, {@code /gscore stage set <0-6>} and {@code /gscore wreck place [pos]}. */
+/** {@code /gscore stage get|set}, {@code /gscore wreck place [pos]} and {@code /gscore guardian summon <pos>}. */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class GsCommands {
     private static final int PERMISSION_LEVEL = 2;
@@ -35,7 +37,11 @@ public final class GsCommands {
                         .then(Commands.literal("place")
                                 .executes(context -> placeWreck(context, BlockPos.containing(context.getSource().getPosition())))
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                        .executes(context -> placeWreck(context, BlockPosArgument.getBlockPos(context, "pos"))))));
+                                        .executes(context -> placeWreck(context, BlockPosArgument.getBlockPos(context, "pos"))))))
+                .then(Commands.literal("guardian")
+                        .then(Commands.literal("summon")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .executes(context -> summonGuardian(context, BlockPosArgument.getBlockPos(context, "pos"))))));
         event.getDispatcher().register(root);
     }
 
@@ -61,6 +67,19 @@ public final class GsCommands {
         source.sendSuccess(() -> Component.translatable("commands.gscore.wreck.placed", result.changed(),
                 result.capsule().getX(), result.capsule().getY(), result.capsule().getZ(), result.barrels().size()), true);
         return result.changed();
+    }
+
+    /** What the beacon does when its countdown ends, without the conditions or the wait: for tests and for maps. */
+    private static int summonGuardian(CommandContext<CommandSourceStack> context, BlockPos pos) {
+        CommandSourceStack source = context.getSource();
+        if (GuardianArena.isGuardianAlive(source.getLevel(), pos)) {
+            source.sendFailure(Component.translatable("message.gscore.beacon.already"));
+            return 0;
+        }
+        CraterGuardian guardian = GuardianArena.summon(source.getLevel(), pos);
+        source.sendSuccess(() -> Component.translatable("commands.gscore.guardian.summoned", pos.getX(), pos.getY(), pos.getZ(),
+                guardian.getMaxHealth()), true);
+        return 1;
     }
 
     private GsCommands() {

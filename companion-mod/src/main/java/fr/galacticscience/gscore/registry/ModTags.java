@@ -16,6 +16,10 @@ public final class ModTags {
     public static final TagKey<Block> TERRAFORMABLE = TagKey.create(
             Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "terraformable"));
 
+    /** Ground the Crater Guardian draws strength from in phase 3. */
+    public static final TagKey<Block> REGOLITH_GROUND = TagKey.create(
+            Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "regolith_ground"));
+
     private ModTags() {
     }
 }

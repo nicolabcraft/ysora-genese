@@ -1,9 +1,11 @@
 package fr.galacticscience.gscore;
 
+import fr.galacticscience.gscore.boss.GuardianConfig;
 import fr.galacticscience.gscore.gate.GateConfig;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModCreativeTabs;
+import fr.galacticscience.gscore.registry.ModEntities;
 import fr.galacticscience.gscore.registry.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -18,8 +20,10 @@ public final class GsCore {
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, GsConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, GateConfig.SPEC, "gscore-gate-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, GuardianConfig.SPEC, "gscore-boss-server.toml");
     }
 }

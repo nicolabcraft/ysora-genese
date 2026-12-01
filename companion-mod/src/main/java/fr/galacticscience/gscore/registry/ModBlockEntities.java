@@ -1,6 +1,7 @@
 package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.boss.CraterBeaconBlockEntity;
 import fr.galacticscience.gscore.core.GenesisCoreBlockEntity;
 import fr.galacticscience.gscore.gate.GateControllerBlockEntity;
 import fr.galacticscience.gscore.terraform.TerraformingPylonBlockEntity;
@@ -24,6 +25,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GateControllerBlockEntity>> GATE_CONTROLLER =
             BLOCK_ENTITIES.register("gate_controller", () ->
                     BlockEntityType.Builder.of(GateControllerBlockEntity::new, ModBlocks.GATE_CONTROLLER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraterBeaconBlockEntity>> CRATER_BEACON =
+            BLOCK_ENTITIES.register("crater_beacon", () ->
+                    BlockEntityType.Builder.of(CraterBeaconBlockEntity::new, ModBlocks.CRATER_BEACON.get()).build(null));
 
     private ModBlockEntities() {
     }

@@ -36,6 +36,8 @@ public final class GateTeleporter {
     private static final int GATE_DISTANCE = 3;
     private static final int SEARCH_RADIUS = 16;
     private static final int SAFE_SEARCH_HEIGHT = 24;
+    /** Dimensions with a ceiling (the Mantle): the search for a floor starts here, at the level of the lava sea. */
+    private static final int LOWEST_SAFE_Y = 32;
     /** Blocks above the arrival spot that the gate and its clearing need. */
     private static final int GATE_CLEARANCE = 7;
 
@@ -202,8 +204,9 @@ public final class GateTeleporter {
     /** Height of the feet of a standable spot in this column, {@link Integer#MIN_VALUE} if there is none. */
     private static int standingHeight(ServerLevel level, int x, int z) {
         if (level.dimensionType().hasCeiling()) {
+            // Search from the bottom up: the lowest safe floor above the lava sea, not the first one under the roof.
             int top = Math.min(level.getMaxBuildHeight(), level.dimensionType().logicalHeight()) - GATE_CLEARANCE - 2;
-            for (int y = top; y > level.getSeaLevel(); y--) {
+            for (int y = Math.max(LOWEST_SAFE_Y, level.getMinBuildHeight() + 1); y <= top; y++) {
                 if (standable(level, new BlockPos(x, y, z))) {
                     return y;
                 }
