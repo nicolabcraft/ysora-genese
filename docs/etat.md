@@ -1,38 +1,49 @@
 # État du projet
 
-Mis à jour le 2026-12-01. Honnête : « vérifié » veut dire prouvé par une commande, pas seulement écrit.
+Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une commande, pas seulement écrit.
+
+## Chiffres
+
+| Élément | Valeur | Source |
+|---|---|---|
+| Mods | 119 (NeoForge 1.21.1), dépendances complètes | `pack/mods.lock.json`, `packtool deps` |
+| Quêtes | 541 dans 24 chapitres, FR et EN | `python tools/quests.py stats` |
+| Recettes KubeJS | 176 ajoutées, 100 retirées, 4 modifiées, 0 en échec | `packtool boot`, `logs/kubejs/server.log` |
+| Contrôle de progression | 92 machines clés vérifiées, 0 échec | ligne `[GS-CHECK]` du boot |
+| Objets et blocs KubeJS | 28 objets et 2 blocs `galactic:`, 28 textures | `tools/textures/gen_galactic.py` |
+| Mod compagnon `gscore` | 0.7.0 (7 jalons) | `companion-mod/README.md` |
 
 ## Fait et vérifié sur serveur dédié
 
 | Élément | Preuve |
 |---|---|
-| 118 mods NeoForge 1.21.1 verrouillés, dépendances complètes | `packtool deps` : 0 manquante (client et serveur) |
-| Démarrage du pack complet avec le mod gscore | `packtool boot --fresh` : démarré en 50 à 105 s, 0 erreur KubeJS |
-| Objets, blocs et recettes des ères 0 à 6 (KubeJS) | 9 scripts serveur, 72 recettes ajoutées, 0 en échec |
-| Exigences des 6 paliers du Cœur de Genèse | « Loaded 6 genesis stage requirements », passage réel aux paliers 1 et 2 testé par l'agent du mod |
-| Mod gscore : planète, Cœur unique, effets du monde, pylônes de terraformation | tests serveur des jalons 1 et 2 (`F:\Brains\echanges\2026-12-01-gs-mod-*.md`) |
-| Monde Ysora (5 biomes morts, pas d'eau, minerais en profondeur) | échantillon de 3637 chunks, `docs/monde/ysora.md` |
-| Livre de quêtes : 7 chapitres, 124 quêtes, FR et EN | `python tools/quests.py check`, chargé sans objet invalide |
-| Textures des 24 objets et 2 blocs KubeJS | planche de contrôle relue |
+| Démarrage du pack complet avec gscore 0.7.0 | `packtool boot --fresh` strict : démarré en 50 à 65 s, 0 erreur KubeJS, 0 objet de quête invalide |
+| Zip serveur exporté, installé depuis un dossier vierge | `start.bat` : installe NeoForge, démarre, construit l'épave |
+| Planète par paliers, Cœur de Genèse unique, effets du monde | tests des jalons 1 et 2 (`F:\Brains\echanges\2026-12-01-gs-mod-*.md`) |
+| Pylônes de terraformation (biomes et sol réécrits) | jalon 2 : 49 colonnes échantillonnées |
+| Épave de la Méridienne au spawn, butin | jalon 3, boot du pack |
+| Portes des Architectes (Vide, Sylve, Manteau) | jalon 4 : téléportation d'entités, portes de retour |
+| Gardien du Cratère (3 phases) | jalon 5 : réduction de dégâts, phases, régénération, butin |
+| Moteur Stellaire (5 anneaux à effets réels), dimension du Silence | jalon 6 : mesures par anneau, arène construite |
+| Cœur du Silence (boss final), fin de l'histoire, après-jeu | jalon 7 : invulnérabilité, phases, effondrement et réparation, victoire |
+| Réputation Hélion (score réel, paliers par étapes KubeJS) | objectif `helion_rep` créé et écrit au boot |
+| Monde Ysora | échantillon de 3637 chunks, `docs/monde/ysora.md` |
 
 ## Pas encore vérifié
 
-- Aucun client lancé : rendu des textures, des biomes, des interfaces, création d'un monde solo.
-- Aucun joueur connecté : progrès accordés, quêtes cochées en jeu, insertion par tuyaux dans le Cœur.
-- Équilibrage réel (durée des ères, coûts en énergie).
+- Client : premier lancement en cours (instance Prism « Galactic Science Genese (dev) »). Rendu des textures, des biomes, des boss, des interfaces : pas encore vu.
+- Joueur réel : progrès accordés en jeu, quêtes cochées, combats de boss joués, insertion par tuyaux.
+- Équilibrage réel (durée des ères, coûts en énergie), test multijoueur à plusieurs.
 
 ## En cours
 
-- Épave de la Méridienne au spawn (mod, jalon 3).
-- Portes des Architectes (mod, jalon 4).
+- Documentation joueurs et serveur (`docs/joueurs/`, `docs/serveur.md`).
 - Minerais des mods relégués en profondeur.
 
-## À faire (prochains jalons)
+## À faire ensuite
 
-- Boss : Gardien du Cratère, Reine des Dériveurs, Cœur du Silence (mod + GeckoLib + Blockbench).
-- Archives des Architectes : ruines, Décodeur.
-- Contrats Hélion : commandes répétables, crédits, réputation.
-- Moteur Stellaire et fin de l'histoire.
-- Chapitres de branche (technologie, Résonance, survie, exploration, combat, Hélion) pour atteindre ~500 quêtes.
-- Guide du joueur, menu principal, écran de chargement.
-- Export CurseForge et serveur, test multijoueur.
+- Passe visuelle en jeu : épave redessinée, disposition des chapitres placés automatiquement, textures retouchées.
+- Archives des Architectes (ruines, Décodeur) comme système de recherche à part entière.
+- Verrous restants : ExtendedAE, Advanced AE, parchemins de Waystones.
+- Musique, écran de chargement, menu principal.
+- Partie complète du début à la fin, puis réglage des quantités.
