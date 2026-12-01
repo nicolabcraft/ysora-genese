@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""Outil de build du pack Galactic Science : Genèse.
+
+Commandes :
+  resolve   lit pack/mods.toml, résout chaque mod vers un fichier CurseForge
+            NeoForge 1.21.1 et écrit pack/mods.lock.json
+  fetch     télécharge les jars verrouillés dans build/cache/mods
+  deps      vérifie les dépendances obligatoires déclarées dans chaque jar
+  server    assemble un serveur de test dans run/server (NeoForge + mods + overrides)
+  boot      démarre le serveur de test, attend "Done", l'arrête, analyse les logs
+  export    produit build/<nom>-<version>.zip (format CurseForge) et le pack serveur
+  list      écrit docs/liste-des-mods.md depuis le lock
+
+Aucune dépendance externe : Python 3.11+ (tomllib).
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import tomllib
+import urllib.parse
+import urllib.request
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PACK = ROOT / "pack"
+# local.toml (non versionné) peut déplacer les sorties lourdes sur un autre disque :
+#   build_dir = "G:/dev-tmp/galactic/build"
+#   run_dir = "G:/dev-tmp/galactic/run"
+_LOCAL = tomllib.loads((ROOT / "local.toml").read_text(encoding="utf-8")) if (ROOT / "local.toml").exists() else {}
+BUILD = Path(_LOCAL["build_dir"]) if "build_dir" in _LOCAL else ROOT / "build"
+CACHE = BUILD / "cache"
+RUN = Path(os.environ["GS_RUN"]) if os.environ.get("GS_RUN") else Path(_LOCAL.get("run_dir", ROOT / "run"))
+UA = {"User-Agent": "galactic-science-packtool/1.0"}
+
+MC_VERSION = "1.21.1"
+LOADER = "NeoForge"
+
+
+def load_pack() -> dict:
+    with open(PACK / "pack.toml", "rb") as f:
+        return tomllib.load(f)
+
+
+def load_mods() -> list[dict]:
+    with open(PACK / "mods.toml", "rb") as f:
+        data = tomllib.load(f)
+    mods = data.get("mod", [])
+    seen = set()
+    for m in mods:
+        if m["id"] in seen:
+            sys.exit(f"mods.toml : id en double : {m['id']}")
+        seen.add(m["id"])
+        m.setdefault("side", "both")
+        if "cf" not in m and "mr" not in m:
+            sys.exit(f"mods.toml : ni cf ni mr pour {m['id']}")
+        m.setdefault("cf", None)
+        if m["side"] not in ("both", "client", "server"):
+            sys.exit(f"mods.toml : side invalide pour {m['id']}")
+    return mods
+
+
+def http_json(url: str, retries: int = 4):
+    last = None
+    for i in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception as e:  # réseau instable, cfwidget lent
+            last = e
+            time.sleep(2 + i * 3)
+    raise RuntimeError(f"{url}: {last}")
+
+
+def http_download(url: str, dest: Path, retries: int = 4) -> None:
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    last = None
+    for i in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f)
+            tmp.replace(dest)
+            return
+        except Exception as e:
+            last = e
+            time.sleep(2 + i * 3)
+    raise RuntimeError(f"téléchargement {url}: {last}")
+
+
+# ---------------------------------------------------------------- resolve
+
+def cf_project(slug_or_id) -> dict:
+    if isinstance(slug_or_id, int) or str(slug_or_id).isdigit():
+        return http_json(f"https://api.cfwidget.com/{slug_or_id}")
+    return http_json(f"https://api.cfwidget.com/minecraft/mc-mods/{slug_or_id}")
+
+
+BASELINE, BASE_PROJECTS = {}, {}
+_bl = Path(__file__).with_name("baseline-sb4.json")
+if _bl.exists():
+    _b = json.load(open(_bl, encoding="utf-8"))
+    BASELINE, BASE_PROJECTS = _b["files"], _b.get("projects", {})
+
+
+def pick_file(proj: dict, mod: dict) -> dict:
+    files = proj.get("files", [])
+    if "file" not in mod and not mod.get("latest") and str(mod["cf"]) in BASELINE:
+        for f in files:
+            if f["id"] == BASELINE[str(mod["cf"])]:
+                return f
+    if "file" in mod:
+        for f in files:
+            if f["id"] == mod["file"]:
+                return f
+        raise RuntimeError(f"{mod['id']}: fichier {mod['file']} absent de cfwidget")
+    ok = [f for f in files if MC_VERSION in f["versions"] and LOADER in f["versions"]]
+    allowed = {"release"} if not mod.get("allow_beta") else {"release", "beta", "alpha"}
+    stable = [f for f in ok if f["type"] in allowed]
+    pool = stable or ([f for f in ok] if mod.get("allow_beta") else [])
+    if not pool:
+        raise RuntimeError(f"{mod['id']}: aucun fichier {LOADER} {MC_VERSION} ({len(ok)} hors release)")
+    return max(pool, key=lambda f: f["uploaded_at"])
+
+
+def resolve_modrinth(m: dict) -> dict:
+    """Modrinth-only mods. Only allowed when the licence permits redistribution,
+    because the CurseForge export has to ship the jar in overrides/mods."""
+    if not m.get("redistribute"):
+        raise RuntimeError(f"{m['id']}: source Modrinth sans redistribute = true (licence à vérifier)")
+    q = urllib.parse.quote
+    proj = http_json(f"https://api.modrinth.com/v2/project/{m['mr']}")
+    vs = http_json(f"https://api.modrinth.com/v2/project/{m['mr']}/version?loaders={q(json.dumps(['neoforge']))}&game_versions={q(json.dumps([MC_VERSION]))}")
+    vs = [v for v in vs if v["version_type"] == "release"] or (vs if m.get("allow_beta") else [])
+    if not vs:
+        raise RuntimeError(f"{m['id']}: aucune version Modrinth NeoForge {MC_VERSION}")
+    v = vs[0]
+    f = next((x for x in v["files"] if x["primary"]), v["files"][0])
+    return {
+        "id": m["id"], "mr": m["mr"], "cf": None, "title": proj["title"], "projectID": None,
+        "fileID": v["id"], "filename": f["filename"], "size": f["size"], "url": f["url"],
+        "sha512": f["hashes"]["sha512"], "license": proj["license"]["id"],
+        "uploaded": v["date_published"][:10], "side": m["side"],
+        "branch": m.get("branch", ""), "why": m.get("why", ""),
+    }
+
+
+def cmd_resolve(args) -> int:
+    mods = load_mods()
+    lock_path = PACK / "mods.lock.json"
+    old = {}
+    if lock_path.exists() and not args.update:
+        old = {e["id"]: e for e in json.load(open(lock_path, encoding="utf-8"))["mods"]}
+    out, errors = [], []
+    lock = threading.Lock()
+
+    def one(m):
+        prev = old.get(m["id"])
+        if "mr" in m:
+            if prev and prev.get("mr") == m["mr"]:
+                e = dict(prev)
+                e.update(side=m["side"], branch=m.get("branch", ""), why=m.get("why", ""))
+                return e
+            return resolve_modrinth(m)
+        if prev and prev.get("cf") == m["cf"] and (("file" not in m) or prev["fileID"] == m["file"]):
+            e = dict(prev)
+            e.update(side=m["side"], branch=m.get("branch", ""), why=m.get("why", ""))
+            return e
+        proj = cf_project(m.get("pid") or BASE_PROJECTS.get(str(m["cf"])) or m["cf"])
+        f = pick_file(proj, m)
+        return {
+            "id": m["id"], "cf": m["cf"], "title": proj["title"], "projectID": proj["id"],
+            "fileID": f["id"], "filename": f["name"], "size": f["filesize"],
+            "uploaded": f["uploaded_at"][:10], "side": m["side"],
+            "branch": m.get("branch", ""), "why": m.get("why", ""),
+        }
+
+    with cf.ThreadPoolExecutor(6) as ex:
+        futs = {ex.submit(one, m): m for m in mods}
+        for fu in cf.as_completed(futs):
+            m = futs[fu]
+            try:
+                e = fu.result()
+                with lock:
+                    out.append(e)
+            except Exception as ex_:
+                errors.append(f"{m['id']}: {ex_}")
+    order = {m["id"]: i for i, m in enumerate(mods)}
+    out.sort(key=lambda e: order[e["id"]])
+    json.dump({"minecraft": MC_VERSION, "loader": LOADER, "mods": out},
+              open(lock_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(f"{len(out)} mods verrouillés, {len(errors)} erreurs")
+    for e in errors:
+        print("  ERREUR", e)
+    return 1 if errors else 0
+
+
+# ---------------------------------------------------------------- fetch
+
+def load_lock() -> list[dict]:
+    return json.load(open(PACK / "mods.lock.json", encoding="utf-8"))["mods"]
+
+
+def jar_path(e: dict) -> Path:
+    return CACHE / "mods" / f"{e['fileID']}-{e['filename']}"
+
+
+def cdn_url(e: dict) -> str:
+    if e.get("url"):
+        return e["url"]
+    fid = e["fileID"]
+    return f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{urllib.parse.quote(e['filename'])}"
+
+
+def cmd_fetch(args) -> int:
+    (CACHE / "mods").mkdir(parents=True, exist_ok=True)
+    todo = [e for e in load_lock() if not jar_path(e).exists()]
+    errors = []
+
+    def one(e):
+        http_download(cdn_url(e), jar_path(e))
+        if jar_path(e).stat().st_size != e["size"]:
+            raise RuntimeError(f"taille inattendue {jar_path(e).stat().st_size} != {e['size']}")
+
+    with cf.ThreadPoolExecutor(8) as ex:
+        futs = {ex.submit(one, e): e for e in todo}
+        for fu in cf.as_completed(futs):
+            try:
+                fu.result()
+            except Exception as ex_:
+                errors.append(f"{futs[fu]['id']}: {ex_}")
+    print(f"{len(todo) - len(errors)} téléchargés, {len(errors)} erreurs")
+    for e in errors:
+        print("  ERREUR", e)
+    return 1 if errors else 0
+
+
+# ---------------------------------------------------------------- deps
+
+MODS_TOML = ("META-INF/neoforge.mods.toml", "META-INF/mods.toml")
+BUILTIN = {"minecraft", "neoforge", "forge", "java", "javafml", "mixinextras"}
+
+
+def scan_jar(data: bytes, provided: dict, required: list, owner: str, depth=0):
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+    except zipfile.BadZipFile:
+        return
+    names = set(z.namelist())
+    for tn in MODS_TOML:
+        if tn in names:
+            try:
+                t = tomllib.loads(z.read(tn).decode("utf-8", "replace"))
+            except Exception:
+                t = {}
+            for m in t.get("mods", []):
+                mid = m.get("modId")
+                if mid:
+                    provided.setdefault(mid, owner)
+            for dep_owner, deps in (t.get("dependencies") or {}).items():
+                if not isinstance(deps, list):
+                    continue
+                for d in deps:
+                    typ = str(d.get("type", "required" if d.get("mandatory", True) else "optional")).lower()
+                    side = str(d.get("side", "BOTH")).upper()
+                    if typ == "required" and depth == 0:
+                        required.append((owner, d.get("modId"), side))
+            break
+    for n in names:
+        if n.startswith("META-INF/jarjar/") and n.endswith(".jar"):
+            scan_jar(z.read(n), provided, required, owner, depth + 1)
+
+
+def collect(side_filter: str | None = None):
+    provided, required = {}, []
+    for e in load_lock():
+        if side_filter == "server" and e["side"] == "client":
+            continue
+        p = jar_path(e)
+        if not p.exists():
+            sys.exit(f"jar manquant, lancer fetch : {e['id']}")
+        scan_jar(p.read_bytes(), provided, required, e["id"])
+    return provided, required
+
+
+def cmd_deps(args) -> int:
+    bad = 0
+    for side in ("client", "server"):
+        provided, required = collect("server" if side == "server" else None)
+        missing = sorted({(o, d) for o, d, s in required
+                          if d not in provided and d not in BUILTIN
+                          and not (side == "server" and s == "CLIENT")})
+        print(f"[{side}] {len(provided)} modIds fournis, {len(missing)} dépendances manquantes")
+        for o, d in missing:
+            print(f"  {o} exige {d}")
+        bad += len(missing)
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------- server
+
+def copy_tree(src: Path, dst: Path):
+    if src.exists():
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+
+
+def cmd_server(args) -> int:
+    pack = load_pack()
+    nf = pack["versions"]["neoforge"]
+    srv = RUN / "server"
+    if args.clean and srv.exists():
+        shutil.rmtree(srv)
+    srv.mkdir(parents=True, exist_ok=True)
+    marker = srv / f".neoforge-{nf}"
+    if not marker.exists():
+        inst = CACHE / f"neoforge-{nf}-installer.jar"
+        if not inst.exists():
+            CACHE.mkdir(parents=True, exist_ok=True)
+            http_download(f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{nf}/neoforge-{nf}-installer.jar", inst)
+        r = subprocess.run([java_bin(), "-jar", str(inst), "--install-server", str(srv)],
+                           cwd=srv, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(r.stdout[-3000:], r.stderr[-3000:])
+            return 1
+        marker.write_text("ok")
+    mods_dir = srv / "mods"
+    if mods_dir.exists():
+        shutil.rmtree(mods_dir)
+    mods_dir.mkdir()
+    n = 0
+    for e in load_lock():
+        if e["side"] == "client":
+            continue
+        shutil.copy2(jar_path(e), mods_dir / e["filename"])
+        n += 1
+    for extra in sorted((ROOT / "companion-mod" / "build" / "libs").glob("gscore-*.jar")):
+        if not extra.name.endswith(("-sources.jar", "-javadoc.jar")):
+            shutil.copy2(extra, mods_dir / extra.name)
+            n += 1
+    for d in ("kubejs", "defaultconfigs"):
+        if (srv / d).exists():
+            shutil.rmtree(srv / d)
+    for d in ("config", "kubejs", "defaultconfigs"):
+        copy_tree(PACK / "overrides" / d, srv / d)
+    copy_tree(PACK / "server-overrides", srv)
+    (srv / "eula.txt").write_text("eula=true\n")
+    print(f"serveur prêt dans {srv} ({n} mods)")
+    return 0
+
+
+def java_bin() -> str:
+    cand = os.environ.get("GS_JAVA") or r"C:\Program Files\Java\jdk-21\bin\java.exe"
+    return cand if Path(cand).exists() else "java"
+
+
+ERR_PATTERNS = [
+    re.compile(r"\[(?:main|Server thread|Worker-[^\]]*)/(?:ERROR|FATAL)\]"),
+]
+IGNORED = [
+    re.compile(p) for p in (
+        r"Failed to load properties for",  # bruit connu
+    )
+]
+
+
+def cmd_boot(args) -> int:
+    pack = load_pack()
+    nf = pack["versions"]["neoforge"]
+    srv = RUN / "server"
+    if args.fresh:
+        for d in ("world", "logs", "local", "crash-reports"):
+            shutil.rmtree(srv / d, ignore_errors=True)
+    argsfile = srv / "libraries" / "net" / "neoforged" / "neoforge" / nf / ("win_args.txt" if os.name == "nt" else "unix_args.txt")
+    cmd = [java_bin(), f"-Xmx{args.mem}", f"-Xms{args.mem}", f"@{argsfile}", "nogui"]
+    t0 = time.time()
+    p = subprocess.Popen(cmd, cwd=srv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    done = None
+    saved = False
+    tail = []
+    commands = [c.strip() for c in (args.cmd or []) if c.strip()]
+    for line in p.stdout:
+        tail.append(line)
+        tail = tail[-400:]
+        if args.verbose:
+            sys.stdout.write(line)
+        if done is None and re.search(r"Done \([0-9.]+s\)! For help", line):
+            done = time.time() - t0
+            for c in commands:
+                p.stdin.write(c + "\n")
+                p.stdin.flush()
+                time.sleep(2)
+            p.stdin.write("stop\n")
+            p.stdin.flush()
+            # Some mods leave non-daemon threads behind: kill if the JVM does not exit.
+            threading.Timer(120, lambda: p.poll() is None and p.kill()).start()
+        if "All dimensions are saved" in line:
+            saved = True
+        if time.time() - t0 > args.timeout:
+            p.kill()
+            break
+    p.wait()
+    log = (srv / "logs" / "latest.log")
+    text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else "".join(tail)
+    errs = [l for l in text.splitlines() if any(r.search(l) for r in ERR_PATTERNS) and not any(i.search(l) for i in IGNORED)]
+    kjs = {}
+    for name in ("startup.log", "server.log"):
+        f = srv / "logs" / "kubejs" / name
+        if f.exists():
+            kjs[name] = [l for l in f.read_text(encoding="utf-8", errors="replace").splitlines() if re.search(r"\bERROR\b|\] ERR ", l)]
+    report = {
+        "started": done is not None, "startup_seconds": round(done, 1) if done else None,
+        "exit_code": p.returncode, "saved_on_stop": saved, "log_errors": len(errs),
+        "kubejs_errors": {k: len(v) for k, v in kjs.items()},
+    }
+    BUILD.mkdir(exist_ok=True)
+    (BUILD / "boot-report.json").write_text(json.dumps({**report, "errors": errs[:200], "kubejs": kjs}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False))
+    for l in errs[: args.show]:
+        print("  LOG", l[:300])
+    for k, v in kjs.items():
+        for l in v[: args.show]:
+            print(f"  KJS {k}", l[:300])
+    crash = sorted((srv / "crash-reports").glob("*.txt")) if (srv / "crash-reports").exists() else []
+    if crash:
+        print("  CRASH", crash[-1])
+    ok = done is not None and not any(kjs.values()) and not crash
+    if args.strict:
+        ok = ok and not errs
+    return 0 if ok else 1
+
+
+# ---------------------------------------------------------------- export
+
+def cmd_export(args) -> int:
+    pack = load_pack()
+    name, ver = pack["name"], pack["version"]
+    BUILD.mkdir(exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "-", name)
+    manifest = {
+        "minecraft": {"version": MC_VERSION, "modLoaders": [{"id": f"neoforge-{pack['versions']['neoforge']}", "primary": True}],
+                      "recommendedRam": pack.get("recommended_ram", 8192)},
+        "manifestType": "minecraftModpack", "manifestVersion": 1,
+        "name": name, "version": ver, "author": pack.get("author", ""),
+        "files": [{"projectID": e["projectID"], "fileID": e["fileID"], "required": True} for e in load_lock() if e.get("projectID")],
+        "overrides": "overrides",
+    }
+    out = BUILD / f"{safe}-{ver}.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False))
+        z.writestr("modlist.html", modlist_html())
+        base = PACK / "overrides"
+        for p in sorted(base.rglob("*")):
+            if p.is_file():
+                z.write(p, "overrides/" + p.relative_to(base).as_posix())
+        for e in load_lock():
+            if not e.get("projectID"):
+                z.write(jar_path(e), "overrides/mods/" + e["filename"])
+        for extra in sorted((ROOT / "companion-mod" / "build" / "libs").glob("gscore-*.jar")):
+            if not extra.name.endswith(("-sources.jar", "-javadoc.jar")):
+                z.write(extra, "overrides/mods/" + extra.name)
+    print("client :", out)
+    srv = BUILD / f"{safe}-{ver}-server.zip"
+    with zipfile.ZipFile(srv, "w", zipfile.ZIP_DEFLATED) as z:
+        for e in load_lock():
+            if e["side"] != "client":
+                z.write(jar_path(e), "mods/" + e["filename"])
+        for extra in sorted((ROOT / "companion-mod" / "build" / "libs").glob("gscore-*.jar")):
+            if not extra.name.endswith(("-sources.jar", "-javadoc.jar")):
+                z.write(extra, "mods/" + extra.name)
+        for d in ("config", "kubejs", "defaultconfigs"):
+            base = PACK / "overrides" / d
+            for p in sorted(base.rglob("*")) if base.exists() else []:
+                if p.is_file():
+                    z.write(p, d + "/" + p.relative_to(base).as_posix())
+        base = PACK / "server-overrides"
+        for p in sorted(base.rglob("*")):
+            if p.is_file():
+                z.write(p, p.relative_to(base).as_posix())
+    print("serveur :", srv)
+    return 0
+
+
+def mod_url(e: dict) -> str:
+    if e.get("mr"):
+        return f"https://modrinth.com/mod/{e['mr']}"
+    return f"https://www.curseforge.com/minecraft/mc-mods/{e['cf']}"
+
+
+def modlist_html() -> str:
+    rows = "".join(f'<li><a href="{mod_url(e)}">{e["title"]}</a></li>' for e in load_lock())
+    return f"<ul>{rows}</ul>"
+
+
+def cmd_list(args) -> int:
+    lock = load_lock()
+    by = {}
+    for e in lock:
+        by.setdefault(e.get("branch") or "autre", []).append(e)
+    lines = ["# Liste des mods", "", f"Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. {len(lock)} mods, Minecraft {MC_VERSION}, {LOADER}.", ""]
+    for b in sorted(by):
+        lines += [f"## {b}", "", "| Mod | Fichier | Côté | Rôle dans le pack |", "|---|---|---|---|"]
+        for e in by[b]:
+            lines.append(f"| [{e['title']}]({mod_url(e)}) | `{e['filename']}` | {e['side']} | {e['why']} |")
+        lines.append("")
+    (ROOT / "docs" / "liste-des-mods.md").write_text("\n".join(lines), encoding="utf-8")
+    print("docs/liste-des-mods.md écrit")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    s = sp.add_parser("resolve"); s.add_argument("--update", action="store_true", help="re-résoudre tout au lieu de garder le lock"); s.set_defaults(f=cmd_resolve)
+    s = sp.add_parser("fetch"); s.set_defaults(f=cmd_fetch)
+    s = sp.add_parser("deps"); s.set_defaults(f=cmd_deps)
+    s = sp.add_parser("server"); s.add_argument("--clean", action="store_true"); s.set_defaults(f=cmd_server)
+    s = sp.add_parser("boot")
+    s.add_argument("--mem", default="6G"); s.add_argument("--timeout", type=int, default=900)
+    s.add_argument("--fresh", action="store_true", help="supprime le monde avant de démarrer")
+    s.add_argument("--strict", action="store_true", help="échoue aussi sur les lignes ERROR du log")
+    s.add_argument("--cmd", action="append", help="commande console à lancer une fois démarré")
+    s.add_argument("--show", type=int, default=40); s.add_argument("-v", "--verbose", action="store_true")
+    s.set_defaults(f=cmd_boot)
+    s = sp.add_parser("export"); s.set_defaults(f=cmd_export)
+    s = sp.add_parser("list"); s.set_defaults(f=cmd_list)
+    a = ap.parse_args()
+    return a.f(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

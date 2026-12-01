@@ -1,0 +1,101 @@
+id: prologue
+group: genese
+icon: minecraft:crafting_table
+order: 0
+title:
+  fr: "Prologue : Réveil"
+  en: "Prologue: Awakening"
+subtitle:
+  fr: "Ysora, premières heures"
+  en: "Ysora, first hours"
+quests:
+  - id: reveil
+    title:
+      fr: "Réveil"
+      en: "Awakening"
+    subtitle:
+      fr: "Module de secours actif"
+      en: "Backup module active"
+    description:
+      fr:
+        - "Ici VESTA. Cryogénie interrompue, coque de la Méridienne brisée. Vous êtes en vie."
+        - ""
+        - "Mes systèmes tournent au minimum. Je vous guiderai du mieux possible."
+      en:
+        - "This is VESTA. Cryosleep interrupted, Meridian hull breached. You are alive."
+        - ""
+        - "My systems are running at minimum. I will guide you as best I can."
+    icon: minecraft:clock
+    shape: hexagon
+    size: 2
+    tasks:
+      - type: checkmark
+    rewards:
+      - type: xp
+        amount: 10
+  - id: regolithe
+    dependencies: [reveil]
+    title:
+      fr: "Poussière grise"
+      en: "Grey dust"
+    description:
+      fr:
+        - "Le sol d'Ysora est du &7régolithe&r. Ramassez-en, il servira de base à tout."
+      en:
+        - "Ysora's ground is &7regolith&r. Pick some up, everything will start from it."
+    tasks:
+      - type: item
+        item: gscore:regolith
+        count: 8
+    rewards:
+      - type: item
+        item: minecraft:stick
+        count: 4
+  - id: marteau
+    dependencies: [regolithe]
+    title:
+      fr: "Premier outil"
+      en: "First tool"
+    description:
+      fr:
+        - "Un &6marteau en bois&r brise les blocs en fragments plus fins. Fabriquez-en un."
+      en:
+        - "A &6wooden hammer&r breaks blocks into finer fragments. Craft one."
+    tasks:
+      - type: item
+        item: exdeorum:wooden_hammer
+    rewards:
+      - type: xp
+        amount: 20
+  - id: tamis
+    dependencies: [marteau]
+    title:
+      fr: "Tamiser le sol"
+      en: "Sifting the ground"
+    description:
+      fr:
+        - "Un &6tamis en chêne&r extrait des ressources du régolithe broyé. Fabriquez-le."
+      en:
+        - "An &6oak sieve&r extracts resources from crushed regolith. Craft it."
+    tasks:
+      - type: item
+        item: exdeorum:oak_sieve
+    rewards:
+      - type: xp
+        amount: 20
+  - id: etabli
+    dependencies: [regolithe]
+    title:
+      fr: "Établi"
+      en: "Crafting table"
+    description:
+      fr:
+        - "Un &6établi&r ouvre les recettes avancées. Posez-le près de la Méridienne."
+      en:
+        - "A &6crafting table&r unlocks advanced recipes. Place it near the Meridian."
+    tasks:
+      - type: item
+        item: minecraft:crafting_table
+    rewards:
+      - type: xp
+        amount: 10

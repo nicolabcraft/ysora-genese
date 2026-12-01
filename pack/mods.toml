@@ -1,0 +1,737 @@
+# Liste source des mods de Galactic Science : Genèse.
+#
+# Une entrée par mod : id interne, slug CurseForge (cf), côté (both, client, server),
+# branche du pack et rôle. `python tools/packtool.py resolve` choisit le fichier
+# NeoForge 1.21.1 (la version de StoneBlock 4 si le mod y figure, sinon la dernière
+# release) et l'écrit dans mods.lock.json. `file = <id>` force un fichier précis.
+#
+# Règle d'entrée : chaque mod doit avoir un rôle dans la progression ou la stabilité.
+# Les bibliothèques arrivent par `deps` et sont ajoutées dans la section socle.
+
+# ------------------------------------------------------------------ socle
+[[mod]]
+id = "kubejs"
+cf = "kubejs"
+branch = "socle"
+why = "Scripts du pack : recettes, objets, étapes, intégrations"
+
+[[mod]]
+id = "rhino"
+cf = "rhino"
+branch = "socle"
+why = "Moteur JavaScript de KubeJS"
+
+[[mod]]
+id = "architectury"
+cf = "architectury-api"
+branch = "socle"
+why = "Bibliothèque requise par KubeJS et FTB"
+
+[[mod]]
+id = "lootjs"
+cf = "lootjs"
+branch = "socle"
+why = "Tables de butin des boss, structures et épaves"
+
+[[mod]]
+id = "morejs"
+cf = "morejs"
+branch = "socle"
+why = "Événements KubeJS supplémentaires (échanges, enchantements, structures)"
+
+[[mod]]
+id = "kubejs-mekanism"
+cf = "kubejs-mekanism"
+branch = "socle"
+why = "Recettes Mekanism en KubeJS"
+
+[[mod]]
+id = "kubejs-powah"
+cf = "kubejs-powah"
+branch = "socle"
+why = "Recettes Powah en KubeJS"
+
+[[mod]]
+id = "almostunified"
+cf = "almostunified"
+branch = "socle"
+why = "Un seul lingot ou minerai par matériau entre les mods"
+
+[[mod]]
+id = "lychee"
+cf = "lychee"
+branch = "socle"
+why = "Recettes dans le monde (lâcher, frapper, cliquer) pour le début de partie"
+
+[[mod]]
+id = "custom-machinery"
+cf = "custom-machinery"
+branch = "socle"
+why = "Machines propres au pack en attendant leur version Java"
+
+[[mod]]
+id = "custom-machinery-mekanism"
+cf = "custom-machinery-mekanism"
+branch = "socle"
+why = "Gaz et chaleur Mekanism dans les machines du pack"
+
+[[mod]]
+id = "custom-machinery-create"
+cf = "custom-machinery-create"
+branch = "socle"
+why = "Rotation Create dans les machines du pack"
+
+[[mod]]
+id = "ftb-library"
+cf = "ftb-library-forge"
+branch = "socle"
+why = "Base des mods FTB"
+
+[[mod]]
+id = "ftb-teams"
+cf = "ftb-teams-forge"
+branch = "socle"
+why = "Équipes : progression partagée en multijoueur"
+
+[[mod]]
+id = "ftb-quests"
+cf = "ftb-quests-forge"
+branch = "socle"
+why = "Livre de quêtes de VESTA, cœur de la progression"
+
+[[mod]]
+id = "ftb-xmod-compat"
+cf = "ftb-xmod-compat"
+branch = "socle"
+why = "Liens FTB Quests avec KubeJS et les autres mods"
+
+[[mod]]
+id = "ftb-chunks"
+cf = "ftb-chunks-forge"
+branch = "multijoueur"
+why = "Carte, protection et chargement de zones"
+
+[[mod]]
+id = "ftb-ultimine"
+cf = "ftb-ultimine-forge"
+branch = "confort"
+why = "Minage en veine, utile sur le régolithe"
+
+[[mod]]
+id = "ftb-essentials"
+cf = "ftb-essentials"
+branch = "multijoueur"
+why = "Commandes serveur de base (home, tpa, warp)"
+
+[[mod]]
+id = "ftb-backups"
+cf = "ftb-backups-3"
+side = "server"
+branch = "multijoueur"
+why = "Sauvegardes automatiques du serveur"
+
+[[mod]]
+id = "patchouli"
+cf = "patchouli"
+branch = "socle"
+why = "Journal de bord de VESTA et guides des mods"
+
+[[mod]]
+id = "curios"
+cf = "curios"
+branch = "socle"
+why = "Emplacements d'accessoires (artefacts, combinaisons)"
+
+[[mod]]
+id = "geckolib"
+cf = "geckolib"
+branch = "socle"
+why = "Modèles animés, requis aussi par le mod compagnon"
+
+# ------------------------------------------------------------------ performance
+[[mod]]
+id = "modernfix"
+cf = "modernfix"
+branch = "performance"
+why = "Démarrage et mémoire"
+
+[[mod]]
+id = "ferritecore"
+cf = "ferritecore"
+branch = "performance"
+why = "Mémoire"
+
+[[mod]]
+id = "alltheleaks"
+cf = "alltheleaks"
+branch = "performance"
+why = "Corrige des fuites mémoire connues"
+
+[[mod]]
+id = "spark"
+cf = "spark"
+branch = "performance"
+why = "Profilage serveur et client"
+
+[[mod]]
+id = "sodium"
+cf = "sodium"
+side = "client"
+branch = "performance"
+why = "Rendu"
+
+[[mod]]
+id = "immediatelyfast"
+cf = "immediatelyfast"
+side = "client"
+branch = "performance"
+why = "Rendu de l'interface et des entités"
+
+[[mod]]
+id = "entityculling"
+cf = "entityculling"
+side = "client"
+branch = "performance"
+why = "Ne dessine pas les entités cachées"
+
+# ------------------------------------------------------------------ interface et confort
+[[mod]]
+id = "jei"
+cf = "jei"
+branch = "confort"
+why = "Recettes et usages"
+
+[[mod]]
+id = "jade"
+cf = "jade"
+branch = "confort"
+why = "Infobulle du bloc visé"
+
+[[mod]]
+id = "appleskin"
+cf = "appleskin"
+branch = "confort"
+why = "Nourriture et saturation"
+
+[[mod]]
+id = "mouse-tweaks"
+cf = "mouse-tweaks"
+side = "client"
+branch = "confort"
+why = "Manipulation d'inventaire"
+
+[[mod]]
+id = "controlling"
+cf = "controlling"
+side = "client"
+branch = "confort"
+why = "Recherche dans les touches"
+
+[[mod]]
+id = "crafting-tweaks"
+cf = "crafting-tweaks"
+branch = "confort"
+why = "Rotation et équilibrage de la grille"
+
+[[mod]]
+id = "inventory-sorter"
+cf = "inventory-sorter"
+branch = "confort"
+why = "Tri d'inventaire"
+
+[[mod]]
+id = "trashslot"
+cf = "trashslot"
+branch = "confort"
+why = "Case poubelle"
+
+[[mod]]
+id = "advancement-plaques"
+cf = "advancement-plaques"
+side = "client"
+branch = "confort"
+why = "Notifications de progrès lisibles"
+
+[[mod]]
+id = "better-advancements"
+cf = "better-advancements"
+side = "client"
+branch = "confort"
+why = "Écran de progrès lisible"
+
+[[mod]]
+id = "waystones"
+cf = "waystones"
+branch = "exploration"
+why = "Balises de voyage, débloquées à l'Éveil"
+
+[[mod]]
+id = "sophisticated-backpacks"
+cf = "sophisticated-backpacks"
+branch = "stockage"
+why = "Sacs à paliers"
+
+[[mod]]
+id = "sophisticated-storage"
+cf = "sophisticated-storage"
+branch = "stockage"
+why = "Coffres et tonneaux à paliers"
+
+[[mod]]
+id = "functional-storage"
+cf = "functional-storage"
+branch = "stockage"
+why = "Tiroirs pour les usines"
+
+[[mod]]
+id = "building-gadgets"
+cf = "building-gadgets"
+branch = "construction"
+why = "Construction de grandes structures"
+
+[[mod]]
+id = "construction-sticks"
+cf = "construction-sticks"
+branch = "construction"
+why = "Baguettes de construction"
+
+[[mod]]
+id = "framedblocks"
+cf = "framedblocks"
+branch = "construction"
+why = "Formes de blocs décoratives"
+
+[[mod]]
+id = "chipped"
+cf = "chipped"
+branch = "construction"
+why = "Variantes décoratives"
+
+[[mod]]
+id = "supplementaries"
+cf = "supplementaries"
+branch = "construction"
+why = "Décoration et petits mécanismes"
+
+# ------------------------------------------------------------------ régolithe et début
+[[mod]]
+id = "ex-deorum"
+cf = "ex-deorum"
+branch = "survie"
+why = "Tamis, creusets, marteaux : survie sur le régolithe (héritage d'Ex Nihilo)"
+
+# ------------------------------------------------------------------ technologie
+[[mod]]
+id = "create"
+cf = "create"
+branch = "technologie"
+why = "Ère mécanique : premières usines avant l'électricité"
+
+[[mod]]
+id = "createaddition"
+cf = "createaddition"
+branch = "technologie"
+why = "Pont entre rotation Create et énergie FE"
+
+[[mod]]
+id = "immersive-engineering"
+cf = "immersive-engineering"
+branch = "technologie"
+why = "Ère industrielle : multiblocs, haut-fourneau, raffinage"
+
+[[mod]]
+id = "mekanism"
+cf = "mekanism"
+branch = "technologie"
+why = "Traitement des minerais, chimie, multiblocs avancés"
+
+[[mod]]
+id = "mekanism-generators"
+cf = "mekanism-generators"
+branch = "technologie"
+why = "Fission et fusion"
+
+[[mod]]
+id = "pneumaticcraft"
+cf = "pneumaticcraft-repressurized"
+branch = "technologie"
+why = "Air comprimé, pétrole, drones, circuits imprimés"
+
+[[mod]]
+id = "industrial-foregoing"
+cf = "industrial-foregoing"
+branch = "technologie"
+why = "Agriculture et ressources automatisées, laser de forage"
+
+[[mod]]
+id = "titanium"
+cf = "titanium"
+branch = "socle"
+why = "Bibliothèque d'Industrial Foregoing"
+
+[[mod]]
+id = "nuclearcraft"
+cf = "nuclearcraft-neoteric"
+branch = "technologie"
+why = "Physique nucléaire avancée (héritage du pack 1.7.10)"
+
+[[mod]]
+id = "alchemistry"
+cf = "alchemistry"
+branch = "technologie"
+why = "Chimie élémentaire (héritier de Minechem du pack d'origine)"
+
+[[mod]]
+id = "powah"
+cf = "powah-rearchitected"
+branch = "technologie"
+why = "Énergie à paliers de milieu de partie"
+
+[[mod]]
+id = "draconic-evolution"
+cf = "draconic-evolution"
+branch = "technologie"
+why = "Fin de partie : réacteur, noyaux d'énergie"
+
+[[mod]]
+id = "brandons-core"
+cf = "brandons-core"
+branch = "socle"
+why = "Bibliothèque de Draconic Evolution"
+
+[[mod]]
+id = "codechicken-lib"
+cf = "codechicken-lib-1-8"
+branch = "socle"
+why = "Bibliothèque de Draconic Evolution"
+
+[[mod]]
+id = "oritech"
+cf = "oritech"
+branch = "technologie"
+why = "Machines extensibles par modules, esthétique science-fiction"
+
+[[mod]]
+id = "mffs"
+cf = "mffs"
+branch = "technologie"
+why = "Champs de force : protéger la base des tempêtes"
+
+[[mod]]
+id = "ae2"
+cf = "applied-energistics-2"
+branch = "stockage"
+why = "Stockage numérique et autocraft, après la Magnétosphère"
+
+[[mod]]
+id = "ae2wtlib"
+cf = "applied-energistics-2-wireless-terminals"
+branch = "stockage"
+why = "Terminaux sans fil"
+
+[[mod]]
+id = "advancedae"
+cf = "advancedae"
+branch = "stockage"
+why = "Processeurs quantiques pour l'autocraft de fin de partie"
+
+[[mod]]
+id = "mega-cells"
+cf = "mega-cells"
+branch = "stockage"
+why = "Cellules de grande capacité"
+
+[[mod]]
+id = "applied-mekanistics"
+cf = "applied-mekanistics"
+branch = "stockage"
+why = "Gaz Mekanism dans AE2"
+
+[[mod]]
+id = "extendedae"
+cf = "ex-pattern-provider"
+branch = "stockage"
+why = "Fournisseurs de motifs étendus"
+
+[[mod]]
+id = "flux-networks"
+cf = "flux-networks"
+branch = "logistique"
+why = "Énergie sans fil de fin de partie"
+
+[[mod]]
+id = "laserio"
+cf = "laserio"
+branch = "logistique"
+why = "Logistique d'objets et fluides"
+
+[[mod]]
+id = "pipez"
+cf = "pipez"
+branch = "logistique"
+why = "Tuyaux simples de début de partie"
+
+# ------------------------------------------------------------------ espace
+[[mod]]
+id = "ad-astra"
+cf = "ad-astra"
+branch = "espace"
+why = "Oxygène, combinaisons, fusées et planètes du système d'Ysora"
+
+# ------------------------------------------------------------------ magie (Résonance)
+[[mod]]
+id = "ars-nouveau"
+cf = "ars-nouveau"
+branch = "magie"
+why = "Résonance : sorts, rituels, source"
+
+[[mod]]
+id = "ars-elemental"
+cf = "ars-elemental"
+branch = "magie"
+why = "Écoles élémentaires d'Ars Nouveau"
+
+[[mod]]
+id = "ars-creo"
+cf = "ars-creo"
+branch = "magie"
+why = "Pont magie et rotation Create"
+
+[[mod]]
+id = "occultism"
+cf = "occultism"
+branch = "magie"
+why = "Invocations, esprits travailleurs, rituels"
+
+[[mod]]
+id = "irons-spells"
+cf = "irons-spells-n-spellbooks"
+branch = "magie"
+why = "Magie de combat, livres de sorts, boss mages"
+
+[[mod]]
+id = "malum"
+cf = "malum"
+branch = "magie"
+why = "Magie des âmes, artefacts"
+
+[[mod]]
+id = "artifacts"
+cf = "artifacts"
+branch = "combat"
+why = "Artefacts trouvés en exploration"
+
+[[mod]]
+id = "relics"
+cf = "relics-mod"
+branch = "combat"
+why = "Reliques à niveaux, récompenses de boss"
+
+# ------------------------------------------------------------------ agriculture
+[[mod]]
+id = "farmers-delight"
+cf = "farmers-delight"
+branch = "agriculture"
+why = "Cuisine, cultures sous serre"
+
+[[mod]]
+id = "mystical-agriculture"
+cf = "mystical-agriculture"
+branch = "agriculture"
+why = "Ressources renouvelables, paliers verrouillés par la progression"
+
+[[mod]]
+id = "hostile-neural-networks"
+cf = "hostile-neural-networks"
+branch = "agriculture"
+why = "Butin de créatures par simulation, fin de milieu de partie"
+
+# ------------------------------------------------------------------ exploration et combat
+[[mod]]
+id = "twilight-forest"
+cf = "the-twilight-forest"
+branch = "exploration"
+why = "Planète-dimension Sylve, ouverte par une Porte des Architectes"
+
+[[mod]]
+id = "cataclysm"
+cf = "lendercataclysm"
+branch = "combat"
+why = "Boss à mécaniques multiples"
+
+[[mod]]
+id = "apotheosis"
+cf = "apotheosis"
+branch = "combat"
+why = "Équipement à raretés, gemmes, enchantement avancé"
+
+[[mod]]
+id = "gateways-to-eternity"
+cf = "gateways-to-eternity"
+branch = "combat"
+why = "Vagues d'ennemis : assauts des Dériveurs"
+
+[[mod]]
+id = "lootr"
+cf = "lootr"
+branch = "exploration"
+why = "Butin par joueur dans les structures"
+
+# ------------------------------------------------------------------ bibliothèques (ajoutées par `deps`)
+[[mod]]
+id = "resourceful-lib"
+cf = "resourceful-lib"
+branch = "socle"
+why = "Bibliothèque requise par Ad Astra, Chipped"
+
+[[mod]]
+id = "resourceful-config"
+cf = "resourceful-config"
+branch = "socle"
+why = "Bibliothèque requise par Ad Astra"
+
+[[mod]]
+id = "guideme"
+cf = "guideme"
+branch = "socle"
+why = "Bibliothèque requise par AE2, Powah, ExtendedAE"
+
+[[mod]]
+id = "alchemylib"
+cf = "alchemylib"
+branch = "socle"
+why = "Bibliothèque requise par Alchemistry"
+
+[[mod]]
+id = "chemlib"
+cf = "chemlib"
+branch = "socle"
+why = "Bibliothèque requise par Alchemistry"
+
+[[mod]]
+id = "apothic-attributes"
+cf = "apothic-attributes"
+branch = "socle"
+why = "Bibliothèque requise par Apotheosis, Gateways"
+
+[[mod]]
+id = "placebo"
+cf = "placebo"
+branch = "socle"
+why = "Bibliothèque requise par Apotheosis, Gateways, Hostile Neural Networks"
+
+[[mod]]
+id = "lionfish-api"
+cf = "lionfish-api"
+branch = "socle"
+why = "Bibliothèque requise par Cataclysm"
+
+[[mod]]
+id = "glodium"
+cf = "glodium"
+branch = "socle"
+why = "Bibliothèque requise par ExtendedAE"
+
+[[mod]]
+id = "irons-lib"
+cf = "irons-lib"
+branch = "socle"
+why = "Bibliothèque requise par Iron's Spells"
+
+[[mod]]
+id = "playeranimator"
+cf = "playeranimator"
+branch = "socle"
+why = "Bibliothèque requise par Iron's Spells"
+
+[[mod]]
+id = "kiwi"
+cf = "kiwi"
+branch = "socle"
+why = "Bibliothèque requise par Lychee"
+
+[[mod]]
+id = "lodestone"
+cf = "lodestone"
+branch = "socle"
+why = "Bibliothèque requise par Malum"
+
+[[mod]]
+id = "cucumber"
+cf = "cucumber"
+branch = "socle"
+why = "Bibliothèque requise par Mystical Agriculture"
+
+[[mod]]
+id = "nuclear-radiation"
+cf = "nuclear-radiation"
+branch = "socle"
+why = "Bibliothèque requise par NuclearCraft"
+
+[[mod]]
+id = "modonomicon"
+cf = "modonomicon"
+branch = "socle"
+why = "Bibliothèque requise par Occultism"
+
+[[mod]]
+id = "smartbrainlib"
+cf = "smartbrainlib"
+branch = "socle"
+why = "Bibliothèque requise par Occultism"
+
+[[mod]]
+id = "cloth-config"
+cf = "cloth-config"
+branch = "socle"
+why = "Bibliothèque requise par Powah"
+
+[[mod]]
+id = "octolib"
+cf = "shatterbyte-lib"
+branch = "socle"
+why = "Bibliothèque requise par Relics"
+
+[[mod]]
+id = "sophisticated-core"
+cf = "sophisticated-core"
+branch = "socle"
+why = "Bibliothèque requise par Sophisticated Backpacks et Storage"
+
+[[mod]]
+id = "moonlight"
+cf = "selene"
+branch = "socle"
+why = "Bibliothèque requise par Supplementaries"
+
+[[mod]]
+id = "balm"
+cf = "balm"
+branch = "socle"
+why = "Bibliothèque requise par Waystones, Crafting Tweaks, TrashSlot"
+
+[[mod]]
+id = "athena"
+cf = "athena"
+branch = "socle"
+why = "Bibliothèque requise par Chipped (textures connectées)"
+
+[[mod]]
+id = "iceberg"
+cf = "iceberg"
+branch = "socle"
+why = "Bibliothèque requise par Bibliothèque client"
+
+[[mod]]
+id = "searchables"
+cf = "searchables"
+branch = "socle"
+why = "Bibliothèque requise par Bibliothèque de recherche"
+
+[[mod]]
+id = "common-storage-lib"
+mr = "common-storage-lib"
+allow_beta = true # seule version publiée (alpha), exigée par Ad Astra 1.16.26
+redistribute = true # licence MIT, absent de CurseForge pour NeoForge 1.21.1
+branch = "socle"
+why = "Bibliothèque requise par Ad Astra"
