@@ -1,0 +1,365 @@
+id: magnetosphere
+group: histoire
+icon: galactic:magnetic_coil
+order: 5
+title: {fr: "Ère 4 : Magnétosphère", en: "Era 4: Magnetosphere"}
+subtitle: {fr: "Arrêter les tempêtes solaires", en: "Stopping the solar storms"}
+quests:
+  - id: tempetes
+    dependencies: [biosphere:palier3]
+    title: {fr: "Le ciel qui brûle", en: "The burning sky"}
+    subtitle: {fr: "Palier 4", en: "Stage 4"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 6
+    description:
+      fr:
+        - "Les herbes poussent, les bêtes reviennent, et tout cela grille par vagues. Les &etempêtes solaires&r d'Ysora ne se sont pas calmées : sans champ magnétique, elles rôtissent l'électronique et fatiguent le Cœur."
+        - ""
+        - "Pour son quatrième palier, la &eMagnétosphère&r, le &eCœur de Genèse&r réclame :"
+        - ""
+        - "&e8&r bobines magnétiques, &e8&r processeurs ioniques, &e8&r alliages de Résonance et &e16&r circuits de contrôle avancés, avec &e10 000 000 FE&r de courant."
+        - ""
+        - "L'électronique fine d'&eAE2&r, les électroaimants de &eNuclearCraft&r, la Résonance de &eMalum&r et d'&eIron's Spells&r. Lisez, puis cochez."
+      en:
+        - "Grass grows, animals return, and all of it gets scorched in waves. Ysora's &esolar storms&r have not calmed: without a magnetic field, they roast electronics and tire the Core."
+        - ""
+        - "For its fourth stage, &eMagnetosphere&r, the &eGenesis Core&r demands:"
+        - ""
+        - "&e8&r magnetic coils, &e8&r ionic processors, &e8&r resonance alloys and &e16&r advanced control circuits, plus &e10,000,000 FE&r of power."
+        - ""
+        - "&eAE2&r's fine electronics, &eNuclearCraft&r's electromagnets, the Resonance of &eMalum&r and &eIron's Spells&r. Read, then check it off."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 2}
+
+  - id: meteorite
+    dependencies: [tempetes]
+    title: {fr: "Pierre tombée du ciel", en: "Stone from the sky"}
+    icon: ae2:sky_stone_block
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "&eAE2&r commence par une pierre que le ciel a jetée sur Ysora : la &epierre céleste&r. Elle se trouve dans les cratères de météorite, sombre et très dure."
+        - ""
+        - "Il vous faut une &epioche en diamant&r ou mieux pour la casser. Rapportez un bloc : c'est la base de l'inscripteur."
+      en:
+        - "&eAE2&r starts with a stone the sky threw at Ysora: &esky stone&r. It lies in meteorite craters, dark and very hard."
+        - ""
+        - "You need a &ediamond pickaxe&r or better to break it. Bring back one block: it is the base of the inscriber."
+    tasks:
+      - {type: item, item: ae2:sky_stone_block}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: quartz
+    dependencies: [meteorite]
+    title: {fr: "Quartz certus", en: "Certus quartz"}
+    icon: ae2:certus_quartz_crystal
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Le &equartz certus&r est le cristal de tout réseau ME. Il se tire de son minerai ou pousse dans l'eau, près d'un &equartz chargé&r."
+        - ""
+        - "Seize cristaux. C'est une provision, pas une corvée : vous en reverrez dans chaque recette de l'ère."
+      en:
+        - "&eCertus quartz&r is the crystal behind every ME network. It comes from its ore or grows in water, next to &echarged quartz&r."
+        - ""
+        - "Sixteen crystals. It is a stockpile, not a chore: you will meet it in every recipe of this era."
+    tasks:
+      - {type: item, item: ae2:certus_quartz_crystal, count: 16}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: inscripteur
+    dependencies: [quartz]
+    title: {fr: "L'inscripteur", en: "The inscriber"}
+    icon: ae2:inscriber
+    x: 6
+    y: 0
+    description:
+      fr:
+        - "L'&einscripteur&r presse des plaques de métal entre deux matrices. Il grave en une seconde ce qu'un outil humain mettrait une vie à tracer."
+        - ""
+        - "Il demande de l'énergie. Branchez-le comme n'importe quelle machine de votre réseau."
+      en:
+        - "The &einscriber&r presses metal plates between two dies. It engraves in a second what a human tool would take a lifetime to trace."
+        - ""
+        - "It needs power. Wire it like any other machine on your network."
+    tasks:
+      - {type: item, item: ae2:inscriber}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: silicium
+    dependencies: [inscripteur]
+    title: {fr: "Silicium gravé", en: "Printed silicon"}
+    icon: ae2:printed_silicon
+    x: 8
+    y: 0
+    description:
+      fr:
+        - "Du silicium, une matrice vierge dans l'inscripteur, et le &esilicium imprimé&r sort. C'est le support de chaque processeur à venir."
+        - ""
+        - "Huit pièces. Le processeur ionique en consomme une chacun, et il en faudra davantage pour l'électronique ordinaire."
+      en:
+        - "Silicon, a blank die in the inscriber, and &eprinted silicon&r comes out. It is the backing of every processor to come."
+        - ""
+        - "Eight pieces. The ionic processor uses one each, and ordinary electronics will want more."
+    tasks:
+      - {type: item, item: ae2:printed_silicon, count: 8}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: processeur
+    dependencies: [silicium, biosphere:circuit_org]
+    title: {fr: "Processeur ionique", en: "Ionic processor"}
+    icon: galactic:ionic_processor
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Dans l'&einscripteur&r, mode pressage : un &eprocesseur de calcul imprimé&r au-dessus, un &ecircuit organique&r au milieu et du &esilicium imprimé&r en dessous."
+        - ""
+        - "Le circuit organique de l'ère passée était fait pour ça. Les Architectes mariaient déjà le vivant à l'électronique, et leurs puces tenaient au soleil."
+        - ""
+        - "Huit processeurs pour le Cœur. Mais les bobines en réclament encore huit : prévoyez seize au total."
+      en:
+        - "In the &einscriber&r, press mode: a &eprinted calculation processor&r on top, an &eorganic circuit&r in the middle and &eprinted silicon&r below."
+        - ""
+        - "The organic circuit of the last era was made for this. The Architects already married the living to electronics, and their chips held up under the sun."
+        - ""
+        - "Eight processors for the Core. But the coils want eight more: plan for sixteen in all."
+    tasks:
+      - {type: item, item: galactic:ionic_processor, count: 8}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: reseau
+    dependencies: [processeur]
+    title: {fr: "Le réseau ME", en: "The ME network"}
+    icon: ae2:controller
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Le &econtrôleur ME&r est le cerveau d'un réseau de stockage numérique. Ici, le pack change sa recette : il réclame un &eprocesseur ionique&r au lieu du processeur d'ingénierie."
+        - ""
+        - "Le stockage en réseau attendait la Magnétosphère, car sans elle chaque tempête effacerait vos cellules. Un contrôleur pose la première pierre du stockage de l'ère suivante."
+      en:
+        - "The &eME controller&r is the brain of a digital storage network. Here the pack changes its recipe: it asks for an &eionic processor&r instead of the engineering processor."
+        - ""
+        - "Network storage was waiting for the Magnetosphere, because without it every storm would wipe your cells. A controller lays the first stone of the next era's storage."
+    tasks:
+      - {type: item, item: ae2:controller}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: electroaimant
+    dependencies: [tempetes]
+    title: {fr: "Électroaimants", en: "Electromagnets"}
+    icon: nuclearcraft:basic_electromagnet
+    x: 2
+    y: 3
+    description:
+      fr:
+        - "Le champ magnétique d'une planète vient de son noyau. À notre échelle, il vient de &eNuclearCraft&r : l'&eélectroaimant basique&r, une bobine de cuivre autour d'un cœur de fer."
+        - ""
+        - "Huit pour commencer. Chaque &ebobine magnétique&r en réclame deux : huit bobines demandent donc seize électroaimants."
+      en:
+        - "A planet's magnetic field comes from its core. At our scale, it comes from &eNuclearCraft&r: the &ebasic electromagnet&r, a copper coil around an iron core."
+        - ""
+        - "Eight to start. Each &emagnetic coil&r needs two: eight coils therefore take sixteen electromagnets."
+    tasks:
+      - {type: item, item: nuclearcraft:basic_electromagnet, count: 8}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: nether
+    dependencies: [tempetes]
+    title: {fr: "Le Manteau d'Ysora", en: "Ysora's Mantle"}
+    icon: minecraft:netherrack
+    x: 2
+    y: 6
+    description:
+      fr:
+        - "Sous la croûte, la planète est liquide et rouge. Ce que vos anciens appelaient le Nether, je l'enregistre comme le &eManteau d'Ysora&r : chaleur, braise et métaux qui n'existent pas à la surface."
+        - ""
+        - "Faites un portail, et passez-le prêt. L'air y est irrespirable et les lieux y sont hostiles. Emportez de la nourriture, de l'eau, et ne creusez jamais droit sous vos pieds."
+      en:
+        - "Beneath the crust, the planet is liquid and red. What your ancestors called the Nether, I log as &eYsora's Mantle&r: heat, embers and metals that do not exist on the surface."
+        - ""
+        - "Build a portal, and go through prepared. The air is unbreathable and the places are hostile. Bring food, water, and never dig straight down."
+    tasks:
+      - {type: dimension, dimension: "minecraft:the_nether"}
+    rewards:
+      - {type: item, item: minecraft:golden_carrot, count: 8}
+      - {type: xp_levels, amount: 3}
+
+  - id: brasier
+    dependencies: [nether]
+    title: {fr: "Le brûleur", en: "The burner"}
+    icon: create:blaze_burner
+    x: 4
+    y: 5
+    description:
+      fr:
+        - "Le &ebrûleur à blaze&r de &eCreate&r abrite une flamme vivante dans une cage d'acier. Il chauffe les bacs de mélange : sans lui, l'alliage de Résonance ne fond pas."
+        - ""
+        - "Capturez un blaze dans une &ecage&r, puis nourrissez-le. Il demande peu, et il brûle longtemps."
+      en:
+        - "&eCreate&r's &eblaze burner&r houses a living flame in a steel cage. It heats mixing basins: without it, the Resonance alloy will not melt."
+        - ""
+        - "Catch a blaze in a &ecage&r, then feed it. It asks for little, and burns for a long time."
+    tasks:
+      - {type: item, item: create:blaze_burner}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: ames
+    dependencies: [nether]
+    title: {fr: "Acier d'âme", en: "Soul steel"}
+    icon: malum:soul_stained_steel_ingot
+    x: 4
+    y: 7
+    description:
+      fr:
+        - "&eMalum&r tire de la magie des âmes des créatures. Son &eacier d'âme&r est un lingot d'acier teinté, forgé de matière et d'essence, et d'un gris légèrement trop vivant."
+        - ""
+        - "Huit lingots. Suivez le livre de Malum pour son établi et sa fonderie : c'est une chaîne à part entière, et la première véritable branche de la Résonance."
+      en:
+        - "&eMalum&r draws magic from the souls of creatures. Its &esoul stained steel&r is a tinted steel ingot, forged of matter and essence, and a grey that is slightly too alive."
+        - ""
+        - "Eight ingots. Follow Malum's book for its workbench and foundry: it is a chain in its own right, and the first true branch of the Resonance."
+    tasks:
+      - {type: item, item: malum:soul_stained_steel_ingot, count: 8}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: arcane
+    dependencies: [tempetes]
+    title: {fr: "Essence arcanique", en: "Arcane essence"}
+    icon: irons_spellbooks:arcane_essence
+    x: 2
+    y: 9
+    description:
+      fr:
+        - "L'&eessence arcanique&r d'&eIron's Spells 'n Spellbooks&r est de la magie brute, solidifiée. Elle tombe des mages, des donjons et de la Résonance qui s'échappe des ruines."
+        - ""
+        - "Seize unités. L'alliage en prend deux à chaque fonte."
+      en:
+        - "&eArcane essence&r from &eIron's Spells 'n Spellbooks&r is raw magic, solidified. It drops from mages, dungeons and the Resonance leaking from the ruins."
+        - ""
+        - "Sixteen units. The alloy takes two with every melt."
+    tasks:
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 16}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: alliage
+    dependencies: [brasier, ames, arcane]
+    title: {fr: "Alliage de Résonance", en: "Resonance alloy"}
+    icon: galactic:resonance_alloy
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 7
+    description:
+      fr:
+        - "Dans un &ebac de mélange&r de Create, chauffé par un &ebrûleur&r : un &elingot d'acier d'âme&r, &edeux essences arcaniques&r, une &egemme de Source&r et un &elingot d'osmium&r."
+        - ""
+        - "Acier, magie, énergie, minerai. Ce qui en sort n'est ni de la science, ni de la sorcellerie : c'est la &eRésonance&r, solide. Elle est le seul métal capable de tenir un champ magnétique."
+        - ""
+        - "Huit lingots pour le Cœur, et huit autres pour chaque tranche de quatre bobines : prévoyez-en vingt-quatre."
+      en:
+        - "In a Create &emixing basin&r, heated by a &eburner&r: one &esoul stained steel ingot&r, &etwo arcane essences&r, one &eSource gem&r and one &eosmium ingot&r."
+        - ""
+        - "Steel, magic, energy, ore. What comes out is neither science nor sorcery: it is the &eResonance&r, solid. It is the only metal able to hold a magnetic field."
+        - ""
+        - "Eight ingots for the Core, and eight more for every four coils: plan for twenty-four."
+    tasks:
+      - {type: item, item: galactic:resonance_alloy, count: 8}
+    rewards:
+      - {type: xp, amount: 80}
+
+  - id: bobine
+    dependencies: [alliage, processeur, electroaimant]
+    title: {fr: "Bobine magnétique", en: "Magnetic coil"}
+    icon: galactic:magnetic_coil
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 5
+    description:
+      fr:
+        - "À l'établi : des &efils de cuivre&r aux quatre coins, deux &eélectroaimants&r en haut et en bas du centre, deux &ealliages de Résonance&r sur les côtés et un &eprocesseur ionique&r au milieu."
+        - ""
+        - "Une bobine, c'est un morceau de champ magnétique que vous pouvez poser. Huit bobines, disposées en anneau autour du Cœur, feront ce que le noyau d'Ysora ne fait plus."
+        - ""
+        - "Au total, pour huit : seize électroaimants, seize alliages, huit processeurs."
+      en:
+        - "At the workbench: &ecopper wires&r in the four corners, two &eelectromagnets&r at the top and bottom of the centre, two &eresonance alloys&r on the sides and an &eionic processor&r in the middle."
+        - ""
+        - "A coil is a piece of magnetic field you can put down. Eight coils, set in a ring around the Core, will do what Ysora's core no longer does."
+        - ""
+        - "In all, for eight: sixteen electromagnets, sixteen alloys, eight processors."
+    tasks:
+      - {type: item, item: galactic:magnetic_coil, count: 8}
+    rewards:
+      - {type: xp, amount: 90}
+
+  - id: circuits_av
+    dependencies: [tempetes]
+    title: {fr: "Circuits avancés", en: "Advanced circuits"}
+    icon: mekanism:advanced_control_circuit
+    x: 2
+    y: 12
+    description:
+      fr:
+        - "Le &ecircuit de contrôle avancé&r de &eMekanism&r s'obtient en infusant un circuit de base avec l'&einfusion de diamant&r dans l'infuseur métallurgique. Le Cœur en réclame seize."
+        - ""
+        - "Comme tous les circuits de Mekanism, il coûte de l'infusion plus que de la matière : une réserve de diamant broyé règle le problème."
+      en:
+        - "&eMekanism&r's &eadvanced control circuit&r is made by infusing a basic circuit with &ediamond infusion&r in the metallurgic infuser. The Core asks for sixteen."
+        - ""
+        - "Like all of Mekanism's circuits, it costs more infusion than material: a stock of crushed diamond solves the problem."
+    tasks:
+      - {type: item, item: mekanism:advanced_control_circuit, count: 16}
+    rewards:
+      - {type: xp, amount: 80}
+
+  - id: palier4
+    dependencies: [bobine, circuits_av, reseau]
+    title: {fr: "Magnétosphère", en: "Magnetosphere"}
+    subtitle: {fr: "Palier 4 du Cœur", en: "Core stage 4"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 14
+    y: 7
+    description:
+      fr:
+        - "Déposez au Cœur &e8 bobines magnétiques&r, &e8 processeurs ioniques&r, &e8 alliages de Résonance&r et &e16 circuits avancés&r, puis donnez-lui &e10 000 000 FE&r. Il travaille cinq minutes."
+        - ""
+        - "Un bourdonnement grave monte du cratère. Au-dessus de nous, des voiles verts et mauves se déploient d'un horizon à l'autre : le champ tient. Les tempêtes glissent sur la planète sans la toucher."
+        - ""
+        - "L'électronique fine redevient fiable. J'ai repris la moitié de mes systèmes sans qu'ils fondent. Merci."
+      en:
+        - "Feed the Core &e8 magnetic coils&r, &e8 ionic processors&r, &e8 resonance alloys&r and &e16 advanced circuits&r, then give it &e10,000,000 FE&r. It works for five minutes."
+        - ""
+        - "A deep hum rises from the crater. Above us, green and violet veils unfurl from one horizon to the other: the field holds. The storms slide over the planet without touching it."
+        - ""
+        - "Fine electronics are reliable again. I brought half my systems back without a single meltdown. Thank you."
+    tasks:
+      - {type: advancement, advancement: "gscore:genesis/stage_4"}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 4}
+      - {type: item, item: minecraft:ender_pearl, count: 4}
+      - {type: xp_levels, amount: 12}

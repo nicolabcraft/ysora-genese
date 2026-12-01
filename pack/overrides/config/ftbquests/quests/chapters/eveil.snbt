@@ -1,0 +1,396 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "eveil"
+	group: "6218CE7B9CD3D68C"
+	icon: {
+		id: "galactic:gate_key"
+	}
+	id: "7E3045DBAE4293EB"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4BA8BBEEBF920B8E"]
+			icon: {
+				id: "gscore:genesis_core"
+			}
+			id: "3FC06C08DCC8D154"
+			rewards: [{
+				count: 2
+				id: "55DE1A31FFB20F24"
+				item: { count: 1, id: "galactic:survival_ration" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "22D5C14F0F3C8364"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3FC06C08DCC8D154"]
+			icon: {
+				id: "ad_astra:nasa_workbench"
+			}
+			id: "2998B59E5E56AB05"
+			rewards: [{
+				id: "4C85F26DA21B5D3E"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "2A582FA961CF09E9"
+				item: { count: 1, id: "ad_astra:nasa_workbench" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2998B59E5E56AB05"]
+			icon: {
+				id: "ad_astra:tier_1_rocket"
+			}
+			id: "220C002BBDF46BF4"
+			rewards: [{
+				id: "14A90F7E5CEFAAB9"
+				type: "xp"
+				xp: 90
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "5D333F7D7CFF6E7E"
+				item: { count: 1, id: "ad_astra:tier_1_rocket" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2998B59E5E56AB05"]
+			icon: {
+				id: "ad_astra:space_suit"
+			}
+			id: "10252A929F1E382D"
+			rewards: [{
+				id: "6E65F0F87DC5D7E6"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [
+				{
+					id: "089DC6D30027BF1D"
+					item: { count: 1, id: "ad_astra:space_helmet" }
+					type: "item"
+				}
+				{
+					id: "5EBBC76E86F03C4D"
+					item: { count: 1, id: "ad_astra:space_suit" }
+					type: "item"
+				}
+				{
+					id: "1A74EB4145509134"
+					item: { count: 1, id: "ad_astra:space_pants" }
+					type: "item"
+				}
+				{
+					id: "1235D9EFB2F1743C"
+					item: { count: 1, id: "ad_astra:space_boots" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"220C002BBDF46BF4"
+				"10252A929F1E382D"
+			]
+			icon: {
+				id: "ad_astra:desh_block"
+			}
+			id: "38ACC45FFFCBD3AF"
+			rewards: [{
+				id: "669121D97531A689"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				dimension: "ad_astra:moon"
+				id: "1E7C9702209BBF18"
+				type: "dimension"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["38ACC45FFFCBD3AF"]
+			icon: {
+				id: "ad_astra:desh_ingot"
+			}
+			id: "11A97EB0598C82BE"
+			rewards: [{
+				id: "3140A21C94277DE5"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [{
+				count: 16L
+				id: "5D65072F9A924E8D"
+				item: { count: 1, id: "ad_astra:desh_ingot" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3FC06C08DCC8D154"]
+			icon: {
+				id: "powah:energizing_orb"
+			}
+			id: "4F4260A7DF3A240E"
+			rewards: [{
+				id: "7B064023F50183C9"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [{
+				id: "3EFE99AFD8FCB5A5"
+				item: { count: 1, id: "powah:energizing_orb" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3FC06C08DCC8D154"]
+			icon: {
+				id: "cataclysm:ignis_spawn_egg"
+			}
+			id: "204FB9DCD8E21BF8"
+			optional: true
+			rewards: [{
+				id: "391847FD9B201B30"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			tasks: [{
+				entity: "cataclysm:ignis"
+				id: "63FC8DD0DC8671BE"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["3FC06C08DCC8D154"]
+			icon: {
+				id: "cataclysm:netherite_monstrosity_spawn_egg"
+			}
+			id: "397C30CADD7E5094"
+			optional: true
+			rewards: [{
+				id: "172D97441DCE3DFA"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			tasks: [{
+				entity: "cataclysm:netherite_monstrosity"
+				id: "41DD9227164E723E"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["3FC06C08DCC8D154"]
+			icon: {
+				id: "cataclysm:the_harbinger_spawn_egg"
+			}
+			id: "3B4AF9987D0EE3FF"
+			optional: true
+			rewards: [{
+				id: "3BFEBAF6E4199650"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			tasks: [{
+				entity: "cataclysm:the_harbinger"
+				id: "0DE5DF4B93066E0B"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"204FB9DCD8E21BF8"
+				"397C30CADD7E5094"
+				"3B4AF9987D0EE3FF"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "cataclysm:ignis_spawn_egg"
+			}
+			id: "18A427DAB0D2E55C"
+			rewards: [{
+				count: 2
+				id: "47C5997D1B8FC74C"
+				item: { count: 1, id: "minecraft:golden_apple" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "075A4D2685AB1A88"
+				type: "checkmark"
+			}]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["18A427DAB0D2E55C"]
+			icon: {
+				id: "galactic:architect_fragment"
+			}
+			id: "34EDFDCBFBE06364"
+			rewards: [{
+				id: "1D35E8F1D9A8C1FF"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 4L
+				id: "093ED8493561E3D5"
+				item: { count: 1, id: "galactic:architect_fragment" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"34EDFDCBFBE06364"
+				"4F4260A7DF3A240E"
+			]
+			icon: {
+				id: "galactic:decoded_fragment"
+			}
+			id: "298A70962B02986D"
+			rewards: [{
+				id: "1D4F4F14C6C039EA"
+				type: "xp"
+				xp: 120
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 8L
+				id: "52CD4F60164174F3"
+				item: { count: 1, id: "galactic:decoded_fragment" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"298A70962B02986D"
+				"11A97EB0598C82BE"
+			]
+			icon: {
+				id: "galactic:gate_key"
+			}
+			id: "1E9FB45EE83620DE"
+			rewards: [{
+				id: "0465B8CD44BC1F97"
+				type: "xp"
+				xp: 130
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 4L
+				id: "709F8037E18EABB4"
+				item: { count: 1, id: "galactic:gate_key" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["3FC06C08DCC8D154"]
+			icon: {
+				id: "mekanism:elite_control_circuit"
+			}
+			id: "3C2CAD1B7B61DFCA"
+			rewards: [{
+				id: "17CFA71AF2B81E3F"
+				type: "xp"
+				xp: 90
+			}]
+			tasks: [{
+				count: 16L
+				id: "5B770775FFC63A5F"
+				item: { count: 1, id: "mekanism:elite_control_circuit" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"1E9FB45EE83620DE"
+				"3C2CAD1B7B61DFCA"
+			]
+			icon: {
+				id: "gscore:genesis_core"
+			}
+			id: "67808687D8FB8591"
+			rewards: [
+				{
+					count: 6
+					id: "04952A03092D9723"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "56133B78AC05E4AA"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+				{
+					id: "497EB41930D37754"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				advancement: "gscore:genesis/stage_5"
+				criterion: ""
+				id: "42AD97101FC70193"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: 7.0d
+		}
+	]
+}

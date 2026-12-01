@@ -1,0 +1,331 @@
+id: synthese
+group: histoire
+icon: galactic:synthesis_core
+order: 7
+title: {fr: "Ère 6 : Synthèse", en: "Era 6: Synthesis"}
+subtitle: {fr: "Marier la science humaine et celle des Architectes", en: "Marrying human science with the Architects'"}
+quests:
+  - id: portes
+    dependencies: [eveil:palier5]
+    title: {fr: "Les Portes s'ouvrent", en: "The Gates open"}
+    subtitle: {fr: "Palier 6", en: "Stage 6"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 6
+    description:
+      fr:
+        - "Les Fragments décodés ont parlé, et les &eÉchos&r avec eux. Voici ce que sont les &ePortes&r : pas des passages, des &eserrures&r. Chacune ferme une salle d'un grand mécanisme enfoui sous la planète, et les Architectes l'ont scellé de l'intérieur."
+        - ""
+        - "Ils savaient que le &eSilence&r viendrait. Ils ont voulu l'arrêter par la science. Ils ont voulu l'arrêter par la Résonance. Aucun des deux n'a suffi seul. Ils ont échoué à les &emarier&r."
+        - ""
+        - "Pour son sixième palier, la &eSynthèse&r, le &eCœur de Genèse&r réclame :"
+        - ""
+        - "&e4&r noyaux de Synthèse, &e1&r noyau chaotique et &e8&r clés de Porte, avec &e1 000 000 000 FE&r de courant."
+        - ""
+        - "&eTwilight Forest&r, &eDraconic Evolution&r, &eMekanism&r poussé à bout. Lisez, puis cochez."
+      en:
+        - "The decoded fragments have spoken, and the &eEchoes&r with them. Here is what the &eGates&r are: not passages, &elocks&r. Each one seals a room of a great mechanism buried beneath the planet, and the Architects sealed it from the inside."
+        - ""
+        - "They knew the &eSilence&r would come. They tried to stop it with science. They tried to stop it with the Resonance. Neither was enough alone. They failed to &emarry&r them."
+        - ""
+        - "For its sixth stage, &eSynthesis&r, the &eGenesis Core&r demands:"
+        - ""
+        - "&e4&r synthesis cores, &e1&r chaotic core and &e8&r gate keys, plus &e1,000,000,000 FE&r of power."
+        - ""
+        - "&eTwilight Forest&r, &eDraconic Evolution&r, &eMekanism&r pushed to its limits. Read, then check it off."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 4}
+
+  - id: sylve
+    dependencies: [portes]
+    title: {fr: "Sylve", en: "Sylve"}
+    icon: twilightforest:twilight_oak_sapling
+    shape: hexagon
+    size: 1.5
+    x: 2
+    y: 1
+    description:
+      fr:
+        - "La première Porte ouverte donne sur &eSylve&r : un crépuscule éternel, des arbres hauts comme des tours, une forêt qui n'existe nulle part ailleurs."
+        - ""
+        - "Il n'y a pas de soleil là-bas, mais il y a de la vie, de la bonne et de la mauvaise. Emportez de quoi vous soigner, et ne quittez pas le chemin les premiers jours."
+      en:
+        - "The first open Gate leads to &eSylve&r: an eternal twilight, trees tall as towers, a forest that exists nowhere else."
+        - ""
+        - "There is no sun there, but there is life, good and bad. Bring healing, and do not leave the path in the first days."
+    tasks:
+      - {type: dimension, dimension: "twilightforest:twilight_forest"}
+    rewards:
+      - {type: xp_levels, amount: 6}
+
+  - id: trophees
+    dependencies: [sylve]
+    title: {fr: "Les gardiens de Sylve", en: "The guardians of Sylve"}
+    icon: twilightforest:naga_trophy
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Sylve est tenue par ses propres gardiens. Le &eNaga&r, serpent de pierre, garde la première clairière. Le &eLiche&r, sorcier que la mort n'a pas pu retenir, tient sa tour."
+        - ""
+        - "Leurs &etrophées&r sont la preuve de votre passage : une tête de chaque, montée pour la salle des Portes. Chasse longue, mais honnête."
+      en:
+        - "Sylve is held by its own guardians. The &eNaga&r, a serpent of stone, guards the first clearing. The &eLich&r, a sorcerer death could not keep, holds its tower."
+        - ""
+        - "Their &etrophies&r are proof of your passage: one head of each, mounted for the Gate room. A long hunt, but an honest one."
+    tasks:
+      - {type: item, item: twilightforest:naga_trophy}
+      - {type: item, item: twilightforest:lich_trophy}
+    rewards:
+      - {type: xp, amount: 120}
+
+  - id: ardent
+    dependencies: [trophees]
+    title: {fr: "Lingot ardent", en: "Fiery ingot"}
+    icon: twilightforest:fiery_ingot
+    x: 6
+    y: 0
+    description:
+      fr:
+        - "Le &elingot ardent&r s'obtient en forgeant un &eflacon de sang ardent&r avec un &elingot de fer&r. Ce sang vient des créatures du feu de Sylve, plus haut dans ses défis."
+        - ""
+        - "Il garde une chaleur que rien n'éteint. La fusion de la Synthèse en consomme un par noyau : quatre pièces."
+      en:
+        - "The &efiery ingot&r is forged from a &evial of fiery blood&r and an &eiron ingot&r. The blood comes from Sylve's fire creatures, higher up its challenges."
+        - ""
+        - "It keeps a heat nothing can put out. The Synthesis fusion takes one per core: four pieces."
+    tasks:
+      - {type: item, item: twilightforest:fiery_ingot, count: 4}
+    rewards:
+      - {type: xp, amount: 100}
+
+  - id: carminite
+    dependencies: [sylve]
+    title: {fr: "Carminite", en: "Carminite"}
+    icon: twilightforest:carminite
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "La &ecarminite&r est une gemme rouge qui relie la magie et la redstone. Elle se prépare d'&eessences de foreuse&r, de &epoudre de redstone&r et d'une &elarme de ghast&r."
+        - ""
+        - "Quatre cristaux, un par noyau de Synthèse. Peu de recettes de ce pack se ressemblent moins que celle-ci : elle mélange le vivant, la poudre et le Manteau."
+      en:
+        - "&eCarminite&r is a red gem that binds magic to redstone. It is made from &eborer essences&r, &eredstone dust&r and a &eghast tear&r."
+        - ""
+        - "Four crystals, one per Synthesis core. Few recipes in this pack look less alike: it mixes living things, dust and the Mantle."
+    tasks:
+      - {type: item, item: twilightforest:carminite, count: 4}
+    rewards:
+      - {type: xp, amount: 100}
+
+  - id: vide
+    dependencies: [portes]
+    title: {fr: "Le Vide", en: "The Void"}
+    icon: minecraft:end_stone
+    shape: hexagon
+    size: 1.5
+    x: 2
+    y: 10
+    description:
+      fr:
+        - "La deuxième Porte donne sur le &eVide&r : de la pierre pâle suspendue au néant, des îles dérivantes et, loin, un dragon qui n'a pas dormi."
+        - ""
+        - "C'est le lieu le plus proche du Silence. Mes capteurs y captent moins de bruit que dans le reste de la galaxie, et ce n'est pas un bon signe. Restez près d'un point de retour."
+      en:
+        - "The second Gate leads to the &eVoid&r: pale stone hung in nothingness, drifting islands and, far off, a dragon that has not slept."
+        - ""
+        - "It is the place closest to the Silence. My sensors pick up less noise there than anywhere else in the galaxy, and that is not a good sign. Stay near a way back."
+    tasks:
+      - {type: dimension, dimension: "minecraft:the_end"}
+    rewards:
+      - {type: item, item: minecraft:ender_pearl, count: 4}
+      - {type: xp_levels, amount: 6}
+
+  - id: draconium
+    dependencies: [vide]
+    title: {fr: "Draconium", en: "Draconium"}
+    icon: draconicevolution:draconium_ingot
+    x: 4
+    y: 10
+    description:
+      fr:
+        - "Le &edraconium&r est le métal de &eDraconic Evolution&r : dense, chargé d'énergie, un peu vivant lui aussi. On le fond, ou on le compacte, comme les autres."
+        - ""
+        - "Trente-deux lingots, c'est le début de tout. Le noyau éveillé, le noyau chaotique, et le cœur de la fusion en demandent beaucoup."
+      en:
+        - "&eDraconium&r is the metal of &eDraconic Evolution&r: dense, charged with energy, a little alive itself. It is smelted, or compacted, like the others."
+        - ""
+        - "Thirty-two ingots is the start of everything. The awakened core, the chaotic core and the heart of the fusion take a great many."
+    tasks:
+      - {type: item, item: draconicevolution:draconium_ingot, count: 32}
+    rewards:
+      - {type: xp, amount: 110}
+
+  - id: noyau_eveille
+    dependencies: [draconium]
+    title: {fr: "Noyau éveillé", en: "Awakened core"}
+    icon: draconicevolution:awakened_core
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 10
+    description:
+      fr:
+        - "Le &enoyau éveillé&r se fabrique par fusion : des &enoyaux wyvern&r, des lingots de draconium éveillé et une étoile du Nether comme catalyseur."
+        - ""
+        - "Il sert de &ecatalyseur&r pour la fusion qui donne le noyau de Synthèse : il n'est pas consommé. Un seul suffit, tant que vous le gardez précieusement."
+      en:
+        - "The &eawakened core&r is made by fusion: &ewyvern cores&r, awakened draconium ingots and a Nether star as the catalyst."
+        - ""
+        - "It serves as the &ecatalyst&r for the fusion that yields the Synthesis core: it is not consumed. One is enough, as long as you keep it safe."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_core}
+    rewards:
+      - {type: xp, amount: 150}
+
+  - id: antimatiere
+    dependencies: [portes]
+    title: {fr: "Antimatière", en: "Antimatter"}
+    icon: mekanism:pellet_antimatter
+    x: 2
+    y: 4
+    description:
+      fr:
+        - "&eMekanism&r pousse la physique jusqu'à l'antimatière. Elle se produit sous forme de gaz, puis un &ecristalliseur&r la compacte en &epastilles&r."
+        - ""
+        - "Une pastille par noyau de Synthèse : quatre. Mille millibuckets de gaz chacune. Votre réacteur et vos synthétiseurs vont travailler."
+      en:
+        - "&eMekanism&r pushes physics as far as antimatter. It is produced as a gas, then a &ecrystallizer&r compacts it into &epellets&r."
+        - ""
+        - "One pellet per Synthesis core: four. A thousand millibuckets of gas each. Your reactor and synthesizers will have to work."
+    tasks:
+      - {type: item, item: mekanism:pellet_antimatter, count: 4}
+    rewards:
+      - {type: xp, amount: 130}
+
+  - id: ultime
+    dependencies: [portes]
+    title: {fr: "Circuits ultimes", en: "Ultimate circuits"}
+    icon: mekanism:ultimate_control_circuit
+    x: 2
+    y: 7
+    description:
+      fr:
+        - "Le &ecircuit de contrôle ultime&r de &eMekanism&r est la dernière marche : un circuit élite infusé d'&einfusion d'obsidienne raffinée&r dans l'infuseur."
+        - ""
+        - "Huit circuits. Chaque noyau de Synthèse n'en prend qu'un, mais les machines que vous bâtirez ensuite voudront les autres."
+      en:
+        - "&eMekanism&r's &eultimate control circuit&r is the last step: an elite circuit infused with &erefined obsidian infusion&r in the infuser."
+        - ""
+        - "Eight circuits. Each Synthesis core takes only one, but the machines you build next will want the others."
+    tasks:
+      - {type: item, item: mekanism:ultimate_control_circuit, count: 8}
+    rewards:
+      - {type: xp, amount: 120}
+
+  - id: synthese
+    dependencies: [ardent, carminite, noyau_eveille, antimatiere, ultime]
+    title: {fr: "Noyau de Synthèse", en: "Synthesis core"}
+    icon: galactic:synthesis_core
+    shape: hexagon
+    size: 2
+    x: 9
+    y: 5
+    description:
+      fr:
+        - "Dans le &ecœur de fusion&r de Draconic Evolution : le &enoyau éveillé&r en catalyseur, et sur les injecteurs &edeux alliages de Résonance&r, &edeux fragments décodés&r, &eune pastille d'antimatière&r, &eun lingot ardent&r, &ede la carminite&r et &eun circuit ultime&r."
+        - ""
+        - "Cinq cents millions de FE par noyau. L'énergie est la partie facile : réglez les injecteurs au niveau draconique, et ne vous tenez pas à côté."
+        - ""
+        - "Ce que vous obtenez est la &escience humaine et celle des Architectes&r, en un seul objet. Quatre noyaux pour le Cœur."
+      en:
+        - "In Draconic Evolution's &efusion crafting core&r: the &eawakened core&r as catalyst, and on the injectors &etwo resonance alloys&r, &etwo decoded fragments&r, &eone antimatter pellet&r, &eone fiery ingot&r, &esome carminite&r and &eone ultimate circuit&r."
+        - ""
+        - "Five hundred million FE per core. Energy is the easy part: set the injectors to the draconic tier, and do not stand next to them."
+        - ""
+        - "What you get is &ehuman science and the Architects' science&r, in a single object. Four cores for the Core."
+    tasks:
+      - {type: item, item: galactic:synthesis_core, count: 4}
+    rewards:
+      - {type: xp, amount: 200}
+
+  - id: chaos
+    dependencies: [noyau_eveille]
+    title: {fr: "Le noyau chaotique", en: "The chaotic core"}
+    icon: draconicevolution:chaotic_core
+    shape: hexagon
+    size: 1.5
+    x: 8
+    y: 12
+    description:
+      fr:
+        - "Le &enoyau chaotique&r est le dernier composant draconique. Il se fusionne autour d'un &egrand éclat du chaos&r, que seul le &eGardien du Chaos&r a laissé."
+        - ""
+        - "Il consomme, lui, un noyau éveillé : prévoyez-en un deuxième. Ce n'est pas un hasard si le Cœur en demande un seul : il n'y a qu'un chaos à contenir."
+      en:
+        - "The &echaotic core&r is the last draconic component. It is fused around a &elarge chaos fragment&r, left only by the &eChaos Guardian&r."
+        - ""
+        - "It does consume an awakened core: plan for a second one. It is no accident the Core asks for just one: there is only one chaos to contain."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_core}
+    rewards:
+      - {type: xp, amount: 200}
+
+  - id: palier6
+    dependencies: [synthese, chaos]
+    title: {fr: "Synthèse", en: "Synthesis"}
+    subtitle: {fr: "Palier 6 du Cœur", en: "Core stage 6"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 12
+    y: 8
+    description:
+      fr:
+        - "Déposez au Cœur &e4 noyaux de Synthèse&r, &e1 noyau chaotique&r et &e8 clés de Porte&r, puis donnez-lui &e1 000 000 000 FE&r. Il travaille vingt minutes."
+        - ""
+        - "Les clés ne sont pas dans cette liste de quêtes : celles de l'ère précédente sont parties dans le Cœur. Reprenez l'établi, il vous en faut huit de plus, avec leurs fragments décodés."
+        - ""
+        - "Le sol tremble. Sous le Cœur, quelque chose répond : un battement lent, très grave, que je n'avais jamais capté. La planète ne dort plus. C'est son noyau qui parle."
+      en:
+        - "Feed the Core &e4 synthesis cores&r, &e1 chaotic core&r and &e8 gate keys&r, then give it &e1,000,000,000 FE&r. It works for twenty minutes."
+        - ""
+        - "The keys are not in this quest list: those from the previous era went into the Core. Go back to the workbench, you need eight more, with their decoded fragments."
+        - ""
+        - "The ground trembles. Beneath the Core, something answers: a slow, very deep beat I had never picked up. The planet no longer sleeps. It is its core that speaks."
+    tasks:
+      - {type: advancement, advancement: "gscore:genesis/stage_6"}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 8}
+      - {type: item, item: minecraft:golden_apple, count: 4}
+      - {type: xp_levels, amount: 20}
+
+  - id: suite
+    dependencies: [palier6]
+    title: {fr: "Le Moteur Stellaire", en: "The Stellar Engine"}
+    subtitle: {fr: "À suivre", en: "To be continued"}
+    icon: minecraft:nether_star
+    x: 15
+    y: 8
+    description:
+      fr:
+        - "Le noyau d'Ysora répond, les Portes sont ouvertes, et vous détenez les deux sciences. Reste ce pourquoi les Architectes ont échoué : rallumer l'étoile."
+        - ""
+        - "Le &eMoteur Stellaire&r, puis l'affrontement avec le &eCœur du Silence&r. Je n'ai pas encore tous les plans. Les Échos se taisent à partir d'ici, comme s'ils retenaient leur souffle."
+        - ""
+        - "&7Contenu à venir.&r Cochez pour clore ce chapitre en attendant."
+      en:
+        - "Ysora's core answers, the Gates are open, and you hold both sciences. What remains is what the Architects failed at: relighting the star."
+        - ""
+        - "The &eStellar Engine&r, then the confrontation with the &eHeart of the Silence&r. I do not have all the plans yet. The Echoes go quiet from here on, as if holding their breath."
+        - ""
+        - "&7Content coming soon.&r Check it off to close this chapter for now."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}

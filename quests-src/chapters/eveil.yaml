@@ -1,0 +1,377 @@
+id: eveil
+group: histoire
+icon: galactic:gate_key
+order: 6
+title: {fr: "Ère 5 : Éveil", en: "Era 5: Awakening"}
+subtitle: {fr: "Quitter Ysora, réveiller les Portes", en: "Leaving Ysora, waking the Gates"}
+quests:
+  - id: calme
+    dependencies: [magnetosphere:palier4]
+    title: {fr: "Le calme", en: "The calm"}
+    subtitle: {fr: "Palier 5", en: "Stage 5"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 6
+    description:
+      fr:
+        - "Plus de tempête depuis trois jours. J'en ai profité pour lire le ciel avec des instruments qui ne fondent plus, et j'ai vu ce que les nuages de poussière cachaient : des &elunes&r. Et, entre elles, des structures trop régulières pour être naturelles."
+        - ""
+        - "Pour son cinquième palier, l'&eÉveil&r, le &eCœur de Genèse&r réclame :"
+        - ""
+        - "&e4&r clés de Porte, &e8&r fragments décodés, &e16&r circuits de contrôle élites et &e16&r blocs de desh, avec &e100 000 000 FE&r de courant."
+        - ""
+        - "Fusées d'&eAd Astra&r, gardiens de &eCataclysm&r, orbe de &ePowah&r. Lisez, puis cochez."
+      en:
+        - "No storm for three days. I used the time to read the sky with instruments that no longer melt, and I saw what the dust clouds were hiding: &emoons&r. And between them, structures too regular to be natural."
+        - ""
+        - "For its fifth stage, &eAwakening&r, the &eGenesis Core&r demands:"
+        - ""
+        - "&e4&r gate keys, &e8&r decoded fragments, &e16&r elite control circuits and &e16&r desh blocks, plus &e100,000,000 FE&r of power."
+        - ""
+        - "&eAd Astra&r rockets, &eCataclysm&r guardians, a &ePowah&r orb. Read, then check it off."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 2}
+
+  - id: nasa
+    dependencies: [calme]
+    title: {fr: "La table de la NASA", en: "The NASA workbench"}
+    icon: ad_astra:nasa_workbench
+    x: 2
+    y: 2
+    description:
+      fr:
+        - "La &etable de la NASA&r d'&eAd Astra&r est l'établi des fusées : une carcasse, des réservoirs et des moteurs s'y assemblent sur une grille."
+        - ""
+        - "Sa recette exige ici un &eprocesseur ionique&r à la place d'une torche de redstone. Une fusée est de l'électronique fine : elle attendait la Magnétosphère."
+      en:
+        - "&eAd Astra&r's &eNASA workbench&r is the rocket bench: a hull, tanks and engines come together on a grid."
+        - ""
+        - "Its recipe asks for an &eionic processor&r here instead of a redstone torch. A rocket is fine electronics: it was waiting for the Magnetosphere."
+    tasks:
+      - {type: item, item: ad_astra:nasa_workbench}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: fusee
+    dependencies: [nasa]
+    title: {fr: "Fusée de rang 1", en: "Tier 1 rocket"}
+    icon: ad_astra:tier_1_rocket
+    shape: hexagon
+    size: 1.5
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Construire une fusée, c'est empiler les pièces sur la table : une pointe, des flancs, un moteur, des ailerons. Elle brûle un &ecarburant&r et peut atteindre l'orbite et la &eLune&r."
+        - ""
+        - "Ne partez pas sans plein : une fusée en panne dans le vide est le dernier endroit où vous souhaiterez réfléchir."
+      en:
+        - "Building a rocket means stacking parts on the bench: a nose, sides, an engine, fins. It burns &efuel&r and can reach orbit and the &eMoon&r."
+        - ""
+        - "Do not leave without a full tank: a rocket that stalls in the void is the last place you will want to think."
+    tasks:
+      - {type: item, item: ad_astra:tier_1_rocket}
+    rewards:
+      - {type: xp, amount: 90}
+
+  - id: combinaison
+    dependencies: [nasa]
+    title: {fr: "Respirer ailleurs", en: "Breathing elsewhere"}
+    icon: ad_astra:space_suit
+    x: 4
+    y: 4
+    description:
+      fr:
+        - "La Lune n'a pas d'air. La &ecombinaison spatiale&r en emporte avec elle : casque, plastron, jambières et bottes, les quatre pièces ensemble."
+        - ""
+        - "Sans bouteille d'oxygène, vous ne tiendrez que quelques instants. Chargez-la avant de partir."
+      en:
+        - "The Moon has no air. The &espace suit&r carries some with it: helmet, chestplate, leggings and boots, all four pieces together."
+        - ""
+        - "Without an oxygen tank, you will last only a few moments. Fill it before you go."
+    tasks:
+      - {type: item, item: ad_astra:space_helmet}
+      - {type: item, item: ad_astra:space_suit}
+      - {type: item, item: ad_astra:space_pants}
+      - {type: item, item: ad_astra:space_boots}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: lune
+    dependencies: [fusee, combinaison]
+    title: {fr: "La première lune", en: "The first moon"}
+    icon: ad_astra:desh_block
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "Allumage. Les réservoirs grondent, et la planète que nous avons rendue vivante rapetisse sous la fusée."
+        - ""
+        - "La &eLune&r est grise comme Ysora l'était, mais vous savez déjà quoi faire du régolithe. Elle cache du &edesh&r, un métal rose et dense qui a manqué à vos outils jusque-là."
+      en:
+        - "Ignition. The tanks rumble, and the planet we brought back to life shrinks beneath the rocket."
+        - ""
+        - "The &eMoon&r is grey the way Ysora used to be, but you already know what to do with regolith. It hides &edesh&r, a pink dense metal your tools have lacked until now."
+    tasks:
+      - {type: dimension, dimension: "ad_astra:moon"}
+    rewards:
+      - {type: xp_levels, amount: 5}
+
+  - id: desh
+    dependencies: [lune]
+    title: {fr: "Le desh", en: "Desh"}
+    icon: ad_astra:desh_ingot
+    x: 8
+    y: 2
+    description:
+      fr:
+        - "Le desh se mine sur la Lune, au fond des grottes. Fondu, il donne des &elingots&r, que l'on presse en &eplaques&r ou que l'on range en &eblocs&r."
+        - ""
+        - "Le Cœur réclame &e16 blocs de desh&r, soit 144 lingots, et chaque clé de Porte en veut deux plaques. Seize lingots pour ce premier jalon : le reste suivra, par voyages entiers."
+      en:
+        - "Desh is mined on the Moon, deep in the caves. Melted, it gives &eingots&r, pressed into &eplates&r or stored as &eblocks&r."
+        - ""
+        - "The Core demands &e16 desh blocks&r, that is 144 ingots, and each gate key takes two plates. Sixteen ingots for this first milestone: the rest will follow, trip after trip."
+    tasks:
+      - {type: item, item: ad_astra:desh_ingot, count: 16}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: orbe
+    dependencies: [calme]
+    title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
+    icon: powah:energizing_orb
+    x: 2
+    y: 6
+    description:
+      fr:
+        - "L'&eorbe d'énergie&r de &ePowah&r recharge ce qu'on lui confie, à la manière d'un four qui se nourrirait de courant plutôt que de braise. Elle se pose au centre d'un anneau de &econduits&r reliés à des &eénergies&r."
+        - ""
+        - "Les Architectes semblent s'en servir comme d'un décodeur. Je veux voir ce que contiennent leurs fragments."
+      en:
+        - "&ePowah&r's &eenergizing orb&r recharges whatever it is given, like a furnace feeding on current instead of embers. It sits at the centre of a ring of &econduits&r linked to &eenergy sources&r."
+        - ""
+        - "The Architects seem to have used it as a decoder. I want to see what their fragments contain."
+    tasks:
+      - {type: item, item: powah:energizing_orb}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: chasse_ignis
+    dependencies: [calme]
+    optional: true
+    title: {fr: "Chasse : Ignis", en: "Hunt: Ignis"}
+    icon: cataclysm:ignis_spawn_egg
+    x: 2
+    y: 9
+    description:
+      fr:
+        - "&eIgnis&r, le chevalier de flamme et d'obsidienne. Il garde les profondeurs du Manteau et ne parle qu'avec sa lance."
+        - ""
+        - "Chasse &efacultative&r : un seul gardien vaincu suffit pour la suite. Venez avec de l'armure, de la résistance au feu et des soins."
+      en:
+        - "&eIgnis&r, knight of flame and obsidian. It guards the depths of the Mantle and speaks only with its spear."
+        - ""
+        - "&eOptional&r hunt: a single guardian defeated is enough to go on. Come with armour, fire resistance and healing."
+    tasks:
+      - {type: kill, entity: "cataclysm:ignis"}
+    rewards:
+      - {type: xp_levels, amount: 8}
+
+  - id: chasse_monstrosity
+    dependencies: [calme]
+    optional: true
+    title: {fr: "Chasse : la Monstruosité", en: "Hunt: the Monstrosity"}
+    icon: cataclysm:netherite_monstrosity_spawn_egg
+    x: 2
+    y: 11
+    description:
+      fr:
+        - "La &eMonstruosité de netherite&r est un colosse de métal noir, mi-forge, mi-bête. Elle ne s'épuise pas : c'est vous qui vous épuiserez."
+        - ""
+        - "Chasse &efacultative&r : un seul gardien vaincu suffit pour la suite. Gardez de la distance, et des armes qui frappent fort."
+      en:
+        - "The &eNetherite Monstrosity&r is a colossus of black metal, half forge, half beast. It does not tire: you will."
+        - ""
+        - "&eOptional&r hunt: a single guardian defeated is enough to go on. Keep your distance, and bring weapons that hit hard."
+    tasks:
+      - {type: kill, entity: "cataclysm:netherite_monstrosity"}
+    rewards:
+      - {type: xp_levels, amount: 8}
+
+  - id: chasse_harbinger
+    dependencies: [calme]
+    optional: true
+    title: {fr: "Chasse : le Messager", en: "Hunt: the Harbinger"}
+    icon: cataclysm:the_harbinger_spawn_egg
+    x: 2
+    y: 13
+    description:
+      fr:
+        - "Le &eMessager&r est une machine de guerre des Architectes, droite comme un rail, qui tire des faisceaux avant même que vous ne la voyiez."
+        - ""
+        - "Chasse &efacultative&r : un seul gardien vaincu suffit pour la suite. Des boucliers, du mouvement et de l'aplomb."
+      en:
+        - "The &eHarbinger&r is a war machine of the Architects, straight as a rail, firing beams before you even see it."
+        - ""
+        - "&eOptional&r hunt: a single guardian defeated is enough to go on. Shields, movement and nerve."
+    tasks:
+      - {type: kill, entity: "cataclysm:the_harbinger"}
+    rewards:
+      - {type: xp_levels, amount: 8}
+
+  - id: gardien
+    dependencies: [chasse_ignis, chasse_monstrosity, chasse_harbinger]
+    dependency_requirement: one
+    title: {fr: "Les gardiens", en: "The guardians"}
+    icon: cataclysm:ignis_spawn_egg
+    shape: hexagon
+    size: 1.5
+    x: 4
+    y: 11
+    description:
+      fr:
+        - "Les Architectes n'ont pas laissé leurs ruines sans défense. Des &egardiens&r, énormes et très anciens, veillent encore, et leur corps est taillé dans des fragments de leur propre science."
+        - ""
+        - "Vaincre l'un des trois suffit : chacun en porte deux ou trois dans la dépouille. Je ne vous demande pas de les aimer, juste d'en revenir."
+        - ""
+        - "Cochez quand vous voulez passer aux fragments."
+      en:
+        - "The Architects did not leave their ruins undefended. &eGuardians&r, enormous and very old, still keep watch, and their bodies are cut from fragments of their own science."
+        - ""
+        - "Defeating one of the three is enough: each carries two or three in its remains. I am not asking you to like them, just to come back."
+        - ""
+        - "Check it off when you are ready to move on to the fragments."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:golden_apple, count: 2}
+
+  - id: fragment
+    dependencies: [gardien]
+    title: {fr: "Fragment d'Architecte", en: "Architect fragment"}
+    icon: galactic:architect_fragment
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 11
+    description:
+      fr:
+        - "Un &efragment d'Architecte&r est une écaille de mémoire, translucide et tiède. Elle tombe des gardiens, du Manteau aux lunes, et vous en trouverez peut-être un jour dans les ruines."
+        - ""
+        - "Quatre pour commencer. Il en faudra davantage : chaque fragment décodé consomme un fragment brut."
+      en:
+        - "An &eArchitect fragment&r is a shard of memory, translucent and warm. It drops from guardians, from the Mantle to the moons, and you may one day find some in the ruins."
+        - ""
+        - "Four to start. You will need more: each decoded fragment consumes one raw fragment."
+    tasks:
+      - {type: item, item: galactic:architect_fragment, count: 4}
+    rewards:
+      - {type: xp, amount: 100}
+
+  - id: decode
+    dependencies: [fragment, orbe]
+    title: {fr: "Décoder les Archives", en: "Decoding the Archives"}
+    icon: galactic:decoded_fragment
+    shape: hexagon
+    size: 1.5
+    x: 8
+    y: 8
+    description:
+      fr:
+        - "Dans l'&eorbe d'énergie&r de Powah : un &efragment d'Architecte&r et un &eprocesseur ionique&r. Deux millions de FE, et le fragment s'éclaire d'une écriture que mes systèmes savent enfin lire."
+        - ""
+        - "C'est la mémoire des Architectes. Les Portes y sont expliquées, et le Silence aussi. Je ne dis rien pour l'instant : je lis encore."
+        - ""
+        - "Huit fragments décodés pour le Cœur. Chaque clé de Porte en demande quatre de plus : prévoyez-en vingt-quatre au total."
+      en:
+        - "In Powah's &eenergizing orb&r: an &eArchitect fragment&r and an &eionic processor&r. Two million FE, and the fragment lights up with writing my systems can finally read."
+        - ""
+        - "It is the Architects' memory. The Gates are explained in it, and the Silence too. I say nothing for now: I am still reading."
+        - ""
+        - "Eight decoded fragments for the Core. Each gate key takes four more: plan for twenty-four in all."
+    tasks:
+      - {type: item, item: galactic:decoded_fragment, count: 8}
+    rewards:
+      - {type: xp, amount: 120}
+
+  - id: cle
+    dependencies: [decode, desh]
+    title: {fr: "Clé de Porte", en: "Gate key"}
+    icon: galactic:gate_key
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 5
+    description:
+      fr:
+        - "À l'établi : &equatre fragments décodés&r aux coins, &edeux plaques de desh&r en haut et en bas du centre, &edeux alliages de Résonance&r sur les côtés et une &ebobine magnétique&r au milieu."
+        - ""
+        - "Une clé de Porte ne s'ouvre pas à la main : elle se pose sur le seuil et la Porte reconnaît l'alliage, le champ et le message. Ce que les Architectes ont fait, vous le refaites avec vos propres mains."
+        - ""
+        - "Quatre clés pour le Cœur. Les Portes de l'ère suivante en demanderont encore."
+      en:
+        - "At the workbench: &efour decoded fragments&r in the corners, &etwo desh plates&r at the top and bottom of the centre, &etwo resonance alloys&r on the sides and a &emagnetic coil&r in the middle."
+        - ""
+        - "A gate key is not turned by hand: it is set on the threshold and the Gate recognizes the alloy, the field and the message. What the Architects did, you redo with your own hands."
+        - ""
+        - "Four keys for the Core. The next era's Gates will want more."
+    tasks:
+      - {type: item, item: galactic:gate_key, count: 4}
+    rewards:
+      - {type: xp, amount: 130}
+
+  - id: elite
+    dependencies: [calme]
+    title: {fr: "Circuits élites", en: "Elite circuits"}
+    icon: mekanism:elite_control_circuit
+    x: 2
+    y: 15
+    description:
+      fr:
+        - "Le &ecircuit de contrôle élite&r de &eMekanism&r s'obtient en infusant un circuit avancé avec de l'&einfusion d'or&r. Le Cœur en réclame seize."
+        - ""
+        - "Ce sont des circuits pour des machines que vous n'avez pas encore construites. Mais l'ère suivante les exigera partout, autant s'y mettre."
+      en:
+        - "&eMekanism&r's &eelite control circuit&r is made by infusing an advanced circuit with &egold infusion&r. The Core asks for sixteen."
+        - ""
+        - "These are circuits for machines you have not built yet. But the next era will demand them everywhere, so you may as well start."
+    tasks:
+      - {type: item, item: mekanism:elite_control_circuit, count: 16}
+    rewards:
+      - {type: xp, amount: 90}
+
+  - id: palier5
+    dependencies: [cle, elite]
+    title: {fr: "Éveil", en: "Awakening"}
+    subtitle: {fr: "Palier 5 du Cœur", en: "Core stage 5"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 12
+    y: 7
+    description:
+      fr:
+        - "Déposez au Cœur &e4 clés de Porte&r, &e8 fragments décodés&r, &e16 circuits élites&r et &e16 blocs de desh&r, puis donnez-lui &e100 000 000 FE&r. Il travaille dix minutes."
+        - ""
+        - "Au sommet du cratère, un anneau de pierre que je prenais pour un rocher se met à luire. Un trait de lumière, puis un autre. Les &ePortes des Architectes&r s'allument une à une, jusqu'à l'horizon."
+        - ""
+        - "Elles ne sont pas faites pour nous. Elles sont faites pour ce que nous avons rendu possible : une planète vivante, qui peut enfin répondre."
+      en:
+        - "Feed the Core &e4 gate keys&r, &e8 decoded fragments&r, &e16 elite circuits&r and &e16 desh blocks&r, then give it &e100,000,000 FE&r. It works for ten minutes."
+        - ""
+        - "On the crater rim, a ring of stone I took for a boulder starts to glow. One line of light, then another. The &eGates of the Architects&r light up one by one, out to the horizon."
+        - ""
+        - "They are not made for us. They are made for what we have made possible: a living planet, which can finally answer."
+    tasks:
+      - {type: advancement, advancement: "gscore:genesis/stage_5"}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 6}
+      - {type: item, item: minecraft:golden_apple, count: 2}
+      - {type: xp_levels, amount: 15}
