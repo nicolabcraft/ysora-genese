@@ -1,0 +1,580 @@
+id: contrats
+group: helion
+icon: galactic:helion_credit
+order: 0
+title: {fr: "Contrats Hélion", en: "Helion Contracts"}
+subtitle: {fr: "Livrer, être payé, ne pas poser de questions", en: "Deliver, get paid, ask no questions"}
+quests:
+  - id: balise
+    dependencies: [hydrosphere:courant]
+    title: {fr: "La balise répond", en: "The beacon answers"}
+    subtitle: {fr: "Consortium Hélion", en: "Helion Consortium"}
+    icon: galactic:helion_credit
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 7
+    description:
+      fr:
+        - "&eConsortium Hélion, Division Logistique Coloniale.&r Signal reçu sur la fréquence de service. Nous accusons réception de votre alimentation électrique, ce qui indique une présence humaine active sur Ysora. Nous nous en réjouissons."
+        - ""
+        - "Notre dossier ne mentionne aucun incident. Nous restons toutefois en mesure de financer la reprise des opérations. Notre offre est simple : vous produisez, nous achetons, et nous vous payons en &eCrédits Hélion&r."
+        - ""
+        - "Le Consortium reste à votre disposition. Veuillez cocher pour accuser réception."
+      en:
+        - "&eHelion Consortium, Colonial Logistics Division.&r Signal received on the service frequency. We acknowledge your power supply, which indicates an active human presence on Ysora. We are delighted."
+        - ""
+        - "Our file mentions no incident. We nevertheless remain able to finance the resumption of operations. Our offer is simple: you produce, we buy, and we pay you in &eHelion Credits&r."
+        - ""
+        - "The Consortium remains at your disposal. Please check to acknowledge receipt."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 5}
+
+  - id: reglement
+    dependencies: [balise]
+    title: {fr: "Règlement des contrats", en: "Contract rules"}
+    icon: minecraft:writable_book
+    x: 2
+    y: 7
+    description:
+      fr:
+        - "&eArticle 1.&r Chaque contrat est &erépétable&r : livrez les marchandises demandées, réclamez votre paiement, le contrat se rouvre. Les marchandises livrées sont &econsommées&r."
+        - ""
+        - "&eArticle 2.&r La réputation se mesure à ce que vous avez en poche : trois paliers, Bronze, Argent et Or, ouvrent des contrats mieux payés. Ne dépensez pas vos crédits trop tôt."
+        - ""
+        - "&eArticle 3.&r Nos crédits s'échangent contre des biens de confort. Jamais de composants d'ère : le Consortium ne tient pas à ce que la colonie progresse trop vite."
+      en:
+        - "&eArticle 1.&r Each contract is &erepeatable&r: deliver the requested goods, claim your payment, the contract reopens. Delivered goods are &econsumed&r."
+        - ""
+        - "&eArticle 2.&r Reputation is measured by what you hold in your pocket: three tiers, Bronze, Silver and Gold, open better-paid contracts. Do not spend your credits too early."
+        - ""
+        - "&eArticle 3.&r Our credits trade for comfort goods. Never era components: the Consortium does not wish the colony to progress too fast."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 3}
+
+  - id: c_fer
+    dependencies: [reglement]
+    repeatable: true
+    title: {fr: "Contrat : fer", en: "Contract: iron"}
+    icon: minecraft:iron_ingot
+    x: 4
+    y: 3
+    description:
+      fr:
+        - "Le Consortium recherche du &efer&r en lingots, par lots. Il le vend à des gens qui en manquent, et ne pose pas de questions sur la provenance."
+        - ""
+        - "&e128 lingots&r par contrat : une production, pas une collecte. Une chaîne de tamis, de fours et de coffres tient la cadence sans vous."
+      en:
+        - "The Consortium seeks &eiron&r ingots, in lots. It resells it to people who lack it, and asks no questions about provenance."
+        - ""
+        - "&e128 ingots&r per contract: a production, not a collection. A chain of sieves, furnaces and chests keeps the pace without you."
+    tasks:
+      - {type: "item", item: "#c:ingots/iron", count: 128, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 6}
+
+  - id: c_cuivre
+    dependencies: [reglement]
+    repeatable: true
+    title: {fr: "Contrat : cuivre", en: "Contract: copper"}
+    icon: minecraft:copper_ingot
+    x: 4
+    y: 5
+    description:
+      fr:
+        - "Le cuivre fait des câbles, des bobines, des toits. Le Consortium en achète sans cesse. Même cahier des charges que pour le fer, &e128 lingots&r, même prix."
+        - ""
+        - "Le cuivre se tamise et se mine. Une exploitation à deux filières donne un débit plus régulier."
+      en:
+        - "Copper makes cables, coils, roofs. The Consortium buys it endlessly. Same specifications as iron, &e128 ingots&r, same price."
+        - ""
+        - "Copper is sieved and mined. A two-line operation gives a steadier flow."
+    tasks:
+      - {type: "item", item: "#c:ingots/copper", count: 128, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 6}
+
+  - id: c_nourriture
+    dependencies: [reglement]
+    repeatable: true
+    title: {fr: "Contrat : rations", en: "Contract: rations"}
+    icon: galactic:survival_ration
+    x: 4
+    y: 9
+    description:
+      fr:
+        - "Un convoi quelque part dans le système réclame des &erations de survie&r. Les Hélion n'affament personne, ils sous-traitent. &e32 rations&r."
+        - ""
+        - "Votre ferme de spiruline et votre four à fumer sont donc des infrastructures de revente. Une chaîne qui tourne seule vaut mieux qu'un sac plein."
+      en:
+        - "A convoy somewhere in the system calls for &esurvival rations&r. The Helions starve no one, they subcontract. &e32 rations&r."
+        - ""
+        - "Your spirulina farm and your smoker are therefore resale infrastructure. A chain that runs by itself beats a full bag."
+    tasks:
+      - {type: "item", item: "galactic:survival_ration", count: 32, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 5}
+
+  - id: c_verre
+    dependencies: [reglement]
+    repeatable: true
+    title: {fr: "Contrat : verre de régolithe", en: "Contract: regolith glass"}
+    icon: galactic:regolith_glass
+    x: 4
+    y: 11
+    description:
+      fr:
+        - "Les colonies voisines n'ont pas de sable propre. Ysora, elle, a du régolithe, et un four fond bien le régolithe. &e128 blocs de verre&r à livrer."
+        - ""
+        - "Un four automatique alimenté par entonnoir règle ce genre de commande en une soirée."
+      en:
+        - "Neighboring colonies lack clean sand. Ysora has regolith, and a furnace melts regolith well. &e128 glass blocks&r to deliver."
+        - ""
+        - "An automatic furnace fed by hopper settles this kind of order in an evening."
+    tasks:
+      - {type: "item", item: "galactic:regolith_glass", count: 128, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 6}
+
+  - id: rep_bronze
+    dependencies: [reglement]
+    title: {fr: "Réputation : Bronze", en: "Reputation: Bronze"}
+    icon: minecraft:copper_ingot
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 7
+    description:
+      fr:
+        - "Le Consortium consulte votre dossier. Vous détenez &e25 crédits&r. Il note votre solvabilité : le niveau &eBronze&r est accordé, avec accès aux contrats de seconde catégorie et à une première gamme de biens."
+        - ""
+        - "Le niveau est mesuré à ce que vous avez en poche. Ne le dépensez pas tant qu'il n'est pas acquis."
+      en:
+        - "The Consortium reviews your file. You hold &e25 credits&r. It notes your solvency: &eBronze&r level is granted, with access to second-category contracts and a first range of goods."
+        - ""
+        - "The level is measured by what you hold. Do not spend it until it is secured."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 25}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 10}
+      - {type: "xp_levels", amount: 5}
+
+  - id: c_acier
+    dependencies: [rep_bronze]
+    repeatable: true
+    title: {fr: "Contrat : acier", en: "Contract: steel"}
+    icon: immersiveengineering:ingot_steel
+    x: 8
+    y: 2
+    description:
+      fr:
+        - "L'&eacier&r est une denrée sérieuse. Le Consortium en prend &e64 lingots&r par lot, au meilleur tarif de la grille."
+        - ""
+        - "Le haut fourneau et ses fours à coke tournent seuls, une fois chargés. Un acier sans surveillance, c'est le but."
+      en:
+        - "&eSteel&r is a serious commodity. The Consortium takes &e64 ingots&r per lot, at the best rate on the grid."
+        - ""
+        - "The blast furnace and its coke ovens run on their own once loaded. Unattended steel is the goal."
+    tasks:
+      - {type: "item", item: "#c:ingots/steel", count: 64, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 12}
+
+  - id: c_laiton
+    dependencies: [rep_bronze]
+    repeatable: true
+    title: {fr: "Contrat : laiton", en: "Contract: brass"}
+    icon: create:brass_ingot
+    x: 8
+    y: 4
+    description:
+      fr:
+        - "Le &elaiton&r de Create, doré, malléable, apprécié des ingénieurs. Le Consortium en demande &e64 lingots&r, au même prix que l'acier."
+        - ""
+        - "Le mélangeur et le bassin font ce travail sans vous si on les alimente par tapis."
+      en:
+        - "&eBrass&r from Create, golden, malleable, loved by engineers. The Consortium asks for &e64 ingots&r, at the same price as steel."
+        - ""
+        - "The mixer and basin do this work without you if fed by belt."
+    tasks:
+      - {type: "item", item: "#c:ingots/brass", count: 64, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 12}
+
+  - id: c_metal
+    dependencies: [c_acier, c_laiton]
+    dependency_requirement: one
+    title: {fr: "Négoce de métaux", en: "Metal trading"}
+    icon: minecraft:gold_ingot
+    x: 10
+    y: 3
+    description:
+      fr:
+        - "Acier ou laiton : le Consortium s'en fiche, tant que la marchandise arrive. Un seul des deux contrats ouvre les suivants. Ce qui compte, c'est que vous tenez vos engagements."
+        - ""
+        - "Rappel : un partenaire qui ne livre pas est un partenaire qui n'est pas payé."
+      en:
+        - "Steel or brass: the Consortium does not care, so long as goods arrive. Only one of the two contracts opens the next. What matters is that you keep your commitments."
+        - ""
+        - "Reminder: a partner who does not deliver is a partner who is not paid."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 3}
+
+  - id: c_plastique
+    dependencies: [rep_bronze]
+    repeatable: true
+    title: {fr: "Contrat : plastique", en: "Contract: plastic"}
+    icon: pneumaticcraft:plastic
+    x: 8
+    y: 8
+    description:
+      fr:
+        - "Le &eplastique&r de PneumaticCraft sert à tout, des coques aux circuits. &e64 feuilles&r par commande."
+        - ""
+        - "Ce n'est pas un travail de four : c'est une raffinerie, une pompe, une ligne de production. Montez-la une fois, regardez-la longtemps."
+      en:
+        - "PneumaticCraft's &eplastic&r serves everything, from hulls to circuits. &e64 sheets&r per order."
+        - ""
+        - "This is not furnace work: it is a refinery, a pump, a production line. Build it once, watch it for a long time."
+    tasks:
+      - {type: "item", item: "pneumaticcraft:plastic", count: 64, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 12}
+
+  - id: c_circuit
+    dependencies: [rep_bronze]
+    repeatable: true
+    title: {fr: "Contrat : circuits de base", en: "Contract: basic circuits"}
+    icon: mekanism:basic_control_circuit
+    x: 8
+    y: 10
+    description:
+      fr:
+        - "Les &ecircuits de contrôle de base&r de Mekanism intéressent toutes les colonies. &e32 pièces&r, par lots."
+        - ""
+        - "Un assembleur à haut débit et un stock d'osmium sans faille vous l'assurent."
+      en:
+        - "Mekanism's &ebasic control circuits&r interest every colony. &e32 pieces&r, in lots."
+        - ""
+        - "A high-throughput assembler and an unbroken osmium stock assure it."
+    tasks:
+      - {type: "item", item: "mekanism:basic_control_circuit", count: 32, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 12}
+
+  - id: rep_argent
+    dependencies: [c_metal, c_plastique]
+    title: {fr: "Réputation : Argent", en: "Reputation: Silver"}
+    icon: minecraft:iron_ingot
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "Vous détenez &e100 crédits&r. Le niveau &eArgent&r est accordé : les contrats de troisième catégorie, plus lourds, mieux payés, s'ouvrent."
+        - ""
+        - "Le Consortium remarque aussi que vous avez de plus en plus de moyens, et de moins en moins de questions. Ce n'est pas un reproche."
+      en:
+        - "You hold &e100 credits&r. &eSilver&r level is granted: third-category contracts, heavier and better paid, open."
+        - ""
+        - "The Consortium also notes that you have ever more means, and ever fewer questions. This is not a reproach."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 100}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 20}
+      - {type: "xp_levels", amount: 8}
+
+  - id: c_valve
+    dependencies: [rep_argent]
+    repeatable: true
+    title: {fr: "Contrat : circuits à lampes", en: "Contract: valve circuits"}
+    icon: galactic:valve_circuit
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Le &ecircuit à lampes&r est une pièce d'ingénierie lourde. Les colonies plus anciennes n'ont plus la main pour le fabriquer. &e16 pièces&r par commande."
+        - ""
+        - "Vous le savez : il demande de l'acier, du cuivre et un four à arc. Une ligne d'assemblage, sinon rien."
+      en:
+        - "The &evalve circuit&r is a heavy engineering part. Older colonies no longer have the hands to make it. &e16 pieces&r per order."
+        - ""
+        - "You know it: it takes steel, copper and an arc furnace. An assembly line, or nothing."
+    tasks:
+      - {type: "item", item: "galactic:valve_circuit", count: 16, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 24}
+
+  - id: c_pression
+    dependencies: [rep_argent]
+    repeatable: true
+    title: {fr: "Contrat : cellules de pression", en: "Contract: pressure cells"}
+    icon: galactic:pressure_cell
+    x: 12
+    y: 4
+    description:
+      fr:
+        - "La &ecellule de pression&r, du plastique et de l'acier assemblés sous pression. Le Consortium en place &e16&r à la fois."
+        - ""
+        - "Une imprimante de circuits avec un flux continu de plastique est le chemin évident."
+      en:
+        - "The &epressure cell&r, plastic and steel assembled under pressure. The Consortium places &e16&r at a time."
+        - ""
+        - "A circuit printer with a continuous flow of plastic is the obvious path."
+    tasks:
+      - {type: "item", item: "galactic:pressure_cell", count: 16, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 24}
+
+  - id: c_organique
+    dependencies: [rep_argent]
+    repeatable: true
+    title: {fr: "Contrat : circuits organiques", en: "Contract: organic circuits"}
+    icon: galactic:organic_circuit
+    x: 12
+    y: 8
+    description:
+      fr:
+        - "Le &ecircuit organique&r, mi-vivant, mi-métal. Les Hélion ne demandent pas comment vous le faites. &e8 pièces&r par commande, ce qui est lent à produire."
+        - ""
+        - "La biomasse et la source sont les goulots : n'attendez pas une usine propre au premier essai."
+      en:
+        - "The &eorganic circuit&r, half living, half metal. The Helions do not ask how you make it. &e8 pieces&r per order, which is slow to produce."
+        - ""
+        - "Biomass and source are the bottlenecks: do not expect a clean factory on the first try."
+    tasks:
+      - {type: "item", item: "galactic:organic_circuit", count: 8, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 28}
+
+  - id: c_circuit_av
+    dependencies: [rep_argent]
+    repeatable: true
+    title: {fr: "Contrat : circuits avancés", en: "Contract: advanced circuits"}
+    icon: mekanism:advanced_control_circuit
+    x: 12
+    y: 10
+    description:
+      fr:
+        - "Les &ecircuits de contrôle avancés&r de Mekanism, plus fins, plus rares. &e32 pièces&r, des quantités qu'on ne fabrique pas à la main."
+        - ""
+        - "Un réseau automatisé d'infusion et d'assemblage, ou une patience de moine."
+      en:
+        - "Mekanism's &eadvanced control circuits&r, finer, rarer. &e32 pieces&r, amounts that cannot be made by hand."
+        - ""
+        - "An automated infusion and assembly network, or the patience of a monk."
+    tasks:
+      - {type: "item", item: "mekanism:advanced_control_circuit", count: 32, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 30}
+
+  - id: rep_or
+    dependencies: [c_valve, c_pression, c_organique]
+    title: {fr: "Réputation : Or", en: "Reputation: Gold"}
+    icon: minecraft:gold_ingot
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: 6
+    description:
+      fr:
+        - "Vous détenez &e250 crédits&r. Le niveau &eOr&r est accordé : contrats de haut niveau, accès aux grosses commandes. Pour un partenaire de ce rang, le Consortium offre une vraie ligne directe."
+        - ""
+        - "Une question reste ouverte : pourquoi un tel intérêt pour Ysora ? Notre réponse : la rentabilité. Mais je vois des lignes que je ne devrais pas voir."
+      en:
+        - "You hold &e250 credits&r. &eGold&r level is granted: high-level contracts, access to large orders. For a partner of this rank, the Consortium offers a real direct line."
+        - ""
+        - "One question stays open: why so much interest in Ysora? Our answer: profitability. But I see lines I should not see."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 250}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 30}
+      - {type: "xp_levels", amount: 12}
+
+  - id: c_processeur
+    dependencies: [rep_or, magnetosphere:processeur]
+    repeatable: true
+    title: {fr: "Contrat : processeurs ioniques", en: "Contract: ionic processors"}
+    icon: galactic:ionic_processor
+    x: 16
+    y: 3
+    description:
+      fr:
+        - "Le &eprocesseur ionique&r est la marchandise la plus chère de notre catalogue. &e16 pièces&r par commande. Notre acheteur est une &eautre colonie&r, dont nous ne donnons pas le nom."
+        - ""
+        - "Vous avez déjà la ligne AE2 et l'osmium. Il ne reste plus qu'à la faire tourner sans interruption."
+      en:
+        - "The &eionic processor&r is the most expensive item in our catalog. &e16 pieces&r per order. Our buyer is &eanother colony&r, whose name we do not give."
+        - ""
+        - "You already have the AE2 line and the osmium. All that remains is to keep it running without interruption."
+    tasks:
+      - {type: "item", item: "galactic:ionic_processor", count: 16, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 48}
+
+  - id: c_alliage
+    dependencies: [rep_or, magnetosphere:alliage]
+    repeatable: true
+    title: {fr: "Contrat : alliage de Résonance", en: "Contract: resonance alloy"}
+    icon: galactic:resonance_alloy
+    x: 16
+    y: 9
+    description:
+      fr:
+        - "L'&ealliage de Résonance&r est une denrée que nous ne savons pas produire. &e8 lingots&r par commande. Nos équipes aimeraient comprendre comment vous y arrivez."
+        - ""
+        - "Livrez, soyez payé, et ne posez pas la question à voix haute."
+      en:
+        - "&eResonance alloy&r is a good we cannot produce. &e8 ingots&r per order. Our teams would like to understand how you do it."
+        - ""
+        - "Deliver, be paid, and do not ask the question out loud."
+    tasks:
+      - {type: "item", item: "galactic:resonance_alloy", count: 8, consume: true}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 50}
+
+  - id: boutique
+    dependencies: [reglement]
+    title: {fr: "La boutique du Consortium", en: "The Consortium shop"}
+    icon: minecraft:chest
+    x: 0
+    y: 13
+    description:
+      fr:
+        - "Nos &ecrédits&r sont acceptés dans nos entrepôts, dans la limite des stocks. Gamme : confort, vivres, rangement. Aucun composant d'ère : cela relèverait d'une autre division."
+        - ""
+        - "Chaque achat est un contrat à part. Livrez les crédits demandés, réclamez la marchandise. Le catalogue s'élargit avec votre réputation."
+      en:
+        - "Our &ecredits&r are accepted in our warehouses, while stocks last. Range: comfort, food, storage. No era components: that would fall to another division."
+        - ""
+        - "Each purchase is a separate contract. Deliver the requested credits, claim the goods. The catalog widens with your reputation."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:helion_credit", count: 2}
+
+  - id: achat_vivres
+    dependencies: [boutique]
+    repeatable: true
+    title: {fr: "Achat : vivres", en: "Purchase: provisions"}
+    icon: minecraft:cooked_beef
+    x: 2
+    y: 15
+    description:
+      fr:
+        - "Seize &esteaks cuits&r, sous vide, livrés frais. Nous ne précisons pas la provenance, vous ne la demandez pas. Le prix est de &e4 crédits&r."
+      en:
+        - "Sixteen &ecooked steaks&r, vacuum packed, delivered fresh. We do not specify the origin, you do not ask. The price is &e4 credits&r."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 4, consume: true}
+    rewards:
+      - {type: "item", item: "minecraft:cooked_beef", count: 16}
+
+  - id: achat_xp
+    dependencies: [boutique]
+    repeatable: true
+    title: {fr: "Achat : flacons d'expérience", en: "Purchase: experience bottles"}
+    icon: minecraft:experience_bottle
+    x: 2
+    y: 17
+    description:
+      fr:
+        - "Seize &eflacons d'expérience&r, pour qui préfère acheter son savoir. Le Consortium n'en voit aucun mal. Le prix est de &e8 crédits&r."
+      en:
+        - "Sixteen &eexperience bottles&r, for those who prefer to buy their knowledge. The Consortium sees no harm. The price is &e8 credits&r."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 8, consume: true}
+    rewards:
+      - {type: "item", item: "minecraft:experience_bottle", count: 16}
+
+  - id: achat_pommes
+    dependencies: [boutique]
+    repeatable: true
+    title: {fr: "Achat : pommes d'or", en: "Purchase: golden apples"}
+    icon: minecraft:golden_apple
+    x: 4
+    y: 13
+    description:
+      fr:
+        - "Quatre &epommes d'or&r : de quoi tenir un combat de plus. Un bien de première nécessité, selon nos conditions de vente. &e16 crédits&r."
+      en:
+        - "Four &egolden apples&r: enough to hold one more fight. A necessity, under our terms of sale. &e16 credits&r."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 16, consume: true}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple", count: 4}
+
+  - id: achat_coffre
+    dependencies: [rep_bronze, boutique]
+    repeatable: true
+    title: {fr: "Achat : coffre en fer", en: "Purchase: iron chest"}
+    icon: sophisticatedstorage:iron_chest
+    x: 4
+    y: 15
+    description:
+      fr:
+        - "Un &ecoffre en fer&r de rangement, vide, livré à l'emplacement de votre choix. Le Consortium ne fait pas la décoration. &e12 crédits&r. Niveau Bronze requis."
+      en:
+        - "An &eiron storage chest&r, empty, delivered to the location of your choice. The Consortium does not do decor. &e12 credits&r. Bronze level required."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 12, consume: true}
+    rewards:
+      - {type: "item", item: "sophisticatedstorage:iron_chest"}
+
+  - id: achat_sac
+    dependencies: [rep_bronze, boutique]
+    repeatable: true
+    title: {fr: "Achat : sac à dos", en: "Purchase: backpack"}
+    icon: sophisticatedbackpacks:backpack
+    x: 4
+    y: 17
+    description:
+      fr:
+        - "Un &esac à dos&r de base, rangement et confort sur le dos. Il se remplit, s'améliore et se partage. &e24 crédits&r. Niveau Bronze requis."
+      en:
+        - "A basic &ebackpack&r, storage and comfort on your back. It fills, upgrades and shares. &e24 credits&r. Bronze level required."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 24, consume: true}
+    rewards:
+      - {type: "item", item: "sophisticatedbackpacks:backpack"}
+
+  - id: achat_totem
+    dependencies: [rep_argent, boutique]
+    repeatable: true
+    title: {fr: "Achat : totem d'immortalité", en: "Purchase: totem of undying"}
+    icon: minecraft:totem_of_undying
+    x: 6
+    y: 15
+    description:
+      fr:
+        - "Un &etotem d'immortalité&r, pour les partenaires qui comptent mourir moins souvent. Notre assurance ne couvre pas les gardiens, le totem si. &e60 crédits&r. Niveau Argent requis."
+      en:
+        - "A &etotem of undying&r, for partners who plan to die less often. Our insurance does not cover guardians, the totem does. &e60 credits&r. Silver level required."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 60, consume: true}
+    rewards:
+      - {type: "item", item: "minecraft:totem_of_undying"}
+
+  - id: achat_gemmes
+    dependencies: [rep_argent, boutique]
+    repeatable: true
+    title: {fr: "Achat : poussière de gemme", en: "Purchase: gem dust"}
+    icon: apotheosis:gem_dust
+    x: 6
+    y: 17
+    description:
+      fr:
+        - "Seize &epoussières de gemme&r, pour qui n'a pas encore bâti sa chaîne de démontage. Le Consortium voit votre usine comme une concurrente, mais il vend quand même. &e30 crédits&r. Niveau Argent requis."
+      en:
+        - "Sixteen &egem dust&r, for those who have not yet built their breakdown chain. The Consortium sees your factory as a competitor, but sells anyway. &e30 credits&r. Silver level required."
+    tasks:
+      - {type: "item", item: "galactic:helion_credit", count: 30, consume: true}
+    rewards:
+      - {type: "item", item: "apotheosis:gem_dust", count: 16}

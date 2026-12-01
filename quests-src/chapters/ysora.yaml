@@ -1,0 +1,371 @@
+id: ysora
+group: exploration
+icon: gscore:regolith
+order: 0
+title: {fr: "Ysora", en: "Ysora"}
+subtitle: {fr: "Cratères, météorites, ruines", en: "Craters, meteorites, ruins"}
+quests:
+  - id: intro
+    dependencies: [naufrage:reveil]
+    title: {fr: "Carnet d'exploration", en: "Exploration log"}
+    subtitle: {fr: "Ysora", en: "Ysora"}
+    icon: gscore:regolith
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 4
+    description:
+      fr:
+        - "Mes capteurs sont à moitié aveugles, mais la carte se remplit à mesure que vous marchez. Ce chapitre est votre &ecarnet d'exploration&r : les visages d'Ysora, les pierres tombées du ciel, les ruines laissées avant nous."
+        - ""
+        - "Chaque lieu donne ce que l'établi ne donne pas : un matériau, un indice, une raison de repartir. Ne cherchez pas à tout voir d'un coup. Les cratères d'abord."
+        - ""
+        - "Cochez cette quête pour ouvrir la carte."
+      en:
+        - "My sensors are half blind, but the map fills in as you walk. This chapter is your &eexploration log&r: the faces of Ysora, the stones fallen from the sky, the ruins left before us."
+        - ""
+        - "Each place gives what the workbench cannot: a material, a clue, a reason to head out again. Do not try to see everything at once. Craters first."
+        - ""
+        - "Check this quest to open the map."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 2}
+
+  - id: crateres
+    dependencies: [intro]
+    title: {fr: "Champs de cratères", en: "Crater fields"}
+    icon: gscore:cobbled_regolith_stone
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "Ysora a été bombardée longtemps. Les &echamps de cratères&r en gardent la trace : un rebord relevé de pierre pavée de régolithe, un fond creux et lisse. Le sol y est vitrifié par endroits."
+        - ""
+        - "Marchez jusqu'au rebord. De là, on voit loin, et ce sont des lieux où le ciel a déjà laissé des cadeaux."
+      en:
+        - "Ysora was shelled for a long time. The &ecrater fields&r still show it: a raised rim of cobbled regolith stone, a hollow, smooth floor. The ground is vitrified in places."
+        - ""
+        - "Walk to the rim. You can see far from there, and these are places where the sky has already left gifts."
+    tasks:
+      - {type: "biome", biome: "galactic:crater_fields"}
+    rewards:
+      - {type: "item", item: "galactic:nutrient_bar", count: 2}
+      - {type: "xp", amount: 40}
+
+  - id: plateaux
+    dependencies: [intro]
+    title: {fr: "Hauts plateaux de basalte", en: "Basalt highlands"}
+    icon: minecraft:smooth_basalt
+    x: 2
+    y: 2
+    description:
+      fr:
+        - "Au-dessus des plaines, des plateaux de &ebasalte&r montent jusqu'à plus de cent blocs. Le vent y est constant et la vue dégagée : un bon endroit pour repérer le terrain avant de descendre."
+        - ""
+        - "Prenez de quoi remonter. Les falaises sont raides, et il n'y a pas d'eau pour amortir une chute."
+      en:
+        - "Above the plains, &ebasalt&r plateaus climb past a hundred blocks. The wind never drops and the view is clear: a good spot to scout the land before going down."
+        - ""
+        - "Bring something to climb back with. The cliffs are steep, and there is no water to soften a fall."
+    tasks:
+      - {type: "biome", biome: "galactic:basalt_highlands"}
+    rewards:
+      - {type: "xp", amount: 40}
+
+  - id: canyons
+    dependencies: [intro]
+    title: {fr: "Canyons morts", en: "Dead canyons"}
+    icon: minecraft:deepslate
+    x: 2
+    y: 4
+    description:
+      fr:
+        - "Les &ecanyons morts&r fendent la plaine comme des cicatrices. Leurs parois mettent la roche profonde à nu : on y lit les filons sans creuser."
+        - ""
+        - "Descendez avec prudence, par paliers. Les parois sont instables et les monstres de l'ombre aiment ces couloirs étroits."
+      en:
+        - "The &edead canyons&r split the plain like scars. Their walls lay the deep rock bare: you can read the veins without digging."
+        - ""
+        - "Go down carefully, in steps. The walls are unstable and shadow monsters like these narrow corridors."
+    tasks:
+      - {type: "biome", biome: "galactic:dead_canyons"}
+    rewards:
+      - {type: "xp", amount: 40}
+
+  - id: glace
+    dependencies: [intro]
+    title: {fr: "Plaines de glace", en: "Ice plains"}
+    icon: galactic:regolith_ice
+    x: 2
+    y: 6
+    description:
+      fr:
+        - "Dans les &eplaines de glace de régolithe&r, une fine couche de glace tassée recouvre le sol par plaques. C'est la seule glace naturelle d'Ysora, et pour longtemps la seule eau que nous aurons."
+        - ""
+        - "Notez l'endroit. Une base proche d'ici n'a pas à craindre la soif."
+      en:
+        - "In the &eregolith ice plains&r, a thin layer of packed ice covers the ground in patches. It is the only natural ice on Ysora, and for a long time the only water we will have."
+        - ""
+        - "Note the spot. A base near here need not fear thirst."
+    tasks:
+      - {type: "biome", biome: "galactic:regolith_ice_plains"}
+    rewards:
+      - {type: "item", item: "galactic:regolith_ice", count: 8}
+      - {type: "xp", amount: 40}
+
+  - id: epave
+    dependencies: [intro]
+    title: {fr: "Retour à l'épave", en: "Back to the wreck"}
+    icon: galactic:hull_plating
+    x: 2
+    y: 8
+    description:
+      fr:
+        - "La &eMéridienne&r n'a pas fini de servir. Son blindage, le &ebloc de coque&r, se brise au marteau d'Ex Deorum en ferraille : deux à quatre morceaux à chaque coup."
+        - ""
+        - "Huit blocs suffisent pour les besoins du début. Cassez ce qui dépasse du cratère, laissez le poste de commandement en paix : j'y tiens."
+      en:
+        - "The &eMeridian&r is not done being useful. Its armor, the &ehull plating block&r, breaks under an Ex Deorum hammer into scrap: two to four pieces per hit."
+        - ""
+        - "Eight blocks cover early needs. Break what sticks out of the crater, and leave the command post alone: I am attached to it."
+    tasks:
+      - {type: "item", item: "galactic:hull_plating", count: 8}
+    rewards:
+      - {type: "item", item: "galactic:meridian_scrap", count: 8}
+      - {type: "xp", amount: 40}
+
+  - id: boussole
+    dependencies: [crateres]
+    title: {fr: "La boussole de météorite", en: "The meteorite compass"}
+    icon: ae2:meteorite_compass
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Certains cratères ne sont pas vides : une &emétorite&r y dort, un bloc de pierre céleste caché sous la poussière. &eAE2&r fournit de quoi la trouver, la &eboussole de météorite&r."
+        - ""
+        - "Elle pointe vers la météorite la plus proche. Sa recette est dans JEI. Gardez-la sur la barre d'objets : l'aiguille tourne tant qu'il reste quelque chose à trouver."
+      en:
+        - "Some craters are not empty: a &emeteorite&r sleeps there, a block of sky stone hidden under the dust. &eAE2&r provides a way to find it, the &emeteorite compass&r."
+        - ""
+        - "It points to the nearest meteorite. Its recipe is in JEI. Keep it on your hotbar: the needle spins as long as something is left to find."
+    tasks:
+      - {type: "item", item: "ae2:meteorite_compass"}
+    rewards:
+      - {type: "xp", amount: 50}
+
+  - id: meteorite
+    dependencies: [boussole]
+    title: {fr: "Pierre tombée du ciel", en: "Stone from the sky"}
+    icon: ae2:sky_stone_block
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 0
+    description:
+      fr:
+        - "Suivez l'aiguille jusqu'à une &emétorite&r : un cratère rond, une boule de pierre céleste sombre et très dure, parfois un coffre dans la cavité."
+        - ""
+        - "La pierre céleste ne se brise qu'à la pioche en diamant. C'est la base de l'électronique fine d'AE2, et nous en aurons besoin à l'ère de la Magnétosphère. Mieux vaut savoir où elle est."
+      en:
+        - "Follow the needle to a &emeteorite&r: a round crater, a ball of dark, very hard sky stone, sometimes a chest in the cavity."
+        - ""
+        - "Sky stone only breaks under a diamond pickaxe. It is the base of AE2's fine electronics, and we will need it in the Magnetosphere era. Better to know where it is."
+    tasks:
+      - {type: "structure", structure: "ae2:meteorite"}
+    rewards:
+      - {type: "item", item: "ae2:sky_dust", count: 4}
+      - {type: "xp", amount: 70}
+
+  - id: puits
+    dependencies: [intro]
+    title: {fr: "Le puits des pleurs", en: "The weeping well"}
+    icon: malum:tainted_rock
+    x: 4
+    y: 4
+    description:
+      fr:
+        - "Au détour d'un champ, une ruine que je ne reconnais pas : un puits de pierre sombre, des colonnes cassées, un air étrangement lourd. Pas des Architectes. Une autre main a bâti ici, longtemps avant eux."
+        - ""
+        - "C'est le &epuits des pleurs&r. Approchez sans toucher à rien dans un premier temps, et regardez."
+      en:
+        - "In the middle of a field, a ruin I do not recognize: a well of dark stone, broken columns, an oddly heavy air. Not the Architects. Another hand built here, long before them."
+        - ""
+        - "This is the &eweeping well&r. Approach without touching anything at first, and look."
+    tasks:
+      - {type: "structure", structure: "malum:weeping_well"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: savoir
+    dependencies: [meteorite, puits]
+    dependency_requirement: one
+    title: {fr: "Premier site fouillé", en: "First site explored"}
+    icon: minecraft:brush
+    x: 8
+    y: 2
+    description:
+      fr:
+        - "Une pierre céleste ou un puits sombre : l'un ou l'autre me suffit. Vous avez mis le pied dans un lieu qui n'a pas été fait pour la survie, et c'est ainsi qu'on apprend la forme réelle de cette planète."
+        - ""
+        - "Les &eÉchos&r murmurent déjà dans mes mémoires de bord. Ils parlent d'un monde qui a connu l'eau et le chant, puis qui a cessé."
+      en:
+        - "A sky stone or a dark well: either one is enough for me. You have set foot in a place not made for survival, and that is how one learns the true shape of this planet."
+        - ""
+        - "The &eEchoes&r already whisper in my on-board memories. They speak of a world that knew water and song, then stopped."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: archives
+    dependencies: [savoir]
+    title: {fr: "Fragments d'Archives", en: "Archive fragments"}
+    icon: galactic:architect_fragment
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Les Architectes ont laissé des &efragments&r : des plaquettes de données gravées, lisibles par mon décodeur une fois traitées à l'&eorbe d'énergie&r de Powah. Pour l'instant, seuls les gardiens en portent. Mes cartes ne montrent pas encore de ruines à fouiller."
+        - ""
+        - "Un seul fragment suffit à vérifier que la voie est la bonne. Il en faudra beaucoup plus pour les Portes."
+      en:
+        - "The Architects left &efragments&r: engraved data tablets, readable by my decoder once processed in Powah's &eenergizing orb&r. For now only the guardians carry them. My maps do not show ruins to dig yet."
+        - ""
+        - "A single fragment is enough to check that the path is the right one. Many more will be needed for the Gates."
+    tasks:
+      - {type: "item", item: "galactic:architect_fragment"}
+    rewards:
+      - {type: "xp", amount: 90}
+
+  - id: tamis_meca
+    dependencies: [glace]
+    title: {fr: "Le tamis mécanique", en: "The mechanical sieve"}
+    icon: exdeorum:mechanical_sieve
+    x: 4
+    y: 6
+    description:
+      fr:
+        - "Le tamis à la main donne une glace de régolithe pour quatre ou cinq blocs. Pour boire, cuire et cultiver, ce sera bientôt trop lent. Le &etamis mécanique&r d'Ex Deorum tamise tout seul, branché au courant, et accepte les mailles que vous connaissez."
+        - ""
+        - "Posez-le au-dessus d'un coffre ou d'un tuyau, glissez une maille de fer et du régolithe : il fait le reste. Premier pas vers une vraie usine."
+      en:
+        - "The hand sieve gives one regolith ice for four or five blocks. For drinking, cooking and farming, that will soon be too slow. Ex Deorum's &emechanical sieve&r sifts by itself, plugged into power, and accepts the meshes you know."
+        - ""
+        - "Place it over a chest or a pipe, slip in an iron mesh and regolith: it does the rest. First step towards a real factory."
+    tasks:
+      - {type: "item", item: "exdeorum:mechanical_sieve"}
+    rewards:
+      - {type: "item", item: "exdeorum:iron_mesh"}
+      - {type: "xp", amount: 60}
+
+  - id: glace_usine
+    dependencies: [tamis_meca]
+    title: {fr: "Une mine de glace", en: "An ice mine"}
+    icon: galactic:regolith_ice
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 6
+    description:
+      fr:
+        - "Le Cœur boit l'eau par seaux, les cultures aussi, et le creuset ne rend que 250 mB par morceau de glace. &e256 glaces de régolithe&r représentent plus de mille blocs tamisés : une corvée pour un bras, une promenade pour une machine."
+        - ""
+        - "Alimentez le tamis par un tuyau ou un entonnoir, récupérez la glace dans un coffre. Si votre tamis tourne pendant que vous explorez, vous avez gagné."
+      en:
+        - "The Core drinks water by the bucket, crops too, and the crucible gives back only 250 mB per piece of ice. &e256 regolith ice&r means over a thousand sifted blocks: a chore for an arm, a stroll for a machine."
+        - ""
+        - "Feed the sieve through a pipe or a funnel, collect the ice in a chest. If your sieve runs while you explore, you have won."
+    tasks:
+      - {type: "item", item: "galactic:regolith_ice", count: 256}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "item", item: "minecraft:iron_ingot", count: 16}
+      - {type: "xp_levels", amount: 6}
+
+  - id: pylone
+    dependencies: [atmosphere:palier1]
+    title: {fr: "Un pylône de terraformation", en: "A terraforming pylon"}
+    icon: gscore:terraforming_pylon
+    x: 4
+    y: 8
+    description:
+      fr:
+        - "Le &epylône de terraformation&r étend la zone vivante. Posez-le, branchez-le au courant par câble ou tuyau, puis clic droit main vide : je vous donne son rayon, son énergie et ce qu'il attend."
+        - ""
+        - "Il choisit une colonne au hasard dans son rayon, y réécrit le biome et change le sol. Il ne charge jamais un chunk : restez près pour qu'il travaille. Plus le palier est élevé, plus la terre devient belle."
+      en:
+        - "The &eterraforming pylon&r extends the living zone. Place it, connect it to power by cable or pipe, then right click with an empty hand: I give you its radius, its energy and what it waits for."
+        - ""
+        - "It picks a random column in its radius, rewrites its biome and changes the ground. It never loads a chunk: stay close so that it can work. The higher the stage, the nicer the soil becomes."
+    tasks:
+      - {type: "item", item: "gscore:terraforming_pylon"}
+    rewards:
+      - {type: "xp", amount: 80}
+
+  - id: steppe
+    dependencies: [pylone]
+    title: {fr: "La steppe naît", en: "The steppe is born"}
+    icon: minecraft:dirt
+    x: 6
+    y: 8
+    description:
+      fr:
+        - "Les premières colonnes touchées deviennent une &esteppe terraformée&r : du régolithe qui devient terre stérile, ou terre. Pas de verdure, mais un sol qui boit l'eau au lieu de la rejeter."
+        - ""
+        - "Entrez dans la zone et regardez le ciel : il tourne au bleu. C'est un début modeste, et c'est le vôtre."
+      en:
+        - "The first touched columns become a &eterraformed steppe&r: regolith turning into barren dirt, or dirt. No greenery, but soil that drinks water instead of rejecting it."
+        - ""
+        - "Step into the zone and look at the sky: it turns blue. A modest start, and yours."
+    tasks:
+      - {type: "biome", biome: "gscore:terraformed_steppe"}
+    rewards:
+      - {type: "item", item: "minecraft:bone_meal", count: 16}
+      - {type: "xp", amount: 60}
+
+  - id: prairie
+    dependencies: [steppe, biosphere:palier3]
+    title: {fr: "La prairie", en: "The meadow"}
+    icon: minecraft:grass_block
+    x: 8
+    y: 8
+    description:
+      fr:
+        - "Au palier de la Biosphère, le pylône change de ton : la &eprairie terraformée&r se couvre d'herbe, de fleurs, et les animaux de ferme reviennent. La steppe déjà faite est refaite au fil des passages."
+        - ""
+        - "Laissez le pylône travailler, puis revenez voir. Ce que vous aurez devant les yeux n'a pas existé sur Ysora depuis des siècles."
+      en:
+        - "At the Biosphere stage, the pylon changes its tune: the &eterraformed meadow&r covers itself with grass and flowers, and farm animals return. The finished steppe is redone over time."
+        - ""
+        - "Let the pylon work, then come back to see. What you will have before your eyes has not existed on Ysora for centuries."
+    tasks:
+      - {type: "biome", biome: "gscore:terraformed_meadow"}
+    rewards:
+      - {type: "item", item: "minecraft:oak_sapling", count: 4}
+      - {type: "xp", amount: 70}
+
+  - id: foret
+    dependencies: [prairie]
+    optional: true
+    title: {fr: "La forêt qui vieillit", en: "The aging forest"}
+    icon: minecraft:oak_log
+    x: 10
+    y: 8
+    description:
+      fr:
+        - "Une prairie revisitée peut vieillir en &eforêt terraformée&r : de rares pousses de chêne et de bouleau, puis des arbres. C'est lent, c'est le hasard qui travaille."
+        - ""
+        - "Quête facultative, mais prenez un instant : sous un arbre qui a poussé là où il n'y avait que du gravier, on pense à autre chose qu'à la survie."
+      en:
+        - "A revisited meadow can age into a &eterraformed forest&r: rare oak and birch saplings, then trees. It is slow; chance does the work."
+        - ""
+        - "Optional quest, but take a moment: under a tree that grew where there was only gravel, you think about something other than survival."
+    tasks:
+      - {type: "biome", biome: "gscore:terraformed_forest"}
+    rewards:
+      - {type: "item", item: "minecraft:apple", count: 4}
+      - {type: "xp_levels", amount: 3}

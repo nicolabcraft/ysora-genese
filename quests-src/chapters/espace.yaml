@@ -1,0 +1,530 @@
+id: espace
+group: exploration
+icon: ad_astra:tier_1_rocket
+order: 1
+title: {fr: "L'Espace", en: "Space"}
+subtitle: {fr: "Fusées, oxygène, métaux d'ailleurs", en: "Rockets, oxygen, metals from elsewhere"}
+quests:
+  - id: intro
+    dependencies: [eveil:nasa]
+    title: {fr: "Au-delà du ciel", en: "Beyond the sky"}
+    subtitle: {fr: "Ad Astra", en: "Ad Astra"}
+    icon: ad_astra:tier_1_rocket
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 6
+    description:
+      fr:
+        - "Ysora n'est pas seule. Autour d'elle tournent une lune, deux mondes brûlants, une planète rouge et un monde de glace. Chacun cache un métal que la Méridienne n'avait pas dans ses soutes : &edesh&r, &eostrum&r, &ecalorite&r."
+        - ""
+        - "Ce chapitre suit la route des fusées d'&eAd Astra&r, de l'oxygène jusqu'au dernier astre. Les tutoriels d'abord, les usines ensuite : le Cœur demande des quantités que personne ne fabrique à la main."
+        - ""
+        - "Cochez pour ouvrir la route."
+      en:
+        - "Ysora is not alone. Around it turn a moon, two burning worlds, a red planet and a world of ice. Each hides a metal the Meridian never had in its holds: &edesh&r, &eostrum&r, &ecalorite&r."
+        - ""
+        - "This chapter follows the rocket road of &eAd Astra&r, from oxygen to the last body. Tutorials first, factories after: the Core wants quantities no one makes by hand."
+        - ""
+        - "Check to open the road."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 4}
+
+  - id: oxygene
+    dependencies: [intro]
+    title: {fr: "Fabriquer de l'air", en: "Making air"}
+    icon: ad_astra:oxygen_loader
+    x: 2
+    y: 3
+    description:
+      fr:
+        - "Sans air, pas de sortie. Le &echargeur d'oxygène&r remplit les réservoirs et les combinaisons. Il demande du courant et de quoi produire le gaz : sa recette et son alimentation sont dans JEI."
+        - ""
+        - "Posez-le dans votre base, avant le départ, et vérifiez qu'il remplit bien une combinaison. Une combinaison vide sur la Lune se vide en quelques minutes."
+      en:
+        - "No air, no outing. The &eoxygen loader&r fills tanks and suits. It needs power and what it takes to produce the gas: its recipe and feed are in JEI."
+        - ""
+        - "Place it in your base before departure, and check that it really fills a suit. An empty suit on the Moon runs dry in minutes."
+    tasks:
+      - {type: "item", item: "ad_astra:oxygen_loader"}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: distributeur
+    dependencies: [oxygene]
+    title: {fr: "Une pièce où respirer", en: "A room to breathe in"}
+    icon: ad_astra:oxygen_distributor
+    x: 4
+    y: 3
+    description:
+      fr:
+        - "Le &edistributeur d'oxygène&r remplit d'air une pièce &escellée&r : murs pleins, vitres, et un &esas&r à la porte. Un seul trou et le gaz s'échappe."
+        - ""
+        - "Construisez une petite salle, posez le distributeur, branchez-le. Quand les particules apparaissent dans la pièce, retirez votre casque : c'est le premier foyer humain hors d'Ysora."
+      en:
+        - "The &eoxygen distributor&r fills a &esealed&r room with air: solid walls, windows, and an &eairlock&r at the door. One hole and the gas escapes."
+        - ""
+        - "Build a small room, place the distributor, plug it in. When particles show up inside, take off your helmet: it is the first human home off Ysora."
+    tasks:
+      - {type: "item", item: "ad_astra:oxygen_distributor"}
+      - {type: "item", item: "ad_astra:airlock"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: gravite
+    dependencies: [distributeur]
+    title: {fr: "Peser comme chez soi", en: "Weighing like home"}
+    icon: ad_astra:gravity_normalizer
+    x: 6
+    y: 3
+    description:
+      fr:
+        - "Sur la Lune, la pesanteur est faible, sur d'autres mondes elle est forte. Le &enormalisateur de gravité&r la ramène à ce que vos jambes connaissent, dans la zone qu'il couvre."
+        - ""
+        - "Posez-le dans la salle de l'oxygène. C'est un confort, pas une nécessité, mais une base où l'on ne rebondit pas est plus facile à habiter."
+      en:
+        - "On the Moon gravity is weak, on other worlds it is strong. The &egravity normalizer&r brings it back to what your legs know, inside the zone it covers."
+        - ""
+        - "Place it in the oxygen room. A comfort, not a necessity, but a base where you do not bounce is easier to live in."
+    tasks:
+      - {type: "item", item: "ad_astra:gravity_normalizer"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: carburant
+    dependencies: [intro]
+    title: {fr: "Carburant de fusée", en: "Rocket fuel"}
+    icon: ad_astra:fuel_refinery
+    x: 2
+    y: 6
+    description:
+      fr:
+        - "Une fusée ne vole pas à l'espoir. Le &eraffineur de carburant&r transforme le pétrole en &ecarburant&r, que les fusées de rang 1 à 3 acceptent. Le pétrole se trouve dans les puits, sous la surface."
+        - ""
+        - "Premier objectif : un seau de carburant. Il remplit le réservoir du lanceur, et vous dit que la chaîne fonctionne avant de risquer une fusée entière."
+      en:
+        - "A rocket does not fly on hope. The &efuel refinery&r turns oil into &efuel&r, which rockets of tiers 1 to 3 accept. Oil is found in wells, under the surface."
+        - ""
+        - "First goal: a bucket of fuel. It fills the rocket's tank, and tells you the chain works before you risk a whole rocket."
+    tasks:
+      - {type: "item", item: "ad_astra:fuel_bucket"}
+    rewards:
+      - {type: "item", item: "ad_astra:steel_ingot", count: 4}
+      - {type: "xp", amount: 60}
+
+  - id: astrodux
+    dependencies: [intro]
+    title: {fr: "L'Astrodux", en: "The Astrodux"}
+    icon: ad_astra:astrodux
+    x: 2
+    y: 9
+    description:
+      fr:
+        - "L'&eAstrodux&r est le guide d'Ad Astra : recettes, machines, planètes, une page par sujet. Il est plus complet que mes notes et il ne tombe jamais en panne."
+        - ""
+        - "Gardez-le dans l'inventaire. Quand une recette de ce chapitre vous manque, c'est là qu'il faut regarder en premier."
+      en:
+        - "The &eAstrodux&r is Ad Astra's guide: recipes, machines, planets, one page per topic. It is more complete than my notes and it never breaks down."
+        - ""
+        - "Keep it in your inventory. When a recipe in this chapter eludes you, look there first."
+    tasks:
+      - {type: "item", item: "ad_astra:astrodux"}
+    rewards:
+      - {type: "xp", amount: 40}
+
+  - id: rover
+    dependencies: [eveil:lune]
+    title: {fr: "Le rover", en: "The rover"}
+    icon: ad_astra:tier_1_rover
+    x: 4
+    y: 11
+    description:
+      fr:
+        - "Marcher sur la Lune est lent et dangereux. Le &erover&r roule sur le régolithe lunaire, porte votre matériel et possède son propre coffre."
+        - ""
+        - "Il a besoin de carburant comme une fusée. Prévoyez un bidon, et ne l'abandonnez pas loin d'une base : retrouver une épave sans carte est un sport pénible."
+      en:
+        - "Walking on the Moon is slow and dangerous. The &erover&r rolls over lunar regolith, carries your gear and has its own chest."
+        - ""
+        - "It needs fuel like a rocket. Bring a can, and do not leave it far from a base: finding a wreck without a map is a tedious sport."
+    tasks:
+      - {type: "item", item: "ad_astra:tier_1_rover"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: jetpack
+    dependencies: [eveil:lune]
+    title: {fr: "Le jetpack", en: "The jetpack"}
+    icon: mekanism:jetpack
+    x: 4
+    y: 13
+    description:
+      fr:
+        - "Autre manière de s'affranchir du sol : le &ejetpack&r de Mekanism. Il consomme de l'hydrogène plutôt que du carburant, et se pilote dans les trois dimensions."
+        - ""
+        - "Plus rapide qu'un rover, moins chargé. À vous de voir si vous préférez les roues ou les ailes."
+      en:
+        - "Another way to free yourself from the ground: Mekanism's &ejetpack&r. It burns hydrogen rather than fuel, and flies in all three dimensions."
+        - ""
+        - "Faster than a rover, but carries less. Wheels or wings, your call."
+    tasks:
+      - {type: "item", item: "mekanism:jetpack"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: mobilite
+    dependencies: [rover, jetpack]
+    dependency_requirement: one
+    title: {fr: "Rouler ou voler", en: "Roll or fly"}
+    icon: minecraft:compass
+    x: 6
+    y: 12
+    description:
+      fr:
+        - "L'un ou l'autre : un véhicule ou un équipement. Les deux vous mènent loin des bases sans y laisser les pieds. Le choix ne ferme aucune porte, vous pourrez toujours avoir l'autre plus tard."
+        - ""
+        - "Retenez la règle : sur un autre astre, la mobilité est de la sécurité."
+      en:
+        - "One or the other: a vehicle or a piece of gear. Both take you far from bases without leaving your feet there. The choice closes no door, you can always get the other later."
+        - ""
+        - "Keep the rule in mind: on another body, mobility is safety."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "ad_astra:desh_plate", count: 2}
+      - {type: "xp", amount: 60}
+
+  - id: lunariens
+    dependencies: [eveil:lune]
+    title: {fr: "Les villages lunaires", en: "Lunar villages"}
+    icon: ad_astra:lunarian_wandering_trader_spawn_egg
+    x: 8
+    y: 9
+    description:
+      fr:
+        - "Les lunes d'Ad Astra ne sont pas désertes. Des &elunariens&r y ont bâti des villages, et certains marchands errent entre les dunes. Leurs échoppes servent aux échanges de matières premières."
+        - ""
+        - "Cherchez un &evillage lunaire&r et visitez-le. Je n'y vois aucun hôte hostile, mais gardez la distance quand on lève une arme."
+      en:
+        - "Ad Astra's moons are not deserted. &eLunarians&r built villages there, and some merchants wander between the dunes. Their stalls serve for exchanging raw materials."
+        - ""
+        - "Look for a &elunar village&r and visit it. I see no hostile hosts there, but keep your distance when a weapon is raised."
+    tasks:
+      - {type: "structure", structure: "ad_astra:lunarian_village"}
+    rewards:
+      - {type: "item", item: "minecraft:emerald", count: 4}
+      - {type: "xp", amount: 80}
+
+  - id: desh_usine
+    dependencies: [eveil:desh]
+    title: {fr: "Une mine de desh", en: "A desh mine"}
+    icon: ad_astra:desh_block
+    shape: hexagon
+    size: 1.5
+    x: 8
+    y: 12
+    description:
+      fr:
+        - "Le Cœur de Genèse veut &e16 blocs de desh&r au palier Éveil : cent quarante-quatre lingots. Les fusées de rang 2 en consomment aussi, en plaques, en moteurs et en réservoirs."
+        - ""
+        - "Le minerai de desh se trouve sous la surface lunaire, en filons clairsemés. Plantez-y des foreuses, rapatriez le minerai par coffre ou par tuyau, fondez-le sur place. Personne ne fait ça à la pioche."
+      en:
+        - "The Genesis Core wants &e16 desh blocks&r at the Awakening stage: one hundred and forty-four ingots. Tier 2 rockets use it too, in plates, engines and tanks."
+        - ""
+        - "Desh ore lies under the lunar surface, in sparse veins. Plant drills there, ship the ore home by chest or pipe, smelt it on the spot. Nobody does this by pickaxe."
+    tasks:
+      - {type: "item", item: "ad_astra:desh_block", count: 16}
+    rewards:
+      - {type: "item", item: "ad_astra:desh_plate", count: 16}
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "xp_levels", amount: 8}
+
+  - id: tier2
+    dependencies: [desh_usine, carburant]
+    title: {fr: "Fusée de rang 2", en: "Tier 2 rocket"}
+    icon: ad_astra:tier_2_rocket
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "Avec le desh, le moteur et le réservoir de rang 2 deviennent possibles. Cette fusée monte plus haut, tient plus de carburant et ouvre Mars."
+        - ""
+        - "Assemblez-la à la table de la NASA, sur le même plan que la première. Une fusée refaite sans test, c'est une fusée perdue : essayez d'abord un tour d'orbite."
+      en:
+        - "With desh, the tier 2 engine and tank become possible. This rocket climbs higher, holds more fuel and opens Mars."
+        - ""
+        - "Assemble it at the NASA workbench, the same way as the first. A rocket rebuilt without testing is a lost rocket: try an orbit first."
+    tasks:
+      - {type: "item", item: "ad_astra:tier_2_rocket"}
+    rewards:
+      - {type: "xp_levels", amount: 5}
+
+  - id: orbite
+    dependencies: [tier2]
+    optional: true
+    title: {fr: "Une station en orbite", en: "A station in orbit"}
+    icon: ad_astra:earth_globe
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Au-dessus d'Ysora, l'&eorbite&r est un lieu à part : pas de sol, pas de ciel, seulement le noir et le disque de la planète sous vos pieds. Les Architectes y ont posé des stations."
+        - ""
+        - "Allez-y un instant, puis redescendez. Si vous y laissez un jour une base, souvenez-vous que l'oxygène ne s'y improvise pas."
+      en:
+        - "Above Ysora, &eorbit&r is a place apart: no ground, no sky, only the dark and the planet's disc under your feet. The Architects once placed stations there."
+        - ""
+        - "Go for a moment, then come back down. If you ever leave a base there, remember oxygen cannot be improvised."
+    tasks:
+      - {type: "dimension", dimension: "ad_astra:earth_orbit"}
+    rewards:
+      - {type: "xp", amount: 80}
+
+  - id: mars
+    dependencies: [tier2]
+    title: {fr: "Mars, la planète rouge", en: "Mars, the red planet"}
+    icon: ad_astra:mars_globe
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 6
+    description:
+      fr:
+        - "Mars : une poussière rouge, un ciel rose, des raptors qui vous guettent. Le gisement d'&eostrum&r y est partout, le diamant aussi, la glace de gel en bordure des cratères."
+        - ""
+        - "Préparez une base étanche avant de vous aventurer. Mars est moins hostile que la Lune, ce qui incite à baisser sa garde."
+      en:
+        - "Mars: red dust, a pink sky, raptors watching you. The &eostrum&r deposit lies everywhere, diamond too, ice shards at the edge of craters."
+        - ""
+        - "Prepare a sealed base before venturing out. Mars is less hostile than the Moon, which tempts you to lower your guard."
+    tasks:
+      - {type: "dimension", dimension: "ad_astra:mars"}
+    rewards:
+      - {type: "xp_levels", amount: 6}
+
+  - id: mars_temple
+    dependencies: [mars]
+    optional: true
+    title: {fr: "Le temple de Mars", en: "The Mars temple"}
+    icon: ad_astra:mars_stone_bricks
+    x: 14
+    y: 4
+    description:
+      fr:
+        - "Un &etemple de Mars&r a survécu à la poussière. Les murs sont couverts de glyphes, et les coffres, quand il en reste, valent le détour."
+        - ""
+        - "Les Architectes ne l'ont pas construit, mais ils l'ont connu : des gravures de leurs Portes y sont visibles. Prenez un instant pour les lire, ou mieux, photographiez-les."
+      en:
+        - "A &eMars temple&r has survived the dust. The walls are covered with glyphs, and chests, when any remain, are worth the trip."
+        - ""
+        - "The Architects did not build it, but they knew it: carvings of their Gates are visible. Take a moment to read them, or better, take a picture."
+    tasks:
+      - {type: "structure", structure: "ad_astra:mars_temple"}
+    rewards:
+      - {type: "item", item: "minecraft:diamond", count: 2}
+      - {type: "xp", amount: 90}
+
+  - id: ostrum_usine
+    dependencies: [mars]
+    title: {fr: "Le front d'ostrum", en: "The ostrum front"}
+    icon: ad_astra:ostrum_ingot
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 9
+    description:
+      fr:
+        - "L'&eostrum&r fait les moteurs et les réservoirs de rang 3, et il en faut beaucoup : une fusée en coûte des dizaines de plaques. &e64 lingots&r, ce n'est qu'une première tranche."
+        - ""
+        - "Posez une chaîne : foreuses sur le filon, tuyau jusqu'à un four, coffre à la sortie. Mars ne vous attend pas, mais votre fusée de rang 3 si."
+      en:
+        - "&eOstrum&r makes the tier 3 engines and tanks, and a lot of it is needed: a rocket costs dozens of plates. &e64 ingots&r is only a first batch."
+        - ""
+        - "Lay down a chain: drills on the vein, a pipe to a furnace, a chest at the exit. Mars does not wait for you, but your tier 3 rocket does."
+    tasks:
+      - {type: "item", item: "ad_astra:ostrum_ingot", count: 64}
+    rewards:
+      - {type: "item", item: "ad_astra:ostrum_plate", count: 16}
+      - {type: "item", item: "galactic:survival_ration", count: 6}
+      - {type: "xp_levels", amount: 8}
+
+  - id: tier3
+    dependencies: [ostrum_usine]
+    title: {fr: "Fusée de rang 3", en: "Tier 3 rocket"}
+    icon: ad_astra:tier_3_rocket
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: 8
+    description:
+      fr:
+        - "Le rang 3 mène aux mondes brûlants : Vénus, Mercure. Le moteur d'ostrum encaisse la chaleur, mais pas la précipitation. Vérifiez réservoir, ailerons et cône avant de décoller."
+        - ""
+        - "Embarquez de quoi survivre à la chaleur : la combinaison de base n'aime pas les eaux acides de Vénus."
+      en:
+        - "Tier 3 leads to the burning worlds: Venus, Mercury. The ostrum engine endures heat, but not haste. Check tank, fins and cone before takeoff."
+        - ""
+        - "Bring what it takes to survive the heat: the basic suit does not like Venus's acid."
+    tasks:
+      - {type: "item", item: "ad_astra:tier_3_rocket"}
+    rewards:
+      - {type: "xp_levels", amount: 6}
+
+  - id: venus
+    dependencies: [tier3]
+    title: {fr: "Vénus, l'enfer acide", en: "Venus, the acid hell"}
+    icon: ad_astra:venus_globe
+    shape: hexagon
+    size: 1.5
+    x: 16
+    y: 6
+    description:
+      fr:
+        - "Vénus : pression écrasante, pluies d'acide, chaleur à fondre le plomb. Seules des créatures étranges y vivent, comme les &ecreepers sulfureux&r."
+        - ""
+        - "C'est là que dort la &ecalorite&r, le métal du dernier rang. Descendez par petites expéditions, remontez à la moindre alerte."
+      en:
+        - "Venus: crushing pressure, acid rain, heat enough to melt lead. Only strange creatures live there, like &esulfur creepers&r."
+        - ""
+        - "There sleeps &ecalorite&r, the metal of the last tier. Go down in small expeditions, come back at the first alert."
+    tasks:
+      - {type: "dimension", dimension: "ad_astra:venus"}
+    rewards:
+      - {type: "xp_levels", amount: 8}
+
+  - id: mercure
+    dependencies: [tier3]
+    optional: true
+    title: {fr: "Mercure, la forge nue", en: "Mercury, the naked forge"}
+    icon: ad_astra:mercury_globe
+    x: 16
+    y: 10
+    description:
+      fr:
+        - "Mercure : pas d'air du tout, un jour qui brûle et une nuit qui glace. Peu de minerai, beaucoup de fer, et des vues que la Méridienne n'aurait pas pu rêver."
+        - ""
+        - "Planète facultative pour la matière, indispensable pour qui veut dire qu'il a tout parcouru. Je note dans mon registre : première arrivée humaine."
+      en:
+        - "Mercury: no air at all, a day that burns and a night that freezes. Little ore, much iron, and views the Meridian could not have dreamed of."
+        - ""
+        - "Optional for materials, essential for anyone who wants to say they have seen it all. I log it in my register: first human arrival."
+    tasks:
+      - {type: "dimension", dimension: "ad_astra:mercury"}
+    rewards:
+      - {type: "xp_levels", amount: 5}
+
+  - id: calorite_usine
+    dependencies: [venus]
+    title: {fr: "La chaîne de calorite", en: "The calorite chain"}
+    icon: ad_astra:calorite_ingot
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 8
+    description:
+      fr:
+        - "La &ecalorite&r est la matière des moteurs de rang 4, et il en faut beaucoup. Elle ne se récolte qu'à Vénus, sous la pluie acide."
+        - ""
+        - "&e64 lingots&r en sortie. Blindez vos machines contre l'acide, ou rapatriez le minerai brut et fondez-le chez vous."
+      en:
+        - "&eCalorite&r is the stuff of tier 4 engines, and a lot of it is needed. It is only harvested on Venus, under acid rain."
+        - ""
+        - "&e64 ingots&r out. Armor your machines against acid, or bring the raw ore home and smelt it there."
+    tasks:
+      - {type: "item", item: "ad_astra:calorite_ingot", count: 64}
+    rewards:
+      - {type: "item", item: "ad_astra:calorite_plate", count: 16}
+      - {type: "item", item: "galactic:survival_ration", count: 6}
+      - {type: "xp_levels", amount: 10}
+
+  - id: tier4
+    dependencies: [calorite_usine]
+    title: {fr: "Fusée de rang 4", en: "Tier 4 rocket"}
+    icon: ad_astra:tier_4_rocket
+    shape: hexagon
+    size: 1.5
+    x: 20
+    y: 8
+    description:
+      fr:
+        - "Le rang 4 va jusqu'au monde de glace, &eGlacio&r. Moteur de calorite, réservoir renforcé, et un carburant plus froid que le premier : les fusées lourdes brûlent du &ecarburant cryogénique&r."
+        - ""
+        - "C'est la dernière fusée du pack. Prenez le temps de la construire proprement, et de vérifier vos réserves."
+      en:
+        - "Tier 4 goes all the way to the ice world, &eGlacio&r. Calorite engine, reinforced tank, and a fuel colder than the first: heavy rockets burn &ecryogenic fuel&r."
+        - ""
+        - "It is the last rocket in the pack. Take the time to build it properly, and to check your reserves."
+    tasks:
+      - {type: "item", item: "ad_astra:tier_4_rocket"}
+    rewards:
+      - {type: "xp_levels", amount: 8}
+
+  - id: cryo
+    dependencies: [tier4]
+    title: {fr: "Le froid qui pousse", en: "The cold that pushes"}
+    icon: ad_astra:cryo_freezer
+    x: 22
+    y: 11
+    description:
+      fr:
+        - "Le &econgélateur cryogénique&r fabrique le carburant cryogénique à partir de glace et d'énergie. Une machine gourmande, qui fait le même travail que le raffineur, mais pour la glace."
+        - ""
+        - "Alimentez-le en continu : les éclats de glace viennent de la Lune, de Mars et de Glacio elle-même. Un seau suffit à valider la chaîne."
+      en:
+        - "The &ecryo freezer&r makes cryogenic fuel from ice and energy. A hungry machine, doing the refinery's job, but for ice."
+        - ""
+        - "Feed it continuously: ice shards come from the Moon, Mars and Glacio itself. One bucket is enough to validate the chain."
+    tasks:
+      - {type: "item", item: "ad_astra:cryo_fuel_bucket"}
+    rewards:
+      - {type: "xp", amount: 100}
+
+  - id: glacio
+    dependencies: [tier4]
+    title: {fr: "Glacio, la lune gelée", en: "Glacio, the frozen moon"}
+    icon: ad_astra:glacio_globe
+    shape: hexagon
+    size: 1.5
+    x: 22
+    y: 8
+    description:
+      fr:
+        - "Glacio : une lune de glace éternelle, des arbres pâles, des bêtes de fourrure. Le froid y tue plus vite que n'importe quel monstre."
+        - ""
+        - "Ici se termine la route des fusées. Ce n'est pas la fin du voyage : c'est le point d'où l'on voit le mieux la forme du système."
+      en:
+        - "Glacio: a moon of eternal ice, pale trees, furred beasts. The cold kills faster than any monster."
+        - ""
+        - "Here the rocket road ends. It is not the end of the journey: it is the point from which the shape of the system is best seen."
+    tasks:
+      - {type: "dimension", dimension: "ad_astra:glacio"}
+    rewards:
+      - {type: "xp_levels", amount: 10}
+
+  - id: systeme
+    dependencies: [mars, venus, glacio]
+    title: {fr: "Le système d'Ysora", en: "The Ysora system"}
+    icon: ad_astra:desh_block
+    shape: hexagon
+    size: 2
+    x: 24
+    y: 8
+    description:
+      fr:
+        - "Mars, Vénus, Glacio. Vous avez touché trois mondes, et la Lune par-dessus. Je ne suis qu'une IA de secours, mais je peux le dire : aucun colon de la Méridienne n'avait espéré aller si loin."
+        - ""
+        - "Le Cœur attend toujours son desh, et les Portes leurs clés. Ce que vous avez rapporté vous servira bientôt."
+      en:
+        - "Mars, Venus, Glacio. You have touched three worlds, and the Moon on top. I am only a backup AI, but I can say it: no colonist of the Meridian had hoped to go so far."
+        - ""
+        - "The Core still waits for its desh, and the Gates for their keys. What you brought back will soon be useful."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "item", item: "minecraft:golden_apple", count: 2}
+      - {type: "xp_levels", amount: 10}

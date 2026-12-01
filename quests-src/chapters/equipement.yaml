@@ -1,0 +1,439 @@
+id: equipement
+group: combat
+icon: minecraft:iron_chestplate
+order: 0
+title: {fr: "Équipement", en: "Gear"}
+subtitle: {fr: "Armes, armures, raretés, reliques", en: "Weapons, armor, rarities, relics"}
+quests:
+  - id: intro
+    dependencies: [naufrage:fer]
+    title: {fr: "L'armurerie de la Méridienne", en: "The Meridian armory"}
+    subtitle: {fr: "Équipement", en: "Gear"}
+    icon: minecraft:iron_chestplate
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 6
+    description:
+      fr:
+        - "Le fer est là, et avec lui la question qu'on se pose toujours trop tard : &ede quoi vous défendrez-vous ?&r Ysora a ses ombres, ses bêtes, et bientôt ses gardiens. Il est temps de s'équiper avec méthode."
+        - ""
+        - "Ce chapitre suit votre équipement par ère : du fer au revolver d'Immersive Engineering, du tri des raretés d'&eApotheosis&r aux reliques et artefacts qu'on déterre. Les quêtes d'usine servent à tenir un arsenal, pas seulement à en avoir un."
+        - ""
+        - "Cochez pour ouvrir l'armurerie."
+      en:
+        - "Iron is here, and with it the question one always asks too late: &ewhat will you defend yourself with?&r Ysora has its shadows, its beasts, and soon its guardians. It is time to equip yourself with method."
+        - ""
+        - "This chapter follows your gear by era: from iron to Immersive Engineering's revolver, from &eApotheosis&r rarity sorting to the relics and artifacts one digs up. The factory quests are for sustaining an arsenal, not just owning one."
+        - ""
+        - "Check to open the armory."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 2}
+
+  - id: fer_armure
+    dependencies: [intro]
+    title: {fr: "Cotte de fer", en: "Iron mail"}
+    icon: minecraft:iron_chestplate
+    x: 2
+    y: 3
+    description:
+      fr:
+        - "Casque, plastron, jambières, bottes : une &earmure de fer&r complète est le premier vrai rempart. Une pièce isolée ne protège pas grand-chose, le total compte."
+        - ""
+        - "Les lingots viennent du tamis et des minerais profonds. Ne gaspillez pas la ferraille de la Méridienne : elle sert à d'autres choses."
+      en:
+        - "Helmet, chestplate, leggings, boots: a full &eiron armor&r is the first real rampart. A single piece protects little, the total counts."
+        - ""
+        - "Ingots come from the sieve and deep ores. Do not waste the Meridian's scrap: it serves other purposes."
+    tasks:
+      - {type: "item", item: "minecraft:iron_helmet"}
+      - {type: "item", item: "minecraft:iron_chestplate"}
+      - {type: "item", item: "minecraft:iron_leggings"}
+      - {type: "item", item: "minecraft:iron_boots"}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: fer_arme
+    dependencies: [intro]
+    title: {fr: "L'épée et le bouclier", en: "Sword and shield"}
+    icon: minecraft:shield
+    x: 2
+    y: 9
+    description:
+      fr:
+        - "Une &eépée de fer&r, un &ebouclier&r et un &earc&r : le trio qui vous gardera en vie face aux araignées, aux squelettes et aux creepers qui rôdent encore dans les canyons."
+        - ""
+        - "Le bouclier pare les flèches et les explosions de face, mais pas les coups de côté. Apprenez à vous placer."
+      en:
+        - "An &eiron sword&r, a &eshield&r and a &ebow&r: the trio that will keep you alive against spiders, skeletons and creepers still prowling the canyons."
+        - ""
+        - "The shield parries arrows and explosions from the front, but not blows from the side. Learn to position yourself."
+    tasks:
+      - {type: "item", item: "minecraft:iron_sword"}
+      - {type: "item", item: "minecraft:shield"}
+      - {type: "item", item: "minecraft:bow"}
+    rewards:
+      - {type: "item", item: "minecraft:arrow", count: 16}
+      - {type: "xp", amount: 60}
+
+  - id: enchant
+    dependencies: [fer_armure]
+    title: {fr: "Enchanter", en: "Enchanting"}
+    icon: minecraft:enchanting_table
+    x: 4
+    y: 3
+    description:
+      fr:
+        - "La &etable d'enchantement&r d'Apotheosis ne ressemble plus à celle des jeux anciens : les &eétagères&r autour d'elle, placées avec soin, règlent la puissance, la stabilité et la rareté des enchantements."
+        - ""
+        - "Posez-en quinze autour d'elle pour un début honorable. Chaque étagère de mod ajoute quelque chose. Prévoyez du lapis, beaucoup."
+      en:
+        - "Apotheosis's &eenchanting table&r no longer resembles the ones in older games: the &ebookshelves&r around it, placed with care, set the power, stability and rarity of enchantments."
+        - ""
+        - "Place fifteen around it for an honorable start. Each mod shelf adds something. Plan for lapis, a lot of it."
+    tasks:
+      - {type: "item", item: "minecraft:enchanting_table"}
+    rewards:
+      - {type: "item", item: "minecraft:lapis_lazuli", count: 16}
+      - {type: "xp", amount: 70}
+
+  - id: revolver
+    dependencies: [hydrosphere:etabli]
+    title: {fr: "Le revolver", en: "The revolver"}
+    icon: immersiveengineering:revolver
+    x: 4
+    y: 9
+    description:
+      fr:
+        - "L'établi d'ingénieur d'&eImmersive Engineering&r ouvre un arsenal à part : le &erevolver&r, arme de poing à munitions fabriquées, cartouches spéciales, et recharge rapide."
+        - ""
+        - "Plus lent à produire qu'une épée, plus sûr face à ce qui vole ou rampe. Fabriquez aussi quelques balles : sans elles, c'est un bon presse-papier."
+      en:
+        - "&eImmersive Engineering&r's engineer's workbench opens a separate arsenal: the &erevolver&r, a handgun with crafted ammo, special cartridges, and quick reload."
+        - ""
+        - "Slower to produce than a sword, safer against what flies or crawls. Make a few bullets too: without them, it is a nice paperweight."
+    tasks:
+      - {type: "item", item: "immersiveengineering:revolver"}
+    rewards:
+      - {type: "xp", amount: 80}
+
+  - id: faraday
+    dependencies: [revolver]
+    title: {fr: "La combinaison Faraday", en: "The Faraday suit"}
+    icon: immersiveengineering:armor_faraday_chestplate
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 9
+    description:
+      fr:
+        - "Les tempêtes solaires d'Ysora vident les batteries et font grésiller les câbles. La &ecombinaison Faraday&r d'Immersive Engineering disperse l'électricité autour de vous : pas de câble qui vous électrocute, pas d'arc qui vous fauche."
+        - ""
+        - "Les quatre pièces, un plan clair, un peu d'acier. Les Architectes avaient un vêtement semblable, d'après leurs archives."
+      en:
+        - "Ysora's solar storms drain batteries and make cables sizzle. Immersive Engineering's &eFaraday suit&r scatters electricity around you: no cable to shock you, no arc to cut you down."
+        - ""
+        - "Four pieces, a clear plan, a bit of steel. The Architects wore a similar garment, according to their archives."
+    tasks:
+      - {type: "item", item: "immersiveengineering:armor_faraday_helmet"}
+      - {type: "item", item: "immersiveengineering:armor_faraday_chestplate"}
+      - {type: "item", item: "immersiveengineering:armor_faraday_leggings"}
+      - {type: "item", item: "immersiveengineering:armor_faraday_boots"}
+    rewards:
+      - {type: "xp_levels", amount: 5}
+
+  - id: raretes
+    dependencies: [enchant]
+    title: {fr: "Les raretés", en: "Rarities"}
+    icon: apotheosis:gem_dust
+    x: 6
+    y: 3
+    description:
+      fr:
+        - "Avec &eApotheosis&r, une arme ou une armure a une rareté : commune, peu commune, rare, épique, mythique. Plus elle monte, plus elle porte d'affixes, bonus de vitesse, de dégâts, de chance."
+        - ""
+        - "Les trouvailles les plus rares tombent des boss et des coffres de donjon. Regardez toujours l'infobulle avant de jeter un objet : un équipement banal peut cacher un affixe précieux."
+      en:
+        - "With &eApotheosis&r, a weapon or armor has a rarity: common, uncommon, rare, epic, mythic. The higher it goes, the more affixes it carries, bonuses to speed, damage, luck."
+        - ""
+        - "The rarest finds drop from bosses and dungeon chests. Always read the tooltip before discarding an item: an ordinary piece can hide a precious affix."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "xp", amount: 50}
+
+  - id: salvage
+    dependencies: [raretes]
+    title: {fr: "Démonter pour récupérer", en: "Break down to reclaim"}
+    icon: apotheosis:salvaging_table
+    x: 8
+    y: 1
+    description:
+      fr:
+        - "L'&eétabli de recyclage&r défait un objet d'Apotheosis en matières : poussière, matériaux de sa rareté, parfois des gemmes entières. C'est la porte de sortie de tout butin qu'on ne veut pas garder."
+        - ""
+        - "Ne gardez pas dix épées moyennes dans un coffre. Démontez-les : leur matière sert à améliorer les bonnes."
+      en:
+        - "The &esalvaging table&r breaks an Apotheosis item down into materials: dust, materials of its rarity, sometimes whole gems. It is the way out for any loot you do not wish to keep."
+        - ""
+        - "Do not keep ten middling swords in a chest. Break them down: their material serves to improve the good ones."
+    tasks:
+      - {type: "item", item: "apotheosis:salvaging_table"}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: taille
+    dependencies: [raretes]
+    title: {fr: "Tailler une gemme", en: "Cutting a gem"}
+    icon: apotheosis:gem_cutting_table
+    x: 8
+    y: 3
+    description:
+      fr:
+        - "Les &egemmes&r se montent dans des alvéoles d'équipement et donnent des bonus propres à chacune. La &etable de taille&r améliore une gemme au grade suivant, jusqu'au grade parfait."
+        - ""
+        - "Il faut de la &epoussière de gemme&r pour chaque taille. Gardez-en toujours : elle s'épuise vite quand on s'amuse."
+      en:
+        - "&eGems&r mount in gear sockets and grant bonuses specific to each. The &ecutting table&r upgrades a gem to the next grade, up to flawless."
+        - ""
+        - "Each cut takes &egem dust&r. Always keep some: it runs out fast when you play with it."
+    tasks:
+      - {type: "item", item: "apotheosis:gem_cutting_table"}
+    rewards:
+      - {type: "item", item: "apotheosis:gem_dust", count: 8}
+      - {type: "xp", amount: 60}
+
+  - id: socket
+    dependencies: [taille]
+    title: {fr: "Creuser des alvéoles", en: "Carving sockets"}
+    icon: apotheosis:sigil_of_socketing
+    x: 10
+    y: 3
+    description:
+      fr:
+        - "Un équipement n'a pas toujours d'alvéole. Le &esceau de sertissage&r en ouvre une, au prix d'un peu de matière. Son emploi exact est dans JEI."
+        - ""
+        - "N'en ouvrez pas trop : chaque alvéole en plus rend l'objet plus capricieux. Mais une bonne arme à deux alvéoles bien choisies bat un équipement épique mal serti."
+      en:
+        - "Gear does not always have a socket. The &esigil of socketing&r opens one, for a bit of material. Its exact use is in JEI."
+        - ""
+        - "Do not open too many: each extra socket makes the item more capricious. But a good weapon with two well-chosen sockets beats a poorly set epic."
+    tasks:
+      - {type: "item", item: "apotheosis:sigil_of_socketing"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: reforge
+    dependencies: [salvage]
+    title: {fr: "Reforger", en: "Reforging"}
+    icon: apotheosis:reforging_table
+    x: 10
+    y: 1
+    description:
+      fr:
+        - "La &etable de reforge&r réécrit les affixes d'un objet : on garde la rareté, on change le tirage. Elle consomme de la matière de rareté, de la poussière, et un peu de patience."
+        - ""
+        - "Quand un objet de haute rareté a un mauvais tirage, c'est ici qu'on le sauve. La table n'aime pas qu'on la presse."
+      en:
+        - "The &ereforging table&r rewrites an item's affixes: the rarity stays, the roll changes. It consumes rarity material, dust, and a little patience."
+        - ""
+        - "When a high-rarity item has a bad roll, this is where it is saved. The table does not like being rushed."
+    tasks:
+      - {type: "item", item: "apotheosis:reforging_table"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: dust_usine
+    dependencies: [reforge, socket]
+    title: {fr: "La chaîne de poussière", en: "The dust chain"}
+    icon: apotheosis:gem_dust
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Tailler, reforger, améliorer : tout consomme de la &epoussière de gemme&r, qui ne tombe que du démontage. Vous en aurez besoin par centaines, et la collecter à la main est un ennui à la chaîne."
+        - ""
+        - "&e256 poussières&r : cela veut dire une usine qui reçoit tout le butin, le démonte par table et trie la sortie. Hoppers, tuyaux, une rangée de tables : à vous de dessiner."
+      en:
+        - "Cutting, reforging, upgrading: everything consumes &egem dust&r, which only drops from salvaging. You will need hundreds of it, and collecting it by hand is a chain of boredom."
+        - ""
+        - "&e256 dust&r means a factory that receives all loot, breaks it down by table and sorts the output. Hoppers, pipes, a row of tables: it is up to you to draw."
+    tasks:
+      - {type: "item", item: "apotheosis:gem_dust", count: 256}
+    rewards:
+      - {type: "item", item: "minecraft:diamond", count: 4}
+      - {type: "item", item: "galactic:survival_ration", count: 6}
+      - {type: "xp_levels", amount: 8}
+
+  - id: mimic
+    dependencies: [intro]
+    title: {fr: "Le coffre qui mord", en: "The chest that bites"}
+    icon: artifacts:mimic_spawn_egg
+    x: 2
+    y: 12
+    description:
+      fr:
+        - "Dans les donjons, certains coffres sont des &emimics&r. Ils attendent qu'on les ouvre, puis mordent. Les &eartefacts&r qu'ils protègent sont des objets à porter, dans les emplacements de Curios : bottes, anneaux, amulettes."
+        - ""
+        - "Frappez le coffre avant qu'il vous croque. La chasse est une petite réussite, et leur butin ne se trouve pas ailleurs."
+      en:
+        - "In dungeons, some chests are &emimics&r. They wait to be opened, then bite. The &eartifacts&r they protect are wearable items, in Curios slots: boots, rings, amulets."
+        - ""
+        - "Strike the chest before it chews you. Hunting them is a small victory, and their loot is found nowhere else."
+    tasks:
+      - {type: "kill", entity: "artifacts:mimic"}
+    rewards:
+      - {type: "xp_levels", amount: 5}
+
+  - id: reliques
+    dependencies: [intro]
+    title: {fr: "La table de recherche", en: "The researching table"}
+    icon: relics:researching_table
+    x: 4
+    y: 12
+    description:
+      fr:
+        - "Les &ereliques&r de Relics sont des objets légers qui montent de niveau à l'usage. Leur véritable puissance se débloque sur la &etable de recherche&r : on y dépense l'expérience de l'objet pour en choisir les talents."
+        - ""
+        - "Posez-la dans votre base. Une relique sans table de recherche reste un joli bibelot."
+      en:
+        - "The &erelics&r of Relics are light items that level up with use. Their real power unlocks at the &eresearching table&r: you spend the item's experience there to choose its talents."
+        - ""
+        - "Place it in your base. A relic without a researching table remains a pretty trinket."
+    tasks:
+      - {type: "item", item: "relics:researching_table"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: totem
+    dependencies: [fer_armure]
+    title: {fr: "Le totem d'immortalité", en: "The totem of undying"}
+    icon: minecraft:totem_of_undying
+    x: 4
+    y: 6
+    description:
+      fr:
+        - "Un &etotem d'immortalité&r vous sauve de la mort une fois, au prix de sa propre existence. Il tient en main gauche et se remplace vite."
+        - ""
+        - "Prévoyez-en un pour chaque expédition aux gardiens. Il n'a pas de prix, et son coût se compte en nuits de chasse."
+      en:
+        - "A &etotem of undying&r saves you from death once, at the cost of its own existence. It sits in the off hand and gets replaced quickly."
+        - ""
+        - "Bring one for each expedition against the guardians. It has no price, and its cost is counted in nights of hunting."
+    tasks:
+      - {type: "item", item: "minecraft:totem_of_undying"}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple"}
+      - {type: "xp_levels", amount: 4}
+
+  - id: railgun
+    dependencies: [magnetosphere:palier4]
+    title: {fr: "Le canon électrique", en: "The railgun"}
+    icon: immersiveengineering:railgun
+    x: 8
+    y: 9
+    description:
+      fr:
+        - "Une fois la Magnétosphère stabilisée, le &ecanon électrique&r d'Immersive Engineering devient possible : un projectile lancé par induction, sans poudre, à une vitesse que les boucliers n'arrêtent pas."
+        - ""
+        - "Il se charge sur courant. Ne tirez pas sur ce qui compte : le tir traverse les murs minces."
+      en:
+        - "Once the Magnetosphere is stable, Immersive Engineering's &erailgun&r becomes possible: a projectile launched by induction, without powder, at a speed shields cannot stop."
+        - ""
+        - "It charges from power. Do not shoot at what matters: the shot passes through thin walls."
+    tasks:
+      - {type: "item", item: "immersiveengineering:railgun"}
+    rewards:
+      - {type: "xp_levels", amount: 6}
+
+  - id: armure_sylve
+    dependencies: [eveil:palier5]
+    title: {fr: "Armure de chevalier", en: "Knightmetal armor"}
+    icon: twilightforest:knightmetal_chestplate
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "Le métal des chevaliers fantômes de Sylve se forge en &earmure de chevalier&r : lourde, solide, et efficace contre les créatures des bois. Elle se fabrique à l'établi."
+        - ""
+        - "Il faut les lingots que les chevaliers laissent. Un bon casque et un plastron suffisent pour commencer."
+      en:
+        - "The metal of Sylve's phantom knights is forged into &eknightmetal armor&r: heavy, sturdy, and effective against forest creatures. It is crafted at the workbench."
+        - ""
+        - "You need the ingots the knights leave behind. A good helmet and chestplate are enough to start."
+    tasks:
+      - {type: "item", item: "twilightforest:knightmetal_helmet"}
+      - {type: "item", item: "twilightforest:knightmetal_chestplate"}
+    rewards:
+      - {type: "xp_levels", amount: 6}
+
+  - id: armure_ignitium
+    dependencies: [eveil:palier5]
+    title: {fr: "Armure d'ignitium", en: "Ignitium armor"}
+    icon: cataclysm:ignitium_chestplate
+    x: 10
+    y: 8
+    description:
+      fr:
+        - "Les lingots d'&eignitium&r sont ce qu'Ignis laisse de plus précieux. Avec le modèle d'amélioration d'ignitium (voir JEI), ils donnent une armure qui tient la chaleur du Manteau."
+        - ""
+        - "Le plastron et le casque sont un bon début. Vous ne les gagnerez pas sans combat."
+      en:
+        - "&eIgnitium&r ingots are the most precious thing Ignis leaves behind. With the ignitium upgrade template (see JEI), they give armor that withstands the Mantle's heat."
+        - ""
+        - "The chestplate and helmet are a good start. You will not win them without a fight."
+    tasks:
+      - {type: "item", item: "cataclysm:ignitium_helmet"}
+      - {type: "item", item: "cataclysm:ignitium_chestplate"}
+    rewards:
+      - {type: "xp_levels", amount: 6}
+
+  - id: armure5
+    dependencies: [armure_sylve, armure_ignitium]
+    dependency_requirement: one
+    title: {fr: "L'armure du gardien", en: "The guardian's armor"}
+    icon: minecraft:netherite_chestplate
+    x: 12
+    y: 7
+    description:
+      fr:
+        - "Sylve ou Ignis : l'armure de chevalier ou celle d'ignitium, l'une ou l'autre fera votre protection pour l'Éveil. Rien ne vous interdit d'avoir les deux, mais une seule suffit pour avancer."
+        - ""
+        - "Choisissez en fonction de ce que vous affrontez : le froid et les bois d'un côté, le feu et la pierre de l'autre."
+      en:
+        - "Sylve or Ignis: knightmetal or ignitium armor, either one will serve as your protection for the Awakening. Nothing stops you from having both, but one is enough to move on."
+        - ""
+        - "Choose according to what you face: cold and forest on one side, fire and stone on the other."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple", count: 2}
+      - {type: "xp_levels", amount: 6}
+
+  - id: arsenal
+    dependencies: [armure5, dust_usine, railgun]
+    title: {fr: "Arsenal complet", en: "Complete arsenal"}
+    icon: minecraft:netherite_sword
+    shape: hexagon
+    size: 2
+    x: 14
+    y: 6
+    description:
+      fr:
+        - "Armure d'ère, armes à distance, poussière en réserve, reliques en recherche : vous avez de quoi tenir. Les gardiens vous attendent."
+        - ""
+        - "Je ne vous dirai pas que c'est suffisant. Je vous dirai que c'est le meilleur que cette planète puisse fournir en ce moment."
+      en:
+        - "Era armor, ranged weapons, dust in stock, relics in research: you have what it takes. The guardians are waiting."
+        - ""
+        - "I will not tell you it is enough. I will tell you it is the best this planet can supply right now."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple", count: 2}
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "xp_levels", amount: 10}

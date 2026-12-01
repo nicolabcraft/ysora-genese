@@ -1,0 +1,418 @@
+id: gardiens
+group: combat
+icon: cataclysm:ignis_spawn_egg
+order: 1
+title: {fr: "Gardiens", en: "Guardians"}
+subtitle: {fr: "Assauts, boss, Fragments d'Architecte", en: "Assaults, bosses, Architect Fragments"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:tempetes]
+    title: {fr: "Ceux qui veillent", en: "Those who watch"}
+    subtitle: {fr: "Combat", en: "Combat"}
+    icon: cataclysm:ignis_spawn_egg
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 8
+    description:
+      fr:
+        - "Sous Ysora, dans le Manteau, dans les ruines du Vide, des gardiens attendent depuis des siècles. Ils portent les &eFragments d'Architecte&r, et sans eux, pas de décodeur, pas de clé, pas de Porte."
+        - ""
+        - "Je vous dois de la franchise : ces combats peuvent vous tuer. Les &eDériveurs&r, eux, vous testent avant : leurs portails d'assaut sont des épreuves de difficulté croissante, plus douces que les boss."
+        - ""
+        - "Ce chapitre prépare le terrain, ouvre les assauts et vous mène aux quatre gardiens que cette planète peut offrir."
+      en:
+        - "Under Ysora, in the Mantle, in the ruins of the Void, guardians have waited for centuries. They carry the &eArchitect Fragments&r, and without them, no decoder, no key, no Gate."
+        - ""
+        - "I owe you frankness: these fights can kill you. The &eDrifters&r, on the other hand, test you first: their assault portals are trials of rising difficulty, gentler than the bosses."
+        - ""
+        - "This chapter prepares the ground, opens the assaults and leads you to the four guardians this planet can offer."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 4}
+
+  - id: prepa
+    dependencies: [intro]
+    title: {fr: "Se préparer", en: "Getting ready"}
+    icon: minecraft:golden_apple
+    x: 2
+    y: 8
+    description:
+      fr:
+        - "Avant tout combat : &equatre pommes d'or&r et &equatre perles d'ender&r. Les premières guérissent vite et absorbent, les secondes sortent d'un mauvais pas. Mangez avant d'engager, pas pendant."
+        - ""
+        - "Une &earmure d'ère&r et un &etotem&r, vus dans le chapitre Équipement, complètent le dispositif. Ne partez pas avec un seul de ces éléments."
+      en:
+        - "Before any fight: &efour golden apples&r and &efour ender pearls&r. The first heal fast and absorb, the others get you out of a tight spot. Eat before engaging, not during."
+        - ""
+        - "An &eera armor&r and a &etotem&r, seen in the Gear chapter, complete the setup. Do not leave with just one of these."
+    tasks:
+      - {type: "item", item: "minecraft:golden_apple", count: 4}
+      - {type: "item", item: "minecraft:ender_pearl", count: 4}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: arene
+    dependencies: [prepa]
+    title: {fr: "Dresser une arène", en: "Building an arena"}
+    icon: minecraft:obsidian
+    x: 4
+    y: 8
+    description:
+      fr:
+        - "Un boss tué dans un champ ouvert vous échappe. Aménagez une &earène&r : un sol plat, des murs hauts de quelques blocs, un abri où vous réfugier pour manger, et un accès rapide à la sortie."
+        - ""
+        - "Une arène est une usine déguisée : si vous voulez farmer des fragments, il faudra y revenir cent fois. Soignez-la, éclairez-la, mettez-y un lit près du bord."
+      en:
+        - "A boss killed in an open field escapes you. Build an &earena&r: a flat floor, walls a few blocks high, a shelter to eat in, and quick access to the exit."
+        - ""
+        - "An arena is a disguised factory: if you want to farm fragments, you will come back a hundred times. Take care of it, light it, put a bed near the edge."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: perle
+    dependencies: [intro]
+    title: {fr: "La perle de porte", en: "The gate pearl"}
+    icon: gateways:gate_pearl
+    x: 2
+    y: 3
+    description:
+      fr:
+        - "Les portails d'assaut des Dériveurs s'ouvrent avec une &eperle de porte&r : une perle d'ender, des ingrédients propres à l'épreuve, et la bonne forme sur l'établi. Chaque épreuve a sa recette dans JEI."
+        - ""
+        - "Lancez la perle, un portail apparaît, des vagues d'ennemis en sortent. Tuez-les tous avant la fin du temps, et la récompense tombe. Si vous mourez, le portail se ferme, la perle est perdue."
+      en:
+        - "The Drifters' assault portals open with a &egate pearl&r: an ender pearl, trial-specific ingredients, and the right shape at the workbench. Each trial has its recipe in JEI."
+        - ""
+        - "Throw the pearl, a portal appears, waves of enemies come out. Kill them all before time runs out, and the reward drops. If you die, the portal closes, the pearl is lost."
+    tasks:
+      - {type: "item", item: "gateways:gate_pearl"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: slime
+    dependencies: [perle]
+    title: {fr: "Assaut : la gelée", en: "Assault: the jelly"}
+    icon: minecraft:slime_ball
+    x: 4
+    y: 3
+    description:
+      fr:
+        - "La plus petite épreuve : des &eslimes&r, en cinq vagues. Elles sont molles mais pas inoffensives, et se divisent quand on les frappe. Choisissez un endroit où reculer."
+        - ""
+        - "Une bonne façon de tester une arme, un bouclier, un ordre dans lequel enchaîner. Rien de grave en cas d'échec."
+      en:
+        - "The smallest trial: &eslimes&r, in five waves. They are soft but not harmless, and split when struck. Choose a place to back away to."
+        - ""
+        - "A good way to test a weapon, a shield, an order to chain moves. Nothing serious if you fail."
+    tasks:
+      - {type: "kill", entity: "minecraft:slime", count: 12}
+    rewards:
+      - {type: "item", item: "minecraft:slime_ball", count: 8}
+      - {type: "xp_levels", amount: 3}
+
+  - id: nuits
+    dependencies: [slime]
+    title: {fr: "Assaut : les nuits d'Ysora", en: "Assault: Ysora nights"}
+    icon: minecraft:zombie_head
+    x: 6
+    y: 3
+    description:
+      fr:
+        - "Une épreuve de taille moyenne : zombies, squelettes, araignées, creepers et &esorcières&r, par vagues de plus en plus épaisses. Elle ressemble à une nuit d'Ysora, sans la possibilité de se cacher."
+        - ""
+        - "Les sorcières lancent des potions : gardez du lait ou de quoi vous soigner. Fermez le dos, avancez en ligne."
+      en:
+        - "A medium-sized trial: zombies, skeletons, spiders, creepers and &ewitches&r, in ever thicker waves. It resembles an Ysora night, without the possibility of hiding."
+        - ""
+        - "Witches throw potions: keep milk or something to heal with. Cover your back, advance in line."
+    tasks:
+      - {type: "kill", entity: "minecraft:witch", count: 3}
+    rewards:
+      - {type: "item", item: "minecraft:experience_bottle", count: 8}
+      - {type: "xp_levels", amount: 4}
+
+  - id: forteresse
+    dependencies: [slime]
+    title: {fr: "Assaut : la forteresse infernale", en: "Assault: the hellish fortress"}
+    icon: minecraft:wither_skeleton_skull
+    x: 6
+    y: 1
+    description:
+      fr:
+        - "La grande épreuve : des &epiglins zombifiés&r, des &esquelettes du Wither&r, des blazes, et un brute en finale. Elle tient son nom du Manteau, et il faut y venir avec de quoi résister au feu."
+        - ""
+        - "Dix squelettes du Wither tombés suffisent à valider. Leurs crânes sont utiles, et la perle qui l'ouvre demande déjà un crâne de ce genre."
+      en:
+        - "The great trial: &ezombified piglins&r, &eWither skeletons&r, blazes, and a brute as finale. It takes its name from the Mantle, and you must come with something to resist fire."
+        - ""
+        - "Ten fallen Wither skeletons are enough to validate. Their skulls are useful, and the pearl that opens it already asks for one such skull."
+    tasks:
+      - {type: "kill", entity: "minecraft:wither_skeleton", count: 10}
+    rewards:
+      - {type: "item", item: "minecraft:blaze_rod", count: 8}
+      - {type: "xp_levels", amount: 6}
+
+  - id: assauts
+    dependencies: [nuits, forteresse]
+    dependency_requirement: one
+    title: {fr: "Tenir un grand assaut", en: "Holding a great assault"}
+    icon: minecraft:iron_sword
+    x: 8
+    y: 2
+    description:
+      fr:
+        - "L'une ou l'autre des deux épreuves moyennes et grandes vous aura appris l'essentiel : enchaîner, reculer, se soigner entre deux vagues. Vous savez maintenant ce que valent vos nerfs."
+        - ""
+        - "Les Dériveurs sont des survivants de la colonie d'avant. Je n'ose pas penser à ce qu'ils ont vu avant de lancer leurs portails."
+      en:
+        - "Either of the medium and great trials will have taught you the essentials: chaining, backing away, healing between waves. You now know what your nerves are worth."
+        - ""
+        - "The Drifters are survivors of the colony before. I dare not think what they saw before launching their portals."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple", count: 2}
+      - {type: "xp_levels", amount: 5}
+
+  - id: oeil_feu
+    dependencies: [prepa]
+    title: {fr: "L'œil de flamme", en: "The flame eye"}
+    icon: cataclysm:flame_eye
+    x: 4
+    y: 11
+    description:
+      fr:
+        - "Pour appeler &eIgnis&r, on forge l'&eœil de flamme&r : de la poudre de blaze, de la ferraille de netherite, un œil d'ender et du sable des âmes. Il s'emploie sur l'autel de son arène, dans le Manteau."
+        - ""
+        - "Le gardien flamboie, vole, et change de forme à mi-vie. Il vaut mieux une armure qui résiste au feu."
+      en:
+        - "To call &eIgnis&r, forge the &eflame eye&r: blaze powder, netherite scrap, an ender eye and soul sand. It is used on the altar of his arena, in the Mantle."
+        - ""
+        - "The guardian blazes, flies, and changes form at half health. Fire-resistant armor is best."
+    tasks:
+      - {type: "item", item: "cataclysm:flame_eye"}
+    rewards:
+      - {type: "xp", amount: 80}
+
+  - id: ignis
+    dependencies: [oeil_feu]
+    title: {fr: "Ignis", en: "Ignis"}
+    icon: cataclysm:ignis_spawn_egg
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 11
+    description:
+      fr:
+        - "&eIgnis&r a la forme d'un chevalier de flamme, armé d'un bouclier, d'une épée, et d'une patience que les boss n'ont pas toujours. Il vous poursuit, il vous cloue au sol, il vous brûle. Une première phase en armure, une seconde en feu."
+        - ""
+        - "Il porte trois fragments d'Architecte. C'est le plus accessible des gardiens, et le meilleur pour commencer."
+      en:
+        - "&eIgnis&r takes the shape of a knight of flame, armed with shield, sword, and a patience bosses do not always have. He chases you, pins you to the ground, burns you. A first phase in armor, a second in fire."
+        - ""
+        - "He carries three Architect fragments. He is the most accessible of the guardians, and the best one to start with."
+    tasks:
+      - {type: "kill", entity: "cataclysm:ignis"}
+    rewards:
+      - {type: "item", item: "cataclysm:ignitium_ingot", count: 2}
+      - {type: "xp_levels", amount: 8}
+
+  - id: oeil_monstre
+    dependencies: [prepa]
+    title: {fr: "L'œil monstrueux", en: "The monstrous eye"}
+    icon: cataclysm:monstrous_eye
+    x: 4
+    y: 13
+    description:
+      fr:
+        - "L'&eœil monstrueux&r demande des seaux de lave, de la ferraille de netherite, de la pierre noire et un œil d'ender. C'est l'invitation à la &eMonstruosité de netherite&r, un colosse de métal et de lave."
+        - ""
+        - "Préparez-vous à tenir la distance : ses charges et ses jets de lave sont lents, mais ils ne ratent pas."
+      en:
+        - "The &emonstrous eye&r asks for lava buckets, netherite scrap, blackstone and an ender eye. It is the invitation to the &eNetherite Monstrosity&r, a colossus of metal and lava."
+        - ""
+        - "Be ready to keep your distance: its charges and lava sprays are slow, but they do not miss."
+    tasks:
+      - {type: "item", item: "cataclysm:monstrous_eye"}
+    rewards:
+      - {type: "xp", amount: 80}
+
+  - id: monstrosity
+    dependencies: [oeil_monstre]
+    title: {fr: "La Monstruosité de netherite", en: "The Netherite Monstrosity"}
+    icon: cataclysm:netherite_monstrosity_spawn_egg
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 13
+    description:
+      fr:
+        - "Un colosse de netherite qui crache de la lave et vous écrase d'un poing. Gardez vos distances, et ne comptez pas sur un bouclier pour tout encaisser."
+        - ""
+        - "Il porte deux fragments d'Architecte. Prenez-les, et laissez la lave refroidir avant de vous approcher."
+      en:
+        - "A colossus of netherite that spits lava and crushes you with a fist. Keep your distance, and do not count on a shield to absorb everything."
+        - ""
+        - "It carries two Architect fragments. Take them, and let the lava cool before approaching."
+    tasks:
+      - {type: "kill", entity: "cataclysm:netherite_monstrosity"}
+    rewards:
+      - {type: "xp_levels", amount: 8}
+
+  - id: oeil_meca
+    dependencies: [prepa]
+    title: {fr: "L'œil mécanique", en: "The mechanical eye"}
+    icon: cataclysm:mech_eye
+    x: 4
+    y: 15
+    description:
+      fr:
+        - "L'&eœil mécanique&r ne demande pas de matière rare : des blocs de redstone, du fer, un œil d'ender. C'est l'appel du &eMessager&r, une machine enfouie, dans les profondeurs d'une usine ancienne."
+        - ""
+        - "Les galeries sont étroites, le boss est grand. Une arme à distance est plus utile qu'un bouclier."
+      en:
+        - "The &emechanical eye&r asks for no rare material: redstone blocks, iron, an ender eye. It is the call of the &eHarbinger&r, a buried machine, in the depths of an ancient factory."
+        - ""
+        - "The galleries are narrow, the boss is large. A ranged weapon is more useful than a shield."
+    tasks:
+      - {type: "item", item: "cataclysm:mech_eye"}
+    rewards:
+      - {type: "xp", amount: 80}
+
+  - id: harbinger
+    dependencies: [oeil_meca]
+    title: {fr: "Le Messager", en: "The Harbinger"}
+    icon: cataclysm:the_harbinger_spawn_egg
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 15
+    description:
+      fr:
+        - "Le &eMessager&r est un robot de combat : rayons, missiles, séquences longues à apprendre. Il ne tient pas debout longtemps quand on les connaît."
+        - ""
+        - "Trois fragments d'Architecte, et une machine que les Architectes semblent avoir tenue pour dangereuse. Les Échos en parlent à voix basse."
+      en:
+        - "The &eHarbinger&r is a combat robot: rays, missiles, sequences long to learn. It does not stand long once you know them."
+        - ""
+        - "Three Architect fragments, and a machine the Architects seem to have held as dangerous. The Echoes speak of it in a low voice."
+    tasks:
+      - {type: "kill", entity: "cataclysm:the_harbinger"}
+    rewards:
+      - {type: "xp_levels", amount: 8}
+
+  - id: trio
+    dependencies: [ignis, monstrosity, harbinger]
+    dependency_requirement: one
+    title: {fr: "Un gardien est tombé", en: "A guardian has fallen"}
+    icon: minecraft:nether_star
+    x: 8
+    y: 13
+    description:
+      fr:
+        - "Un seul gardien suffit pour avancer : Ignis, la Monstruosité ou le Messager, à votre goût. Les trois portent des fragments. Choisissez selon votre équipement et votre humeur."
+        - ""
+        - "Si vous les tuez tous, tant mieux : le Cœur n'a pas fini de réclamer des fragments."
+      en:
+        - "A single guardian is enough to move on: Ignis, the Monstrosity or the Harbinger, as you please. All three carry fragments. Choose according to your gear and your mood."
+        - ""
+        - "If you kill them all, so much the better: the Core is not done demanding fragments."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple", count: 2}
+      - {type: "xp_levels", amount: 5}
+
+  - id: fragments
+    dependencies: [trio]
+    title: {fr: "La collecte de fragments", en: "Gathering fragments"}
+    icon: galactic:architect_fragment
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 13
+    description:
+      fr:
+        - "Le décodeur réclame beaucoup : quatre fragments décodés par clé, plus ceux qu'exige le Cœur lui-même, plus ceux du contrôleur. Un compte simple donne près de &etrente fragments&r. Un seul boss en donne trois."
+        - ""
+        - "&e32 fragments&r demandent des dizaines de combats. Il faudra les farmer, ce qui signifie une arène qui tient, une invocation facile, une relève prompte. À vous de bâtir la routine."
+      en:
+        - "The decoder demands a lot: four decoded fragments per key, plus those the Core itself demands, plus the controller's. A simple count gives nearly &ethirty fragments&r. A single boss gives three."
+        - ""
+        - "&e32 fragments&r means dozens of fights. They will have to be farmed, which means an arena that holds, an easy summon, a prompt reset. It is up to you to build the routine."
+    tasks:
+      - {type: "item", item: "galactic:architect_fragment", count: 32}
+    rewards:
+      - {type: "item", item: "minecraft:diamond", count: 8}
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "xp_levels", amount: 15}
+
+  - id: oeil_vide
+    dependencies: [prepa, portes:vide]
+    title: {fr: "L'œil du Vide", en: "The Void eye"}
+    icon: cataclysm:void_eye
+    x: 4
+    y: 17
+    description:
+      fr:
+        - "Dans le Vide, sur les îles extérieures, une citadelle en ruine garde le dernier gardien. Pour l'appeler, il faut l'&eœil du Vide&r : purpur, coquilles de shulker, briques d'end, un œil d'ender."
+        - ""
+        - "Vous ne le forgerez qu'après avoir franchi la Porte du Vide. Préparez un point de repli."
+      en:
+        - "In the Void, on the outer islands, a ruined citadel holds the last guardian. To call it, you need the &eVoid eye&r: purpur, shulker shells, end bricks, an ender eye."
+        - ""
+        - "You will only forge it after crossing the Void Gate. Prepare a fallback point."
+    tasks:
+      - {type: "item", item: "cataclysm:void_eye"}
+    rewards:
+      - {type: "xp", amount: 100}
+
+  - id: ender_guardian
+    dependencies: [oeil_vide]
+    title: {fr: "Le gardien de l'ombre", en: "The shadow guardian"}
+    icon: cataclysm:ender_guardian_spawn_egg
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 17
+    description:
+      fr:
+        - "L'&eEnder Guardian&r est un colosse de pierre noire et d'ombre, qui lance des ondes, des rayons et vous projette dans le vide. Il porte deux fragments d'Architecte."
+        - ""
+        - "Le terrain n'est pas plat, il n'y a pas d'eau, et la chute est mortelle. Emportez de quoi bâtir, et un casque en bon état."
+      en:
+        - "The &eEnder Guardian&r is a colossus of black stone and shadow, which launches waves, beams and throws you into the void. It carries two Architect fragments."
+        - ""
+        - "The terrain is not flat, there is no water, and the fall is deadly. Bring something to build with, and a helmet in good state."
+    tasks:
+      - {type: "kill", entity: "cataclysm:ender_guardian"}
+    rewards:
+      - {type: "xp_levels", amount: 10}
+
+  - id: veilleur
+    dependencies: [fragments, assauts]
+    title: {fr: "Le dernier veilleur", en: "The last watcher"}
+    icon: galactic:decoded_fragment
+    shape: hexagon
+    size: 2
+    x: 12
+    y: 10
+    description:
+      fr:
+        - "Des assauts tenus, des gardiens abattus, des fragments par dizaines. Je lis dans vos relevés une chose que je n'ose pas nommer : de la confiance."
+        - ""
+        - "Le Cœur vous attend, et les Portes avec lui. Il reste à décoder tout cela. Que les Échos vous guident."
+      en:
+        - "Assaults held, guardians felled, fragments by the dozen. In your readings I see something I dare not name: confidence."
+        - ""
+        - "The Core awaits you, and the Gates with it. All that remains is to decode it. May the Echoes guide you."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "minecraft:golden_apple", count: 4}
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "xp_levels", amount: 12}

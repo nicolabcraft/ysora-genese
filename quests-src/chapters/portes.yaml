@@ -1,0 +1,511 @@
+id: portes
+group: exploration
+icon: gscore:gate_controller
+order: 2
+title: {fr: "Les Portes", en: "The Gates"}
+subtitle: {fr: "Manteau, Sylve, Vide", en: "Mantle, Sylve, Void"}
+quests:
+  - id: intro
+    dependencies: [eveil:calme]
+    title: {fr: "Serrures sous la planète", en: "Locks beneath the planet"}
+    subtitle: {fr: "Les Portes des Architectes", en: "The Architects' Gates"}
+    icon: gscore:gate_controller
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 6
+    description:
+      fr:
+        - "Les &ePortes des Architectes&r sont des serrures plus que des passages. Chacune ferme une salle du grand mécanisme enfoui, et chacune mène ailleurs : au &eManteau&r d'Ysora, à &eSylve&r, au &eVide&r."
+        - ""
+        - "Les &eÉchos&r murmurent dans mes banques depuis que le ciel s'est calmé : &ela porte demande un cadre, un cœur et un souffle&r. Je traduis : de la pierre gravée, un contrôleur, et beaucoup d'énergie."
+        - ""
+        - "Ce chapitre bâtit la Porte, l'ouvre vers chaque destination, et suit les combats qui vous y attendent."
+      en:
+        - "The &eGates of the Architects&r are locks more than passages. Each one seals a room of the great buried mechanism, and each leads elsewhere: to the &eMantle&r of Ysora, to &eSylve&r, to the &eVoid&r."
+        - ""
+        - "The &eEchoes&r have been whispering in my banks since the sky calmed: &ethe gate asks for a frame, a heart and a breath&r. I translate: engraved stone, a controller, and a lot of energy."
+        - ""
+        - "This chapter builds the Gate, opens it to each destination, and follows the fights waiting there."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 4}
+
+  - id: pierre
+    dependencies: [intro]
+    title: {fr: "Pierre gravée", en: "Engraved stone"}
+    icon: gscore:gate_frame
+    x: 2
+    y: 6
+    description:
+      fr:
+        - "Le cadre d'une Porte est un contour de &epierre d'Architecte gravée&r : cinq blocs de large, six de haut, coins compris. Cela fait &e17&r blocs, le dix-huitième étant le contrôleur."
+        - ""
+        - "Chaque fabrication donne quatre blocs et consomme un alliage de Résonance : cinq fabrications suffisent. Les Architectes taillaient la leur en deepslate poli, vous le ferez aussi."
+      en:
+        - "A Gate's frame is an outline of &eengraved Architect stone&r: five blocks wide, six high, corners included. That makes &e17&r blocks, the eighteenth being the controller."
+        - ""
+        - "Each craft gives four blocks and consumes a resonance alloy: five crafts are enough. The Architects carved theirs in polished deepslate, and so will you."
+    tasks:
+      - {type: "item", item: "gscore:gate_frame", count: 17}
+    rewards:
+      - {type: "item", item: "minecraft:polished_deepslate", count: 16}
+      - {type: "xp", amount: 80}
+
+  - id: energie_meka
+    dependencies: [intro]
+    title: {fr: "Réserve Mekanism", en: "Mekanism reserve"}
+    icon: mekanism:elite_energy_cube
+    x: 2
+    y: 3
+    description:
+      fr:
+        - "Ouvrir une Porte coûte &e1 000 000 FE&r, d'un coup, dans le contrôleur. Un câble ordinaire ne suit pas : il faut une réserve qui se charge pendant que vous vous préparez."
+        - ""
+        - "Le &ecube d'énergie d'élite&r de Mekanism stocke plus que cela et se vide à la demande. Branchez-le au contrôleur par câble : il fait le tampon."
+      en:
+        - "Opening a Gate costs &e1,000,000 FE&r, in one go, in the controller. An ordinary cable cannot keep up: you need a reserve that charges while you prepare."
+        - ""
+        - "Mekanism's &eelite energy cube&r stores more than that and empties on demand. Plug it into the controller by cable: it acts as the buffer."
+    tasks:
+      - {type: "item", item: "mekanism:elite_energy_cube"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: energie_powah
+    dependencies: [intro]
+    title: {fr: "Réserve Powah", en: "Powah reserve"}
+    icon: powah:energy_cell_blazing
+    x: 2
+    y: 1
+    description:
+      fr:
+        - "Autre manière de stocker un million de FE : la &ecellule d'énergie ardente&r de Powah. Elle se pose à côté du contrôleur et lui verse son énergie à la demande, sans câble intermédiaire si vous la collez au bloc."
+        - ""
+        - "Elle tient la charge sans pertes. Branchez-la à vos générateurs et laissez-la se remplir pendant que vous craftez le reste."
+      en:
+        - "Another way to store a million FE: Powah's &eblazing energy cell&r. It sits next to the controller and pours its energy into it on demand, with no cable if you place it against the block."
+        - ""
+        - "It holds the charge without loss. Plug it into your generators and let it fill while you craft the rest."
+    tasks:
+      - {type: "item", item: "powah:energy_cell_blazing"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: reserve
+    dependencies: [energie_meka, energie_powah]
+    dependency_requirement: one
+    title: {fr: "Une réserve pour la Porte", en: "A reserve for the Gate"}
+    icon: minecraft:redstone_block
+    x: 4
+    y: 2
+    description:
+      fr:
+        - "Mekanism ou Powah : l'un ou l'autre suffit à tenir un million de FE. Le choix change la forme de votre base, pas la porte. Les Échos ne jugent pas."
+        - ""
+        - "Dans les deux cas, gardez le tampon près du contrôleur et le plus loin possible des machines qui tirent le courant : une Porte à moitié chargée ne s'ouvre pas."
+      en:
+        - "Mekanism or Powah: either one holds a million FE. The choice changes the shape of your base, not the Gate. The Echoes do not judge."
+        - ""
+        - "In both cases, keep the buffer near the controller and as far as possible from machines that draw power: a half-charged Gate does not open."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "mekanism:basic_universal_cable", count: 16}
+      - {type: "xp", amount: 60}
+
+  - id: controleur
+    dependencies: [pierre, eveil:decode]
+    title: {fr: "Le contrôleur", en: "The controller"}
+    icon: gscore:gate_controller
+    shape: hexagon
+    size: 1.5
+    x: 4
+    y: 7
+    description:
+      fr:
+        - "Le &econtrôleur&r est le cœur de la Porte : il décide de la destination et reçoit l'énergie. Il se fabrique avec des cadres, un fragment décodé, une bobine magnétique, un processeur ionique, et une &eClé de Porte&r."
+        - ""
+        - "La clé est consommée une seule fois, à la fabrication. Gardez les quatre autres pour le Cœur : cinq clés en tout."
+      en:
+        - "The &econtroller&r is the Gate's heart: it decides the destination and receives the energy. It is made with frames, a decoded fragment, a magnetic coil, an ionic processor, and a &eGate Key&r."
+        - ""
+        - "The key is consumed only once, at crafting. Keep the other four for the Core: five keys in all."
+    tasks:
+      - {type: "item", item: "gscore:gate_controller"}
+    rewards:
+      - {type: "xp_levels", amount: 5}
+
+  - id: dresser
+    dependencies: [controleur, reserve]
+    title: {fr: "Dresser le cadre", en: "Raising the frame"}
+    icon: gscore:gate_frame
+    x: 6
+    y: 7
+    description:
+      fr:
+        - "Posez le cadre debout : cinq blocs de large, six de haut. Le contrôleur occupe le &ecentre de la rangée du bas&r. L'intérieur, trois sur quatre, doit rester &etotalement vide&r. Le cadre marche dans les deux orientations."
+        - ""
+        - "&eF F F F F, puis quatre lignes de F . . . F, puis F F C F F.&r Branchez la réserve au contrôleur par câble ou tuyau."
+        - ""
+        - "Clic droit main vide sur le contrôleur : il vous dit ce qui manque."
+      en:
+        - "Set the frame upright: five blocks wide, six high. The controller sits in the &emiddle of the bottom row&r. The inside, three by four, must stay &etotally empty&r. The frame works in both orientations."
+        - ""
+        - "&eF F F F F, then four rows of F . . . F, then F F C F F.&r Plug the reserve into the controller by cable or pipe."
+        - ""
+        - "Right click the controller with an empty hand: it tells you what is missing."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "xp", amount: 70}
+
+  - id: manteau
+    dependencies: [dresser]
+    title: {fr: "Ouvrir vers le Manteau", en: "Opening to the Mantle"}
+    icon: minecraft:obsidian
+    x: 8
+    y: 7
+    description:
+      fr:
+        - "Clic droit sur le contrôleur avec un &eobjet d'accord&r : pour le Manteau d'Ysora, c'est l'&eobsidienne&r. Elle est consommée, la destination est fixée, la Porte s'allume et se referme au bout d'une minute."
+        - ""
+        - "Le Manteau est accessible dès le palier 3. Entrez dans le portail, attendez une seconde : la Porte de retour se construit toute seule à l'arrivée."
+      en:
+        - "Right click the controller with an &eattunement item&r: for the Mantle of Ysora, it is &eobsidian&r. It is consumed, the destination is set, the Gate lights up and closes again after a minute."
+        - ""
+        - "The Mantle is open from stage 3. Step into the portal, wait a second: the return Gate builds itself on arrival."
+    tasks:
+      - {type: "dimension", dimension: "minecraft:the_nether"}
+    rewards:
+      - {type: "item", item: "minecraft:obsidian", count: 4}
+      - {type: "xp_levels", amount: 4}
+
+  - id: retour
+    dependencies: [manteau]
+    title: {fr: "La Porte de retour", en: "The return Gate"}
+    icon: minecraft:ender_pearl
+    x: 10
+    y: 7
+    description:
+      fr:
+        - "À l'arrivée, si aucune Porte ne se trouve à moins de soixante-quatre blocs, le mod en bâtit une pour vous : plateforme, cadre, contrôleur déjà accordé, ouvert pour toujours. Elle ramène à votre Porte d'origine."
+        - ""
+        - "Pour refermer une Porte ouverte, accroupissez-vous, main vide, face au contrôleur. Ne cassez pas le cadre de retour : c'est le seul chemin."
+      en:
+        - "On arrival, if no Gate lies within sixty-four blocks, the mod builds one for you: platform, frame, controller already attuned, open forever. It leads back to your origin Gate."
+        - ""
+        - "To close an open Gate, sneak, empty hand, facing the controller. Do not break the return frame: it is the only way."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "xp", amount: 60}
+
+  - id: quartz_usine
+    dependencies: [retour]
+    title: {fr: "Un avant-poste au Manteau", en: "A Mantle outpost"}
+    icon: minecraft:quartz
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 9
+    description:
+      fr:
+        - "La Porte se referme après une minute. Un ravitaillement à la main, au rythme d'une ouverture par expédition, n'est pas tenable. Il faut un &eavant-poste&r : une ferme de quartz, un coffre, une énergie autonome, de l'autre côté."
+        - ""
+        - "&e256 quartz&r du Manteau, c'est la marque d'une base qui tient seule. AE2 et Create en consomment à pleines mains, et le Manteau en donne sans fin."
+      en:
+        - "The Gate closes after a minute. Hand-supplying one opening per expedition is not sustainable. You need an &eoutpost&r: a quartz farm, a chest, self-sufficient power, on the other side."
+        - ""
+        - "&e256 quartz&r from the Mantle is the mark of a base that stands alone. AE2 and Create eat it by the handful, and the Mantle gives endlessly."
+    tasks:
+      - {type: "item", item: "minecraft:quartz", count: 256}
+    rewards:
+      - {type: "item", item: "minecraft:ender_eye", count: 4}
+      - {type: "item", item: "galactic:survival_ration", count: 6}
+      - {type: "xp_levels", amount: 8}
+
+  - id: sylve
+    dependencies: [dresser, eveil:palier5]
+    title: {fr: "Sylve : le crépuscule", en: "Sylve: the twilight"}
+    icon: twilightforest:twilight_oak_sapling
+    shape: hexagon
+    size: 1.5
+    x: 8
+    y: 4
+    description:
+      fr:
+        - "Au palier 5, les Portes répondent aussi pour Sylve et le Vide. Pour &eSylve&r, l'objet d'accord est le &ediamant&r. Cette fois, le cadre doit être vide, la réserve pleine, et vous prêt : Sylve n'a pas de soleil."
+        - ""
+        - "La forêt a sa propre progression : on ne la franchit qu'en battant ses gardiens dans l'ordre. Lisez les quêtes suivantes avant de partir."
+      en:
+        - "At stage 5, the Gates also answer for Sylve and the Void. For &eSylve&r, the attunement item is the &ediamond&r. This time, the frame must be empty, the reserve full, and you ready: Sylve has no sun."
+        - ""
+        - "The forest has its own progression: it is only crossed by beating its guardians in order. Read the following quests before leaving."
+    tasks:
+      - {type: "dimension", dimension: "twilightforest:twilight_forest"}
+    rewards:
+      - {type: "item", item: "minecraft:diamond", count: 4}
+      - {type: "xp_levels", amount: 5}
+
+  - id: naga
+    dependencies: [sylve]
+    title: {fr: "Le Naga", en: "The Naga"}
+    icon: twilightforest:naga_trophy
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Dans la première clairière, un serpent de pierre garde l'entrée de la forêt. Le &eNaga&r est lent mais jamais seul : des blocs de pierre sautent de son corps quand il se retourne."
+        - ""
+        - "Venez avec de quoi parer, et un bouclier. Son &etrophée&r est la preuve de votre passage."
+      en:
+        - "In the first clearing, a stone serpent guards the forest's entrance. The &eNaga&r is slow but never alone: blocks of stone fly off its body when it turns."
+        - ""
+        - "Bring something to parry with, and a shield. Its &etrophy&r is the proof of your passage."
+    tasks:
+      - {type: "kill", entity: "twilightforest:naga"}
+    rewards:
+      - {type: "item", item: "twilightforest:naga_scale", count: 6}
+      - {type: "xp_levels", amount: 5}
+
+  - id: lich
+    dependencies: [naga]
+    title: {fr: "Le Liche", en: "The Lich"}
+    icon: twilightforest:lich_trophy
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Le &eLiche&r est un sorcier que la mort n'a pas pu retenir. Sa tour domine un bois de chênes sombres. Il invoque des copies de lui-même, lance des sorts, et renvoie les flèches."
+        - ""
+        - "Frappez la bonne copie, la vraie, celle qui ne vous regarde pas en face. Quelque chose de plus fort que la mort l'a brisé ; voilà ce que murmurent les Échos."
+      en:
+        - "The &eLich&r is a sorcerer death could not hold. His tower looms over a wood of dark oaks. He summons copies of himself, casts spells, and deflects arrows."
+        - ""
+        - "Strike the right copy, the real one, the one that does not look you in the eye. Something stronger than death broke him; that is what the Echoes whisper."
+    tasks:
+      - {type: "kill", entity: "twilightforest:lich"}
+    rewards:
+      - {type: "item", item: "minecraft:experience_bottle", count: 8}
+      - {type: "xp_levels", amount: 6}
+
+  - id: minoshroom
+    dependencies: [lich]
+    title: {fr: "Le Minoshroom", en: "The Minoshroom"}
+    icon: twilightforest:minoshroom_trophy
+    x: 14
+    y: 0
+    description:
+      fr:
+        - "Au cœur d'un labyrinthe de pierre, un &eMinoshroom&r : un taureau-champignon qui charge et frappe sans finesse. Le labyrinthe lui-même est le vrai danger, des culs-de-sac, des pièges, des silences."
+        - ""
+        - "Une carte de labyrinthe aide, des blocs de marquage aussi. Gardez un fil, au figuré comme au propre."
+      en:
+        - "In the heart of a stone labyrinth, a &eMinoshroom&r: a mushroom-bull that charges and strikes without finesse. The labyrinth itself is the real danger, dead ends, traps, silences."
+        - ""
+        - "A maze map helps, and so do marker blocks. Keep a thread, figuratively and literally."
+    tasks:
+      - {type: "kill", entity: "twilightforest:minoshroom"}
+    rewards:
+      - {type: "xp_levels", amount: 6}
+
+  - id: hydra
+    dependencies: [lich]
+    title: {fr: "L'Hydre", en: "The Hydra"}
+    icon: twilightforest:hydra_trophy
+    x: 14
+    y: 4
+    description:
+      fr:
+        - "Dans une caverne marécageuse, &el'Hydre&r à trois têtes crache le feu, mord, et repousse deux têtes quand on en coupe une."
+        - ""
+        - "Frappez le corps quand elle vous le montre. Ses &eviandes d'Hydre&r sont un festin... et un indice : on mange bien après un bon combat."
+      en:
+        - "In a marshy cave, the three-headed &eHydra&r breathes fire, bites, and regrows two heads when one is cut."
+        - ""
+        - "Strike the body when it shows it to you. Its &eHydra chops&r are a feast... and a clue: one eats well after a good fight."
+    tasks:
+      - {type: "kill", entity: "twilightforest:hydra"}
+    rewards:
+      - {type: "item", item: "twilightforest:hydra_chop", count: 2}
+      - {type: "xp_levels", amount: 6}
+
+  - id: chevalier
+    dependencies: [minoshroom, hydra]
+    dependency_requirement: one
+    title: {fr: "Le Chevalier fantôme", en: "The Knight Phantom"}
+    icon: twilightforest:knight_phantom_trophy
+    x: 16
+    y: 2
+    description:
+      fr:
+        - "L'un ou l'autre, Minoshroom ou Hydre, ouvre la forteresse des &echevaliers fantômes&r. Ils vous attendent en groupe, puis seuls, en armure de métal de chevalier, bouclier levé."
+        - ""
+        - "Le trophée ouvre la porte du donjon suivant. Prenez le temps de lire les murs : ce sont des gardes, pas des tombeaux."
+      en:
+        - "Either one, Minoshroom or Hydra, opens the stronghold of the &eKnight Phantoms&r. They wait for you in a group, then alone, in knightmetal armor, shield raised."
+        - ""
+        - "The trophy opens the door of the next dungeon. Take time to read the walls: these are guards, not tombs."
+    tasks:
+      - {type: "kill", entity: "twilightforest:knight_phantom"}
+    rewards:
+      - {type: "item", item: "twilightforest:knightmetal_ingot", count: 2}
+      - {type: "xp_levels", amount: 7}
+
+  - id: ur_ghast
+    dependencies: [chevalier]
+    title: {fr: "L'Ur-Ghast", en: "The Ur-Ghast"}
+    icon: twilightforest:ur_ghast_trophy
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 2
+    description:
+      fr:
+        - "Au sommet d'une tour de ténèbres, un &eUr-Ghast&r flotte, énorme, pleurant du feu. Il tire des boules de plasma, et chaque coup au front vous demande du sang-froid."
+        - ""
+        - "C'est le dernier gardien de Sylve que les Architectes nous aient laissé. Le revoir dans mes archives m'a fait quelque chose d'inexplicable."
+      en:
+        - "At the top of a tower of darkness, an &eUr-Ghast&r floats, huge, weeping fire. It fires plasma balls, and each hit to the forehead demands composure."
+        - ""
+        - "It is the last guardian of Sylve the Architects left us. Seeing it again in my archives did something inexplicable to me."
+    tasks:
+      - {type: "kill", entity: "twilightforest:ur_ghast"}
+    rewards:
+      - {type: "item", item: "twilightforest:fiery_tears"}
+      - {type: "xp_levels", amount: 8}
+
+  - id: yeti
+    dependencies: [lich]
+    optional: true
+    title: {fr: "Le Yéti alpha", en: "The Alpha Yeti"}
+    icon: twilightforest:alpha_yeti_trophy
+    x: 14
+    y: 6
+    description:
+      fr:
+        - "Dans une grotte de glace, un &eYéti alpha&r charge, hurle, et bombarde de boules de neige. Facultatif, mais sa fourrure donne de belles armures contre le froid de Glacio."
+        - ""
+        - "La route est longue, et le froid mord."
+      en:
+        - "In an ice cave, an &eAlpha Yeti&r charges, howls and bombards with snowballs. Optional, but its fur makes fine armor against the cold of Glacio."
+        - ""
+        - "The road is long, and the cold bites."
+    tasks:
+      - {type: "kill", entity: "twilightforest:alpha_yeti"}
+    rewards:
+      - {type: "item", item: "twilightforest:arctic_fur", count: 4}
+      - {type: "xp_levels", amount: 6}
+
+  - id: vide
+    dependencies: [dresser, eveil:palier5]
+    title: {fr: "Le Vide", en: "The Void"}
+    icon: minecraft:ender_eye
+    shape: hexagon
+    size: 1.5
+    x: 8
+    y: 10
+    description:
+      fr:
+        - "Pour le &eVide&r, l'objet d'accord est l'&eœil d'ender&r. Le plateau d'arrivée est une plateforme d'obsidienne, avec la Porte de retour à côté, comme pour le combat du dragon."
+        - ""
+        - "Le Vide n'a ni sol ni ciel. Emportez des blocs, un arc, et de quoi tomber sans vous briser. Le Gardien du Vide veille sur les îles."
+      en:
+        - "For the &eVoid&r, the attunement item is the &eender eye&r. The landing is an obsidian platform, with the return Gate next to it, as for the dragon fight."
+        - ""
+        - "The Void has neither ground nor sky. Bring blocks, a bow, and something to fall without breaking. The Void Guardian watches over the islands."
+    tasks:
+      - {type: "dimension", dimension: "minecraft:the_end"}
+    rewards:
+      - {type: "item", item: "minecraft:ender_eye", count: 4}
+      - {type: "xp_levels", amount: 5}
+
+  - id: dragon
+    dependencies: [vide]
+    title: {fr: "Le Gardien du Vide", en: "The Void Guardian"}
+    icon: minecraft:dragon_head
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: 10
+    description:
+      fr:
+        - "Le dragon d'ender n'est plus celui de nos jeux d'enfance : pour les Architectes, c'était un &egardien&r, posé sur un nœud d'énergie qu'ils craignaient. Détruisez les cristaux, évitez le souffle, restez mobile."
+        - ""
+        - "Son œuf est la clé de l'étage suivant. Ne le laissez pas tomber dans le vide, au sens propre."
+      en:
+        - "The ender dragon is not the one from our childhood games: for the Architects, it was a &eguardian&r, perched on an energy node they feared. Destroy the crystals, avoid the breath, stay mobile."
+        - ""
+        - "Its egg is the key to the next stage. Do not let it fall into the void, literally."
+    tasks:
+      - {type: "kill", entity: "minecraft:ender_dragon"}
+    rewards:
+      - {type: "xp_levels", amount: 15}
+
+  - id: oeuf
+    dependencies: [dragon]
+    title: {fr: "L'œuf du Gardien", en: "The Guardian's egg"}
+    icon: minecraft:dragon_egg
+    x: 12
+    y: 10
+    description:
+      fr:
+        - "L'&eœuf de dragon&r repose sur la fontaine de bedrock. Un clic le fait se téléporter : cassez-le en le déplaçant avec une torche ou un piston, puis ramassez-le."
+        - ""
+        - "Il alimentera Draconic Evolution. Rangez-le à l'abri : c'est un objet unique par dragon."
+      en:
+        - "The &edragon egg&r rests on the bedrock fountain. A click makes it teleport: break it by moving it with a torch or a piston, then pick it up."
+        - ""
+        - "It will feed Draconic Evolution. Store it safely: it is unique per dragon."
+    tasks:
+      - {type: "item", item: "minecraft:dragon_egg"}
+    rewards:
+      - {type: "xp", amount: 150}
+
+  - id: cite
+    dependencies: [vide]
+    optional: true
+    title: {fr: "Cité du Vide", en: "Void city"}
+    icon: minecraft:shulker_shell
+    x: 10
+    y: 12
+    description:
+      fr:
+        - "Au large des îles extérieures, des &ecités du Vide&r flottent, tours violettes, passerelles. Leurs coffres gardent des élytres et du butin, et leurs gardiens les &eshulkers&r ne se laissent pas surprendre."
+        - ""
+        - "Facultatif : mais un élytre offre un autre rapport à la planète, et un bon casque est vite à prix d'or."
+      en:
+        - "Off the outer islands, &eVoid cities&r float, purple towers, bridges. Their chests keep elytra and loot, and their guardians, the &eshulkers&r, do not get caught off guard."
+        - ""
+        - "Optional: but an elytron gives another relationship to the planet, and a good helmet is quickly priceless."
+    tasks:
+      - {type: "structure", structure: "minecraft:end_city"}
+    rewards:
+      - {type: "item", item: "minecraft:shulker_shell", count: 2}
+      - {type: "xp_levels", amount: 8}
+
+  - id: maitre
+    dependencies: [ur_ghast, dragon, manteau]
+    title: {fr: "Maître des Portes", en: "Gatekeeper"}
+    icon: gscore:gate_controller
+    shape: hexagon
+    size: 2
+    x: 20
+    y: 6
+    description:
+      fr:
+        - "Le Manteau, Sylve, le Vide. Trois destinations, trois gardiens, une Porte qui tient. Les Échos se taisent : ils ont l'air d'attendre."
+        - ""
+        - "Il reste une salle au grand mécanisme, et une seule Porte qu'on ne peut pas ouvrir avec ce qu'on connaît. Le Cœur de Genèse saura la nommer."
+      en:
+        - "The Mantle, Sylve, the Void. Three destinations, three guardians, one Gate that holds. The Echoes fall silent: they seem to be waiting."
+        - ""
+        - "One room of the great mechanism remains, and a single Gate that cannot be opened with what we know. The Genesis Core will know how to name it."
+    tasks:
+      - {type: "checkmark"}
+    rewards:
+      - {type: "item", item: "galactic:survival_ration", count: 8}
+      - {type: "item", item: "minecraft:golden_apple", count: 2}
+      - {type: "xp_levels", amount: 12}
