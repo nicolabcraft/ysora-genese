@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.2.0 (jalons 1 et 2).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.3.0 (jalons 1 à 3).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -11,6 +11,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Pylônes de terraformation** (`gscore:terraforming_pylon`) : étendent la zone vivante autour de la base (voir plus bas).
 - **Règles du monde** par palier, chacune désactivable : pas de pluie avant le palier 2, évaporation de l'eau du seau avant le palier 2, pas d'animaux avant le palier 3, tempêtes solaires avant le palier 4.
 - **Progrès** `gscore:genesis/root` et `gscore:genesis/stage_1` à `stage_6` : accordés à tous les joueurs à chaque palier atteint, retirés si le palier redescend. FTB Quests et KubeJS les lisent comme n'importe quel progrès.
+- **Épave de la Méridienne** : à la création d'un monde neuf, cratère, fuselage brisé, capsule cryogénique, poste de VESTA et barils de butin au point d'apparition, où tous les joueurs se réveillent (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -44,6 +45,30 @@ Un pylône ne fonctionne que si la planète est au palier 1 ou plus. À chaque o
 
 Les biomes `gscore:terraformed_*` sont des biomes complets du mod (spawns d'animaux de ferme dans la prairie et la forêt, ciel bleu, herbe sèche dans la steppe) et sont ajoutés au tag `minecraft:is_overworld`. Les animaux restent soumis à la règle du palier 3 (`gscore:needs_biosphere`) et l'eau du seau reste soumise à celle du palier 2, quel que soit le biome.
 
+## L'épave de la Méridienne
+
+À la première création d'un monde, le mod construit l'épave du vaisseau-colonie près du point d'apparition. Tout est calculé en code à partir de la graine du monde, aucun fichier de structure n'est lu : le même monde donne toujours la même épave.
+
+1. **Emplacement.** Le mod cherche, dans 24 blocs autour du point d'apparition de Minecraft, l'endroit le plus plat (écart de hauteur sous une empreinte de 22 blocs de rayon). Un canyon ou un bord de plateau perd.
+2. **Cratère.** Cuvette de 2 à 3 blocs de profondeur et de 11 à 13 blocs de rayon, bord légèrement relevé, qui suit le relief au lieu de l'aplatir. Régolithe compacté, pierre pavée de régolithe, et près du centre du verre teinté et de l'obsidienne (vitrification).
+3. **Fuselage.** Deux tronçons cylindriques de 5 à 7 blocs de diamètre, inclinés selon la pente : l'avant (19 à 21 blocs, nez scellé et à moitié enterré, extrémité arrachée) et la poupe (9 à 11 blocs, lancée sur le côté, tournée et roulée, tuyère noircie). Peau en béton blanc avec bandes orange, nervure et débris en `galactic:hull_plating`, hublots en verre, brèches, suie, barres de fer arrachées sur les bords déchirés. L'extrémité arrachée de l'avant a le toit ouvert.
+4. **Intérieur.** Sol en plaques de pierre lisse. Dans la baie ouverte de l'avant : la capsule cryogénique (socle de fer, lit de glace bleue, parois de verre bleuté, voyant lumineux, couvercle arraché appuyé sur le côté) et le poste de VESTA (lutrin face à la capsule, écran noir et cyan).
+5. **Fondations.** Sous chaque bloc de coque et de sol, le vide est comblé de régolithe jusqu'au sol (au plus 14 blocs : un tronçon au bord d'une falaise reste en surplomb). Rien ne flotte sur une pente.
+6. **Alentours.** Plaques de blindage, fragments orange, barres de fer tordues, éclats de verre teinté, taches de roche brûlée, et deux cheminées de béton avec un feu de camp allumé sur une botte de paille (colonne de fumée visible de loin, pas de bloc de feu, murs de deux blocs pour qu'on n'y marche pas par erreur).
+7. **Point d'apparition.** `setDefaultSpawnPos` sur la case devant le pied de la capsule, sous le ciel ouvert, et gamerule `spawnRadius` à 0 : tous les joueurs se réveillent exactement là.
+
+Si le pack n'a pas `galactic:hull_plating`, la coque et les débris passent en béton blanc.
+
+**Une seule fois.** Le monde est marqué (`PlanetState`) dès le premier démarrage, que l'épave ait été construite ou non. Elle n'est jamais reconstruite, et n'est jamais ajoutée à un monde déjà joué (le temps de jeu doit être à 0).
+
+**Butin.** Cinq barils, chacun avec une table de butin : cuisine `gscore:chests/meridian_galley` (deux barils : rations, algues séchées, pain, pommes de terre cuites, biscuits), soute `gscore:chests/meridian_cargo` (deux barils : ferraille, ficelle, silex, charbon, verre, parfois du blindage), laboratoire `gscore:chests/meridian_lab` (un baril : spores de spiruline, pousses de chêne, os, flacons, et toujours un seau). Aucun lingot de fer, aucun outil. Ces quantités complètent la caisse d'amorçage de la première quête sans la doubler.
+
+Les tables nomment les objets du pack (espace `galactic`) seulement dans de petites tables `gscore:chests/parts/*`, chargées sous la condition NeoForge `neoforge:item_exists`. Sans le pack, ces tables n'existent pas et les tables principales les tirent à vide, sans erreur ni message. Un `minecraft:item` dont l'id n'existe pas ferait au contraire rejeter toute la table avec une erreur : c'est pourquoi le mod ne le fait jamais. Quand le pack n'a pas `galactic:hull_plating` pour les blocs, le mod le détecte au chargement et se replie sur le béton blanc.
+
+Dans le pack, Lootr transforme ces barils en barils Lootr au chargement du chunk (butin séparé par joueur). Les tables restent celles du mod.
+
+Sur un serveur dédié, le réglage `spawn-protection` de `server.properties` (16 par défaut) empêche les joueurs qui ne sont pas opérateurs de casser et de poser des blocs autour du point d'apparition, donc dans l'épave. Le mettre à 0.
+
 ## API pour les autres mods et KubeJS
 
 Classe `fr.galacticscience.gscore.api.GenesisApi` :
@@ -66,6 +91,7 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/<ns>/gscore/genesis_stage/<nom>.json` | exigence d'un palier : `stage` (1 à 6), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de séquence). Les paliers du mod sont dans `data/gscore/gscore/genesis_stage/` et un pack les remplace en réutilisant le même chemin |
 | `data/gscore/tags/block/terraformable.json` | blocs de surface que les pylônes convertissent |
 | `data/gscore/tags/entity_type/needs_biosphere.json` | animaux absents avant le palier 3 |
+| `data/gscore/loot_table/chests/meridian_*.json` | tables de butin de l'épave, et `chests/parts/*.json` pour les objets du pack (conditionnées par `neoforge:item_exists`) |
 | `data/gscore/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
 | `data/gscore/advancement/genesis/` | progrès des paliers |
 
@@ -94,12 +120,19 @@ Section `[pylon]` :
 | `maxRadiusPerStage` | `[16, 24, 32, 48, 64, 96]` | rayon maximum aux paliers 1 à 6 |
 | `forestPromotionChance` | `0.25` | chance qu'une colonne de prairie revisitée passe en forêt (palier 3 et plus) |
 
+Section `[wreck]` (dans `gscore-server.toml`) :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `enabled` | `true` | construit l'épave et fixe le point d'apparition à la création d'un monde. La commande `/gscore wreck place` marche dans tous les cas |
+
 ## Commandes
 
 Permission de niveau 2.
 
 - `/gscore stage get` : affiche le palier.
 - `/gscore stage set <0-6>` : fixe le palier. Vers le bas, les progrès au dessus du palier sont retirés à tous les joueurs, et à la connexion de ceux qui étaient absents.
+- `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
 
 ## Construire le mod
 

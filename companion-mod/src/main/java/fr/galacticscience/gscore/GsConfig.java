@@ -21,6 +21,8 @@ public final class GsConfig {
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> PYLON_MAX_RADIUS_PER_STAGE;
     public static final ModConfigSpec.DoubleValue FOREST_PROMOTION_CHANCE;
 
+    public static final ModConfigSpec.BooleanValue WRECK_ENABLED;
+
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
@@ -62,6 +64,13 @@ public final class GsConfig {
         FOREST_PROMOTION_CHANCE = builder
                 .comment("From stage 3, chance that a meadow column visited again by a pylon turns into forest.")
                 .defineInRange("forestPromotionChance", 0.25, 0.0, 1.0);
+        builder.pop();
+
+        builder.comment("The wreck of the Meridian at the spawn point of a brand new world.").push("wreck");
+        WRECK_ENABLED = builder
+                .comment("Build the wreck (crater, hull, loot barrels) and set the world spawn inside it when a new world",
+                        "is created. It is built once and never again. The command /gscore wreck place works either way.")
+                .define("enabled", true);
         builder.pop();
 
         SPEC = builder.build();

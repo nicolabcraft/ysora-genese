@@ -21,6 +21,7 @@ public final class PlanetState extends SavedData {
     private static final String STORM_KEY = "solar_storm_ticks";
     private static final String CORE_DIMENSION_KEY = "core_dimension";
     private static final String CORE_POS_KEY = "core_pos";
+    private static final String WRECK_DONE_KEY = "wreck_done";
 
     private static final Factory<PlanetState> FACTORY = new Factory<>(PlanetState::new, PlanetState::load, null);
 
@@ -28,6 +29,7 @@ public final class PlanetState extends SavedData {
     private int solarStormTicks;
     @Nullable
     private GlobalPos corePos;
+    private boolean wreckDone;
 
     public static PlanetState get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
@@ -37,6 +39,7 @@ public final class PlanetState extends SavedData {
         PlanetState state = new PlanetState();
         state.stage = Mth.clamp(tag.getInt(STAGE_KEY), GenesisStage.MIN, GenesisStage.MAX);
         state.solarStormTicks = Math.max(0, tag.getInt(STORM_KEY));
+        state.wreckDone = tag.getBoolean(WRECK_DONE_KEY);
         ResourceLocation dimension = ResourceLocation.tryParse(tag.getString(CORE_DIMENSION_KEY));
         if (dimension != null && tag.contains(CORE_POS_KEY)) {
             state.corePos = GlobalPos.of(ResourceKey.create(Registries.DIMENSION, dimension),
@@ -49,6 +52,7 @@ public final class PlanetState extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt(STAGE_KEY, stage);
         tag.putInt(STORM_KEY, solarStormTicks);
+        tag.putBoolean(WRECK_DONE_KEY, wreckDone);
         if (corePos != null) {
             tag.putString(CORE_DIMENSION_KEY, corePos.dimension().location().toString());
             tag.putLong(CORE_POS_KEY, corePos.pos().asLong());
@@ -86,6 +90,16 @@ public final class PlanetState extends SavedData {
 
     public void setCorePos(@Nullable GlobalPos corePos) {
         this.corePos = corePos;
+        setDirty();
+    }
+
+    /** True once the first creation of the world has been dealt with: the wreck is never built a second time. */
+    public boolean isWreckDone() {
+        return wreckDone;
+    }
+
+    public void setWreckDone(boolean wreckDone) {
+        this.wreckDone = wreckDone;
         setDirty();
     }
 }
