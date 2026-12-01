@@ -2,7 +2,7 @@
 
 Pour les hébergeurs et administrateurs. Minecraft 1.21.1, NeoForge 21.1.268, pack version 0.1.0. Résumé anglais en fin de document.
 
-État honnête : le démarrage du pack complet sur serveur dédié a été prouvé par `packtool boot --fresh` (voir `docs/etat.md`). Aucun test multijoueur avec de vrais joueurs n'a encore été fait.
+État honnête : le démarrage du pack complet sur serveur dédié a été prouvé par `packtool boot --fresh` (voir `docs/etat.md`). Les jalons du mod (Gardien du Cratère, Moteur Stellaire, Cœur du Silence) ont été testés sur serveur dédié par des scénarios automatiques. Aucun test avec de vrais joueurs, ni à plusieurs, n'a encore été fait.
 
 ## 1. Prérequis
 
@@ -71,7 +71,17 @@ Sous Linux, rendez le script exécutable : `chmod +x start.sh`.
 
 ## 5. Le mod gscore : configuration
 
-Le mod maison écrit deux fichiers de configuration serveur dans le dossier du monde : `<monde>/serverconfig/`. Éditez-les serveur arrêté. Pour les mondes neufs, un fichier placé dans `defaultconfigs/` du serveur sert de modèle.
+Le mod maison (version 0.7.0) écrit cinq fichiers de configuration serveur dans le dossier du monde : `<monde>/serverconfig/`. Éditez-les serveur arrêté. Pour les mondes neufs, un fichier placé dans `defaultconfigs/` du serveur sert de modèle.
+
+| Fichier | Contenu |
+|---|---|
+| `gscore-server.toml` | effets du monde, pylônes, épave |
+| `gscore-gate-server.toml` | Portes des Architectes |
+| `gscore-boss-server.toml` | Gardien du Cratère |
+| `gscore-engine-server.toml` | Moteur Stellaire |
+| `gscore-silence-server.toml` | Cœur du Silence |
+
+Les sections ci-dessous donnent les clés et leurs valeurs par défaut, lues dans `companion-mod/README.md`.
 
 ### `gscore-server.toml`
 
@@ -114,15 +124,70 @@ Section `[wreck]` :
 | `teleportEntities` | `false` | laisse passer mobs et objets au sol (les joueurs passent toujours) |
 | `returnGateSearchRadius` | `64` | une arrivée ne construit de Porte de retour que s'il n'y en a pas dans ce rayon |
 
-Le pack ne fournit pas de fichier `gscore-gate-server.toml` : `keyItem` reste donc vide par défaut. Le README du mod dit que le pack peut y mettre `galactic:gate_key`. Ce n'est pas fait dans le dépôt à ce jour.
+Le pack ne fournit pas de fichier `gscore-gate-server.toml` : `keyItem` reste donc vide, et c'est voulu. La Clé de Porte (`galactic:gate_key`) n'est pas exigée à l'ouverture. Elle est consommée une fois, à la fabrication du contrôleur de Porte (recette de l'Ère 5, `kubejs/server_scripts/recipes/era5_eveil.js`). Ne la mettez dans `keyItem` que si vous voulez une clé par ouverture.
+
+### `gscore-boss-server.toml`, section `[crater_guardian]`
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `minStage` | `3` | palier pour utiliser une Balise du Cratère, de 1 à 6 |
+| `warningSeconds` | `5` | secondes entre le clic et l'arrivée du Gardien |
+| `arenaRadius` | `12` | rayon de l'arène qui doit être libre autour de la Balise (5 blocs de haut) |
+| `leashRadius` | `24` | le Gardien ne s'éloigne jamais de plus de ce rayon de la Balise |
+| `health` | `400.0` | points de vie pour un joueur |
+| `armor` | `12.0` | points d'armure |
+| `extraPlayerHealth` | `0.5` | vie gagnée par joueur au delà du premier, en part de la vie de base |
+| `shellDamageMultiplier` | `0.2` | part des dégâts subis en phase 1 quand les quatre piliers tiennent |
+| `regenPerSecond` | `1.0` | vie régénérée par seconde en phase 3 sur du régolithe |
+| `meleeDamage`, `slamDamage`, `throwDamage`, `lightningDamage`, `chargeDamage` | `12`, `16`, `9`, `14`, `20` | dégâts de chaque attaque |
+
+Le Cœur de Gardien qu'il lâche est exigé par le palier 4 : si ce boss est impossible sur votre serveur, le palier 4 l'est aussi.
+
+### `gscore-engine-server.toml` (Moteur Stellaire)
+
+Chaque effet se coupe avec `enabled` de sa section, sans toucher aux autres.
+
+| Section et clé | Défaut | Rôle |
+|---|---|---|
+| `[engine]` `minStage` | `6` | palier pour poser le Moteur et le faire marcher, de 1 à 6 |
+| `[ring1]` `pylonRadiusMultiplier` | `1.5` | facteur sur le rayon maximum des pylônes, 1 à 4 |
+| `[ring2]` `pylonSpeedMultiplier` | `2.0` | facteur sur les opérations par seconde d'un pylône, 1 à 8 |
+| `[ring2]` `pylonEnergyCostMultiplier` | `0.5` | facteur sur les FE par opération, 0 à 1 |
+| `[ring3]` `dayLengthMultiplier` | `2.0` | le jour dure autant de fois plus longtemps, 1 à 10 |
+| `[ring3]` `fasterCrops`, `cropGrowthBonus`, `cropRadiusChunks` | `true`, `1.0`, `4` | cultures plus rapides dans les biomes terraformés, autour de chaque joueur |
+| `[ring4]` `energyPerTick` | `100000` | FE produits par tick par le noyau, 0 à 100 000 000 |
+| `[ring5]` `teleportEntities` | `false` | laisse passer mobs et objets au sol par la Faille |
+
+Les exigences des cinq anneaux sont des datapacks : `kubejs/data/gscore/gscore/stellar_ring/1.json` à `5.json`. Énergie du pack : 500 millions, 1, 1, 2 et 2 milliards de FE. Durée du compte à rebours : 6 000, 9 000, 12 000, 18 000 et 24 000 ticks.
+
+### `gscore-silence-server.toml` (Cœur du Silence)
+
+| Section et clé | Défaut | Rôle |
+|---|---|---|
+| `[silence_heart]` `offeringItem` | `minecraft:nether_star` | objet que l'autel demande, un par invocation. Le pack met `galactic:synthesis_core`. Un id inconnu laisse l'autel muet |
+| `[silence_heart]` `ritualSeconds` | `10` | durée de la mise en scène avant l'apparition |
+| `[silence_heart]` `abandonSeconds` | `60` | secondes sans joueur vivant dans l'arène avant que le Cœur disparaisse (offrande perdue) |
+| `[silence_heart]` `health` | `1500.0` | vie pour un joueur au niveau 0 (jauge plafonnée à 1024, dégâts réduits au dessus) |
+| `[silence_heart]` `extraPlayerHealth` | `0.6` | vie gagnée par joueur au delà du premier |
+| `[silence_heart]` `levelBonus` | `0.25` | vie et dégâts gagnés par niveau du Silence |
+| `[phase1]` `relightSeconds`, `soloRelightSeconds`, `lanternHoldSeconds` | `8`, `4`, `30` | lanternes de la phase 1 |
+| `[damage]` `orbDamage`, `pullDamage`, `beamDamage`, `fragmentDamage` | `14`, `18`, `12`, `14` | dégâts des attaques au niveau 0 |
+| `[phase3]` `collapseIntervalSeconds`, `collapseBands` | `12`, `6` | effondrement de l'arène |
+| `[phase3]` `voidFallDamage` | `10.0` | dégâts d'une chute dans le vide (jamais mortels) |
+| `[phase3]` `shadowHealth`, `shadowDamage`, `shadowRespawnSeconds` | `40.0`, `6.0`, `30` | les ombres |
+| `[rekindled]` `stopSolarStorms`, `cropGrowthMultiplier` | `true`, `2.0` | ce que la victoire change pour toujours |
+
+Le fichier `gscore-silence-server.toml` du pack (offrande `galactic:synthesis_core`) est placé dans `pack/overrides/config/`, donc dans `config/` du zip serveur. Les configurations de type serveur de NeoForge se lisent normalement dans `<monde>/serverconfig/`. Ce point n'a pas été vérifié en jeu : après le premier lancement, ouvrez `<monde>/serverconfig/gscore-silence-server.toml` et contrôlez la valeur de `offeringItem`. Si elle est `minecraft:nether_star`, l'autel n'acceptera pas le noyau de Synthèse annoncé par le livre de quêtes : mettez `galactic:synthesis_core`.
+
+**Combat final et chunks.** Pendant le combat du Cœur du Silence, le mod charge en force les 25 chunks de l'arène. Le combat se termine donc même si plus aucun joueur n'est connecté.
 
 ### Exigences des paliers (datapack)
 
-Les exigences de chaque palier sont dans `kubejs/data/gscore/gscore/genesis_stage/1.json` à `6.json`. Chaque fichier donne `stage`, `items`, `energy` (FE) et `duration` (ticks de séquence). Modifier ces fichiers change le coût des paliers. Valeurs actuelles du pack : énergie de 0, 100 000, 1 000 000, 10 000 000, 100 000 000 et 1 000 000 000 FE ; durée de 1 200, 2 400, 3 600, 6 000, 12 000 et 24 000 ticks.
+Les exigences de chaque palier sont dans `kubejs/data/gscore/gscore/genesis_stage/1.json` à `6.json`. Chaque fichier donne `stage`, `items`, `energy` (FE) et `duration` (ticks de séquence). Le palier 4 exige un Cœur de Gardien (`gscore:guardian_core`), que seul le Gardien du Cratère lâche. Modifier ces fichiers change le coût des paliers. Valeurs actuelles du pack : énergie de 0, 100 000, 1 000 000, 10 000 000, 100 000 000 et 1 000 000 000 FE ; durée de 1 200, 2 400, 3 600, 6 000, 12 000 et 24 000 ticks.
 
 ## 6. Commandes `/gscore`
 
-Permission de niveau 2.
+Permission de niveau 2. Les commandes `guardian`, `engine` et `silence` servent surtout aux tests et à réparer un combat bloqué : sur un serveur de jeu, `silence abort` et `silence build` sont les plus utiles.
 
 | Commande | Effet |
 |---|---|
@@ -131,6 +196,17 @@ Permission de niveau 2.
 | `/gscore gate attune <x y z> <the_end\|twilight_forest\|the_nether>` | ouvre la Porte sans objet d'accord ni clé (palier, cadre, intérieur et énergie sont vérifiés) |
 | `/gscore gate close <x y z>` | referme la Porte |
 | `/gscore wreck place [x y z]` | construit l'épave à la position donnée. La console doit donner une position. À lancer sur un terrain nu |
+| `/gscore guardian summon <x y z>` | invoque le Gardien du Cratère tout de suite, sans les conditions. Pour tester |
+| `/gscore engine build <x y z> [anneaux]` | pose le Moteur Stellaire complet (0 à 5 anneaux, 5 par défaut). Mêmes refus qu'une vraie pose |
+| `/gscore engine ring set <0-5>` | fixe le nombre d'anneaux activés |
+| `/gscore engine status` | anneaux activés et valeur actuelle de chaque effet |
+| `/gscore silence build` | construit ou répare l'arène du Silence |
+| `/gscore silence summon [ritual]` | invoque le Cœur sans offrande, avec ou sans la mise en scène |
+| `/gscore silence status` | combat en cours, niveau, état du Cœur |
+| `/gscore silence level [set <n>]` | lit ou fixe le niveau du Silence |
+| `/gscore silence lanterns <light\|dark>` | allume ou éteint les quatre lanternes |
+| `/gscore silence attack <orbs\|pull\|beams\|fragments>` | lance une attaque du Cœur. Pour tester |
+| `/gscore silence abort` | termine le combat sans victoire (ni butin, ni progrès) et répare l'arène |
 
 ## 7. Sauvegardes
 
@@ -143,6 +219,7 @@ Faites aussi une copie manuelle du dossier du monde avant chaque mise à jour du
 - `view-distance=8` et `simulation-distance=6` sont déjà bas. Baissez-les encore si le serveur peine.
 - Le pack inclut ModernFix, FerriteCore, AllTheLeaks et Spark. Spark sert à mesurer : `/spark profiler start` lance un profil, dont le rapport montre les tâches coûteuses.
 - Les pylônes de terraformation ne travaillent que sur des chunks chargés et ne chargent jamais de chunk. Pour réduire leur coût, augmentez `operationIntervalTicks` ou baissez `maxRadiusPerStage`.
+- Le Moteur Stellaire accélère les pylônes à l'anneau 2 et produit 100 000 FE par tick à l'anneau 4. L'anneau 3 ajoute des ticks aléatoires aux cultures près des joueurs : réduisez `cropRadiusChunks` si cela pèse.
 - Les machines (Create, Mekanism, AE2, etc.) sont la principale source de lag à grande échelle. Sur un serveur chargé, demandez aux joueurs de regrouper leurs usines.
 
 ## 9. Mettre le pack à jour
@@ -163,9 +240,9 @@ Un monde déjà créé garde son terrain et son épave. Le générateur d'Ysora 
 
 **server.properties.** `spawn-protection=0` is important: the starting wreck is at spawn, and non-operators could not build there otherwise. `view-distance=8` and `simulation-distance=6` keep the load down. `max-tick-time=-1` turns the watchdog off. `sync-chunk-writes=false` speeds up saves, with a small risk of losing recent progress after a crash.
 
-**gscore config.** Two files in `<world>/serverconfig/`: `gscore-server.toml` (world effects, pylons, wreck) and `gscore-gate-server.toml` (Gates of the Architects). Edit them with the server stopped. The key tables are in section 5 above. Stage requirements are datapacks in `kubejs/data/gscore/gscore/genesis_stage/`.
+**gscore config.** Five files in `<world>/serverconfig/`: `gscore-server.toml` (world effects, pylons, wreck), `gscore-gate-server.toml` (Gates of the Architects), `gscore-boss-server.toml` (Crater Guardian), `gscore-engine-server.toml` (Stellar Engine) and `gscore-silence-server.toml` (Heart of the Silence). Edit them with the server stopped. The key tables are in section 5 above. The pack ships a `gscore-silence-server.toml` that sets the altar offering to `galactic:synthesis_core`; it sits in `config/`, and whether NeoForge reads it from there is unverified. After the first launch, check `offeringItem` in `<world>/serverconfig/gscore-silence-server.toml` and set it to `galactic:synthesis_core` if it still says `minecraft:nether_star`. The Gate Key is consumed when the Gate controller is crafted, not when a Gate opens, so `keyItem` stays empty. Stage requirements are datapacks in `kubejs/data/gscore/gscore/genesis_stage/`.
 
-**Commands.** `/gscore stage get|set`, `/gscore gate attune|close`, `/gscore wreck place`, all at permission level 2.
+**Commands.** `/gscore stage get|set`, `/gscore gate attune|close`, `/gscore wreck place`, plus `/gscore guardian summon`, `/gscore engine build|ring set|status` and `/gscore silence build|summon|status|level|lanterns|attack|abort` (mostly test tools; `silence abort` and `silence build` unstick a broken fight). All at permission level 2.
 
 **Backups.** FTB Backups 3 is included, with default settings. Check that a backup is made and restores before going public.
 
@@ -173,4 +250,4 @@ Un monde déjà créé garde son terrain et son épave. Le générateur d'Ysora 
 
 **Updating.** Back up the world, clear `mods/`, unzip the new server zip, merge any hand-edited configs, and adjust `NEOFORGE_VERSION` in the start script if NeoForge changed. Existing worlds keep their old terrain.
 
-**Status.** The full pack boots on a dedicated server (proved by `packtool boot --fresh`). No real multiplayer test has been done yet.
+**Status.** The full pack boots on a dedicated server (proved by `packtool boot --fresh`). The three mod milestones (Crater Guardian, Stellar Engine, Heart of the Silence) were tested on a dedicated server by automated scenarios. No test with real players has been done yet.

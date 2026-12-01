@@ -1,6 +1,6 @@
 # Player guide: Galactic Science: Genesis
 
-A modpack for Minecraft 1.21.1, NeoForge 21.1.268. Pack version: 0.1.0, still in development. The last section lists what is not in the pack yet.
+A modpack for Minecraft 1.21.1, NeoForge 21.1.268. Pack version: 0.1.0, still in development. The last section is honest about what has been checked and what has not.
 
 This guide tells you where to go and what to aim for. It does not replace the quest book (VESTA's Log), which explains every step.
 
@@ -10,7 +10,7 @@ The colony ship *Meridienne* has crashed on Ysora. The planet is dead: no water,
 
 At the bottom of the impact crater lies a machine that is nothing like human work: the Genesis Core. Under the ground sleep the ruins of a vanished civilization, the Architects. They had also made this planet live. Something put them out.
 
-Your goal: make Ysora livable, stage by stage, by feeding the Core. The rest is yours to find. Be careful with messages from the Helion Consortium, which funds the colony. It is very polite.
+Your goal: make Ysora livable, stage by stage, by feeding the Core. Then find out what put the Architects out, before it happens again to Ysora's sun. The rest is yours to find. Be careful with messages from the Helion Consortium, which funds the colony. It is very polite.
 
 ## 2. The first hours, step by step
 
@@ -36,30 +36,43 @@ When everything is delivered, a sequence starts. The stage rises for **every pla
 | 0 | Shipwreck | Dead world: no rain, bucket water evaporates, no animals, solar storms | none |
 | 1 | Atmosphere | Terraforming pylons work: dead ground turns to steppe around them | 0 FE |
 | 2 | Hydrosphere | Rain returns, bucket water stays in place | 100,000 FE |
-| 3 | Biosphere | Animals return. Around pylons: meadow, then forest | 1,000,000 FE |
+| 3 | Biosphere | Animals return. Around pylons: meadow, then forest. A Gate to the Mantle (Nether) can open, if you have built one. The Crater Beacon can be used | 1,000,000 FE |
 | 4 | Magnetosphere | Solar storms end | 10,000,000 FE |
 | 5 | Awakening | The Gates of the Architects open to the Void and Sylve | 100,000,000 FE |
-| 6 | Synthesis | Last stage of the Core | 1,000,000,000 FE |
+| 6 | Synthesis | Last stage of the Core. The Stellar Engine can be placed | 1,000,000,000 FE |
 
-Each stage requires the era's components, which are built from several branches. No single path is enough. The Story quests (one chapter per era) give you the thread. The branch quests teach the mods you need.
+What the Core asks for in items, stage by stage (pack values):
+
+| Stage | Items |
+|---|---|
+| 1 | 4 Atmospheric Mechanisms, 32 Regolith Glass, 8 Meridian Hull Plating, 8 Carbon Filters |
+| 2 | 6 Valve Circuits, 4 Pressure Cells, 32 steel ingots, 16 Meridian Hull Plating |
+| 3 | 8 Biosphere Seeds, 4 Organic Circuits, 16 Basic Control Circuits (Mekanism), 2 machine frames (Industrial Foregoing), 16 water buckets |
+| 4 | 8 Magnetic Coils, 8 Ionic Processors, 8 Resonance Alloy, 16 Advanced Control Circuits (Mekanism), **1 Guardian Core** (see section 6) |
+| 5 | 4 Gate Keys, 8 Decoded Architect Fragments, 16 Elite Control Circuits (Mekanism), 16 desh blocks |
+| 6 | 4 Synthesis Cores, 1 Chaotic Core (Draconic Evolution), 8 Gate Keys |
+
+Each stage requires the era's components, built from several branches. No single path is enough. The Story quests (one chapter per era) give you the thread. The branch quests teach the mods you need.
 
 Useful details:
-- The advancements `gscore:genesis/stage_1` to `stage_6` are granted at each stage. Quests rely on them.
+- The advancements `gscore:genesis/stage_1` to `stage_6` are granted at each stage. Quests use them.
 - There is only one Core per planet, in the main world.
 - Terraforming stays local: outside the pylons' area, Ysora stays dead.
 
 ## 4. The quest book branches
 
-The book has 7 groups. Story chapters follow the eras. The other chapters unlock when one specific quest is done.
+The book has 24 chapters, 541 quests and 7 groups. Story chapters follow the eras. The other chapters unlock when one specific quest is done.
 
 | Group | Chapter | Topic | Unlocks after quest |
 |---|---|---|---|
-| Story | Era 0 to Era 6 | the thread of the Genesis Core | the previous era |
+| Story | Era 0 to Era 6 | the thread of the Genesis Core (7 chapters) | the previous era |
+| Story | Final era: the Stellar Engine | relight the star, final boss | `synthese:suite` |
 | Technology | Mechanics | Create | `atmosphere:andesite` (andesite alloy) |
 | Technology | Industry | Immersive Engineering, PneumaticCraft | `hydrosphere:annonce` |
 | Technology | Ores | ore processing | `hydrosphere:maille_fer` |
 | Technology | Energy | generators, reactors | `hydrosphere:courant` |
 | Technology | Storage | chests, AE2 and beyond | `atmosphere:exigences` |
+| Technology | High technology | Oritech, Alchemistry, NuclearCraft, neural networks, Draconic Evolution | `magnetosphere:tempetes` |
 | Resonance | The Song of the Source | Ars Nouveau | `biosphere:livre` |
 | Resonance | The Watchers | Occultism | `biosphere:echo` |
 | Resonance | Souls and Spells | Malum, Iron's Spells | `magnetosphere:nether` |
@@ -71,7 +84,7 @@ The book has 7 groups. Story chapters follow the eras. The other chapters unlock
 | Combat | Guardians | Gateways assaults, Cataclysm bosses | `magnetosphere:tempetes` |
 | Helion | Helion Contracts | repeatable contracts, credits | `hydrosphere:courant` |
 
-Current total: 22 chapters and 498 quests. The book is available in French and English.
+The book is available in French and English. High technology serves the late game. It leads to Draconic Evolution, whose cores are required at stage 6 and for the Stellar Engine rings.
 
 ## 5. Systems unique to this pack
 
@@ -90,7 +103,18 @@ The pylon is crafted in Era 1 (regolith glass, hull plates, atmospheric mechanis
 
 ### The Gates of the Architects
 
-A Gate is a vertical frame, 5 wide and 6 tall, made of Gate frame blocks, with a Gate controller at the middle of the bottom edge. The inside (3 x 4) stays empty. The controller and the Gate key are crafted in Era 5.
+A Gate is a vertical frame, 5 wide and 6 tall, made of Gate frame blocks, with a Gate controller at the middle of the bottom edge. The inside (3 x 4) stays empty.
+
+```
+F F F F F
+F . . . F
+F . . . F
+F . . . F
+F . . . F
+F F C F F      F = Gate frame, C = controller
+```
+
+**The Gate Key is not used to open a Gate.** It is consumed once, when you craft the controller (an Era 5 recipe). After that, a Gate only costs energy and an attunement item.
 
 To open it, right-click the controller with an attunement item. The item is consumed.
 
@@ -106,17 +130,126 @@ The controller must also hold energy: 1,000,000 FE per opening by default. The G
 
 After Era 2, the Helion Consortium beacon answers. The chapter "Helion Contracts" offers repeatable contracts: you deliver goods (they are consumed), you receive Helion Credits, and the contract reopens. Credits are spent in the chapter's shop, on comfort items.
 
-Reputation counts your completed contracts: 10 for Bronze, 40 for Silver, 100 for Gold. Each level opens better paid contracts. Reputation is never lost.
+Reputation counts your completed contracts, per player: 10 for Bronze, 40 for Silver, 100 for Gold. Each level opens better paid contracts. Reputation is never lost. A message appears when you reach a level.
 
 ### Architect fragments
 
-Cataclysm bosses drop Architect Fragments. They are decoded in Powah's energizing orb, with an ionic processor. Decoded fragments are used for the Gates, advanced rockets and several late-game machines.
+Cataclysm bosses drop Architect Fragments. They are decoded in Powah's energizing orb (2,000,000 FE per fragment), with an ionic processor. Decoded fragments are used for Gate Keys, the Gate controller, advanced rockets and several late-game machines.
 
-## 6. Tips
+### The Stellar Engine
+
+A late-game machine, placed at stage 6, one per planet. See section 7.
+
+## 6. The bosses
+
+Two bosses are made for this pack: the Crater Guardian and the Heart of the Silence. The Cataclysm guardians come from a mod.
+
+**Before any fight.** Bring at least four golden apples and four ender pearls, armor from your era and a totem. Eat before you engage, not during the fight. Build an arena: flat floor, walls, a shelter to eat in, a quick way out. A boss killed in the open gets away from you.
+
+### The Crater Guardian (stage 3, required)
+
+The first boss of the pack. Its **Guardian Core** is required by the Genesis Core for stage 4. You cannot pass the Magnetosphere stage without defeating it.
+
+**Preparation.**
+- Craft the Crater Beacon (regolith stone, pressure cell, organic circuit, basic control circuit, Meridian hull plating). The quest is in the chapter "Era 4: Magnetosphere".
+- You need stage 3 or higher, the overworld, and open sky above the Beacon.
+- Clear an arena of 12 blocks radius around the Beacon, 5 blocks high (grass and flowers do not count). If something is missing, the chat says so and nothing is spent.
+- Right-click the Beacon: 5 seconds of warning, then the Guardian rises. Breaking the Beacon during that time cancels everything.
+- Convert the arena floor before summoning: in phase 3, the Guardian heals on regolith. A terraforming pylon does this job.
+
+**The fight.** About 400 health, armor, no knockback. It never leaves the arena. Every attack is announced by particles, a sound and an animation.
+
+| Phase | Health | What to do |
+|---|---|---|
+| 1: the shell | 100 to 66% | Four regolith pillars surround it. While they stand, it takes only 20% of the damage. Each broken pillar removes a quarter of the shell. A pillar breaks with a pickaxe or explosives. Attacks: ground slam (orange circle) and block throw |
+| 2: the local storm | 66 to 33% | Cyan circles announce lightning: step out of them. A blindness pulse spreads over 14 blocks. Husks appear |
+| 3: the rage | below 33% | It charges in a straight line over 16 blocks (an orange line warns you). It regenerates 1 health per second while touching regolith: lure it elsewhere |
+
+Several players: it gains 50% base health per extra player in the arena.
+
+**Rewards.** 1 Guardian Core (required for stage 4), experience, and the advancement `gscore:boss/crater_guardian` for every player within 64 blocks.
+
+### The Cataclysm guardians (Mantle and Void)
+
+They carry the Architect Fragments the pack needs. The chapter "Guardians" (Combat group) opens during Era 4, after the quest "The burning sky". One guardian is enough to move on.
+
+| Guardian | Where | Summon | Fragments | Book's advice |
+|---|---|---|---|---|
+| Ignis | Mantle | flame eye, on the altar of its arena | 3 | the easiest one, fire-resistant armor, two phases |
+| Netherite Monstrosity | Mantle | monstrous eye | 2 | keep your distance, lava |
+| The Harbinger | Mantle | mechanical eye | 3 | beams and missiles, sequences to learn |
+| Ender Guardian | Void | Void eye | 2 | no water, deadly fall, bring blocks to build |
+
+Gateways to Eternity assaults (gate pearl) are wave trials, gentler than the bosses. If you die, the portal closes and the pearl is lost.
+
+You will need many fragments: the quests count nearly thirty to collect, which means dozens of fights. Build an arena that is easy to reset.
+
+### The Heart of the Silence (final boss)
+
+See section 7. It lives in a dimension of its own, the Silence.
+
+## 7. The ending and the endgame
+
+### The Stellar Engine
+
+Ysora's sun is fading, as the Architects' sun did before it. The Stellar Engine is the machine that relights it. The chapter "Final era: the Stellar Engine" opens after the last quest of Era 6 and has 13 quests.
+
+**The structure.** Place the Engine core in the overworld, at stage 6, one per world. Around it:
+- a 9 x 9 base of Stellar Casing, with the core in the middle;
+- a pillar of 2 casings at each of the four corners of the 7 x 7 outline;
+- five rings, each a 7 x 7 outline of Stellar Ring blocks, stacked above the core;
+- the 3 blocks above the core stay free.
+
+Right-click the core with an empty hand: it lists what is missing, block by block.
+
+**The rings.** You activate them one by one. Each ring needs items and energy, delivered to the core, then a countdown. Pack values:
+
+| Ring | Energy | Main items | Effect |
+|---|---|---|---|
+| 1 | 500 million FE | 32 Resonance Alloy, 16 Servo Actuators, 64 ostrum plates, 16 Magnetic Coils | pylon radius multiplied by 1.5 |
+| 2 | 1 billion FE | 64 calorite plates, 8 wyvern cores, 16 polonium pellets, 32 Ionic Processors | pylons twice as fast, half the energy per operation |
+| 3: the Dawn | 1 billion FE | 64 supremium essence, 16 fiery ingots, 16 Decoded Fragments, 32 Biosphere Seeds | days twice as long, crops grow faster in terraformed areas |
+| 4 | 2 billion FE | 4 Synthesis Cores, 16 awakened cores, 32 antimatter pellets, 64 etrium plates | the core produces 100,000 FE per tick |
+| 5: the Rift | 2 billion FE | 8 Synthesis Cores, 4 chaotic cores, 16 Nether stars, 8 Gate Keys | opens the Rift to the Silence |
+
+If a structure block disappears, the rings concerned switch off, but nothing needs to be delivered again: repairing is enough.
+
+### The Silence
+
+When the fifth ring burns, a Rift opens above the core. Step in: you arrive in the dimension of the Silence, with no sky and no light. The arena is a circular platform of 32 blocks radius, with eight pillars and an altar in the middle. Four pillars carry a Stellar Lantern, unlit at the start. Blocks there cannot be broken. A return arch to the south takes you back near the core.
+
+### The Heart of the Silence
+
+**Summoning it.** Right-click the altar with the offering: a **Synthesis Core** in this pack. It is used up at every summoning (not in creative). Ten seconds of ritual, then the Heart appears. Only one fight at a time.
+
+**Preparation.**
+- End-era armor (the book suggests draconic armor), regeneration, food.
+- Come with several players: the Heart gains 60% health per extra player. It has 1500 base health (750 hearts). Above 1024, the health bar is capped and damage is reduced in proportion.
+- If no living player stays in the arena for 60 seconds, the Heart vanishes and **the offering is lost**. Do not all leave at once.
+
+| Phase | Health | What to do |
+|---|---|---|
+| 1: Eclipse | 100 to 70% | The Heart is invulnerable while any of the four lanterns is out. Stand 8 seconds in a lantern's circle to light it (4 seconds if you are alone). Spread out: several players in the same circle do not speed anything up. A lantern lasts 30 seconds, unless all four are lit at the same time: then they stay lit. Hit the shadow orbs to destroy them |
+| 2: Gravity | 70 to 35% | Pull toward the center (a ring of particles tightens), rays sweeping the arena (a red line warns you, jump over them), void fragments falling on red circles |
+| 3: Implosion | below 35% | The edge of the arena collapses ring by ring (one every 12 seconds, flashing 3 seconds before). Two shadows copy a player and come back 30 seconds after they die. The Heart attacks 40% faster |
+
+Falling into the void sends you back to the arrival point with 10 damage, and never kills. When the fight ends, by victory or abandonment, the arena is put back in place.
+
+**Rewards.** 1 Star Heart (epic item) and experience. Every player in the arena gets the advancement `gscore:endgame/ending`.
+
+### The end of the story
+
+The first victory relights Ysora's star for good. VESTA closes the story in front of the whole server. Solar storms never return, even if an admin lowers the stage. The Engine's crops (ring 3) grow twice as fast again.
+
+### After the ending
+
+The book stays open. A new offering restarts the fight, harder: the Silence level goes up by 1 with each victory, and each level adds 25% health and damage. From the second victory on, the Heart also drops a Trophy of the Silence (a decorative block). The command `/gscore silence level` (admin) shows the level. Helion contracts stay available, and the "High technology" chapter gives you plenty to build.
+
+## 8. Tips
 
 **Energy.**
-- Stages ask for a lot of FE. Plan some storage before you start a stage.
-- The "Energy" chapter offers several paths: Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft.
+- Stages ask for a lot of FE, and the Engine rings even more (up to 2 billion each). Plan some storage before you start a stage.
+- The "Energy" chapter offers several paths: Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft. High technology adds more (Oritech, Draconic Evolution).
 - A pylon only spends energy when it actually changes something.
 - Before stage 4, solar storms return every 30 minutes on average.
 
@@ -125,19 +258,20 @@ Cataclysm bosses drop Architect Fragments. They are decoded in Powah's energizin
 - Every player wakes up at the same spot, in the wreck.
 - Lootr barrel loot is separate for each player.
 - FTB Teams and FTB Chunks let you form teams and protect areas.
+- The in-house bosses scale with the number of players in the arena.
 
 **Performance.**
 - A pack of 119 mods is heavy. Lower the render distance if your frame rate drops.
 - The pack includes Sodium, ImmediatelyFast, Entity Culling, FerriteCore and ModernFix.
 - Many active machines and pylons cost server time. Do not stack pylons in one place.
 
-## 7. Recommended settings
+## 9. Recommended settings
 
 - Java 21.
 - 8 GB of memory allocated to the game: this is the value recommended by the pack manifest.
 - Import the pack zip (CurseForge format) into a compatible launcher.
 
-## 8. FAQ
+## 10. FAQ
 
 **I have no water. What do I do?**
 Sieve regolith to find regolith ice, then melt it in an oak crucible.
@@ -160,6 +294,21 @@ Check the stage (at least 1), the energy and whether the chunks around are loade
 **I cannot open the Gate.**
 Check the stage, the complete frame, the empty inside, the controller's energy and the attunement item. The message shown tells you what is missing.
 
+**Do I need a Gate Key to open a Gate?**
+No. The key is consumed when you craft the controller, not when you open the Gate.
+
+**The Crater Beacon does nothing.**
+Check the stage (3 or higher), the overworld, open sky and a free arena of 12 blocks radius. The chat lists what is missing, and nothing is spent.
+
+**The Crater Guardian keeps healing.**
+In phase 3 it regenerates on regolith. Convert the arena floor or lure it elsewhere.
+
+**The altar of the Silence does not answer.**
+It asks for a Synthesis Core. It answers "busy" during a fight or a ritual.
+
+**I lost my offering.**
+If no living player stayed in the arena for 60 seconds, the Heart withdraws and the offering is lost. This is intended.
+
 **The world is grey and empty. Is that normal?**
 Yes. Ysora has five dead biomes: regolith plains, crater fields, basalt highlands, regolith ice plains and dead canyons.
 
@@ -167,12 +316,18 @@ Yes. Ysora has five dead biomes: regolith plains, crater fields, basalt highland
 The wreck is only built when a new world is created, and an existing world keeps its old terrain. Create a new world.
 
 **Can an admin unblock me?**
-Yes, `/gscore stage set <0-6>` sets the stage (permission level 2).
+Yes, `/gscore stage set <0-6>` sets the stage (permission level 2). Test commands for the bosses and the Engine also exist, described in `docs/serveur.md`.
 
-## 9. What is not in the pack yet
+## 11. Honest status of the pack
 
-- The Crater Guardian, the Drifter Queen and the Heart of Silence: these bosses of the in-house mod are not implemented. The Cataclysm bosses are there.
-- The Architects' ruins and their Decoder: not yet. Fragments are decoded in the Powah orb.
-- The Stellar Engine and the end of the story.
-- The Java Helion terminal: contracts go through the quest book.
-- The pack has not yet been tested in game with players. Balance problems are likely.
+What the repository has checked on a dedicated server, with automated tests: the full pack boots, the wreck at the spawn point, the stages and pylons, the Gates, the three phases of the Crater Guardian, the five Engine rings and the Silence arena, the Heart of the Silence fight with its victory and endgame.
+
+What has not been checked yet:
+- **No real player has played the pack yet.** The boss fights have not been seen on screen, nor entering the world, the textures, the biomes or the interfaces.
+- Balance (era length, energy costs, boss difficulty) is a first estimate. Flaws are likely.
+- Multiplayer has not been tested with real players.
+
+Not in the pack yet:
+- The Architects' ruins and their Decoder: fragments are decoded in Powah's energizing orb.
+- The Helion terminal in Java: contracts run through the quest book.
+- Custom music, loading screen and main menu.

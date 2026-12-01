@@ -1,6 +1,6 @@
 # Guide du joueur : Galactic Science : Genèse
 
-Pack pour Minecraft 1.21.1, NeoForge 21.1.268. Version du pack : 0.1.0, encore en développement. La dernière section liste ce qui n'est pas encore dans le pack.
+Pack pour Minecraft 1.21.1, NeoForge 21.1.268. Version du pack : 0.1.0, encore en développement. La dernière section dit honnêtement ce qui a été vérifié et ce qui ne l'est pas.
 
 Ce guide dit où aller et quoi viser. Il ne remplace pas le livre de quêtes (le Journal de VESTA), qui explique chaque geste.
 
@@ -10,7 +10,7 @@ Le vaisseau-colonie *Méridienne* s'est écrasé sur Ysora. La planète est mort
 
 Au fond du cratère d'impact repose une machine qui n'a rien d'humain : le Cœur de Genèse. Sous le sol dorment les ruines d'une civilisation disparue, les Architectes. Eux aussi avaient fait vivre cette planète. Quelque chose les a éteints.
 
-Votre but : rendre Ysora habitable, palier par palier, en nourrissant le Cœur. Le reste se découvre en jouant. Méfiez-vous des messages du Consortium Hélion, qui finance la colonie. Il est très poli.
+Votre but : rendre Ysora habitable, palier par palier, en nourrissant le Cœur. Puis comprendre ce qui a éteint les Architectes, avant que ça ne recommence avec le soleil d'Ysora. Le reste se découvre en jouant. Méfiez-vous des messages du Consortium Hélion, qui finance la colonie. Il est très poli.
 
 ## 2. Les premières heures, pas à pas
 
@@ -36,10 +36,21 @@ Quand tout est livré, une séquence démarre. Le palier monte pour **tous les j
 | 0 | Naufrage | Monde mort : pas de pluie, eau du seau évaporée, pas d'animaux, tempêtes solaires | aucune |
 | 1 | Atmosphère | Les pylônes de terraformation fonctionnent : le sol mort devient steppe autour d'eux | 0 FE |
 | 2 | Hydrosphère | La pluie revient, l'eau du seau reste en place | 100 000 FE |
-| 3 | Biosphère | Les animaux réapparaissent. Autour des pylônes : prairie, puis forêt | 1 000 000 FE |
+| 3 | Biosphère | Les animaux réapparaissent. Autour des pylônes : prairie, puis forêt. Une Porte vers le Manteau (Nether) peut s'ouvrir, si vous en avez bâti une. La Balise du Cratère peut être utilisée | 1 000 000 FE |
 | 4 | Magnétosphère | Fin des tempêtes solaires | 10 000 000 FE |
 | 5 | Éveil | Les Portes des Architectes s'ouvrent vers le Vide et Sylve | 100 000 000 FE |
-| 6 | Synthèse | Dernier palier du Cœur | 1 000 000 000 FE |
+| 6 | Synthèse | Dernier palier du Cœur. Le Moteur Stellaire peut être posé | 1 000 000 000 FE |
+
+Ce que le Cœur réclame en objets, palier par palier (valeurs du pack) :
+
+| Palier | Objets |
+|---|---|
+| 1 | 4 mécanismes atmosphériques, 32 verres de régolithe, 8 blindages de la Méridienne, 8 filtres à charbon |
+| 2 | 6 circuits à lampes, 4 cellules de pression, 32 lingots d'acier, 16 blindages de la Méridienne |
+| 3 | 8 graines de biosphère, 4 circuits organiques, 16 circuits de contrôle basiques (Mekanism), 2 cadres de machine (Industrial Foregoing), 16 seaux d'eau |
+| 4 | 8 bobines magnétiques, 8 processeurs ioniques, 8 alliages de Résonance, 16 circuits de contrôle avancés (Mekanism), **1 Cœur de Gardien** (voir la section 6) |
+| 5 | 4 clés de Porte, 8 fragments d'Architecte décodés, 16 circuits de contrôle d'élite (Mekanism), 16 blocs de desh |
+| 6 | 4 noyaux de Synthèse, 1 noyau chaotique (Draconic Evolution), 8 clés de Porte |
 
 Chaque palier exige les composants de l'ère, fabriqués à partir de plusieurs branches. Aucune voie ne suffit seule. Les quêtes d'Histoire (un chapitre par ère) donnent le fil. Les quêtes de branches enseignent les mods nécessaires.
 
@@ -50,16 +61,18 @@ Détails utiles :
 
 ## 4. Les branches du livre de quêtes
 
-Le livre compte 7 groupes. Les chapitres d'Histoire suivent les ères. Les autres chapitres s'ouvrent quand une quête précise est faite.
+Le livre compte 24 chapitres, 541 quêtes et 7 groupes. Les chapitres d'Histoire suivent les ères. Les autres chapitres s'ouvrent quand une quête précise est faite.
 
 | Groupe | Chapitre | Sujet | S'ouvre après la quête |
 |---|---|---|---|
-| Histoire | Ère 0 à Ère 6 | le fil du Cœur de Genèse | l'ère précédente |
+| Histoire | Ère 0 à Ère 6 | le fil du Cœur de Genèse (7 chapitres) | l'ère précédente |
+| Histoire | Ère finale : le Moteur Stellaire | rallumer l'étoile, boss final | `synthese:suite` |
 | Technologie | Mécanique | Create | `atmosphere:andesite` (alliage d'andésite) |
 | Technologie | Industrie | Immersive Engineering, PneumaticCraft | `hydrosphere:annonce` |
 | Technologie | Minerais | traitement des minerais | `hydrosphere:maille_fer` |
 | Technologie | Énergie | générateurs, réacteurs | `hydrosphere:courant` |
 | Technologie | Stockage | coffres, AE2 et suite | `atmosphere:exigences` |
+| Technologie | Haute technologie | Oritech, Alchemistry, NuclearCraft, réseaux neuronaux, Draconic Evolution | `magnetosphere:tempetes` |
 | Résonance | Le Chant de la Source | Ars Nouveau | `biosphere:livre` |
 | Résonance | Les Veilleurs | Occultism | `biosphere:echo` |
 | Résonance | Âmes et sortilèges | Malum, Iron's Spells | `magnetosphere:nether` |
@@ -71,7 +84,7 @@ Le livre compte 7 groupes. Les chapitres d'Histoire suivent les ères. Les autre
 | Combat | Gardiens | assauts Gateways, boss Cataclysm | `magnetosphere:tempetes` |
 | Hélion | Contrats Hélion | contrats répétables, crédits | `hydrosphere:courant` |
 
-Total actuel : 22 chapitres et 498 quêtes. Le livre existe en français et en anglais.
+Le livre existe en français et en anglais. La Haute technologie sert la fin de partie. Elle mène à Draconic Evolution, dont les noyaux sont exigés au palier 6 et pour les anneaux du Moteur Stellaire.
 
 ## 5. Les systèmes propres au pack
 
@@ -90,7 +103,18 @@ Le pylône se fabrique à l'Ère 1 (verre de régolithe, plaques de coque, méca
 
 ### Les Portes des Architectes
 
-Une Porte est un cadre vertical de 5 de large sur 6 de haut en blocs de cadre de Porte, avec un contrôleur de Porte au centre du bord inférieur. L'intérieur (3 x 4) reste vide. Le contrôleur et la clé de Porte se fabriquent à l'Ère 5.
+Une Porte est un cadre vertical de 5 de large sur 6 de haut en blocs de cadre de Porte, avec un contrôleur de Porte au centre du bord inférieur. L'intérieur (3 x 4) reste vide.
+
+```
+F F F F F
+F . . . F
+F . . . F
+F . . . F
+F . . . F
+F F C F F      F = cadre de Porte, C = contrôleur
+```
+
+**La Clé de Porte** n'est pas utilisée à l'ouverture. Elle est consommée une seule fois, quand vous fabriquez le contrôleur (recette de l'Ère 5). Ensuite, une Porte ne coûte que de l'énergie et un objet d'accord.
 
 Pour l'ouvrir : clic droit sur le contrôleur avec un objet d'accord. L'objet est consommé.
 
@@ -106,17 +130,126 @@ Le contrôleur doit aussi contenir de l'énergie : 1 000 000 FE par ouverture, p
 
 Après l'Ère 2, la balise du Consortium Hélion répond. Le chapitre « Contrats Hélion » propose des contrats répétables : vous livrez des marchandises (elles sont consommées), vous touchez des Crédits Hélion, le contrat se rouvre. Les crédits se dépensent dans la boutique du chapitre, en achats de confort.
 
-La réputation compte vos contrats remplis : 10 pour Bronze, 40 pour Argent, 100 pour Or. Chaque niveau ouvre des contrats mieux payés. La réputation ne se perd pas.
+La réputation compte vos contrats remplis, par joueur : 10 pour Bronze, 40 pour Argent, 100 pour Or. Chaque niveau ouvre des contrats mieux payés. La réputation ne se perd pas. Un message s'affiche quand un niveau est atteint.
 
 ### Les fragments d'Architecte
 
-Les boss de Cataclysm laissent des Fragments d'Architecte. On les décode à l'orbe d'énergisation de Powah, avec un processeur ionique. Les fragments décodés servent aux Portes, aux fusées avancées et à plusieurs machines de fin de partie.
+Les boss de Cataclysm laissent des Fragments d'Architecte. On les décode à l'orbe d'énergisation de Powah (2 000 000 FE par fragment), avec un processeur ionique. Les fragments décodés servent aux clés de Porte, au contrôleur de Porte, aux fusées avancées et à plusieurs machines de fin de partie.
 
-## 6. Conseils
+### Le Moteur Stellaire
+
+Machine de fin de partie, posée au palier 6, une seule par planète. Voir la section 7.
+
+## 6. Les boss
+
+Deux boss sont propres au pack : le Gardien du Cratère et le Cœur du Silence. Les gardiens de Cataclysm viennent d'un mod.
+
+**Avant tout combat.** Emportez au moins quatre pommes d'or et quatre perles d'ender, une armure de votre ère et un totem. Mangez avant d'engager, pas pendant. Aménagez une arène : sol plat, murs, abri pour manger, sortie rapide. Un boss tué en terrain ouvert vous échappe.
+
+### Le Gardien du Cratère (palier 3, obligatoire)
+
+Premier boss du pack. Son **Cœur de Gardien** est exigé par le Cœur de Genèse pour le palier 4. Vous ne pouvez donc pas passer le palier Magnétosphère sans le vaincre.
+
+**Préparation.**
+- Fabriquez la Balise du Cratère (pierre de régolithe, cellule de pression, circuit organique, circuit de contrôle basique, blindage de la Méridienne). La quête est dans le chapitre « Ère 4 : Magnétosphère ».
+- Il faut le palier 3 au moins, l'overworld et le ciel ouvert au dessus de la Balise.
+- Libérez une arène de 12 blocs de rayon autour de la Balise, sur 5 blocs de haut (herbes et fleurs ne comptent pas). Si quelque chose manque, le chat le dit et rien n'est dépensé.
+- Clic droit sur la Balise : 5 secondes d'annonce, puis le Gardien se dresse. Casser la Balise pendant ce temps annule tout.
+- Convertissez le sol de l'arène avant d'invoquer : en phase 3, le Gardien se soigne sur le régolithe. Un pylône de terraformation fait ce travail.
+
+**Le combat.** Environ 400 points de vie, de l'armure, pas de recul. Il ne quitte pas l'arène. Chaque attaque est annoncée par des particules, un son et une animation.
+
+| Phase | Vie | Ce qu'il faut faire |
+|---|---|---|
+| 1 : la carapace | 100 à 66 % | Quatre piliers de régolithe l'entourent. Tant qu'ils tiennent, il ne prend que 20 % des dégâts. Chaque pilier brisé retire un quart de la carapace. Un pilier se brise à la pioche ou à l'explosif. Attaques : frappe au sol (cercle orange) et jet de blocs |
+| 2 : la tempête locale | 66 à 33 % | Des cercles cyan annoncent la foudre : sortez-en. Une impulsion de cécité s'étend sur 14 blocs. Des zombies (husks) surgissent |
+| 3 : la rage | sous 33 % | Il fonce en ligne droite sur 16 blocs (une ligne orange prévient). Il régénère 1 point de vie par seconde tant qu'il touche du régolithe : attirez-le ailleurs |
+
+Plusieurs joueurs : il gagne 50 % de vie de base par joueur supplémentaire dans l'arène.
+
+**Récompenses.** 1 Cœur de Gardien (obligatoire pour le palier 4), de l'expérience, et le progrès `gscore:boss/crater_guardian` pour tous les joueurs à moins de 64 blocs.
+
+### Les gardiens de Cataclysm (Manteau et Vide)
+
+Ils portent les Fragments d'Architecte dont le pack a besoin. Le chapitre « Gardiens » (groupe Combat) s'ouvre pendant l'Ère 4, après la quête « Le ciel qui brûle ». Un seul gardien suffit pour avancer.
+
+| Gardien | Où | Appel | Fragments | Conseil du livre |
+|---|---|---|---|---|
+| Ignis | Manteau | œil de flamme, sur l'autel de son arène | 3 | le plus accessible, armure résistante au feu, deux phases |
+| Monstruosité de netherite | Manteau | œil monstrueux | 2 | gardez vos distances, lave |
+| Le Messager | Manteau | œil mécanique | 3 | rayons et missiles, séquences à apprendre |
+| Gardien de l'Ender | Vide | œil du Vide | 2 | terrain sans eau, chute mortelle, emportez de quoi bâtir |
+
+Les assauts de Gateways to Eternity (perle de porte) sont des épreuves à vagues, plus douces que les boss. Si vous mourez, le portail se ferme et la perle est perdue.
+
+Il faudra beaucoup de fragments : les quêtes comptent près de trente fragments à réunir, soit des dizaines de combats. Bâtissez une arène facile à relancer.
+
+### Le Cœur du Silence (boss final)
+
+Voir la section 7. Il vit dans une dimension à part, le Silence.
+
+## 7. La fin et l'après-jeu
+
+### Le Moteur Stellaire
+
+Le soleil d'Ysora faiblit, comme celui des Architectes avant lui. Le Moteur Stellaire est la machine qui le rallume. Le chapitre « Ère finale : le Moteur Stellaire » s'ouvre après la dernière quête de l'Ère 6 et compte 13 quêtes.
+
+**La structure.** Posez le noyau du Moteur dans l'overworld, au palier 6, un seul par monde. Autour de lui :
+- un socle de 9 x 9 en caissons stellaires, avec le noyau au milieu ;
+- un pilastre de 2 caissons à chacun des quatre coins du contour de 7 x 7 ;
+- cinq anneaux, chacun un contour de 7 x 7 en anneaux stellaires, empilés au dessus du noyau ;
+- les 3 blocs au dessus du noyau restent libres.
+
+Clic droit main vide sur le noyau : il liste ce qui manque, bloc par bloc.
+
+**Les anneaux.** On les active un par un. Chaque anneau demande des objets et de l'énergie, livrés au noyau, puis un compte à rebours. Valeurs du pack :
+
+| Anneau | Énergie | Objets principaux | Effet |
+|---|---|---|---|
+| 1 | 500 millions FE | 32 alliages de Résonance, 16 servo-actionneurs, 64 plaques d'ostrum, 16 bobines magnétiques | rayon des pylônes multiplié par 1,5 |
+| 2 | 1 milliard FE | 64 plaques de calorite, 8 noyaux wyvern, 16 pastilles de polonium, 32 processeurs ioniques | pylônes deux fois plus rapides, moitié moins d'énergie par opération |
+| 3 : l'Aube | 1 milliard FE | 64 essences de supremium, 16 lingots ardents, 16 fragments décodés, 32 graines de biosphère | jour deux fois plus long, cultures des zones terraformées plus rapides |
+| 4 | 2 milliards FE | 4 noyaux de Synthèse, 16 noyaux éveillés, 32 pastilles d'antimatière, 64 plaques d'étrium | le noyau produit 100 000 FE par tick |
+| 5 : la Faille | 2 milliards FE | 8 noyaux de Synthèse, 4 noyaux chaotiques, 16 étoiles du Nether, 8 clés de Porte | ouvre la Faille vers le Silence |
+
+Si un bloc de la structure disparaît, les anneaux concernés s'éteignent, mais rien n'est à livrer de nouveau : réparer suffit.
+
+### Le Silence
+
+Quand le cinquième anneau brûle, une Faille s'ouvre au dessus du noyau. Entrez-y : vous arrivez dans la dimension du Silence, sans ciel ni lumière. L'arène est une plateforme circulaire de 32 blocs de rayon, avec huit piliers et un autel au centre. Quatre piliers portent une Lanterne stellaire, éteinte au départ. Les blocs y sont incassables. Une arche de retour au sud ramène près du noyau.
+
+### Le Cœur du Silence
+
+**L'invoquer.** Clic droit sur l'autel avec l'offrande : un **noyau de Synthèse** dans ce pack. Elle est consommée à chaque invocation (pas en créatif). Dix secondes de mise en scène, puis le Cœur apparaît. Un seul combat à la fois.
+
+**Préparation.**
+- Armure d'ère finale (le livre conseille des armures draconiques), régénération, nourriture.
+- Venez à plusieurs : le Cœur gagne 60 % de vie par joueur en plus. Il a 1500 points de vie de base (750 cœurs). Au delà de 1024, la jauge est plafonnée et les dégâts sont réduits en proportion.
+- Si plus aucun joueur vivant n'est dans l'arène pendant 60 secondes, le Cœur disparaît et **l'offrande est perdue**. Ne partez pas tous en même temps.
+
+| Phase | Vie | Ce qu'il faut faire |
+|---|---|---|
+| 1 : Éclipse | 100 à 70 % | Le Cœur est invulnérable tant qu'une des quatre lanternes est éteinte. Restez 8 secondes dans le cercle d'une lanterne pour l'allumer (4 secondes si vous êtes seul). Répartissez-vous : plusieurs joueurs dans le même cercle n'accélèrent rien. Une lanterne tient 30 secondes, sauf si les quatre sont allumées en même temps : alors elles restent allumées. Frappez les orbes d'ombre pour les détruire |
+| 2 : Gravité | 70 à 35 % | Attraction vers le centre (anneau de particules qui se resserre), rayons qui balaient l'arène (une ligne rouge prévient, sautez par dessus), fragments de vide qui tombent sur des cercles rouges |
+| 3 : Implosion | sous 35 % | Le bord de l'arène s'effondre anneau par anneau (un toutes les 12 secondes, il clignote 3 secondes avant). Deux ombres copient un joueur et reviennent 30 secondes après leur mort. Le Cœur attaque 40 % plus vite |
+
+Tomber dans le vide renvoie au point d'arrivée avec 10 points de dégâts, sans jamais tuer. À la fin du combat, victoire ou abandon, l'arène est remise en place.
+
+**Récompenses.** 1 Cœur d'étoile (objet épique) et de l'expérience. Tous les joueurs de l'arène reçoivent le progrès `gscore:endgame/ending`.
+
+### La fin de l'histoire
+
+La première victoire rallume l'étoile d'Ysora pour toujours. VESTA conclut l'histoire devant tout le serveur. Les tempêtes solaires ne reviennent plus, même si un administrateur baisse le palier. Les cultures du Moteur (anneau 3) poussent deux fois plus vite encore.
+
+### Après la fin
+
+Le livre reste ouvert. Une nouvelle offrande relance le combat, plus dur : le niveau du Silence monte de 1 à chaque victoire, et chaque niveau ajoute 25 % de vie et de dégâts. À partir de la deuxième victoire, le Cœur lâche aussi un Trophée du Silence (bloc décoratif). La commande `/gscore silence level` (administrateur) donne le niveau. Les contrats Hélion restent disponibles, et le chapitre « Haute technologie » offre de quoi bâtir bien plus loin.
+
+## 8. Conseils
 
 **Énergie.**
-- Les paliers demandent beaucoup de FE. Prévoyez du stockage avant de lancer une montée.
-- Le chapitre « Énergie » propose plusieurs chemins : Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft.
+- Les paliers demandent beaucoup de FE, et les anneaux du Moteur encore plus (jusqu'à 2 milliards chacun). Prévoyez du stockage avant de lancer une montée.
+- Le chapitre « Énergie » propose plusieurs chemins : Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft. La Haute technologie en ajoute (Oritech, Draconic Evolution).
 - Un pylône ne dépense de l'énergie que lorsqu'il change vraiment quelque chose.
 - Avant le palier 4, les tempêtes solaires reviennent en moyenne toutes les 30 minutes.
 
@@ -125,19 +258,20 @@ Les boss de Cataclysm laissent des Fragments d'Architecte. On les décode à l'o
 - Tous les joueurs se réveillent au même point, dans l'épave.
 - Le butin des barils Lootr est séparé par joueur.
 - FTB Teams et FTB Chunks permettent de former des équipes et de protéger des zones.
+- Les boss maison s'adaptent au nombre de joueurs dans l'arène.
 
 **Performances.**
 - Un pack de 119 mods est lourd. Baissez la distance d'affichage si les images par seconde chutent.
 - Le pack inclut Sodium, ImmediatelyFast, Entity Culling, FerriteCore et ModernFix.
 - Beaucoup de machines et de pylônes actifs coûtent du temps de serveur. Ne multipliez pas les pylônes au même endroit.
 
-## 7. Configuration conseillée
+## 9. Configuration conseillée
 
 - Java 21.
 - 8 Go de mémoire alloués au jeu : c'est la valeur recommandée par le manifeste du pack.
 - Importez le zip du pack (format CurseForge) dans un lanceur compatible.
 
-## 8. FAQ
+## 10. FAQ
 
 **Je n'ai pas d'eau. Que faire ?**
 Tamisez du régolithe pour trouver de la glace de régolithe, puis fondez-la dans un creuset en chêne.
@@ -160,6 +294,21 @@ Vérifiez le palier (1 au moins), l'énergie et le chargement des chunks autour.
 **Je ne peux pas ouvrir la Porte.**
 Vérifiez le palier, le cadre complet, l'intérieur vide, l'énergie du contrôleur et l'objet d'accord. Le message affiché dit ce qui manque.
 
+**Faut-il une Clé de Porte pour ouvrir une Porte ?**
+Non. La clé est consommée à la fabrication du contrôleur, pas à l'ouverture.
+
+**La Balise du Cratère ne marche pas.**
+Vérifiez le palier (3 au moins), l'overworld, le ciel ouvert et l'arène libre de 12 blocs de rayon. Le chat liste ce qui manque, et rien n'est dépensé.
+
+**Le Gardien du Cratère se soigne.**
+En phase 3, il régénère sur le régolithe. Convertissez le sol de l'arène ou attirez-le ailleurs.
+
+**L'autel du Silence ne répond pas.**
+Il demande un noyau de Synthèse. Il répond « occupé » pendant un combat ou une mise en scène.
+
+**J'ai perdu mon offrande.**
+Si plus aucun joueur vivant n'est resté dans l'arène pendant 60 secondes, le Cœur se retire et l'offrande est perdue. C'est voulu.
+
 **Le monde est gris et vide, est-ce normal ?**
 Oui. Ysora a cinq biomes morts : plaines de régolithe, champs de cratères, hauts plateaux de basalte, plaines de glace de régolithe, canyons morts.
 
@@ -167,12 +316,18 @@ Oui. Ysora a cinq biomes morts : plaines de régolithe, champs de cratères, hau
 L'épave n'est construite qu'à la création d'un monde neuf, et un monde existant garde son ancien terrain. Créez un monde neuf.
 
 **Un administrateur peut-il me débloquer ?**
-Oui, `/gscore stage set <0-6>` fixe le palier (permission de niveau 2).
+Oui, `/gscore stage set <0-6>` fixe le palier (permission de niveau 2). Les commandes de test des boss et du Moteur existent aussi, elles sont décrites dans `docs/serveur.md`.
 
-## 9. Ce qui n'est pas encore dans le pack
+## 11. État honnête du pack
 
-- Le Gardien du Cratère, la Reine des Dériveurs et le Cœur du Silence : ces boss du mod maison ne sont pas implémentés. Les boss de Cataclysm, eux, sont bien là.
-- Les ruines des Architectes et leur Décodeur : pas encore. Les fragments se décodent à l'orbe de Powah.
-- Le Moteur Stellaire et la fin de l'histoire.
+Ce que le dépôt a vérifié sur un serveur dédié, par des tests automatiques : le démarrage du pack complet, l'épave au point d'apparition, les paliers et les pylônes, les Portes, les trois phases du Gardien du Cratère, les cinq anneaux du Moteur et l'arène du Silence, le combat du Cœur du Silence avec sa victoire et son après-jeu.
+
+Ce qui n'a pas encore été vérifié :
+- **Aucun joueur réel n'a encore joué le pack.** Les combats de boss n'ont pas été vus à l'écran, ni l'entrée dans le monde, les textures, les biomes ou les interfaces.
+- L'équilibrage (durée des ères, coûts en énergie, difficulté des boss) est une première estimation. Des défauts sont probables.
+- Le jeu à plusieurs n'a pas été testé avec de vrais joueurs.
+
+Pas encore dans le pack :
+- Les ruines des Architectes et leur Décodeur : les fragments se décodent à l'orbe de Powah.
 - Le terminal Hélion en Java : les contrats passent par le livre de quêtes.
-- Le pack n'a pas encore été éprouvé en jeu avec des joueurs. Des défauts d'équilibrage sont probables.
+- Musique, écran de chargement et menu principal sur mesure.
