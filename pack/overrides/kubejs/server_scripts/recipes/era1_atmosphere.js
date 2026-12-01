@@ -53,3 +53,13 @@ ServerEvents.recipes(event => {
     results: [{ id: 'create:brass_ingot', count: 2 }]
   }).id(ID('mixing/brass_unheated'))
 })
+
+// Pylône de terraformation (mod gscore) : il étend la zone vivante autour de la base dès le palier 1.
+ServerEvents.recipes(event => {
+  event.shaped('gscore:terraforming_pylon', ['GGG', 'PMP', 'PCP'], {
+    G: 'galactic:regolith_glass',
+    P: 'galactic:hull_plate',
+    M: 'galactic:atmospheric_mechanism',
+    C: 'create:brass_casing'
+  }).id('galactic:era1/terraforming_pylon')
+})
