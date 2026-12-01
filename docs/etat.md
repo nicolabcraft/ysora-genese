@@ -9,7 +9,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 | Mods | 119 (NeoForge 1.21.1), dépendances complètes | `pack/mods.lock.json`, `packtool deps` |
 | Quêtes | 541 dans 24 chapitres, FR et EN | `python tools/quests.py stats` |
 | Recettes KubeJS | 176 ajoutées, 100 retirées, 4 modifiées, 0 en échec | `packtool boot`, `logs/kubejs/server.log` |
-| Contrôle de progression | 92 machines clés vérifiées, 0 échec | ligne `[GS-CHECK]` du boot |
+| Contrôle de progression | 96 machines clés vérifiées, 0 échec | ligne `[GS-CHECK]` du boot |
 | Objets et blocs KubeJS | 28 objets et 2 blocs `galactic:`, 28 textures | `tools/textures/gen_galactic.py` |
 | Mod compagnon `gscore` | 0.7.0 (7 jalons) | `companion-mod/README.md` |
 
@@ -44,6 +44,5 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 
 - Passe visuelle en jeu : épave redessinée, disposition des chapitres placés automatiquement, textures retouchées.
 - Archives des Architectes (ruines, Décodeur) comme système de recherche à part entière.
-- Verrous restants : ExtendedAE, Advanced AE, parchemins de Waystones.
 - Musique, écran de chargement, menu principal.
 - Partie complète du début à la fin, puis réglage des quantités.
