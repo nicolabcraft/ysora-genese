@@ -48,7 +48,7 @@ SPRITES["hull_plate"] = sprite(
 ## Ajouter un objet ou un bloc
 
 1. Déclarer l'objet dans `startup_scripts/registry/items.js` ou `blocks.js`, puis ajouter son nom dans `assets/galactic/lang/fr_fr.json` et `en_us.json`.
-2. Ajouter une entrée `SPRITES["<id>"]` dans le script, dans la bonne section (ère 0, ère 1, blocs).
+2. Ajouter une entrée `SPRITES["<id>"]` dans le script, dans la section de son ère (ère 0 à ère 6), dans « Composants mécaniques et monnaie » pour les composants Create + IE et la monnaie, ou dans « Blocs ».
 3. Relancer le script.
 
 Le script compare les noms avec `items.js` et `blocks.js`. Il refuse de tourner si un objet n'a pas de texture, ou si une texture n'a pas d'objet correspondant.

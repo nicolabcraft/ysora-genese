@@ -745,6 +745,141 @@ SPRITES["synthesis_core"] = sprite(
 )
 
 # ---------------------------------------------------------------------------
+# Composants mécaniques (Create + IE) et monnaie
+# ---------------------------------------------------------------------------
+
+# Roulement de précision : bague extérieure en acier, billes, bague intérieure laiton.
+SPRITES["precision_bearing"] = sprite(
+    "item",
+    {
+        "H": (214, 218, 222),  # acier, reflet
+        "M": (150, 156, 162),  # acier
+        "D": (92, 98, 106),    # acier dans l'ombre
+        "W": (240, 244, 248),  # bille, reflet
+        "K": (40, 44, 52),     # piste sombre entre les billes
+        "B": (214, 168, 78),   # laiton, reflet
+        "b": (140, 96, 40),    # laiton sombre
+    },
+    [
+        "................",
+        ".....HHHHHH.....",
+        "....HHHHHHHM....",
+        "...HHHWKKWMMM...",
+        "..HHKWWKKWWKMM..",
+        ".HHHWKBBBBKMMDD.",
+        ".HHWWBB..bbMMDD.",
+        ".HHKKB....bKKDD.",
+        ".HHKKB....bKKDD.",
+        ".HHWWBb..bbMMDD.",
+        ".HHMWKbbbbKMDDD.",
+        "..MMKMMKKMMKDD..",
+        "...MMMMKKMDDD...",
+        "....MDDDDDDD....",
+        ".....DDDDDD.....",
+        "................",
+    ],
+)
+
+# Servo-actionneur inachevé : plaque blanche comme les autres « inachevé »,
+# un roulement posé en haut à droite, la cavité du moteur reste vide en bas à gauche.
+SPRITES["incomplete_servo_actuator"] = sprite(
+    "item",
+    {
+        "W": (236, 236, 228),  # peinture blanche
+        "w": (192, 194, 188),  # peinture dans l'ombre
+        "Q": (88, 96, 102),    # cavité vide
+        "H": (214, 218, 222),  # acier, reflet
+        "M": (150, 156, 162),  # acier
+        "D": (92, 98, 106),    # acier dans l'ombre
+        "K": (40, 44, 52),     # trou du roulement
+    },
+    [
+        "................",
+        "................",
+        "..WWWWWWWWWWWw..",
+        "..WWWWWWWHHWWw..",
+        "..WWWWWWHHHMWw..",
+        "..WWWWWHHKKDDw..",
+        "..WWWWWHHKKDDw..",
+        "..WWWWWWMDDDWw..",
+        "..WWQQQWWDDWWw..",
+        "..WQQQQQWWWWWw..",
+        "..WQQQQQWWWWWw..",
+        "..WQQQQQWWWWWw..",
+        "..WWQQQWWWWWWw..",
+        "..wwwwwwwwwwww..",
+        "................",
+        "................",
+    ],
+)
+
+# Servo-actionneur : petit moteur articulé, carter acier, bobine de cuivre visible,
+# embout laiton, voyant orange sur le dessus.
+SPRITES["servo_actuator"] = sprite(
+    "item",
+    {
+        "Y": (255, 214, 120),  # voyant, reflet
+        "O": (255, 150, 40),   # voyant
+        "o": (200, 96, 20),    # voyant dans l'ombre
+        "H": (214, 218, 222),  # acier, reflet
+        "M": (150, 156, 162),  # acier
+        "D": (92, 98, 106),    # acier dans l'ombre
+        "C": (238, 150, 90),   # cuivre clair
+        "c": (206, 110, 60),   # cuivre
+        "k": (140, 62, 30),    # cuivre sombre
+        "B": (214, 168, 78),   # laiton, reflet
+        "b": (140, 96, 40),    # laiton sombre
+    },
+    [
+        "................",
+        "....YO..........",
+        "....Oo..........",
+        "...DDDD.....bbb.",
+        ".HHHHHHHHHHDBBb.",
+        ".HMMCCCCCMDDBBb.",
+        ".HMMcccccMDDBBb.",
+        ".HMMCCCCCMDDBBb.",
+        ".HMMcccccMDDBBb.",
+        ".HMMCCCCCMDDBBb.",
+        ".HMMkkkkkMDDBBb.",
+        ".DDDDDDDDDDDBBb.",
+        ".BMMMMMMMMMMbbb.",
+        ".bDDDDDDDDDD....",
+        "................",
+        "................",
+    ],
+)
+
+# Monnaie du Consortium Hélion : pièce d'or en relief, losange au centre.
+SPRITES["helion_credit"] = sprite(
+    "item",
+    {
+        "W": (255, 240, 170),  # or, reflet
+        "O": (232, 190, 80),   # or
+        "o": (176, 126, 40),   # or dans l'ombre
+        "d": (120, 80, 28),    # losange en relief
+    },
+    [
+        "................",
+        ".....WWWWWW.....",
+        "....WWOOOOWO....",
+        "...WOOWWWOOOO...",
+        "..WOWWWWWOOOoO..",
+        ".WWOWWWWWOOOooo.",
+        ".WOWWWWddOOOooo.",
+        ".WOWWWdWWdooooo.",
+        ".WOWWWdWWdooooo.",
+        ".WOOOOOddoooooo.",
+        ".WWOOOOoooooooo.",
+        "..OOOOOooooooo..",
+        "...Oooooooooo...",
+        "....Oooooooo....",
+        ".....oooooo.....",
+        "................",
+    ],
+)
+
+# ---------------------------------------------------------------------------
 # Blocs
 # ---------------------------------------------------------------------------
 
