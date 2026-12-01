@@ -1,0 +1,627 @@
+id: industrie
+group: technologie
+icon: immersiveengineering:ingot_steel
+order: 1
+title: {fr: "Industrie", en: "Industry"}
+subtitle: {fr: "Immersive Engineering et PneumaticCraft : l'acier et la pression", en: "Immersive Engineering and PneumaticCraft: steel and pressure"}
+quests:
+  - id: intro
+    dependencies: [hydrosphere:annonce]
+    title: {fr: "L'âge de l'acier", en: "The age of steel"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: immersiveengineering:ingot_steel
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "L'eau est là, et l'eau demande des machines qui ne craignent pas la rouille. Il vous faut du métal dur, de l'électricité et de la pression. Les humains de la Méridienne appelaient cela l'&eindustrie&r, et ils en étaient assez fiers."
+        - ""
+        - "Ce chapitre suit deux écoles. &eImmersive Engineering&r : des multiblocs grands comme des hangars, des fils qui traversent le ciel. &ePneumaticCraft&r : de l'air comprimé, du pétrole, des circuits gravés et des drones. Elles se recoupent : à vous de choisir où mettre votre énergie."
+        - ""
+        - "Les chaînes ne sont pas des quêtes à cocher en passant. Les quantités demandées sont celles qu'une usine tient, pas celles d'un joueur courageux."
+      en:
+        - "Water is here, and water needs machines that do not fear rust. You need hard metal, electricity and pressure. The humans of the Meridian called it &eindustry&r, and they were rather proud of it."
+        - ""
+        - "This chapter follows two schools. &eImmersive Engineering&r: multiblocks as big as hangars, wires crossing the sky. &ePneumaticCraft&r: compressed air, oil, etched circuits and drones. They overlap: it is up to you to choose where to put your energy."
+        - ""
+        - "The chains are not quests to tick off in passing. The quantities asked are what a factory holds, not what a brave player can."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4}
+
+  - id: manuel
+    dependencies: [intro]
+    title: {fr: "Le manuel de l'ingénieur", en: "The engineer's manual"}
+    subtitle: {fr: "Tutoriel : multiblocs", en: "Tutorial: multiblocks"}
+    icon: immersiveengineering:manual
+    x: 2
+    y: -3
+    description:
+      fr:
+        - "Immersive Engineering construit ses grandes machines en les &eassemblant&r : on pose les blocs selon un plan, puis on frappe la structure avec le &emarteau d'ingénieur&r pour la former. Une machine achevée change de forme."
+        - ""
+        - "Le &emanuel&r contient chaque plan en trois dimensions, couche par couche, avec la liste des matériaux. Lisez-le avant de poser un bloc : une erreur de position coûte autant que le bloc."
+      en:
+        - "Immersive Engineering builds its great machines by &eassembling&r them: you place blocks following a plan, then hit the structure with the &eengineer's hammer&r to form it. A completed machine changes shape."
+        - ""
+        - "The &emanual&r holds every plan in three dimensions, layer by layer, with the list of materials. Read it before placing a block: a wrong position costs as much as the block."
+    tasks:
+      - {type: item, item: immersiveengineering:manual}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: fils
+    dependencies: [manuel]
+    title: {fr: "Fils et connecteurs", en: "Wires and connectors"}
+    subtitle: {fr: "Tutoriel : réseau électrique", en: "Tutorial: electric network"}
+    icon: immersiveengineering:wire_copper
+    x: 4
+    y: -3
+    description:
+      fr:
+        - "Le courant d'Immersive Engineering voyage sur des &efils&r tendus entre des &econnecteurs&r. Le geste exact : tenez une bobine de fil, &eclic droit&r sur le premier connecteur, puis clic droit sur le second. Le fil se tend entre les deux."
+        - ""
+        - "Le &evoltmètre&r vous dit ce qui circule. La &epince&r coupe un fil ou le reprend. Un fil de cuivre porte la basse tension, avec perte sur la distance : plus c'est long, plus il en reste peu."
+      en:
+        - "Immersive Engineering's power travels on &ewires&r stretched between &econnectors&r. The exact motion: hold a wire coil, &eright click&r on the first connector, then right click on the second. The wire stretches between the two."
+        - ""
+        - "The &evoltmeter&r tells you what flows. The &ewire cutters&r cut a wire or reel it back. A copper wire carries low voltage, with loss over distance: the longer it is, the less is left."
+    tasks:
+      - {type: item, item: immersiveengineering:wire_copper, count: 16}
+      - {type: item, item: immersiveengineering:connector_lv, count: 4}
+      - {type: item, item: immersiveengineering:wirecutter}
+      - {type: item, item: immersiveengineering:voltmeter}
+    rewards:
+      - {type: item, item: immersiveengineering:wire_copper, count: 16}
+
+  - id: convoyeurs
+    dependencies: [fils]
+    title: {fr: "Convoyeurs d'usine", en: "Factory conveyors"}
+    subtitle: {fr: "Tutoriel : convoyeurs et trieuse", en: "Tutorial: conveyors and sorter"}
+    icon: immersiveengineering:conveyor_basic
+    x: 4
+    y: -6
+    description:
+      fr:
+        - "Les &econvoyeurs&r d'Immersive Engineering déplacent objets et créatures le long d'une ligne, avec des variantes : à dépôt, à extraction, à pentes, couverts, répartiteurs."
+        - ""
+        - "La &etrieuse&r laisse passer un objet selon un filtre, et dirige le reste ailleurs. Un convoyeur d'extraction contre un coffre, une trieuse, une ligne de machines : votre première chaîne d'usine, sans Create."
+      en:
+        - "Immersive Engineering's &econveyors&r move items and creatures along a line, with variants: dropper, extractor, vertical, covered, splitter."
+        - ""
+        - "The &esorter&r lets an item through according to a filter, and sends the rest elsewhere. An extractor conveyor against a chest, a sorter, a row of machines: your first factory line, without Create."
+    tasks:
+      - {type: item, item: immersiveengineering:conveyor_basic, count: 16}
+      - {type: item, item: immersiveengineering:sorter}
+    rewards:
+      - {type: item, item: immersiveengineering:conveyor_basic, count: 8}
+
+  - id: presse
+    dependencies: [fils]
+    title: {fr: "La presse à métal", en: "The metal press"}
+    subtitle: {fr: "Multibloc : plaques", en: "Multiblock: plates"}
+    icon: immersiveengineering:metal_press
+    x: 6
+    y: -3
+    description:
+      fr:
+        - "La &epresse à métal&r est un petit multibloc. Elle prend un lingot et un moule, et en sort une plaque, un engrenage, une tige. C'est plus rapide que le marteau, et elle ne fatigue pas."
+        - ""
+        - "Construisez-la, branchez-la sur votre réseau. &e64 plaques d'acier&r sont demandées : un convoyeur y amène les lingots, un autre emporte les plaques. À la main, le marteau y passerait l'après-midi."
+      en:
+        - "The &emetal press&r is a small multiblock. It takes an ingot and a mold, and outputs a plate, a gear, a rod. It is faster than the hammer, and it never tires."
+        - ""
+        - "Build it, plug it into your network. &e64 steel plates&r are asked: a conveyor brings the ingots, another carries the plates away. By hand, the hammer would spend the afternoon on it."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_metalpress"}
+      - {type: item, item: immersiveengineering:plate_steel, count: 64}
+    rewards:
+      - {type: item, item: immersiveengineering:plate_steel, count: 16}
+      - {type: xp, amount: 40}
+
+  - id: alliages
+    dependencies: [fils]
+    title: {fr: "Le four d'alliages", en: "The alloy smelter"}
+    subtitle: {fr: "Électrum et constantan", en: "Electrum and constantan"}
+    icon: immersiveengineering:alloy_smelter
+    x: 6
+    y: -5
+    description:
+      fr:
+        - "Deux métaux sortent d'un &efour d'alliages&r : l'&eélectrum&r (argent et or) et le &econstantan&r (cuivre et nickel). Le premier conduit mieux et porte la moyenne tension, le second résiste à la chaleur et sert aux capteurs."
+        - ""
+        - "Seize de chaque. Les deux entrent dans les bobines de transformateur, les fils moyens et les accumulateurs plus gros."
+      en:
+        - "Two metals come out of an &ealloy smelter&r: &eelectrum&r (silver and gold) and &econstantan&r (copper and nickel). The first conducts better and carries medium voltage, the second resists heat and goes into sensors."
+        - ""
+        - "Sixteen of each. Both go into transformer coils, medium wires and larger capacitors."
+    tasks:
+      - {type: item, item: immersiveengineering:alloy_smelter}
+      - {type: item, item: immersiveengineering:ingot_electrum, count: 16}
+      - {type: item, item: immersiveengineering:ingot_constantan, count: 16}
+    rewards:
+      - {type: item, item: immersiveengineering:wire_electrum, count: 8}
+
+  - id: arc
+    dependencies: [presse]
+    title: {fr: "Le four à arc", en: "The arc furnace"}
+    subtitle: {fr: "Multibloc : fonte électrique", en: "Multiblock: electric smelting"}
+    icon: immersiveengineering:arc_furnace
+    x: 6
+    y: -1
+    description:
+      fr:
+        - "Le &efour à arc&r est un multibloc lourd : trois électrodes de graphite, un arc qui monte à des milliers de degrés. Il fond du métal en bloc, y compris ce que d'autres fours abandonnent, et il tire de l'acier d'un lingot de fer et de poudre de coke."
+        - ""
+        - "Il dévore du courant. Branchez-le seulement quand votre réseau le supporte, et gardez un accumulateur de réserve à côté."
+      en:
+        - "The &earc furnace&r is a heavy multiblock: three graphite electrodes, an arc that climbs to thousands of degrees. It smelts metal in bulk, including what other furnaces leave behind, and draws steel out of an iron ingot and coke dust."
+        - ""
+        - "It devours power. Connect it only when your network can take it, and keep a capacitor in reserve next to it."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_arcfurnace"}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: acier_usine
+    dependencies: [presse, arc]
+    title: {fr: "Aciérie", en: "Steelworks"}
+    subtitle: {fr: "Usine : acier", en: "Factory: steel"}
+    icon: immersiveengineering:storage_steel
+    x: 8
+    y: -3
+    description:
+      fr:
+        - "L'acier est la monnaie de l'industrie : structures, rails, cuves, parois de pression, cadres de machines, tout en réclame. Trente-deux lingots pour le Cœur, c'était un début."
+        - ""
+        - "&e512 lingots d'acier&r, d'où qu'ils viennent : haut fourneau, four à arc, ou le Mekanism que vous aurez monté. Quand le métal n'arrive plus à la main, c'est que la chaîne est enfin sérieuse."
+      en:
+        - "Steel is industry's currency: structures, rails, tanks, pressure walls, machine frames, all of them demand it. Thirty-two ingots for the Core was a start."
+        - ""
+        - "&e512 steel ingots&r, from wherever they come: blast furnace, arc furnace, or the Mekanism you will have built. When the metal no longer arrives by hand, the chain is finally serious."
+    tasks:
+      - {type: item, item: "#c:ingots/steel", count: 512}
+    rewards:
+      - {type: item, item: immersiveengineering:plate_steel, count: 32}
+      - {type: item, item: immersiveengineering:component_steel, count: 4}
+      - {type: xp_levels, amount: 6}
+
+  - id: assembleur
+    dependencies: [alliages, fils]
+    dependency_requirement: one
+    title: {fr: "L'électronique d'IE", en: "IE electronics"}
+    subtitle: {fr: "L'un ou l'autre", en: "One or the other"}
+    icon: immersiveengineering:component_electronic
+    x: 8
+    y: -6
+    description:
+      fr:
+        - "Le circuit à lampes ne suffira pas à tout. Immersive Engineering fabrique ses propres &ecomposants électroniques&r à l'établi d'ingénieur : tubes, cartes, un peu de cuivre. Pour des quantités, un &eassembleur&r les produit en série depuis un coffre."
+        - ""
+        - "Il existe un autre chemin : les circuits imprimés de PneumaticCraft, plus bas. Prenez celui qui vous convient. Seize composants ici."
+      en:
+        - "The valve circuit will not be enough for everything. Immersive Engineering makes its own &eelectronic components&r at the engineer's workbench: tubes, boards, a little copper. For quantities, an &eassembler&r produces them in series from a chest."
+        - ""
+        - "There is another path: PneumaticCraft's printed circuit boards, further down. Take whichever suits you. Sixteen components here."
+    tasks:
+      - {type: item, item: immersiveengineering:component_electronic, count: 16}
+    rewards:
+      - {type: item, item: immersiveengineering:electron_tube, count: 8}
+
+  - id: carburant
+    dependencies: [acier_usine]
+    title: {fr: "Huile et éthanol", en: "Oil and ethanol"}
+    subtitle: {fr: "Multiblocs : pressoir et fermenteur", en: "Multiblocks: squeezer and fermenter"}
+    icon: immersiveengineering:squeezer
+    x: 10
+    y: -3
+    description:
+      fr:
+        - "Le &epressoir&r écrase des graines et des plantes en huile. Le &efermenteur&r transforme les cultures en éthanol. Deux multiblocs, deux fluides, et la même idée : le vivant, converti en carburant."
+        - ""
+        - "Sur Ysora, ce n'est plus un détour : avec la Biosphère, les champs poussent. Mettez-en un à produire pour l'étape suivante."
+      en:
+        - "The &esqueezer&r crushes seeds and plants into oil. The &efermenter&r turns crops into ethanol. Two multiblocks, two fluids, and the same idea: the living, converted into fuel."
+        - ""
+        - "On Ysora it is no longer a detour: with the Biosphere, fields grow. Put one to work for the next step."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_squeezer"}
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_fermenter"}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: raffinerie_ie
+    dependencies: [carburant]
+    title: {fr: "La raffinerie d'IE", en: "IE's refinery"}
+    subtitle: {fr: "Multibloc : biodiesel", en: "Multiblock: biodiesel"}
+    icon: immersiveengineering:refinery
+    x: 12
+    y: -3
+    description:
+      fr:
+        - "La &eraffinerie&r d'Immersive Engineering mélange de l'&eéthanol&r et de l'&ehuile végétale&r, avec un catalyseur, pour fabriquer du &ebiodiesel&r. Un multibloc avec deux entrées et une sortie, branché sur l'électricité."
+        - ""
+        - "Les pompes et les tuyaux de fluide se posent comme dans Create : un tuyau contre un réservoir, un autre vers la machine. Un petit silo de biodiesel au bout du circuit, et vous aurez de quoi alimenter un moteur."
+      en:
+        - "Immersive Engineering's &erefinery&r mixes &eethanol&r and &eplant oil&r, with a catalyst, to make &ebiodiesel&r. A multiblock with two inputs and one output, plugged into electricity."
+        - ""
+        - "Pumps and fluid pipes are placed as in Create: one pipe against a tank, another to the machine. A small biodiesel silo at the end of the circuit, and you will have enough to run an engine."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_refinery"}
+    rewards:
+      - {type: item, item: immersiveengineering:fluid_pipe, count: 8}
+
+  - id: reservoirs
+    dependencies: [carburant]
+    title: {fr: "Silos et réservoirs", en: "Silos and tanks"}
+    subtitle: {fr: "Multiblocs : stockage", en: "Multiblocks: storage"}
+    icon: immersiveengineering:silo
+    x: 10
+    y: -6
+    description:
+      fr:
+        - "Un &esilo&r contient des milliers d'objets de même sorte, un &ecitern&r des dizaines de seaux de fluide. Les deux sont des tours, qu'on assemble au marteau."
+        - ""
+        - "Ils ne sont pas élégants, mais ils tiennent. Un silo de minerai à l'entrée de l'usine, un réservoir de biodiesel à la sortie de la raffinerie : voilà de quoi faire tourner un hangar."
+      en:
+        - "A &esilo&r holds thousands of items of one kind, a &etank&r dozens of buckets of fluid. Both are towers, assembled with the hammer."
+        - ""
+        - "They are not elegant, but they last. An ore silo at the factory entrance, a biodiesel tank at the refinery exit: enough to run a hangar."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_silo"}
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_tank"}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: diesel
+    dependencies: [raffinerie_ie]
+    title: {fr: "Le générateur diesel", en: "The diesel generator"}
+    subtitle: {fr: "L'un ou l'autre : courant", en: "One or the other: power"}
+    icon: immersiveengineering:diesel_generator
+    x: 14
+    y: -3
+    description:
+      fr:
+        - "Le &egénérateur diesel&r brûle du biodiesel et produit un flot de courant, bien plus qu'un moulin. Un multibloc sonore, avec une cheminée, qui tourne tant que vous lui donnez à boire."
+        - ""
+        - "&eL'un ou l'autre&r : le générateur diesel d'ici, ou la dynamo pneumatique, de l'autre école. Choisissez celui que votre base peut nourrir. Les deux mènent au transport du courant."
+      en:
+        - "The &ediesel generator&r burns biodiesel and produces a stream of power, much more than a windmill. A noisy multiblock, with a chimney, that runs as long as you keep it fed."
+        - ""
+        - "&eOne or the other&r: the diesel generator here, or the pneumatic dynamo, from the other school. Choose the one your base can feed. Both lead to power transport."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_dieselgen"}
+    rewards:
+      - {type: item, item: immersiveengineering:capacitor_lv, count: 2}
+
+  - id: dynamo_pneu
+    dependencies: [compresseur_av]
+    title: {fr: "La dynamo pneumatique", en: "The pneumatic dynamo"}
+    subtitle: {fr: "L'un ou l'autre : courant", en: "One or the other: power"}
+    icon: pneumaticcraft:pneumatic_dynamo
+    x: 14
+    y: 0
+    description:
+      fr:
+        - "La &edynamo pneumatique&r transforme la pression en électricité. Reliée par tuyau à vos compresseurs, elle est silencieuse, propre, et vit de l'air plus que du carburant."
+        - ""
+        - "Elle ne produit pas autant qu'un générateur diesel, mais il n'y a ni pétrole ni biodiesel à ramener. Une dynamo, un peu de tuyau avancé, et votre usine a du courant même loin d'une raffinerie."
+      en:
+        - "The &epneumatic dynamo&r turns pressure into electricity. Connected by pipe to your compressors, it is silent, clean, and lives on air more than on fuel."
+        - ""
+        - "It does not produce as much as a diesel generator, but there is no oil or biodiesel to bring back. A dynamo, some advanced pipe, and your factory has power even far from a refinery."
+    tasks:
+      - {type: item, item: pneumaticcraft:pneumatic_dynamo}
+      - {type: item, item: pneumaticcraft:advanced_pressure_tube, count: 8}
+    rewards:
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 8}
+
+  - id: centrale
+    dependencies: [diesel, dynamo_pneu]
+    dependency_requirement: one
+    title: {fr: "Transporter le courant", en: "Moving the power"}
+    subtitle: {fr: "Tutoriel : transformateur", en: "Tutorial: transformer"}
+    icon: immersiveengineering:transformer
+    x: 16
+    y: -2
+    description:
+      fr:
+        - "Un courant faible ne voyage pas loin. Le &etransformateur&r monte la tension, et les &econnecteurs moyens&r avec leurs &efils d'électrum&r la portent sur de longues distances avec peu de pertes. Un second transformateur, à l'arrivée, la ramène à la basse tension."
+        - ""
+        - "Le geste exact : un transformateur contre le générateur (côté de sortie), un fil jusqu'à l'autre, et ainsi de suite. Votre base peut maintenant avoir ses mines à l'autre bout de la carte."
+      en:
+        - "A weak current does not travel far. The &etransformer&r raises the voltage, and &emedium connectors&r with &eelectrum wires&r carry it over long distances with little loss. A second transformer, at the other end, brings it back to low voltage."
+        - ""
+        - "The exact motion: a transformer against the generator (output side), a wire to the other, and so on. Your base can now have its mines at the other end of the map."
+    tasks:
+      - {type: item, item: immersiveengineering:transformer, count: 2}
+      - {type: item, item: immersiveengineering:connector_mv, count: 4}
+      - {type: item, item: immersiveengineering:wire_electrum, count: 16}
+    rewards:
+      - {type: item, item: immersiveengineering:capacitor_mv}
+      - {type: xp, amount: 50}
+
+  - id: excavatrice
+    dependencies: [centrale, magnetosphere:processeur]
+    title: {fr: "L'excavatrice", en: "The excavator"}
+    subtitle: {fr: "Multibloc : la grande mine", en: "Multiblock: the great mine"}
+    icon: immersiveengineering:bucket_wheel
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: -2
+    description:
+      fr:
+        - "La &eroue-pelle&r de l'excavatrice creuse un puits de minerai dans le sol, par veines : chaque veine contient un type de minerai, plusieurs milliers de blocs. Un multibloc immense, qui consomme beaucoup de courant."
+        - ""
+        - "Il réclame du processeur ionique, la puce de l'ère 4. C'est voulu : avec lui, la mine s'étend sous vos pieds. Branchez un convoyeur à sa sortie, ou un silo."
+      en:
+        - "The excavator's &ebucket wheel&r digs an ore shaft into the ground, by veins: each vein holds one type of ore, several thousand blocks. An immense multiblock, which consumes a lot of power."
+        - ""
+        - "It asks for the ionic processor, the era 4 chip. This is intentional: with it, the mine extends beneath your feet. Plug a conveyor at its output, or a silo."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_excavator"}
+    rewards:
+      - {type: item, item: immersiveengineering:drillhead_steel}
+      - {type: xp_levels, amount: 8}
+
+  - id: pression
+    dependencies: [intro]
+    title: {fr: "Tubes et pression", en: "Tubes and pressure"}
+    subtitle: {fr: "Tutoriel : air comprimé", en: "Tutorial: compressed air"}
+    icon: pneumaticcraft:pressure_tube
+    x: 2
+    y: 3
+    description:
+      fr:
+        - "PneumaticCraft transporte l'air dans des &etubes de pression&r : un tube par bloc, relié aux machines et aux compresseurs. La pression se mesure en &ebars&r. Trop haute, un tube explose. Trop basse, la machine ne démarre pas."
+        - ""
+        - "Le &emanomètre&r se pose en module sur un tube et affiche la pression en continu. Le &etube avancé&r supporte plus et se pose de la même façon : prenez-en quelques-uns pour les endroits sensibles."
+      en:
+        - "PneumaticCraft carries air in &epressure tubes&r: one tube per block, connected to machines and compressors. Pressure is measured in &ebars&r. Too high, a tube bursts. Too low, the machine will not start."
+        - ""
+        - "The &epressure gauge&r is placed as a module on a tube and shows pressure continuously. The &eadvanced tube&r holds more and is placed the same way: take a few for sensitive places."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_tube, count: 16}
+      - {type: item, item: pneumaticcraft:pressure_gauge}
+      - {type: item, item: pneumaticcraft:advanced_pressure_tube, count: 4}
+    rewards:
+      - {type: item, item: pneumaticcraft:pressure_tube, count: 8}
+
+  - id: compresseur_av
+    dependencies: [pression]
+    title: {fr: "Le compresseur avancé", en: "The advanced compressor"}
+    subtitle: {fr: "Tutoriel : compresseur électrique", en: "Tutorial: electric compressor"}
+    icon: pneumaticcraft:advanced_air_compressor
+    x: 4
+    y: 3
+    description:
+      fr:
+        - "Le &ecompresseur avancé&r, lui, prend de l'&eélectricité&r. Il va plus vite que son cousin à charbon, monte plus haut, et ne fume pas. Vous le branchez sur votre réseau et vous n'y pensez plus."
+        - ""
+        - "Posez-le contre un tube, tendez un fil de courant : il gonfle seul. Une &ebouteille d'air&r stocke la pression pour les outils qui n'ont pas de tuyau."
+      en:
+        - "The &eadvanced air compressor&r takes &eelectricity&r. It is faster than its coal-burning cousin, goes higher, and does not smoke. You plug it into your network and forget it."
+        - ""
+        - "Place it against a tube, run a power wire: it inflates by itself. An &eair canister&r stores pressure for tools that have no pipe."
+    tasks:
+      - {type: item, item: pneumaticcraft:advanced_air_compressor}
+      - {type: item, item: pneumaticcraft:air_canister}
+    rewards:
+      - {type: item, item: pneumaticcraft:air_canister}
+
+  - id: chaleur
+    dependencies: [compresseur_av]
+    title: {fr: "Chaleur et thermo-usine", en: "Heat and the thermo plant"}
+    subtitle: {fr: "Tutoriel : chaleur", en: "Tutorial: heat"}
+    icon: pneumaticcraft:thermopneumatic_processing_plant
+    x: 6
+    y: 3
+    description:
+      fr:
+        - "La &ethermo-usine&r combine pression, chaleur et fluides pour obtenir de nouveaux produits. La pression arrive par tube, la chaleur par &etuyau de chaleur&r, depuis une source : un bloc de lave, un brûleur, un four."
+        - ""
+        - "Posez la thermo-usine, un tuyau de chaleur jusqu'à votre source, et un tube de pression. Le manuel de PneumaticCraft indique quelle température exige chaque recette. Tout se vérifie à la jauge."
+      en:
+        - "The &ethermopneumatic processing plant&r combines pressure, heat and fluids to obtain new products. Pressure arrives by tube, heat by &eheat pipe&r, from a source: a lava block, a burner, a furnace."
+        - ""
+        - "Place the plant, a heat pipe to your source, and a pressure tube. PneumaticCraft's manual states what temperature each recipe needs. Everything is checked at the gauge."
+    tasks:
+      - {type: item, item: pneumaticcraft:thermopneumatic_processing_plant}
+      - {type: item, item: pneumaticcraft:heat_pipe, count: 8}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: petrole
+    dependencies: [chaleur]
+    title: {fr: "Le pétrole d'Ysora", en: "Ysora's oil"}
+    subtitle: {fr: "Ressource", en: "Resource"}
+    icon: pneumaticcraft:oil_bucket
+    x: 8
+    y: 3
+    description:
+      fr:
+        - "Il y a des lacs de &epétrole&r sur Ysora, en surface et en profondeur. Les Architectes les connaissaient, évidemment, et n'y ont jamais touché. Je ne sais pas pourquoi."
+        - ""
+        - "Au seau, c'est rapide pour un premier essai. Au-delà, il vous faut une pompe et des tuyaux : un lac vidé se recharge lentement. Rapportez huit seaux, et cherchez les endroits où il y en a beaucoup."
+      en:
+        - "There are &eoil&r lakes on Ysora, on the surface and underground. The Architects knew them, of course, and never touched them. I do not know why."
+        - ""
+        - "By bucket, it is quick for a first try. Beyond that you need a pump and pipes: a drained lake refills slowly. Bring back eight buckets, and look for the places where there is a lot."
+    tasks:
+      - {type: item, item: pneumaticcraft:oil_bucket, count: 8}
+    rewards:
+      - {type: item, item: minecraft:bucket, count: 4}
+
+  - id: raffinerie
+    dependencies: [petrole]
+    title: {fr: "La raffinerie", en: "The refinery"}
+    subtitle: {fr: "Tutoriel : distillation", en: "Tutorial: distillation"}
+    icon: pneumaticcraft:refinery
+    x: 10
+    y: 3
+    description:
+      fr:
+        - "La &eraffinerie&r sépare le pétrole en ses fractions : gazole, kérosène, GPL, lubrifiant. On empile un contrôleur, puis &edeux à quatre sorties&r au-dessus. Chaque sortie capte une fraction."
+        - ""
+        - "Chaque étage doit être chauffé : posez des tuyaux de chaleur contre le contrôleur, et alimentez-le en pétrole et en pression. Un empilement trop court perd des fractions ; trop haut, il ne démarre pas."
+      en:
+        - "The &erefinery&r separates oil into its fractions: diesel, kerosene, LPG, lubricant. You stack a controller, then &etwo to four outputs&r above. Each output catches one fraction."
+        - ""
+        - "Each stage must be heated: place heat pipes against the controller, and feed it oil and pressure. A stack too short loses fractions; too tall, and it will not start."
+    tasks:
+      - {type: item, item: pneumaticcraft:refinery}
+      - {type: item, item: pneumaticcraft:refinery_output, count: 3}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: plastique
+    dependencies: [raffinerie]
+    title: {fr: "Une usine de plastique", en: "A plastics plant"}
+    subtitle: {fr: "Usine : plastique", en: "Factory: plastic"}
+    icon: pneumaticcraft:plastic
+    x: 12
+    y: 3
+    description:
+      fr:
+        - "Le plastique de PneumaticCraft sort d'une chaîne : pétrole, raffinerie, fraction de gaz, thermo-usine. JEI vous dira chaque étape, et chaque machine veut sa pression et sa chaleur."
+        - ""
+        - "&e192 plastiques&r. Chaque circuit imprimé en consomme, chaque drone aussi, et le plastique sert d'isolant à bien des choses. Quand cette chaîne tourne seule, vous pouvez arrêter de compter."
+      en:
+        - "PneumaticCraft's plastic comes out of a chain: oil, refinery, gas fraction, thermo plant. JEI will tell you each step, and each machine wants its pressure and its heat."
+        - ""
+        - "&e192 plastics&r. Every printed circuit board uses it, every drone too, and plastic serves as insulator in many things. When this chain runs by itself, you can stop counting."
+    tasks:
+      - {type: item, item: pneumaticcraft:plastic, count: 192}
+    rewards:
+      - {type: item, item: pneumaticcraft:plastic, count: 32}
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16}
+      - {type: xp_levels, amount: 6}
+
+  - id: pcb
+    dependencies: [plastique]
+    title: {fr: "Gravure de circuits", en: "Circuit etching"}
+    subtitle: {fr: "Tutoriel : circuits imprimés", en: "Tutorial: printed circuits"}
+    icon: pneumaticcraft:uv_light_box
+    x: 14
+    y: 3
+    description:
+      fr:
+        - "Un &ecircuit imprimé&r se fait en trois temps. Un &ecircuit vierge&r d'abord. Puis la &eboîte à UV&r, qui y imprime un motif. Enfin la &ecuve de gravure&r, remplie d'&eacide de gravure&r, qui ronge ce que la lumière n'a pas protégé."
+        - ""
+        - "Le geste exact : posez le circuit dans la boîte à UV avec son plan, laissez exposer, puis jetez-le dans la cuve d'acide. Certains circuits sortent ratés : ils retournent vierges. C'est normal, et c'est pour cela qu'on en fait beaucoup."
+      en:
+        - "A &eprinted circuit board&r is made in three steps. An &eempty PCB&r first. Then the &eUV light box&r, which imprints a pattern on it. Finally the &eetching tank&r, filled with &eetching acid&r, which eats what light did not protect."
+        - ""
+        - "The exact motion: place the circuit in the UV box with its blueprint, let it expose, then drop it into the acid tank. Some circuits come out failed: they return empty. That is normal, and that is why you make many."
+    tasks:
+      - {type: item, item: pneumaticcraft:uv_light_box}
+      - {type: item, item: pneumaticcraft:etching_tank}
+      - {type: item, item: pneumaticcraft:empty_pcb, count: 4}
+    rewards:
+      - {type: item, item: pneumaticcraft:empty_pcb, count: 4}
+
+  - id: circuits
+    dependencies: [pcb]
+    title: {fr: "Circuits imprimés", en: "Printed circuits"}
+    subtitle: {fr: "Usine : circuits", en: "Factory: circuits"}
+    icon: pneumaticcraft:printed_circuit_board
+    x: 16
+    y: 3
+    description:
+      fr:
+        - "Un circuit imprimé n'est qu'un support. Il lui faut des &etransistors&r et des &econdensateurs&r, qui se fabriquent à la chambre de pression. Ensemble, ils sont le cœur des drones, des armures, des machines avancées."
+        - ""
+        - "&e16 circuits imprimés&r, &e32 transistors&r et &e32 condensateurs&r. Cette fois, le rendement des circuits ratés compte : une usine qui recycle ses échecs est une usine qui tient."
+      en:
+        - "A printed circuit board is only a base. It needs &etransistors&r and &ecapacitors&r, made in the pressure chamber. Together they are the heart of drones, armor, advanced machines."
+        - ""
+        - "&e16 printed circuit boards&r, &e32 transistors&r and &e32 capacitors&r. This time, the yield of failed circuits matters: a factory that recycles its failures is a factory that lasts."
+    tasks:
+      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 16}
+      - {type: item, item: pneumaticcraft:transistor, count: 32}
+      - {type: item, item: pneumaticcraft:capacitor, count: 32}
+    rewards:
+      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 4}
+      - {type: xp_levels, amount: 6}
+
+  - id: usine_circuits
+    dependencies: [assembleur, circuits]
+    dependency_requirement: one
+    title: {fr: "Circuits à lampes en série", en: "Valve circuits in series"}
+    subtitle: {fr: "Usine : circuits à lampes", en: "Factory: valve circuits"}
+    icon: galactic:valve_circuit
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 1
+    description:
+      fr:
+        - "Que vous ayez choisi l'électronique d'Immersive Engineering ou les circuits imprimés de PneumaticCraft, la suite se joue sur le même composant : le &ecircuit à lampes&r. Mekanism le réclame pour chaque circuit de contrôle de base."
+        - ""
+        - "&e32 circuits à lampes&r, à l'établi d'ingénieur, plan « Composants ». Le plan est un peu long à remplir, d'où l'assembleur d'IE : un coffre de tubes, un coffre d'acier, une sortie."
+      en:
+        - "Whether you chose Immersive Engineering's electronics or PneumaticCraft's printed circuits, what follows rests on the same component: the &evalve circuit&r. Mekanism asks for it for every basic control circuit."
+        - ""
+        - "&e32 valve circuits&r, at the engineer's workbench, blueprint 'Components'. The blueprint is a little long to fill, hence IE's assembler: a chest of tubes, a chest of steel, one output."
+    tasks:
+      - {type: item, item: galactic:valve_circuit, count: 32}
+    rewards:
+      - {type: item, item: galactic:valve_circuit, count: 4}
+      - {type: item, item: galactic:pressure_cell, count: 2}
+      - {type: xp_levels, amount: 8}
+
+  - id: assemblage
+    dependencies: [circuits]
+    title: {fr: "La chaîne d'assemblage", en: "The assembly line"}
+    subtitle: {fr: "Tutoriel : assemblage pneumatique", en: "Tutorial: pneumatic assembly"}
+    icon: pneumaticcraft:assembly_controller
+    x: 16
+    y: 6
+    description:
+      fr:
+        - "La &echaîne d'assemblage&r de PneumaticCraft est un petit atelier robotisé : un &econtrôleur&r, une &eplateforme&r où repose la pièce, et des &ebras&r (une perceuse, un laser) qui la travaillent. Des unités d'entrée et de sortie font entrer et sortir les objets."
+        - ""
+        - "On les relie côte à côte, on y fait passer de la pression, et chaque bras prend un programme. Une pièce y passe en quelques secondes : l'usine d'après sera pleine de ces mécanismes."
+      en:
+        - "PneumaticCraft's &eassembly line&r is a small robotic workshop: a &econtroller&r, a &eplatform&r where the part rests, and &earms&r (a drill, a laser) that work on it. Input and output units bring items in and out."
+        - ""
+        - "You link them side by side, send pressure through them, and each arm receives a program. A part passes in seconds: the factory after this one will be full of these mechanisms."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_controller}
+      - {type: item, item: pneumaticcraft:assembly_platform}
+      - {type: item, item: pneumaticcraft:assembly_drill}
+      - {type: item, item: pneumaticcraft:assembly_laser}
+      - {type: item, item: pneumaticcraft:assembly_io_unit_import}
+      - {type: item, item: pneumaticcraft:assembly_io_unit_export}
+    rewards:
+      - {type: xp_levels, amount: 5}
+
+  - id: drones
+    dependencies: [circuits, magnetosphere:processeur]
+    title: {fr: "Les drones", en: "Drones"}
+    subtitle: {fr: "Tutoriel : programmation", en: "Tutorial: programming"}
+    icon: pneumaticcraft:drone
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 6
+    description:
+      fr:
+        - "Un &edrone&r est un petit robot volant qu'on programme avec des &epièces de puzzle&r dans le &eprogrammeur&r : « aller là », « prendre ça », « répéter ». Il porte une puce ionique et un circuit imprimé."
+        - ""
+        - "Le geste exact : posez un programmeur, insérez un drone, glissez les pièces dans la fenêtre pour les enchaîner, puis écrivez le programme sur la puce. Un drone qui vide un coffre dans un autre, vous en voudrez dix."
+      en:
+        - "A &edrone&r is a small flying robot you program with &epuzzle pieces&r in the &eprogrammer&r: 'go there', 'take that', 'repeat'. It carries an ionic chip and a printed circuit board."
+        - ""
+        - "The exact motion: place a programmer, insert a drone, slide the pieces into the window to chain them, then write the program onto the chip. A drone that empties one chest into another, you will want ten."
+    tasks:
+      - {type: item, item: pneumaticcraft:programmer}
+      - {type: item, item: pneumaticcraft:drone, count: 2}
+      - {type: item, item: pneumaticcraft:programming_puzzle, count: 16}
+    rewards:
+      - {type: item, item: pneumaticcraft:programming_puzzle, count: 8}
+      - {type: xp_levels, amount: 8}

@@ -1,0 +1,512 @@
+id: minerais
+group: technologie
+icon: mekanism:ingot_osmium
+order: 2
+title: {fr: "Minerais", en: "Ores"}
+subtitle: {fr: "Du caillou au lingot : doubler, tripler, multiplier", en: "From pebble to ingot: double, triple, multiply"}
+quests:
+  - id: intro
+    dependencies: [hydrosphere:maille_fer]
+    title: {fr: "Chaque grain compte", en: "Every grain counts"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: mekanism:ingot_osmium
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Le tamis donne le premier métal. Ce chapitre explique comment en tirer &eplus&r. Chaque fois qu'on traite un minerai dans un meilleur appareil, il rend davantage : deux fois, puis trois, quatre, cinq. Les Architectes appelaient cela l'« exigence de la matière »."
+        - ""
+        - "Trois écoles de broyage au départ : &eCreate&r, &eImmersive Engineering&r ou &eMekanism&r. Choisissez-en une, vous reviendrez aux autres. Puis la chaîne de Mekanism, qui multiplie, et des quêtes d'usine par métal."
+        - ""
+        - "Sous l'eau et le régolithe dorment aussi de vrais filons. Ils sont profonds, et ils attendent."
+      en:
+        - "The sieve gives the first metal. This chapter explains how to draw &emore&r from it. Each time an ore is processed in a better machine, it yields more: twice, then three, four, five times. The Architects called it the 'exigence of matter'."
+        - ""
+        - "Three schools of crushing to begin with: &eCreate&r, &eImmersive Engineering&r or &eMekanism&r. Choose one, you will come back to the others. Then Mekanism's chain, which multiplies, and factory quests for each metal."
+        - ""
+        - "Beneath the water and the regolith real veins also sleep. They are deep, and they wait."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:iron_pickaxe}
+
+  - id: profondeur
+    dependencies: [intro]
+    title: {fr: "Les filons profonds", en: "The deep veins"}
+    subtitle: {fr: "Ressource", en: "Resource"}
+    icon: mekanism:raw_osmium
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "Sur Ysora, les minerais de Mekanism, d'Immersive Engineering et de NuclearCraft ne se trouvent plus près de la surface. Ils sont tout au fond, dans la roche profonde. Prenez de quoi vous éclairer, de quoi manger, et descendez par un escalier plutôt que droit en dessous."
+        - ""
+        - "Huit blocs de &eosmium brut&r et huit d'&eétain brut&r. Ne les fondez pas : gardez-les pour la chaîne qui suit, qui en tire bien plus."
+      en:
+        - "On Ysora, the ores of Mekanism, Immersive Engineering and NuclearCraft are no longer near the surface. They are right at the bottom, in the deep rock. Bring light, food, and go down by a staircase rather than straight below."
+        - ""
+        - "Eight blocks of &eraw osmium&r and eight of &eraw tin&r. Do not smelt them: keep them for the chain that follows, which draws much more from them."
+    tasks:
+      - {type: item, item: mekanism:raw_osmium, count: 8}
+      - {type: item, item: mekanism:raw_tin, count: 8}
+    rewards:
+      - {type: item, item: minecraft:torch, count: 32}
+      - {type: xp, amount: 40}
+
+  - id: x2_create
+    dependencies: [profondeur]
+    title: {fr: "Doubler : les roues de Create", en: "Doubling: Create's wheels"}
+    subtitle: {fr: "L'un ou l'autre", en: "One or the other"}
+    icon: create:crushing_wheel
+    x: 4
+    y: -3
+    description:
+      fr:
+        - "Deux &eroues de broyage&r, un tapis, un coffre. Un minerai y passe, deux sortent avec une chance sur quatre d'un troisième. C'est la voie la plus simple : de la rotation, aucune autre énergie."
+        - ""
+        - "&e64 étains broyés&r : de quoi sentir la machine tourner un moment. Les trois chemins mènent au même endroit, prenez celui que votre base préfère."
+      en:
+        - "Two &ecrushing wheels&r, a belt, a chest. One ore goes in, two come out with a one in four chance of a third. It is the simplest path: rotation, no other energy."
+        - ""
+        - "&e64 crushed tin&r: enough to feel the machine run for a while. All three paths lead to the same place, take the one your base prefers."
+    tasks:
+      - {type: item, item: create:crushed_raw_tin, count: 64}
+    rewards:
+      - {type: item, item: create:andesite_alloy, count: 16}
+
+  - id: x2_ie
+    dependencies: [profondeur]
+    title: {fr: "Doubler : le broyeur d'IE", en: "Doubling: IE's crusher"}
+    subtitle: {fr: "L'un ou l'autre", en: "One or the other"}
+    icon: immersiveengineering:crusher
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Le &ebroyeur&r d'Immersive Engineering est un multibloc : un convoyeur d'entrée, des cylindres d'acier, une sortie. Plus lent qu'un couple de roues, mais il donne de la poudre prête à l'usage et accepte toutes sortes de matières."
+        - ""
+        - "Construisez-le, branchez-le sur votre réseau, puis &e32 poudres de fer&r pour prouver qu'il tient."
+      en:
+        - "Immersive Engineering's &ecrusher&r is a multiblock: an input conveyor, steel cylinders, an output. Slower than a pair of wheels, but it gives ready-to-use dust and accepts all kinds of material."
+        - ""
+        - "Build it, plug it into your network, then &e32 iron dusts&r to prove that it holds."
+    tasks:
+      - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_crusher"}
+      - {type: item, item: immersiveengineering:dust_iron, count: 32}
+    rewards:
+      - {type: item, item: immersiveengineering:dust_iron, count: 16}
+
+  - id: x2_meka
+    dependencies: [profondeur, biosphere:enrichissement]
+    title: {fr: "Doubler : l'enrichissement", en: "Doubling: enrichment"}
+    subtitle: {fr: "L'un ou l'autre", en: "One or the other"}
+    icon: mekanism:enrichment_chamber
+    x: 4
+    y: 3
+    description:
+      fr:
+        - "La &echambre d'enrichissement&r vous l'avez déjà. Un minerai y entre, deux poudres en sortent, avec un peu d'énergie. Et surtout, c'est la porte d'entrée de la chaîne &eMekanism&r : les trois autres étages se branchent derrière elle."
+        - ""
+        - "&e32 poudres de fer&r, tirées de votre fer brut ou des morceaux du tamis. Si vous voulez aller loin, c'est le chemin à suivre."
+      en:
+        - "You already have the &eenrichment chamber&r. One ore goes in, two dusts come out, with a little energy. And above all it is the entrance to the &eMekanism&r chain: the other three stages hook up behind it."
+        - ""
+        - "&e32 iron dusts&r, drawn from your raw iron or the sieve's chunks. If you want to go far, this is the path to follow."
+    tasks:
+      - {type: item, item: mekanism:dust_iron, count: 32}
+    rewards:
+      - {type: item, item: mekanism:dust_iron, count: 16}
+
+  - id: lingots_x2
+    dependencies: [x2_create, x2_ie, x2_meka]
+    dependency_requirement: one
+    title: {fr: "Cuivre en quantité", en: "Copper in quantity"}
+    subtitle: {fr: "Usine : cuivre", en: "Factory: copper"}
+    icon: minecraft:copper_ingot
+    x: 6
+    y: 0
+    description:
+      fr:
+        - "Quelle que soit l'école choisie, le cuivre est le premier métal à presser pour de bon : câbles, bobines, plaques, tubes, trains. Il en faut partout, et en tonnes."
+        - ""
+        - "&e256 lingots de cuivre&r. Un four ou un fourneau automatique à la sortie de votre ligne de broyage, un coffre qui se remplit pendant que vous faites autre chose."
+      en:
+        - "Whichever school you chose, copper is the first metal to press for real: cables, coils, plates, tubes, trains. It is needed everywhere, in tons."
+        - ""
+        - "&e256 copper ingots&r. A furnace or an automatic smelter at the exit of your crushing line, a chest that fills while you do something else."
+    tasks:
+      - {type: item, item: "#c:ingots/copper", count: 256}
+    rewards:
+      - {type: item, item: minecraft:copper_ingot, count: 32}
+      - {type: xp_levels, amount: 4}
+
+  - id: usines
+    dependencies: [lingots_x2]
+    title: {fr: "Usines de Mekanism", en: "Mekanism factories"}
+    subtitle: {fr: "Tutoriel : usines et améliorations", en: "Tutorial: factories and upgrades"}
+    icon: mekanism:basic_enriching_factory
+    x: 8
+    y: 0
+    description:
+      fr:
+        - "Une &eusine&r de Mekanism remplace une machine de traitement : trois emplacements en parallèle pour le niveau de base, cinq pour le suivant, jusqu'à neuf. Elle se fabrique avec la machine d'origine, ou se crée en cliquant un &einstalleur de palier&r sur une machine existante."
+        - ""
+        - "Le geste exact : posez l'installeur sur la machine (&eclic droit&r), la machine devient usine. Vous traitez trois fois plus avec le même circuit, et vous multipliez encore avec l'installeur suivant."
+      en:
+        - "A Mekanism &efactory&r replaces a processing machine: three parallel slots at base tier, five at the next, up to nine. It is crafted with the original machine, or created by clicking a &etier installer&r on an existing machine."
+        - ""
+        - "The exact motion: use the installer on the machine (&eright click&r), the machine becomes a factory. You process three times more with the same circuit, and multiply again with the next installer."
+    tasks:
+      - {type: item, item: mekanism:basic_enriching_factory}
+      - {type: item, item: mekanism:basic_tier_installer, count: 2}
+    rewards:
+      - {type: item, item: mekanism:basic_tier_installer}
+      - {type: xp_levels, amount: 4}
+
+  - id: convoyage
+    dependencies: [usines]
+    title: {fr: "Transporter chez Mekanism", en: "Moving things in Mekanism"}
+    subtitle: {fr: "Tutoriel : transporteurs", en: "Tutorial: transporters"}
+    icon: mekanism:basic_logistical_transporter
+    x: 10
+    y: 0
+    description:
+      fr:
+        - "Les &etransporteurs logistiques&r de Mekanism déplacent des objets de machine en machine, comme des tuyaux. Un &etrieur logistique&r les envoie selon un filtre, et le &econfigurateur&r règle ce qu'une machine accepte de chaque côté."
+        - ""
+        - "Le geste exact : le configurateur en mode « entrée/sortie », &eclic droit&r sur une face de machine pour changer son rôle. Quand la chaîne tourne seule, c'est que vous avez fini."
+      en:
+        - "Mekanism's &elogistical transporters&r move items from machine to machine, like pipes. A &elogistical sorter&r sends them according to a filter, and the &econfigurator&r sets what a machine accepts on each side."
+        - ""
+        - "The exact motion: the configurator in 'input/output' mode, &eright click&r a machine face to change its role. When the chain runs by itself, you are done."
+    tasks:
+      - {type: item, item: mekanism:basic_logistical_transporter, count: 16}
+      - {type: item, item: mekanism:logistical_sorter}
+      - {type: item, item: mekanism:configurator}
+    rewards:
+      - {type: item, item: mekanism:basic_logistical_transporter, count: 16}
+
+  - id: gaz
+    dependencies: [lingots_x2, biosphere:infuseur]
+    title: {fr: "Eau, oxygène, hydrogène", en: "Water, oxygen, hydrogen"}
+    subtitle: {fr: "Tutoriel : gaz", en: "Tutorial: gases"}
+    icon: mekanism:electrolytic_separator
+    x: 8
+    y: 3
+    description:
+      fr:
+        - "Le traitement avancé repose sur des gaz. Le &eséparateur électrolytique&r coupe l'eau en oxygène et hydrogène. Les &etubes pressurisés&r les mènent vers les machines qui en ont besoin."
+        - ""
+        - "Le geste exact : un réservoir d'eau contre le séparateur, un tube pressurisé de chaque sortie jusqu'à la machine. Le configurateur indique la face de chaque gaz."
+      en:
+        - "Advanced processing rests on gases. The &eelectrolytic separator&r splits water into oxygen and hydrogen. &ePressurized tubes&r lead them to the machines that need them."
+        - ""
+        - "The exact motion: a water tank against the separator, a pressurized tube from each output to the machine. The configurator shows each gas's face."
+    tasks:
+      - {type: item, item: mekanism:electrolytic_separator}
+      - {type: item, item: mekanism:basic_pressurized_tube, count: 8}
+    rewards:
+      - {type: item, item: mekanism:basic_pressurized_tube, count: 8}
+
+  - id: x3
+    dependencies: [gaz]
+    title: {fr: "Tripler : la purification", en: "Tripling: purification"}
+    subtitle: {fr: "Chaîne Mekanism, palier 3", en: "Mekanism chain, tier 3"}
+    icon: mekanism:purification_chamber
+    x: 10
+    y: 3
+    description:
+      fr:
+        - "La &echambre de purification&r reçoit du minerai et de l'&eoxygène&r, et rend des &egrumeaux&r. Un minerai en donne trois. Les grumeaux repassent au broyeur pour devenir poudre sale, puis à l'enrichissement."
+        - ""
+        - "&e16 grumeaux de fer&r. L'oxygène arrive par tube depuis le séparateur : vérifiez que la face d'entrée de la chambre est la bonne."
+      en:
+        - "The &epurification chamber&r takes ore and &eoxygen&r, and gives &eclumps&r. One ore yields three. Clumps go back to the crusher to become dirty dust, then to enrichment."
+        - ""
+        - "&e16 iron clumps&r. Oxygen comes by tube from the separator: check that the chamber's input face is the right one."
+    tasks:
+      - {type: item, item: mekanism:purification_chamber}
+      - {type: item, item: mekanism:clump_iron, count: 16}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: x4
+    dependencies: [x3]
+    title: {fr: "Quadrupler : l'injection", en: "Quadrupling: injection"}
+    subtitle: {fr: "Chaîne Mekanism, palier 4", en: "Mekanism chain, tier 4"}
+    icon: mekanism:chemical_injection_chamber
+    x: 12
+    y: 3
+    description:
+      fr:
+        - "La &echambre d'injection chimique&r fait boire un acide à un minerai : un minerai donne quatre &eéclats&r. L'acide est du chlorure d'hydrogène, fait avec un &einfuseur chimique&r : de l'hydrogène d'un côté, du chlore de l'autre."
+        - ""
+        - "Le chlore demande de la saumure ou du sel : JEI vous montre le détail de chaque recette, et c'est ici que l'on perd le plus de temps. &e16 éclats de fer&r."
+      en:
+        - "The &echemical injection chamber&r makes an ore drink an acid: one ore gives four &eshards&r. The acid is hydrogen chloride, made with a &echemical infuser&r: hydrogen on one side, chlorine on the other."
+        - ""
+        - "Chlorine needs brine or salt: JEI shows you the detail of each recipe, and this is where the most time is lost. &e16 iron shards&r."
+    tasks:
+      - {type: item, item: mekanism:chemical_infuser}
+      - {type: item, item: mekanism:chemical_injection_chamber}
+      - {type: item, item: mekanism:shard_iron, count: 16}
+    rewards:
+      - {type: xp_levels, amount: 5}
+
+  - id: x5
+    dependencies: [x4]
+    title: {fr: "Quintupler : la cristallisation", en: "Quintupling: crystallization"}
+    subtitle: {fr: "Chaîne Mekanism, palier 5", en: "Mekanism chain, tier 5"}
+    icon: mekanism:chemical_crystallizer
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: 3
+    description:
+      fr:
+        - "Le dernier étage met en jeu trois machines. La &echambre de dissolution&r dissout le minerai dans de l'acide sulfurique. Le &elaveur chimique&r nettoie la boue obtenue. Le &ecristalliseur&r en fait des &ecristaux&r, un minerai en donnant cinq."
+        - ""
+        - "L'acide sulfurique vient du soufre et de l'oxygène. C'est la chaîne la plus longue du pack : c'est aussi la plus rentable. &e16 cristaux de fer&r pour la prouver."
+      en:
+        - "The last stage involves three machines. The &echemical dissolution chamber&r dissolves ore in sulfuric acid. The &echemical washer&r cleans the resulting slurry. The &ecrystallizer&r turns it into &ecrystals&r, one ore giving five."
+        - ""
+        - "Sulfuric acid comes from sulfur and oxygen. It is the longest chain of the pack: it is also the most profitable. &e16 iron crystals&r to prove it."
+    tasks:
+      - {type: item, item: mekanism:chemical_dissolution_chamber}
+      - {type: item, item: mekanism:chemical_washer}
+      - {type: item, item: mekanism:chemical_crystallizer}
+      - {type: item, item: mekanism:crystal_iron, count: 16}
+    rewards:
+      - {type: item, item: mekanism:advanced_tier_installer, count: 2}
+      - {type: xp_levels, amount: 8}
+
+  - id: digital_miner
+    dependencies: [convoyage, x3]
+    title: {fr: "Le mineur numérique", en: "The digital miner"}
+    subtitle: {fr: "Tutoriel : mine automatique", en: "Tutorial: automatic mine"}
+    icon: mekanism:digital_miner
+    x: 12
+    y: 0
+    description:
+      fr:
+        - "Le &emineur numérique&r creuse tout seul une zone choisie et ne rapporte que les minerais que vous avez listés. Pas de galerie à tracer, pas de lave à craindre, et la chaîne de traitement au-dessus, branchée à sa sortie."
+        - ""
+        - "Posez-le, ouvrez-le, cochez les minerais voulus dans la liste, réglez le rayon. Alimentez-le en énergie et en place pour les objets : il fait le reste. Si la roche d'Ysora est profonde, c'est son terrain."
+      en:
+        - "The &edigital miner&r digs a chosen area by itself and brings back only the ores you listed. No tunnels to trace, no lava to fear, and the processing chain above, plugged into its output."
+        - ""
+        - "Place it, open it, tick the wanted ores in the list, set the radius. Feed it energy and room for items: it does the rest. If Ysora's rock is deep, this is its ground."
+    tasks:
+      - {type: item, item: mekanism:digital_miner}
+    rewards:
+      - {type: item, item: mekanism:upgrade_speed}
+      - {type: xp_levels, amount: 6}
+
+  - id: alliages_meka
+    dependencies: [x2_meka]
+    title: {fr: "Alliages infusés", en: "Infused alloys"}
+    subtitle: {fr: "Tutoriel : trois paliers d'alliage", en: "Tutorial: three alloy tiers"}
+    icon: mekanism:alloy_reinforced
+    x: 8
+    y: 6
+    description:
+      fr:
+        - "Les alliages de Mekanism sont des lingots que l'on imprègne d'une infusion. &eFer et redstone&r donnent l'alliage infusé. &eInfusé et diamant&r donnent l'alliage renforcé. &eRenforcé et obsidienne raffinée&r donnent l'alliage atomique."
+        - ""
+        - "Ils sont la base des machines de chaque niveau supérieur. Seize infusés et huit renforcés : le tout passe par l'infuseur métallurgique, avec de la poussière en réserve à chaque palier."
+      en:
+        - "Mekanism's alloys are ingots impregnated with an infusion. &eIron and redstone&r give the infused alloy. &eInfused and diamond&r give the reinforced alloy. &eReinforced and refined obsidian&r give the atomic alloy."
+        - ""
+        - "They are the base of machines at every higher tier. Sixteen infused and eight reinforced: all of it goes through the metallurgic infuser, with dust in reserve at each step."
+    tasks:
+      - {type: item, item: mekanism:alloy_infused, count: 16}
+      - {type: item, item: mekanism:alloy_reinforced, count: 8}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+
+  - id: acier_meka
+    dependencies: [alliages_meka]
+    title: {fr: "Boîtiers d'acier", en: "Steel casings"}
+    subtitle: {fr: "Usine : acier", en: "Factory: steel"}
+    icon: mekanism:steel_casing
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "Le &eboîtier d'acier&r est la coque de toute grande machine de Mekanism : fission, évaporation, induction, SPS. Il demande de l'acier, du verre et un peu de métal."
+        - ""
+        - "&e24 boîtiers&r. Ce n'est pas qu'un caprice de quantité : un seul multibloc moyen en consomme déjà plusieurs dizaines."
+      en:
+        - "The &esteel casing&r is the shell of every great Mekanism machine: fission, evaporation, induction, SPS. It asks for steel, glass and a little metal."
+        - ""
+        - "&e24 casings&r. It is not just a whim of quantity: a single medium multiblock already consumes several dozen."
+    tasks:
+      - {type: item, item: mekanism:steel_casing, count: 24}
+    rewards:
+      - {type: item, item: mekanism:steel_casing, count: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: etain_usine
+    dependencies: [usines, lingots_x2]
+    title: {fr: "Étain et bronze", en: "Tin and bronze"}
+    subtitle: {fr: "Usine : étain", en: "Factory: tin"}
+    icon: mekanism:ingot_tin
+    x: 16
+    y: -3
+    description:
+      fr:
+        - "L'étain finit en bronze, en revêtements et en conserves pour vos rations. Il sort de l'étain brut du fond, et du tamis quand la chance est de la partie."
+        - ""
+        - "&e256 lingots d'étain&r, avec un étage de plus que le cuivre. Un fourneau d'usine remplace ici trois fourneaux simples : le pari de ce chapitre."
+      en:
+        - "Tin ends up in bronze, coatings, and cans for your rations. It comes from the deep raw tin, and from the sieve when luck plays along."
+        - ""
+        - "&e256 tin ingots&r, with one more stage than copper. A factory smelter replaces three simple ones here: the bet of this chapter."
+    tasks:
+      - {type: item, item: "#c:ingots/tin", count: 256}
+    rewards:
+      - {type: item, item: mekanism:ingot_bronze, count: 8}
+      - {type: xp_levels, amount: 4}
+
+  - id: zinc_usine
+    dependencies: [usines]
+    title: {fr: "Zinc pour le laiton", en: "Zinc for brass"}
+    subtitle: {fr: "Usine : zinc", en: "Factory: zinc"}
+    icon: create:zinc_ingot
+    x: 16
+    y: 0
+    description:
+      fr:
+        - "Le zinc va avec le cuivre, dans le laiton. Create en consomme énormément : carters, entonnoirs, tunnels, rails, tout est en laiton ou en veut."
+        - ""
+        - "&e256 lingots de zinc&r. Une fois la ligne de cuivre construite, copiez-la : la même chaîne, un autre minerai."
+      en:
+        - "Zinc goes with copper, in brass. Create consumes a huge amount: casings, funnels, tunnels, rails, everything is brass or wants it."
+        - ""
+        - "&e256 zinc ingots&r. Once the copper line is built, copy it: the same chain, another ore."
+    tasks:
+      - {type: item, item: "#c:ingots/zinc", count: 256}
+    rewards:
+      - {type: item, item: create:zinc_ingot, count: 16}
+      - {type: xp_levels, amount: 4}
+
+  - id: osmium_usine
+    dependencies: [x5, usines]
+    title: {fr: "Mille lingots d'osmium", en: "A thousand osmium ingots"}
+    subtitle: {fr: "Usine : osmium", en: "Factory: osmium"}
+    icon: mekanism:ingot_osmium
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 3
+    description:
+      fr:
+        - "L'osmium est le métal de Mekanism : câbles, tubes, circuits, boîtiers, usines, cubes d'énergie. Il y en a partout, et pour de bon."
+        - ""
+        - "&e1 000 lingots d'osmium&r. Un chiffre qui exclut la corvée : il faut du minerai profond au mineur numérique, la chaîne x5 de bout en bout, des fourneaux d'usine. C'est la preuve que votre chaîne est vraiment automatisée."
+        - ""
+        - "La récompense est à la mesure du travail."
+      en:
+        - "Osmium is Mekanism's metal: cables, tubes, circuits, casings, factories, energy cubes. It is everywhere, and for real."
+        - ""
+        - "&e1,000 osmium ingots&r. A number that rules out chores: it takes deep ore from the digital miner, the x5 chain from end to end, factory smelters. It is proof that your chain is truly automated."
+        - ""
+        - "The reward matches the work."
+    tasks:
+      - {type: item, item: "#c:ingots/osmium", count: 1000}
+    rewards:
+      - {type: item, item: mekanism:advanced_tier_installer, count: 4}
+      - {type: item, item: mekanism:alloy_infused, count: 16}
+      - {type: xp_levels, amount: 12}
+
+  - id: plomb_etain
+    dependencies: [x4]
+    title: {fr: "Plomb en lingots", en: "Lead ingots"}
+    subtitle: {fr: "Usine : plomb", en: "Factory: lead"}
+    icon: mekanism:ingot_lead
+    x: 16
+    y: 6
+    description:
+      fr:
+        - "Le plomb arrête les rayonnements : blindages, cuves, combinaisons. Il sert aussi aux accumulateurs d'Immersive Engineering, et à de bien plus gros projets plus tard."
+        - ""
+        - "&e256 lingots de plomb&r. Si votre chaîne x4 tient, ce n'est qu'une question de minerai et de patience."
+      en:
+        - "Lead stops radiation: shielding, tanks, suits. It also serves Immersive Engineering's capacitors, and much bigger projects later."
+        - ""
+        - "&e256 lead ingots&r. If your x4 chain holds, it is only a matter of ore and patience."
+    tasks:
+      - {type: item, item: "#c:ingots/lead", count: 256}
+    rewards:
+      - {type: item, item: mekanism:ingot_lead, count: 16}
+      - {type: xp_levels, amount: 4}
+
+  - id: nickel_alu
+    dependencies: [x4]
+    title: {fr: "Nickel et aluminium", en: "Nickel and aluminum"}
+    subtitle: {fr: "Usine : nickel et aluminium", en: "Factory: nickel and aluminum"}
+    icon: immersiveengineering:ingot_nickel
+    x: 18
+    y: 6
+    description:
+      fr:
+        - "Le nickel finit en constantan, en tubes électroniques et en blindages. L'aluminium sert aux câbles, aux plaques légères et à toute la tôlerie d'Immersive Engineering. Les deux sont plus rares que le cuivre."
+        - ""
+        - "&e128 lingots de nickel&r et &e128 d'aluminium&r. Comptez un tamis à maille de fer dédié : rien n'oblige le fer, le cuivre et le nickel à partager les mêmes mains."
+      en:
+        - "Nickel ends up in constantan, electron tubes and shielding. Aluminum serves for cables, light plates and all of Immersive Engineering's sheet metal. Both are rarer than copper."
+        - ""
+        - "&e128 nickel ingots&r and &e128 aluminum&r. Count on a dedicated iron mesh sieve: nothing forces iron, copper and nickel to share the same hands."
+    tasks:
+      - {type: item, item: "#c:ingots/nickel", count: 128}
+      - {type: item, item: "#c:ingots/aluminum", count: 128}
+    rewards:
+      - {type: item, item: immersiveengineering:ingot_nickel, count: 16}
+      - {type: xp_levels, amount: 5}
+
+  - id: argent_or
+    dependencies: [x5]
+    title: {fr: "Argent et or", en: "Silver and gold"}
+    subtitle: {fr: "Usine : métaux précieux", en: "Factory: precious metals"}
+    icon: minecraft:gold_ingot
+    x: 18
+    y: 9
+    description:
+      fr:
+        - "L'argent et l'or sont rares sur Ysora. La chaîne x5 existe pour cela : chaque grain y compte, et chaque minerai qui passe par elle en rend cinq."
+        - ""
+        - "&e64 lingots d'argent&r et &e128 lingots d'or&r. L'électrum, les circuits fins et bien des composants plus loin les réclament ensemble."
+      en:
+        - "Silver and gold are rare on Ysora. The x5 chain exists for this: every grain counts there, and every ore passing through it yields five."
+        - ""
+        - "&e64 silver ingots&r and &e128 gold ingots&r. Electrum, fine circuits and many components further on ask for them together."
+    tasks:
+      - {type: item, item: "#c:ingots/silver", count: 64}
+      - {type: item, item: minecraft:gold_ingot, count: 128}
+    rewards:
+      - {type: item, item: immersiveengineering:ingot_electrum, count: 8}
+      - {type: xp_levels, amount: 6}
+
+  - id: uranium_usine
+    dependencies: [osmium_usine]
+    title: {fr: "L'uranium, avec prudence", en: "Uranium, carefully"}
+    subtitle: {fr: "Usine : uranium", en: "Factory: uranium"}
+    icon: mekanism:ingot_uranium
+    x: 20
+    y: 3
+    description:
+      fr:
+        - "L'uranium nourrit les réacteurs. Il est radioactif : portez des protections, entreposez-le dans du plomb, éloignez-le de votre lit. Ce n'est pas une blague : les Architectes en ont fait l'expérience."
+        - ""
+        - "&e64 lingots d'uranium&r. Cela suffit pour la branche Énergie. Une chaîne x5 dédiée, bien blindée, à l'écart du reste."
+      en:
+        - "Uranium feeds reactors. It is radioactive: wear protection, store it in lead, keep it away from your bed. This is not a joke: the Architects learned it the hard way."
+        - ""
+        - "&e64 uranium ingots&r. That is enough for the Energy branch. A dedicated x5 chain, well shielded, away from the rest."
+    tasks:
+      - {type: item, item: "#c:ingots/uranium", count: 64}
+    rewards:
+      - {type: item, item: mekanism:ingot_lead, count: 16}
+      - {type: xp_levels, amount: 8}

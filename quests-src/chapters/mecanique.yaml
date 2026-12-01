@@ -1,0 +1,651 @@
+id: mecanique
+group: technologie
+icon: create:large_cogwheel
+order: 0
+title: {fr: "Mécanique", en: "Mechanics"}
+subtitle: {fr: "Create : la force qui tourne", en: "Create: the force that turns"}
+quests:
+  - id: intro
+    dependencies: [atmosphere:andesite]
+    title: {fr: "La force qui tourne", en: "The force that turns"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: create:large_cogwheel
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Vous avez fait tourner un premier moulin pour le Cœur. Ce chapitre va plus loin : &eCreate&r est la colonne vertébrale mécanique de votre base, celle qui broie, lave, transporte et assemble sans que vous leviez le petit doigt."
+        - ""
+        - "Les Architectes n'avaient pas de moteur, seulement de la rotation et de la patience. Je les comprends mieux à chaque engrenage."
+        - ""
+        - "Ici : mesurer la force, la commander, traiter le minerai à la chaîne, ranger, puis le &etrain&r, qui relie vos mines à votre base. Les quêtes d'usine demandent des quantités qu'aucune main ne tiendrait longtemps : c'est voulu."
+      en:
+        - "You made a first windmill turn for the Core. This chapter goes further: &eCreate&r is the mechanical backbone of your base, the thing that crushes, washes, carries and assembles without you lifting a finger."
+        - ""
+        - "The Architects had no engines, only rotation and patience. I understand them better with every cogwheel."
+        - ""
+        - "Here: measuring force, commanding it, processing ore on a line, storing, then the &etrain&r, which links your mines to your base. Factory quests ask for quantities no hand could keep up with for long: that is intentional."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: create:andesite_alloy, count: 8}
+
+  - id: manivelle
+    dependencies: [intro]
+    title: {fr: "La manivelle", en: "The hand crank"}
+    subtitle: {fr: "Tutoriel : rotation", en: "Tutorial: rotation"}
+    icon: create:hand_crank
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "Avant le vent, il y a le bras. Posez une &emanivelle&r contre un arbre ou un engrenage, puis &emaintenez le clic droit&r : elle tourne tant que vous appuyez, et fait tourner tout ce qui y est relié."
+        - ""
+        - "C'est le meilleur outil de test. Vous voyez immédiatement si vos engrenages se touchent bien, dans le bon sens, sans attendre qu'un moulin décide de se lever."
+      en:
+        - "Before wind, there is the arm. Place a &ehand crank&r against a shaft or cogwheel, then &ehold right click&r: it turns as long as you press, and turns everything connected to it."
+        - ""
+        - "It is the best testing tool. You see at once whether your cogwheels mesh properly, in the right direction, without waiting for a windmill to wake up."
+    tasks:
+      - {type: item, item: create:hand_crank}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: mesure
+    dependencies: [manivelle]
+    title: {fr: "Vitesse et contrainte", en: "Speed and stress"}
+    subtitle: {fr: "Tutoriel : mesures", en: "Tutorial: measures"}
+    icon: create:stressometer
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Deux nombres gouvernent tout : la &evitesse&r (en tours par minute) et la &econtrainte&r (en unités de contrainte, su). Une source en fournit, chaque machine en consomme. Si la demande dépasse l'offre, tout s'arrête net."
+        - ""
+        - "Le &ecompteur de vitesse&r et l'&eindicateur de contrainte&r se collent à un arbre et affichent ces valeurs. Les &elunettes&r, portées, vous les font lire directement sur chaque machine. Mettez-les : vous ne regretterez rien."
+      en:
+        - "Two numbers rule everything: &espeed&r (in revolutions per minute) and &estress&r (in stress units, su). A source supplies some, every machine consumes some. If demand exceeds supply, everything stops dead."
+        - ""
+        - "The &espeedometer&r and &estressometer&r attach to a shaft and display these values. The &egoggles&r, worn, let you read them directly on every machine. Put them on: you will not regret it."
+    tasks:
+      - {type: item, item: create:goggles}
+      - {type: item, item: create:speedometer}
+      - {type: item, item: create:stressometer}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: roue_eau
+    dependencies: [mesure]
+    title: {fr: "La roue à eau", en: "The water wheel"}
+    subtitle: {fr: "L'une ou l'autre", en: "One or the other"}
+    icon: create:water_wheel
+    x: 6
+    y: -2
+    description:
+      fr:
+        - "Maintenant que la pluie tombe, l'eau est une force. Une &eroue à eau&r tourne si de l'eau coule contre ses pales : un seul bloc de courant suffit, et la rotation est constante, jour et nuit."
+        - ""
+        - "Le vent d'un côté, l'eau de l'autre, ou la vapeur plus loin. &eL'une ou l'autre&r : vous n'avez pas besoin des deux pour continuer. Deux roues, pour sentir la différence avec le moulin."
+      en:
+        - "Now that rain falls, water is a force. A &ewater wheel&r turns if water flows against its blades: a single flowing block is enough, and the rotation is steady, day and night."
+        - ""
+        - "Wind on one side, water on the other, or steam further on. &eOne or the other&r: you do not need both to continue. Two wheels, to feel the difference with the windmill."
+    tasks:
+      - {type: item, item: create:water_wheel, count: 2}
+    rewards:
+      - {type: item, item: create:cogwheel, count: 8}
+
+  - id: vapeur
+    dependencies: [mesure]
+    title: {fr: "Le moteur à vapeur", en: "The steam engine"}
+    subtitle: {fr: "L'une ou l'autre", en: "One or the other"}
+    icon: create:steam_engine
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "Pour de la force sans eau courante, une &echaudière&r : des &ecuves&r pleines d'eau, chauffées par un brûleur à blaze en dessous. Le &emoteur à vapeur&r se colle contre la cuve et sort la rotation par un arbre."
+        - ""
+        - "C'est plus lourd à monter, mais c'est la source la plus puissante de Create, et elle ne dépend d'aucun lieu. Un moteur et sa cuve pour commencer : vérifiez la pression avec les lunettes."
+      en:
+        - "For force without flowing water, a &eboiler&r: &etanks&r full of water, heated by a blaze burner underneath. The &esteam engine&r sits against the tank and sends rotation out through a shaft."
+        - ""
+        - "It is heavier to set up, but it is Create's most powerful source, and it depends on no particular place. One engine and its tank to start: check the pressure with the goggles."
+    tasks:
+      - {type: item, item: create:steam_engine}
+      - {type: item, item: create:fluid_tank, count: 2}
+    rewards:
+      - {type: item, item: create:brass_ingot, count: 8}
+
+  - id: commandes
+    dependencies: [roue_eau, vapeur]
+    dependency_requirement: one
+    title: {fr: "Garder la main", en: "Staying in control"}
+    subtitle: {fr: "Tutoriel : embrayage et boîte", en: "Tutorial: clutch and gearbox"}
+    icon: create:clutch
+    x: 8
+    y: 0
+    description:
+      fr:
+        - "Une source de force qu'on ne peut pas couper est un danger. L'&eembrayage&r coupe la rotation quand il reçoit un signal de redstone. Le &eboîtier de renvoi&r change le sens, et la &eboîte de vitesses&r la dirige ailleurs."
+        - ""
+        - "Le &erenvoi séquencé&r, lui, tourne d'un angle précis, programmé à l'avance : il commande les portes, les ponts et les bras. Un levier et un embrayage sur le circuit d'une machine bruyante, et la maison dort tranquille."
+      en:
+        - "A force source you cannot cut is a hazard. The &eclutch&r cuts rotation when it receives a redstone signal. The &egearshift&r reverses direction, and the &egearbox&r sends it elsewhere."
+        - ""
+        - "The &esequenced gearshift&r turns by a precise, pre-programmed angle: it drives doors, bridges and arms. A lever and a clutch on the circuit of a noisy machine, and the house sleeps quietly."
+    tasks:
+      - {type: item, item: create:clutch}
+      - {type: item, item: create:gearshift}
+      - {type: item, item: create:sequenced_gearshift}
+    rewards:
+      - {type: item, item: create:shaft, count: 16}
+
+  - id: ventilateur
+    dependencies: [commandes]
+    title: {fr: "Le ventilateur", en: "The encased fan"}
+    subtitle: {fr: "Tutoriel : traitements par l'air", en: "Tutorial: air processing"}
+    icon: create:encased_fan
+    x: 10
+    y: -3
+    description:
+      fr:
+        - "Le &eventilateur&r pousse un courant d'air devant lui, et ce courant traite ce qui le traverse. À travers de l'&eeau&r, il lave. À travers du &efeu&r ou de la &elave&r, il fond. À travers du &efeu d'âme&r, il hante."
+        - ""
+        - "Placez-le face à un tapis ou une plateforme où reposent vos objets, avec le bloc de traitement entre les deux. Un seul ventilateur en lave-linge, un autre devant un feu de camp, et la fonderie est faite."
+      en:
+        - "The &eencased fan&r pushes a current of air in front of it, and that current processes whatever passes through. Through &ewater&r, it washes. Through &efire&r or &elava&r, it smelts. Through &esoul fire&r, it haunts."
+        - ""
+        - "Place it facing a belt or a platform where your items rest, with the processing block between the two. One fan as a washing line, another in front of a campfire, and the smelter is done."
+    tasks:
+      - {type: item, item: create:encased_fan}
+    rewards:
+      - {type: item, item: create:propeller, count: 2}
+
+  - id: lavage
+    dependencies: [ventilateur]
+    title: {fr: "Lavage en continu", en: "Continuous washing"}
+    subtitle: {fr: "Usine : pépites", en: "Factory: nuggets"}
+    icon: minecraft:iron_nugget
+    x: 12
+    y: -3
+    description:
+      fr:
+        - "Le minerai broyé, lavé par un courant d'air chargé d'eau, donne des &epépites&r. Faites défiler le minerai sur un tapis qui traverse un rideau d'eau, ventilateur derrière."
+        - ""
+        - "&e64 pépites de fer&r. Une pépite ne vaut presque rien : c'est la &equantité&r qui compte, et la quantité demande un tapis plutôt qu'une main. Un second ventilateur au-dessus d'un feu, et les pépites deviennent lingots toutes seules."
+      en:
+        - "Crushed ore, washed by an air current laden with water, gives &enuggets&r. Run the ore along a belt through a curtain of water, fan behind it."
+        - ""
+        - "&e64 iron nuggets&r. A nugget is worth almost nothing: it is &equantity&r that matters, and quantity demands a belt rather than a hand. A second fan over a fire, and the nuggets turn into ingots on their own."
+    tasks:
+      - {type: item, item: minecraft:iron_nugget, count: 64}
+    rewards:
+      - {type: item, item: create:andesite_alloy, count: 16}
+      - {type: xp, amount: 40}
+
+  - id: broyage_usine
+    dependencies: [lavage, atmosphere:broyeur]
+    title: {fr: "Ligne de broyage", en: "Crushing line"}
+    subtitle: {fr: "Usine : minerais broyés", en: "Factory: crushed ores"}
+    icon: create:crushing_wheel
+    x: 14
+    y: -3
+    description:
+      fr:
+        - "Un couple de &eroues de broyage&r avale un morceau de minerai toutes les secondes ou presque, mais il faut le lui donner. Un tamis mécanique d'un côté, un tapis ou une goulotte, les roues, un autre tapis, un coffre à la sortie."
+        - ""
+        - "Livrez &e128 minerais de fer broyés&r, &e128 de cuivre&r et &e64 de zinc&r. C'est de quoi alimenter les fours des paliers à venir : l'acier, les alliages et le laiton réclament ces quantités par dizaines."
+      en:
+        - "A pair of &ecrushing wheels&r swallows an ore chunk every second or so, but someone has to feed it. A mechanical sieve on one side, a belt or chute, the wheels, another belt, a chest at the exit."
+        - ""
+        - "Deliver &e128 crushed iron ore&r, &e128 crushed copper&r and &e64 zinc&r. That is enough to feed the furnaces of the coming stages: steel, alloys and brass all ask for these amounts in the dozens."
+    tasks:
+      - {type: item, item: create:crushed_raw_iron, count: 128}
+      - {type: item, item: create:crushed_raw_copper, count: 128}
+      - {type: item, item: create:crushed_raw_zinc, count: 64}
+    rewards:
+      - {type: item, item: create:precision_mechanism, count: 2}
+      - {type: xp_levels, amount: 4}
+
+  - id: laiton_usine
+    dependencies: [broyage_usine, atmosphere:laiton]
+    title: {fr: "Fonderie de laiton", en: "Brass foundry"}
+    subtitle: {fr: "Usine : laiton", en: "Factory: brass"}
+    icon: create:brass_ingot
+    x: 16
+    y: -3
+    description:
+      fr:
+        - "Le laiton est le métal de Create : carters, entonnoirs, tunnels, chariots, tout y passe. Un &ebac de mélange&r chauffé par un &ebrûleur&r, du cuivre et du zinc en proportion, un tapis pour sortir les lingots."
+        - ""
+        - "&e256 lingots de laiton&r. Une vault, un train, un coffre de logistique : chaque carter en veut plusieurs, et c'est pour eux que le bassin doit tourner seul. Alimentez-le par des goulottes pour ne plus y penser."
+      en:
+        - "Brass is Create's metal: casings, funnels, tunnels, carriages, all of them. A &emixing basin&r heated by a &eburner&r, copper and zinc in proportion, a belt to carry the ingots out."
+        - ""
+        - "&e256 brass ingots&r. A vault, a train, a logistics chest: each casing wants several, and that is why the basin must run by itself. Feed it by chutes so you never have to think about it."
+    tasks:
+      - {type: item, item: create:brass_ingot, count: 256}
+    rewards:
+      - {type: item, item: create:brass_casing, count: 8}
+      - {type: xp_levels, amount: 5}
+
+  - id: goulottes
+    dependencies: [commandes]
+    title: {fr: "Goulottes et entonnoirs", en: "Chutes and funnels"}
+    subtitle: {fr: "Tutoriel : transport d'objets", en: "Tutorial: item transport"}
+    icon: create:chute
+    x: 10
+    y: 0
+    description:
+      fr:
+        - "Une &egoulotte&r fait tomber les objets d'un bloc dans le suivant. Un &eentonnoir&r, posé contre un coffre ou une machine, aspire ou dépose. L'entonnoir d'&eandésite&r prend le premier objet venu, celui de &elaiton&r se règle sur un filtre."
+        - ""
+        - "Le &etunnel&r, posé sur un tapis, répartit les objets entre ses sorties. Un tunnel de laiton avec un filtre devient un trieur très honnête. Avec ces quatre pièces, vous ne portez plus rien à la main."
+      en:
+        - "A &echute&r drops items from one block into the next. A &efunnel&r, placed against a chest or a machine, pulls or deposits. The &eandesite&r funnel takes the first item that comes, the &ebrass&r one follows a filter."
+        - ""
+        - "A &etunnel&r, placed on a belt, splits items between its outputs. A brass tunnel with a filter becomes a very honest sorter. With these four pieces, you no longer carry anything by hand."
+    tasks:
+      - {type: item, item: create:chute, count: 4}
+      - {type: item, item: create:andesite_funnel, count: 2}
+      - {type: item, item: create:brass_funnel, count: 2}
+      - {type: item, item: create:brass_tunnel}
+    rewards:
+      - {type: item, item: create:andesite_funnel, count: 4}
+
+  - id: entrepot
+    dependencies: [goulottes, laiton_usine]
+    title: {fr: "L'entrepôt", en: "The warehouse"}
+    subtitle: {fr: "Tutoriel : logistique", en: "Tutorial: logistics"}
+    icon: create:item_vault
+    x: 16
+    y: 0
+    description:
+      fr:
+        - "La &evault&r est un grand entrepôt en blocs : accolez-en plusieurs, elles forment un seul inventaire. L'&eemballeur&r met les objets en colis, le &elien de stock&r et le &etéléscripteur de stock&r commandent ce dont un réseau a besoin."
+        - ""
+        - "Un lien de stock posé contre un entrepôt le rend interrogeable à distance : le téléscripteur affiche tout ce qu'il contient et envoie la commande là où vous voulez. C'est de la logistique, pas du rangement."
+      en:
+        - "The &evault&r is a large warehouse in blocks: put several side by side and they form a single inventory. The &epackager&r wraps items into parcels, the &estock link&r and the &estock ticker&r order what a network needs."
+        - ""
+        - "A stock link placed against a warehouse makes it queryable from afar: the ticker shows everything it holds and sends the order wherever you like. This is logistics, not tidying."
+    tasks:
+      - {type: item, item: create:item_vault, count: 4}
+      - {type: item, item: create:packager}
+      - {type: item, item: create:stock_link}
+      - {type: item, item: create:stock_ticker}
+    rewards:
+      - {type: item, item: create:brass_funnel, count: 4}
+      - {type: xp_levels, amount: 3}
+
+  - id: crafter
+    dependencies: [commandes]
+    title: {fr: "Les établis mécaniques", en: "Mechanical crafters"}
+    subtitle: {fr: "Tutoriel : fabrication à la chaîne", en: "Tutorial: crafting on a line"}
+    icon: create:mechanical_crafter
+    x: 10
+    y: 3
+    description:
+      fr:
+        - "Un &eétabli mécanique&r tient un seul emplacement. Collez-en neuf en carré, orientés vers un même point, et ils forment un grand établi qui fabrique une recette à la chaîne."
+        - ""
+        - "Le geste exact : posez-les, &eclic droit avec la clé&r pour les tourner vers la sortie, déposez un objet dans chacun, et envoyez une rotation. Chaque case se vide d'un coup, le résultat tombe de la dernière."
+      en:
+        - "A &emechanical crafter&r holds a single slot. Put nine in a square, all facing the same point, and they form a large workbench that crafts a recipe on a line."
+        - ""
+        - "The exact motion: place them, &eright click with the wrench&r to turn them toward the output, drop an item into each, and send rotation. Every slot empties at once, the result falls out of the last one."
+    tasks:
+      - {type: item, item: create:mechanical_crafter, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: precision
+    dependencies: [crafter, atmosphere:toles]
+    title: {fr: "Mécanismes de précision", en: "Precision mechanisms"}
+    subtitle: {fr: "Usine : assemblage séquentiel", en: "Factory: sequenced assembly"}
+    icon: create:precision_mechanism
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 3
+    description:
+      fr:
+        - "Vous avez déjà assemblé un mécanisme atmosphérique. Le &emécanisme de précision&r pousse l'idée beaucoup plus loin : une &etôle d'or&r reçoit, à tour de rôle, engrenages, pépites et pressage, plusieurs fois de suite."
+        - ""
+        - "Il sert de base à presque tout ce qui est fin chez Create : bras, régulateurs, trains. &e8 mécanismes&r, assemblés à la chaîne : un tapis circulaire, des déployeurs chargés, une presse. Faites-le à la main une fois pour comprendre, jamais deux."
+      en:
+        - "You have already assembled an atmospheric mechanism. The &eprecision mechanism&r pushes the idea much further: a &egold sheet&r takes, in turn, cogwheels, nuggets and pressing, several times over."
+        - ""
+        - "It is the base of almost everything delicate in Create: arms, controllers, trains. &e8 mechanisms&r, assembled on a line: a circular belt, loaded deployers, a press. Do it by hand once to understand, never twice."
+    tasks:
+      - {type: item, item: create:precision_mechanism, count: 8}
+    rewards:
+      - {type: item, item: create:precision_mechanism, count: 2}
+      - {type: item, item: create:golden_sheet, count: 8}
+      - {type: xp_levels, amount: 5}
+
+  - id: bras
+    dependencies: [precision]
+    title: {fr: "Le bras mécanique", en: "The mechanical arm"}
+    subtitle: {fr: "Tutoriel : robot", en: "Tutorial: robot"}
+    icon: create:mechanical_arm
+    x: 14
+    y: 3
+    description:
+      fr:
+        - "Le &ebras mécanique&r prend un objet à un endroit et le pose à un autre : machine, coffre, tapis, bassin, brûleur. Il remplace dix tapis et vingt entonnoirs."
+        - ""
+        - "Le geste exact : tenez le bras dans la main, &eclic droit&r sur un bloc pour en faire une &eentrée&r, puis sur un autre pour une &esortie&r, avec les boutons pour régler l'ordre. Posez-le, faites-le tourner, il travaille seul."
+      en:
+        - "The &emechanical arm&r takes an item from one place and puts it in another: machine, chest, belt, basin, burner. It replaces ten belts and twenty funnels."
+        - ""
+        - "The exact motion: hold the arm in hand, &eright click&r on a block to make it an &einput&r, then on another for an &eoutput&r, using the buttons to set the order. Place it, give it rotation, it works alone."
+    tasks:
+      - {type: item, item: create:mechanical_arm}
+    rewards:
+      - {type: item, item: create:mechanical_arm}
+
+  - id: outils
+    dependencies: [commandes]
+    title: {fr: "Foreuse et scie", en: "Drill and saw"}
+    subtitle: {fr: "Tutoriel : machines qui travaillent", en: "Tutorial: working machines"}
+    icon: create:mechanical_drill
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "La &eforeuse mécanique&r casse les blocs devant elle, sans fatigue ni pause. La &escie mécanique&r tranche le bois en planches et débite les troncs. Les deux se fixent à un arbre qui tourne."
+        - ""
+        - "Posez la foreuse face à un mur de pierre : elle creuse, les blocs tombent, une goulotte les emporte. Une base solide, c'est une mine qui n'a pas de mineur."
+      en:
+        - "The &emechanical drill&r breaks blocks in front of it, without tiring or pausing. The &emechanical saw&r cuts wood into planks and fells logs. Both attach to a turning shaft."
+        - ""
+        - "Place the drill facing a stone wall: it digs, blocks fall, a chute carries them away. A solid base is a mine without a miner."
+    tasks:
+      - {type: item, item: create:mechanical_drill}
+      - {type: item, item: create:mechanical_saw}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: recolte
+    dependencies: [outils]
+    title: {fr: "Récolteuse et charrue", en: "Harvester and plough"}
+    subtitle: {fr: "Tutoriel : champs sans fermier", en: "Tutorial: fields without a farmer"}
+    icon: create:mechanical_harvester
+    x: 12
+    y: 6
+    description:
+      fr:
+        - "La &erécolteuse&r fauche les cultures mûres et laisse les jeunes pousses. La &echarrue&r, elle, laboure la terre et écrase les plantes qu'elle croise : posée sur un tapis ou un piston, elle prépare un champ."
+        - ""
+        - "Un tapis, des récolteuses sur son flanc, un coffre au bout. Le champ pousse, les machines passent, vous mangez. Le détail du champ lui-même, vous le trouverez dans la branche &eAgriculture&r."
+      en:
+        - "The &eharvester&r reaps ripe crops and leaves young shoots. The &eplough&r tills soil and crushes the plants it meets: mounted on a belt or a piston, it prepares a field."
+        - ""
+        - "A belt, harvesters on its flank, a chest at the end. The field grows, the machines pass, you eat. The details of the field itself are in the &eAgriculture&r branch."
+    tasks:
+      - {type: item, item: create:mechanical_harvester}
+      - {type: item, item: create:mechanical_plough}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 2}
+
+  - id: chantier
+    dependencies: [recolte]
+    title: {fr: "Le chantier mobile", en: "The mobile site"}
+    subtitle: {fr: "Tutoriel : ensembles mobiles", en: "Tutorial: contraptions"}
+    icon: create:mechanical_bearing
+    x: 14
+    y: 6
+    description:
+      fr:
+        - "Un &eroulement mécanique&r fait tourner tout ce qu'on y colle. Un &episton mécanique&r pousse une structure, et une &ecolle&r tient ensemble les blocs voisins. Avec ces trois, vous bâtissez des machines qui bougent."
+        - ""
+        - "Le geste exact : posez le roulement, collez dessus un cadre de blocs avec la &ecolle&r, &eclic droit&r sur le roulement pour l'assembler. Une foreuse fixée sur un piston, et une mine avance toute seule."
+      en:
+        - "A &emechanical bearing&r turns everything attached to it. A &emechanical piston&r pushes a structure, and &esuper glue&r holds neighboring blocks together. With these three, you build machines that move."
+        - ""
+        - "The exact motion: place the bearing, glue a frame of blocks on it, &eright click&r the bearing to assemble. A drill fixed on a piston, and a mine advances by itself."
+    tasks:
+      - {type: item, item: create:mechanical_bearing}
+      - {type: item, item: create:mechanical_piston}
+      - {type: item, item: create:super_glue}
+    rewards:
+      - {type: item, item: create:super_glue}
+      - {type: xp_levels, amount: 3}
+
+  - id: courant_ca
+    dependencies: [commandes, hydrosphere:courant]
+    title: {fr: "Courant par câble", en: "Power by cable"}
+    subtitle: {fr: "L'une ou l'autre", en: "One or the other"}
+    icon: createaddition:connector
+    x: 10
+    y: -6
+    description:
+      fr:
+        - "Le tamis mécanique d'&eEx Deorum&r ne tourne pas : il boit de l'&eélectricité&r. Un premier chemin passe par &eCreate Additions&r. Votre alternateur de l'ère 2 devient réseau : des &econnecteurs&r reliés par fil, aussi longs que vous voulez."
+        - ""
+        - "Posez un connecteur contre l'alternateur, un autre contre la machine, et reliez-les : &eclic droit&r sur le premier, puis sur le second. L'autre chemin est celui d'&eImmersive Engineering&r : l'un ou l'autre suffit."
+      en:
+        - "&eEx Deorum&r's mechanical sieve does not turn: it drinks &eelectricity&r. A first path goes through &eCreate Additions&r. Your era 2 alternator becomes a network: &econnectors&r linked by wire, as long as you like."
+        - ""
+        - "Place a connector against the alternator, another against the machine, and link them: &eright click&r the first, then the second. The other path is &eImmersive Engineering&r's: either one is enough."
+    tasks:
+      - {type: item, item: createaddition:connector, count: 4}
+      - {type: item, item: createaddition:copper_wire, count: 16}
+    rewards:
+      - {type: item, item: createaddition:connector, count: 4}
+
+  - id: courant_ie
+    dependencies: [commandes, hydrosphere:marteau_ie]
+    title: {fr: "Courant par dynamo", en: "Power by dynamo"}
+    subtitle: {fr: "L'une ou l'autre", en: "One or the other"}
+    icon: immersiveengineering:dynamo
+    x: 10
+    y: -8
+    description:
+      fr:
+        - "Le deuxième chemin est celui d'&eImmersive Engineering&r : un &emoulin à vent&r d'ingénieur, ses pales, une &edynamo&r contre lui. Il fait du courant sans passer par Create, ni par ses arbres."
+        - ""
+        - "Posez le moulin sur un plateau dégagé, ajoutez les pales avec le clic droit, collez la dynamo contre son axe. Le courant sort sur les fils d'IE, que vous maîtriserez dans la branche &eIndustrie&r."
+      en:
+        - "The second path is &eImmersive Engineering&r's: an engineer's &ewindmill&r, its blades, a &edynamo&r against it. It makes power without going through Create or its shafts."
+        - ""
+        - "Place the windmill on an open plateau, add blades with right click, put the dynamo against its axle. Power comes out on IE's wires, which you will master in the &eIndustry&r branch."
+    tasks:
+      - {type: item, item: immersiveengineering:dynamo}
+      - {type: item, item: immersiveengineering:windmill}
+      - {type: item, item: immersiveengineering:windmill_blade, count: 8}
+    rewards:
+      - {type: item, item: immersiveengineering:wire_copper, count: 16}
+
+  - id: tamis_meca
+    dependencies: [courant_ca, courant_ie]
+    dependency_requirement: one
+    title: {fr: "Le tamis mécanique", en: "The mechanical sieve"}
+    subtitle: {fr: "Tutoriel : tamisage automatique", en: "Tutorial: automatic sifting"}
+    icon: exdeorum:mechanical_sieve
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: -7
+    description:
+      fr:
+        - "Le &etamis mécanique&r d'&eEx Deorum&r tamise seul, jour et nuit. Mettez une &emaille&r dans son emplacement, du régolithe dans son entrée, de l'électricité par un câble. Les débris sortent dans un coffre ou une goulotte voisine."
+        - ""
+        - "Le &emarteau mécanique&r fait la même chose pour casser des blocs en cailloux. Ensemble, ils remplacent mille clics. Vous avez eu l'énergie par un chemin ou l'autre : c'est ce qui compte."
+      en:
+        - "The &emechanical sieve&r from &eEx Deorum&r sifts alone, day and night. Put a &emesh&r in its slot, regolith in its input, electricity through a cable. Debris falls out into a chest or a neighboring chute."
+        - ""
+        - "The &emechanical hammer&r does the same to break blocks into pebbles. Together they replace a thousand clicks. You got power by one path or the other: that is what matters."
+    tasks:
+      - {type: item, item: exdeorum:mechanical_sieve}
+      - {type: item, item: exdeorum:mechanical_hammer}
+    rewards:
+      - {type: item, item: exdeorum:iron_mesh}
+
+  - id: mine_regolithe
+    dependencies: [tamis_meca, broyage_usine]
+    title: {fr: "La mine de régolithe", en: "The regolith mine"}
+    subtitle: {fr: "Usine : morceaux de minerai", en: "Factory: ore chunks"}
+    icon: exdeorum:iron_ore_chunk
+    x: 14
+    y: -7
+    description:
+      fr:
+        - "Avec une maille de fer, le régolithe ne rend que quelques morceaux de minerai pour dix passages. Pour du métal en quantité, il faut tamiser beaucoup, sans s'arrêter : alignez les tamis mécaniques sur un même tapis, une goulotte d'entrée commune, un coffre commun."
+        - ""
+        - "&e96 morceaux de fer&r, &e96 de cuivre&r et &e48 de zinc&r. Gardez-les pour la ligne de broyage, ou les fours d'Immersive Engineering."
+      en:
+        - "With an iron mesh, regolith gives only a few ore chunks per ten passes. For metal in quantity you must sift a lot, without stopping: line up mechanical sieves on one belt, a shared input chute, a shared chest."
+        - ""
+        - "&e96 iron chunks&r, &e96 copper&r and &e48 zinc&r. Keep them for the crushing line or Immersive Engineering's furnaces."
+    tasks:
+      - {type: item, item: exdeorum:iron_ore_chunk, count: 96}
+      - {type: item, item: exdeorum:copper_ore_chunk, count: 96}
+      - {type: item, item: exdeorum:zinc_ore_chunk, count: 48}
+    rewards:
+      - {type: item, item: create:andesite_alloy, count: 32}
+      - {type: xp_levels, amount: 4}
+
+  - id: rails
+    dependencies: [laiton_usine, precision]
+    title: {fr: "Poser les rails", en: "Laying the track"}
+    subtitle: {fr: "Tutoriel : voie ferrée", en: "Tutorial: railway"}
+    icon: create:track
+    x: 10
+    y: 9
+    description:
+      fr:
+        - "Les &erails&r de Create se posent en les reliant à la main : tenez-en un, &eclic droit&r sur le sol pour marquer le départ, puis clic droit un peu plus loin pour tracer la courbe. Ils épousent les pentes et les virages."
+        - ""
+        - "Les mines d'Ysora sont loin de la base. Rejoignez-les par une voie ferrée, et ne portez plus jamais un lingot sur plus de dix blocs. &e32 rails&r pour commencer."
+      en:
+        - "Create's &etrack&r is laid by linking by hand: hold one, &eright click&r on the ground to mark the start, then right click a bit further to lay the curve. It follows slopes and turns."
+        - ""
+        - "Ysora's mines are far from base. Reach them by rail, and never carry an ingot more than ten blocks again. &e32 tracks&r to begin."
+    tasks:
+      - {type: item, item: create:track, count: 32}
+    rewards:
+      - {type: item, item: create:track, count: 16}
+
+  - id: station
+    dependencies: [rails]
+    title: {fr: "La gare", en: "The station"}
+    subtitle: {fr: "Tutoriel : gare et horaire", en: "Tutorial: station and schedule"}
+    icon: create:track_station
+    x: 12
+    y: 9
+    description:
+      fr:
+        - "Une &egare&r se pose sur la voie. Vous la nommez avec la clé : c'est le nom que vos trains y chercheront. Chaque extrémité de voie en a besoin d'une."
+        - ""
+        - "L'&ehoraire&r se règle dans la main : une suite d'ordres (aller à telle gare, attendre, charger) qui se répète. Le conducteur d'un train les lit un par un. Deux gares, un horaire qui les relie, et la logistique cesse d'être un travail."
+      en:
+        - "A &estation&r is placed on the track. You name it with the wrench: that is the name your trains will look for. Every end of line needs one."
+        - ""
+        - "The &eschedule&r is set in hand: a sequence of orders (go to this station, wait, load) that repeats. A train's conductor reads them one by one. Two stations, a schedule linking them, and logistics stops being a chore."
+    tasks:
+      - {type: item, item: create:track_station, count: 2}
+      - {type: item, item: create:schedule}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: train
+    dependencies: [station]
+    title: {fr: "Le premier train", en: "The first train"}
+    subtitle: {fr: "Tutoriel : assembler un train", en: "Tutorial: assembling a train"}
+    icon: create:small_bogey
+    x: 14
+    y: 9
+    description:
+      fr:
+        - "Un train, c'est un ou plusieurs &echariots&r sur &ebogies&r, collés ensemble. Posez deux bogies sur la voie à l'arrêt, construisez dessus une cabine ou un wagon avec de la colle, puis ajoutez des &ecommandes&r côté conducteur."
+        - ""
+        - "À la gare, ouvrez-la et appuyez sur &eAssembler&r : le train existe. Montez dedans, tenez les commandes, et allez voir où la voie vous mène. Un conducteur peut aussi suivre un horaire sans vous."
+      en:
+        - "A train is one or more &ecarriages&r on &ebogies&r, glued together. Place two bogies on the track while standing still, build a cab or a wagon on top with glue, then add &econtrols&r on the driver's side."
+        - ""
+        - "At the station, open it and press &eAssemble&r: the train exists. Step in, hold the controls, and see where the track leads. A conductor can also follow a schedule without you."
+    tasks:
+      - {type: item, item: create:small_bogey, count: 2}
+      - {type: item, item: create:controls}
+    rewards:
+      - {type: item, item: create:brass_casing, count: 4}
+      - {type: xp_levels, amount: 4}
+
+  - id: signaux
+    dependencies: [train]
+    title: {fr: "Les signaux", en: "Signals"}
+    subtitle: {fr: "Tutoriel : plusieurs trains", en: "Tutorial: several trains"}
+    icon: create:track_signal
+    x: 16
+    y: 11
+    description:
+      fr:
+        - "Deux trains sur une seule voie, c'est une collision. Le &esignal&r découpe la voie en &esections&r : un train n'entre dans une section que si elle est libre, sinon il attend au feu rouge."
+        - ""
+        - "Posez-les par paires, de part et d'autre d'une voie unique. L'&eobservateur de voie&r, lui, émet un signal quand un train passe devant : il ouvre une porte, allume un feu, déclenche un quai. Deux signaux et un observateur, et votre ligne tient à plusieurs trains."
+      en:
+        - "Two trains on a single track is a collision. The &esignal&r divides the track into &esections&r: a train only enters a section if it is free, otherwise it waits at the red light."
+        - ""
+        - "Place them in pairs, on both sides of a single track. The &etrack observer&r emits a signal when a train passes in front of it: it opens a door, lights a lamp, triggers a platform. Two signals and an observer, and your line carries several trains."
+    tasks:
+      - {type: item, item: create:track_signal, count: 2}
+      - {type: item, item: create:track_observer}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: wagon
+    dependencies: [train, entrepot]
+    title: {fr: "Wagon de ressources", en: "Cargo wagon"}
+    subtitle: {fr: "Tutoriel : charger un train", en: "Tutorial: loading a train"}
+    icon: create:portable_storage_interface
+    x: 16
+    y: 7
+    description:
+      fr:
+        - "Un wagon plein de &evaults&r transporte plusieurs milliers d'objets. Une &einterface de stockage portable&r, collée sur le wagon, se couple à une autre posée sur le quai : à l'arrivée du train, les objets passent de l'un à l'autre, sans personne."
+        - ""
+        - "Posez l'interface du wagon et celle du quai face à face, avec un entonnoir ou une goulotte qui amène ou emporte. Le train s'arrête, charge ou décharge, repart."
+      en:
+        - "A wagon full of &evaults&r carries several thousand items. A &eportable storage interface&r, glued on the wagon, pairs with another one on the platform: when the train arrives, items pass from one to the other, with nobody."
+        - ""
+        - "Place the wagon's interface and the platform's face to face, with a funnel or chute carrying in or out. The train stops, loads or unloads, leaves."
+    tasks:
+      - {type: item, item: create:portable_storage_interface, count: 2}
+      - {type: item, item: create:item_vault, count: 8}
+    rewards:
+      - {type: item, item: create:portable_storage_interface}
+      - {type: xp_levels, amount: 4}
+
+  - id: convoi
+    dependencies: [wagon, signaux, mine_regolithe]
+    title: {fr: "Le convoi de la mine", en: "The mine convoy"}
+    subtitle: {fr: "Usine : fer livré par rail", en: "Factory: iron delivered by rail"}
+    icon: minecraft:iron_ingot
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 3
+    description:
+      fr:
+        - "Voilà la raison d'être de tout ce chapitre. Une mine à l'écart, un four qui fond sans arrêt, un train qui apporte les lingots à la base, une ligne de déchargement qui les met en coffre."
+        - ""
+        - "Rapportez &e1 024 lingots de fer&r, dans vos coffres, par cette ligne. Si vous les portez à la main, vous passerez des heures. Si la chaîne tourne, vous les aurez en une soirée, et le reste de vos besoins en même temps."
+        - ""
+        - "Cette récompense est la plus généreuse de la branche : elle vous aidera à construire l'industrie et la logistique de la suite."
+      en:
+        - "This is the point of the whole chapter. A mine off to the side, a furnace that smelts nonstop, a train bringing ingots to base, an unloading line that puts them in chests."
+        - ""
+        - "Bring back &e1,024 iron ingots&r, into your chests, over this line. If you carry them by hand, you will spend hours. If the chain runs, you will have them in an evening, and the rest of your needs along with them."
+        - ""
+        - "This reward is the most generous in the branch: it will help you build the industry and logistics to come."
+    tasks:
+      - {type: item, item: minecraft:iron_ingot, count: 1024}
+    rewards:
+      - {type: item, item: create:precision_mechanism, count: 4}
+      - {type: item, item: create:brass_casing, count: 16}
+      - {type: xp_levels, amount: 10}
