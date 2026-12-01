@@ -124,7 +124,7 @@ Section `[wreck]` :
 | `teleportEntities` | `false` | laisse passer mobs et objets au sol (les joueurs passent toujours) |
 | `returnGateSearchRadius` | `64` | une arrivée ne construit de Porte de retour que s'il n'y en a pas dans ce rayon |
 
-Le pack ne fournit pas de fichier `gscore-gate-server.toml` : `keyItem` reste donc vide, et c'est voulu. La Clé de Porte (`galactic:gate_key`) n'est pas exigée à l'ouverture. Elle est consommée une fois, à la fabrication du contrôleur de Porte (recette de l'Ère 5, `kubejs/server_scripts/recipes/era5_eveil.js`). Ne la mettez dans `keyItem` que si vous voulez une clé par ouverture.
+Le pack ne fournit pas de fichier `gscore-gate-server.toml` : `keyItem` reste donc vide, et c'est voulu. La Clé de Porte (`gscore:gate_key`) n'est pas exigée à l'ouverture. Elle est consommée une fois, à la fabrication du contrôleur de Porte (recette de l'Ère 5, `kubejs/server_scripts/recipes/era5_eveil.js`). Ne la mettez dans `keyItem` que si vous voulez une clé par ouverture.
 
 ### `gscore-boss-server.toml`, section `[crater_guardian]`
 
@@ -164,7 +164,7 @@ Les exigences des cinq anneaux sont des datapacks : `kubejs/data/gscore/gscore/s
 
 | Section et clé | Défaut | Rôle |
 |---|---|---|
-| `[silence_heart]` `offeringItem` | `minecraft:nether_star` | objet que l'autel demande, un par invocation. Le pack met `galactic:synthesis_core`. Un id inconnu laisse l'autel muet |
+| `[silence_heart]` `offeringItem` | `minecraft:nether_star` | objet que l'autel demande, un par invocation. Le pack met `gscore:synthesis_core`. Un id inconnu laisse l'autel muet |
 | `[silence_heart]` `ritualSeconds` | `10` | durée de la mise en scène avant l'apparition |
 | `[silence_heart]` `abandonSeconds` | `60` | secondes sans joueur vivant dans l'arène avant que le Cœur disparaisse (offrande perdue) |
 | `[silence_heart]` `health` | `1500.0` | vie pour un joueur au niveau 0 (jauge plafonnée à 1024, dégâts réduits au dessus) |
@@ -177,7 +177,7 @@ Les exigences des cinq anneaux sont des datapacks : `kubejs/data/gscore/gscore/s
 | `[phase3]` `shadowHealth`, `shadowDamage`, `shadowRespawnSeconds` | `40.0`, `6.0`, `30` | les ombres |
 | `[rekindled]` `stopSolarStorms`, `cropGrowthMultiplier` | `true`, `2.0` | ce que la victoire change pour toujours |
 
-Le fichier `gscore-silence-server.toml` du pack (offrande `galactic:synthesis_core`) est livré dans `config/`, là où NeoForge 1.21.1 lit les configurations serveur : après un démarrage, la valeur `offeringItem = "galactic:synthesis_core"` y est conservée (serveur de test).
+Le fichier `gscore-silence-server.toml` du pack (offrande `gscore:synthesis_core`) est livré dans `config/`, là où NeoForge 1.21.1 lit les configurations serveur : après un démarrage, la valeur `offeringItem = "gscore:synthesis_core"` y est conservée (serveur de test).
 
 **Combat final et chunks.** Pendant le combat du Cœur du Silence, le mod charge en force les 25 chunks de l'arène. Le combat se termine donc même si plus aucun joueur n'est connecté.
 
@@ -240,7 +240,7 @@ Un monde déjà créé garde son terrain et son épave. Le générateur d'Ysora 
 
 **server.properties.** `spawn-protection=0` is important: the starting wreck is at spawn, and non-operators could not build there otherwise. `view-distance=8` and `simulation-distance=6` keep the load down. `max-tick-time=-1` turns the watchdog off. `sync-chunk-writes=false` speeds up saves, with a small risk of losing recent progress after a crash.
 
-**gscore config.** Five files in `config/` (NeoForge 1.21.1 keeps server configs there): `gscore-server.toml` (world effects, pylons, wreck), `gscore-gate-server.toml` (Gates of the Architects), `gscore-boss-server.toml` (Crater Guardian), `gscore-engine-server.toml` (Stellar Engine) and `gscore-silence-server.toml` (Heart of the Silence). Edit them with the server stopped. The key tables are in section 5 above. The pack ships a `gscore-silence-server.toml` that sets the altar offering to `galactic:synthesis_core`; it sits in `config/`, where NeoForge 1.21.1 reads it (value kept after a test server start). The Gate Key is consumed when the Gate controller is crafted, not when a Gate opens, so `keyItem` stays empty. Stage requirements are datapacks in `kubejs/data/gscore/gscore/genesis_stage/`.
+**gscore config.** Five files in `config/` (NeoForge 1.21.1 keeps server configs there): `gscore-server.toml` (world effects, pylons, wreck), `gscore-gate-server.toml` (Gates of the Architects), `gscore-boss-server.toml` (Crater Guardian), `gscore-engine-server.toml` (Stellar Engine) and `gscore-silence-server.toml` (Heart of the Silence). Edit them with the server stopped. The key tables are in section 5 above. The pack ships a `gscore-silence-server.toml` that sets the altar offering to `gscore:synthesis_core`; it sits in `config/`, where NeoForge 1.21.1 reads it (value kept after a test server start). The Gate Key is consumed when the Gate controller is crafted, not when a Gate opens, so `keyItem` stays empty. Stage requirements are datapacks in `kubejs/data/gscore/gscore/genesis_stage/`.
 
 **Commands.** `/gscore stage get|set`, `/gscore gate attune|close`, `/gscore wreck place`, plus `/gscore guardian summon`, `/gscore engine build|ring set|status` and `/gscore silence build|summon|status|level|lanterns|attack|abort` (mostly test tools; `silence abort` and `silence build` unstick a broken fight). All at permission level 2.
 

@@ -10,7 +10,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 | Quêtes | 541 dans 24 chapitres, FR et EN | `python tools/quests.py stats` |
 | Recettes KubeJS | 176 ajoutées, 100 retirées, 4 modifiées, 0 en échec | `packtool boot`, `logs/kubejs/server.log` |
 | Contrôle de progression | 96 machines clés vérifiées, 0 échec | ligne `[GS-CHECK]` du boot |
-| Objets et blocs KubeJS | 28 objets et 2 blocs `galactic:`, 28 textures | `tools/textures/gen_galactic.py` |
+| Objets et blocs KubeJS | 28 objets et 2 blocs `gscore:`, 28 textures | `tools/textures/gen_galactic.py` |
 | Mod compagnon `gscore` | 0.7.0 (7 jalons) | `companion-mod/README.md` |
 
 ## Fait et vérifié sur serveur dédié
@@ -46,3 +46,10 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 - Archives des Architectes (ruines, Décodeur) comme système de recherche à part entière.
 - Musique, écran de chargement, menu principal.
 - Partie complète du début à la fin, puis réglage des quantités.
+
+## Espace de noms et anciennes sauvegardes
+
+- Depuis le 2026-12-02 tous les objets, blocs, biomes et recettes propres au pack sont dans l'espace `gscore` (celui du mod compagnon, nommé « Galactic Science » dans JEI et Jade). L'ancien espace `galactic` n'existe plus. Migration rejouable : `python tools/migrate_namespace.py`.
+- Les mondes créés avant cette date contiennent des `galactic:*` devenus inconnus (objets perdus, biomes remplacés). Le pack n'est pas publié : accepté, repartir d'un monde neuf.
+- Le nom affiché du mod se règle à un seul endroit : `mod_name` dans `companion-mod/gradle.properties` (plus la clé de langue `itemGroup.gscore`).
+

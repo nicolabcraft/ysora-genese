@@ -19,11 +19,11 @@ But du chapitre : monter l'industrie (acier, électricité, pression) pendant le
 | 9 | marteau_ie | Le marteau d'ingénieur | 1 immersiveengineering:hammer | acier |
 | 10 | etabli | L'établi d'ingénieur | 1 immersiveengineering:workbench et 1 plan Composants (immersiveengineering:blueprint) | marteau_ie |
 | 11 | tubes | Tubes électroniques | 8 immersiveengineering:electron_tube | etabli, nickel |
-| 12 | circuit | Circuit à lampes | 6 galactic:valve_circuit | tubes, atmosphere:toles |
+| 12 | circuit | Circuit à lampes | 6 gscore:valve_circuit | tubes, atmosphere:toles |
 | 13 | compresseur | Air comprimé | 1 pneumaticcraft:air_compressor | annonce |
 | 14 | fer_comprime | Fer comprimé | 16 pneumaticcraft:ingot_iron_compressed | compresseur |
 | 15 | chambre | Chambre de pression | 1 pneumaticcraft:pressure_chamber_valve | fer_comprime |
-| 16 | cellule | Cellule de pression | 4 galactic:pressure_cell | chambre |
+| 16 | cellule | Cellule de pression | 4 gscore:pressure_cell | chambre |
 | 17 | energie | Stocker l'énergie | 1 immersiveengineering:capacitor_lv | courant |
 | 18 | livraison | Nourrir le Cœur | coche quand 12, 16 et 8 sont faites | circuit, cellule, acier, energie |
 | 19 | palier2 | Hydrosphère | progrès gscore:genesis/stage_2 | livraison |
@@ -51,8 +51,8 @@ But : faire naître la vie. Mekanism, Industrial Foregoing, agriculture et premi
 | 13 | source | La source | 1 ars_nouveau:source_jar et 1 ars_nouveau:source_gem | livre |
 | 14 | appareil | L'appareil d'enchantement | 1 ars_nouveau:enchanting_apparatus | source |
 | 15 | imbuement | Chambre d'imprégnation | 1 ars_nouveau:imbuement_chamber | source |
-| 16 | circuit_org | Circuit organique | 4 galactic:organic_circuit | appareil, plastique |
-| 17 | graine | Graine de biosphère | 8 galactic:biosphere_seed | imbuement, circuit_org, sol_riche, bio |
+| 16 | circuit_org | Circuit organique | 4 gscore:organic_circuit | appareil, plastique |
+| 17 | graine | Graine de biosphère | 8 gscore:biosphere_seed | imbuement, circuit_org, sol_riche, bio |
 | 18 | echo | Le premier Écho | coche (premier contact narratif avec les Architectes par la Résonance) | source |
 | 19 | palier3 | Biosphère | progrès gscore:genesis/stage_3 | graine, circuit_meka, cadre |
 

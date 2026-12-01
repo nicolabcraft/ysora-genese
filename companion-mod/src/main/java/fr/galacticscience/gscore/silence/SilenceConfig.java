@@ -48,7 +48,7 @@ public final class SilenceConfig {
         builder.comment("The Heart of the Silence, final boss of the pack, summoned at the altar of the Silence.").push("silence_heart");
         OFFERING_ITEM = builder
                 .comment("Item id the altar asks for (one is used up at every summoning, creative players keep it).",
-                        "The pack sets galactic:synthesis_core. An id that matches no item leaves the altar silent.")
+                        "The pack sets gscore:synthesis_core. An id that matches no item leaves the altar silent.")
                 .define("offeringItem", "minecraft:nether_star", value -> value instanceof String text && ResourceLocation.tryParse(text) != null);
         RITUAL_SECONDS = builder
                 .comment("Seconds of the summoning scene between the offering and the arrival of the Heart.")

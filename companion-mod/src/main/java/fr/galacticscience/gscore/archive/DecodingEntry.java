@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  * Items are named by id, never resolved while loading: an item of a mod that is not there simply never matches, and an
  * output of such an item is skipped, so the files of a pack do not need conditions.
  *
- * @param input    item id ({@code galactic:architect_fragment}) or item tag ({@code #namespace:tag})
+ * @param input    item id ({@code gscore:architect_fragment}) or item tag ({@code #namespace:tag})
  * @param count    items of the input consumed by one decoding
  * @param energy   FE for the whole decoding, drawn evenly over its duration
  * @param duration ticks

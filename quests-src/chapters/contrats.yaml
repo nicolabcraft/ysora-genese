@@ -1,6 +1,6 @@
 id: contrats
 group: helion
-icon: galactic:helion_credit
+icon: gscore:helion_credit
 order: 0
 title: {fr: "Contrats Hélion", en: "Helion Contracts"}
 subtitle: {fr: "Livrer, être payé, ne pas poser de questions", en: "Deliver, get paid, ask no questions"}
@@ -9,7 +9,7 @@ quests:
     dependencies: [hydrosphere:courant]
     title: {fr: "La balise répond", en: "The beacon answers"}
     subtitle: {fr: "Consortium Hélion", en: "Helion Consortium"}
-    icon: galactic:helion_credit
+    icon: gscore:helion_credit
     shape: hexagon
     size: 2
     x: 0
@@ -30,7 +30,7 @@ quests:
     tasks:
       - {type: "checkmark"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 5}
+      - {type: "item", item: "gscore:helion_credit", count: 5}
 
   - id: reglement
     dependencies: [balise]
@@ -54,7 +54,7 @@ quests:
     tasks:
       - {type: "checkmark"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 3}
+      - {type: "item", item: "gscore:helion_credit", count: 3}
 
   - id: c_fer
     dependencies: [reglement]
@@ -75,7 +75,7 @@ quests:
     tasks:
       - {type: "item", item: "#c:ingots/iron", count: 128, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 6}
+      - {type: "item", item: "gscore:helion_credit", count: 6}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_cuivre
@@ -97,14 +97,14 @@ quests:
     tasks:
       - {type: "item", item: "#c:ingots/copper", count: 128, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 6}
+      - {type: "item", item: "gscore:helion_credit", count: 6}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_nourriture
     dependencies: [reglement]
     repeatable: true
     title: {fr: "Contrat : rations", en: "Contract: rations"}
-    icon: galactic:survival_ration
+    icon: gscore:survival_ration
     x: 4
     y: 9
     description:
@@ -117,16 +117,16 @@ quests:
         - ""
         - "Your spirulina farm and your smoker are therefore resale infrastructure. A chain that runs by itself beats a full bag."
     tasks:
-      - {type: "item", item: "galactic:survival_ration", count: 32, consume: true}
+      - {type: "item", item: "gscore:survival_ration", count: 32, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 5}
+      - {type: "item", item: "gscore:helion_credit", count: 5}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_verre
     dependencies: [reglement]
     repeatable: true
     title: {fr: "Contrat : verre de régolithe", en: "Contract: regolith glass"}
-    icon: galactic:regolith_glass
+    icon: gscore:regolith_glass
     x: 4
     y: 11
     description:
@@ -139,9 +139,9 @@ quests:
         - ""
         - "An automatic furnace fed by hopper settles this kind of order in an evening."
     tasks:
-      - {type: "item", item: "galactic:regolith_glass", count: 128, consume: true}
+      - {type: "item", item: "gscore:regolith_glass", count: 128, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 6}
+      - {type: "item", item: "gscore:helion_credit", count: 6}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_bronze
@@ -164,7 +164,7 @@ quests:
     tasks:
       - {type: "stage", stage: "helion_bronze"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 10}
+      - {type: "item", item: "gscore:helion_credit", count: 10}
       - {type: "xp_levels", amount: 5}
 
   - id: c_acier
@@ -186,7 +186,7 @@ quests:
     tasks:
       - {type: "item", item: "#c:ingots/steel", count: 64, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "item", item: "gscore:helion_credit", count: 12}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_laiton
@@ -208,7 +208,7 @@ quests:
     tasks:
       - {type: "item", item: "#c:ingots/brass", count: 64, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "item", item: "gscore:helion_credit", count: 12}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_metal
@@ -230,7 +230,7 @@ quests:
     tasks:
       - {type: "checkmark"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 3}
+      - {type: "item", item: "gscore:helion_credit", count: 3}
 
   - id: c_plastique
     dependencies: [rep_bronze]
@@ -251,7 +251,7 @@ quests:
     tasks:
       - {type: "item", item: "pneumaticcraft:plastic", count: 64, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "item", item: "gscore:helion_credit", count: 12}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_circuit
@@ -273,7 +273,7 @@ quests:
     tasks:
       - {type: "item", item: "mekanism:basic_control_circuit", count: 32, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "item", item: "gscore:helion_credit", count: 12}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_argent
@@ -296,14 +296,14 @@ quests:
     tasks:
       - {type: "stage", stage: "helion_silver"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 20}
+      - {type: "item", item: "gscore:helion_credit", count: 20}
       - {type: "xp_levels", amount: 8}
 
   - id: c_valve
     dependencies: [rep_argent]
     repeatable: true
     title: {fr: "Contrat : circuits à lampes", en: "Contract: valve circuits"}
-    icon: galactic:valve_circuit
+    icon: gscore:valve_circuit
     x: 12
     y: 2
     description:
@@ -316,16 +316,16 @@ quests:
         - ""
         - "You know it: it takes steel, copper and an arc furnace. An assembly line, or nothing."
     tasks:
-      - {type: "item", item: "galactic:valve_circuit", count: 16, consume: true}
+      - {type: "item", item: "gscore:valve_circuit", count: 16, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 24}
+      - {type: "item", item: "gscore:helion_credit", count: 24}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_pression
     dependencies: [rep_argent]
     repeatable: true
     title: {fr: "Contrat : cellules de pression", en: "Contract: pressure cells"}
-    icon: galactic:pressure_cell
+    icon: gscore:pressure_cell
     x: 12
     y: 4
     description:
@@ -338,16 +338,16 @@ quests:
         - ""
         - "A circuit printer with a continuous flow of plastic is the obvious path."
     tasks:
-      - {type: "item", item: "galactic:pressure_cell", count: 16, consume: true}
+      - {type: "item", item: "gscore:pressure_cell", count: 16, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 24}
+      - {type: "item", item: "gscore:helion_credit", count: 24}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_organique
     dependencies: [rep_argent]
     repeatable: true
     title: {fr: "Contrat : circuits organiques", en: "Contract: organic circuits"}
-    icon: galactic:organic_circuit
+    icon: gscore:organic_circuit
     x: 12
     y: 8
     description:
@@ -360,9 +360,9 @@ quests:
         - ""
         - "Biomass and source are the bottlenecks: do not expect a clean factory on the first try."
     tasks:
-      - {type: "item", item: "galactic:organic_circuit", count: 8, consume: true}
+      - {type: "item", item: "gscore:organic_circuit", count: 8, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 28}
+      - {type: "item", item: "gscore:helion_credit", count: 28}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_circuit_av
@@ -384,7 +384,7 @@ quests:
     tasks:
       - {type: "item", item: "mekanism:advanced_control_circuit", count: 32, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 30}
+      - {type: "item", item: "gscore:helion_credit", count: 30}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_or
@@ -407,14 +407,14 @@ quests:
     tasks:
       - {type: "stage", stage: "helion_gold"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 30}
+      - {type: "item", item: "gscore:helion_credit", count: 30}
       - {type: "xp_levels", amount: 12}
 
   - id: c_processeur
     dependencies: [rep_or, magnetosphere:processeur]
     repeatable: true
     title: {fr: "Contrat : processeurs ioniques", en: "Contract: ionic processors"}
-    icon: galactic:ionic_processor
+    icon: gscore:ionic_processor
     x: 16
     y: 3
     description:
@@ -427,16 +427,16 @@ quests:
         - ""
         - "You already have the AE2 line and the osmium. All that remains is to keep it running without interruption."
     tasks:
-      - {type: "item", item: "galactic:ionic_processor", count: 16, consume: true}
+      - {type: "item", item: "gscore:ionic_processor", count: 16, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 48}
+      - {type: "item", item: "gscore:helion_credit", count: 48}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_alliage
     dependencies: [rep_or, magnetosphere:alliage]
     repeatable: true
     title: {fr: "Contrat : alliage de Résonance", en: "Contract: resonance alloy"}
-    icon: galactic:resonance_alloy
+    icon: gscore:resonance_alloy
     x: 16
     y: 9
     description:
@@ -449,9 +449,9 @@ quests:
         - ""
         - "Deliver, be paid, and do not ask the question out loud."
     tasks:
-      - {type: "item", item: "galactic:resonance_alloy", count: 8, consume: true}
+      - {type: "item", item: "gscore:resonance_alloy", count: 8, consume: true}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 50}
+      - {type: "item", item: "gscore:helion_credit", count: 50}
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: boutique
@@ -472,7 +472,7 @@ quests:
     tasks:
       - {type: "checkmark"}
     rewards:
-      - {type: "item", item: "galactic:helion_credit", count: 2}
+      - {type: "item", item: "gscore:helion_credit", count: 2}
 
   - id: achat_vivres
     dependencies: [boutique]
@@ -487,7 +487,7 @@ quests:
       en:
         - "Sixteen &ecooked steaks&r, vacuum packed, delivered fresh. We do not specify the origin, you do not ask. The price is &e4 credits&r."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 4, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 4, consume: true}
     rewards:
       - {type: "item", item: "minecraft:cooked_beef", count: 16}
 
@@ -504,7 +504,7 @@ quests:
       en:
         - "Sixteen &eexperience bottles&r, for those who prefer to buy their knowledge. The Consortium sees no harm. The price is &e8 credits&r."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 8, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 8, consume: true}
     rewards:
       - {type: "item", item: "minecraft:experience_bottle", count: 16}
 
@@ -521,7 +521,7 @@ quests:
       en:
         - "Four &egolden apples&r: enough to hold one more fight. A necessity, under our terms of sale. &e16 credits&r."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 16, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 16, consume: true}
     rewards:
       - {type: "item", item: "minecraft:golden_apple", count: 4}
 
@@ -538,7 +538,7 @@ quests:
       en:
         - "An &eiron storage chest&r, empty, delivered to the location of your choice. The Consortium does not do decor. &e12 credits&r. Bronze level required."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 12, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 12, consume: true}
     rewards:
       - {type: "item", item: "sophisticatedstorage:iron_chest"}
 
@@ -555,7 +555,7 @@ quests:
       en:
         - "A basic &ebackpack&r, storage and comfort on your back. It fills, upgrades and shares. &e24 credits&r. Bronze level required."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 24, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 24, consume: true}
     rewards:
       - {type: "item", item: "sophisticatedbackpacks:backpack"}
 
@@ -572,7 +572,7 @@ quests:
       en:
         - "A &etotem of undying&r, for partners who plan to die less often. Our insurance does not cover guardians, the totem does. &e60 credits&r. Silver level required."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 60, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 60, consume: true}
     rewards:
       - {type: "item", item: "minecraft:totem_of_undying"}
 
@@ -589,6 +589,6 @@ quests:
       en:
         - "Sixteen &egem dust&r, for those who have not yet built their breakdown chain. The Consortium sees your factory as a competitor, but sells anyway. &e30 credits&r. Silver level required."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 30, consume: true}
+      - {type: "item", item: "gscore:helion_credit", count: 30, consume: true}
     rewards:
       - {type: "item", item: "apotheosis:gem_dust", count: 16}

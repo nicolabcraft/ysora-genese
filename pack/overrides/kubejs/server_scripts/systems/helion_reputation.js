@@ -27,7 +27,7 @@ function syncHelionStages(player) {
   for (const level of HELION_LEVELS) {
     if (score >= level.contracts && !player.stages.has(level.stage)) {
       player.stages.add(level.stage)
-      player.tell(Text.translatable(`message.galactic.${level.stage}`).gold())
+      player.tell(Text.translatable(`message.gscore.${level.stage}`).gold())
     }
   }
 }

@@ -12,16 +12,16 @@ Tout est sous `pack/overrides/kubejs/data/`.
 |---|---|
 | `minecraft/worldgen/world_preset/normal.json` | le préréglage « Par défaut » : overworld Ysora, nether et end inchangés |
 | `minecraft/dimension/overworld.json` | même définition de l'overworld (générateur, source de biomes) |
-| `galactic/worldgen/noise_settings/ysora.json` | réglages de bruit et règle de surface |
-| `galactic/worldgen/noise/ysora_crater.json` | bruit des cratères |
-| `galactic/worldgen/density_function/ysora/*.json` | relief : cratères, canyons, plateaux, profondeur du terrain |
-| `galactic/worldgen/biome/*.json` | les 5 biomes |
-| `galactic/worldgen/configured_feature/ore_diamond_*.json`, `placed_feature/ore_*.json` | minerais |
+| `gscore/worldgen/noise_settings/ysora.json` | réglages de bruit et règle de surface |
+| `gscore/worldgen/noise/ysora_crater.json` | bruit des cratères |
+| `gscore/worldgen/density_function/ysora/*.json` | relief : cratères, canyons, plateaux, profondeur du terrain |
+| `gscore/worldgen/biome/*.json` | les 5 biomes |
+| `gscore/worldgen/configured_feature/ore_diamond_*.json`, `placed_feature/ore_*.json` | minerais |
 | `minecraft/tags/worldgen/biome/is_overworld.json` | ajoute les biomes à `#minecraft:is_overworld` |
 | `minecraft/tags/worldgen/biome/has_structure/stronghold.json` | vidé (voir Structures) |
 | `minecraft/tags/block/stone_ore_replaceables.json`, `base_stone_overworld.json`, `overworld_carver_replaceables.json` | blocs d'Ysora traités comme la pierre vanilla |
 
-Les noms affichés des biomes sont dans `assets/galactic/lang/fr_fr.json` et `en_us.json` (`biome.galactic.<id>`).
+Les noms affichés des biomes sont dans `assets/gscore/lang/fr_fr.json` et `en_us.json` (`biome.gscore.<id>`).
 
 ## Biomes
 
@@ -29,11 +29,11 @@ Le choix du biome vient de quatre valeurs du bruit : le bruit de cratères (plac
 
 | Biome | Nom FR | Condition | Surface | Part mesurée | Altitude moyenne |
 |---|---|---|---|---|---|
-| `galactic:regolith_plains` | Plaines de régolithe | reste du monde | 2 à 4 blocs de `gscore:regolith` | 46,5 % | 58 |
-| `galactic:crater_fields` | Champs de cratères | bruit de cratère ≥ 0,36 | bord en `gscore:cobbled_regolith_stone` (éjectas), fond en régolithe | 10,3 % | 54 |
-| `galactic:basalt_highlands` | Hauts plateaux de basalte | continentalité ≥ 0,25 | 2 à 4 blocs de basalte, basalte lisse et pierre noire en plaques | 19,4 % | 105 (jusqu'à 168) |
-| `galactic:regolith_ice_plains` | Plaines de glace de régolithe | humidité ≥ 0,20 | fine couche de glace tassée (39 %) ou de glace bleue (5 %) par plaques, régolithe ailleurs | 11,5 % | 55 |
-| `galactic:dead_canyons` | Canyons morts | `|weirdness|` < 0,055 | régolithe mince, parois nues | 12,2 % | 24 |
+| `gscore:regolith_plains` | Plaines de régolithe | reste du monde | 2 à 4 blocs de `gscore:regolith` | 46,5 % | 58 |
+| `gscore:crater_fields` | Champs de cratères | bruit de cratère ≥ 0,36 | bord en `gscore:cobbled_regolith_stone` (éjectas), fond en régolithe | 10,3 % | 54 |
+| `gscore:basalt_highlands` | Hauts plateaux de basalte | continentalité ≥ 0,25 | 2 à 4 blocs de basalte, basalte lisse et pierre noire en plaques | 19,4 % | 105 (jusqu'à 168) |
+| `gscore:regolith_ice_plains` | Plaines de glace de régolithe | humidité ≥ 0,20 | fine couche de glace tassée (39 %) ou de glace bleue (5 %) par plaques, régolithe ailleurs | 11,5 % | 55 |
+| `gscore:dead_canyons` | Canyons morts | `|weirdness|` < 0,055 | régolithe mince, parois nues | 12,2 % | 24 |
 
 Parts mesurées sur 144 points espacés de 600 blocs (3637 chunks complets, graine `ysora-1`, régions de -3600 à +3600). Elles varient avec la graine.
 
@@ -49,7 +49,7 @@ Base : le relief vanilla (continentalité, érosion, bizarrerie) auquel s'ajoute
 
 | Terme | Fichier | Effet | Valeur actuelle |
 |---|---|---|---|
-| Cratères | `density_function/ysora/crater_offset.json` | bord relevé de 8 blocs, cuvette de 23 blocs de profondeur, selon le bruit `galactic:ysora_crater` | rebord 0,40 (+0,06), fond 0,54 (-0,18) |
+| Cratères | `density_function/ysora/crater_offset.json` | bord relevé de 8 blocs, cuvette de 23 blocs de profondeur, selon le bruit `gscore:ysora_crater` | rebord 0,40 (+0,06), fond 0,54 (-0,18) |
 | Canyons | `density_function/ysora/canyon_offset.json` | ravins étroits autour de bizarrerie = 0 | fond ±0,03, parois jusqu'à ±0,10, profondeur -0,26 (33 blocs) |
 | Plateaux | `density_function/ysora/plateau_offset.json` | escarpement quand la continentalité dépasse 0,22 à 0,27 | +0,20 (25 blocs) |
 
@@ -57,7 +57,7 @@ Base : le relief vanilla (continentalité, érosion, bizarrerie) auquel s'ajoute
 
 Mesuré : altitudes de surface de -42 à 168, sans eau (0 bloc d'eau sur l'échantillon) et sans lave au-dessus de y=-40. Grottes conservées : grottes à bruit vanilla (fromage, spaghetti, nouilles) et carveurs `cave`, `cave_extra_underground`, `canyon`.
 
-## Noise settings (`galactic:ysora`)
+## Noise settings (`gscore:ysora`)
 
 | Clé | Valeur | Pourquoi |
 |---|---|---|
@@ -148,7 +148,7 @@ Serveur de test (NeoForge 21.1.268, mods verrouillés du pack plus `gscore-0.2.0
   - `... 48 66 41 minecraft:water` : échoué (pas d'eau).
   - `... 48 60 41 gscore:regolith` : échoué (sous la couche, c'est de la pierre).
 - Échantillon de 3637 chunks complets : 0 bloc d'eau, 0 bloc de lave au-dessus de y=-40, charbon et diamant conformes au tableau.
-- `level.dat` d'un monde neuf contient `galactic:ysora` comme générateur de l'overworld.
+- `level.dat` d'un monde neuf contient `gscore:ysora` comme générateur de l'overworld.
 
 Non vérifié :
 - La création d'un monde en solo par l'écran de création du client (seul le serveur dédié a été testé).

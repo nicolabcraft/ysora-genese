@@ -13,6 +13,6 @@ LootJS.modifiers(event => {
     'cataclysm:entities/scylla': 3
   }
   for (const [table, count] of Object.entries(bosses)) {
-    event.addTableModifier(table).addLoot(`${count}x galactic:architect_fragment`)
+    event.addTableModifier(table).addLoot(`${count}x gscore:architect_fragment`)
   }
 })

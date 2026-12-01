@@ -132,7 +132,7 @@ Format : quand le générateur le permet déjà (`tools/quests.py`), la règle l
 5. **Pagebreak pour les longues explications.** Utiliser `{@pagebreak}` quand une description dépasse 5 lignes (StoneBlock 4 : 11,6 % des descriptions). C'est une simple chaîne dans une ligne de description : à vérifier que `_text` du générateur ne la rejette pas.
 6. **Chaque quête récompense, mais pas toujours en XP.** Remplacer la moitié des 421 récompenses d'XP par un objet utile lié à la quête suivante (Ragnamod : charbon pour le haut-fourneau, plateformes rendues, rapière après le boss). Règle : récompense = ce dont on aura besoin dans les 2 quêtes qui suivent.
 7. **Tables de récompenses pour les jalons.** Ajouter de 8 à 12 tables pondérées (caisses d'ère : atmosphère, hydrosphère, biosphère...) de 8 à 25 entrées, `loot_size: 1`, appelées par `type: loot` ou `choice` sur les quêtes `gear`/`hexagon`. [Le générateur supporte déjà `loot`, `choice`, `random` et la clé `reward_tables` du livre (`TABLE_KEYS`, `TABLE_REWARD_KEYS`) mais notre livre n'en a aucune : il suffit d'en écrire. Manque : `all_table`, et pas de clé `title` par entrée.]
-8. **Monnaie de progression : le Crédit Hélion.** StoneBlock 4 distribue une monnaie dans 55,9 % de ses récompenses. Nous avons déjà `galactic:helion_credit` et les Contrats Hélion. Donner 1 à 5 crédits par quête, 25 par jalon. [Le générateur n'a pas de type `currency` : le faire passer par un `item` `galactic:helion_credit` (déjà possible) évite tout ajout.]
+8. **Monnaie de progression : le Crédit Hélion.** StoneBlock 4 distribue une monnaie dans 55,9 % de ses récompenses. Nous avons déjà `gscore:helion_credit` et les Contrats Hélion. Donner 1 à 5 crédits par quête, 25 par jalon. [Le générateur n'a pas de type `currency` : le faire passer par un `item` `gscore:helion_credit` (déjà possible) évite tout ajout.]
 9. **Récompenses de déblocage invisibles.** Utiliser `type: stage` en récompense (supporté) pour ouvrir des recettes KubeJS et des chapitres, avec `auto: invisible` (supporté). Le mod ne doit pas écrire « vous débloquez » dans la quête : le texte l'explique.
 10. **Tâches non-item à 15 à 20 %.** Aujourd'hui 20 % d'item hors objets (checkmark 8,8 %, advancement 4,1 %, kill 3,3 %...). Ajouter `location` (supporté), `structure` (supporté), `observation` (supporté mais 1 seule utilisée : l'employer pour « voir un orage solaire », « laisser pleuvoir »), `stat`, `biome`.
 11. **Tâches filtre.** Utiliser des filtres plutôt que des items précis quand n'importe quel bois ou minerai convient (215 smart_filter chez StoneBlock 4). [Ajouter au générateur un type `tag` : tâche item avec `components` `ftbfiltersystem:filter` ou une tâche `item` dont l'item est `ftbfiltersystem:smart_filter` avec composant `filter: "tag(c:ores)"`. Syntaxe exacte à confirmer dans une session Studio du jeu.]
@@ -192,9 +192,9 @@ Récapitulatif des **ajouts utiles à `tools/quests.py`** :
 ```toml
 [chickens."Resonance Chicken"]
 texture = "chickens:textures/entity/resonance_chicken.png"
-layItemName = "galactic:resonance_alloy"
+layItemName = "gscore:resonance_alloy"
 layItemAmount = 1
-dropItemName = "galactic:resonance_alloy"
+dropItemName = "gscore:resonance_alloy"
 dropItemAmount = 1
 parent1 = "RedstoneChicken"
 parent2 = "GlowstoneChicken"
@@ -214,7 +214,7 @@ Clés lues dans le jar : `enabled`, `layCoefficient` (multiplie le temps de pont
 ChickensEvents.registry(event => {
   event.create('resonance_chicken')
     .displayName('Poulet de résonance')
-    .layItem('galactic:resonance_alloy')
+    .layItem('gscore:resonance_alloy')
     .parents('RedstoneChicken', 'GlowstoneChicken')
     .primaryColor('#6A3DF0').secondaryColor('#D9C8FF')
     .spawnType('NONE')
@@ -226,8 +226,8 @@ ChickensEvents.registry(event => {
 Méthodes lues dans le jar : `create`, `modify`, `teach`, `fluid`, `chemical`, `modifyEgg`, et pour un poulet : `layItem`, `dropItem`, `parents`, `primaryColor`, `secondaryColor`, `spawnType`, `spawnWeight`, `layCoefficient`, `tier`, `enabled`, `allowDousing`, `liquidDousingCost`, `texturePath`, `generatedTexture`, `displayName`. L'événement ne se relance pas avec `/kubejs reload_startup_scripts` : un redémarrage est nécessaire.
 
 **Recettes** (côté serveur, rechargeables avec `/reload`) :
-- Roost, Breeder, Catcher, Analyseur, Nest... : recettes ordinaires `chickens:roost`, etc. À remplacer avec `event.remove({output: 'chickens:roost'})` puis `event.shaped(...)` : donc les mettre derrière nos objets `gscore:`/`galactic:`.
-- **Avian Dousing** (type `chickens:avian_dousing`) : transforme un poulet en un autre avec un réactif (objet, fluide ou chimie Mekanism) et de l'énergie. C'est l'équivalent des invocations de Ragnamod, **sans entité** : `event.recipes.chickens.avian_dousing('ResonanceChicken', 'RedstoneChicken', {type:'item', id:'galactic:resonance_alloy', amount:4}).energy(20000)`. Utile pour les poulets « coût de ressource » (rares).
+- Roost, Breeder, Catcher, Analyseur, Nest... : recettes ordinaires `chickens:roost`, etc. À remplacer avec `event.remove({output: 'chickens:roost'})` puis `event.shaped(...)` : donc les mettre derrière nos objets `gscore:`/`gscore:`.
+- **Avian Dousing** (type `chickens:avian_dousing`) : transforme un poulet en un autre avec un réactif (objet, fluide ou chimie Mekanism) et de l'énergie. C'est l'équivalent des invocations de Ragnamod, **sans entité** : `event.recipes.chickens.avian_dousing('ResonanceChicken', 'RedstoneChicken', {type:'item', id:'gscore:resonance_alloy', amount:4}).energy(20000)`. Utile pour les poulets « coût de ressource » (rares).
 - Ingrédient `chickens:variant` (`variant.kind('chicken').chickenid('IronChicken').minGrowth(5)`) pour exiger un poulet de niveau précis dans une recette de craft : parfait pour verrouiller une quête ou une machine.
 
 **Arbres d'élevage** : via `parent1`/`parent2` (TOML) ou `.parents()` (KubeJS). Le multiplicateur global `breedingChanceMultiplier` règle les chances de nouveau poulet. Un poulet est désactivé avec `enabled=false`, ce qui désactive aussi ses descendants. La commande `/chickens export breeding` exporte l'arbre.
@@ -238,10 +238,10 @@ Méthodes lues dans le jar : `create`, `modify`, `teach`, `fluid`, `chemical`, `
 
 Règles de conception :
 - **Le tamis reste le chemin des ressources de départ.** Aucun poulet avant l'ère 3 (la vie arrive avec la biosphère : « pas un animal » sur Ysora avant). Aucun poulet de minerai brut d'ère 0 à 2 (cuivre, fer, étain brut) : ils restent tamisés (`exdeorum:*_ore_chunk`). Les poulets pondent des **produits intermédiaires** ou des **ressources rares tardives** que le tamis ne donne pas.
-- `spawnType = "NONE"` partout (comme Ragnamod) : jamais de spawn naturel sur Ysora. Les trois poulets de base s'obtiennent par oeuf (quête de l'ère 3) ou par un oeuf de `galactic:biosphere_seed`.
+- `spawnType = "NONE"` partout (comme Ragnamod) : jamais de spawn naturel sur Ysora. Les trois poulets de base s'obtiennent par oeuf (quête de l'ère 3) ou par un oeuf de `gscore:biosphere_seed`.
 - `layCoefficient` 1,5 à 3 pour les métaux, 4 à 6 pour les rares : un Roost de base ne dépasse pas ~3 items par minute avec gain 10 (à régler à `scalingDrops = false` si le débit est trop élevé).
 - Verrous : recettes du Roost (ère 3), du Breeder (ère 3), de l'Incubateur et du Roost Mécanique (ère 4, magnétosphère), Dousing (ère 5).
-- IDs d'objets à confirmer avec un `/kubejs dump_registry` en jeu : seuls les objets `galactic:` et les items vanille sont certains ici. Les ids `mekanism:`, `immersiveengineering:`, `ae2:`, `nuclearcraft:`, `draconicevolution:`, `mysticalagriculture:` suivent les noms de mods du pack.
+- IDs d'objets à confirmer avec un `/kubejs dump_registry` en jeu : seuls les objets `gscore:` et les items vanille sont certains ici. Les ids `mekanism:`, `immersiveengineering:`, `ae2:`, `nuclearcraft:`, `draconicevolution:`, `mysticalagriculture:` suivent les noms de mods du pack.
 
 | # | Poulet | Pond | Parents | Ère | Tâche de quête de déblocage |
 |---|---|---|---|---:|---|
@@ -251,10 +251,10 @@ Règles de conception :
 | 4 | Poulet silex | `minecraft:flint` | Sables + Blanc | 3 | aucun brut |
 | 5 | Poulet argile | `minecraft:clay_ball` | Sables + Silex | 3 | après hydrosphère |
 | 6 | Poulet bois | `minecraft:oak_log` | Blanc + Argile | 3 | lie le pack à la forêt |
-| 7 | Poulet de spore | `galactic:spirulina_spores` | Argile + Bois | 3 | nourriture, soutient `spirulina` |
+| 7 | Poulet de spore | `gscore:spirulina_spores` | Argile + Bois | 3 | nourriture, soutient `spirulina` |
 | 8 | Poulet régolithe | `gscore:regolith` | Sables + Silex | 3 | rend le sol facile, mais lent (coeff. 3) |
-| 9 | Poulet glace d'Ysora | `galactic:regolith_ice` | Régolithe + Argile | 3 | ère 2 requise |
-| 10 | Poulet verre | `galactic:regolith_glass` | Sables + Régolithe | 3 | serres |
+| 9 | Poulet glace d'Ysora | `gscore:regolith_ice` | Régolithe + Argile | 3 | ère 2 requise |
+| 10 | Poulet verre | `gscore:regolith_glass` | Sables + Régolithe | 3 | serres |
 | 11 | Poulet redstone | `minecraft:redstone` | Régolithe + Silex | 3 | électronique |
 | 12 | Poulet lueur | `minecraft:glowstone_dust` | Redstone + Jaune | 3 | lampes |
 | 13 | Poulet charbon | `minecraft:coal` | Silex + Bois | 3 | énergie |
@@ -262,16 +262,16 @@ Règles de conception :
 | 15 | Poulet silicium | `ae2:silicon` | Quartz + Sables | 4 | circuits |
 | 16 | Poulet laiton | `create:brass_ingot` | Redstone + Charbon | 3 | Create, ère mécanique |
 | 17 | Poulet osmium | `mekanism:ingot_osmium` | Charbon + Silicium | 4 | pas de minerai brut |
-| 18 | Poulet alliage de résonance | `galactic:resonance_alloy` | Lueur + Quartz | 4 | branche magie |
-| 19 | Poulet bobine | `galactic:magnetic_coil` | Osmium + Redstone | 4 | requis par la magnétosphère |
-| 20 | Poulet cristal ionique | `galactic:ionic_processor` | Silicium + Bobine | 4 | rare, coeff. 6 |
+| 18 | Poulet alliage de résonance | `gscore:resonance_alloy` | Lueur + Quartz | 4 | branche magie |
+| 19 | Poulet bobine | `gscore:magnetic_coil` | Osmium + Redstone | 4 | requis par la magnétosphère |
+| 20 | Poulet cristal ionique | `gscore:ionic_processor` | Silicium + Bobine | 4 | rare, coeff. 6 |
 | 21 | Poulet uranium | `mekanism:ingot_uranium` | Osmium + Charbon | 4 | nucléaire (NuclearCraft) |
 | 22 | Poulet thorium | `nuclearcraft:ingot_thorium` | Uranium + Argile | 5 | à confirmer (id) |
 | 23 | Poulet draconium | `draconicevolution:draconium_ingot` | Lueur + Uranium | 5 | boss |
 | 24 | Poulet essence supreme | `mysticalagriculture:supremium_essence` | Alliage + Draconium | 5 | Mystical Agriculture déjà dans le pack |
-| 25 | Poulet fragment d'Architecte | `galactic:architect_fragment` | Alliage + Cristal ionique | 5 | **Dousing seulement** (réactif : 4 fragments décodés) |
-| 26 | Poulet ferraille Méridienne | `galactic:meridian_scrap` | Brass + Bobine | 5 | réparation de la coque |
-| 27 | Poulet noyau de synthèse | `galactic:synthesis_core` | Alliage + Fragment | 6 | fin de jeu, coeff. 6 |
+| 25 | Poulet fragment d'Architecte | `gscore:architect_fragment` | Alliage + Cristal ionique | 5 | **Dousing seulement** (réactif : 4 fragments décodés) |
+| 26 | Poulet ferraille Méridienne | `gscore:meridian_scrap` | Brass + Bobine | 5 | réparation de la coque |
+| 27 | Poulet noyau de synthèse | `gscore:synthesis_core` | Alliage + Fragment | 6 | fin de jeu, coeff. 6 |
 | 28 | Poulet étoile du Silence | `minecraft:nether_star` | Dousing (Wither) | 6 | boss, comme le poulet Wither de Modern Chickens |
 
 Arbre (compact) :
@@ -426,7 +426,7 @@ Le dépôt skyblock = le dépôt normal avec : le mod Skyblock Builder et sa con
 
 1. **Monde** : ne pas utiliser un monde vide Skyblock Builder tel quel. Un monde « void » (générateur plat vide) avec une structure de station générée à la création (schéma `.nbt` chargé par `gscore`, comme `ModStructures`).
 2. **Île de départ = module de survie** : un module de 5x5 avec un sas, 1 générateur, 1 distributeur d'oxygène Ad Astra, un coffre. Trois variantes de modules au choix (comme les 4 modèles de Ragnamod) : « Cryogénie », « Atelier », « Serre ».
-3. **Sol** : la station remplace le tamis d'Ysora par des **astéroïdes** : un tamis alimenté par des débris spatiaux (`galactic:meridian_scrap`) et un « collecteur d'astéroïdes » (contrat Hélion) qui livre des blocs de régolithe.
+3. **Sol** : la station remplace le tamis d'Ysora par des **astéroïdes** : un tamis alimenté par des débris spatiaux (`gscore:meridian_scrap`) et un « collecteur d'astéroïdes » (contrat Hélion) qui livre des blocs de régolithe.
 4. **Oxygène partout** : la station est le moteur narratif du jalon 9 (Ad Astra). Le joueur étend l'enveloppe habitable module par module (une quête par module), exactement la logique du Cœur de Genèse.
 5. **Recettes** : un `station.js` séparé, comme `skyblock.js`, qui remplace les ressources de surface par des ressources de station : poussière d'astéroïde, glace de comète, recyclage de la coque.
 6. **Quêtes** : un livre de 15 à 20 chapitres (pas 35) : on garde les chapitres techno et magie, on retire Twilight Forest et les dimensions-planètes de surface, on ajoute « Modules de la station », « Astéroïdes », « Contrats Hélion ». Même format YAML : générer avec `tools/quests.py` depuis `quests-src-station/`.
@@ -440,5 +440,5 @@ Le dépôt skyblock = le dépôt normal avec : le mod Skyblock Builder et sa con
 ## 5. Ce qui reste à décider (questions)
 
 1. Faut-il intégrer Modern Chickens maintenant (2,48 MiB, un chapitre de 24 à 30 quêtes) ou après le jalon 9 (oxygène) ?
-2. Doit-on adopter une monnaie de progression distincte du Crédit Hélion, ou réutiliser `galactic:helion_credit` comme monnaie unique ?
+2. Doit-on adopter une monnaie de progression distincte du Crédit Hélion, ou réutiliser `gscore:helion_credit` comme monnaie unique ?
 3. Veut-on étendre `tools/quests.py` (images de chapitre, tables, `hide_until_deps_complete`, formes, filtre) avant d'écrire plus de quêtes ?

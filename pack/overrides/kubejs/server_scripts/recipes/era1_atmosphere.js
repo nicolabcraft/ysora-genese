@@ -2,8 +2,8 @@
 // Composant pivot : le Mécanisme atmosphérique, assemblé en séquence sur la plaque de coque.
 
 ServerEvents.recipes(event => {
-  const ID = path => `galactic:era1/${path}`
-  const INC = 'galactic:incomplete_atmospheric_mechanism'
+  const ID = path => `gscore:era1/${path}`
+  const INC = 'gscore:incomplete_atmospheric_mechanism'
 
   const step = (type, extra) => Object.assign({
     type: type,
@@ -12,17 +12,17 @@ ServerEvents.recipes(event => {
 
   event.custom({
     type: 'create:sequenced_assembly',
-    ingredient: { item: 'galactic:hull_plate' },
+    ingredient: { item: 'gscore:hull_plate' },
     transitional_item: { id: INC },
     loops: 2,
     results: [
-      { id: 'galactic:atmospheric_mechanism', chance: 100.0 },
-      { id: 'galactic:meridian_scrap', chance: 10.0 }
+      { id: 'gscore:atmospheric_mechanism', chance: 100.0 },
+      { id: 'gscore:meridian_scrap', chance: 10.0 }
     ],
     sequence: [
       step('create:deploying', { ingredients: [{ item: INC }, { tag: 'c:plates/brass' }] }),
-      step('create:deploying', { ingredients: [{ item: INC }, { item: 'galactic:carbon_filter' }] }),
-      step('create:deploying', { ingredients: [{ item: INC }, { item: 'galactic:regolith_glass' }] }),
+      step('create:deploying', { ingredients: [{ item: INC }, { item: 'gscore:carbon_filter' }] }),
+      step('create:deploying', { ingredients: [{ item: INC }, { item: 'gscore:regolith_glass' }] }),
       step('create:pressing', { ingredients: [{ item: INC }] })
     ]
   }).id(ID('atmospheric_mechanism'))
@@ -57,9 +57,9 @@ ServerEvents.recipes(event => {
 // Pylône de terraformation (mod gscore) : il étend la zone vivante autour de la base dès le palier 1.
 ServerEvents.recipes(event => {
   event.shaped('gscore:terraforming_pylon', ['GGG', 'PMP', 'PCP'], {
-    G: 'galactic:regolith_glass',
-    P: 'galactic:hull_plate',
-    M: 'galactic:atmospheric_mechanism',
+    G: 'gscore:regolith_glass',
+    P: 'gscore:hull_plate',
+    M: 'gscore:atmospheric_mechanism',
     C: 'create:brass_casing'
-  }).id('galactic:era1/terraforming_pylon')
+  }).id('gscore:era1/terraforming_pylon')
 })

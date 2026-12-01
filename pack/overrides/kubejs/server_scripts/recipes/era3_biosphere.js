@@ -3,7 +3,7 @@
 // Composants pivots : Circuit organique (Ars + IE + IF) et Graine de biosphère (Ars + Farmer's Delight + Mekanism).
 
 ServerEvents.recipes(event => {
-  const ID = path => `galactic:era3/${path}`
+  const ID = path => `gscore:era3/${path}`
 
   // ---------------------------------------------------------------- osmium au tamis de fer
   event.custom({
@@ -20,7 +20,7 @@ ServerEvents.recipes(event => {
   event.custom({
     type: 'mekanism:metallurgic_infusing',
     chemical_input: { amount: 20, tag: 'mekanism:redstone' },
-    item_input: { count: 1, item: 'galactic:valve_circuit' },
+    item_input: { count: 1, item: 'gscore:valve_circuit' },
     output: { count: 2, id: 'mekanism:basic_control_circuit' },
     per_tick_usage: false
   }).id(ID('mekanism/basic_control_circuit'))
@@ -29,7 +29,7 @@ ServerEvents.recipes(event => {
   // Le cadre de base remplace les bûches par la cellule de pression : la vie arrive par la machine.
   event.remove({ id: 'industrialforegoing:machine_frame_pity' })
   event.shaped('industrialforegoing:machine_frame_pity', ['PIP', 'IRI', 'PIP'], {
-    P: 'galactic:pressure_cell',
+    P: 'gscore:pressure_cell',
     I: '#c:ingots/steel',
     R: '#c:storage_blocks/redstone'
   }).id(ID('if/machine_frame_pity'))
@@ -38,16 +38,16 @@ ServerEvents.recipes(event => {
   event.custom({
     type: 'ars_nouveau:enchanting_apparatus',
     keepNbtOfReagent: false,
-    reagent: { item: 'galactic:valve_circuit' },
+    reagent: { item: 'gscore:valve_circuit' },
     pedestalItems: [
       { item: 'ars_nouveau:source_gem' },
       { item: 'ars_nouveau:source_gem' },
       { item: 'industrialforegoing:plastic' },
       { item: 'industrialforegoing:plastic' },
-      { item: 'galactic:spirulina_mat' },
-      { item: 'galactic:spirulina_mat' }
+      { item: 'gscore:spirulina_mat' },
+      { item: 'gscore:spirulina_mat' }
     ],
-    result: { id: 'galactic:organic_circuit', count: 1 },
+    result: { id: 'gscore:organic_circuit', count: 1 },
     sourceCost: 1000
   }).id(ID('organic_circuit'))
 
@@ -55,9 +55,9 @@ ServerEvents.recipes(event => {
   event.custom({
     type: 'ars_nouveau:imbuement',
     input: { item: 'minecraft:wheat_seeds' },
-    output: { id: 'galactic:biosphere_seed', count: 1 },
+    output: { id: 'gscore:biosphere_seed', count: 1 },
     pedestalItems: [
-      { item: 'galactic:organic_circuit' },
+      { item: 'gscore:organic_circuit' },
       { item: 'farmersdelight:rich_soil' },
       { item: 'mekanism:bio_fuel' }
     ],
@@ -70,9 +70,9 @@ ServerEvents.recipes(event => {
 ServerEvents.recipes(event => {
   event.shaped('gscore:crater_beacon', ['RPR', 'OCO', 'HHH'], {
     R: 'gscore:regolith_stone',
-    P: 'galactic:pressure_cell',
-    O: 'galactic:organic_circuit',
+    P: 'gscore:pressure_cell',
+    O: 'gscore:organic_circuit',
     C: 'mekanism:basic_control_circuit',
-    H: 'galactic:hull_plating'
-  }).id('galactic:era3/crater_beacon')
+    H: 'gscore:hull_plating'
+  }).id('gscore:era3/crater_beacon')
 })

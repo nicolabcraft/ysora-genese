@@ -6,11 +6,11 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/apotheosis/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/apotheosis/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Table d'augmentation : un alliage de Résonance dans la case vide.
-  redo('apotheosis:augmenting_table', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "apotheosis", "key": {"E": {"item": "minecraft:enchanting_table"}, "G": {"item": "apotheosis:godforged_pearl"}, "N": {"item": "minecraft:nether_star"}, "P": {"item": "minecraft:polished_blackstone"}, "@": {"item": "galactic:resonance_alloy"}}, "pattern": ["@N ", "GEG", "PPP"], "result": {"count": 1, "id": "apotheosis:augmenting_table"}})
+  redo('apotheosis:augmenting_table', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "apotheosis", "key": {"E": {"item": "minecraft:enchanting_table"}, "G": {"item": "apotheosis:godforged_pearl"}, "N": {"item": "minecraft:nether_star"}, "P": {"item": "minecraft:polished_blackstone"}, "@": {"item": "gscore:resonance_alloy"}}, "pattern": ["@N ", "GEG", "PPP"], "result": {"count": 1, "id": "apotheosis:augmenting_table"}})
   // Table de reforge : un alliage de Résonance dans la case vide.
-  redo('apotheosis:reforging_table', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "apotheosis", "key": {"A": {"item": "apotheosis:arcane_sands"}, "I": {"tag": "c:ingots/netherite"}, "N": {"item": "minecraft:nether_bricks"}, "S": {"item": "apotheosis:simple_reforging_table"}, "@": {"item": "galactic:resonance_alloy"}}, "pattern": ["@I ", "ASA", "NNN"], "result": {"count": 1, "id": "apotheosis:reforging_table"}})
+  redo('apotheosis:reforging_table', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "apotheosis", "key": {"A": {"item": "apotheosis:arcane_sands"}, "I": {"tag": "c:ingots/netherite"}, "N": {"item": "minecraft:nether_bricks"}, "S": {"item": "apotheosis:simple_reforging_table"}, "@": {"item": "gscore:resonance_alloy"}}, "pattern": ["@I ", "ASA", "NNN"], "result": {"count": 1, "id": "apotheosis:reforging_table"}})
 })

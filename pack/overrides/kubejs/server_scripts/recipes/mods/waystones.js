@@ -6,9 +6,9 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/waystones/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/waystones/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Pierre de distorsion : un fragment décodé remplace un éclat d'améthyste. Toutes les pierres de passage et pierres de partage la consomment.
-  redo('waystones:warp_stone', {"type": "minecraft:crafting_shaped", "category": "misc", "key": {"D": {"item": "minecraft:amethyst_shard"}, "E": {"item": "minecraft:ender_pearl"}, "G": {"tag": "c:gems/emerald"}, "@": {"item": "galactic:decoded_fragment"}}, "pattern": ["@ED", "EGE", "DED"], "result": {"count": 1, "id": "waystones:warp_stone"}})
+  redo('waystones:warp_stone', {"type": "minecraft:crafting_shaped", "category": "misc", "key": {"D": {"item": "minecraft:amethyst_shard"}, "E": {"item": "minecraft:ender_pearl"}, "G": {"tag": "c:gems/emerald"}, "@": {"item": "gscore:decoded_fragment"}}, "pattern": ["@ED", "EGE", "DED"], "result": {"count": 1, "id": "waystones:warp_stone"}})
 })

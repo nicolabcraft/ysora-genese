@@ -25,25 +25,25 @@ Sans cette caisse, le premier tamis (qui exige une plaque de coque) serait impos
 | 3 | pioche | Creuser | 1 pioche en bois | | reveil |
 | 4 | pierre | La roche d'Ysora | 8 gscore:cobbled_regolith_stone | 4 ficelles | pioche |
 | 5 | marteau | Réduire en poudre | 1 exdeorum:wooden_hammer | | pierre |
-| 6 | plaque | Plaque de coque | 1 galactic:hull_plate | | reveil |
+| 6 | plaque | Plaque de coque | 1 gscore:hull_plate | | reveil |
 | 7 | tamis | Le tamis | 1 exdeorum:oak_sieve | | plaque |
 | 8 | maille | Maille de ficelle | 1 exdeorum:string_mesh | | tamis |
-| 9 | ferraille | Ce qu'il reste de la Méridienne | 16 galactic:meridian_scrap | | maille |
-| 10 | glace | De la glace dans la poussière | 4 galactic:regolith_ice | | maille |
+| 9 | ferraille | Ce qu'il reste de la Méridienne | 16 gscore:meridian_scrap | | maille |
+| 10 | glace | De la glace dans la poussière | 4 gscore:regolith_ice | | maille |
 | 11 | creuset | Fondre la glace | 1 exdeorum:oak_crucible | | glace |
 | 12 | eau | Premier litre | 1 seau d'eau (minecraft:water_bucket) | | creuset |
 | 13 | tonneau | Le tonneau | 1 exdeorum:oak_barrel | | eau |
-| 14 | spiruline | Une vie minuscule | 8 galactic:spirulina | 2 spores | tonneau, maille (spores) |
-| 15 | barre | Ration maison | 4 galactic:nutrient_bar | | spiruline |
+| 14 | spiruline | Une vie minuscule | 8 gscore:spirulina | 2 spores | tonneau, maille (spores) |
+| 15 | barre | Ration maison | 4 gscore:nutrient_bar | | spiruline |
 | 16 | compost | Du compost à la terre | 4 minecraft:dirt | | spiruline |
 | 17 | arbre | Une serre de fortune | 16 bûches (#minecraft:logs) | | compost |
 | 18 | fer | Le métal de l'épave | 4 lingots de fer | | ferraille |
 | 19 | four | Le four | 1 minecraft:furnace | | pierre |
-| 20 | verre | Verre de régolithe | 16 galactic:regolith_glass | | four |
+| 20 | verre | Verre de régolithe | 16 gscore:regolith_glass | | four |
 | 21 | silex | Maille de silex | 1 exdeorum:flint_mesh | | fer |
 | 22 | minerais | Les morceaux de minerai | 4 exdeorum:copper_ore_chunk, 4 exdeorum:iron_ore_chunk | | silex |
-| 23 | filtre | Filtre à charbon | 2 galactic:carbon_filter | | arbre, ferraille |
-| 24 | blindage | Blindage | 8 galactic:hull_plating | | plaque |
+| 23 | filtre | Filtre à charbon | 2 gscore:carbon_filter | | arbre, ferraille |
+| 24 | blindage | Blindage | 8 gscore:hull_plating | | plaque |
 | 25 | signal | Le signal du cratère | coche (quand 24 et 20 sont faites) | 1 gscore:genesis_core | verre, blindage |
 | 26 | coeur | Le Cœur de Genèse | poser et regarder le Cœur (observation du bloc gscore:genesis_core) | | signal |
 
@@ -65,7 +65,7 @@ Quête 26 ouvre le chapitre Ère 1. Textes de VESTA : le Cœur n'est pas humain,
 | 10 | toles | Tôles de laiton | 16 create:brass_sheet | presse, laiton |
 | 11 | deployeur | Le déployeur | 1 create:deployer | toles |
 | 12 | tapis | Ligne d'assemblage | 16 create:belt_connector | engrenages |
-| 13 | mecanisme | Mécanisme atmosphérique | 4 galactic:atmospheric_mechanism | deployeur, tapis, naufrage:filtre, naufrage:verre |
+| 13 | mecanisme | Mécanisme atmosphérique | 4 gscore:atmospheric_mechanism | deployeur, tapis, naufrage:filtre, naufrage:verre |
 | 14 | palier1 | Atmosphère | progrès gscore:genesis/stage_1 | mecanisme |
 
 Quête 14 récompense : un objet utile de l'ère 2 et le texte qui annonce la pluie (Hydrosphère). Optionnelles à ajouter plus tard : stockage (tiroirs), entonnoirs, automatisation du tamis (Ex Deorum mechanical sieve).

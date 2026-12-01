@@ -6,7 +6,7 @@
 //          ferraille -> plaque de coque (composant pivot de l'ère 0)
 
 ServerEvents.recipes(event => {
-  const ID = path => `galactic:era0/${path}`
+  const ID = path => `gscore:era0/${path}`
 
   // ---------------------------------------------------------------- tamis
   // Tamis à maille de ficelle : de quoi survivre. Maille de silex : les métaux de base.
@@ -21,10 +21,10 @@ ServerEvents.recipes(event => {
   }
 
   const stringDrops = [
-    ['galactic:meridian_scrap', 0.18],
+    ['gscore:meridian_scrap', 0.18],
     ['minecraft:flint', 0.25],
-    ['galactic:regolith_ice', 0.22],
-    ['galactic:spirulina_spores', 0.05],
+    ['gscore:regolith_ice', 0.22],
+    ['gscore:spirulina_spores', 0.05],
     ['exdeorum:stone_pebble', 0.5, 2],
     ['exdeorum:andesite_pebble', 0.3],
     ['exdeorum:iron_ore_chunk', 0.06],
@@ -33,10 +33,10 @@ ServerEvents.recipes(event => {
   for (const [item, p, n] of stringDrops) sieve('gscore:regolith', 'string', item, p, n)
 
   const flintDrops = [
-    ['galactic:meridian_scrap', 0.22],
+    ['gscore:meridian_scrap', 0.22],
     ['minecraft:flint', 0.2],
-    ['galactic:regolith_ice', 0.25],
-    ['galactic:spirulina_spores', 0.07],
+    ['gscore:regolith_ice', 0.25],
+    ['gscore:spirulina_spores', 0.07],
     ['exdeorum:andesite_pebble', 0.4, 2],
     ['exdeorum:iron_ore_chunk', 0.12],
     ['exdeorum:copper_ore_chunk', 0.14],
@@ -63,15 +63,15 @@ ServerEvents.recipes(event => {
 
   event.custom({
     type: 'exdeorum:hammer',
-    ingredient: { item: 'galactic:hull_plating' },
-    result: { id: 'galactic:meridian_scrap', count: 1 },
+    ingredient: { item: 'gscore:hull_plating' },
+    result: { id: 'gscore:meridian_scrap', count: 1 },
     result_amount: { type: 'minecraft:uniform', min: 2.0, max: 4.0 }
   }).id(ID('hammer/hull_plating'))
 
   // ---------------------------------------------------------------- creusets
   event.custom({
     type: 'exdeorum:water_crucible',
-    ingredient: { item: 'galactic:regolith_ice' },
+    ingredient: { item: 'gscore:regolith_ice' },
     fluid: { id: 'minecraft:water', amount: 250 }
   }).id(ID('crucible/regolith_ice'))
 
@@ -84,39 +84,39 @@ ServerEvents.recipes(event => {
   // ---------------------------------------------------------------- tonneau : spiruline
   event.custom({
     type: 'exdeorum:barrel_mixing',
-    ingredient: { item: 'galactic:spirulina_spores' },
+    ingredient: { item: 'gscore:spirulina_spores' },
     fluid: { fluid: 'minecraft:water', amount: 1000 },
-    result: { id: 'galactic:spirulina_mat', count: 1 }
+    result: { id: 'gscore:spirulina_mat', count: 1 }
   }).id(ID('barrel/spirulina_mat'))
 
-  event.shapeless('4x galactic:spirulina', ['galactic:spirulina_mat']).id(ID('spirulina'))
-  event.shapeless('galactic:spirulina_spores', ['galactic:spirulina', 'galactic:spirulina']).id(ID('spirulina_spores'))
-  event.smoking('galactic:nutrient_bar', 'galactic:spirulina_mat').xp(0.2).id(ID('nutrient_bar_smoking'))
-  event.campfireCooking('galactic:nutrient_bar', 'galactic:spirulina_mat').xp(0.2).id(ID('nutrient_bar_campfire'))
+  event.shapeless('4x gscore:spirulina', ['gscore:spirulina_mat']).id(ID('spirulina'))
+  event.shapeless('gscore:spirulina_spores', ['gscore:spirulina', 'gscore:spirulina']).id(ID('spirulina_spores'))
+  event.smoking('gscore:nutrient_bar', 'gscore:spirulina_mat').xp(0.2).id(ID('nutrient_bar_smoking'))
+  event.campfireCooking('gscore:nutrient_bar', 'gscore:spirulina_mat').xp(0.2).id(ID('nutrient_bar_campfire'))
 
   event.custom({
     type: 'exdeorum:barrel_compost',
-    ingredient: { item: 'galactic:spirulina' },
+    ingredient: { item: 'gscore:spirulina' },
     volume: 125
   }).id(ID('barrel/compost_spirulina'))
 
   // ---------------------------------------------------------------- pierre et verre
   event.shaped('gscore:cobbled_regolith_stone', ['PP', 'PP'], { P: 'exdeorum:stone_pebble' }).id(ID('cobbled_regolith_stone'))
-  event.smelting('galactic:regolith_glass', 'gscore:regolith').xp(0.1).id(ID('regolith_glass'))
+  event.smelting('gscore:regolith_glass', 'gscore:regolith').xp(0.1).id(ID('regolith_glass'))
 
   // ---------------------------------------------------------------- ferraille
-  event.smelting('3x minecraft:iron_nugget', 'galactic:meridian_scrap').xp(0.2).id(ID('scrap_to_nuggets'))
-  event.blasting('3x minecraft:iron_nugget', 'galactic:meridian_scrap').xp(0.2).id(ID('scrap_to_nuggets_blasting'))
+  event.smelting('3x minecraft:iron_nugget', 'gscore:meridian_scrap').xp(0.2).id(ID('scrap_to_nuggets'))
+  event.blasting('3x minecraft:iron_nugget', 'gscore:meridian_scrap').xp(0.2).id(ID('scrap_to_nuggets_blasting'))
 
-  event.shaped('galactic:hull_plate', ['SFS', 'S S', 'SFS'], {
-    S: 'galactic:meridian_scrap',
+  event.shaped('gscore:hull_plate', ['SFS', 'S S', 'SFS'], {
+    S: 'gscore:meridian_scrap',
     F: 'minecraft:flint'
   }).id(ID('hull_plate'))
 
-  event.shaped('4x galactic:hull_plating', ['PP', 'PP'], { P: 'galactic:hull_plate' }).id(ID('hull_plating'))
+  event.shaped('4x gscore:hull_plating', ['PP', 'PP'], { P: 'gscore:hull_plate' }).id(ID('hull_plating'))
 
-  event.shaped('galactic:carbon_filter', [' S ', 'CCC', ' S '], {
-    S: 'galactic:meridian_scrap',
+  event.shaped('gscore:carbon_filter', [' S ', 'CCC', ' S '], {
+    S: 'gscore:meridian_scrap',
     C: '#minecraft:coals'
   }).id(ID('carbon_filter'))
 
@@ -124,7 +124,7 @@ ServerEvents.recipes(event => {
   event.remove({ id: 'exdeorum:oak_sieve' })
   event.shaped('exdeorum:oak_sieve', ['P P', 'PHP', 'S S'], {
     P: 'minecraft:oak_planks',
-    H: 'galactic:hull_plate',
+    H: 'gscore:hull_plate',
     S: 'minecraft:stick'
   }).id(ID('oak_sieve'))
 })

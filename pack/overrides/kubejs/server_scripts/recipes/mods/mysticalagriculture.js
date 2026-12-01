@@ -6,17 +6,17 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/mysticalagriculture/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/mysticalagriculture/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Essence prudentium (palier 2) : un circuit organique dans un coin vide. Toutes les graines du palier 2 passent par elle.
-  redo('mysticalagriculture:prudentium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:inferium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "galactic:organic_circuit"}}, "result": {"id": "mysticalagriculture:prudentium_essence"}})
+  redo('mysticalagriculture:prudentium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:inferium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "gscore:organic_circuit"}}, "result": {"id": "mysticalagriculture:prudentium_essence"}})
   // Essence tertium (palier 3) : un alliage de Résonance.
-  redo('mysticalagriculture:tertium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:prudentium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "galactic:resonance_alloy"}}, "result": {"id": "mysticalagriculture:tertium_essence"}})
+  redo('mysticalagriculture:tertium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:prudentium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "gscore:resonance_alloy"}}, "result": {"id": "mysticalagriculture:tertium_essence"}})
   // Essence imperium (palier 4) : un fragment décodé.
-  redo('mysticalagriculture:imperium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:tertium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "galactic:decoded_fragment"}}, "result": {"id": "mysticalagriculture:imperium_essence"}})
+  redo('mysticalagriculture:imperium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:tertium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "gscore:decoded_fragment"}}, "result": {"id": "mysticalagriculture:imperium_essence"}})
   // Essence supremium (palier 5) : un noyau de synthèse.
-  redo('mysticalagriculture:supremium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:imperium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "galactic:synthesis_core"}}, "result": {"id": "mysticalagriculture:supremium_essence"}})
+  redo('mysticalagriculture:supremium_essence', {"type": "crafting_shaped", "pattern": ["@# ", "#X#", " # "], "key": {"#": {"item": "mysticalagriculture:imperium_essence"}, "X": {"tag": "mysticalagriculture:infusion_crystals"}, "@": {"item": "gscore:synthesis_core"}}, "result": {"id": "mysticalagriculture:supremium_essence"}})
 
   // Graines de ressources de fin de partie : l'essence supremium remplace l'essence de la culture,
   // à la table de craft comme à l'autel d'infusion.

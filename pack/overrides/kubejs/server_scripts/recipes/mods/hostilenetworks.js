@@ -6,9 +6,9 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/hostilenetworks/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/hostilenetworks/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Chambre de simulation : un processeur ionique et un fragment décodé dans les deux coins vides du haut.
-  redo('hostilenetworks:sim_chamber', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "hostilenetworks", "key": {"C": {"item": "minecraft:comparator"}, "E": {"item": "minecraft:ender_pearl"}, "G": {"tag": "c:glass_panes"}, "M": {"tag": "c:gems/lapis"}, "O": {"tag": "c:obsidians"}, "@": {"item": "galactic:ionic_processor"}, "$": {"item": "galactic:decoded_fragment"}}, "pattern": ["@G$", "EOE", "MCM"], "result": {"count": 1, "id": "hostilenetworks:sim_chamber"}})
+  redo('hostilenetworks:sim_chamber', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "hostilenetworks", "key": {"C": {"item": "minecraft:comparator"}, "E": {"item": "minecraft:ender_pearl"}, "G": {"tag": "c:glass_panes"}, "M": {"tag": "c:gems/lapis"}, "O": {"tag": "c:obsidians"}, "@": {"item": "gscore:ionic_processor"}, "$": {"item": "gscore:decoded_fragment"}}, "pattern": ["@G$", "EOE", "MCM"], "result": {"count": 1, "id": "hostilenetworks:sim_chamber"}})
 })

@@ -1,7 +1,7 @@
 // Blocs propres au pack définis en KubeJS. Les blocs du monde (régolithe) sont dans le mod gscore.
 
 StartupEvents.registry('block', event => {
-  event.create('galactic:regolith_glass')
+  event.create('gscore:regolith_glass')
     .glassSoundType()
     .hardness(0.3)
     .resistance(0.3)
@@ -13,7 +13,7 @@ StartupEvents.registry('block', event => {
     .tagBlock('c:glass_blocks')
     .tagItem('c:glass_blocks')
 
-  event.create('galactic:hull_plating')                  // bloc décoratif de la Méridienne
+  event.create('gscore:hull_plating')                  // bloc décoratif de la Méridienne
     .soundType('metal')
     .hardness(3.0)
     .resistance(6.0)

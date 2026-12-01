@@ -6,13 +6,13 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/alchemistry/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/alchemistry/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Dissolveur : un processeur ionique remplace la redstone centrale.
-  redo('alchemistry:dissolver', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "machines", "key": {"I": {"item": "minecraft:iron_ingot"}, "M": {"item": "minecraft:magma_block"}, "P": {"item": "minecraft:piston"}, "@": {"item": "galactic:ionic_processor"}}, "pattern": ["IPI", "M@M", "IPI"], "result": {"count": 1, "id": "alchemistry:dissolver"}})
+  redo('alchemistry:dissolver', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "machines", "key": {"I": {"item": "minecraft:iron_ingot"}, "M": {"item": "minecraft:magma_block"}, "P": {"item": "minecraft:piston"}, "@": {"item": "gscore:ionic_processor"}}, "pattern": ["IPI", "M@M", "IPI"], "result": {"count": 1, "id": "alchemistry:dissolver"}})
   // Combineur : un processeur ionique remplace la redstone centrale.
-  redo('alchemistry:combiner', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "machines", "key": {"D": {"item": "minecraft:diamond"}, "I": {"item": "minecraft:iron_ingot"}, "O": {"item": "minecraft:obsidian"}, "P": {"item": "minecraft:piston"}, "@": {"item": "galactic:ionic_processor"}}, "pattern": ["IDI", "O@O", "IPI"], "result": {"count": 1, "id": "alchemistry:combiner"}})
+  redo('alchemistry:combiner', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "machines", "key": {"D": {"item": "minecraft:diamond"}, "I": {"item": "minecraft:iron_ingot"}, "O": {"item": "minecraft:obsidian"}, "P": {"item": "minecraft:piston"}, "@": {"item": "gscore:ionic_processor"}}, "pattern": ["IDI", "O@O", "IPI"], "result": {"count": 1, "id": "alchemistry:combiner"}})
 
   // Le combineur ne doit plus fabriquer les matières de fin de partie.
   event.remove({ id: 'alchemistry:combiner/nether_star' }) // combineur : étoile du Nether

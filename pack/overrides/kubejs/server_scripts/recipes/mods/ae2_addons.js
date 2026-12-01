@@ -3,7 +3,7 @@
 // Advanced AE repose sur l'alliage quantique : il exige un fragment d'Architecte décodé (Éveil).
 
 ServerEvents.recipes(event => {
-  event.replaceInput({ output: 'extendedae:machine_frame' }, 'ae2:quartz_glass', 'galactic:ionic_processor')
+  event.replaceInput({ output: 'extendedae:machine_frame' }, 'ae2:quartz_glass', 'gscore:ionic_processor')
 
   event.remove({ id: 'advanced_ae:quantum_alloy' })
   event.custom({
@@ -14,10 +14,10 @@ ServerEvents.recipes(event => {
       { amount: 4, ingredient: { item: 'minecraft:copper_ingot' } },
       { amount: 4, ingredient: { item: 'advanced_ae:shattered_singularity' } },
       { amount: 4, ingredient: { item: 'ae2:singularity' } },
-      { amount: 1, ingredient: { item: 'galactic:decoded_fragment' } }
+      { amount: 1, ingredient: { item: 'gscore:decoded_fragment' } }
     ],
     output: { '#': 1, '#t': 'ae2:i', id: 'advanced_ae:quantum_alloy' }
-  }).id('galactic:mods/advanced_ae/quantum_alloy')
+  }).id('gscore:mods/advanced_ae/quantum_alloy')
 
   // Parchemins de Waystones : encre arcanique (Iron's Spells) au lieu de l'encre de seiche.
   event.replaceInput({ output: 'waystones:warp_scroll' }, 'minecraft:ink_sac', 'irons_spellbooks:arcane_essence')

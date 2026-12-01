@@ -6,7 +6,7 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/storage/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/storage/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
 

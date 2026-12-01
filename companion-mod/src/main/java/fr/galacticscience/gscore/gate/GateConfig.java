@@ -37,7 +37,7 @@ public final class GateConfig {
                 .comment("FE the controller must hold, and uses up, to open a gate. 0 makes opening free.")
                 .defineInRange("energyPerActivation", 1_000_000, 0, 2_000_000_000);
         KEY_ITEM = builder
-                .comment("Item id of a key (for example galactic:gate_key) taken from the inventory of the player who",
+                .comment("Item id of a key (for example gscore:gate_key) taken from the inventory of the player who",
                         "opens a gate. Empty means no key. An id that matches no item keeps the gates shut.")
                 .define("keyItem", "", value -> value instanceof String text
                         && (text.isEmpty() || ResourceLocation.tryParse(text) != null));

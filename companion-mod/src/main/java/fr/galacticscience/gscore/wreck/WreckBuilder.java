@@ -78,7 +78,7 @@ public final class WreckBuilder {
         this.cz = center.getZ();
         this.seed = worldSeed ^ (cx * 341873128712L) ^ (cz * 132897987541L);
         this.random = RandomSource.create(seed);
-        BlockState found = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("galactic:hull_plating"))
+        BlockState found = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("gscore:hull_plating"))
                 .map(Block::defaultBlockState).orElse(null);
         this.hullPlating = found != null ? found : Blocks.WHITE_CONCRETE.defaultBlockState();
     }

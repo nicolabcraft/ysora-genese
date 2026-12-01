@@ -6,13 +6,13 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/nuclearcraft/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/nuclearcraft/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Contrôleur de réacteur de fission : une bobine magnétique remplace un circuit électrique de base.
-  redo('nuclearcraft:fission_reactor_controller', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "nuclearcraft_fission", "key": {"D": {"item": "nuclearcraft:decay_hastener"}, "L": {"item": "nuclearcraft:fission_reactor_casing"}, "P": {"item": "nuclearcraft:plate_advanced"}, "T": {"item": "nuclearcraft:basic_electric_circuit"}, "@": {"item": "galactic:magnetic_coil"}}, "pattern": ["LPL", "@DT", "LPL"], "result": {"count": 1, "id": "nuclearcraft:fission_reactor_controller"}})
+  redo('nuclearcraft:fission_reactor_controller', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "nuclearcraft_fission", "key": {"D": {"item": "nuclearcraft:decay_hastener"}, "L": {"item": "nuclearcraft:fission_reactor_casing"}, "P": {"item": "nuclearcraft:plate_advanced"}, "T": {"item": "nuclearcraft:basic_electric_circuit"}, "@": {"item": "gscore:magnetic_coil"}}, "pattern": ["LPL", "@DT", "LPL"], "result": {"count": 1, "id": "nuclearcraft:fission_reactor_controller"}})
   // Accélérateur linéaire : une bobine magnétique remplace un processeur de base.
-  redo('nuclearcraft:linear_accelerator_controller', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "nuclearcraft_accelerator", "key": {"B": {"item": "nuclearcraft:basic_processor"}, "E": {"tag": "c:ingots/extreme"}, "F": {"item": "nuclearcraft:accelerator_casing"}, "P": {"item": "nuclearcraft:plate_elite"}, "@": {"item": "galactic:magnetic_coil"}}, "pattern": ["PEP", "@FB", "PEP"], "result": {"count": 1, "id": "nuclearcraft:linear_accelerator_controller"}})
+  redo('nuclearcraft:linear_accelerator_controller', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "nuclearcraft_accelerator", "key": {"B": {"item": "nuclearcraft:basic_processor"}, "E": {"tag": "c:ingots/extreme"}, "F": {"item": "nuclearcraft:accelerator_casing"}, "P": {"item": "nuclearcraft:plate_elite"}, "@": {"item": "gscore:magnetic_coil"}}, "pattern": ["PEP", "@FB", "PEP"], "result": {"count": 1, "id": "nuclearcraft:linear_accelerator_controller"}})
   // Accélérateur en anneau : une bobine magnétique remplace un processeur avancé.
-  redo('nuclearcraft:ring_accelerator_controller', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "nuclearcraft_accelerator", "key": {"A": {"item": "nuclearcraft:advanced_processor"}, "E": {"tag": "c:ingots/extreme"}, "F": {"item": "nuclearcraft:accelerator_casing"}, "P": {"item": "nuclearcraft:plate_elite"}, "@": {"item": "galactic:magnetic_coil"}}, "pattern": ["PEP", "@FA", "PEP"], "result": {"count": 1, "id": "nuclearcraft:ring_accelerator_controller"}})
+  redo('nuclearcraft:ring_accelerator_controller', {"type": "minecraft:crafting_shaped", "category": "misc", "group": "nuclearcraft_accelerator", "key": {"A": {"item": "nuclearcraft:advanced_processor"}, "E": {"tag": "c:ingots/extreme"}, "F": {"item": "nuclearcraft:accelerator_casing"}, "P": {"item": "nuclearcraft:plate_elite"}, "@": {"item": "gscore:magnetic_coil"}}, "pattern": ["PEP", "@FA", "PEP"], "result": {"count": 1, "id": "nuclearcraft:ring_accelerator_controller"}})
 })

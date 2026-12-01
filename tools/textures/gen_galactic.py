@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Textures 16x16 des objets et blocs KubeJS « galactic: » de Galactic Science : Genèse.
+"""Textures 16x16 des objets et blocs KubeJS « gscore: » de Galactic Science : Genèse.
 
 Chaque texture est dessinée en code, sous forme de grille de 16 lignes de 16
 caractères. Le caractère « . » est transparent ; les autres caractères renvoient
@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 RACINE = Path(__file__).resolve().parents[2]
 PACK = RACINE / "pack" / "overrides" / "kubejs"
-TEXTURES = PACK / "assets" / "galactic" / "textures"
+TEXTURES = PACK / "assets" / "gscore" / "textures"
 REGISTRE = PACK / "startup_scripts" / "registry"
 PLANCHE_PAR_DEFAUT = Path("F:/dev-tmp/galactic/textures/planche.png")
 
@@ -987,7 +987,7 @@ def dessiner(nom: str, s: dict) -> Image.Image:
 
 def ids_registre(fichier: Path) -> set[str]:
     texte = fichier.read_text(encoding="utf-8")
-    return set(re.findall(r"event\.create\('galactic:([a-z0-9_]+)'", texte))
+    return set(re.findall(r"event\.create\('gscore:([a-z0-9_]+)'", texte))
 
 
 def verifier_registre() -> list[str]:

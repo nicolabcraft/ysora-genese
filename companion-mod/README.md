@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.8.0 (jalons 1 à 8). Il demande GeckoLib (même version que le pack, 4.9.3).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.8.1 (jalons 1 à 8). Il demande GeckoLib (même version que le pack, 4.9.3).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -95,19 +95,19 @@ Les blocs du cadre, le contrôleur et le portail sont à l'épreuve du dragon et
 
 1. **Emplacement.** Le mod cherche, dans 24 blocs autour du point d'apparition de Minecraft, l'endroit le plus plat (écart de hauteur sous une empreinte de 22 blocs de rayon). Un canyon ou un bord de plateau perd.
 2. **Cratère.** Cuvette de 2 à 3 blocs de profondeur et de 11 à 13 blocs de rayon, bord légèrement relevé, qui suit le relief au lieu de l'aplatir. Régolithe compacté, pierre pavée de régolithe, et près du centre du verre teinté et de l'obsidienne (vitrification).
-3. **Fuselage.** Deux tronçons cylindriques de 5 à 7 blocs de diamètre, inclinés selon la pente : l'avant (19 à 21 blocs, nez scellé et à moitié enterré, extrémité arrachée) et la poupe (9 à 11 blocs, lancée sur le côté, tournée et roulée, tuyère noircie). Peau en béton blanc avec bandes orange, nervure et débris en `galactic:hull_plating`, hublots en verre, brèches, suie, barres de fer arrachées sur les bords déchirés. L'extrémité arrachée de l'avant a le toit ouvert.
+3. **Fuselage.** Deux tronçons cylindriques de 5 à 7 blocs de diamètre, inclinés selon la pente : l'avant (19 à 21 blocs, nez scellé et à moitié enterré, extrémité arrachée) et la poupe (9 à 11 blocs, lancée sur le côté, tournée et roulée, tuyère noircie). Peau en béton blanc avec bandes orange, nervure et débris en `gscore:hull_plating`, hublots en verre, brèches, suie, barres de fer arrachées sur les bords déchirés. L'extrémité arrachée de l'avant a le toit ouvert.
 4. **Intérieur.** Sol en plaques de pierre lisse. Dans la baie ouverte de l'avant : la capsule cryogénique (socle de fer, lit de glace bleue, parois de verre bleuté, voyant lumineux, couvercle arraché appuyé sur le côté) et le poste de VESTA (lutrin face à la capsule, écran noir et cyan).
 5. **Fondations.** Sous chaque bloc de coque et de sol, le vide est comblé de régolithe jusqu'au sol (au plus 14 blocs : un tronçon au bord d'une falaise reste en surplomb). Rien ne flotte sur une pente.
 6. **Alentours.** Plaques de blindage, fragments orange, barres de fer tordues, éclats de verre teinté, taches de roche brûlée, et deux cheminées de béton avec un feu de camp allumé sur une botte de paille (colonne de fumée visible de loin, pas de bloc de feu, murs de deux blocs pour qu'on n'y marche pas par erreur).
 7. **Point d'apparition.** `setDefaultSpawnPos` sur la case devant le pied de la capsule, sous le ciel ouvert, et gamerule `spawnRadius` à 0 : tous les joueurs se réveillent exactement là.
 
-Si le pack n'a pas `galactic:hull_plating`, la coque et les débris passent en béton blanc.
+Si le pack n'a pas `gscore:hull_plating`, la coque et les débris passent en béton blanc.
 
 **Une seule fois.** Le monde est marqué (`PlanetState`) dès le premier démarrage, que l'épave ait été construite ou non. Elle n'est jamais reconstruite, et n'est jamais ajoutée à un monde déjà joué (le temps de jeu doit être à 0).
 
 **Butin.** Cinq barils, chacun avec une table de butin : cuisine `gscore:chests/meridian_galley` (deux barils : rations, algues séchées, pain, pommes de terre cuites, biscuits), soute `gscore:chests/meridian_cargo` (deux barils : ferraille, ficelle, silex, charbon, verre, parfois du blindage), laboratoire `gscore:chests/meridian_lab` (un baril : spores de spiruline, pousses de chêne, os, flacons, et toujours un seau). Aucun lingot de fer, aucun outil. Ces quantités complètent la caisse d'amorçage de la première quête sans la doubler.
 
-Les tables nomment les objets du pack (espace `galactic`) seulement dans de petites tables `gscore:chests/parts/*`, chargées sous la condition NeoForge `neoforge:item_exists`. Sans le pack, ces tables n'existent pas et les tables principales les tirent à vide, sans erreur ni message. Un `minecraft:item` dont l'id n'existe pas ferait au contraire rejeter toute la table avec une erreur : c'est pourquoi le mod ne le fait jamais. Quand le pack n'a pas `galactic:hull_plating` pour les blocs, le mod le détecte au chargement et se replie sur le béton blanc.
+Les tables nomment les objets du pack (espace `gscore`, comme le mod) seulement dans de petites tables `gscore:chests/parts/*`, chargées sous la condition NeoForge `neoforge:item_exists`. Sans le pack, ces tables n'existent pas et les tables principales les tirent à vide, sans erreur ni message. Un `minecraft:item` dont l'id n'existe pas ferait au contraire rejeter toute la table avec une erreur : c'est pourquoi le mod ne le fait jamais. Quand le pack n'a pas `gscore:hull_plating` pour les blocs, le mod le détecte au chargement et se replie sur le béton blanc.
 
 Dans le pack, Lootr transforme ces barils en barils Lootr au chargement du chunk (butin séparé par joueur). Les tables restent celles du mod.
 
@@ -248,7 +248,7 @@ Les Architectes ont laissé des archives sous le régolithe. Elles se trouvent d
 
 ### Les ruines
 
-**Où.** Structure `gscore:architect_ruin`, dans les biomes de l'étiquette `gscore:has_architect_ruin` (par défaut les cinq biomes `galactic:*` d'Ysora, déclarés comme optionnels : sans le pack, aucune ruine n'apparaît). Espacement `random_spread` de 48 régions de chunks (une ruine tous les 768 blocs environ), séparation de 24, à l'étape `surface_structures` (`data/gscore/worldgen/structure_set/architect_ruins.json`). La salle est creusée de trois blocs sous la surface la plus basse des alentours : la moitié basse est dans le sol, le toit et le haut des murs dépassent. Tout est calculé en code (`RuinLayout`) à partir de la graine du monde et de la position : la même ruine donne toujours le même ordre et les mêmes fissures, et une limite de chunk ne change rien. `locate structure gscore:architect_ruin` la trouve.
+**Où.** Structure `gscore:architect_ruin`, dans les biomes de l'étiquette `gscore:has_architect_ruin` (par défaut les cinq biomes `gscore:*` d'Ysora, déclarés comme optionnels : sans le pack, aucune ruine n'apparaît). Espacement `random_spread` de 48 régions de chunks (une ruine tous les 768 blocs environ), séparation de 24, à l'étape `surface_structures` (`data/gscore/worldgen/structure_set/architect_ruins.json`). La salle est creusée de trois blocs sous la surface la plus basse des alentours : la moitié basse est dans le sol, le toit et le haut des murs dépassent. Tout est calculé en code (`RuinLayout`) à partir de la graine du monde et de la position : la même ruine donne toujours le même ordre et les mêmes fissures, et une limite de chunk ne change rien. `locate structure gscore:architect_ruin` la trouve.
 
 **La salle.** 17 x 17 blocs en `gscore:silent_stone` et `gscore:silent_glyph` (incassables en survie, comme l'arène du Silence), quatre piliers, quatre lanternes d'âme, un toit éboulé par endroits, de la poussière de régolithe qui a coulé par l'entrée. L'entrée est au sud (avant rotation), au bout d'une rampe de pierre pavée de régolithe qui monte à la surface. Elle est tournée au hasard de 0, 90, 180 ou 270 degrés.
 
@@ -263,7 +263,7 @@ Les Architectes ont laissé des archives sous le régolithe. Elles se trouvent d
 **Les Échos de pierre.** Des zombies momifiés (`minecraft:husk`) renommés « Écho de pierre » (`entity.gscore.stone_echo`), 40 points de vie (`guardHealth`), résistants au recul, épée de pierre, casque de fer, plastron de fer ou de mailles. Ils ne lâchent pas leur équipement, portent l'étiquette `gscore_ruin_guard`, et ne disparaissent pas tout seuls. En difficulté paisible, les monstres ne vivent pas : pas d'Échos.
 
 **La chambre.** Au fond de la salle, derrière un mur scellé (la porte fait deux blocs de haut) : un coffre de butin (`gscore:chests/architect_ruin`) et un `gscore:archive_terminal`.
-- **Butin** : de 1 à 3 `galactic:architect_fragment` (dans la table `gscore:chests/parts/architect_fragment`, chargée seulement si l'objet existe, comme au jalon 3 : sans le pack elle est vide, sans erreur), 1 à 3 objets rares (diamant, émeraude, éclat d'écho, éclat d'améthyste, perle d'Ender, pomme dorée, fiole d'expérience, lapis) et du régolithe. Lootr le sépare par joueur.
+- **Butin** : de 1 à 3 `gscore:architect_fragment` (dans la table `gscore:chests/parts/architect_fragment`, chargée seulement si l'objet existe, comme au jalon 3 : sans le pack elle est vide, sans erreur), 1 à 3 objets rares (diamant, émeraude, éclat d'écho, éclat d'améthyste, perle d'Ender, pomme dorée, fiole d'expérience, lapis) et du régolithe. Lootr le sépare par joueur.
 - **Terminal** : un clic droit rejoue un Écho, un texte de lore traduit (`echo.gscore.0` à `8`, neuf textes). Le texte dépend de la position du terminal, deux ruines proches ne disent pas la même chose.
 
 ### Le Décodeur
@@ -278,14 +278,14 @@ Les décodages sont en datapack, `data/<ns>/gscore/decoding/<nom>.json` :
 
 | Clé | Rôle |
 |---|---|
-| `input` | objet (`galactic:architect_fragment`) ou étiquette d'objets (`#ns:tag`), jamais résolu au chargement : un objet d'un mod absent ne casse rien |
+| `input` | objet (`gscore:architect_fragment`) ou étiquette d'objets (`#ns:tag`), jamais résolu au chargement : un objet d'un mod absent ne casse rien |
 | `count` | objets consommés par décodage, 1 par défaut |
 | `energy` | FE pour tout le décodage, 20000 par défaut |
 | `duration` | ticks, 200 par défaut |
 | `research` | `random` (par défaut) : une recherche que l'opérateur ne connaît pas, dont le palier est atteint et dont les prérequis sont connus. Ou l'id d'une recherche précise |
 | `outputs` | objets rendus (`item`, `count`) ; ceux qui n'existent pas sont ignorés |
 
-Défaut du mod (`data/gscore/gscore/decoding/architect_fragment.json`) : `galactic:architect_fragment`, 20000 FE, 200 ticks, recherche au hasard, rend un `galactic:decoded_fragment` s'il existe. NBT du bloc (pour les tests avec `data merge block`) : `Input`, `Output` (objets), `Energy` (FE), `Progress` (ticks), `Operator` (UUID).
+Défaut du mod (`data/gscore/gscore/decoding/architect_fragment.json`) : `gscore:architect_fragment`, 20000 FE, 200 ticks, recherche au hasard, rend un `gscore:decoded_fragment` s'il existe. NBT du bloc (pour les tests avec `data merge block`) : `Input`, `Output` (objets), `Energy` (FE), `Progress` (ticks), `Operator` (UUID).
 
 ### Les recherches
 
@@ -397,7 +397,7 @@ Fichier serveur `serverconfig/gscore-gate-server.toml` (Portes des Architectes),
 | `minStage` | `5` | palier pour ouvrir une Porte vers le Vide ou Sylve, 1 à 6 |
 | `netherMinStage` | `3` | palier pour ouvrir une Porte vers le Manteau |
 | `energyPerActivation` | `1000000` | FE que le contrôleur doit contenir et qui sont consommés, 0 pour gratuit |
-| `keyItem` | `""` | id d'objet de la clé consommée dans l'inventaire du joueur (le pack met `galactic:gate_key`), vide pour aucune. Un id qui ne correspond à aucun objet garde les Portes fermées |
+| `keyItem` | `""` | id d'objet de la clé consommée dans l'inventaire du joueur (le pack met `gscore:gate_key`), vide pour aucune. Un id qui ne correspond à aucun objet garde les Portes fermées |
 | `openSeconds` | `60` | durée d'ouverture, 0 pour rester ouverte jusqu'à fermeture à la main ou cadre brisé. Les Portes de retour ne se ferment jamais |
 | `teleportEntities` | `false` | laisse passer mobs et objets au sol, les joueurs passent toujours |
 | `returnGateSearchRadius` | `64` | une arrivée ne construit de Porte de retour que s'il n'y en a pas déjà une dans ce rayon (horizontal) |
@@ -426,7 +426,7 @@ Fichier serveur `serverconfig/gscore-silence-server.toml` (Cœur du Silence).
 
 | Section et clé | Défaut | Rôle |
 |---|---|---|
-| `[silence_heart]` `offeringItem` | `minecraft:nether_star` | id de l'objet que l'autel demande, un par invocation (le pack met `galactic:synthesis_core`). Un id inconnu laisse l'autel muet |
+| `[silence_heart]` `offeringItem` | `minecraft:nether_star` | id de l'objet que l'autel demande, un par invocation (le pack met `gscore:synthesis_core`). Un id inconnu laisse l'autel muet |
 | `[silence_heart]` `ritualSeconds` | `10` | durée de la mise en scène entre l'offrande et l'apparition |
 | `[silence_heart]` `abandonSeconds` | `60` | secondes sans joueur vivant dans l'arène avant que le Cœur disparaisse (offrande perdue) |
 | `[silence_heart]` `health` | `1500.0` | points de vie effectifs pour un joueur au niveau 0 (jauge plafonnée à 1024, dégâts réduits au dessus) |

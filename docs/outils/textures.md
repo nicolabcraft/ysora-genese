@@ -1,6 +1,6 @@
 # Générateur de textures
 
-`tools/textures/gen_galactic.py` dessine en code les textures 16x16 des objets et blocs `galactic:` du pack. Chaque texture est une grille de caractères : on modifie le dessin à la main dans le script, puis on relance la commande. Seule dépendance : Pillow.
+`tools/textures/gen_galactic.py` dessine en code les textures 16x16 des objets et blocs `gscore:` du pack. Chaque texture est une grille de caractères : on modifie le dessin à la main dans le script, puis on relance la commande. Seule dépendance : Pillow.
 
 ```
 python tools/textures/gen_galactic.py                   # écrit les PNG et la planche
@@ -10,8 +10,8 @@ python tools/textures/gen_galactic.py --planche CHEMIN  # planche ailleurs
 
 Sorties :
 
-- `pack/overrides/kubejs/assets/galactic/textures/item/<id>.png` pour les objets ;
-- `pack/overrides/kubejs/assets/galactic/textures/block/<id>.png` pour les blocs ;
+- `pack/overrides/kubejs/assets/gscore/textures/item/<id>.png` pour les objets ;
+- `pack/overrides/kubejs/assets/gscore/textures/block/<id>.png` pour les blocs ;
 - la planche de contrôle, par défaut `F:/dev-tmp/galactic/textures/planche.png` : toutes les textures agrandies x8, avec leur nom dessous. Ce dossier est temporaire et hors du dépôt.
 
 **Ne jamais éditer les PNG à la main** : le script les écrase à chaque lancement.
@@ -47,7 +47,7 @@ SPRITES["hull_plate"] = sprite(
 
 ## Ajouter un objet ou un bloc
 
-1. Déclarer l'objet dans `startup_scripts/registry/items.js` ou `blocks.js`, puis ajouter son nom dans `assets/galactic/lang/fr_fr.json` et `en_us.json`.
+1. Déclarer l'objet dans `startup_scripts/registry/items.js` ou `blocks.js`, puis ajouter son nom dans `assets/gscore/lang/fr_fr.json` et `en_us.json`.
 2. Ajouter une entrée `SPRITES["<id>"]` dans le script, dans la section de son ère (ère 0 à ère 6), dans « Composants mécaniques et monnaie » pour les composants Create + IE et la monnaie, ou dans « Blocs ».
 3. Relancer le script.
 

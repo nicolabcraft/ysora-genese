@@ -1,6 +1,6 @@
 # Refonte des recettes par mod
 
-Référence pour les scripts `pack/overrides/kubejs/server_scripts/recipes/mods/<mod>.js`. Les composants d'ère (`galactic:*`) sont décrits dans `docs/03-architecture.md` section 4 et implémentés dans `recipes/era*.js`.
+Référence pour les scripts `pack/overrides/kubejs/server_scripts/recipes/mods/<mod>.js`. Les composants d'ère (`gscore:*`) sont décrits dans `docs/03-architecture.md` section 4 et implémentés dans `recipes/era*.js`.
 
 Principe : chaque machine « clé » d'un mod exige le composant de l'ère où le mod doit arriver, et au moins une matière d'une autre branche. On ne bloque pas les objets de base (câbles, tuyaux simples) pour ne pas rendre le jeu pénible.
 

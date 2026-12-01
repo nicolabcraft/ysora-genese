@@ -32,7 +32,7 @@ PLATEAU_BIOME_C = 0.25
 ICE_HUMIDITY = 0.20
 
 # ------------------------------------------------------------------ bruit
-dump("galactic/worldgen/noise/ysora_crater.json",
+dump("gscore/worldgen/noise/ysora_crater.json",
      {"firstOctave": -7, "amplitudes": [1.0, 0.0, 0.3]})
 
 
@@ -45,20 +45,20 @@ def spline(coord, points):
     return {"type": "minecraft:spline", "spline": {"coordinate": coord, "points": points}}
 
 
-dump("galactic/worldgen/density_function/ysora/crater_noise.json",
-     {"type": "minecraft:noise", "noise": "galactic:ysora_crater", "xz_scale": 1.0, "y_scale": 0.0})
+dump("gscore/worldgen/density_function/ysora/crater_noise.json",
+     {"type": "minecraft:noise", "noise": "gscore:ysora_crater", "xz_scale": 1.0, "y_scale": 0.0})
 
-dump("galactic/worldgen/density_function/ysora/crater_offset.json", spline(
-    "galactic:ysora/crater_noise",
+dump("gscore/worldgen/density_function/ysora/crater_offset.json", spline(
+    "gscore:ysora/crater_noise",
     [pt(CRATER_RIM - 0.04, 0.0), pt(CRATER_RIM + 0.04, RIM_HEIGHT), pt(CRATER_FLOOR + 0.04, CRATER_DEPTH),
      pt(0.55, CRATER_DEPTH - 0.02), pt(1.5, CRATER_DEPTH - 0.02)]))
 
 w0, w1 = CANYON_FLOOR_W, CANYON_WALL_W
-dump("galactic/worldgen/density_function/ysora/canyon_offset.json", spline(
+dump("gscore/worldgen/density_function/ysora/canyon_offset.json", spline(
     "minecraft:overworld/ridges",
     [pt(-w1, 0.0), pt(-w0, CANYON_DEPTH), pt(w0, CANYON_DEPTH), pt(w1, 0.0)]))
 
-dump("galactic/worldgen/density_function/ysora/plateau_offset.json", spline(
+dump("gscore/worldgen/density_function/ysora/plateau_offset.json", spline(
     "minecraft:overworld/continents",
     [pt(PLATEAU_C[0], 0.0), pt(PLATEAU_C[1], PLATEAU_HEIGHT), pt(1.2, PLATEAU_HEIGHT)]))
 
@@ -70,27 +70,27 @@ def add(*args):
     return out
 
 
-dump("galactic/worldgen/density_function/ysora/offset.json", {
+dump("gscore/worldgen/density_function/ysora/offset.json", {
     "type": "minecraft:flat_cache",
     "argument": {"type": "minecraft:cache_2d", "argument": add(
-        "minecraft:overworld/offset", "galactic:ysora/crater_offset",
-        "galactic:ysora/canyon_offset", "galactic:ysora/plateau_offset")}})
+        "minecraft:overworld/offset", "gscore:ysora/crater_offset",
+        "gscore:ysora/canyon_offset", "gscore:ysora/plateau_offset")}})
 
-dump("galactic/worldgen/density_function/ysora/depth.json", {
+dump("gscore/worldgen/density_function/ysora/depth.json", {
     "type": "minecraft:add",
     "argument1": {"type": "minecraft:y_clamped_gradient", "from_value": 1.5, "from_y": -64, "to_value": -1.5, "to_y": 320},
-    "argument2": "galactic:ysora/offset"})
+    "argument2": "gscore:ysora/offset"})
 
 
 def swap(obj):
     s = json.dumps(obj)
-    s = s.replace('"minecraft:overworld/depth"', '"galactic:ysora/depth"')
-    s = s.replace('"minecraft:overworld/sloped_cheese"', '"galactic:ysora/sloped_cheese"')
+    s = s.replace('"minecraft:overworld/depth"', '"gscore:ysora/depth"')
+    s = s.replace('"minecraft:overworld/sloped_cheese"', '"gscore:ysora/sloped_cheese"')
     return json.loads(s)
 
 
 van_sloped = json.loads((VAN / "density_function/overworld/sloped_cheese.json").read_text())
-dump("galactic/worldgen/density_function/ysora/sloped_cheese.json", swap(van_sloped))
+dump("gscore/worldgen/density_function/ysora/sloped_cheese.json", swap(van_sloped))
 
 # ------------------------------------------------------------------ noise settings
 ns = json.loads((VAN / "noise_settings/overworld.json").read_text())
@@ -100,15 +100,15 @@ ns["aquifers_enabled"] = False
 ns["ore_veins_enabled"] = False
 ns["sea_level"] = -64   # pas de niveau de la mer : aucun mod ne remplit d'eau jusqu'a y=63
 router = swap(ns["noise_router"])
-router["depth"] = "galactic:ysora/depth"
-router["temperature"] = "galactic:ysora/crater_noise"
+router["depth"] = "gscore:ysora/depth"
+router["temperature"] = "gscore:ysora/crater_noise"
 ns["noise_router"] = router
 
 
 def block(state): return {"type": "minecraft:block", "result_state": state}
 def cond(if_true, then_run): return {"type": "minecraft:condition", "if_true": if_true, "then_run": then_run}
 def seq(*rules): return {"type": "minecraft:sequence", "sequence": list(rules)}
-def biome(*ids): return {"type": "minecraft:biome", "biome_is": [f"galactic:{i}" for i in ids]}
+def biome(*ids): return {"type": "minecraft:biome", "biome_is": [f"gscore:{i}" for i in ids]}
 def depth(offset, secondary=0): return {"type": "minecraft:stone_depth", "add_surface_depth": False, "offset": offset,
                                         "secondary_depth_range": secondary, "surface_type": "floor"}
 def nthr(noise, lo, hi): return {"type": "minecraft:noise_threshold", "noise": noise, "min_threshold": lo, "max_threshold": hi}
@@ -136,7 +136,7 @@ surface = seq(
             cond(depth(1, 3), block(REGOLITH)))),
         # champs de crateres : bord en roche paveee (ejectas), fond et reste en regolithe
         cond(biome("crater_fields"), seq(
-            cond(depth(0, 0), cond(nthr("galactic:ysora_crater", CRATER_RIM, CRATER_FLOOR), block(COBBLED))),
+            cond(depth(0, 0), cond(nthr("gscore:ysora_crater", CRATER_RIM, CRATER_FLOOR), block(COBBLED))),
             cond(depth(1, 3), block(REGOLITH)))),
         # canyons morts : regolithe mince, les parois restent nues
         cond(biome("dead_canyons"), cond(depth(0, 2), block(REGOLITH))),
@@ -147,7 +147,7 @@ surface = seq(
          block({"Name": "minecraft:deepslate", "Properties": {"axis": "y"}})),
 )
 ns["surface_rule"] = surface
-dump("galactic/worldgen/noise_settings/ysora.json", ns)
+dump("gscore/worldgen/noise_settings/ysora.json", ns)
 
 # ------------------------------------------------------------------ biomes
 MONSTERS = [
@@ -157,10 +157,10 @@ MONSTERS = [
     {"type": "minecraft:creeper", "weight": 100, "minCount": 4, "maxCount": 4},
     {"type": "minecraft:enderman", "weight": 10, "minCount": 1, "maxCount": 4},
 ]
-ORES = ["galactic:ore_tuff_deep", "galactic:ore_coal_deep", "galactic:ore_iron_deep", "galactic:ore_iron_surface",
-        "galactic:ore_copper_deep", "galactic:ore_copper_surface", "galactic:ore_gold_deep",
-        "galactic:ore_redstone_deep", "galactic:ore_lapis_deep", "galactic:ore_diamond_deep",
-        "galactic:ore_diamond_large_deep"]
+ORES = ["gscore:ore_tuff_deep", "gscore:ore_coal_deep", "gscore:ore_iron_deep", "gscore:ore_iron_surface",
+        "gscore:ore_copper_deep", "gscore:ore_copper_surface", "gscore:ore_gold_deep",
+        "gscore:ore_redstone_deep", "gscore:ore_lapis_deep", "gscore:ore_diamond_deep",
+        "gscore:ore_diamond_large_deep"]
 
 
 def mk_biome(temp, sky, fog):
@@ -183,11 +183,11 @@ def mk_biome(temp, sky, fog):
     }
 
 
-dump("galactic/worldgen/biome/regolith_plains.json", mk_biome(0.4, 0xD2C6A6, 0xB5A78C))
-dump("galactic/worldgen/biome/crater_fields.json", mk_biome(0.45, 0xD4C09C, 0xB9A084))
-dump("galactic/worldgen/biome/basalt_highlands.json", mk_biome(0.2, 0xC4BBA6, 0xA39A88))
-dump("galactic/worldgen/biome/regolith_ice_plains.json", mk_biome(-0.2, 0xD6D0BC, 0xBDB9A8))
-dump("galactic/worldgen/biome/dead_canyons.json", mk_biome(0.5, 0xCFB78F, 0xAE9A78))
+dump("gscore/worldgen/biome/regolith_plains.json", mk_biome(0.4, 0xD2C6A6, 0xB5A78C))
+dump("gscore/worldgen/biome/crater_fields.json", mk_biome(0.45, 0xD4C09C, 0xB9A084))
+dump("gscore/worldgen/biome/basalt_highlands.json", mk_biome(0.2, 0xC4BBA6, 0xA39A88))
+dump("gscore/worldgen/biome/regolith_ice_plains.json", mk_biome(-0.2, 0xD6D0BC, 0xBDB9A8))
+dump("gscore/worldgen/biome/dead_canyons.json", mk_biome(0.5, 0xCFB78F, 0xAE9A78))
 
 
 # ------------------------------------------------------------------ minerais
@@ -200,11 +200,11 @@ def targets(stone_state, deep_state, stone=True, deep=True):
     return t
 
 
-dump("galactic/worldgen/configured_feature/ore_diamond_deepslate.json", {
+dump("gscore/worldgen/configured_feature/ore_diamond_deepslate.json", {
     "type": "minecraft:ore",
     "config": {"size": 5, "discard_chance_on_air_exposure": 0.5,
                "targets": targets(None, {"Name": "minecraft:deepslate_diamond_ore"}, stone=False)}})
-dump("galactic/worldgen/configured_feature/ore_diamond_large_deepslate.json", {
+dump("gscore/worldgen/configured_feature/ore_diamond_large_deepslate.json", {
     "type": "minecraft:ore",
     "config": {"size": 10, "discard_chance_on_air_exposure": 0.7,
                "targets": targets(None, {"Name": "minecraft:deepslate_diamond_ore"}, stone=False)}})
@@ -224,22 +224,22 @@ def placed(feature, count, hmin, hmax, shape="uniform", rarity=None):
 
 
 # profondeur (y < 0, normal) : charbon et metaux ; surface : rares, pas de charbon au-dessus de y=0
-dump("galactic/worldgen/placed_feature/ore_tuff_deep.json", placed("minecraft:ore_tuff", 2, -64, 0))
-dump("galactic/worldgen/placed_feature/ore_coal_deep.json", placed("minecraft:ore_coal_buried", 14, -64, -6))
-dump("galactic/worldgen/placed_feature/ore_iron_deep.json", placed("minecraft:ore_iron", 10, -64, -2, "trapezoid"))
-dump("galactic/worldgen/placed_feature/ore_iron_surface.json", placed("minecraft:ore_iron_small", None, 4, 72, rarity=4))
-dump("galactic/worldgen/placed_feature/ore_copper_deep.json", placed("minecraft:ore_copper_small", 8, -64, -2, "trapezoid"))
-dump("galactic/worldgen/placed_feature/ore_copper_surface.json", placed("minecraft:ore_copper_small", None, 4, 72, rarity=5))
-dump("galactic/worldgen/placed_feature/ore_gold_deep.json", placed("minecraft:ore_gold", 4, -64, -8))
-dump("galactic/worldgen/placed_feature/ore_redstone_deep.json", placed("minecraft:ore_redstone", 6, -64, -8))
-dump("galactic/worldgen/placed_feature/ore_lapis_deep.json", placed("minecraft:ore_lapis", 2, -60, -4, "trapezoid"))
-dump("galactic/worldgen/placed_feature/ore_diamond_deep.json", placed("galactic:ore_diamond_deepslate", 5, -64, -10, "trapezoid"))
-dump("galactic/worldgen/placed_feature/ore_diamond_large_deep.json", placed("galactic:ore_diamond_large_deepslate", None, -64, -14, "trapezoid", rarity=9))
+dump("gscore/worldgen/placed_feature/ore_tuff_deep.json", placed("minecraft:ore_tuff", 2, -64, 0))
+dump("gscore/worldgen/placed_feature/ore_coal_deep.json", placed("minecraft:ore_coal_buried", 14, -64, -6))
+dump("gscore/worldgen/placed_feature/ore_iron_deep.json", placed("minecraft:ore_iron", 10, -64, -2, "trapezoid"))
+dump("gscore/worldgen/placed_feature/ore_iron_surface.json", placed("minecraft:ore_iron_small", None, 4, 72, rarity=4))
+dump("gscore/worldgen/placed_feature/ore_copper_deep.json", placed("minecraft:ore_copper_small", 8, -64, -2, "trapezoid"))
+dump("gscore/worldgen/placed_feature/ore_copper_surface.json", placed("minecraft:ore_copper_small", None, 4, 72, rarity=5))
+dump("gscore/worldgen/placed_feature/ore_gold_deep.json", placed("minecraft:ore_gold", 4, -64, -8))
+dump("gscore/worldgen/placed_feature/ore_redstone_deep.json", placed("minecraft:ore_redstone", 6, -64, -8))
+dump("gscore/worldgen/placed_feature/ore_lapis_deep.json", placed("minecraft:ore_lapis", 2, -60, -4, "trapezoid"))
+dump("gscore/worldgen/placed_feature/ore_diamond_deep.json", placed("gscore:ore_diamond_deepslate", 5, -64, -10, "trapezoid"))
+dump("gscore/worldgen/placed_feature/ore_diamond_large_deep.json", placed("gscore:ore_diamond_large_deepslate", None, -64, -14, "trapezoid", rarity=9))
 
 
 # ------------------------------------------------------------------ biome source, preset, dimension
 def entry(b, temp, hum, cont, ero, weird):
-    return {"biome": f"galactic:{b}", "parameters": {
+    return {"biome": f"gscore:{b}", "parameters": {
         "temperature": temp, "humidity": hum, "continentalness": cont, "erosion": ero, "weirdness": weird,
         "depth": [-1.0, 1.0], "offset": 0.0}}
 
@@ -262,7 +262,7 @@ overworld_dim = {
     "type": "minecraft:overworld",
     "generator": {"type": "minecraft:noise",
                   "biome_source": {"type": "minecraft:multi_noise", "biomes": biomes},
-                  "settings": "galactic:ysora"},
+                  "settings": "gscore:ysora"},
 }
 dump("minecraft/dimension/overworld.json", overworld_dim)
 preset = json.loads((VAN / "world_preset/normal.json").read_text())
@@ -270,7 +270,7 @@ preset["dimensions"]["minecraft:overworld"] = overworld_dim
 dump("minecraft/worldgen/world_preset/normal.json", preset)
 
 # ------------------------------------------------------------------ tags
-ALL = [f"galactic:{b}" for b in ("regolith_plains", "crater_fields", "basalt_highlands", "regolith_ice_plains", "dead_canyons")]
+ALL = [f"gscore:{b}" for b in ("regolith_plains", "crater_fields", "basalt_highlands", "regolith_ice_plains", "dead_canyons")]
 dump("minecraft/tags/worldgen/biome/is_overworld.json", {"replace": False, "values": ALL})
 
 

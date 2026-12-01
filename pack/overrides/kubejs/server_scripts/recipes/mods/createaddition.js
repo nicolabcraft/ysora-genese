@@ -6,9 +6,9 @@
 ServerEvents.recipes(event => {
   const redo = (oldId, recipe) => {
     event.remove({ id: oldId })
-    event.custom(recipe).id('galactic:mods/createaddition/' + oldId.split(':')[1].replace(/\//g, '_'))
+    event.custom(recipe).id('gscore:mods/createaddition/' + oldId.split(':')[1].replace(/\//g, '_'))
   }
 
   // Alternateur : un mécanisme atmosphérique dans un coin vide de l'assemblage mécanique.
-  redo('createaddition:mechanical_crafting/alternator', {"type": "create:mechanical_crafting", "accept_mirrored": true, "category": "misc", "key": {"A": {"item": "create:andesite_alloy"}, "I": {"tag": "c:plates/iron"}, "R": {"tag": "c:rods/iron"}, "S": {"item": "createaddition:copper_spool"}, "@": {"item": "galactic:atmospheric_mechanism"}}, "pattern": ["@ A  ", " ISI ", "ISRSI", " ISI ", "  A  "], "result": {"count": 1, "id": "createaddition:alternator"}})
+  redo('createaddition:mechanical_crafting/alternator', {"type": "create:mechanical_crafting", "accept_mirrored": true, "category": "misc", "key": {"A": {"item": "create:andesite_alloy"}, "I": {"tag": "c:plates/iron"}, "R": {"tag": "c:rods/iron"}, "S": {"item": "createaddition:copper_spool"}, "@": {"item": "gscore:atmospheric_mechanism"}}, "pattern": ["@ A  ", " ISI ", "ISRSI", " ISI ", "  A  "], "result": {"count": 1, "id": "createaddition:alternator"}})
 })

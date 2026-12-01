@@ -3,23 +3,23 @@
 // Composant pivot : Clé de Porte. Le palier 5 active les Portes des Architectes.
 
 ServerEvents.recipes(event => {
-  const ID = path => `galactic:era5/${path}`
+  const ID = path => `gscore:era5/${path}`
 
   event.custom({
     type: 'powah:energizing',
     energy: 2000000,
     ingredients: [
-      { item: 'galactic:architect_fragment' },
-      { item: 'galactic:ionic_processor' }
+      { item: 'gscore:architect_fragment' },
+      { item: 'gscore:ionic_processor' }
     ],
-    result: { id: 'galactic:decoded_fragment', count: 1 }
+    result: { id: 'gscore:decoded_fragment', count: 1 }
   }).id(ID('decoded_fragment'))
 
-  event.shaped('galactic:gate_key', ['DOD', 'RCR', 'DOD'], {
-    D: 'galactic:decoded_fragment',
+  event.shaped('gscore:gate_key', ['DOD', 'RCR', 'DOD'], {
+    D: 'gscore:decoded_fragment',
     O: 'ad_astra:desh_plate',
-    R: 'galactic:resonance_alloy',
-    C: 'galactic:magnetic_coil'
+    R: 'gscore:resonance_alloy',
+    C: 'gscore:magnetic_coil'
   }).id(ID('gate_key'))
 })
 
@@ -28,14 +28,14 @@ ServerEvents.recipes(event => {
 ServerEvents.recipes(event => {
   event.shaped('4x gscore:gate_frame', ['SSS', 'SRS', 'SSS'], {
     S: 'minecraft:polished_deepslate',
-    R: 'galactic:resonance_alloy'
-  }).id('galactic:era5/gate_frame')
+    R: 'gscore:resonance_alloy'
+  }).id('gscore:era5/gate_frame')
 
   event.shaped('gscore:gate_controller', ['FDF', 'CKC', 'FPF'], {
     F: 'gscore:gate_frame',
-    D: 'galactic:decoded_fragment',
-    C: 'galactic:magnetic_coil',
-    K: 'galactic:gate_key',
-    P: 'galactic:ionic_processor'
-  }).id('galactic:era5/gate_controller')
+    D: 'gscore:decoded_fragment',
+    C: 'gscore:magnetic_coil',
+    K: 'gscore:gate_key',
+    P: 'gscore:ionic_processor'
+  }).id('gscore:era5/gate_controller')
 })
