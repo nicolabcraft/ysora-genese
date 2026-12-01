@@ -79,7 +79,7 @@ quests:
     dependencies: [connecteurs]
     title: {fr: "L'accumulateur", en: "The accumulator"}
     subtitle: {fr: "Tutoriel : stockage de Create Additions", en: "Tutorial: Create Additions storage"}
-    icon: createaddition:accumulator
+    icon: createaddition:modular_accumulator
     x: 6
     y: -6
     description:
@@ -92,7 +92,7 @@ quests:
         - ""
         - "Place a tower of modules, plug a connector into one. An outgoing redstone signal gives the charge percentage, handy to cut a backup generator."
     tasks:
-      - {type: item, item: createaddition:accumulator, count: 4}
+      - {type: item, item: createaddition:modular_accumulator, count: 4}
     rewards:
       - {type: xp, amount: 30}
 
@@ -100,20 +100,21 @@ quests:
     dependencies: [accumulateur]
     title: {fr: "Le brûleur à paille", en: "The straw burner"}
     subtitle: {fr: "Tutoriel : chaleur de biocarburant", en: "Tutorial: biofuel heat"}
-    icon: createaddition:liquid_blaze_burner
+    icon: createaddition:straw
     x: 8
     y: -6
     description:
       fr:
-        - "Un &ebrûleur de blaze&r qui boit au lieu de manger : le &ebrûleur à paille&r (liquide) se nourrit d'huile de graine ou de bioéthanol. Il chauffe vos bassins de Create sans une seule bûche."
+        - "Un &ebrûleur à blaze&r qui boit au lieu de manger : plantez-y une &epaille&r (clic droit), puis pompez-lui de l'huile de graine ou du bioéthanol. Il chauffe vos bassins de Create sans une seule bûche."
         - ""
         - "Le bioéthanol vient de la fermentation de vos récoltes. Mettre une usine d'huile sur l'orge n'est pas gaspiller : c'est l'ordre naturel des choses sur une planète sans pétrole."
       en:
-        - "A &eblaze burner&r that drinks instead of eating: the &estraw burner&r (liquid) feeds on seed oil or bioethanol. It heats your Create basins without a single log."
+        - "A &eblaze burner&r that drinks instead of eating: put a &estraw&r in it (right-click), then pump seed oil or bioethanol into it. It heats your Create basins without a single log."
         - ""
         - "Bioethanol comes from fermenting your harvests. Putting an oil mill on barley is not waste: it is the natural order of things on a planet without oil."
     tasks:
-      - {type: item, item: createaddition:liquid_blaze_burner}
+      - {type: item, item: create:blaze_burner}
+      - {type: item, item: createaddition:straw}
     rewards:
       - {type: item, item: createaddition:biomass_pellet, count: 16}
 

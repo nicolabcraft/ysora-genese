@@ -1,0 +1,939 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "haute_technologie"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "oritech:atomic_forge_block"
+	}
+	id: "3E8BBFFA112FDF0C"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6EEC212CB6EB8421"]
+			icon: {
+				id: "oritech:atomic_forge_block"
+			}
+			id: "2E78021E508E1A3F"
+			rewards: [{
+				count: 2
+				id: "62FBD5F3DFA6851F"
+				item: { count: 1, id: "galactic:ionic_processor" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "2C44AB45A0A80A6B"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E78021E508E1A3F"]
+			icon: {
+				id: "oritech:pulverizer_block"
+			}
+			id: "0297BCF60377C974"
+			rewards: [{
+				count: 8
+				id: "1E69FC92D1694564"
+				item: { count: 1, id: "oritech:energy_pipe" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "4EC6839E2D10305C"
+					item: { count: 1, id: "oritech:pulverizer_block" }
+					type: "item"
+				}
+				{
+					id: "6B9E6E1C30887EAF"
+					item: { count: 1, id: "oritech:foundry_block" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["0297BCF60377C974"]
+			icon: {
+				id: "oritech:fuel_generator_block"
+			}
+			id: "01D632DB7D104E09"
+			rewards: [{
+				id: "5286176C8B87026A"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					id: "4010461B3AC89E47"
+					item: { count: 1, id: "oritech:fuel_generator_block" }
+					type: "item"
+				}
+				{
+					id: "112E66B94D19E9AD"
+					item: { count: 1, id: "oritech:small_storage_block" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "5CEAF787265E599A"
+					item: { count: 1, id: "oritech:energy_pipe" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["01D632DB7D104E09"]
+			icon: {
+				id: "oritech:machine_speed_addon"
+			}
+			id: "382B5F4F6C0D46B9"
+			rewards: [{
+				id: "759A2234A8CF092F"
+				item: { count: 1, id: "oritech:machine_speed_addon" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "1FC0F1458101B148"
+					item: { count: 1, id: "oritech:machine_speed_addon" }
+					type: "item"
+				}
+				{
+					id: "1AEB727CBE6D9E49"
+					item: { count: 1, id: "oritech:machine_efficiency_addon" }
+					type: "item"
+				}
+				{
+					id: "3D5589CA3BF8D6A1"
+					item: { count: 1, id: "oritech:machine_yield_addon" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "4DB0C189CD6F2941"
+					item: { count: 1, id: "oritech:machine_extender" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["382B5F4F6C0D46B9"]
+			icon: {
+				id: "oritech:centrifuge_block"
+			}
+			id: "79A1EA7DBC508DD0"
+			rewards: [{
+				id: "068D9C3720BC2597"
+				type: "xp"
+				xp: 45
+			}]
+			tasks: [
+				{
+					id: "5A5EF51DA7FFC459"
+					item: { count: 1, id: "oritech:centrifuge_block" }
+					type: "item"
+				}
+				{
+					id: "60E864682C0FDFA0"
+					item: { count: 1, id: "oritech:cooler_block" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -8.0d
+		}
+		{
+			dependencies: [
+				"79A1EA7DBC508DD0"
+				"663AB57CADCDC608"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "oritech:centrifuge_block"
+			}
+			id: "26512116AB0E77CE"
+			rewards: [{
+				id: "3C57A799586DB94D"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "09828842B1FFFF41"
+				type: "checkmark"
+			}]
+			x: 10.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["26512116AB0E77CE"]
+			icon: {
+				id: "oritech:assembler_block"
+			}
+			id: "12D1857F622FE874"
+			rewards: [{
+				count: 4
+				id: "0922CE1BD5549AE2"
+				item: { count: 1, id: "oritech:magnetic_coil" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "09F829AB4E5C8195"
+					item: { count: 1, id: "oritech:assembler_block" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "31EE01402AF271A7"
+					item: { count: 1, id: "oritech:processing_unit" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["12D1857F622FE874"]
+			icon: {
+				id: "oritech:atomic_forge_block"
+			}
+			id: "5F27BA76F049C26F"
+			rewards: [
+				{
+					count: 4
+					id: "126185BB7A0015A4"
+					item: { count: 1, id: "oritech:adamant_ingot" }
+					type: "item"
+				}
+				{
+					id: "47912E529EF48E09"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "408D307C4DF5F879"
+					item: { count: 1, id: "oritech:atomic_forge_block" }
+					type: "item"
+				}
+				{
+					id: "140A2514752325EF"
+					item: { count: 1, id: "oritech:laser_arm_block" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["5F27BA76F049C26F"]
+			icon: {
+				id: "oritech:processing_unit"
+			}
+			id: "3D0EB4BA25996F52"
+			rewards: [
+				{
+					count: 2
+					id: "2CAA75C33066801B"
+					item: { count: 1, id: "oritech:advanced_computing_engine" }
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1237C2174D5A2790"
+					item: { count: 1, id: "oritech:duratium_ingot" }
+					type: "item"
+				}
+				{
+					id: "603E2DB89B029D26"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 32L
+					id: "5604B88959DD985B"
+					item: { count: 1, id: "oritech:processing_unit" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "50AA85043FFC4D37"
+					item: { count: 1, id: "oritech:superconductor" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["2E78021E508E1A3F"]
+			icon: {
+				id: "alchemistry:dissolver"
+			}
+			id: "663AB57CADCDC608"
+			rewards: [{
+				count: 8
+				id: "430D48B9776772A2"
+				item: { count: 1, id: "chemlib:iron" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5DA63D60AB2C1F0B"
+				item: { count: 1, id: "alchemistry:dissolver" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["663AB57CADCDC608"]
+			icon: {
+				id: "alchemistry:combiner"
+			}
+			id: "3B5333DA83C5CA2D"
+			rewards: [{
+				id: "0868C61E4B6CB113"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "45D40F9D594334A2"
+				item: { count: 1, id: "alchemistry:combiner" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3B5333DA83C5CA2D"]
+			icon: {
+				id: "alchemistry:atomizer"
+			}
+			id: "5B0291F0CD686AD9"
+			rewards: [{
+				id: "06F3B4F9A65D22AF"
+				type: "xp"
+				xp: 45
+			}]
+			tasks: [
+				{
+					id: "242C29F5315508B4"
+					item: { count: 1, id: "alchemistry:liquifier" }
+					type: "item"
+				}
+				{
+					id: "69B941106A999156"
+					item: { count: 1, id: "alchemistry:atomizer" }
+					type: "item"
+				}
+				{
+					id: "4CB2E1DE819E49AC"
+					item: { count: 1, id: "alchemistry:compactor" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5B0291F0CD686AD9"
+				"26512116AB0E77CE"
+			]
+			icon: {
+				id: "chemlib:silicon"
+			}
+			id: "0987199E85EAF856"
+			rewards: [
+				{
+					count: 32
+					id: "77FCDF54942D2D40"
+					item: { count: 1, id: "chemlib:sulfur" }
+					type: "item"
+				}
+				{
+					id: "44D40D6D6DDC4D12"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 256L
+					id: "539DD9F743E59DD5"
+					item: { count: 1, id: "chemlib:carbon" }
+					type: "item"
+				}
+				{
+					count: 256L
+					id: "642EC658EEF6474E"
+					item: { count: 1, id: "chemlib:silicon" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0987199E85EAF856"]
+			icon: {
+				id: "alchemistry:fission_chamber_controller"
+			}
+			id: "1D1CD7B1699BACA0"
+			rewards: [
+				{
+					count: 4
+					id: "7B9444AC79C80726"
+					item: { count: 1, id: "alchemistry:reactor_glass" }
+					type: "item"
+				}
+				{
+					id: "56F5CD48F516F57E"
+					type: "xp"
+					xp: 55
+				}
+			]
+			tasks: [
+				{
+					id: "74082F22C1226973"
+					item: { count: 1, id: "alchemistry:fission_chamber_controller" }
+					type: "item"
+				}
+				{
+					id: "690E1E3BFF9D7FFC"
+					item: { count: 1, id: "alchemistry:fission_core" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3855DC08D112938B"
+					item: { count: 1, id: "alchemistry:reactor_casing" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1D1CD7B1699BACA0"]
+			icon: {
+				id: "alchemistry:fusion_chamber_controller"
+			}
+			id: "738D1ED6EB0E1B2B"
+			rewards: [{
+				id: "5D64E178ED46E7CD"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [
+				{
+					id: "12F06515CC34B446"
+					item: { count: 1, id: "alchemistry:fusion_chamber_controller" }
+					type: "item"
+				}
+				{
+					id: "3C1CAF4F3383DCAD"
+					item: { count: 1, id: "alchemistry:fusion_core" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2E78021E508E1A3F"]
+			icon: {
+				id: "nuclearcraft:linear_accelerator_controller"
+			}
+			id: "4597D4AA9F92C151"
+			rewards: [
+				{
+					count: 16
+					id: "148D26CB61A0599C"
+					item: { count: 1, id: "nuclearcraft:accelerator_casing" }
+					type: "item"
+				}
+				{
+					id: "01D1065F4E50F297"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "02B34D70E1A62107"
+					item: { count: 1, id: "nuclearcraft:linear_accelerator_controller" }
+					type: "item"
+				}
+				{
+					id: "27869EDA0ECFC974"
+					item: { count: 1, id: "nuclearcraft:ring_accelerator_controller" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "55505E01DECFB9EA"
+					item: { count: 1, id: "nuclearcraft:basic_electromagnet" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4597D4AA9F92C151"]
+			icon: {
+				id: "nuclearcraft:fusion_reactor_core"
+			}
+			id: "6E362EF178CB1BB8"
+			rewards: [
+				{
+					count: 4
+					id: "071210280140D90F"
+					item: { count: 1, id: "nuclearcraft:fusion_reactor_glass" }
+					type: "item"
+				}
+				{
+					id: "43CC2E3364EA6374"
+					type: "xp"
+					xp: 70
+				}
+			]
+			tasks: [
+				{
+					id: "4B9F6744A3DC0EBF"
+					item: { count: 1, id: "nuclearcraft:fusion_reactor_core" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "659AC8673A5E3344"
+					item: { count: 1, id: "nuclearcraft:fusion_reactor_connector" }
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3C19D7893E18C9F4"
+					item: { count: 1, id: "nuclearcraft:fusion_reactor_casing" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"738D1ED6EB0E1B2B"
+				"6E362EF178CB1BB8"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "nuclearcraft:fusion_reactor_core"
+			}
+			id: "6F75486A1817A715"
+			rewards: [{
+				id: "19E462FF06D2B4DA"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "20767599980B9774"
+				type: "checkmark"
+			}]
+			x: 14.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6E362EF178CB1BB8"]
+			icon: {
+				id: "nuclearcraft:advanced_processor"
+			}
+			id: "63F89CFF0701D6F5"
+			rewards: [
+				{
+					count: 4
+					id: "1EACABDD54E02076"
+					item: { count: 1, id: "nuclearcraft:bscco_electromagnet" }
+					type: "item"
+				}
+				{
+					id: "629BDBFA1BEA673D"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 32L
+					id: "3314D6BB09BDF2C4"
+					item: { count: 1, id: "nuclearcraft:advanced_processor" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "722484F10A49F01E"
+					item: { count: 1, id: "nuclearcraft:coil_bscco" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2E78021E508E1A3F"
+				"298A70962B02986D"
+			]
+			icon: {
+				id: "hostilenetworks:sim_chamber"
+			}
+			id: "7D577A4602519F6F"
+			rewards: [
+				{
+					count: 2
+					id: "20DF0180D7A745D5"
+					item: { count: 1, id: "hostilenetworks:blank_data_model" }
+					type: "item"
+				}
+				{
+					id: "1F707A3986294FC9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "35B0E4CF0CCBC3C8"
+					item: { count: 1, id: "hostilenetworks:sim_chamber" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "7EC7632AE8C66911"
+					item: { count: 1, id: "hostilenetworks:blank_data_model" }
+					type: "item"
+				}
+				{
+					id: "7650ADD17E7A1086"
+					item: { count: 1, id: "hostilenetworks:deep_learner" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7D577A4602519F6F"]
+			icon: {
+				id: "hostilenetworks:loot_fabricator"
+			}
+			id: "027BD84D852B86FD"
+			rewards: [{
+				count: 8
+				id: "101C147BA5251D36"
+				item: { count: 1, id: "hostilenetworks:overworld_prediction" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "60EF45C63E5EC6CE"
+					item: { count: 1, id: "hostilenetworks:loot_fabricator" }
+					type: "item"
+				}
+				{
+					id: "151901D0DF46B8F7"
+					item: { count: 1, id: "hostilenetworks:fab_directive" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "2E5131D9900A254E"
+					item: { count: 1, id: "hostilenetworks:overworld_prediction" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["027BD84D852B86FD"]
+			icon: {
+				id: "minecraft:ender_pearl"
+			}
+			id: "3235D55C4CE3CB06"
+			rewards: [
+				{
+					id: "1B3670056F9DEE16"
+					item: { count: 1, id: "hostilenetworks:prediction_matrix" }
+					type: "item"
+				}
+				{
+					id: "0E2BB5454CB4D786"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 128L
+				id: "0FADA8035CEA43F7"
+				item: { count: 1, id: "minecraft:ender_pearl" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["298A70962B02986D"]
+			icon: {
+				id: "draconicevolution:crafting_core"
+			}
+			id: "5BBC3E8DDCC53BA8"
+			rewards: [
+				{
+					count: 8
+					id: "69C6E032C5D7402C"
+					item: { count: 1, id: "draconicevolution:draconium_dust" }
+					type: "item"
+				}
+				{
+					id: "5FA81B2FCA01ABFC"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "0CDB5527C57E3A10"
+					item: { count: 1, id: "draconicevolution:crafting_core" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "1C89652BB0081BEB"
+					item: { count: 1, id: "draconicevolution:basic_crafting_injector" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"5BBC3E8DDCC53BA8"
+				"7F18148C1575FF09"
+			]
+			icon: {
+				id: "draconicevolution:wyvern_core"
+			}
+			id: "1FB63BB99D6D59B2"
+			rewards: [
+				{
+					count: 2
+					id: "0B979B5BA0B18F58"
+					item: { count: 1, id: "draconicevolution:wyvern_crafting_injector" }
+					type: "item"
+				}
+				{
+					id: "6A8C9B3AEF5A7465"
+					type: "xp"
+					xp: 70
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "4630D3990EB0F84D"
+					item: { count: 1, id: "draconicevolution:draconium_ingot" }
+					type: "item"
+				}
+				{
+					id: "5731C48C93C88339"
+					item: { count: 1, id: "draconicevolution:draconium_core" }
+					type: "item"
+				}
+				{
+					id: "434C87DE0C0C93FE"
+					item: { count: 1, id: "draconicevolution:wyvern_core" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["1FB63BB99D6D59B2"]
+			icon: {
+				id: "draconicevolution:wyvern_chestpiece"
+			}
+			id: "0900017EF295C0C2"
+			rewards: [
+				{
+					id: "4602B56BC8FB90EA"
+					item: { count: 1, id: "draconicevolution:wyvern_energy_core" }
+					type: "item"
+				}
+				{
+					id: "46EDCB1E3429A5A6"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "7CF1C6F4279DC618"
+					item: { count: 1, id: "draconicevolution:wyvern_chestpiece" }
+					type: "item"
+				}
+				{
+					id: "6CD48C25ED0A3186"
+					item: { count: 1, id: "draconicevolution:wyvern_capacitor" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"0900017EF295C0C2"
+				"0E53005A8F5B9968"
+			]
+			icon: {
+				id: "draconicevolution:awakened_draconium_ingot"
+			}
+			id: "45E80345D671686A"
+			rewards: [
+				{
+					id: "4B453A7A24D3D5E6"
+					item: { count: 1, id: "draconicevolution:draconic_capacitor" }
+					type: "item"
+				}
+				{
+					id: "1E1CF6C9FAC28651"
+					type: "xp"
+					xp: 90
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "5B69D8AD12B61403"
+					item: { count: 1, id: "draconicevolution:awakened_draconium_ingot" }
+					type: "item"
+				}
+				{
+					id: "4295FF62BB6B6C4A"
+					item: { count: 1, id: "draconicevolution:awakened_core" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["45E80345D671686A"]
+			icon: {
+				id: "draconicevolution:reactor_core"
+			}
+			id: "3780294D48B75328"
+			rewards: [
+				{
+					count: 4
+					id: "1E7FE61D19CB6A96"
+					item: { count: 1, id: "draconicevolution:awakened_draconium_ingot" }
+					type: "item"
+				}
+				{
+					id: "75CF76C4FB5A9912"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [
+				{
+					id: "67F6B1E0A5CA88FF"
+					item: { count: 1, id: "draconicevolution:reactor_core" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3D5CA6B13CAFC5CC"
+					item: { count: 1, id: "draconicevolution:reactor_stabilizer" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "1AC75C55B55C639F"
+					item: { count: 1, id: "draconicevolution:reactor_injector" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"3D0EB4BA25996F52"
+				"6F75486A1817A715"
+				"63F89CFF0701D6F5"
+				"3235D55C4CE3CB06"
+				"3780294D48B75328"
+			]
+			icon: {
+				id: "galactic:synthesis_core"
+			}
+			id: "537848B0ED2B23A9"
+			rewards: [
+				{
+					count: 4
+					id: "626B346B4EFFEFF6"
+					item: { count: 1, id: "galactic:ionic_processor" }
+					type: "item"
+				}
+				{
+					id: "29D970329B464C77"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "1D87C7E956DEB4BF"
+				type: "checkmark"
+			}]
+			x: 18.0d
+			y: 2.0d
+		}
+	]
+}
