@@ -1,0 +1,514 @@
+id: esprits
+group: resonance
+icon: occultism:dictionary_of_spirits
+order: 1
+title: {fr: "Les Veilleurs", en: "The Watchers"}
+subtitle: {fr: "Occultism, les esprits qui travaillent pour vous", en: "Occultism, the spirits that work for you"}
+quests:
+  - id: intro
+    dependencies: [biosphere:echo]
+    title: {fr: "Ceux qui veillaient", en: "Those who kept watch"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: occultism:dictionary_of_spirits
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Nous sommes les &eVeilleurs&r. Pas ceux qui chantaient, leurs cousins moins aimés : nous avons passé un marché avec ce qui travaille sous les couches du monde. Des esprits, que vous appelez foliots, djinns, afrits, marids."
+        - ""
+        - "Ils ne sont pas gentils, ils ne sont pas méchants. Ils sont &eliés&r : par un livre, un pentacle, un nom. Un esprit bien lié bêche un champ, abat une forêt, porte des coffres, creuse une mine dans une dimension de poche."
+        - ""
+        - "&eOccultism&r demande plus de rigueur que de puissance. Ce chapitre vous prend par la main, de la première graine à la première invocation, puis à l'automatisation d'une usine d'esprits."
+      en:
+        - "We are the &eWatchers&r. Not the ones who sang, their less loved cousins: we struck a bargain with what works beneath the layers of the world. Spirits, which you call foliots, djinn, afrits, marids."
+        - ""
+        - "They are neither kind nor cruel. They are &ebound&r: by a book, a pentacle, a name. A well-bound spirit tills a field, fells a forest, carries chests, digs a mine in a pocket dimension."
+        - ""
+        - "&eOccultism&r asks for more rigour than power. This chapter takes you by the hand, from the first seed to the first summoning, then to automating a factory of spirits."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: occultism:datura_seeds, count: 2}
+
+  - id: datura
+    dependencies: [intro]
+    title: {fr: "Le rêve du démon", en: "The demon's dream"}
+    icon: occultism:datura
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "Le &edatura&r, que les anciens nommaient le rêve du démon, est la plante des Veilleurs. Elle donne le &eTroisième Œil&r, la vue de ce qui se cache dans la pierre, et ses graines ouvrent le Dictionnaire."
+        - ""
+        - "Cherchez des graines et semez-les sur une terre ordinaire. Huit fruits, pour commencer : il en faudra pour le feu spirituel, pour les offrandes, et pour l'ouvrier qui fait pousser les champs."
+      en:
+        - "&eDatura&r, which the ancients called the demon's dream, is the Watchers' plant. It grants the &eThird Eye&r, sight of what hides in the stone, and its seeds open the Dictionary."
+        - ""
+        - "Look for seeds and sow them on ordinary soil. Eight fruits, to begin with: you will need them for spirit fire, for offerings, and for the worker who makes fields grow."
+    tasks:
+      - {type: item, item: occultism:datura, count: 8}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: dictionnaire
+    dependencies: [datura]
+    title: {fr: "Le Dictionnaire des esprits", en: "The Dictionary of Spirits"}
+    icon: occultism:dictionary_of_spirits
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Sans forme : une &egraine de datura&r et un &elivre&r. Le &eDictionnaire des esprits&r est votre guide, mais aussi un outil : il sert à écrire un nom dans les livres de liaison, sans jamais s'user."
+        - ""
+        - "Gardez-le toujours sur vous. Si vous le renommez à l'enclume, tous les esprits invoqués ensuite porteront ce nom, ce qui aide aussi à automatiser les recettes."
+      en:
+        - "Shapeless: a &edatura seed&r and a &ebook&r. The &eDictionary of Spirits&r is your guide, but also a tool: it writes a name into binding books, without ever wearing out."
+        - ""
+        - "Always keep it on you. If you rename it at an anvil, every spirit summoned afterwards carries that name, which also helps automate recipes."
+    tasks:
+      - {type: item, item: occultism:dictionary_of_spirits}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: feu_spirituel
+    dependencies: [dictionnaire]
+    title: {fr: "Le feu spirituel", en: "Spirit fire"}
+    icon: occultism:spirit_fire
+    x: 6
+    y: -2
+    description:
+      fr:
+        - "Jetez du &edatura&r au sol et allumez-le au &ebriquet&r : la flamme qui naît n'est pas de ce monde. Ce &efeu spirituel&r transforme ce qu'on y laisse tomber."
+        - ""
+        - "Lâchez-y un &ediamant&r : vous obtenez une &egemme accordée aux esprits&r, la clé de la pioche d'infusion, de la baguette de divination et de la lampe magique. Elle est fragile, mais elle ouvre tout le reste."
+      en:
+        - "Throw &edatura&r on the ground and light it with &eflint and steel&r: the flame that appears is not of this world. This &espirit fire&r transforms whatever you drop into it."
+        - ""
+        - "Drop a &ediamond&r in: you get a &espirit-attuned gem&r, the key to the infused pickaxe, the divination rod and the magic lamp. It is fragile, but it opens everything else."
+    tasks:
+      - {type: item, item: occultism:spirit_attuned_gem}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: encre
+    dependencies: [feu_spirituel]
+    title: {fr: "Encre, plume et livre interdit", en: "Ink, feather and forbidden book"}
+    icon: occultism:taboo_book
+    x: 8
+    y: -2
+    description:
+      fr:
+        - "Trois choses se purifient au feu spirituel : un &ecolorant noir&r devient de l'&eencre purifiée&r, une &eplume&r devient une &eplume éveillée&r, un &elivre&r devient un &elivre tabou&r."
+        - ""
+        - "Avec quatre colorants bleus, elles forment le &elivre de liaison&r d'un foliot. Disposition de l'établi : encre, colorant, plume sur la rangée du haut ; colorant, livre, colorant au milieu ; un colorant en bas au centre."
+      en:
+        - "Three things are purified in spirit fire: a &eblack dye&r becomes &epurified ink&r, a &efeather&r becomes an &eawakened feather&r, a &ebook&r becomes a &etaboo book&r."
+        - ""
+        - "With four blue dyes, they form a foliot's &ebook of binding&r. Crafting layout: ink, dye, feather on the top row; dye, book, dye in the middle; one dye at the bottom centre."
+    tasks:
+      - {type: item, item: occultism:purified_ink}
+      - {type: item, item: occultism:awakened_feather}
+      - {type: item, item: occultism:taboo_book}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: liaison
+    dependencies: [encre]
+    title: {fr: "Un nom dans le livre", en: "A name in the book"}
+    icon: occultism:book_of_binding_bound_foliot
+    x: 10
+    y: -2
+    description:
+      fr:
+        - "Le livre de liaison vide ne vaut rien. Mettez-le dans l'établi avec le &eDictionnaire&r : un nom d'esprit s'y inscrit. Le livre est désormais &elié&r, et c'est lui qui active les rituels."
+        - ""
+        - "Le nom est décoratif : seul le type d'esprit compte. Un livre de foliot appelle un foliot, quel que soit le nom écrit."
+      en:
+        - "The empty book of binding is worth nothing. Put it in the crafting grid with the &eDictionary&r: a spirit's name is written in. The book is now &ebound&r, and it is what activates rituals."
+        - ""
+        - "The name is decorative: only the type of spirit counts. A foliot book calls a foliot, whatever name is written."
+    tasks:
+      - {type: item, item: occultism:book_of_binding_bound_foliot}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: craie_bols
+    dependencies: [dictionnaire]
+    title: {fr: "Craie, bols et pentacle", en: "Chalk, bowls and pentacle"}
+    icon: occultism:chalk_white
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "Un rituel se prépare au sol. Dessinez le &epentacle&r à la &ecraie blanche&r : un clic droit sur un bloc trace un glyphe, la forme du signe n'a pas d'importance, seules la couleur et la position comptent. Un &epinceau&r efface la craie sans peine."
+        - ""
+        - "Placez au moins &equatre bols de sacrifice&r autour (cinq blocs d'autrepierre en forme de bol), et un &ebol sacrificiel doré&r au centre : huit lingots d'or autour d'un bol. Les ingrédients se posent dans les bols ordinaires, l'esprit s'invoque dans le doré."
+      en:
+        - "A ritual is prepared on the ground. Draw the &epentacle&r with &ewhite chalk&r: a right-click on a block draws a glyph, the shape of the sign doesn't matter, only colour and position do. A &ebrush&r wipes chalk away with ease."
+        - ""
+        - "Place at least &efour sacrificial bowls&r around (five blocks of otherstone in a bowl shape), and a &egolden sacrificial bowl&r at the centre: eight gold ingots around a bowl. Ingredients go in the plain bowls, the spirit is called at the golden one."
+    tasks:
+      - {type: item, item: occultism:chalk_white}
+      - {type: item, item: occultism:sacrificial_bowl, count: 4}
+      - {type: item, item: occultism:golden_sacrificial_bowl}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: premier_rituel
+    dependencies: [liaison, craie_bols]
+    title: {fr: "Le premier foliot", en: "The first foliot"}
+    icon: occultism:golden_sacrificial_bowl
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 0
+    description:
+      fr:
+        - "Déposez dans les bols un lingot de &efer&r, un d'&eor&r, un de &ecuivre&r et un d'&eargent&r. Puis clic droit sur le &ebol doré&r avec le livre de liaison du foliot, et attendez."
+        - ""
+        - "Ce foliot concasse les minerais que vous lui donnez, et le rituel ne coûte presque rien. C'est le premier pas : apprenez ce geste, car tous les autres sont les mêmes avec d'autres ingrédients."
+      en:
+        - "Drop in the bowls an &eiron&r ingot, a &egold&r one, a &ecopper&r one and a &esilver&r one. Then right-click the &egolden bowl&r with the foliot's binding book, and wait."
+        - ""
+        - "This foliot crushes the ores you give it, and the ritual costs next to nothing. It is the first step: learn this gesture, because all the others are the same with other ingredients."
+    tasks:
+      - {type: advancement, advancement: occultism:occultism/summon_foliot_crusher, title: {fr: "Invoquer un foliot broyeur", en: "Summon a crusher foliot"}}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: foliot_fermier
+    dependencies: [premier_rituel]
+    title: {fr: "Un fermier de l'autre monde", en: "A farmer from the other world"}
+    icon: occultism:book_of_calling_foliot_farmer
+    x: 14
+    y: -2
+    description:
+      fr:
+        - "Dans les bols : un &edatura&r, du &eblé&r, une &ecarotte&r, une &epomme de terre&r et une &ehoue&r. Livre de liaison sur le bol doré. Le foliot fermier naît avec son &elivre d'appel&r."
+        - ""
+        - "Clic droit dans le vide avec le livre d'appel pour ouvrir son écran : désignez la &ezone de travail&r et le &ecoffre de dépôt&r. Le foliot sème, récolte et range. C'est du travail d'ouvrier, il ne dort pas, et il ne demande rien."
+      en:
+        - "In the bowls: a &edatura&r, &ewheat&r, a &ecarrot&r, a &epotato&r and a &ehoe&r. Binding book on the golden bowl. The farmer foliot is born with its &ebook of calling&r."
+        - ""
+        - "Right-click in the air with the book of calling to open its screen: set the &ework area&r and the &edeposit chest&r. The foliot sows, harvests and stores. It is a labourer's work, it never sleeps, and it asks for nothing."
+    tasks:
+      - {type: advancement, advancement: occultism:occultism/summon_foliot_farmer, title: {fr: "Invoquer un foliot fermier", en: "Summon a farmer foliot"}}
+    rewards:
+      - {type: item, item: minecraft:bone_meal, count: 16}
+
+  - id: foliot_buche
+    dependencies: [premier_rituel]
+    title: {fr: "Un bûcheron", en: "A lumberjack"}
+    icon: occultism:book_of_calling_foliot_lumberjack
+    x: 14
+    y: 0
+    description:
+      fr:
+        - "Dans les bols : un &eplant d'autremonde&r, un de chêne, un de bouleau, un d'épicéa, et une &ehache&r. Le foliot bûcheron abat les arbres de sa zone et replante."
+        - ""
+        - "Les plants d'autremonde s'obtiennent au feu spirituel. Ils ont l'air d'un chêne ordinaire, et c'est tout leur charme : le Troisième Œil les révèle."
+      en:
+        - "In the bowls: an &eotherworld sapling&r, an oak one, a birch one, a spruce one, and an &eaxe&r. The lumberjack foliot fells the trees in its area and replants."
+        - ""
+        - "Otherworld saplings come from spirit fire. They look like an ordinary oak, and that is their charm: the Third Eye reveals them."
+    tasks:
+      - {type: advancement, advancement: occultism:occultism/summon_foliot_lumberjack, title: {fr: "Invoquer un foliot bûcheron", en: "Summon a lumberjack foliot"}}
+    rewards:
+      - {type: item, item: minecraft:oak_log, count: 16}
+
+  - id: foliot_transport
+    dependencies: [premier_rituel]
+    title: {fr: "Un porteur de coffres", en: "A chest porter"}
+    icon: occultism:book_of_calling_foliot_transport_items
+    x: 14
+    y: 2
+    description:
+      fr:
+        - "Le foliot porteur déplace des objets d'un inventaire à un autre. Avec son livre d'appel, désignez le lieu d'&eextraction&r et le lieu d'&einsertion&r : il fait des allers-retours sans trémie, sans tuyau, sans énergie."
+        - ""
+        - "C'est lent, mais ça relie un coffre à une machine à l'autre bout de la base. Utile quand vous n'avez pas encore de logistique, ou quand une usine d'esprits doit rester isolée."
+      en:
+        - "The porter foliot moves items from one inventory to another. With its book of calling, set the &eextraction&r point and the &einsertion&r point: it shuttles back and forth without hoppers, pipes or power."
+        - ""
+        - "It is slow, but it links a chest to a machine at the other end of the base. Handy when you have no logistics yet, or when a spirit factory must stay isolated."
+    tasks:
+      - {type: advancement, advancement: occultism:occultism/summon_foliot_transport_items, title: {fr: "Invoquer un foliot porteur", en: "Summon a porter foliot"}}
+    rewards:
+      - {type: item, item: minecraft:hopper, count: 4}
+
+  - id: lampe
+    dependencies: [premier_rituel]
+    title: {fr: "La lampe magique", en: "The magic lamp"}
+    icon: occultism:magic_lamp_empty
+    x: 14
+    y: 4
+    description:
+      fr:
+        - "Une &egemme accordée aux esprits&r au centre, entourée d'&eargent&r : cinq lingots, en forme de bol retourné. La &elampe magique&r vide garde un esprit à l'abri de la dégradation de son essence."
+        - ""
+        - "Clic droit sur un de vos ouvriers avec la lampe pour le ranger, et le transporter sans souci. Elle sert aussi de logement aux mineurs : les esprits creusent pour vous si on leur donne une lampe."
+      en:
+        - "A &espirit-attuned gem&r in the middle, surrounded by &esilver&r: five ingots, in an upturned bowl shape. The empty &emagic lamp&r keeps a spirit safe from the decay of its essence."
+        - ""
+        - "Right-click one of your workers with the lamp to store it, and carry it around freely. It is also home to the miners: spirits dig for you if given a lamp."
+    tasks:
+      - {type: item, item: occultism:magic_lamp_empty}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: controleur
+    dependencies: [premier_rituel]
+    title: {fr: "L'armoire des esprits", en: "The spirit cabinet"}
+    icon: occultism:storage_controller
+    x: 14
+    y: 6
+    description:
+      fr:
+        - "Un &econtrôleur de stockage&r est un coffre sans fond, accessible dans l'autre monde. On commence par la base : un piédestal d'autrepierre, deux lingots de cuivre et un d'or, sous la main d'un foliot (rituel d'infusion)."
+        - ""
+        - "Posez le contrôleur dans le monde et faites un clic droit &emain vide&r. Les &estabilisateurs&r, de plus en plus grands, étendent sa capacité : posés à moins de quelques blocs, ils additionnent les emplacements."
+      en:
+        - "A &estorage controller&r is a bottomless chest, accessed through the other world. You begin with the base: an otherstone pedestal, two copper ingots and a gold one, under a foliot's hand (infusion ritual)."
+        - ""
+        - "Place the controller in the world and &eright-click with an empty hand&r. The &estabilizers&r, ever larger, extend its capacity: placed within a few blocks, they add slots."
+    tasks:
+      - {type: item, item: occultism:storage_controller_base}
+      - {type: item, item: occultism:storage_controller}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: coffre_choix
+    dependencies: [controleur, source:stockage]
+    dependency_requirement: one
+    title: {fr: "Un grand rangement", en: "A great storage"}
+    subtitle: {fr: "Choix : l'armoire ou le lutrin", en: "Choice: the cabinet or the lectern"}
+    icon: occultism:storage_controller_stabilized
+    x: 16
+    y: 6
+    description:
+      fr:
+        - "Deux manières de ranger des milliers de piles : l'&earmoire des esprits&r d'Occultism, ou les &edépôts et le lutrin&r d'Ars Nouveau. Les Architectes les utilisaient tous deux, selon l'humeur."
+        - ""
+        - "Cette quête se débloque dès que l'une des deux est prête. Elle ne demande rien d'autre qu'un peu de rangement : triez au moins &esix coffres&r d'objets dans votre système."
+      en:
+        - "Two ways to store thousands of stacks: Occultism's &espirit cabinet&r, or Ars Nouveau's &erepositories and lectern&r. The Architects used both, depending on mood."
+        - ""
+        - "This quest opens as soon as either one is ready. It asks for nothing more than a bit of tidying: sort at least &esix chests&r of items into your system."
+    tasks:
+      - {type: checkmark, title: {fr: "Ranger six coffres dans le système", en: "Store six chests in the system"}}
+    rewards:
+      - {type: item, item: sophisticatedstorage:iron_chest, count: 1}
+
+  - id: lunettes
+    dependencies: [feu_spirituel]
+    title: {fr: "Les lunettes de l'autre monde", en: "The otherworld goggles"}
+    icon: occultism:otherworld_goggles
+    x: 6
+    y: -4
+    description:
+      fr:
+        - "Le Troisième Œil dure peu et se paie en effets étranges. Des &elunettes&r le donnent en permanence : elles révèlent les blocs que même le datura ne montre pas, comme l'iesnium, qui ressemble à de la pierre du Manteau."
+        - ""
+        - "Fabriquez-les selon l'entrée du Dictionnaire. Vous en aurez besoin dans le Nether, et pour les tâches des mineurs."
+      en:
+        - "The Third Eye is brief and paid for with strange effects. A pair of &egoggles&r grants it permanently: they reveal blocks even datura does not show, like iesnium, which looks like Mantle stone."
+        - ""
+        - "Craft them following the Dictionary's entry. You will need them in the Nether, and for the miners' work."
+    tasks:
+      - {type: item, item: occultism:otherworld_goggles}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: iesnium
+    dependencies: [lunettes, magnetosphere:nether]
+    title: {fr: "L'iesnium", en: "Iesnium"}
+    icon: occultism:iesnium_ingot
+    x: 8
+    y: -4
+    description:
+      fr:
+        - "L'&eiesnium&r ressemble à du netherrack et ne se casse qu'à la &epioche infusée&r ou à la pioche d'iesnium. Il se trouve dans le Manteau, et sans les lunettes, vous marcherez dessus sans le voir."
+        - ""
+        - "Minerai brut, fonte au four : seize &elingots&r. Ce métal sert aux bols de sacrifice supérieurs, à l'enclume des esprits, et surtout à la pioche des mineurs."
+      en:
+        - "&eIesnium&r looks like netherrack and breaks only to the &einfused pickaxe&r or the iesnium pickaxe. It lies in the Mantle, and without the goggles you will walk right over it."
+        - ""
+        - "Raw ore, smelt in a furnace: sixteen &eingots&r. This metal goes into the upper sacrificial bowls, the spirit anvil, and above all the miners' pickaxe."
+    tasks:
+      - {type: item, item: occultism:iesnium_ingot, count: 16}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: mineur
+    dependencies: [lampe, iesnium]
+    title: {fr: "Un mineur sous contrat", en: "A miner under contract"}
+    icon: occultism:miner_foliot_unspecialized
+    x: 10
+    y: -4
+    description:
+      fr:
+        - "Dans les bols : une &elampe magique&r vide, une &epioche d'iesnium&r, un lingot de fer et du gravier. Livre de liaison de foliot sur le bol doré, et le foliot mineur s'installe dans la lampe."
+        - ""
+        - "Posez ensuite la lampe dans le mineur d'une &edimension de poche&r, plus loin : l'esprit creuse tout seul, et déverse le butin dans un coffre voisin. Plus de pioches cassées, plus de galeries."
+      en:
+        - "In the bowls: an empty &emagic lamp&r, an &eiesnium pickaxe&r, an iron ingot and gravel. Foliot binding book on the golden bowl, and the miner foliot settles in the lamp."
+        - ""
+        - "Then place the lamp in a &epocket-dimension&r miner, further on: the spirit digs alone, and pours the haul into a neighbouring chest. No more broken pickaxes, no more galleries."
+    tasks:
+      - {type: item, item: occultism:miner_foliot_unspecialized}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: djinn
+    dependencies: [premier_rituel]
+    title: {fr: "Le djinn", en: "The djinni"}
+    icon: occultism:book_of_binding_bound_djinni
+    x: 12
+    y: 4
+    description:
+      fr:
+        - "Un esprit plus puissant demande un livre de liaison plus coûteux et un pentacle plus riche : de la craie de couleurs nouvelles, des chandelles, des bols de métal précieux. Le Dictionnaire montre la suite de chaque pentacle."
+        - ""
+        - "Le &edjinn&r commande aux machines : il fait fonctionner un appareil, une forge, un four, à distance. Il est le seul à pouvoir bâtir les matrices dimensionnelles."
+      en:
+        - "A more powerful spirit asks for a costlier binding book and a richer pentacle: chalk of new colours, candles, bowls of precious metal. The Dictionary shows the shape of each pentacle."
+        - ""
+        - "The &edjinni&r commands machines: it runs an appliance, a forge, a furnace, from a distance. It is also the only one that can build dimensional matrices."
+    tasks:
+      - {type: item, item: occultism:book_of_binding_bound_djinni}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: matrice
+    dependencies: [djinn]
+    title: {fr: "La matrice dimensionnelle", en: "The dimensional matrix"}
+    icon: occultism:dimensional_matrix
+    x: 12
+    y: 6
+    description:
+      fr:
+        - "Dans les bols : &etrois blocs de quartz&r et une &eperle de l'Ender&r. Livre de liaison de djinn sur le bol doré. Ce qui en sort est la &ematrice dimensionnelle&r, qui ouvre un espace plus petit que le monde, et plus grand que la pièce."
+        - ""
+        - "Elle est le cœur des &edimensions miniatures&r d'Occultism : mines de poche, champs de bataille, lieux de travail pour les esprits."
+      en:
+        - "In the bowls: &ethree quartz blocks&r and an &eender pearl&r. Djinni binding book on the golden bowl. What comes out is the &edimensional matrix&r, which opens a space smaller than the world and larger than the room."
+        - ""
+        - "It is the heart of Occultism's &eminiature dimensions&r: pocket mines, battlefields, workplaces for spirits."
+    tasks:
+      - {type: item, item: occultism:dimensional_matrix}
+    rewards:
+      - {type: xp, amount: 80}
+
+  - id: puits
+    dependencies: [matrice, mineur]
+    title: {fr: "Le puits dimensionnel", en: "The dimensional mineshaft"}
+    icon: occultism:dimensional_mineshaft
+    x: 12
+    y: -4
+    description:
+      fr:
+        - "Le &epuits dimensionnel&r accueille la lampe du mineur : il ouvre une petite dimension où l'esprit creuse, et dépose le minerai dans le monde. C'est une usine qui ne prend aucune place."
+        - ""
+        - "Il demande de la patience et un peu d'énergie d'essence. Quand il tourne, le mineur travaille toute la nuit et ne remonte pas."
+      en:
+        - "The &edimensional mineshaft&r takes the miner's lamp: it opens a small dimension where the spirit digs, and drops the ore into the world. It is a factory that takes no room."
+        - ""
+        - "It needs patience and a bit of essence energy. When it runs, the miner works all night and never comes up."
+    tasks:
+      - {type: item, item: occultism:dimensional_mineshaft}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: usine_mineur
+    dependencies: [puits]
+    title: {fr: "Une rivière d'argent", en: "A river of silver"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: occultism:silver_ingot
+    shape: gear
+    size: 1.5
+    x: 12
+    y: -6
+    description:
+      fr:
+        - "L'&eargent&r est partout dans Occultism : lampes, bols, craies pures, armoires. À la pioche, une centaine de lingots est une journée perdue, et les Veilleurs n'ont jamais voulu cela."
+        - ""
+        - "Mettez vos mineurs au travail, fondez le minerai qu'ils rapportent, et réunissez &e128 lingots d'argent&r. Un four automatique relié au coffre du puits suffit, et la pile se remplit pendant que vous faites autre chose."
+      en:
+        - "&eSilver&r is everywhere in Occultism: lamps, bowls, pure chalks, cabinets. With a pickaxe, a hundred ingots is a lost day, and the Watchers never wanted that."
+        - ""
+        - "Put your miners to work, smelt the ore they bring back, and gather &e128 silver ingots&r. An automatic furnace linked to the shaft's chest is enough, and the pile fills up while you do something else."
+    tasks:
+      - {type: item, item: occultism:silver_ingot, count: 128}
+    rewards:
+      - {type: item, item: occultism:iesnium_ingot, count: 8}
+      - {type: xp_levels, amount: 5}
+
+  - id: familier
+    dependencies: [premier_rituel]
+    title: {fr: "Un familier à la bague", en: "A familiar on a ring"}
+    icon: occultism:familiar_ring
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Les &efamiliers&r d'Occultism suivent leur maître et lui donnent un bonus : chute amortie, respiration sous l'eau, saut renforcé. Ils s'invoquent par un rituel dédié, un par créature."
+        - ""
+        - "Une &ebague de familier&r, avec un clic droit sur un familier apprivoisé, le range dans la bague et le rend au monde quand vous la portez. Pratique pour changer de compagnon selon la tâche."
+      en:
+        - "Occultism's &efamiliars&r follow their master and grant a bonus: softened falls, underwater breathing, a stronger jump. They are summoned through a dedicated ritual, one per creature."
+        - ""
+        - "A &efamiliar ring&r, right-clicked on a tamed familiar, stores it in the ring and returns it to the world while you wear it. Handy for switching companion according to the task."
+    tasks:
+      - {type: item, item: occultism:familiar_ring}
+    rewards:
+      - {type: xp, amount: 55}
+
+  - id: marid
+    dependencies: [matrice, djinn]
+    title: {fr: "Le marid", en: "The marid"}
+    icon: occultism:book_of_binding_bound_marid
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: 8
+    description:
+      fr:
+        - "Le plus puissant des esprits liés. Son livre est le plus long à fabriquer, son pentacle le plus riche, et ses bols réclament des métaux que les mineurs rapportent déjà."
+        - ""
+        - "Le &emarid&r gouverne les eaux et les forces profondes : il broie, cristallise et fond mieux que tous les autres. Un seul vaut une usine entière."
+      en:
+        - "The most powerful of the bound spirits. Its book is the longest to craft, its pentacle the richest, and its bowls demand metals the miners already bring back."
+        - ""
+        - "The &emarid&r governs the waters and deep forces: it crushes, crystallises and melts better than all the others. A single one is worth an entire factory."
+    tasks:
+      - {type: item, item: occultism:book_of_binding_bound_marid}
+    rewards:
+      - {type: xp_levels, amount: 6}
+
+  - id: couplet
+    dependencies: [marid, usine_mineur]
+    dependency_requirement: one
+    title: {fr: "Ce que nous avons promis", en: "What we promised"}
+    subtitle: {fr: "Un Écho se souvient", en: "An Echo remembers"}
+    icon: occultism:knowledge_tablet
+    x: 16
+    y: 2
+    description:
+      fr:
+        - "Les esprits travaillaient pour nous. Quand le Silence est venu, ils ont été les premiers à se taire : ils ne répondaient plus au nom écrit dans les livres, comme si la phrase n'avait plus de sens. Nos fermes, nos mines, nos porteurs se sont arrêtés d'un coup."
+        - ""
+        - "Nous n'avons pas compris tout de suite que nous les avions liés à quelque chose qui s'éteignait. Quand nous l'avons compris, il était trop tard pour les délier : nous avons juste laissé nos livres ouverts."
+        - ""
+        - "Prenez-en soin. Ils ont servi sans rien promettre, et ce n'est pas rien."
+      en:
+        - "The spirits worked for us. When the Silence came, they were the first to fall quiet: they no longer answered the name written in the books, as if the sentence had lost its meaning. Our farms, mines and porters stopped all at once."
+        - ""
+        - "We did not realise at once that we had bound them to something that was dying. When we did, it was too late to unbind them: we simply left our books open."
+        - ""
+        - "Take care of them. They served and promised nothing, and that is not nothing."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}

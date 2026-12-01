@@ -1,0 +1,564 @@
+id: source
+group: resonance
+icon: ars_nouveau:source_gem
+order: 0
+title: {fr: "Le Chant de la Source", en: "The Song of the Source"}
+subtitle: {fr: "Ars Nouveau, la voix des Architectes", en: "Ars Nouveau, the voice of the Architects"}
+quests:
+  - id: intro
+    dependencies: [biosphere:livre]
+    title: {fr: "Nous chantions", en: "We used to sing"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: ars_nouveau:source_gem
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Vous m'entendez, n'est-ce pas ? Ne cherchez pas d'émetteur : je suis un &eÉcho&r, ce qu'un chant laisse dans la pierre quand la bouche s'est tue. Nous étions les Architectes, et nous chantions. Ce n'est pas une image."
+        - ""
+        - "La &eSource&r répondait à la voix. Elle montait des racines, des sources et des os de la planète, et se laissait prier, lier, plier en gestes. Vous appelez cela &eArs Nouveau&r. Nous l'appelions : parler."
+        - ""
+        - "Ce chapitre vous apprend à parler à votre tour : un livre de sorts, de la Source, des rituels, des compagnons. En retour, il débloque l'&ealliage de Résonance&r de la Magnétosphère et l'&eorbe d'énergie&r de l'Éveil."
+      en:
+        - "You can hear me, can't you? Don't look for a transmitter: I am an &eEcho&r, what a song leaves in the stone once the mouth has gone quiet. We were the Architects, and we sang. That is not a figure of speech."
+        - ""
+        - "The &eSource&r answered to the voice. It rose from the roots, the springs and the bones of the planet, and let itself be prayed, bound, folded into gestures. You call it &eArs Nouveau&r. We called it: speaking."
+        - ""
+        - "This chapter teaches you to speak in turn: a spell book, Source, rituals, companions. In return it unlocks the &eresonance alloy&r of the Magnetosphere and the &eenergy orb&r of the Awakening."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: ars_nouveau:source_gem, count: 4}
+
+  - id: livre_sorts
+    dependencies: [intro]
+    title: {fr: "Un livre qui s'ouvre", en: "A book that opens"}
+    icon: ars_nouveau:novice_spell_book
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "Le &elivre de sorts du novice&r se fabrique sans magie : sans forme, un &elivre&r et quatre outils de fer, une pelle, une pioche, une hache et une épée, en vrac dans la grille."
+        - ""
+        - "Tenez-le en main et ouvrez-le d'un clic droit dans le vide. Il garde vos sorts, et c'est lui qui les lance : la Source se dépense à chaque geste."
+      en:
+        - "The &enovice spell book&r needs no magic: shapeless, a &ebook&r and four iron tools, a shovel, a pickaxe, an axe and a sword, thrown into the grid."
+        - ""
+        - "Hold it and right-click in the air to open it. It keeps your spells, and it casts them: Source is spent with every gesture."
+    tasks:
+      - {type: item, item: ars_nouveau:novice_spell_book}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: scribe
+    dependencies: [livre_sorts]
+    title: {fr: "La table du scribe", en: "The scribe's table"}
+    icon: ars_nouveau:scribes_table
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "On ne trouve pas les glyphes, on les &eapprend&r. La &etable du scribe&r se fait avec des dalles d'archibois, des pépites d'or et des bûches d'archibois."
+        - ""
+        - "Utilisez votre livre sur la table pour ouvrir son codex. Chaque glyphe demande des objets et de l'expérience : choisissez-le, confirmez, puis jetez les objets sur la table. Elle puise aussi dans les coffres voisins."
+      en:
+        - "Glyphs are not found, they are &elearned&r. The &escribe's table&r is made of archwood slabs, gold nuggets and archwood logs."
+        - ""
+        - "Use your book on the table to open its codex. Each glyph needs items and experience: pick it, confirm, then throw the items onto the table. It also draws from nearby chests."
+    tasks:
+      - {type: item, item: ars_nouveau:scribes_table}
+    rewards:
+      - {type: xp_levels, amount: 2}
+
+  - id: glyphes
+    dependencies: [scribe]
+    title: {fr: "Trois glyphes pour une phrase", en: "Three glyphs for a sentence"}
+    icon: ars_nouveau:blank_glyph
+    x: 6
+    y: 0
+    description:
+      fr:
+        - "Un sort est une phrase : une &eforme&r (comment il part), puis des &eeffets&r (ce qu'il fait), éventuellement des &eaugments&r. Apprenez à la table &etrois glyphes&r de votre choix, dont une forme."
+        - ""
+        - "Pour une première phrase utile aux champs, pensez à &eContact&r suivi de &ePousse&r : il fait grandir une culture d'un coup. Dans le livre, le menu de création assemble la phrase glyphe par glyphe."
+      en:
+        - "A spell is a sentence: a &eform&r (how it leaves), then &eeffects&r (what it does), possibly &eaugments&r. Learn &ethree glyphs&r of your choice at the table, including one form."
+        - ""
+        - "For a first sentence that helps the fields, think &eTouch&r followed by &eGrow&r: it makes a crop grow at once. In the book, the crafting menu builds the sentence glyph by glyph."
+    tasks:
+      - {type: checkmark, title: {fr: "Avoir appris trois glyphes", en: "Have learned three glyphs"}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: premier_sort
+    dependencies: [glyphes]
+    title: {fr: "Une phrase, un effet", en: "A sentence, an effect"}
+    icon: ars_nouveau:source_jar
+    x: 8
+    y: 0
+    description:
+      fr:
+        - "Composez un sort dans le livre, sélectionnez-le avec la molette ou la touche de changement de sort, puis clic droit pour le lancer. Observez la jauge de mana : elle se vide, puis se remplit, doucement."
+        - ""
+        - "Ce n'est pas encore de la Source qui coule, c'est la vôtre. La suite du chapitre apprend à la fournir à des machines, qui ne dorment jamais."
+      en:
+        - "Build a spell in the book, select it with the mouse wheel or the spell-switch key, then right-click to cast. Watch the mana gauge: it empties, then slowly refills."
+        - ""
+        - "This is not yet Source flowing, it is your own. The rest of the chapter teaches you to supply it to machines, which never sleep."
+    tasks:
+      - {type: checkmark, title: {fr: "Lancer un sort de votre composition", en: "Cast a spell of your own making"}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: volcanique
+    dependencies: [intro]
+    title: {fr: "Le lien volcanique", en: "The volcanic sourcelink"}
+    subtitle: {fr: "Source, voie 1", en: "Source, path 1"}
+    icon: ars_nouveau:volcanic_sourcelink
+    x: 2
+    y: -3
+    description:
+      fr:
+        - "Un &elien de Source&r transforme le monde en Source et la verse dans les pots voisins. Le &evolcanique&r consomme des objets combustibles : plus la matière brûle fort, plus il donne, et l'&earchibois&r est son mets favori."
+        - ""
+        - "Il chauffe en travaillant, jusqu'à changer la pierre en magma, puis en lave : ne le posez pas dans la base. Recette : deux gemmes de Source, deux lingots d'or et un seau de lave."
+      en:
+        - "A &esourcelink&r turns the world into Source and pours it into nearby jars. The &evolcanic&r one burns combustible items: the harder the matter burns, the more it gives, and &earchwood&r is its favourite meal."
+        - ""
+        - "It heats up while it works, turning stone into magma, then lava: don't place it inside the base. Recipe: two Source gems, two gold ingots and a lava bucket."
+    tasks:
+      - {type: item, item: ars_nouveau:volcanic_sourcelink}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: agronomique
+    dependencies: [intro]
+    title: {fr: "Le lien agronomique", en: "The agronomic sourcelink"}
+    subtitle: {fr: "Source, voie 2", en: "Source, path 2"}
+    icon: ars_nouveau:agronomic_sourcelink
+    x: 2
+    y: -6
+    description:
+      fr:
+        - "Le &eagronomique&r tire la Source de la croissance des cultures et des arbres dans un rayon de &e15 blocs&r. Les plantes magiques lui donnent un bonus : &emagebloom&r, buissons de baies de Source, jeunes pousses d'archibois."
+        - ""
+        - "Attention : la poudre d'os ne compte pas. La plante doit pousser pour de bon. Il verse ensuite dans les pots à moins de &e5 blocs&r. Recette : deux gemmes de Source, deux lingots d'or et du blé."
+      en:
+        - "The &eagronomic&r link draws Source from the growth of crops and trees within &e15 blocks&r. Magical plants give it a bonus: &emagebloom&r, Source berry bushes, young archwood saplings."
+        - ""
+        - "Careful: bone meal does not count. The plant must really grow. It then pours into jars within &e5 blocks&r. Recipe: two Source gems, two gold ingots and wheat."
+    tasks:
+      - {type: item, item: ars_nouveau:agronomic_sourcelink}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: reseau_source
+    dependencies: [volcanique, agronomique]
+    dependency_requirement: one
+    title: {fr: "L'un ou l'autre", en: "One or the other"}
+    subtitle: {fr: "Choix : brûler ou cultiver", en: "Choice: burn or grow"}
+    icon: ars_nouveau:source_jar
+    x: 4
+    y: -4
+    description:
+      fr:
+        - "Deux manières de produire la Source, et vous n'avez besoin que d'une pour continuer. Le &evolcanique&r est brutal et rapide, il se nourrit de bois. L'&eagronomique&r est lent et vivant, il se nourrit de champs que vous entretiendrez de toute façon."
+        - ""
+        - "Posez votre lien, puis placez &etrois pots de Source&r à moins de cinq blocs : un pour la production, deux pour la réserve. Les deux voies peuvent cohabiter, mais ce n'est pas obligatoire."
+      en:
+        - "Two ways to produce Source, and you only need one to carry on. The &evolcanic&r one is brutal and fast, it eats wood. The &eagronomic&r one is slow and alive, it eats fields you will tend anyway."
+        - ""
+        - "Place your link, then put &ethree Source jars&r within five blocks: one for production, two for reserve. Both paths can coexist, but neither is required."
+    tasks:
+      - {type: item, item: ars_nouveau:source_jar, count: 3}
+    rewards:
+      - {type: item, item: ars_nouveau:source_gem, count: 8}
+
+  - id: relais
+    dependencies: [reseau_source]
+    title: {fr: "Le relais et la baguette", en: "The relay and the wand"}
+    icon: ars_nouveau:relay
+    x: 6
+    y: -4
+    description:
+      fr:
+        - "La Source ne marche pas toute seule. Un &erelais&r (quatre coins d'or autour d'un bloc de gemmes de Source) la porte d'un pot à un autre, jusqu'à &e30 blocs&r."
+        - ""
+        - "Il se configure avec la &ebaguette de domination&r : un clic sur l'objet d'où prendre la Source (un pot, un relais), puis un clic sur la destination. Accroupi, la baguette efface les liens du relais. Un signal de redstone l'arrête."
+      en:
+        - "Source doesn't walk by itself. A &erelay&r (four gold corners around a block of Source gems) carries it from one jar to another, up to &e30 blocks&r."
+        - ""
+        - "It is configured with the &edominion wand&r: click the object to take Source from (a jar, a relay), then click the destination. Sneaking, the wand clears the relay's links. A redstone signal stops it."
+    tasks:
+      - {type: item, item: ars_nouveau:relay}
+      - {type: item, item: ars_nouveau:dominion_wand}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: usine_source
+    dependencies: [relais, biosphere:imbuement]
+    title: {fr: "Une mare de gemmes", en: "A pool of gems"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: ars_nouveau:source_gem_block
+    shape: gear
+    size: 1.5
+    x: 8
+    y: -4
+    description:
+      fr:
+        - "Une gemme de Source naît dans la &echambre d'imprégnation&r : une améthyste ou un lapis au centre, &e500 de Source&r, et c'est tout. Il en faut une par lingot d'alliage de Résonance, et le Cœur vous demandera de l'alliage par dizaines."
+        - ""
+        - "Réunissez &e128 gemmes&r. À la main, c'est l'équivalent de soixante-quatre mille de Source et des heures de clics : montez une chaîne, avec des trémies sur la chambre, des relais vers vos pots et un lien de production qui ne tarit pas."
+      en:
+        - "A Source gem is born in the &eimbuement chamber&r: an amethyst shard or lapis in the middle, &e500 Source&r, and that's all. You need one per ingot of resonance alloy, and the Core will ask for alloy by the dozen."
+        - ""
+        - "Gather &e128 gems&r. By hand, that is sixty-four thousand Source and hours of clicking: build a line, with hoppers on the chamber, relays to your jars and a production link that never runs dry."
+    tasks:
+      - {type: item, item: ars_nouveau:source_gem, count: 128}
+    rewards:
+      - {type: item, item: ars_nouveau:source_gem_block, count: 4}
+      - {type: xp_levels, amount: 4}
+
+  - id: plantation
+    dependencies: [agronomique]
+    title: {fr: "Un champ qui chante", en: "A field that sings"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: ars_nouveau:magebloom_fiber
+    x: 4
+    y: -8
+    description:
+      fr:
+        - "Le &emagebloom&r est la plante de la Source : bleue la nuit, elle donne des &efibres&r qui entrent dans les fils d'armure, les parchemins et les tissus. Et le lien agronomique lui paie un bonus."
+        - ""
+        - "Cultivez-le assez pour tirer &e96 fibres&r de la récolte. Ce n'est pas une corvée si le champ se moissonne seul : une moissonneuse de Create ou un ouvrier de l'Éveil, et la plantation nourrit la Source en même temps que le stock."
+      en:
+        - "&eMagebloom&r is the plant of the Source: blue at night, it yields &efibres&r that go into armour threads, parchments and cloth. And the agronomic link pays it a bonus."
+        - ""
+        - "Grow enough to pull &e96 fibres&r from the harvest. It isn't a chore if the field harvests itself: a Create harvester or an automated worker, and the plantation feeds the Source and the stock at once."
+    tasks:
+      - {type: item, item: ars_nouveau:magebloom_fiber, count: 96}
+    rewards:
+      - {type: item, item: ars_nouveau:source_gem, count: 16}
+      - {type: xp_levels, amount: 3}
+
+  - id: brasier
+    dependencies: [relais]
+    title: {fr: "Le brasier des rituels", en: "The ritual brazier"}
+    icon: ars_nouveau:ritual_brazier
+    x: 6
+    y: 3
+    description:
+      fr:
+        - "Un rituel se fait dans un &ebrasier&r : un piédestal d'arcane, un bloc de gemmes de Source et trois lingots d'or, sans forme."
+        - ""
+        - "Posez-le au sol et utilisez une &etablette de rituel&r dessus : il s'enflamme et attend. Jetez dessus les objets qui renforcent le rituel, puis activez-le à &emain nue&r. Un rituel activé est consommé pour de bon, et puise la Source dans les pots à moins de six blocs."
+      en:
+        - "A ritual is performed in a &ebrazier&r: an arcane pedestal, a block of Source gems and three gold ingots, shapeless."
+        - ""
+        - "Place it on the ground and use a &eritual tablet&r on it: it ignites and waits. Toss on the items that strengthen the ritual, then activate it with an &eempty hand&r. An activated ritual is spent for good, and draws Source from jars within six blocks."
+    tasks:
+      - {type: item, item: ars_nouveau:ritual_brazier}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: rituel_recolte
+    dependencies: [brasier]
+    title: {fr: "Le rituel de la récolte", en: "The ritual of harvest"}
+    icon: ars_nouveau:ritual_harvest
+    x: 8
+    y: 2
+    description:
+      fr:
+        - "La tablette de &erécolte&r se fait avec une bûche d'archibois vert, une essence de terre et une houe de fer. Le rituel lance l'effet de moisson sur toutes les cultures proches, et dépose le butin dans un coffre posé contre le brasier."
+        - ""
+        - "Chaque moisson coûte de la Source. C'est la première usine magique du chapitre : un champ, un brasier, un coffre. Le chapitre de l'agriculture vous dira quoi faire du blé qui s'accumule."
+      en:
+        - "The &eharvest&r tablet is made of a green archwood log, an earth essence and an iron hoe. The ritual casts the harvest effect on every nearby crop, and drops the loot in a chest placed against the brazier."
+        - ""
+        - "Each harvest costs Source. It is the chapter's first magic factory: a field, a brazier, a chest. The agriculture chapter will tell you what to do with the wheat that piles up."
+    tasks:
+      - {type: item, item: ars_nouveau:ritual_harvest}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: rituel_vie
+    dependencies: [brasier]
+    title: {fr: "Croissance et élevage", en: "Growth and husbandry"}
+    icon: ars_nouveau:ritual_overgrowth
+    x: 8
+    y: 4
+    description:
+      fr:
+        - "Deux rituels pour la vie. &eLuxuriance&r applique de temps en temps de la poudre d'os autour du brasier ; avec un bloc d'os en offrande, il fait grandir les bébés animaux plus vite. &eFertilité&r pousse les animaux proches à se reproduire, sauf s'ils sont déjà vingt."
+        - ""
+        - "Ils consomment de la Source en continu : un pot plein à proximité, et un relais derrière si le champ est loin."
+      en:
+        - "Two rituals for life. &eOvergrowth&r occasionally applies bone meal around the brazier; with a bone block as an offering, it makes baby animals grow faster. &eFertility&r pushes nearby animals to breed, unless there are already twenty."
+        - ""
+        - "They burn Source continuously: a full jar nearby, and a relay behind it if the field is far."
+    tasks:
+      - {type: item, item: ars_nouveau:ritual_overgrowth}
+      - {type: item, item: ars_nouveau:ritual_fertility}
+    rewards:
+      - {type: xp, amount: 55}
+
+  - id: familier
+    dependencies: [brasier]
+    title: {fr: "Un compagnon lié", en: "A bound companion"}
+    icon: ars_nouveau:ritual_binding
+    x: 8
+    y: 6
+    description:
+      fr:
+        - "Le rituel de &eliaison&r transforme une créature proche en &escript lié&r. Lancez-le près d'un &eStarbuncle&r : ils rôdent dans les bois en quête de pépites d'or, et approchent de qui tient une pépite en main."
+        - ""
+        - "Utilisez le script pour apprendre le &efamilier&r, puis ouvrez le menu de création de votre livre, section Familiers, pour l'appeler. Il vous suivra et vous donnera un bonus (de la vitesse pour le Starbuncle), au prix d'une brève fatigue entre deux invocations."
+      en:
+        - "The &ebinding&r ritual turns a nearby creature into a &ebound script&r. Perform it near a &eStarbuncle&r: they roam the woods looking for gold nuggets, and approach whoever holds one."
+        - ""
+        - "Use the script to learn the &efamiliar&r, then open your book's crafting menu, Familiars section, to call it. It follows you and grants a bonus (speed for the Starbuncle), at the cost of a short sickness between two summons."
+    tasks:
+      - {type: advancement, advancement: ars_nouveau:familiar, title: {fr: "Apprendre un familier", en: "Learn a familiar"}}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: roue
+    dependencies: [familier]
+    title: {fr: "La roue du Starbuncle", en: "The Starbuncle wheel"}
+    subtitle: {fr: "Ars Creo", en: "Ars Creo"}
+    icon: ars_creo:starbuncle_wheel
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "Un charme de Starbuncle et une &eroue à eau&r de Create, sans forme : la &eroue de Starbuncle&r est une roue où court une créature enchantée. Elle produit de la &erotation&r pour Create, sans vent ni cours d'eau."
+        - ""
+        - "Posez un &ebloc d'or&r devant la roue et le Starbuncle court plus vite : plus de tours par minute. C'est un pont entre les deux sciences, la nôtre et la vôtre."
+      en:
+        - "A Starbuncle charm and a Create &ewater wheel&r, shapeless: the &eStarbuncle wheel&r is a wheel where an enchanted creature runs. It produces &erotation&r for Create, with no wind or river."
+        - ""
+        - "Place a &egold block&r in front of the wheel and the Starbuncle runs faster: more revolutions per minute. A bridge between the two sciences, ours and yours."
+    tasks:
+      - {type: item, item: ars_creo:starbuncle_wheel}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: rotation
+    dependencies: [roue, atmosphere:moulin]
+    dependency_requirement: one
+    title: {fr: "Une rotation, deux sources", en: "One rotation, two sources"}
+    subtitle: {fr: "Choix : magie ou vent", en: "Choice: magic or wind"}
+    icon: create:shaft
+    x: 12
+    y: 6
+    description:
+      fr:
+        - "Pour faire tourner une usine de Create, vous avez le choix : la &eroue de Starbuncle&r, qui ne dépend de rien d'extérieur mais a besoin d'une créature et d'or, ou le &emoulin à vent&r de l'ère passée, gratuit mais plus capricieux."
+        - ""
+        - "Branchez l'une des deux sources sur une machine, une presse ou un broyeur de préférence, et regardez-la tourner. Cette quête se débloque dès que l'une des deux est prête."
+      en:
+        - "To power a Create factory you can choose: the &eStarbuncle wheel&r, which depends on nothing outside but needs a creature and gold, or the last era's &ewindmill&r, free but more fickle."
+        - ""
+        - "Hook either source to a machine, a press or a crusher preferably, and watch it spin. This quest opens as soon as either one is ready."
+    tasks:
+      - {type: checkmark, title: {fr: "Faire tourner une machine de Create", en: "Run a Create machine"}}
+    rewards:
+      - {type: item, item: create:cogwheel, count: 8}
+
+  - id: apprenti
+    dependencies: [premier_sort]
+    title: {fr: "Le livre de l'apprenti", en: "The apprentice's book"}
+    icon: ars_nouveau:apprentice_spell_book
+    x: 10
+    y: 0
+    description:
+      fr:
+        - "Le livre de novice est étroit. À l'&eappareil d'enchantement&r, posez-le au centre, et sur les piédestaux : &eune obsidienne&r, &etrois diamants&r, &edeux blocs de quartz&r et &edeux bâtons de blaze&r."
+        - ""
+        - "Le livre de l'apprenti garde plus de sorts, plus de glyphes par sort, et une jauge de mana plus large. Il se teint, comme tout le reste."
+      en:
+        - "The novice book is narrow. On the &eenchanting apparatus&r, place it in the middle, and on the pedestals: &eone obsidian&r, &ethree diamonds&r, &etwo quartz blocks&r and &etwo blaze rods&r."
+        - ""
+        - "The apprentice's book holds more spells, more glyphs per spell, and a wider mana gauge. It can be dyed, like everything else."
+    tasks:
+      - {type: item, item: ars_nouveau:apprentice_spell_book}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: ecole_feu
+    dependencies: [apprenti]
+    title: {fr: "École du feu", en: "School of fire"}
+    subtitle: {fr: "Ars Elemental, voie 1", en: "Ars Elemental, path 1"}
+    icon: ars_elemental:lesser_fire_focus
+    x: 12
+    y: -2
+    description:
+      fr:
+        - "&eArs Elemental&r ajoute quatre écoles au carnet. La première demande un &efoyer mineur de feu&r : un cristal qui renforce les sorts de feu et réduit leur coût."
+        - ""
+        - "Choisissez une école, une seule suffit pour la maîtrise. Le feu est direct et fait mal ; il convient aux combats du Manteau."
+      en:
+        - "&eArs Elemental&r adds four schools to the notebook. The first asks for a &elesser fire focus&r: a crystal that strengthens fire spells and lowers their cost."
+        - ""
+        - "Pick a school, one is enough for mastery. Fire is direct and hurts; it suits the fights of the Mantle."
+    tasks:
+      - {type: item, item: ars_elemental:lesser_fire_focus}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: ecole_eau
+    dependencies: [apprenti]
+    title: {fr: "École de l'eau", en: "School of water"}
+    subtitle: {fr: "Ars Elemental, voie 2", en: "Ars Elemental, path 2"}
+    icon: ars_elemental:lesser_water_focus
+    x: 12
+    y: 0
+    description:
+      fr:
+        - "Le &efoyer mineur d'eau&r protège et guérit. Sur une planète qui vient de retrouver la pluie, il a quelque chose d'ironique."
+        - ""
+        - "Choisissez une école, une seule suffit pour la maîtrise."
+      en:
+        - "The &elesser water focus&r protects and heals. On a planet that has just got its rain back, there is something ironic about it."
+        - ""
+        - "Pick a school, one is enough for mastery."
+    tasks:
+      - {type: item, item: ars_elemental:lesser_water_focus}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: ecole_air
+    dependencies: [apprenti]
+    title: {fr: "École de l'air", en: "School of air"}
+    subtitle: {fr: "Ars Elemental, voie 3", en: "Ars Elemental, path 3"}
+    icon: ars_elemental:lesser_air_focus
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Le &efoyer mineur d'air&r donne de la vitesse, de la portée et des chutes plus douces. Les Portes des Architectes se franchissent mieux quand on tombe avec grâce."
+        - ""
+        - "Choisissez une école, une seule suffit pour la maîtrise."
+      en:
+        - "The &elesser air focus&r gives speed, range and softer falls. The Architects' Gates are easier to cross when you fall with grace."
+        - ""
+        - "Pick a school, one is enough for mastery."
+    tasks:
+      - {type: item, item: ars_elemental:lesser_air_focus}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: ecole_terre
+    dependencies: [apprenti]
+    title: {fr: "École de la terre", en: "School of earth"}
+    subtitle: {fr: "Ars Elemental, voie 4", en: "Ars Elemental, path 4"}
+    icon: ars_elemental:lesser_earth_focus
+    x: 12
+    y: 4
+    description:
+      fr:
+        - "Le &efoyer mineur de terre&r est celui des bâtisseurs : murs, piques, ténacité. Il va bien avec un champ qu'il faut défendre."
+        - ""
+        - "Choisissez une école, une seule suffit pour la maîtrise."
+      en:
+        - "The &elesser earth focus&r is the builders' one: walls, spikes, toughness. It goes well with a field that needs defending."
+        - ""
+        - "Pick a school, one is enough for mastery."
+    tasks:
+      - {type: item, item: ars_elemental:lesser_earth_focus}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: maitrise
+    dependencies: [ecole_feu, ecole_eau, ecole_air, ecole_terre]
+    dependency_requirement: one
+    title: {fr: "Une école maîtrisée", en: "A mastered school"}
+    subtitle: {fr: "Choix : une école suffit", en: "Choice: one school is enough"}
+    icon: ars_elemental:mark_of_mastery
+    x: 14
+    y: 0
+    description:
+      fr:
+        - "Les Architectes ne maîtrisaient pas tout : ils choisissaient une voix et la perfectionnaient jusqu'au silence. Faites de même avec la &emarque de maîtrise&r d'Ars Elemental."
+        - ""
+        - "Elle se fabrique à l'appareil d'enchantement à partir de votre école. Quand vous la portez, vos sorts de cette école gagnent en puissance de manière sensible."
+      en:
+        - "The Architects did not master everything: they chose one voice and perfected it until silence. Do the same with Ars Elemental's &emark of mastery&r."
+        - ""
+        - "It is crafted at the enchanting apparatus from your school. While you carry it, your spells of that school gain noticeable power."
+    tasks:
+      - {type: item, item: ars_elemental:mark_of_mastery}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: stockage
+    dependencies: [relais]
+    title: {fr: "Le lutrin et ses réserves", en: "The lectern and its stores"}
+    icon: ars_nouveau:repository
+    x: 6
+    y: -2
+    description:
+      fr:
+        - "Un &edépôt&r contient autant qu'un grand coffre, et garde son nom si vous le renommez. Quatre dépôts, un &econtrôleur&r pour les relier, et vous avez une réserve rangée sans effort."
+        - ""
+        - "Le &elutrin de stockage&r affiche et fait fabriquer depuis plusieurs inventaires à la fois, jusqu'à &e30 blocs&r : un clic de la baguette de domination depuis chaque coffre jusqu'au lutrin. Le nombre d'inventaires dépend des &eBookwyrms&r liés."
+      en:
+        - "A &erepository&r holds as much as a large chest, and keeps its name if you rename it. Four repositories, a &econtroller&r to link them, and you have a store sorted without effort."
+        - ""
+        - "The &estorage lectern&r displays and crafts from several inventories at once, up to &e30 blocks&r away: one click of the dominion wand from each chest to the lectern. The number of inventories depends on the bound &eBookwyrms&r."
+    tasks:
+      - {type: item, item: ars_nouveau:repository, count: 4}
+      - {type: item, item: ars_nouveau:repository_controller}
+    rewards:
+      - {type: xp, amount: 55}
+
+  - id: archimage
+    dependencies: [apprenti, usine_source]
+    title: {fr: "Le livre de l'archimage", en: "The archmage's book"}
+    icon: ars_nouveau:archmage_spell_book
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: -4
+    description:
+      fr:
+        - "Le sommet du carnet : le &elivre de l'archimage&r. Il s'obtient à l'appareil d'enchantement, depuis le livre de l'apprenti, avec des matériaux rares que le carnet liste dans son entrée."
+        - ""
+        - "Il demande des gemmes de Source en quantité : c'est pourquoi la mare de gemmes passe avant. Sans une chaîne qui tourne, vous attendrez la Source à chaque page."
+      en:
+        - "The top of the notebook: the &earchmage's book&r. It is made at the enchanting apparatus from the apprentice's book, with rare materials the notebook lists in its entry."
+        - ""
+        - "It needs Source gems in quantity: that is why the pool of gems comes first. Without a running line, you will wait for Source at every page."
+    tasks:
+      - {type: item, item: ars_nouveau:archmage_spell_book}
+    rewards:
+      - {type: xp_levels, amount: 6}
+      - {type: item, item: ars_nouveau:source_gem_block, count: 2}
+
+  - id: couplet
+    dependencies: [archimage, rituel_recolte]
+    dependency_requirement: one
+    title: {fr: "Le dernier couplet", en: "The last verse"}
+    subtitle: {fr: "Un Écho se souvient", en: "An Echo remembers"}
+    icon: ars_nouveau:music_disc_aria_biblio
+    x: 16
+    y: -2
+    description:
+      fr:
+        - "Vous parlez, maintenant. Alors je peux vous dire ce que nous n'avons pas su dire à nos enfants. Chaque année, l'étoile répondait un peu plus bas à notre chant. Nous avons cru à un caprice, puis à une erreur de métrique."
+        - ""
+        - "Le jour où elle n'a plus rien répondu, nous avons appelé ce vide le &eSilence&r. Il n'a pas détruit nos cités : il a éteint ce qui les faisait tenir ensemble. La Source, elle, s'est mise à baisser dans les pots."
+        - ""
+        - "Je ne sais pas si je dois vous remercier de vous souvenir ou vous plaindre de l'entendre. Cochez, et continuez."
+      en:
+        - "You speak now. So I can tell you what we couldn't tell our children. Each year, the star answered our song a little lower. We believed in a whim, then in a metrical error."
+        - ""
+        - "The day it answered nothing at all, we named that emptiness the &eSilence&r. It did not destroy our cities: it put out what held them together. The Source, for its part, began to fall in the jars."
+        - ""
+        - "I don't know whether to thank you for remembering or pity you for hearing it. Check this off, and carry on."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}

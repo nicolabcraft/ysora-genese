@@ -1,0 +1,568 @@
+id: ames_sorts
+group: resonance
+icon: malum:soul_stained_steel_ingot
+order: 2
+title: {fr: "Âmes et sortilèges", en: "Souls and Spells"}
+subtitle: {fr: "Malum et Iron's Spells, la Résonance de combat", en: "Malum and Iron's Spells, the Resonance of battle"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:nether]
+    title: {fr: "Ce qui reste d'un souffle", en: "What remains of a breath"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: malum:soul_stained_steel_ingot
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Frères et sœurs des étoiles, écoutez le &eDernier Sermon&r. Je suis ce qui reste d'une prière dite deux fois : par celui qui la prononçait, puis par la pierre qui l'a retenue. Les Architectes n'ont pas voulu mourir sans laisser de trace."
+        - ""
+        - "Il y a deux manières de garder un souffle. La première est de le &eenfermer&r : une âme fixée dans la pierre, une gerbe d'esprits que l'on récolte à la faux, que l'on infuse dans des métaux. C'est le chemin de &eMalum&r."
+        - ""
+        - "La seconde est de le &emettre en phrases&r : des encres, des livres, des parchemins qui portent une formule qu'un autre lira. C'est celui d'&eIron's Spells&r. Les deux mènent à la &eRésonance&r, et à l'alliage que la Magnétosphère réclame."
+      en:
+        - "Brothers and sisters of the stars, listen to the &eLast Sermon&r. I am what remains of a prayer said twice: by the one who spoke it, then by the stone that held it. The Architects did not want to die without leaving a trace."
+        - ""
+        - "There are two ways to keep a breath. The first is to &elock it away&r: a soul fixed in stone, a sheaf of spirits reaped with a scythe, infused into metals. That is the path of &eMalum&r."
+        - ""
+        - "The second is to &eput it into sentences&r: inks, books, scrolls that carry a formula another will read. That is &eIron's Spells&r. Both lead to the &eResonance&r, and to the alloy the Magnetosphere demands."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4}
+
+  - id: pierre_four
+    dependencies: [intro]
+    title: {fr: "La pierre d'âme au four", en: "Soulstone in the furnace"}
+    subtitle: {fr: "Malum, voie 1", en: "Malum, path 1"}
+    icon: malum:soulstone_ore
+    x: 2
+    y: -3
+    description:
+      fr:
+        - "Le &eminerai de pierre d'âme&r s'enfonce dans la roche, là où une âme s'est éteinte. Un four ou un haut fourneau en tire deux &epierres d'âme raffinées&r par morceau : brut, fondu, c'est le plus simple."
+        - ""
+        - "Huit pierres raffinées pour commencer : c'est la matière de la faux, de l'encyclopédie et de l'acier d'âme. Ne les gaspillez pas en décoration."
+      en:
+        - "&eSoulstone ore&r sinks into the rock, where a soul once went out. A furnace or blast furnace pulls two &erefined soulstone&r from each piece: raw, smelted, it is the simplest way."
+        - ""
+        - "Eight refined stones to begin with: it is the stuff of the scythe, the encyclopedia and soul steel. Don't waste them on decoration."
+    tasks:
+      - {type: item, item: malum:refined_soulstone, count: 8}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: pierre_create
+    dependencies: [intro]
+    title: {fr: "La pierre d'âme à la roue", en: "Soulstone at the wheel"}
+    subtitle: {fr: "Malum, voie 2", en: "Malum, path 2"}
+    icon: malum:crushed_soulstone
+    x: 2
+    y: -5
+    description:
+      fr:
+        - "Avec &eCreate&r, le minerai passe sous une &eroue de broyage&r : il en sort de la &epierre d'âme broyée&r en quantité, avec des pépites d'expérience. Un tunnel de lavage la change ensuite en pierre raffinée, deux par morceau, et parfois un peu de cendre de sortilège."
+        - ""
+        - "C'est plus long à installer, mais ça tourne seul et le rendement est meilleur que le four. Réunissez &e16 pierres broyées&r avant de passer au lavage."
+      en:
+        - "With &eCreate&r, the ore goes under a &ecrushing wheel&r: &ecrushed soulstone&r comes out in quantity, with experience nuggets. A washing tunnel then turns it into refined stone, two per piece, and sometimes a bit of hex ash."
+        - ""
+        - "It takes longer to set up, but it runs alone and the yield beats the furnace. Gather &e16 crushed stones&r before moving on to washing."
+    tasks:
+      - {type: item, item: malum:crushed_soulstone, count: 16}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: encyclopedie
+    dependencies: [pierre_four, pierre_create]
+    dependency_requirement: one
+    title: {fr: "L'Encyclopédie des arcanes", en: "The Encyclopedia Arcana"}
+    subtitle: {fr: "Choix : four ou roue", en: "Choice: furnace or wheel"}
+    icon: malum:encyclopedia_arcana
+    x: 4
+    y: -4
+    description:
+      fr:
+        - "Sans forme : un &elivre&r et une &epierre d'âme raffinée&r. L'&eEncyclopédie des arcanes&r est le carnet d'un mage qui voulait tout noter de la magie des âmes, et qui n'y est pas tout à fait arrivé."
+        - ""
+        - "Cette quête s'ouvre dès que l'une des deux voies de la pierre est prête : le four ou la roue. Gardez le livre sur vous : il donne les recettes de l'autel, du creuset et des totems, et chaque entrée se débloque en avançant."
+      en:
+        - "Shapeless: a &ebook&r and a &erefined soulstone&r. The &eEncyclopedia Arcana&r is the notebook of a mage who wanted to note everything about soul magic, and didn't quite manage."
+        - ""
+        - "This quest opens as soon as either stone path is ready: the furnace or the wheel. Keep the book on you: it gives the recipes for the altar, crucible and totems, and each entry unlocks as you advance."
+    tasks:
+      - {type: item, item: malum:encyclopedia_arcana}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: runebois
+    dependencies: [encyclopedie]
+    title: {fr: "Le bois de rune", en: "Runewood"}
+    icon: malum:runewood_log
+    x: 4
+    y: -7
+    description:
+      fr:
+        - "Le &ebois de rune&r est un mélange de nature et de magie, imprégné d'arcane. Ses arbres poussent dans les grandes plaines et les forêts, reconnaissables à leurs feuilles orange et jaune : cherchez-les dans la zone terraformée."
+        - ""
+        - "Seize bûches. Elles se transforment en planches pour l'autel, en piédestaux, en bases de totem. Son charbon, l'&echarbon arcanique&r, brûle plus longtemps que le charbon de bois."
+      en:
+        - "&eRunewood&r is a blend of nature and magic, soaked in arcane. Its trees grow on the great plains and in forests, recognisable by their orange and yellow leaves: look for them in the terraformed zone."
+        - ""
+        - "Sixteen logs. They turn into planks for the altar, pedestals, totem bases. Its charcoal, &earcane charcoal&r, burns longer than ordinary charcoal."
+    tasks:
+      - {type: item, item: malum:runewood_log, count: 16}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: faux
+    dependencies: [encyclopedie]
+    title: {fr: "La faux brute", en: "The crude scythe"}
+    icon: malum:crude_scythe
+    x: 6
+    y: -3
+    description:
+      fr:
+        - "Sur la grille : deux lingots de fer et une &epierre d'âme raffinée&r en haut, un bâton et un lingot de fer au milieu, un bâton en bas. La &efaux brute&r a une longue lame, qui laisse au corps le temps de mourir avant que la pierre ne frappe l'âme."
+        - ""
+        - "Elle ne coupe pas mieux qu'une épée. Mais quand une créature tombe sous ses coups, son âme se brise et lâche des &ecristaux d'esprit&r, la matière de tout ce qui suit."
+      en:
+        - "In the grid: two iron ingots and a &erefined soulstone&r on top, a stick and an iron ingot in the middle, a stick below. The &ecrude scythe&r has a long blade, which gives the body time to die before the stone strikes the soul."
+        - ""
+        - "It cuts no better than a sword. But when a creature falls to its blows, its soul shatters and releases &espirit crystals&r, the matter of everything that follows."
+    tasks:
+      - {type: item, item: malum:crude_scythe}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: chasse
+    dependencies: [faux]
+    title: {fr: "La moisson des esprits", en: "Reaping the spirits"}
+    icon: malum:earthen_spirit
+    x: 8
+    y: -3
+    description:
+      fr:
+        - "Chaque créature laisse un esprit de sa nature : la terre des bêtes, l'air des volants, l'infernal du Manteau. Tuez-les à la faux, et ramassez ce qui tombe."
+        - ""
+        - "Il vous faut &ehuit esprits terrestres&r, &ehuit esprits aériens&r et &ehuit infernaux&r : ce sont les matières des premières infusions. Les mobs du Manteau donnent les infernaux, les animaux de la zone terraformée les terrestres."
+      en:
+        - "Each creature leaves a spirit of its nature: earth from beasts, air from flyers, infernal from the Mantle. Kill them with the scythe, and pick up what falls."
+        - ""
+        - "You need &eeight earthen spirits&r, &eeight aerial spirits&r and &eeight infernal ones&r: they are the matter of the first infusions. Mantle mobs give the infernal ones, animals of the terraformed zone the earthen ones."
+    tasks:
+      - {type: item, item: malum:earthen_spirit, count: 8}
+      - {type: item, item: malum:aerial_spirit, count: 8}
+      - {type: item, item: malum:infernal_spirit, count: 8}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: autel
+    dependencies: [runebois, encyclopedie]
+    title: {fr: "L'autel des esprits", en: "The spirit altar"}
+    icon: malum:spirit_altar
+    x: 6
+    y: -7
+    description:
+      fr:
+        - "En haut, une &epierre d'âme raffinée&r ; au milieu, une planche de rune entre deux lingots d'or ; en bas, trois planches de rune. L'&eautel des esprits&r est la base de la magie de Malum."
+        - ""
+        - "Posez l'objet à infuser sur l'autel, et les esprits nécessaires dans l'autel même. Les objets annexes de la recette vont sur des &epiédestaux en bois de rune&r à moins de &equatre blocs&r. Quand tout est là, la magie coule dans l'objet central, lentement."
+      en:
+        - "At the top, a &erefined soulstone&r; in the middle, a runewood plank between two gold ingots; at the bottom, three runewood planks. The &espirit altar&r is the base of Malum's magic."
+        - ""
+        - "Lay the item to infuse on the altar, and the needed spirits in the altar itself. The recipe's side items go on &erunewood pedestals&r within &efour blocks&r. When everything is there, the magic flows into the central item, slowly."
+    tasks:
+      - {type: item, item: malum:spirit_altar}
+      - {type: item, item: malum:runewood_item_pedestal, count: 2}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: cendres
+    dependencies: [autel, chasse]
+    title: {fr: "Cendre de sortilège", en: "Hex ash"}
+    icon: malum:hex_ash
+    x: 8
+    y: -6
+    description:
+      fr:
+        - "La première infusion : de la &epoudre à canon&r sur l'autel, et un seul &eesprit arcanique&r. Elle devient de la &ecendre de sortilège&r, une poussière simple, grise, dont le salpêtre et le soufre ont été transmués."
+        - ""
+        - "Seize cendres. La cendre sert au creuset, à la faux d'acier et à presque tout. L'autel est lent : même une pile de cendres prend des minutes, un point que le chapitre reprendra pour l'acier."
+      en:
+        - "The first infusion: &egunpowder&r on the altar, and a single &earcane spirit&r. It becomes &ehex ash&r, a plain grey grit whose saltpetre and sulphur have been transmuted."
+        - ""
+        - "Sixteen ashes. Ash is used in the crucible, the steel scythe and nearly everything. The altar is slow: even a stack of ash takes minutes, a point the chapter returns to for steel."
+    tasks:
+      - {type: item, item: malum:hex_ash, count: 16}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: or_sacre
+    dependencies: [autel, chasse]
+    title: {fr: "L'or sacré", en: "Hallowed gold"}
+    icon: malum:hallowed_gold_ingot
+    x: 8
+    y: -8
+    description:
+      fr:
+        - "Un lingot d'or sur l'autel, &equatre quartz&r sur les piédestaux, &edeux esprits sacrés&r et &eun arcanique&r dans l'autel : l'&eor sacré&r ne s'oxyde pas, et il garde l'esprit sans le laisser fuir."
+        - ""
+        - "Il sert à la &ebroche runique&r (un lingot, un bloc d'or sacré, du cuir) qui porte les runes sur le cœur. Un lingot sur du verre donne un &epot d'esprit&r, qui stocke un type d'esprit en quantité presque illimitée."
+      en:
+        - "A gold ingot on the altar, &efour quartz&r on the pedestals, &etwo sacred spirits&r and &eone arcane&r in the altar: &ehallowed gold&r does not tarnish, and it holds spirits without letting them leak."
+        - ""
+        - "It makes the &erunic brooch&r (an ingot, a block of hallowed gold, leather) that carries runes over the heart. An ingot over glass gives a &espirit jar&r, which stores one type of spirit in near-unlimited quantity."
+    tasks:
+      - {type: item, item: malum:hallowed_gold_ingot, count: 8}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: faux_acier
+    dependencies: [cendres]
+    title: {fr: "La faux d'acier d'âme", en: "The soul steel scythe"}
+    icon: malum:soul_stained_steel_scythe
+    x: 10
+    y: -4
+    description:
+      fr:
+        - "À l'autel, posez la &efaux brute&r, avec &equatre lingots d'acier d'âme&r, &edeux cendres&r et &equatre pierres raffinées&r sur les piédestaux. L'acier d'âme se forge en infusant un lingot de fer avec quatre pierres raffinées, et des esprits iniques, terrestres et arcaniques."
+        - ""
+        - "La faux améliorée récolte plus d'esprits, plus vite, et supporte les enchantements propres à Malum. Le Cœur vous a déjà demandé huit lingots d'acier d'âme : en voilà la raison."
+      en:
+        - "At the altar, place the &ecrude scythe&r, with &efour soul steel ingots&r, &etwo ashes&r and &efour refined stones&r on the pedestals. Soul steel is forged by infusing an iron ingot with four refined stones, and wicked, earthen and arcane spirits."
+        - ""
+        - "The upgraded scythe reaps more spirits, faster, and takes Malum's own enchantments. The Core already asked you for eight soul steel ingots: here is why."
+    tasks:
+      - {type: item, item: malum:soul_stained_steel_scythe}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: usine_acier
+    dependencies: [faux_acier, magnetosphere:ames]
+    title: {fr: "Une forge qui ne s'arrête pas", en: "A forge that never stops"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: malum:soul_stained_steel_ingot
+    shape: gear
+    size: 1.5
+    x: 12
+    y: -4
+    description:
+      fr:
+        - "L'alliage de Résonance consomme un lingot d'acier d'âme à chaque fonte, et la suite de l'histoire en exige par vingtaines. Or l'autel est lent : un lingot d'acier, c'est quatre pierres, des esprits, et des minutes."
+        - ""
+        - "Réunissez &e96 lingots&r. Montez plusieurs autels côte à côte, accélérez-les avec des &eobélisques de bois de rune&r (jusqu'à quatre autour de chaque autel, un quart de vitesse chacun), alimentez-les par trémie et gardez les esprits en pots."
+      en:
+        - "The resonance alloy consumes one soul steel ingot per melt, and the rest of the story demands them by the score. But the altar is slow: one steel ingot is four stones, spirits, and minutes."
+        - ""
+        - "Gather &e96 ingots&r. Build several altars side by side, speed them up with &erunewood obelisks&r (up to four around each altar, a quarter of speed each), feed them with hoppers and keep the spirits in jars."
+    tasks:
+      - {type: item, item: malum:soul_stained_steel_ingot, count: 96}
+    rewards:
+      - {type: item, item: malum:soul_stained_steel_ingot, count: 16}
+      - {type: xp_levels, amount: 5}
+
+  - id: creuset
+    dependencies: [cendres]
+    title: {fr: "Le creuset des esprits", en: "The spirit crucible"}
+    icon: malum:spirit_crucible
+    x: 10
+    y: -8
+    description:
+      fr:
+        - "Le &ecreuset&r s'infuse à l'autel depuis un four, avec de la cendre et de la roche de deux espèces. Il concentre les esprits dans un &ecatalyseur&r pour en tirer des matières nouvelles : quartz ardent, noyaux de vent, nœuds de métal."
+        - ""
+        - "Posez un catalyseur dans le creuset, ajoutez les esprits requis, et regardez la lumière monter. C'est lent, et c'est la seule source de certains matériaux rares de l'ère suivante."
+      en:
+        - "The &ecrucible&r is infused at the altar from a furnace, with ash and two kinds of rock. It concentrates spirits into a &ecatalyst&r to draw new materials from it: blazing quartz, wind nuclei, metal nodes."
+        - ""
+        - "Place a catalyst in the crucible, add the required spirits, and watch the light rise. It is slow, and it is the only source of certain rare materials of the next era."
+    tasks:
+      - {type: item, item: malum:spirit_crucible}
+      - {type: item, item: malum:spirit_catalyzer}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: runique
+    dependencies: [or_sacre]
+    title: {fr: "Les runes sur le cœur", en: "Runes over the heart"}
+    icon: malum:runic_brooch
+    x: 10
+    y: -10
+    description:
+      fr:
+        - "Les bijoux de Malum ont chacun leur place, mais changer de collier avant chaque tâche est pénible. L'&eétabli runique&r (s'infuse à l'autel à partir d'un piédestal) grave des runes sur des ardoises, et la &ebroche&r les porte."
+        - ""
+        - "Posez une ardoise vierge sur l'établi, ajoutez les matériaux de la rune, et récupérez-la. Une rune donne un effet permanent tant que la broche est portée : le prix du pouvoir est un peu de sang, symboliquement."
+      en:
+        - "Malum's jewellery each have their place, but swapping necklaces before every task is a pain. The &erunic workbench&r (infused at the altar from a pedestal) engraves runes onto slates, and the &ebrooch&r carries them."
+        - ""
+        - "Place a blank slate on the workbench, add the rune's materials, and take it back. A rune gives a permanent effect while the brooch is worn: the price of power is a little blood, symbolically."
+    tasks:
+      - {type: item, item: malum:runic_workbench}
+      - {type: item, item: malum:runic_brooch}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: totems
+    dependencies: [creuset, runique]
+    dependency_requirement: one
+    title: {fr: "Les totems", en: "Totems"}
+    icon: malum:runewood_totem_base
+    x: 12
+    y: -8
+    description:
+      fr:
+        - "Jusqu'ici, les esprits servaient à vous améliorer ou à fabriquer. Les &etotems&r changent le monde : gravez un esprit dans une bûche de rune pour y inscrire un signe, empilez les bûches sur une &ebase de totem&r, et un &erite&r s'active."
+        - ""
+        - "Il touche les âmes des créatures proches ou la forme du monde autour du totem. Un totem consomme peu d'esprits, mais agit en continu : utile pour une ferme, une zone sûre, une lente guérison."
+      en:
+        - "Until now, spirits served to improve you or to craft. &eTotems&r change the world: engrave a spirit into a runewood log to inscribe a sign, stack the logs on a &etotem base&r, and a &erite&r activates."
+        - ""
+        - "It touches the souls of nearby creatures or the shape of the world around the totem. A totem uses few spirits but acts continuously: useful for a farm, a safe zone, a slow healing."
+    tasks:
+      - {type: item, item: malum:runewood_totem_base}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: livre_fer
+    dependencies: [intro]
+    title: {fr: "Le livre de fer", en: "The iron book"}
+    subtitle: {fr: "Iron's Spells", en: "Iron's Spells"}
+    icon: irons_spellbooks:iron_spell_book
+    x: 2
+    y: 4
+    description:
+      fr:
+        - "Le premier livre de sorts d'&eIron's Spells&r se fait avec trois &echaînes&r, quatre &ecuirs&r et deux &epapiers&r. Il tient quelques sorts, s'équipe à l'emplacement d'accessoire dédié, et ouvre l'interface de lancer."
+        - ""
+        - "Il ne donne pas de sort : il les &estocke&r. Les sorts viennent de parchemins, trouvés dans les donjons ou forgés, et s'inscrivent à la table dédiée."
+      en:
+        - "The first spell book of &eIron's Spells&r is made of three &echains&r, four &eleathers&r and two &epapers&r. It holds a few spells, equips in the dedicated accessory slot, and opens the casting interface."
+        - ""
+        - "It gives no spells: it &estores&r them. Spells come from scrolls, found in dungeons or forged, and are inscribed at the dedicated table."
+    tasks:
+      - {type: item, item: irons_spellbooks:iron_spell_book}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: inscription
+    dependencies: [livre_fer]
+    title: {fr: "La table d'inscription", en: "The inscription table"}
+    icon: irons_spellbooks:inscription_table
+    x: 4
+    y: 4
+    description:
+      fr:
+        - "Sur la grille : un &elivre&r à droite en haut, trois &edalles en bois&r au milieu, deux &eclôtures&r en bas. La table d'inscription grave les sorts d'un parchemin dans les emplacements du livre."
+        - ""
+        - "Posez le livre, puis un parchemin de sort : le sort rejoint un emplacement. Vous pouvez en changer, mais un parchemin gravé est perdu. Chaque livre a un nombre fini d'emplacements : les orbes d'amélioration les augmentent."
+      en:
+        - "In the grid: a &ebook&r top right, three &ewooden slabs&r in the middle, two &efences&r below. The inscription table engraves a scroll's spells into the book's slots."
+        - ""
+        - "Place the book, then a spell scroll: the spell joins a slot. You may swap them, but an engraved scroll is lost. Each book has a finite number of slots: upgrade orbs increase them."
+    tasks:
+      - {type: item, item: irons_spellbooks:inscription_table}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: encres
+    dependencies: [inscription]
+    title: {fr: "Le chaudron et les encres", en: "The cauldron and the inks"}
+    icon: irons_spellbooks:alchemist_cauldron
+    x: 6
+    y: 6
+    description:
+      fr:
+        - "Les sorts rares s'écrivent à l'&eencre&r, et l'encre se brasse. Le &echaudron d'alchimiste&r prépare les encres de raretés croissantes : commune, peu commune, rare, épique, légendaire."
+        - ""
+        - "Fabriquez-en une, de la plus simple. Plus l'encre est rare, plus le sort inscrit sera puissant : le chaudron reçoit les ingrédients, et il faudra de l'essence arcanique pour monter en gamme."
+      en:
+        - "Rare spells are written in &eink&r, and ink is brewed. The &ealchemist cauldron&r prepares inks of increasing rarity: common, uncommon, rare, epic, legendary."
+        - ""
+        - "Make one, the simplest. The rarer the ink, the more powerful the inscribed spell: the cauldron takes the ingredients, and you will need arcane essence to climb the ladder."
+    tasks:
+      - {type: item, item: irons_spellbooks:alchemist_cauldron}
+      - {type: item, item: irons_spellbooks:common_ink}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: parchemin_forge
+    dependencies: [inscription]
+    title: {fr: "La forge à parchemins", en: "The scroll forge"}
+    icon: irons_spellbooks:scroll_forge
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "Trois &eardoises des abîmes polies&r en haut, quatre &eobsidiennes pleureuses&r en bas et au centre. La &eforge à parchemins&r transforme un papier, une encre et un focus en parchemin d'un sort donné."
+        - ""
+        - "Les obsidiennes pleureuses se trouvent dans les ruines du Manteau, et dans les trésors des donjons. Sans la forge, vous dépendrez de ce que les coffres vous donneront."
+      en:
+        - "Three &epolished deepslate&r blocks on top, four &ecrying obsidian&r at the centre and bottom. The &escroll forge&r turns a paper, an ink and a focus into a scroll of a given spell."
+        - ""
+        - "Crying obsidian is found in the ruins of the Mantle, and in dungeon treasure. Without the forge, you will depend on what chests give you."
+    tasks:
+      - {type: item, item: irons_spellbooks:scroll_forge}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: enclume
+    dependencies: [inscription]
+    title: {fr: "L'enclume arcanique", en: "The arcane anvil"}
+    icon: irons_spellbooks:arcane_anvil
+    x: 6
+    y: 8
+    description:
+      fr:
+        - "Trois &eblocs d'améthyste&r en haut, un &ediamant&r au centre, une &eenclume&r et deux &eardoises des abîmes polies&r en bas. L'&eenclume arcanique&r fusionne les objets de sorts et applique les orbes d'amélioration."
+        - ""
+        - "Posez le livre ou l'arme, ajoutez l'orbe ou la matière, et récupérez le résultat. C'est ici que se règlent les raretés : une bonne enclume est le prix d'un bon équipement."
+      en:
+        - "Three &eamethyst blocks&r on top, a &ediamond&r in the centre, an &eanvil&r and two &epolished deepslate&r below. The &earcane anvil&r merges spell items and applies upgrade orbs."
+        - ""
+        - "Place the book or weapon, add the orb or material, and take the result. This is where rarity is settled: a good anvil is the price of good gear."
+    tasks:
+      - {type: item, item: irons_spellbooks:arcane_anvil}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: essence
+    dependencies: [encres, enclume]
+    title: {fr: "L'essence arcanique", en: "Arcane essence"}
+    icon: irons_spellbooks:arcane_essence
+    x: 8
+    y: 6
+    description:
+      fr:
+        - "L'&eessence arcanique&r est de la magie brute, solidifiée. Elle tombe des mages hostiles, des donjons, des ruines de la Résonance. Le Cœur vous en a déjà demandé seize ; l'enclume et l'alliage en voudront bien plus."
+        - ""
+        - "Voici quarante essences, pour les encres de haut rang et les lingots arcaniques. Le Manteau et les structures où rôdent des mages sont vos meilleures sources."
+      en:
+        - "&eArcane essence&r is raw magic, solidified. It drops from hostile mages, dungeons, the ruins of the Resonance. The Core already asked you for sixteen; the anvil and the alloy will want far more."
+        - ""
+        - "Here are forty essences, for high-rank inks and arcane ingots. The Mantle and structures where mages roam are your best sources."
+    tasks:
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 40}
+    rewards:
+      - {type: xp, amount: 70}
+
+  - id: usine_essence
+    dependencies: [essence]
+    title: {fr: "Une fonderie d'arcanes", en: "An arcane foundry"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: irons_spellbooks:arcane_ingot
+    shape: gear
+    size: 1.5
+    x: 10
+    y: 6
+    description:
+      fr:
+        - "Un &elingot arcanique&r se fabrique avec huit essences autour d'un lingot de base. C'est l'ingrédient des armes, des armures et des recettes les plus rares du pack. À la main, seize lingots coûtent cent vingt-huit essences."
+        - ""
+        - "Réunissez &e16 lingots&r. Il faut une ferme à mages : une salle avec des spawners, des pièges et des trémies, ou des raids répétés sur les donjons. Sans automatisation, vous passerez votre vie à chasser."
+      en:
+        - "An &earcane ingot&r is made with eight essences around a base ingot. It is the ingredient of the pack's rarest weapons, armour and recipes. By hand, sixteen ingots cost one hundred and twenty-eight essences."
+        - ""
+        - "Gather &e16 ingots&r. You need a mage farm: a room with spawners, traps and hoppers, or repeated raids on dungeons. Without automation, you will spend your life hunting."
+    tasks:
+      - {type: item, item: irons_spellbooks:arcane_ingot, count: 16}
+    rewards:
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 32}
+      - {type: xp_levels, amount: 5}
+
+  - id: pyromancien
+    dependencies: [essence]
+    title: {fr: "Le duel du pyromancien", en: "The pyromancer's duel"}
+    subtitle: {fr: "Choix : feu ou glace", en: "Choice: fire or ice"}
+    icon: irons_spellbooks:pyromancer_helmet
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Les &emages hostiles&r d'Iron's Spells rôdent dans des tours isolées et des ruines. Le &epyromancien&r lance du feu de loin. Emportez de quoi supporter les brûlures, et une façon de fermer la distance."
+        - ""
+        - "Vaincre un mage, c'est un choix : le pyromancien ou son rival, le &ecryomancien&r. L'un des deux suffit pour la suite. Il tombe de l'essence, des parchemins, parfois une pièce de son équipement."
+      en:
+        - "Iron's Spells' &ehostile mages&r roam isolated towers and ruins. The &epyromancer&r throws fire from afar. Bring something to bear the burns, and a way to close the distance."
+        - ""
+        - "Defeating a mage is a choice: the pyromancer or his rival, the &ecryomancer&r. Either is enough to continue. It drops essence, scrolls, sometimes a piece of its gear."
+    tasks:
+      - {type: kill, entity: irons_spellbooks:pyromancer, count: 1}
+    rewards:
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 8}
+      - {type: xp_levels, amount: 4}
+
+  - id: cryomancien
+    dependencies: [essence]
+    title: {fr: "Le duel du cryomancien", en: "The cryomancer's duel"}
+    subtitle: {fr: "Choix : glace ou feu", en: "Choice: ice or fire"}
+    icon: irons_spellbooks:cryomancer_helmet
+    x: 10
+    y: 10
+    description:
+      fr:
+        - "Le &ecryomancien&r gèle le sol, vous ralentit, et frappe de loin. Les Architectes le disaient moins cruel que son frère de feu, parce qu'il vous laisse le temps de comprendre."
+        - ""
+        - "Choisissez votre duel : l'un des deux mages suffit pour la suite. Il tombe de l'essence, des parchemins, et parfois de quoi se vêtir."
+      en:
+        - "The &ecryomancer&r freezes the ground, slows you, and strikes from afar. The Architects said it was less cruel than its fire brother, because it gives you time to understand."
+        - ""
+        - "Choose your duel: either mage is enough to continue. It drops essence, scrolls, and sometimes something to wear."
+    tasks:
+      - {type: kill, entity: irons_spellbooks:cryomancer, count: 1}
+    rewards:
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 8}
+      - {type: xp_levels, amount: 4}
+
+  - id: roi_mort
+    dependencies: [pyromancien, cryomancien]
+    dependency_requirement: one
+    title: {fr: "Le Roi Mort", en: "The Dead King"}
+    subtitle: {fr: "Boss d'Iron's Spells", en: "Iron's Spells boss"}
+    icon: irons_spellbooks:dead_king_phylactery
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 6
+    description:
+      fr:
+        - "Dans les catacombes, un seigneur qui n'a pas voulu partir. Le &eRoi Mort&r commande aux ossements et invoque des squelettes. Il laisse un &ephylactère&r : c'est ce qui le gardait ici."
+        - ""
+        - "Il faut un bon livre de sorts, de bonnes armures, des potions, et idéalement une équipe. Les Architectes disaient qu'on ne vainc pas un roi qui sait qu'il est mort : on le laisse enfin finir."
+      en:
+        - "In the catacombs, a lord who would not leave. The &eDead King&r commands bones and summons skeletons. He leaves a &ephylactery&r: that is what kept him here."
+        - ""
+        - "You need a good spell book, good armour, potions, and ideally a team. The Architects said you do not defeat a king who knows he is dead: you let him finally finish."
+    tasks:
+      - {type: kill, entity: irons_spellbooks:dead_king, count: 1}
+    rewards:
+      - {type: item, item: irons_spellbooks:arcane_ingot, count: 4}
+      - {type: xp_levels, amount: 8}
+
+  - id: couplet
+    dependencies: [roi_mort, usine_acier]
+    dependency_requirement: one
+    title: {fr: "Le dernier sermon", en: "The last sermon"}
+    subtitle: {fr: "Un Écho se souvient", en: "An Echo remembers"}
+    icon: malum:soulwoven_banner
+    x: 14
+    y: 2
+    description:
+      fr:
+        - "Quand le Silence est venu, nous avons essayé de garder nos esprits : des pierres, des livres, des formules, tout ce qui pouvait porter un souffle. Pour une génération, ça a tenu."
+        - ""
+        - "Puis le Silence a mangé les âmes avant qu'elles n'atteignent la pierre. Nos livres ne contenaient plus que des phrases sans lecteur, nos pierres que des cavités. Ce que vous avez ramassé dans les ruines est ce qui a résisté, au prix de ce que nous avons donné."
+        - ""
+        - "Nous sommes des Échos parce que nous avons refusé de nous taire. C'est notre seule victoire. Je vous la lègue."
+      en:
+        - "When the Silence came, we tried to keep our spirits: stones, books, formulas, anything that could carry a breath. For a generation, it held."
+        - ""
+        - "Then the Silence ate the souls before they reached the stone. Our books held only sentences without readers, our stones only cavities. What you gathered in the ruins is what resisted, at the price of what we gave."
+        - ""
+        - "We are Echoes because we refused to fall silent. It is our only victory. I bequeath it to you."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}
