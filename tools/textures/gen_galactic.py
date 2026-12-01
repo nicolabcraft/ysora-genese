@@ -385,6 +385,366 @@ SPRITES["atmospheric_mechanism"] = sprite(
 )
 
 # ---------------------------------------------------------------------------
+# Ère 2 : Hydrosphère
+# ---------------------------------------------------------------------------
+
+# Circuit à lampes : plaque verte, pistes de cuivre, deux tubes à vide orange.
+SPRITES["valve_circuit"] = sprite(
+    "item",
+    {
+        "h": (98, 196, 124),   # plaque, reflet
+        "V": (36, 118, 66),    # plaque verte
+        "v": (22, 72, 42),     # plaque dans l'ombre
+        "O": (255, 150, 40),   # verre du tube, lueur orange
+        "Y": (255, 226, 140),  # filament chaud
+        "m": (168, 172, 170),  # broches métal
+        "C": (206, 150, 84),   # piste de cuivre
+        "K": (40, 42, 46),     # composant noir
+    },
+    [
+        "................",
+        "................",
+        "..hhhhhhhhhhhh..",
+        "..hVVVVVVVVVVv..",
+        "..hVOOVVVVOOVv..",
+        "..hVYYVVVVYYVv..",
+        "..hVYYVVVVYYVv..",
+        "..hVOOVVVVOOVv..",
+        "..hVmmVVVVmmVv..",
+        "..hVCCCCCCCCVv..",
+        "..hVVVVVVVVVVv..",
+        "..hVVKKVVVVVVv..",
+        "..hVVKKVVVVVVv..",
+        "..vvvvvvvvvvvv..",
+        "................",
+        "................",
+    ],
+)
+
+# Cellule de pression : cylindre riveté, vanne en haut, manomètre laiton.
+SPRITES["pressure_cell"] = sprite(
+    "item",
+    {
+        "H": (214, 218, 222),  # acier, reflet
+        "M": (150, 156, 162),  # acier
+        "D": (92, 98, 106),    # acier dans l'ombre
+        "R": (66, 72, 80),     # rivet
+        "B": (206, 160, 72),   # laiton du manomètre
+        "b": (140, 96, 40),    # laiton sombre, axe
+        "G": (238, 234, 218),  # cadran crème
+        "N": (204, 58, 40),    # aiguille rouge
+    },
+    [
+        "................",
+        ".......BB.......",
+        "....DDDDDDDD....",
+        "....HMMMMMMD....",
+        "....HMBBBBMD....",
+        "....HBGGGNBD....",
+        "....HBGGNGBD....",
+        "....HBGbGGBD....",
+        "....HBGGGGBD....",
+        "....HMBBBBMD....",
+        "....HRMMMMRD....",
+        "....HMMMMMMD....",
+        "....HRMMMMRD....",
+        "....DDDDDDDD....",
+        "................",
+        "................",
+    ],
+)
+
+# ---------------------------------------------------------------------------
+# Ère 3 : Biosphère
+# ---------------------------------------------------------------------------
+
+# Circuit organique : plateau sombre vivant, pistes de filaments verts, gemme de source violette.
+SPRITES["organic_circuit"] = sprite(
+    "item",
+    {
+        "L": (96, 116, 88),    # plateau, reflet
+        "T": (58, 74, 56),     # plateau
+        "t": (34, 44, 34),     # plateau dans l'ombre
+        "b": (22, 30, 24),     # bord bas
+        "F": (142, 246, 120),  # filament lumineux
+        "f": (62, 168, 84),    # filament
+        "w": (232, 208, 255),  # gemme, reflet
+        "V": (150, 90, 220),   # gemme de source
+        "v": (86, 40, 150),    # gemme dans l'ombre
+    },
+    [
+        "................",
+        "................",
+        "....LLLLLLLL....",
+        "...LTTTTTTTTt...",
+        "..LTTfTTTTTTTt..",
+        "..LTTfTwVTTTTt..",
+        "..LTFFFVVFFFTt..",
+        "..LTTfTVvTTTTt..",
+        "..LTTfTvvTfTTt..",
+        "..LTTfTTTTfTTt..",
+        "..LTTfFFFFFFTt..",
+        "..LTTTTfTTTTTt..",
+        "...LTTTTTTTTt...",
+        "....bbbbbbbb....",
+        "................",
+        "................",
+    ],
+)
+
+# Graine de biosphère : graine dorée-verte dans une coque de cristal, cœur lumineux.
+SPRITES["biosphere_seed"] = sprite(
+    "item",
+    {
+        "c": (92, 170, 176),   # cristal, bord
+        "C": (176, 226, 224),  # cristal
+        "W": (246, 255, 255),  # cristal, reflet
+        "S": (222, 196, 82),   # graine dorée
+        "s": (160, 124, 44),   # graine dans l'ombre
+        "G": (126, 206, 96),   # reflet vert
+        "Q": (250, 255, 214),  # cœur lumineux
+    },
+    [
+        "................",
+        "................",
+        "....cWCCCCCc....",
+        "...cWCCCCCCCc...",
+        "..cWCCCSSCCCCc..",
+        "..cWCCSGSSCCCc..",
+        "..cCCSSQQSsCcc..",
+        "..cCCSQQGSsCcc..",
+        "..cCCSGQQSsCcc..",
+        "..cCCSSGSsCCcc..",
+        "..cCCCSssCCCcc..",
+        "...cCCCCCCCCc...",
+        "...ccCCCCCCcc...",
+        "....cccccccc....",
+        "................",
+        "................",
+    ],
+)
+
+# ---------------------------------------------------------------------------
+# Ère 4 : Magnétosphère
+# ---------------------------------------------------------------------------
+
+# Processeur ionique : puce bleu foncé à broches cyan, cœur lumineux (style AE2).
+SPRITES["ionic_processor"] = sprite(
+    "item",
+    {
+        "B": (34, 58, 118),    # corps bleu
+        "b": (18, 30, 72),     # corps dans l'ombre
+        "H": (72, 110, 178),   # bord éclairé
+        "C": (96, 240, 255),   # broche cyan
+        "c": (40, 160, 196),   # piste cyan
+        "K": (14, 20, 44),     # cadre du cœur
+        "X": (120, 248, 255),  # cœur lumineux
+    },
+    [
+        "................",
+        "....C.C.C.C.....",
+        "...HHHHHHHHHb...",
+        "..CHBBBBBBBBbC..",
+        "...HBBBBBBBBb...",
+        "..CHccKKKKBBbC..",
+        "...HBBKXXKBBb...",
+        "..CHBBKXXKBBbC..",
+        "...HccKKKKBBb...",
+        "..CHBBBBBBBBbC..",
+        "...HBBBBBBBBb...",
+        "...bbbbbbbbbb...",
+        ".....C.C.C.C....",
+        "................",
+        "................",
+        "................",
+    ],
+)
+
+# Alliage de Résonance : lingot violet sombre, reflets cyan, motifs gravés.
+SPRITES["resonance_alloy"] = sprite(
+    "item",
+    {
+        "P": (150, 92, 206),   # dessus, reflet violet
+        "p": (112, 56, 164),   # dessus dans l'ombre
+        "K": (120, 244, 255),  # reflet cyan
+        "k": (56, 176, 206),   # cyan atténué
+        "V": (92, 40, 146),    # face violette
+        "v": (56, 22, 92),     # face dans l'ombre
+        "e": (30, 12, 54),     # gravure
+    },
+    [
+        "................",
+        "................",
+        "................",
+        ".....PPPPPP.....",
+        "....PKPPPPPP....",
+        "...PPPPPKPPPp...",
+        "..PPPPPPPPPPPP..",
+        "..VVVVVVVVVVVv..",
+        "..VVeVVVVeVVVv..",
+        "..VKVVVeVVVKVv..",
+        "..VVVVVkVVVVVv..",
+        "..VVeVVVVeVVvv..",
+        "..vvvvvvvvvvvv..",
+        "................",
+        "................",
+        "................",
+    ],
+)
+
+# Bobine magnétique : bobine de cuivre autour d'un noyau, deux plots au-dessus.
+SPRITES["magnetic_coil"] = sprite(
+    "item",
+    {
+        "H": (214, 218, 222),  # acier, reflet
+        "M": (150, 156, 162),  # acier
+        "D": (92, 98, 106),    # acier dans l'ombre
+        "m": (70, 76, 84),     # acier très sombre
+        "C": (238, 150, 90),   # cuivre clair
+        "c": (206, 110, 60),   # cuivre
+        "k": (140, 62, 30),    # cuivre sombre
+    },
+    [
+        "................",
+        "................",
+        "....HM....HM....",
+        "....MM....MM....",
+        "..HHkkkkkkkkmm..",
+        "..HMCcCcCcCcMD..",
+        "..HMCcCcCcCcMD..",
+        "..HMCcCcCcCcMD..",
+        "..HMCcCcCcCcMD..",
+        "..HMCcCcCcCcMD..",
+        "..HMCcCcCcCcMD..",
+        "..MMkkkkkkkkDD..",
+        "..mmmmmmmmmmmm..",
+        "................",
+        "................",
+        "................",
+    ],
+)
+
+# ---------------------------------------------------------------------------
+# Ère 5 : Éveil
+# ---------------------------------------------------------------------------
+
+# Éclat d'Architecte : pierre sombre ancienne, glyphe éteint. Même dessin que
+# le fragment décodé : seule la palette change (glyphe sombre ou allumé).
+ECLAT_ARCHITECTE = [
+    "................",
+    "................",
+    "......HS........",
+    "....HHSSSs......",
+    "...HHSSSSSss....",
+    "..HHSSSggSSss...",
+    "..HHSSgSSgSsss..",
+    "..HHSgSccSgsss..",
+    "..HHSSgSSgSsss..",
+    "..HHSSSggSssx...",
+    "...HSSSSSSsss...",
+    "...HSSSSSsss....",
+    "....HSSSsss.....",
+    ".....HSSss......",
+    "................",
+    "................",
+]
+
+SPRITES["architect_fragment"] = sprite(
+    "item",
+    {
+        "H": (98, 96, 116),    # pierre, reflet
+        "S": (68, 66, 84),     # pierre
+        "s": (44, 42, 58),     # pierre dans l'ombre
+        "x": (26, 24, 34),     # fissure
+        "g": (46, 86, 98),     # glyphe éteint
+        "c": (60, 106, 116),   # centre du glyphe éteint
+    },
+    ECLAT_ARCHITECTE,
+)
+
+# Fragment décodé : même éclat, glyphe allumé en cyan vif.
+SPRITES["decoded_fragment"] = sprite(
+    "item",
+    {
+        "H": (98, 96, 116),    # pierre, reflet
+        "S": (68, 66, 84),     # pierre
+        "s": (44, 42, 58),     # pierre dans l'ombre
+        "x": (26, 24, 34),     # fissure
+        "g": (120, 246, 255),  # glyphe allumé
+        "c": (240, 255, 255),  # centre du glyphe, lumière blanche
+    },
+    ECLAT_ARCHITECTE,
+)
+
+# Clé de Porte : anneau géométrique or et violet, gemme cyan, panneton à dents.
+SPRITES["gate_key"] = sprite(
+    "item",
+    {
+        "W": (255, 240, 170),  # or, reflet
+        "O": (232, 190, 80),   # or
+        "P": (120, 60, 180),   # violet
+        "G": (110, 240, 255),  # gemme cyan
+        "g": (40, 150, 190),   # gemme dans l'ombre
+    },
+    [
+        "................",
+        "................",
+        ".....WOOOOO.....",
+        "....OPgGGgPO....",
+        "....OP....PO....",
+        "....OP....PO....",
+        "....OP....PO....",
+        "....OP....PO....",
+        "....OPPPPPPO....",
+        ".....OOOOOO.....",
+        ".......OO.......",
+        ".......OOOO.....",
+        ".......OO.......",
+        ".......OOO......",
+        "................",
+        "................",
+    ],
+)
+
+# ---------------------------------------------------------------------------
+# Ère 6 : Synthèse
+# ---------------------------------------------------------------------------
+
+# Noyau de Synthèse : sphère mi-laiton mi-cristal violet, cœur blanc-cyan.
+SPRITES["synthesis_core"] = sprite(
+    "item",
+    {
+        "B": (226, 180, 88),   # laiton, reflet
+        "b": (180, 128, 56),   # laiton
+        "k": (112, 72, 32),    # laiton sombre
+        "x": (214, 176, 250),  # facette du cristal
+        "V": (162, 102, 222),  # cristal violet
+        "v": (102, 54, 158),   # cristal dans l'ombre
+        "W": (246, 255, 255),  # cœur, blanc
+        "C": (120, 240, 255),  # cœur, cyan
+        "c": (62, 190, 222),   # bord du cœur
+    },
+    [
+        "................",
+        "................",
+        ".....BbbxVv.....",
+        "...BBBbkxVVVv...",
+        "..BBBbbkxVVVvv..",
+        "..BBbbbkVVVVvv..",
+        "..BbbkcCCcVVvv..",
+        "..BbbkCWWCVVvv..",
+        "..BbbkCWWCVvvv..",
+        "..BbkkcCCcvvvv..",
+        "..bbkkkkvvvvvv..",
+        "..bbbkkkvvvvvv..",
+        "...bbkkvvvvvv...",
+        ".....kkkvvv.....",
+        "................",
+        "................",
+    ],
+)
+
+# ---------------------------------------------------------------------------
 # Blocs
 # ---------------------------------------------------------------------------
 
