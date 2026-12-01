@@ -10,6 +10,7 @@ Commandes :
   boot      démarre le serveur de test, attend "Done", l'arrête, analyse les logs
   export    produit build/<nom>-<version>.zip (format CurseForge) et le pack serveur
   list      écrit docs/liste-des-mods.md depuis le lock
+  prism     crée ou met à jour une instance Prism Launcher (test client)
 
 Aucune dépendance externe : Python 3.11+ (tomllib).
 """
@@ -532,6 +533,46 @@ def cmd_list(args) -> int:
     return 0
 
 
+def cmd_prism(args) -> int:
+    """Create or refresh a Prism Launcher instance from the pack, for client tests."""
+    pack = load_pack()
+    root = Path(args.prism or os.path.join(os.environ.get("APPDATA", ""), "PrismLauncher"))
+    if not (root / "instances").exists():
+        sys.exit(f"Prism Launcher introuvable : {root}")
+    inst = root / "instances" / args.name
+    mc = inst / ".minecraft"
+    mc.mkdir(parents=True, exist_ok=True)
+    (inst / "mmc-pack.json").write_text(json.dumps({"components": [
+        {"uid": "net.minecraft", "version": MC_VERSION, "important": True},
+        {"uid": "net.neoforged", "version": pack["versions"]["neoforge"]},
+    ], "formatVersion": 1}, indent=4), encoding="utf-8")
+    cfg = inst / "instance.cfg"
+    if not cfg.exists():
+        lines = ["[General]", "ConfigVersion=1.3", "InstanceType=OneSix", f"name={args.name}",
+                 "OverrideMemory=true", "MinMemAlloc=2048", f"MaxMemAlloc={args.mem}"]
+        cfg.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    mods = mc / "mods"
+    if mods.exists():
+        shutil.rmtree(mods)
+    mods.mkdir()
+    n = 0
+    for e in load_lock():
+        if e["side"] != "server":
+            shutil.copy2(jar_path(e), mods / e["filename"])
+            n += 1
+    for extra in sorted((ROOT / "companion-mod" / "build" / "libs").glob("gscore-*.jar")):
+        if not extra.name.endswith(("-sources.jar", "-javadoc.jar")):
+            shutil.copy2(extra, mods / extra.name)
+            n += 1
+    for d in ("kubejs", "defaultconfigs"):
+        if (mc / d).exists():
+            shutil.rmtree(mc / d)
+    for d in ("config", "kubejs", "defaultconfigs"):
+        copy_tree(PACK / "overrides" / d, mc / d)
+    print(f"instance Prism prête : {inst} ({n} mods)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -550,6 +591,9 @@ def main() -> int:
     s.set_defaults(f=cmd_boot)
     s = sp.add_parser("export"); s.set_defaults(f=cmd_export)
     s = sp.add_parser("list"); s.set_defaults(f=cmd_list)
+    s = sp.add_parser("prism", help="instance Prism Launcher pour tester le client")
+    s.add_argument("--name", default="Galactic Science Genese (dev)"); s.add_argument("--prism")
+    s.add_argument("--mem", type=int, default=8192); s.set_defaults(f=cmd_prism)
     a = ap.parse_args()
     return a.f(a)
 
