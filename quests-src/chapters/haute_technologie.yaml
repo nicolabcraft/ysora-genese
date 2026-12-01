@@ -1,0 +1,670 @@
+id: haute_technologie
+group: technologie
+icon: oritech:atomic_forge_block
+order: 5
+title: {fr: "Haute technologie", en: "High technology"}
+subtitle: {fr: "Oritech, Alchemistry, NuclearCraft, réseaux neuronaux, Draconic Evolution", en: "Oritech, Alchemistry, NuclearCraft, neural networks, Draconic Evolution"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:tempetes]
+    title: {fr: "Au-delà du métal", en: "Beyond metal"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: oritech:atomic_forge_block
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Le champ magnétique tient. Les électroniques fines n'ont plus peur du soleil, et avec elles reviennent des machines que les Méridiens n'avaient fait que rêver. Ce chapitre est l'étagère du haut."
+        - ""
+        - "&eOritech&r : des usines compactes, qui s'améliorent par modules. &eAlchemistry&r : dissoudre la matière en éléments, la recombiner autrement. &eNuclearCraft&r : accélérateurs et fusion. &eHostile Neural Networks&r : simuler des créatures plutôt que les chasser. &eDraconic Evolution&r : le dernier des grands noyaux."
+        - ""
+        - "Rien ici n'est nécessaire pour finir l'histoire. Tout ici y aide. Les quantités demandées par les chaînes d'usine sont des vrais volumes, pas des compteurs de patience."
+      en:
+        - "The magnetic field holds. Fine electronics no longer fear the sun, and with them come back machines the Meridians had only dreamed of. This chapter is the top shelf."
+        - ""
+        - "&eOritech&r: compact factories, improved by modules. &eAlchemistry&r: dissolving matter into elements, recombining it differently. &eNuclearCraft&r: accelerators and fusion. &eHostile Neural Networks&r: simulating creatures rather than hunting them. &eDraconic Evolution&r: the last of the great cores."
+        - ""
+        - "Nothing here is required to finish the story. Everything here helps. The quantities asked for factory chains are real volumes, not patience counters."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:ionic_processor, count: 2}
+
+  - id: or_pulv
+    dependencies: [intro]
+    title: {fr: "Premières machines Oritech", en: "First Oritech machines"}
+    subtitle: {fr: "Tutoriel : pulvérisateur et fonderie", en: "Tutorial: pulverizer and foundry"}
+    icon: oritech:pulverizer_block
+    x: 2
+    y: -8
+    description:
+      fr:
+        - "Oritech remplace le four et le broyeur par des machines compactes. Le &epulvérisateur&r transforme un minerai en poussière, la &efonderie&r fond et mélange les métaux. Les deux consomment de l'énergie en continu."
+        - ""
+        - "Leur recette demande un circuit à lampes, un composant d'Ysora que le pack ajoute : c'est la porte d'entrée de la marque. Branchez-les avec un &econduit d'énergie&r, ou posez une batterie contre eux."
+      en:
+        - "Oritech replaces the furnace and crusher with compact machines. The &epulverizer&r turns ore into dust, the &efoundry&r melts and mixes metals. Both consume energy continuously."
+        - ""
+        - "Their recipe asks for a valve circuit, an Ysora component added by the pack: it is the mod's gateway. Connect them with an &eenergy conduit&r, or place a battery against them."
+    tasks:
+      - {type: item, item: oritech:pulverizer_block}
+      - {type: item, item: oritech:foundry_block}
+    rewards:
+      - {type: item, item: oritech:energy_pipe, count: 8}
+
+  - id: or_energie
+    dependencies: [or_pulv]
+    title: {fr: "Le courant d'Oritech", en: "Oritech power"}
+    subtitle: {fr: "Tutoriel : générateurs et stockage", en: "Tutorial: generators and storage"}
+    icon: oritech:fuel_generator_block
+    x: 4
+    y: -8
+    description:
+      fr:
+        - "Un &egénérateur à combustible&r brûle un carburant, un &egénérateur de base&r ce qu'on lui donne. Ils se placent contre les machines, ou se relient par &econduit d'énergie&r. Un &ecoffre à énergie&r stocke l'excédent."
+        - ""
+        - "Pour une usine, regroupez-les dans une salle à part, avec le stockage au centre. Un conduit qui se divise trop vite perd de la puissance en route : le plus court chemin est toujours le bon."
+      en:
+        - "A &efuel generator&r burns fuel, a &ebasic generator&r what you give it. They sit against machines, or link through &eenergy conduits&r. An &eenergy storage&r keeps the surplus."
+        - ""
+        - "For a factory, group them in a separate room, with storage in the middle. A conduit that splits too early loses power on the way: the shortest path is always the right one."
+    tasks:
+      - {type: item, item: oritech:fuel_generator_block}
+      - {type: item, item: oritech:small_storage_block}
+      - {type: item, item: oritech:energy_pipe, count: 16}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: or_addons
+    dependencies: [or_energie]
+    title: {fr: "Les modules", en: "The addons"}
+    subtitle: {fr: "Tutoriel : améliorer une machine", en: "Tutorial: upgrading a machine"}
+    icon: oritech:machine_speed_addon
+    x: 6
+    y: -8
+    description:
+      fr:
+        - "Une machine d'Oritech se transforme avec des &emodules&r. Le module de &evitesse&r accélère le travail, celui d'&eefficacité&r réduit la consommation, celui de &erendement&r augmente la sortie. Chacun a un coût en énergie."
+        - ""
+        - "Le geste exact : posez le module contre la machine (une face libre), ou utilisez un &eextenseur&r pour ajouter des emplacements. Plus il y en a, plus la machine chauffe : les modules ne se cumulent pas sans limite."
+      en:
+        - "An Oritech machine is transformed with &eaddons&r. The &espeed&r addon speeds up work, the &eefficiency&r one cuts consumption, the &eyield&r one raises output. Each has an energy cost."
+        - ""
+        - "The exact motion: place the addon against the machine (a free face), or use an &eextender&r to add slots. The more there are, the hotter the machine runs: addons do not stack without limit."
+    tasks:
+      - {type: item, item: oritech:machine_speed_addon}
+      - {type: item, item: oritech:machine_efficiency_addon}
+      - {type: item, item: oritech:machine_yield_addon}
+      - {type: item, item: oritech:machine_extender, count: 2}
+    rewards:
+      - {type: item, item: oritech:machine_speed_addon}
+
+  - id: or_centrifugeuse
+    dependencies: [or_addons]
+    title: {fr: "La centrifugeuse", en: "The centrifuge"}
+    subtitle: {fr: "Tutoriel : séparer les matières", en: "Tutorial: separating matter"}
+    icon: oritech:centrifuge_block
+    x: 8
+    y: -8
+    description:
+      fr:
+        - "La &ecentrifugeuse&r sépare : un minerai concassé donne ses métaux, un fluide donne ses composants. Elle est la plus lente des machines de la première gamme, parce qu'elle fait un travail que d'autres ne font pas."
+        - ""
+        - "Sa recette demande un circuit à lampes de plus. Avec un &erefroidisseur&r contre elle, elle accepte plus de modules sans surchauffer."
+      en:
+        - "The &ecentrifuge&r separates: a crushed ore gives its metals, a fluid gives its components. It is the slowest of the first range of machines, because it does a job others do not."
+        - ""
+        - "Its recipe asks for another valve circuit. With a &ecooler&r against it, it accepts more addons without overheating."
+    tasks:
+      - {type: item, item: oritech:centrifuge_block}
+      - {type: item, item: oritech:cooler_block}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: matiere
+    dependencies: [or_centrifugeuse, al_dissolveur]
+    dependency_requirement: one
+    title: {fr: "Séparer la matière", en: "Separating matter"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: oritech:centrifuge_block
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: -5
+    description:
+      fr:
+        - "&eOritech&r sépare avec une centrifugeuse : concrète, lente, efficace sur les poudres. &eAlchemistry&r sépare avec un dissolveur : plus abstrait, il vous rend des éléments chimiques que vous recomposerez ailleurs."
+        - ""
+        - "Les deux mènent aux mêmes chaînes d'usine plus bas. Choisissez par goût pour la mécanique, ou par ce que vous avez déjà sous la main."
+      en:
+        - "&eOritech&r separates with a centrifuge: concrete, slow, effective on powders. &eAlchemistry&r separates with a dissolver: more abstract, it hands you chemical elements to recompose elsewhere."
+        - ""
+        - "Both lead to the same factory chains below. Choose by taste for the mechanics, or by what you already have at hand."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: or_assembleur
+    dependencies: [matiere]
+    title: {fr: "L'assembleur d'Oritech", en: "The Oritech assembler"}
+    subtitle: {fr: "Tutoriel : fabrication par machine", en: "Tutorial: machine crafting"}
+    icon: oritech:assembler_block
+    x: 12
+    y: -8
+    description:
+      fr:
+        - "L'&eassembleur&r fabrique des objets complexes à partir de plusieurs entrées : un fil fin, un moteur, une batterie, et il rend un composant. Il sert aussi à créer les &eunités de traitement&r qui nourrissent les chaînes suivantes."
+        - ""
+        - "Sa recette demande un processeur ionique : l'assembleur est la première machine où l'on mélange l'électronique d'Ysora et celle d'Oritech. Alimentez-le avec un conduit pour chaque entrée, pas avec une seule file."
+      en:
+        - "The &eassembler&r crafts complex items from several inputs: a fine wire, a motor, a battery, and it returns a component. It also makes the &eprocessing units&r that feed the following chains."
+        - ""
+        - "Its recipe asks for an ionic processor: the assembler is the first machine where Ysora's electronics and Oritech's are mixed. Feed it with one conduit per input, not a single queue."
+    tasks:
+      - {type: item, item: oritech:assembler_block}
+      - {type: item, item: oritech:processing_unit, count: 4}
+    rewards:
+      - {type: item, item: oritech:fine_wire, count: 16}
+
+  - id: or_atome
+    dependencies: [or_assembleur]
+    title: {fr: "La forge atomique", en: "The atomic forge"}
+    subtitle: {fr: "Tutoriel : forge et bras laser", en: "Tutorial: forge and laser arm"}
+    icon: oritech:atomic_forge_block
+    x: 14
+    y: -8
+    description:
+      fr:
+        - "La &eforge atomique&r crée des matériaux que le feu seul ne fait pas : l'adamant, le duratium, l'énergite. Un &ebras laser&r posé à côté lui fournit l'énergie de fusion, et c'est lui qui décide de la vitesse."
+        - ""
+        - "Deux recettes de la chaîne demandent un processeur ionique chacune : la forge et le bras. L'ensemble est la porte vers l'équipement d'Oritech : armure exo, jetpack, outils. Vous ne le ferez pas en une soirée."
+      en:
+        - "The &eatomic forge&r creates materials fire alone does not make: adamant, duratium, energite. A &elaser arm&r placed next to it supplies the fusion energy, and it sets the speed."
+        - ""
+        - "Two recipes in the chain ask for an ionic processor each: the forge and the arm. The whole is the gateway to Oritech's gear: exo armour, jetpack, tools. You will not do it in an evening."
+    tasks:
+      - {type: item, item: oritech:atomic_forge_block}
+      - {type: item, item: oritech:laser_arm_block}
+    rewards:
+      - {type: item, item: oritech:adamant_ingot, count: 4}
+      - {type: xp, amount: 60}
+
+  - id: or_usine
+    dependencies: [or_atome]
+    title: {fr: "La chaîne d'unités", en: "The unit chain"}
+    subtitle: {fr: "Usine : 32 unités et 16 supraconducteurs", en: "Factory: 32 units and 16 superconductors"}
+    icon: oritech:processing_unit
+    shape: hexagon
+    size: 1.5
+    x: 16
+    y: -8
+    description:
+      fr:
+        - "Trente-deux &eunités de traitement&r et seize &esupraconducteurs&r. Chaque unité demande plusieurs étapes (fil, silicium, résine), chaque supraconducteur une forge et un refroidissement. À la main, vous perdriez la journée."
+        - ""
+        - "Montez une ligne : pulvérisateur, fonderie, assembleur, chacun relié au suivant par conduit. Quand le premier lot sort sans que vous touchiez rien, vous avez une usine Oritech."
+      en:
+        - "Thirty-two &eprocessing units&r and sixteen &esuperconductors&r. Each unit needs several steps (wire, silicon, resin), each superconductor a forge and cooling. By hand, you would lose the day."
+        - ""
+        - "Build a line: pulverizer, foundry, assembler, each linked to the next by conduit. When the first batch comes out without you touching anything, you have an Oritech factory."
+    tasks:
+      - {type: item, item: oritech:processing_unit, count: 32}
+      - {type: item, item: oritech:superconductor, count: 16}
+    rewards:
+      - {type: item, item: oritech:advanced_computing_engine, count: 2}
+      - {type: item, item: oritech:duratium_ingot, count: 4}
+      - {type: xp_levels, amount: 8}
+
+  - id: al_dissolveur
+    dependencies: [intro]
+    title: {fr: "Le dissolveur", en: "The dissolver"}
+    subtitle: {fr: "Tutoriel : de l'objet aux éléments", en: "Tutorial: from item to elements"}
+    icon: alchemistry:dissolver
+    x: 2
+    y: -3
+    description:
+      fr:
+        - "&eAlchemistry&r voit la matière comme des éléments. Le &edissolveur&r reçoit un objet (un lingot de fer, un bloc de pierre) et rend ses éléments sous forme d'items : du fer, du carbone, du silicium, selon sa composition."
+        - ""
+        - "La machine demande un processeur ionique au centre : le dissolveur ne se contente pas de broyer, il comprend ce qu'il défait. Branchez-le en énergie, glissez un objet, regardez le résultat dans la fenêtre de sortie."
+      en:
+        - "&eAlchemistry&r sees matter as elements. The &edissolver&r receives an item (an iron ingot, a block of stone) and returns its elements as items: iron, carbon, silicon, depending on composition."
+        - ""
+        - "The machine calls for an ionic processor at the centre: the dissolver does not simply grind, it understands what it undoes. Connect power, slide in an item, watch the result in the output window."
+    tasks:
+      - {type: item, item: alchemistry:dissolver}
+    rewards:
+      - {type: item, item: chemlib:iron, count: 8}
+
+  - id: al_combineur
+    dependencies: [al_dissolveur]
+    title: {fr: "Le combineur", en: "The combiner"}
+    subtitle: {fr: "Tutoriel : recomposer", en: "Tutorial: recomposing"}
+    icon: alchemistry:combiner
+    x: 4
+    y: -3
+    description:
+      fr:
+        - "Le &ecombineur&r fait l'inverse : on lui donne des éléments disposés selon un motif, il rend l'objet. C'est une &erecette en grille&r à poser dans son menu, avec des éléments à la place des matières."
+        - ""
+        - "Le pack l'a restreint : il ne fabrique plus l'étoile du Nether, la perle de l'Ender, la carapace de shulker ni le crâne de wither. Ces matières se gagnent ailleurs. Pour tout le reste, il reste très généreux."
+      en:
+        - "The &ecombiner&r does the opposite: you give it elements laid out in a pattern, it returns the item. It is a &egrid recipe&r placed in its menu, with elements in place of materials."
+        - ""
+        - "The pack restricted it: it no longer makes the nether star, ender pearl, shulker shell or wither skeleton skull. Those are earned elsewhere. For everything else, it stays very generous."
+    tasks:
+      - {type: item, item: alchemistry:combiner}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: al_atomiseur
+    dependencies: [al_combineur]
+    title: {fr: "Changer d'état", en: "Changing state"}
+    subtitle: {fr: "Tutoriel : liquéfieur, atomiseur, compacteur", en: "Tutorial: liquifier, atomizer, compactor"}
+    icon: alchemistry:atomizer
+    x: 6
+    y: -3
+    description:
+      fr:
+        - "Trois machines pour changer la forme d'un élément. Le &eliquéfieur&r fond, l'&eatomiseur&r vaporise, le &ecompacteur&r presse. Elles ne changent pas la matière, seulement la façon dont on peut la transporter."
+        - ""
+        - "Un élément liquide passe par un tuyau, un élément pressé se range en bloc. Choisissez la forme qui convient au chemin de votre usine : le bon état évite un goulot."
+      en:
+        - "Three machines to change an element's shape. The &eliquifier&r melts, the &eatomizer&r vaporizes, the &ecompactor&r presses. They do not change matter, only how it can be carried."
+        - ""
+        - "A liquid element goes through a pipe, a pressed one is stored as a block. Pick the form that suits your factory's path: the right state avoids a bottleneck."
+    tasks:
+      - {type: item, item: alchemistry:liquifier}
+      - {type: item, item: alchemistry:atomizer}
+      - {type: item, item: alchemistry:compactor}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: al_usine
+    dependencies: [al_atomiseur, matiere]
+    title: {fr: "L'usine à éléments", en: "The element factory"}
+    subtitle: {fr: "Usine : 256 carbone et 256 silicium", en: "Factory: 256 carbon and 256 silicon"}
+    icon: chemlib:silicon
+    shape: hexagon
+    size: 1.5
+    x: 8
+    y: -3
+    description:
+      fr:
+        - "Deux cent cinquante-six unités de carbone, deux cent cinquante-six de silicium. Le carbone vient du charbon, le silicium du sable : vous dissolvez les deux en continu et les stockez en pile."
+        - ""
+        - "Pourquoi autant ? Parce qu'un seul circuit de la haute technologie consomme plusieurs dizaines de ces éléments, et qu'une chaîne qui réclame deux cents pièces à la main finit abandonnée. Un dissolveur qui tourne et un tiroir qui se remplit règlent la question."
+      en:
+        - "Two hundred fifty-six units of carbon, two hundred fifty-six of silicon. Carbon comes from coal, silicon from sand: you dissolve both continuously and store them in a pile."
+        - ""
+        - "Why so many? Because a single high-tech circuit consumes dozens of these elements, and a chain asking for two hundred pieces by hand ends up abandoned. A running dissolver and a filling drawer settle the matter."
+    tasks:
+      - {type: item, item: chemlib:carbon, count: 256}
+      - {type: item, item: chemlib:silicon, count: 256}
+    rewards:
+      - {type: item, item: chemlib:sulfur, count: 32}
+      - {type: xp_levels, amount: 8}
+
+  - id: al_fission
+    dependencies: [al_usine]
+    title: {fr: "La chambre de fission", en: "The fission chamber"}
+    subtitle: {fr: "Tutoriel : réacteur d'Alchemistry", en: "Tutorial: Alchemistry reactor"}
+    icon: alchemistry:fission_chamber_controller
+    x: 10
+    y: -3
+    description:
+      fr:
+        - "La &echambre de fission&r d'Alchemistry coupe un élément en deux plus petits. Un multibloc : un &econtrôleur&r, un &ecœur de fission&r au milieu, des &eparois&r, une &eentrée&r d'éléments, une &esortie&r, et un &eport d'énergie&r."
+        - ""
+        - "Elle consomme de l'énergie au lieu d'en produire : c'est un outil pour fabriquer des éléments rares, pas une centrale. L'élément que vous voulez, vous le faites en découpant un plus gros."
+      en:
+        - "Alchemistry's &efission chamber&r splits an element into two smaller ones. A multiblock: a &econtroller&r, a &efission core&r in the middle, &ecasing&r, an element &einput&r, an &eoutput&r, and an &eenergy port&r."
+        - ""
+        - "It consumes energy instead of producing it: it is a tool for making rare elements, not a power plant. The element you want, you make by splitting a bigger one."
+    tasks:
+      - {type: item, item: alchemistry:fission_chamber_controller}
+      - {type: item, item: alchemistry:fission_core}
+      - {type: item, item: alchemistry:reactor_casing, count: 16}
+    rewards:
+      - {type: item, item: alchemistry:reactor_glass, count: 4}
+      - {type: xp, amount: 55}
+
+  - id: al_fusion
+    dependencies: [al_fission]
+    title: {fr: "La chambre de fusion", en: "The fusion chamber"}
+    subtitle: {fr: "Tutoriel : fusionner des éléments", en: "Tutorial: fusing elements"}
+    icon: alchemistry:fusion_chamber_controller
+    x: 12
+    y: -3
+    description:
+      fr:
+        - "La &echambre de fusion&r est la sœur de la fission : elle réunit deux éléments pour faire un plus gros. Même squelette de multibloc, avec un &econtrôleur de fusion&r et un &ecœur de fusion&r."
+        - ""
+        - "Elle consomme beaucoup plus d'énergie, et demande deux entrées bien réglées. C'est le chemin pour les éléments lourds : or, platine, uranium. Chaque réglage compte : vérifiez le menu avant d'allumer."
+      en:
+        - "The &efusion chamber&r is fission's sister: it joins two elements into a bigger one. Same multiblock skeleton, with a &efusion controller&r and a &efusion core&r."
+        - ""
+        - "It consumes far more energy, and needs two well-set inputs. It is the path for heavy elements: gold, platinum, uranium. Every setting counts: check the menu before you ignite."
+    tasks:
+      - {type: item, item: alchemistry:fusion_chamber_controller}
+      - {type: item, item: alchemistry:fusion_core}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: nc_acc
+    dependencies: [intro]
+    title: {fr: "Les accélérateurs", en: "The accelerators"}
+    subtitle: {fr: "Tutoriel : particules de NuclearCraft", en: "Tutorial: NuclearCraft particles"}
+    icon: nuclearcraft:linear_accelerator_controller
+    x: 2
+    y: 2
+    description:
+      fr:
+        - "NuclearCraft sait aussi bombarder. L'&eaccélérateur linéaire&r envoie une particule en ligne droite, l'&eaccélérateur en anneau&r la fait tourner jusqu'à la vitesse voulue, puis une chambre de collision la fait heurter une cible."
+        - ""
+        - "Leurs contrôleurs demandent une bobine magnétique dans leur recette : sans champ, la particule ne suit rien. Les électroaimants du circuit se choisissent par matériau, du plus simple au supraconducteur."
+      en:
+        - "NuclearCraft also knows how to bombard. The &elinear accelerator&r fires a particle in a straight line, the &ering accelerator&r spins it up to speed, then a collision chamber smashes it into a target."
+        - ""
+        - "Their controllers need a magnetic coil in their recipe: without a field, the particle follows nothing. The circuit's electromagnets are chosen by material, from simplest to superconducting."
+    tasks:
+      - {type: item, item: nuclearcraft:linear_accelerator_controller}
+      - {type: item, item: nuclearcraft:ring_accelerator_controller}
+      - {type: item, item: nuclearcraft:basic_electromagnet, count: 8}
+    rewards:
+      - {type: item, item: nuclearcraft:accelerator_casing, count: 16}
+      - {type: xp, amount: 50}
+
+  - id: nc_fusion
+    dependencies: [nc_acc]
+    title: {fr: "Le cœur de fusion", en: "The fusion core"}
+    subtitle: {fr: "Tutoriel : réacteur de fusion", en: "Tutorial: fusion reactor"}
+    icon: nuclearcraft:fusion_reactor_core
+    x: 4
+    y: 2
+    description:
+      fr:
+        - "Le &eréacteur de fusion&r est un anneau : un &ecœur&r au centre de la chambre, des &econnecteurs&r qui relient l'anneau, des &eélectroaimants&r tout autour, des &eparois&r qui retiennent le plasma."
+        - ""
+        - "Il produit énormément d'énergie à condition de le nourrir de combustible. L'anneau ne démarre qu'avec un champ suffisant : ne le lancez qu'après avoir vérifié chaque aimant."
+      en:
+        - "The &efusion reactor&r is a ring: a &ecore&r in the middle of the chamber, &econnectors&r linking the ring, &eelectromagnets&r all around, &ecasing&r that holds the plasma."
+        - ""
+        - "It produces enormous energy provided you feed it fuel. The ring only starts with a strong enough field: launch it only after checking each magnet."
+    tasks:
+      - {type: item, item: nuclearcraft:fusion_reactor_core}
+      - {type: item, item: nuclearcraft:fusion_reactor_connector, count: 4}
+      - {type: item, item: nuclearcraft:fusion_reactor_casing, count: 32}
+    rewards:
+      - {type: item, item: nuclearcraft:fusion_reactor_glass, count: 4}
+      - {type: xp, amount: 70}
+
+  - id: fusion
+    dependencies: [al_fusion, nc_fusion]
+    dependency_requirement: one
+    title: {fr: "Deux fusions", en: "Two fusions"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: nuclearcraft:fusion_reactor_core
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: -3
+    description:
+      fr:
+        - "&eAlchemistry&r fusionne des éléments pour en produire de nouveaux. &eNuclearCraft&r fusionne des noyaux pour en tirer de l'énergie. Le mot est le même, le but est opposé."
+        - ""
+        - "Ni l'un ni l'autre n'est obligatoire. L'un nourrit votre stock, l'autre votre réseau. Une seule suffit ici."
+      en:
+        - "&eAlchemistry&r fuses elements to produce new ones. &eNuclearCraft&r fuses nuclei to draw energy from them. The word is the same, the goal is opposite."
+        - ""
+        - "Neither is mandatory. One feeds your stock, the other your network. One is enough here."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}
+
+  - id: nc_usine
+    dependencies: [nc_fusion]
+    title: {fr: "L'usine de NuclearCraft", en: "The NuclearCraft factory"}
+    subtitle: {fr: "Usine : 32 processeurs avancés", en: "Factory: 32 advanced processors"}
+    icon: nuclearcraft:advanced_processor
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "Trente-deux &eprocesseurs avancés&r de NuclearCraft, et seize &ebobines de BSCCO&r pour les aimants. Une machine par étape : l'atelier d'usinage, le fondeur d'alliages, l'assembleur."
+        - ""
+        - "Ces pièces demandent des métaux rares, des alliages et de la précision. Un atelier qui en sort trente-deux d'affilée est un atelier qui tourne seul, et c'est ce que le chapitre mesure."
+      en:
+        - "Thirty-two NuclearCraft &eadvanced processors&r, and sixteen &eBSCCO coils&r for the magnets. One machine per step: the manufactory, the alloy smelter, the assembler."
+        - ""
+        - "These parts need rare metals, alloys and precision. A workshop turning out thirty-two in a row is a workshop that runs alone, and that is what the chapter measures."
+    tasks:
+      - {type: item, item: nuclearcraft:advanced_processor, count: 32}
+      - {type: item, item: nuclearcraft:coil_bscco, count: 16}
+    rewards:
+      - {type: item, item: nuclearcraft:bscco_electromagnet, count: 4}
+      - {type: xp_levels, amount: 8}
+
+  - id: hnn_chambre
+    dependencies: [intro, eveil:decode]
+    title: {fr: "La chambre de simulation", en: "The simulation chamber"}
+    subtitle: {fr: "Tutoriel : Hostile Neural Networks", en: "Tutorial: Hostile Neural Networks"}
+    icon: hostilenetworks:sim_chamber
+    x: 2
+    y: 7
+    description:
+      fr:
+        - "Pourquoi chasser une créature quand on peut la simuler ? La &echambre de simulation&r fait tourner un &emodèle de données&r : un petit objet qui retient ce qu'une créature sait faire, et qui s'enrichit chaque fois que vous en tuez une, ou chaque fois qu'on la simule."
+        - ""
+        - "Le geste exact : un &emodèle vierge&r au creux de la main, tuez une créature de l'espèce voulue, et le modèle apprend. Puis il se glisse dans la chambre, avec de l'énergie, et la machine rend de quoi fabriquer des matières."
+      en:
+        - "Why hunt a creature when you can simulate it? The &esimulation chamber&r runs a &edata model&r: a small item that remembers what a creature can do, and grows each time you kill one, or each time it is simulated."
+        - ""
+        - "The exact motion: a &eblank model&r in hand, kill a creature of the wanted species, and the model learns. Then it slides into the chamber, with energy, and the machine returns what it takes to make materials."
+    tasks:
+      - {type: item, item: hostilenetworks:sim_chamber}
+      - {type: item, item: hostilenetworks:blank_data_model, count: 2}
+      - {type: item, item: hostilenetworks:deep_learner}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model, count: 2}
+      - {type: xp, amount: 60}
+
+  - id: hnn_fabricateur
+    dependencies: [hnn_chambre]
+    title: {fr: "Le fabricateur de butin", en: "The loot fabricator"}
+    subtitle: {fr: "Tutoriel : des prédictions aux objets", en: "Tutorial: from predictions to items"}
+    icon: hostilenetworks:loot_fabricator
+    x: 4
+    y: 7
+    description:
+      fr:
+        - "La simulation produit des &eprédictions&r : de petits cristaux d'information. Le &efabricateur de butin&r les consomme pour fabriquer les objets qu'une créature laisserait à sa mort."
+        - ""
+        - "Le geste exact : posez une &edirective&r dans le fabricateur pour choisir l'objet. Une prédiction par objet. Chaque prédiction coûte un tour de simulation, donc un peu d'énergie : prévoyez des réserves."
+      en:
+        - "Simulation produces &epredictions&r: small crystals of information. The &eloot fabricator&r consumes them to make the items a creature would leave when it dies."
+        - ""
+        - "The exact motion: place a &edirective&r in the fabricator to choose the item. One prediction per item. Each prediction costs a simulation turn, hence some energy: plan for reserves."
+    tasks:
+      - {type: item, item: hostilenetworks:loot_fabricator}
+      - {type: item, item: hostilenetworks:fab_directive}
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+    rewards:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 8}
+
+  - id: hnn_usine
+    dependencies: [hnn_fabricateur]
+    title: {fr: "L'élevage virtuel", en: "Virtual farming"}
+    subtitle: {fr: "Usine : 128 perles d'Ender", en: "Factory: 128 ender pearls"}
+    icon: minecraft:ender_pearl
+    shape: hexagon
+    size: 1.5
+    x: 6
+    y: 7
+    description:
+      fr:
+        - "Cent vingt-huit perles d'Ender. Le combineur d'Alchemistry n'en fabrique plus : les enderman restent sur Ysora, mais personne n'a envie d'en chasser des centaines. La simulation oui."
+        - ""
+        - "Un modèle d'enderman au niveau supérieur, une chambre, un fabricateur, des câbles. Plusieurs prédictions par perle, et un rythme qui permet de l'automatiser. C'est l'exemple de ce que la haute technologie sait faire : remplacer la chasse par une machine."
+      en:
+        - "One hundred twenty-eight ender pearls. Alchemistry's combiner no longer makes them: endermen remain on Ysora, but nobody wants to hunt hundreds. Simulation does."
+        - ""
+        - "A higher-level enderman model, a chamber, a fabricator, cables. Several predictions per pearl, and a rhythm that lets you automate it. It is the example of what high technology can do: replace hunting with a machine."
+    tasks:
+      - {type: item, item: minecraft:ender_pearl, count: 128}
+    rewards:
+      - {type: item, item: hostilenetworks:prediction_matrix}
+      - {type: xp_levels, amount: 8}
+
+  - id: de_fusion
+    dependencies: [eveil:decode]
+    title: {fr: "La fusion draconique", en: "Draconic fusion"}
+    subtitle: {fr: "Tutoriel : noyau et injecteurs", en: "Tutorial: core and injectors"}
+    icon: draconicevolution:crafting_core
+    x: 2
+    y: 12
+    description:
+      fr:
+        - "&eDraconic Evolution&r fabrique ses objets en &efusion&r : un &enoyau de fusion&r au centre, des &einjecteurs&r autour de lui, chacun chargé d'un ingrédient. Le geste exact : posez les ingrédients dans les injecteurs, l'objet de base dans le noyau, puis faites un &eclic droit&r sur le noyau pour lancer la recette."
+        - ""
+        - "Le noyau est celui du pack : un fragment décodé y remplace un bloc de lapis. Les injecteurs ont des paliers (draconium, wyvern, draconique, chaotique) : le palier d'une recette dit lequel il faut."
+      en:
+        - "&eDraconic Evolution&r crafts its items by &efusion&r: a &efusion crafting core&r in the middle, &einjectors&r around it, each loaded with an ingredient. The exact motion: put the ingredients in the injectors, the base item in the core, then &eright click&r the core to start the recipe."
+        - ""
+        - "The core is the pack's: a decoded fragment replaces a lapis block. Injectors have tiers (draconium, wyvern, draconic, chaotic): a recipe's tier tells which one you need."
+    tasks:
+      - {type: item, item: draconicevolution:crafting_core}
+      - {type: item, item: draconicevolution:basic_crafting_injector, count: 4}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_dust, count: 8}
+      - {type: xp, amount: 60}
+
+  - id: de_wyvern
+    dependencies: [de_fusion, synthese:draconium]
+    title: {fr: "Le cœur wyvern", en: "The wyvern core"}
+    subtitle: {fr: "Tutoriel : premier palier", en: "Tutorial: first tier"}
+    icon: draconicevolution:wyvern_core
+    x: 4
+    y: 12
+    description:
+      fr:
+        - "Le &ecœur de draconium&r devient &ecœur wyvern&r par fusion. C'est la brique de tout ce qui vient après : outils, armures, énergie. Il demande de l'&eingot de draconium&r, de l'énergie en quantité et un injecteur de bon palier."
+        - ""
+        - "Chaque fusion consomme de l'énergie au fil de son avancement. Alimentez le noyau par des &ecristaux relais&r ou un câble. Un coup d'œil à la jauge avant de lancer : une fusion interrompue perd tout."
+      en:
+        - "The &edraconium core&r becomes the &ewyvern core&r through fusion. It is the brick of everything that follows: tools, armour, energy. It needs &edraconium ingots&r, energy in quantity and an injector of the right tier."
+        - ""
+        - "Each fusion consumes energy as it progresses. Power the core with &erelay crystals&r or a cable. A look at the gauge before starting: an interrupted fusion loses everything."
+    tasks:
+      - {type: item, item: draconicevolution:draconium_ingot, count: 16}
+      - {type: item, item: draconicevolution:draconium_core}
+      - {type: item, item: draconicevolution:wyvern_core}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_crafting_injector, count: 2}
+      - {type: xp, amount: 70}
+
+  - id: de_armure
+    dependencies: [de_wyvern]
+    title: {fr: "L'armure du dragon", en: "Dragon's armour"}
+    subtitle: {fr: "Tutoriel : plastron wyvern", en: "Tutorial: wyvern chestpiece"}
+    icon: draconicevolution:wyvern_chestpiece
+    x: 6
+    y: 12
+    description:
+      fr:
+        - "Le &eplastron wyvern&r est le premier équipement draconique : un objet qui stocke de l'énergie et accueille des &emodules&r (bouclier, vitesse, vol). Il se recharge, il se règle, il se perfectionne."
+        - ""
+        - "Un module change une fonction. Un bouclier absorbe les coups, la vitesse allonge la foulée, le vol vous laisse flotter. Chaque module coûte de l'énergie : emportez de quoi recharger avant de partir loin."
+      en:
+        - "The &ewyvern chestpiece&r is the first draconic gear: an item that stores energy and takes &emodules&r (shield, speed, flight). It recharges, it can be tuned, it improves."
+        - ""
+        - "A module changes a function. A shield absorbs hits, speed lengthens your stride, flight lets you float. Every module costs energy: bring something to recharge before going far."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_chestpiece}
+      - {type: item, item: draconicevolution:wyvern_capacitor}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_energy_core}
+      - {type: xp, amount: 80}
+
+  - id: de_eveil
+    dependencies: [de_armure, synthese:noyau_eveille]
+    title: {fr: "Le draconium éveillé", en: "Awakened draconium"}
+    subtitle: {fr: "Tutoriel : palier draconique", en: "Tutorial: draconic tier"}
+    icon: draconicevolution:awakened_draconium_ingot
+    x: 8
+    y: 12
+    description:
+      fr:
+        - "Le draconium &eéveillé&r est la forme suivante. On le fond à partir du draconium, avec un noyau éveillé de la synthèse. Il porte une énergie si dense que ses blocs brillent dans le noir."
+        - ""
+        - "Il ouvre le palier &edraconique&r : une pioche, une armure, un capaciteur plus grand. Vous aurez besoin de beaucoup : seize lingots pour commencer, davantage pour le réacteur."
+      en:
+        - "&eAwakened&r draconium is the next form. You melt it from draconium, with an awakened core from the synthesis. It carries energy so dense its blocks glow in the dark."
+        - ""
+        - "It opens the &edraconic&r tier: a pickaxe, armour, a larger capacitor. You will need a lot: sixteen ingots to begin, more for the reactor."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_draconium_ingot, count: 16}
+      - {type: item, item: draconicevolution:awakened_core}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_capacitor}
+      - {type: xp, amount: 90}
+
+  - id: de_reacteur
+    dependencies: [de_eveil]
+    title: {fr: "Le réacteur draconique", en: "The draconic reactor"}
+    subtitle: {fr: "Usine : une source d'énergie qui peut vous tuer", en: "Factory: an energy source that can kill you"}
+    icon: draconicevolution:reactor_core
+    shape: hexagon
+    size: 2
+    x: 10
+    y: 12
+    description:
+      fr:
+        - "Le &eréacteur draconique&r est un cœur entouré de quatre &estabilisateurs&r, nourri de combustible par des &einjecteurs&r. Il produit une énergie sans commune mesure, et peut exploser s'il est mal tenu. La recette du cœur demande un noyau de synthèse : le pack n'a pas voulu qu'on l'ouvre trop tôt."
+        - ""
+        - "Le réacteur s'allume, chauffe, et un champ interne maintient sa température. Si le champ se vide plus vite qu'il ne se remplit, le cœur lâche. Surveillez la jauge, coupez à temps, et ne laissez aucun bloc précieux dans le rayon."
+        - ""
+        - "Ce n'est pas un jouet. C'est la dernière marche de cette branche."
+      en:
+        - "The &edraconic reactor&r is a core surrounded by four &estabilizers&r, fed fuel by &einjectors&r. It produces energy beyond compare, and can explode if poorly kept. The core's recipe needs a synthesis core: the pack did not want it opened too early."
+        - ""
+        - "The reactor ignites, heats, and an inner field holds its temperature. If the field drains faster than it fills, the core fails. Watch the gauge, shut down in time, and leave no precious block within the radius."
+        - ""
+        - "It is no toy. It is the last step of this branch."
+    tasks:
+      - {type: item, item: draconicevolution:reactor_core}
+      - {type: item, item: draconicevolution:reactor_stabilizer, count: 4}
+      - {type: item, item: draconicevolution:reactor_injector, count: 2}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_draconium_ingot, count: 4}
+      - {type: xp_levels, amount: 15}
+
+  - id: convergence
+    dependencies: [or_usine, fusion, nc_usine, hnn_usine, de_reacteur]
+    title: {fr: "Convergence", en: "Convergence"}
+    subtitle: {fr: "Fin de la branche", en: "End of the branch"}
+    icon: galactic:synthesis_core
+    shape: hexagon
+    size: 2
+    x: 18
+    y: 2
+    description:
+      fr:
+        - "Vous avez monté cinq arsenaux : des machines qui s'améliorent, des éléments qui se recomposent, des particules qui se heurtent, des créatures qu'on simule, un dragon qu'on a fini par comprendre."
+        - ""
+        - "Je ne peux pas vous dire lequel sauvera Ysora. Je peux dire qu'avec tout cela, le Cœur n'a plus de raison de dire non. Merci d'avoir cherché plus loin que ce que j'avais écrit."
+      en:
+        - "You have built five arsenals: machines that improve, elements that recompose, particles that collide, creatures that are simulated, a dragon that you have finally understood."
+        - ""
+        - "I cannot tell you which will save Ysora. I can say that with all this, the Core has no reason left to say no. Thank you for looking further than what I had written."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:ionic_processor, count: 4}
+      - {type: xp_levels, amount: 20}
