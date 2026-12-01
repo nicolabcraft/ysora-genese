@@ -35,4 +35,4 @@ Chaque recette rebranchée garde l'esprit de la recette d'origine (forme, ingré
 ## Vérification
 
 1. `python tools/packtool.py boot --fresh` : 0 recette en échec.
-2. Script de contrôle (à écrire avec le lot) qui lit les recettes chargées et vérifie que chaque machine clé de ce tableau contient bien son composant.
+2. Script de contrôle `server_scripts/checks/progression_check.js` : au chargement du serveur il lit les recettes chargées et vérifie que chaque machine clé de ce tableau contient bien son composant. Il écrit `[GS-CHECK] OK <id>` ou `[GS-CHECK] FAIL <id> <raison>` par machine, puis `[GS-CHECK] n OK, m FAIL`. Le détail des recettes rebranchées est dans `docs/recettes/mods.md`.
