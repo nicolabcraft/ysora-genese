@@ -1,0 +1,294 @@
+id: moteur_stellaire
+group: histoire
+icon: gscore:stellar_engine_core
+order: 8
+title:
+  fr: "Ère finale : le Moteur Stellaire"
+  en: "Final era: the Stellar Engine"
+subtitle:
+  fr: "Rallumer l'étoile d'Ysora"
+  en: "Relight Ysora's star"
+quests:
+  - id: etoile
+    dependencies: ["synthese:suite"]
+    title: {fr: "L'étoile qui faiblit", en: "The fading star"}
+    icon: minecraft:nether_star
+    shape: hexagon
+    size: 1.5
+    x: 0
+    y: 4
+    description:
+      fr:
+        - "J'ai enfin décodé la dernière archive des Architectes. Leur soleil ne s'est pas éteint de vieillesse : quelque chose le vide de son énergie, lentement, depuis des millénaires. Ils l'appelaient le &5Silence&r."
+        - ""
+        - "Le soleil d'Ysora suit le même chemin. Les tempêtes solaires que nous avons subies étaient ses derniers soubresauts. Le Moteur Stellaire est leur réponse inachevée : un anneau de machines qui renvoie de l'énergie vers l'étoile."
+        - ""
+        - "Nous allons le finir."
+      en:
+        - "I finally decoded the Architects' last archive. Their sun did not die of old age: something has been draining its energy, slowly, for millennia. They called it the &5Silence&r."
+        - ""
+        - "Ysora's sun is on the same path. The solar storms we endured were its last spasms. The Stellar Engine is their unfinished answer: a ring of machines that sends energy back into the star."
+        - ""
+        - "We are going to finish it."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}
+
+  - id: socle
+    dependencies: [etoile]
+    title: {fr: "Le socle", en: "The base"}
+    subtitle: {fr: "Tutoriel : construire le Moteur", en: "Tutorial: building the Engine"}
+    icon: gscore:stellar_casing
+    x: 2
+    y: 4
+    description:
+      fr:
+        - "Le Moteur se bâtit autour de son &enoyau&r, dans l'overworld, au palier 6 seulement, et un seul par monde. Posez le noyau au centre d'un socle de &e9 x 9&r en &ecaisson stellaire&r, avec un pilastre à chaque coin."
+        - ""
+        - "Clic droit sur le noyau, main vide : il dit ce qui manque, bloc par bloc. Le caisson se fabrique avec des plaques de desh, du draconium et de l'alliage de Résonance."
+      en:
+        - "The Engine is built around its &ecore&r, in the overworld, at stage 6 only, and one per world. Place the core at the centre of a &e9 x 9&r base of &estellar casing&r, with a pilaster at each corner."
+        - ""
+        - "Right-click the core with an empty hand: it tells you what is missing, block by block. Casing is made from desh plates, draconium and Resonance alloy."
+    tasks:
+      - {type: item, item: gscore:stellar_casing, count: 80}
+      - {type: item, item: gscore:stellar_engine_core}
+    rewards:
+      - {type: xp, amount: 500}
+
+  - id: anneau1
+    dependencies: [socle]
+    title: {fr: "Premier anneau", en: "First ring"}
+    icon: gscore:stellar_ring
+    x: 4
+    y: 2
+    description:
+      fr:
+        - "Chaque anneau se construit en &eanneau stellaire&r au-dessus du précédent, puis s'active en livrant au noyau ses exigences (objets et énergie), comme le Cœur de Genèse. Tuyaux et câbles fonctionnent."
+        - ""
+        - "Le premier anneau exige l'ostrum de Mars, de l'alliage de Résonance, des servo-actionneurs, des bobines et 500 millions de FE. Une fois actif, il porte le rayon maximal de vos pylônes à une fois et demie."
+      en:
+        - "Each ring is built from &estellar ring&r blocks above the previous one, then activates once the core receives its requirements (items and energy), like the Genesis Core. Pipes and cables work."
+        - ""
+        - "The first ring needs Martian ostrum, Resonance alloy, servo actuators, coils and 500 million FE. Once active, it raises your pylons' maximum radius by half."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/stellar_ring_1"}
+    rewards:
+      - {type: xp_levels, amount: 10}
+
+  - id: anneau2
+    dependencies: [anneau1]
+    title: {fr: "Deuxième anneau", en: "Second ring"}
+    icon: gscore:stellar_ring
+    x: 6
+    y: 2
+    description:
+      fr:
+        - "Calorite de Vénus, noyaux de wyverne, polonium, processeurs ioniques et un milliard de FE. L'anneau double la cadence de vos pylônes et divise leur coût par deux : la planète entière devient atteignable."
+        - ""
+        - "Une usine de polonium et un réacteur stable ne sont plus un luxe. Si votre réseau peine, le chapitre Énergie a ce qu'il faut."
+      en:
+        - "Venusian calorite, wyvern cores, polonium, ionic processors and one billion FE. The ring doubles your pylons' pace and halves their cost: the whole planet comes within reach."
+        - ""
+        - "A polonium plant and a stable reactor are no longer a luxury. If your grid struggles, the Energy chapter has what you need."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/stellar_ring_2"}
+    rewards:
+      - {type: xp_levels, amount: 10}
+
+  - id: anneau3
+    dependencies: [anneau2]
+    title: {fr: "Troisième anneau : l'Aube", en: "Third ring: the Dawn"}
+    icon: gscore:stellar_ring
+    x: 8
+    y: 2
+    description:
+      fr:
+        - "Essence de supremium, lingots ardents de Sylve, fragments décodés, graines de biosphère. Les deux sciences et la vie elle-même, réunies dans un anneau."
+        - ""
+        - "Quand il s'allume, les jours d'Ysora s'allongent et les cultures des zones terraformées poussent plus vite. Pour la première fois, le soleil répond."
+      en:
+        - "Supremium essence, fiery ingots from Sylve, decoded fragments, biosphere seeds. Both sciences and life itself, joined in a ring."
+        - ""
+        - "When it lights up, Ysora's days grow longer and crops in terraformed zones grow faster. For the first time, the sun answers."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/stellar_ring_3"}
+    rewards:
+      - {type: xp_levels, amount: 10}
+
+  - id: anneau4
+    dependencies: [anneau3]
+    title: {fr: "Quatrième anneau", en: "Fourth ring"}
+    icon: gscore:stellar_ring
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Noyaux de Synthèse, noyaux éveillés, antimatière et etrium de Glacio, avec deux milliards de FE. L'anneau ne consomme plus : il rend."
+        - ""
+        - "Le Moteur fournit de l'énergie à ses faces, en quantité. Branchez-y votre réseau : c'est la récompense de toute une usine."
+      en:
+        - "Synthesis cores, awakened cores, antimatter and etrium from Glacio, with two billion FE. The ring no longer consumes: it gives back."
+        - ""
+        - "The Engine supplies energy from its faces, in quantity. Plug your grid into it: this is the reward of a whole factory."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/stellar_ring_4"}
+    rewards:
+      - {type: xp_levels, amount: 15}
+
+  - id: anneau5
+    dependencies: [anneau4]
+    title: {fr: "Cinquième anneau : la Faille", en: "Fifth ring: the Rift"}
+    icon: gscore:stellar_ring
+    shape: hexagon
+    size: 1.5
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Huit noyaux de Synthèse, quatre noyaux chaotiques, seize étoiles du Nether, huit Clés de Porte. Le dernier anneau ne vise pas l'étoile : il vise ce qui la vide."
+        - ""
+        - "Au-dessus du noyau s'ouvre la &5Faille&r. De l'autre côté, il n'y a ni ciel ni lumière. Seuls les joueurs peuvent la franchir."
+      en:
+        - "Eight synthesis cores, four chaotic cores, sixteen nether stars, eight gate keys. The last ring does not aim at the star: it aims at what drains it."
+        - ""
+        - "Above the core the &5Rift&r opens. On the other side there is neither sky nor light. Only players can cross it."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/stellar_ring_5"}
+    rewards:
+      - {type: xp_levels, amount: 15}
+
+  - id: silence
+    dependencies: [anneau5]
+    title: {fr: "Le Silence", en: "The Silence"}
+    icon: gscore:silent_stone
+    x: 12
+    y: 5
+    description:
+      fr:
+        - "Une arène de pierre muette, huit piliers, des glyphes éteints. Les Architectes sont venus jusqu'ici. Ils n'en sont pas repartis."
+        - ""
+        - "Au centre, l'&eautel du Silence&r. L'arche derrière vous ramène au Moteur : elle ne se ferme jamais."
+      en:
+        - "An arena of mute stone, eight pillars, dead glyphs. The Architects came this far. They never left."
+        - ""
+        - "At the centre, the &ealtar of the Silence&r. The arch behind you leads back to the Engine: it never closes."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/silence"}
+    rewards:
+      - {type: xp, amount: 500}
+
+  - id: preparation
+    dependencies: [silence]
+    title: {fr: "Se préparer", en: "Prepare"}
+    subtitle: {fr: "Le combat final se joue à plusieurs", en: "The final fight is a team effort"}
+    icon: gscore:stellar_lantern
+    x: 10
+    y: 7
+    description:
+      fr:
+        - "&eÉclipse&r : le Cœur est intouchable tant que ses quatre &eLanternes stellaires&r ne brûlent pas ensemble. Une lanterne se rallume si l'on reste dans son cercle quelques secondes ; le Cœur la réteint si les quatre ne sont pas allumées à temps. Répartissez-vous. Détruisez ses orbes d'ombre en les frappant."
+        - "&eGravité&r : il vous attire vers lui, balaie l'arène de rayons (une ligne de particules prévient) et fait pleuvoir des fragments de vide."
+        - "&eImplosion&r : le bord de l'arène s'effondre anneau par anneau et des ombres copient vos gestes. Tomber ramène au point d'arrivée, blessé."
+        - "Il gagne de la vie par joueur présent. Armures draconiques, régénération et nourriture conseillées."
+      en:
+        - "&eEclipse&r: the Heart cannot be touched until its four &eStellar Lanterns&r burn together. A lantern relights if someone stays in its circle for a few seconds; the Heart puts it out again if all four are not lit in time. Split up. Destroy its shadow orbs by hitting them."
+        - "&eGravity&r: it pulls you in, sweeps the arena with beams (a line of particles warns you) and rains void fragments."
+        - "&eImplosion&r: the arena's edge collapses ring by ring and shadows copy your moves. Falling sends you back to the arrival point, wounded."
+        - "It gains health per player present. Draconic armour, regeneration and food are advised."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:golden_apple, count: 8}
+
+  - id: offrande
+    dependencies: [preparation]
+    title: {fr: "L'offrande", en: "The offering"}
+    icon: galactic:synthesis_core
+    x: 8
+    y: 7
+    description:
+      fr:
+        - "L'autel n'écoute qu'une chose : un &eNoyau de Synthèse&r, la science humaine et celle des Architectes enfin réunies. Clic droit sur l'autel avec le noyau, puis dix secondes de silence."
+        - ""
+        - "Il est consommé à chaque invocation. Si tout le monde tombe ou fuit pendant une minute, le Cœur se retire et l'offrande est perdue."
+      en:
+        - "The altar listens to one thing only: a &eSynthesis Core&r, human science and Architect science made one. Right-click the altar with the core, then ten seconds of silence."
+        - ""
+        - "It is consumed at each summoning. If everyone falls or flees for a minute, the Heart withdraws and the offering is lost."
+    tasks:
+      - {type: item, item: galactic:synthesis_core, consume: false}
+    rewards:
+      - {type: xp, amount: 300}
+
+  - id: coeur_silence
+    dependencies: [offrande]
+    title: {fr: "Le Cœur du Silence", en: "The Heart of the Silence"}
+    icon: gscore:star_heart
+    shape: gear
+    size: 2
+    x: 6
+    y: 7
+    description:
+      fr:
+        - "Vainquez le Cœur du Silence."
+        - ""
+        - "Ce qu'il garde n'est pas un trésor. C'est la lumière de mille étoiles, et parmi elles, peut-être, celle des Architectes."
+      en:
+        - "Defeat the Heart of the Silence."
+        - ""
+        - "What it guards is no treasure. It is the light of a thousand stars, and among them, perhaps, the Architects' own."
+    tasks:
+      - {type: kill, entity: "gscore:silence_heart", count: 1}
+    rewards:
+      - {type: xp_levels, amount: 30}
+
+  - id: fin
+    dependencies: [coeur_silence]
+    title: {fr: "L'étoile rallumée", en: "The star relit"}
+    icon: gscore:star_heart
+    shape: hexagon
+    size: 2.5
+    x: 4
+    y: 7
+    description:
+      fr:
+        - "Le soleil d'Ysora brûle de nouveau. Les tempêtes ne reviendront pas."
+        - ""
+        - "En orbite, quarante mille colons attendent mon signal. Je vais l'envoyer. Ils descendront sur une planète qui respire, que vous avez faite, palier après palier."
+        - ""
+        - "Merci. Ce journal reste ouvert : le Silence n'a pas dit son dernier mot, et le Consortium a encore des contrats."
+      en:
+        - "Ysora's sun burns again. The storms will not return."
+        - ""
+        - "In orbit, forty thousand colonists await my signal. I am going to send it. They will land on a planet that breathes, one you made, stage after stage."
+        - ""
+        - "Thank you. This log stays open: the Silence has not said its last word, and the Consortium still has contracts."
+    tasks:
+      - {type: advancement, advancement: "gscore:endgame/ending"}
+    rewards:
+      - {type: xp_levels, amount: 50}
+
+  - id: retour_silence
+    dependencies: [fin]
+    repeatable: true
+    title: {fr: "Le Silence se reforme", en: "The Silence reforms"}
+    subtitle: {fr: "Après-jeu : combat rejouable, de plus en plus dur", en: "Post-game: replayable fight, harder each time"}
+    icon: gscore:silence_trophy
+    x: 2
+    y: 7
+    description:
+      fr:
+        - "Chaque victoire le fait revenir plus fort : un quart de vie et de dégâts en plus à chaque niveau. À partir de la deuxième victoire, il lâche un &etrophée du Silence&r."
+        - ""
+        - "Commande pour connaître le niveau actuel : &e/gscore silence level&r."
+      en:
+        - "Each victory brings it back stronger: a quarter more health and damage at every level. From the second victory on, it drops a &eSilence trophy&r."
+        - ""
+        - "Command to see the current level: &e/gscore silence level&r."
+    tasks:
+      - {type: kill, entity: "gscore:silence_heart", count: 1}
+    rewards:
+      - {type: item, item: galactic:helion_credit, count: 50}
+      - {type: xp_levels, amount: 20}

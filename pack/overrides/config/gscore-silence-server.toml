@@ -1,0 +1,100 @@
+#The Heart of the Silence, final boss of the pack, summoned at the altar of the Silence.
+[silence_heart]
+	#Item id the altar asks for (one is used up at every summoning, creative players keep it).
+	#The pack sets galactic:synthesis_core. An id that matches no item leaves the altar silent.
+	offeringItem = "galactic:synthesis_core"
+	#Seconds of the summoning scene between the offering and the arrival of the Heart.
+	# Default: 10
+	# Range: 1 ~ 120
+	ritualSeconds = 10
+	#Seconds without a living player in the arena after which the Heart vanishes, the arena is repaired
+	#and the offering is lost.
+	# Default: 60
+	# Range: 5 ~ 3600
+	abandonSeconds = 60
+	#Health of the Heart for one player at level 0 (1500 is 750 hearts).
+	# Default: 1500.0
+	# Range: 20.0 ~ 1000000.0
+	health = 1500.0
+	#Health gained for every player in the arena beyond the first, as a fraction of the base health.
+	#0.6 means +60 % per extra player. It is applied at the summoning and again if more players join.
+	# Default: 0.6
+	# Range: 0.0 ~ 5.0
+	extraPlayerHealth = 0.6
+	#After the end: every victory raises the level of the Silence by one, and the health and the damage
+	#of the next fight by this fraction per level (0.25 means +25 % per level).
+	# Default: 0.25
+	# Range: 0.0 ~ 5.0
+	levelBonus = 0.25
+
+#Phase 1, the eclipse: four lanterns to light.
+[phase1]
+	#Seconds a player must stand in the circle of an extinguished lantern to light it.
+	#Several players in the same circle do not go faster: they have to spread out.
+	# Default: 8
+	# Range: 1 ~ 120
+	relightSeconds = 8
+	#The same duration when a single player is in the arena.
+	# Default: 4
+	# Range: 1 ~ 120
+	soloRelightSeconds = 4
+	#Seconds a lit lantern lasts before the Heart puts it out again, unless all four are lit at once.
+	# Default: 30
+	# Range: 5 ~ 600
+	lanternHoldSeconds = 30
+
+#Damage of the attacks of the Heart at level 0 (the level of the Silence adds its bonus).
+[damage]
+	#A shadow orb that reaches a player.
+	# Default: 14.0
+	# Range: 0.0 ~ 1000.0
+	orbDamage = 14.0
+	#The burst that ends the gravity pull, around the Heart.
+	# Default: 18.0
+	# Range: 0.0 ~ 1000.0
+	pullDamage = 18.0
+	#A sweeping ray, for every hit (they do not stack faster than the invulnerability of a player).
+	# Default: 12.0
+	# Range: 0.0 ~ 1000.0
+	beamDamage = 12.0
+	#A void fragment that lands on a player.
+	# Default: 14.0
+	# Range: 0.0 ~ 1000.0
+	fragmentDamage = 14.0
+
+#Phase 3, the implosion: the edge of the arena collapses ring by ring.
+[phase3]
+	#Seconds between two collapses of a ring of the platform (the ring flickers for 3 seconds before it goes).
+	# Default: 12
+	# Range: 4 ~ 120
+	collapseIntervalSeconds = 12
+	#Number of rings that collapse in all, from the rim inwards, 3 blocks wide each (6 leaves a platform of radius 14).
+	# Default: 6
+	# Range: 0 ~ 8
+	collapseBands = 6
+	#A player who falls into the void is sent back to the arrival point with this damage, and never dies of it.
+	# Default: 10.0
+	# Range: 0.0 ~ 1000.0
+	voidFallDamage = 10.0
+	#Health of a shadow, the weakened copy of a player (level 0).
+	# Default: 40.0
+	# Range: 1.0 ~ 10000.0
+	shadowHealth = 40.0
+	#Damage of a hit of a shadow (level 0).
+	# Default: 6.0
+	# Range: 0.0 ~ 1000.0
+	shadowDamage = 6.0
+	#When both shadows are dead, two new ones come this many seconds later. 0 summons them only once.
+	# Default: 30
+	# Range: 0 ~ 600
+	shadowRespawnSeconds = 30
+
+#What the victory changes in the world for good.
+[rekindled]
+	#Once the star is rekindled the solar storms never come back, whatever the stage of the planet.
+	stopSolarStorms = true
+	#Once the star is rekindled the extra crop growth of ring 3 of the Stellar Engine is multiplied by this
+	#(2.0: crops grow twice as fast as they did with the ring alone). 1.0 keeps the ring as it was.
+	# Default: 2.0
+	# Range: 1.0 ~ 10.0
+	cropGrowthMultiplier = 2.0

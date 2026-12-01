@@ -543,7 +543,10 @@ def cmd_prism(args) -> int:
     if not (root / "instances").exists():
         sys.exit(f"Prism Launcher introuvable : {root}")
     inst = root / "instances" / args.name
-    mc = inst / ".minecraft"
+    # Recent Prism versions use "minecraft/" (older ones ".minecraft/"); migrate if needed.
+    mc = inst / "minecraft"
+    if (inst / ".minecraft").exists() and not mc.exists():
+        (inst / ".minecraft").rename(mc)
     mc.mkdir(parents=True, exist_ok=True)
     (inst / "mmc-pack.json").write_text(json.dumps({"components": [
         {"uid": "net.minecraft", "version": MC_VERSION, "important": True},
