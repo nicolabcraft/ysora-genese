@@ -30,4 +30,12 @@ StartupEvents.registry('item', event => {
   event.create('galactic:ionic_processor').rarity('rare')     // électronique fine, pivot technologique
   event.create('galactic:resonance_alloy').rarity('rare')     // pivot de la Résonance
   event.create('galactic:magnetic_coil')                      // bobine du générateur de magnétosphère
+
+  // Ère 5 : Éveil (exploration spatiale, boss, Archives des Architectes)
+  event.create('galactic:architect_fragment').rarity('rare')   // trouvé sur les gardiens et dans les ruines
+  event.create('galactic:decoded_fragment').rarity('rare')     // fragment rechargé à l'orbe d'énergie de Powah
+  event.create('galactic:gate_key').rarity('epic').maxStackSize(16)
+
+  // Ère 6 : Synthèse
+  event.create('galactic:synthesis_core').rarity('epic')
 })
