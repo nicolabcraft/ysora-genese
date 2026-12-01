@@ -73,6 +73,16 @@ class QuestTests(unittest.TestCase):
                   "lang/en_us.snbt", "lang/fr_fr.snbt"):
             self.assertIn(f, files)
 
+    def test_repeatable_and_tag_item(self):
+        q = quest("a", repeatable=True,
+                  tasks=[{"type": "item", "item": "#c:ingots/steel", "count": 32}])
+        book, errs = self.load([chapter(quests_=[q])])
+        self.assertFalse(errs, errs.items)
+        snbt = quests.generate(book)["chapters/c1.snbt"]
+        self.assertIn("can_repeat: true", snbt)
+        self.assertIn("ftbfiltersystem:smart_filter", snbt)
+        self.assertIn("item_tag(c:ingots/steel)", snbt)
+
     # --- blocking checks -------------------------------------------------
     def test_duplicate_quest_id(self):
         errs = self.assertError([chapter(quests_=[quest("a"), quest("a")])], "duplicate quest id")

@@ -170,7 +170,7 @@ REWARD_SPECS = {
 QUEST_KEYS = {
     "id", "title", "subtitle", "description", "icon", "x", "y", "shape", "size",
     "dependencies", "dependency_requirement", "optional", "hide_until_deps_visible",
-    "tasks", "rewards",
+    "repeatable", "tasks", "rewards",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests"}
 BOOK_KEYS = {"title", "icon", "groups", "settings"}
@@ -471,7 +471,7 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
     if not isinstance(deps, list) or not all(isinstance(d, str) for d in deps):
         errs.add(w, "'dependencies' must be a list of ids")
         deps = []
-    for k in ("optional", "hide_until_deps_visible"):
+    for k in ("optional", "hide_until_deps_visible", "repeatable"):
         if k in q and not isinstance(q[k], bool):
             errs.add(w, f"'{k}' must be true or false")
     if "size" in q and (isinstance(q["size"], bool) or not isinstance(q["size"], (int, float)) or q["size"] <= 0):
@@ -664,6 +664,11 @@ def _snap(v: float) -> float:
 
 
 def _item_stack(item: str, count: int = 1, comps: dict | None = None):
+    # "#namespace:path" asks for any item of a tag, through an FTB Filter System smart filter.
+    if item.startswith("#"):
+        tag = item[1:]
+        return {"id": "ftbfiltersystem:smart_filter", "count": count,
+                "components": {"ftbfiltersystem:filter": f"item_tag({tag})"}}
     if comps:
         return {"id": item, "count": count, "components": _conv(comps)}
     return Inline({"id": item, "count": count})
@@ -883,6 +888,8 @@ def generate(book: Book) -> dict[str, str]:
                 qo["optional"] = True
             if raw.get("hide_until_deps_visible"):
                 qo["hide_until_deps_visible"] = True
+            if raw.get("repeatable"):
+                qo["can_repeat"] = True
             quests_out.append(qo)
         chapter_out = {
             "default_hide_dependency_lines": False,

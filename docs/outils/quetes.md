@@ -144,3 +144,9 @@ Chaque erreur indique le fichier et la quête. `build` n'écrit rien si une erre
 ## Sortie
 
 `data.snbt`, `chapter_groups.snbt`, `chapters/<id>.snbt`, `reward_tables/<ID>.snbt`, `lang/en_us.snbt`, `lang/fr_fr.snbt`. Les textes (titres, sous-titres, descriptions, titres de tâches et récompenses) ne sont que dans les fichiers de langue (`quest.<ID>.title`, `quest.<ID>.quest_subtitle`, `quest.<ID>.quest_desc`, `task.<ID>.title`...). `en_us` sert de langue de repli côté FTB.
+
+
+## Quêtes répétables et tags
+
+- `repeatable: true` sur une quête : elle se refait après avoir été rendue (contrats Hélion).
+- Tâche `item` avec `item: "#c:ingots/steel"` : n'importe quel objet du tag compte. Le générateur écrit un filtre intelligent de FTB Filter System (`item_tag(...)`), mod présent dans le pack.
