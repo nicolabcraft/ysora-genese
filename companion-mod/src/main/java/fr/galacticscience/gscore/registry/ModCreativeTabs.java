@@ -1,6 +1,9 @@
 package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.archive.ArchiveGlyphBlock;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -32,6 +35,14 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.STELLAR_LANTERN.get());
                         output.accept(ModItems.STAR_HEART.get());
                         output.accept(ModItems.SILENCE_TROPHY.get());
+                        output.accept(ModItems.DECODER.get());
+                        for (int symbol = 0; symbol < 4; symbol++) {
+                            ItemStack glyph = new ItemStack(ModItems.ARCHIVE_GLYPH.get());
+                            glyph.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(ArchiveGlyphBlock.SYMBOL, symbol));
+                            output.accept(glyph);
+                        }
+                        output.accept(ModItems.ARCHIVE_CORE.get());
+                        output.accept(ModItems.ARCHIVE_TERMINAL.get());
                         output.accept(ModItems.REGOLITH.get());
                         output.accept(ModItems.REGOLITH_STONE.get());
                         output.accept(ModItems.COBBLED_REGOLITH_STONE.get());

@@ -1,6 +1,9 @@
 package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.archive.ArchiveCoreBlockEntity;
+import fr.galacticscience.gscore.archive.ArchiveGlyphBlock;
+import fr.galacticscience.gscore.archive.DecoderBlockEntity;
 import fr.galacticscience.gscore.boss.CraterBeaconBlockEntity;
 import fr.galacticscience.gscore.core.GenesisCoreBlockEntity;
 import fr.galacticscience.gscore.engine.StellarEngineCoreBlockEntity;
@@ -34,6 +37,18 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StellarEngineCoreBlockEntity>> STELLAR_ENGINE_CORE =
             BLOCK_ENTITIES.register("stellar_engine_core", () ->
                     BlockEntityType.Builder.of(StellarEngineCoreBlockEntity::new, ModBlocks.STELLAR_ENGINE_CORE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArchiveCoreBlockEntity>> ARCHIVE_CORE =
+            BLOCK_ENTITIES.register("archive_core", () ->
+                    BlockEntityType.Builder.of(ArchiveCoreBlockEntity::new, ModBlocks.ARCHIVE_CORE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArchiveGlyphBlock.Entity>> ARCHIVE_GLYPH =
+            BLOCK_ENTITIES.register("archive_glyph", () ->
+                    BlockEntityType.Builder.of(ArchiveGlyphBlock.Entity::new, ModBlocks.ARCHIVE_GLYPH.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DecoderBlockEntity>> DECODER =
+            BLOCK_ENTITIES.register("decoder", () ->
+                    BlockEntityType.Builder.of(DecoderBlockEntity::new, ModBlocks.DECODER.get()).build(null));
 
     private ModBlockEntities() {
     }

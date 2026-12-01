@@ -46,6 +46,11 @@ public final class ModItems {
     /** Only the look of the orbs the Heart throws. Not in any tab. */
     public static final DeferredItem<Item> SHADOW_ORB = ITEMS.registerSimpleItem("shadow_orb", new Item.Properties());
 
+    public static final DeferredItem<BlockItem> ARCHIVE_GLYPH = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHIVE_GLYPH);
+    public static final DeferredItem<BlockItem> ARCHIVE_CORE = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHIVE_CORE);
+    public static final DeferredItem<BlockItem> ARCHIVE_TERMINAL = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHIVE_TERMINAL);
+    public static final DeferredItem<BlockItem> DECODER = ITEMS.registerSimpleBlockItem(ModBlocks.DECODER);
+
     private ModItems() {
     }
 }

@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.7.0 (jalons 1 à 7). Il demande GeckoLib (même version que le pack, 4.9.3).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.8.0 (jalons 1 à 8). Il demande GeckoLib (même version que le pack, 4.9.3).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -17,6 +17,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Moteur Stellaire** (`gscore:stellar_engine_core`) : infrastructure de fin de jeu au palier 6, cinq anneaux construits et activés l'un après l'autre, chacun avec un effet réel (voir plus bas).
 - **Le Silence** (`gscore:silence`) : dimension finale que le dernier anneau ouvre par la Faille, avec son arène construite en code (voir plus bas).
 - **Cœur du Silence** (`gscore:silence_heart`) : boss final d'équipe, invoqué à l'autel de l'arène du Silence avec une offrande. Le vaincre rallume l'étoile d'Ysora : c'est la vraie fin de l'histoire (voir plus bas).
+- **Archives des Architectes** : ruines générées sur Ysora (`gscore:architect_ruin`) avec une épreuve de quatre glyphes, des Échos de pierre et une chambre au butin, **Décodeur** (`gscore:decoder`) qui transforme les fragments en recherches, et **recherches** (datapack) qui verrouillent réellement l'artisanat tant qu'on ne les connaît pas (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -241,6 +242,89 @@ Le boss final du pack. Le vaincre rallume l'étoile d'Ysora, ce qui clôt l'hist
 - Le journal du serveur trace le combat : éveil, lanternes allumées et éteintes, passages de phase, attaques, anneaux effondrés avec leur nombre de blocs, réparation de l'arène, chute dans le vide, mort, abandon.
 - Butin : table `gscore:entities/silence_heart` (un Cœur d'étoile) ; le trophée est ajouté par le code après la première victoire.
 
+## Les Archives des Architectes
+
+Les Architectes ont laissé des archives sous le régolithe. Elles se trouvent dans des ruines à demi enterrées, gardées par une épreuve. Les fragments qu'on y trouve se décodent dans un Décodeur, et chaque décodage apprend une recherche : le pack peut verrouiller des recettes derrière.
+
+### Les ruines
+
+**Où.** Structure `gscore:architect_ruin`, dans les biomes de l'étiquette `gscore:has_architect_ruin` (par défaut les cinq biomes `galactic:*` d'Ysora, déclarés comme optionnels : sans le pack, aucune ruine n'apparaît). Espacement `random_spread` de 48 régions de chunks (une ruine tous les 768 blocs environ), séparation de 24, à l'étape `surface_structures` (`data/gscore/worldgen/structure_set/architect_ruins.json`). La salle est creusée de trois blocs sous la surface la plus basse des alentours : la moitié basse est dans le sol, le toit et le haut des murs dépassent. Tout est calculé en code (`RuinLayout`) à partir de la graine du monde et de la position : la même ruine donne toujours le même ordre et les mêmes fissures, et une limite de chunk ne change rien. `locate structure gscore:architect_ruin` la trouve.
+
+**La salle.** 17 x 17 blocs en `gscore:silent_stone` et `gscore:silent_glyph` (incassables en survie, comme l'arène du Silence), quatre piliers, quatre lanternes d'âme, un toit éboulé par endroits, de la poussière de régolithe qui a coulé par l'entrée. L'entrée est au sud (avant rotation), au bout d'une rampe de pierre pavée de régolithe qui monte à la surface. Elle est tournée au hasard de 0, 90, 180 ou 270 degrés.
+
+**L'épreuve.**
+1. Un lutrin au milieu de la salle porte un livre signé. Page 1 : les quatre sceaux (cercle, triangle, croix, vague). Page 2 : l'ordre dans lequel les réveiller. Le livre est écrit avec des clés de traduction : chaque joueur le lit dans sa langue (français ou anglais, `book.gscore.ruin.*`).
+2. Quatre `gscore:archive_glyph` sont gravés dans les murs est et ouest, chacun avec un des quatre symboles. L'ordre et la place des symboles changent d'une ruine à l'autre.
+3. Un clic droit sur un glyphe le réveille. Dans le bon ordre, il s'allume. Cliquer deux fois de suite le glyphe qui vient de s'allumer ne fait rien.
+4. **Une erreur** éteint tous les glyphes, remet l'épreuve à zéro et réveille 2 à 4 **Échos de pierre** autour de la dalle centrale (config `guardsMin`, `guardsMax`, pas plus de `guardsAroundLimit` en vie dans les 24 blocs).
+5. **Le quatrième bon glyphe** allume les quatre pour de bon, retire les deux blocs gravés de la porte de la chambre, et change en poussière les Échos encore debout (`guardsCrumbleOnSolve`).
+6. La dalle au centre du sol (`gscore:archive_core`) garde l'état : ordre, avancée, résolue ou non. Il est enregistré avec le chunk, donc **la ruine se souvient qu'elle est résolue** après un redémarrage. Clic droit sur la dalle : elle dit où en est l'épreuve.
+
+**Les Échos de pierre.** Des zombies momifiés (`minecraft:husk`) renommés « Écho de pierre » (`entity.gscore.stone_echo`), 40 points de vie (`guardHealth`), résistants au recul, épée de pierre, casque de fer, plastron de fer ou de mailles. Ils ne lâchent pas leur équipement, portent l'étiquette `gscore_ruin_guard`, et ne disparaissent pas tout seuls. En difficulté paisible, les monstres ne vivent pas : pas d'Échos.
+
+**La chambre.** Au fond de la salle, derrière un mur scellé (la porte fait deux blocs de haut) : un coffre de butin (`gscore:chests/architect_ruin`) et un `gscore:archive_terminal`.
+- **Butin** : de 1 à 3 `galactic:architect_fragment` (dans la table `gscore:chests/parts/architect_fragment`, chargée seulement si l'objet existe, comme au jalon 3 : sans le pack elle est vide, sans erreur), 1 à 3 objets rares (diamant, émeraude, éclat d'écho, éclat d'améthyste, perle d'Ender, pomme dorée, fiole d'expérience, lapis) et du régolithe. Lootr le sépare par joueur.
+- **Terminal** : un clic droit rejoue un Écho, un texte de lore traduit (`echo.gscore.0` à `8`, neuf textes). Le texte dépend de la position du terminal, deux ruines proches ne disent pas la même chose.
+
+### Le Décodeur
+
+`gscore:decoder` : un emplacement d'entrée, un emplacement de sortie, un tampon de FE (`energyCapacity`, `maxReceive`). Clic droit avec un objet à décoder : il va dans l'entrée. Clic droit main vide : reprend la sortie, ou affiche l'état. Tuyaux et trémies : l'entrée accepte les objets décodables (fente 0), la sortie se vide (fente 1) ; l'énergie se reçoit de tous les côtés.
+
+**L'opérateur** est le dernier joueur qui a posé le Décodeur ou fait un clic droit dessus : c'est lui qui apprend la recherche (et son équipe avec lui, voir plus bas). Sans opérateur, le Décodeur attend.
+
+Le décodage tire l'énergie régulièrement sur toute sa durée, puis consomme l'entrée, enseigne la recherche, rend les sorties (un objet qui ne rentre pas dans la fente de sortie tombe devant le bloc) et envoie un message à l'opérateur. **Si l'opérateur n'a plus rien à apprendre, rien n'est consommé** : le Décodeur attend.
+
+Les décodages sont en datapack, `data/<ns>/gscore/decoding/<nom>.json` :
+
+| Clé | Rôle |
+|---|---|
+| `input` | objet (`galactic:architect_fragment`) ou étiquette d'objets (`#ns:tag`), jamais résolu au chargement : un objet d'un mod absent ne casse rien |
+| `count` | objets consommés par décodage, 1 par défaut |
+| `energy` | FE pour tout le décodage, 20000 par défaut |
+| `duration` | ticks, 200 par défaut |
+| `research` | `random` (par défaut) : une recherche que l'opérateur ne connaît pas, dont le palier est atteint et dont les prérequis sont connus. Ou l'id d'une recherche précise |
+| `outputs` | objets rendus (`item`, `count`) ; ceux qui n'existent pas sont ignorés |
+
+Défaut du mod (`data/gscore/gscore/decoding/architect_fragment.json`) : `galactic:architect_fragment`, 20000 FE, 200 ticks, recherche au hasard, rend un `galactic:decoded_fragment` s'il existe. NBT du bloc (pour les tests avec `data merge block`) : `Input`, `Output` (objets), `Energy` (FE), `Progress` (ticks), `Operator` (UUID).
+
+### Les recherches
+
+Une recherche est un fichier `data/<ns>/gscore/research/<chemin>.json`, d'id `<ns>:<chemin>` :
+
+```json
+{ "min_stage": 3, "requires": ["gscore:resonance_basics"] }
+```
+
+`min_stage` (0 à 6, 0 par défaut) : palier de la planète à partir duquel le Décodeur peut la tirer. `requires` : recherches à connaître avant. Tout le reste se déduit de l'id, un pack écrit donc quatre choses par recherche :
+
+| Quoi | Où |
+|---|---|
+| définition | `data/<ns>/gscore/research/<chemin>.json` |
+| titre et description | lang : `research.<ns>.<chemin>.title` et `.description` (le `/` du chemin devient `.`) |
+| progrès | `data/<ns>/advancement/research/<chemin>.json`, critère `known` (déclencheur `minecraft:impossible`). **Le pack doit l'écrire** : un mod ne peut pas ajouter un progrès à l'exécution. Sans lui, la recherche marche, mais FTB Quests et KubeJS ne peuvent pas la lire (`/gscore research list` le signale) |
+| objets verrouillés | étiquette d'objets `data/<ns>/tags/item/requires_research/<chemin>.json` |
+
+`python tools/gen_research.py` écrit ces quatre choses pour les six recherches du mod (`gscore:resonance_basics`, `architect_alloys`, `mantle_engineering`, `stellar_navigation`, `void_mechanics`, `stellar_synthesis`) et sert de modèle. Les progrès forment un arbre dans l'onglet « Recherches » (racine `gscore:research/root`, chaque recherche sous son premier prérequis). **Les six étiquettes du mod sont vides** : tant que le pack ne les remplit pas, rien n'est verrouillé.
+
+**Qui connaît quoi.** Une recherche apprise est rangée sous la portée du joueur : son équipe FTB Teams s'il y en a une et si `shareInTeam` est vrai (une équipe de joueur seul a pour id celui du joueur), son propre id sinon. Un joueur connaît ce que sa portée connaît plus ce qu'il a appris lui-même. Quitter une équipe fait perdre ce que l'équipe seule avait appris. FTB Teams est lu par réflexion : il n'est pas requis, et un échec de lecture ne fait que repasser en recherche par joueur. Les données sont dans `data/gscore_research.dat` du monde principal. Chaque recherche connue accorde le progrès `<ns>:research/<chemin>` à tous les membres en ligne (et aux autres à la connexion), et il est retiré si la recherche est retirée.
+
+**Le verrou d'artisanat.** Un objet de l'étiquette `<ns>:requires_research/<chemin>` ne peut pas être fabriqué tant que le joueur ne connaît pas la recherche `<ns>:<chemin>`. Un objet qui est dans plusieurs étiquettes demande toutes les recherches. La grille remplace, côté serveur, la fente de résultat vanilla (`ResultSlot`) par une fente qui montre un résultat vide, refuse le clic, le clic majuscule et les touches numériques, et dit au joueur (barre d'action) de quelle recherche il manque. Rien n'est modifié côté client, aucun mixin.
+
+| Couvert | Non couvert |
+|---|---|
+| table d'artisanat, grille 2 x 2 de l'inventaire, et tout menu qui réutilise la fente de résultat vanilla exacte (`ResultSlot`) comme une table d'artisanat portable | les machines des autres mods (Create, Mekanism, Thermal, etc.), leurs recettes ne passent pas par cette fente |
+| les recettes d'artisanat de tout mod, du moment qu'elles sortent par cette fente | le Crafter (bloc vanilla et automatique), les mods d'artisanat automatique, le tailleur de pierre, la table de forge, l'enclume, le four, la table de tissage |
+| clic, clic majuscule, touche numérique | les objets donnés par commande, trouvés dans un coffre ou échangés : le verrou ne regarde que la fabrication |
+
+Pour verrouiller ailleurs, le pack garde ses scripts KubeJS : il peut lire le même progrès (`advancement`) pour ses recettes de machines. Le verrou se coupe avec `craftLock = false`.
+
+### Pour les développeurs
+
+- Code dans `fr.galacticscience.gscore.archive` : `RuinLayout` (la salle), `ArchitectRuinStructure` et `ArchitectRuinPiece` (la structure, enregistrée dans `ModStructures`), `ArchiveCoreBlockEntity` (l'épreuve), `ArchiveGlyphBlock`, `ArchiveTerminalBlock`, `RuinGuards`, `DecoderBlock` et `DecoderBlockEntity`, `DecodingRegistry`, `ResearchRegistry`, `ResearchData`, `ResearchApi`, `TeamBridge`, `CraftingLock` et `LockedResultSlot`.
+- `ResearchApi` (thread serveur, par identifiant de joueur : fonctionne pour un joueur hors ligne) : `known`, `isKnown`, `grant`, `revoke`, `canLearn`, `learnable`, `missingFor(serveur, joueur, objet)`.
+- Les textures, modèles et états de blocs sont écrits par `python tools/gen_archive_textures.py` (Pillow requis). Les six recherches d'exemple, leurs progrès et leurs étiquettes par `python tools/gen_research.py`.
+- Un glyphe ou un terminal posé à la main fonctionne sans ruine : le glyphe dort (« Ce glyphe est éteint »), le terminal parle.
+
 ## API pour les autres mods et KubeJS
 
 Classe `fr.galacticscience.gscore.api.GenesisApi` :
@@ -274,6 +358,12 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/gscore/dimension_type/silence.json`, `data/gscore/dimension/silence.json`, `data/gscore/worldgen/biome/silence.json` | la dimension du Silence |
 | `data/gscore/advancement/endgame/` | progrès des anneaux, de l'entrée dans le Silence et de la fin (`ending`, accordé à la victoire sur le Cœur du Silence) |
 | `data/gscore/loot_table/entities/silence_heart.json` | butin du Cœur du Silence (un Cœur d'étoile) |
+| `data/gscore/worldgen/structure/architect_ruin.json`, `structure_set/architect_ruins.json`, `data/gscore/tags/worldgen/biome/has_architect_ruin.json` | les ruines : biomes (étiquette, entrées optionnelles), espacement (48) et séparation (24) |
+| `data/gscore/loot_table/chests/architect_ruin.json`, `chests/parts/architect_fragment.json` | butin du coffre des ruines, et ses fragments (condition `neoforge:item_exists`) |
+| `data/<ns>/gscore/decoding/<nom>.json` | un décodage : `input`, `count`, `energy`, `duration`, `research`, `outputs` (voir « Le Décodeur ») |
+| `data/<ns>/gscore/research/<chemin>.json` | une recherche : `min_stage`, `requires` (voir « Les recherches ») |
+| `data/<ns>/tags/item/requires_research/<chemin>.json` | les objets qu'on ne fabrique pas sans la recherche `<ns>:<chemin>` (vides par défaut) |
+| `data/<ns>/advancement/research/<chemin>.json` | le progrès accordé quand la recherche est connue (critère `known`) |
 
 ## Configuration
 
@@ -375,6 +465,26 @@ Fichier serveur `serverconfig/gscore-boss-server.toml` (Gardien du Cratère), se
 | `regenPerSecond` | `1.0` | vie régénérée par seconde en phase 3 sur du régolithe |
 | `meleeDamage`, `slamDamage`, `throwDamage`, `lightningDamage`, `chargeDamage` | `12`, `16`, `9`, `14`, `20` | dégâts de chaque attaque |
 
+### Archives des Architectes
+
+Fichier serveur `gscore-archives-server.toml` (dans `serverconfig/` du monde, copie par défaut dans `defaultconfigs/`).
+
+Section `[ruins]` :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `guardsMin` | `2` | Échos de pierre au moins, réveillés par une erreur |
+| `guardsMax` | `4` | Échos de pierre au plus (jamais sous `guardsMin`) |
+| `guardHealth` | `40.0` | points de vie d'un Écho |
+| `guardsAroundLimit` | `8` | aucun nouvel Écho tant que ce nombre est en vie dans les 24 blocs |
+| `guardsCrumbleOnSolve` | `true` | l'épreuve réussie change en poussière les Échos encore debout |
+
+Section `[decoder]` : `energyCapacity` (`100000` FE), `maxReceive` (`5000` FE par tick).
+
+Section `[research]` : `shareInTeam` (`true`) : avec FTB Teams, la recherche est connue de toute l'équipe ; `craftLock` (`true`) : `false` coupe entièrement le verrou d'artisanat.
+
+La structure elle-même (espacement, biomes) se règle par datapack, pas par cette config.
+
 ## Commandes
 
 Permission de niveau 2.
@@ -395,6 +505,13 @@ Permission de niveau 2.
 - `/gscore silence attack <orbs|pull|beams|fragments>` : lance une attaque du Cœur tout de suite, même sans joueur dans l'arène. Pour tester.
 - `/gscore silence abort` : termine le combat sans victoire (ni butin, ni progrès) et répare l'arène.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
+- `/gscore ruin place <x y z> [rotation 0 à 3]` : construit une ruine des Architectes dont `x y z` est le centre du sol de la salle (première case d'air au dessus du sol), tournée de 0, 90, 180 ou 270 degrés. Pour tester et pour les cartes.
+- `/gscore ruin info <x y z>` : retrouve la dalle de la ruine à moins de 12 blocs (sur toute la hauteur) et affiche l'ordre des symboles, l'avancée, si elle est résolue, la position des glyphes (et leur symbole) et de la porte.
+- `/gscore ruin press <x y z>` : active le glyphe à cette position comme un clic droit (la console n'est pas un joueur : pas de message à l'écran).
+- `/gscore ruin solve <x y z>` : résout l'épreuve de la ruine proche.
+- `/gscore research list` : les recherches définies (palier, prérequis, titre) et le nombre de celles qui n'ont pas de progrès. `/gscore research list <joueur>` : ce que ce joueur connaît et peut apprendre maintenant. `<joueur>` peut être un joueur hors ligne.
+- `/gscore research grant|revoke <joueur> <id>` : accorde ou retire une recherche (à l'équipe s'il y en a une pour `grant`).
+- `/gscore research crafttest <id>` : pour tester le verrou. Fabrique pour un faux joueur, dans une vraie table d'artisanat (4 planches de chêne, donc une table d'artisanat), d'abord sans la recherche, puis avec, et affiche ce que la fente de résultat montre et ce qu'un clic majuscule donne. L'étiquette de la recherche doit contenir `minecraft:crafting_table` pour que le test ait un sens.
 
 ## Construire le mod
 
@@ -415,6 +532,8 @@ puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py 
 Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe. Celles des Portes (cadre, contrôleur, portail animé) le sont par `python tools/gen_gate_textures.py`.
 
 Les textures du Moteur Stellaire et du Silence (dont la Faille animée) le sont par `python tools/gen_engine_textures.py`.
+
+Les textures, modèles et états de blocs des Archives (glyphes, dalle, terminal, Décodeur) sont écrits par `python tools/gen_archive_textures.py` (Pillow requis). Les six recherches d'exemple (définition, progrès, étiquette vide, textes) par `python tools/gen_research.py`.
 
 Le modèle, les animations et les textures du Cœur du Silence, de la lanterne, du trophée, du Cœur d'étoile et de l'orbe, leurs modèles et états de blocs, le butin et le progrès de fin sont générés par `python tools/gen_silence_heart.py` (Pillow requis), de façon déterministe.
 

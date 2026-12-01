@@ -1,6 +1,10 @@
 package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.archive.ArchiveCoreBlock;
+import fr.galacticscience.gscore.archive.ArchiveGlyphBlock;
+import fr.galacticscience.gscore.archive.ArchiveTerminalBlock;
+import fr.galacticscience.gscore.archive.DecoderBlock;
 import fr.galacticscience.gscore.boss.CraterBeaconBlock;
 import fr.galacticscience.gscore.boss.CrumblingRegolithBlock;
 import fr.galacticscience.gscore.core.GenesisCoreBlock;
@@ -207,6 +211,46 @@ public final class ModBlocks {
                     .strength(2.0F, 6.0F)
                     .lightLevel(state -> 9)
                     .sound(SoundType.AMETHYST));
+
+    /** An engraved block of the ruins of the Architects, woken in the right order. Unbreakable: the trial is part of the ruin. */
+    public static final DeferredBlock<ArchiveGlyphBlock> ARCHIVE_GLYPH = BLOCKS.registerBlock("archive_glyph",
+            ArchiveGlyphBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> state.getValue(ArchiveGlyphBlock.LIT) ? 10 : 2)
+                    .noLootTable()
+                    .sound(SoundType.DEEPSLATE));
+
+    /** The paving stone at the middle of a ruin that remembers how the trial goes. */
+    public static final DeferredBlock<ArchiveCoreBlock> ARCHIVE_CORE = BLOCKS.registerBlock("archive_core",
+            ArchiveCoreBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 3)
+                    .noLootTable()
+                    .sound(SoundType.DEEPSLATE));
+
+    /** Replays an Echo of the Architects. In the vault of a ruin. */
+    public static final DeferredBlock<ArchiveTerminalBlock> ARCHIVE_TERMINAL = BLOCKS.registerBlock("archive_terminal",
+            ArchiveTerminalBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 7)
+                    .noLootTable()
+                    .sound(SoundType.METAL));
+
+    /** Turns fragments of the Architects into research. */
+    public static final DeferredBlock<DecoderBlock> DECODER = BLOCKS.registerBlock("decoder",
+            DecoderBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 12.0F)
+                    .lightLevel(state -> state.getValue(DecoderBlock.LIT) ? 9 : 2)
+                    .sound(SoundType.METAL));
 
     private ModBlocks() {
     }
