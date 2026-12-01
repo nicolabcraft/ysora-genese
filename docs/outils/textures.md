@@ -1,0 +1,62 @@
+# Générateur de textures
+
+`tools/textures/gen_galactic.py` dessine en code les textures 16x16 des objets et blocs `galactic:` du pack. Chaque texture est une grille de caractères : on modifie le dessin à la main dans le script, puis on relance la commande. Seule dépendance : Pillow.
+
+```
+python tools/textures/gen_galactic.py                   # écrit les PNG et la planche
+python tools/textures/gen_galactic.py --sans-planche    # écrit seulement les PNG
+python tools/textures/gen_galactic.py --planche CHEMIN  # planche ailleurs
+```
+
+Sorties :
+
+- `pack/overrides/kubejs/assets/galactic/textures/item/<id>.png` pour les objets ;
+- `pack/overrides/kubejs/assets/galactic/textures/block/<id>.png` pour les blocs ;
+- la planche de contrôle, par défaut `F:/dev-tmp/galactic/textures/planche.png` : toutes les textures agrandies x8, avec leur nom dessous. Ce dossier est temporaire et hors du dépôt.
+
+**Ne jamais éditer les PNG à la main** : le script les écrase à chaque lancement.
+
+## Format d'une texture
+
+```python
+SPRITES["hull_plate"] = sprite(
+    "item",                              # "item" ou "block"
+    {
+        "W": (238, 238, 230),            # une lettre par teinte, 4 à 6 teintes par objet
+        "R": (96, 102, 108),
+    },
+    [                                    # exactement 16 lignes de 16 caractères
+        "................",
+        "..WWWWWWWWWWWw..",
+        # ...
+    ],
+)
+```
+
+- `.` = transparent. Toute autre lettre doit être dans la palette, sinon le script s'arrête.
+- Un contour sombre est ajouté automatiquement autour de la forme. La forme ne doit pas toucher les bords du carré (ligne 0 ou 15, colonne 0 ou 15), sinon le script s'arrête.
+- Lumière venant du haut à gauche : reflets clairs en haut à gauche, ombres en bas à droite.
+- Pour une texture sans contour (verre, bloc plein), ajouter `outline=False`.
+- Pour le verre, utiliser une couleur à canal alpha : `(r, g, b, a)`.
+
+## Modifier une texture existante
+
+1. Ouvrir `tools/textures/gen_galactic.py`, trouver `SPRITES["<id>"]`.
+2. Modifier les lignes de la grille ou la palette.
+3. Relancer le script, regarder la planche.
+
+## Ajouter un objet ou un bloc
+
+1. Déclarer l'objet dans `startup_scripts/registry/items.js` ou `blocks.js`, puis ajouter son nom dans `assets/galactic/lang/fr_fr.json` et `en_us.json`.
+2. Ajouter une entrée `SPRITES["<id>"]` dans le script, dans la bonne section (ère 0, ère 1, blocs).
+3. Relancer le script.
+
+Le script compare les noms avec `items.js` et `blocks.js`. Il refuse de tourner si un objet n'a pas de texture, ou si une texture n'a pas d'objet correspondant.
+
+## Vérifier
+
+```
+python tools/textures/gen_galactic.py
+```
+
+Chaque PNG fait 16x16 en RGBA. Un objet mal dessiné se voit sur la planche : il doit être reconnaissable au premier coup d'œil dans un inventaire.

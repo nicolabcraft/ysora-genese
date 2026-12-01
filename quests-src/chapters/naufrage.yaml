@@ -1,0 +1,541 @@
+id: naufrage
+group: histoire
+icon: galactic:meridian_scrap
+order: 1
+title: {fr: "Ère 0 : Naufrage", en: "Era 0: Shipwreck"}
+subtitle: {fr: "Ysora est morte. Vous, pas encore.", en: "Ysora is dead. You are not, yet."}
+quests:
+  - id: reveil
+    title: {fr: "Réveil", en: "Awakening"}
+    subtitle: {fr: "Module de secours actif", en: "Backup module active"}
+    icon: minecraft:clock
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Ici &eVESTA&r. Cryogénie interrompue, coque de la &eMéridienne&r brisée. Vous êtes en vie, ce qui statistiquement relève du miracle."
+        - ""
+        - "Ysora est une planète morte : pas d'eau versable, pas de pluie, pas un animal, et des tempêtes solaires pour tenir compagnie. Mes systèmes tournent au minimum, je vous guiderai du mieux possible."
+        - ""
+        - "J'ai sauvé une caisse de la capsule. Récupérez-la : sans elle, nous n'irions pas loin."
+      en:
+        - "This is &eVESTA&r. Cryosleep interrupted, &eMeridian&r hull breached. You are alive, which statistically counts as a miracle."
+        - ""
+        - "Ysora is a dead planet: no pourable water, no rain, not a single animal, and solar storms for company. My systems are running at minimum, I will guide you as best I can."
+        - ""
+        - "I salvaged one crate from the pod. Claim it: without it, we would not get far."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:meridian_scrap, count: 8}
+      - {type: item, item: minecraft:flint, count: 4}
+      - {type: item, item: minecraft:string, count: 4}
+      - {type: item, item: minecraft:oak_planks, count: 16}
+      - {type: item, item: minecraft:oak_log, count: 4}
+      - {type: item, item: minecraft:stick, count: 8}
+      - {type: item, item: galactic:survival_ration, count: 3}
+
+  - id: regolithe
+    dependencies: [reveil]
+    title: {fr: "Poussière grise", en: "Grey dust"}
+    icon: gscore:regolith
+    x: 2
+    y: 2
+    description:
+      fr:
+        - "Le sol d'Ysora est du &7régolithe&r. Tout part de là : un jour, il deviendra métal, eau et nourriture."
+        - ""
+        - "Cassez-en à la main, seize blocs suffiront pour commencer."
+      en:
+        - "Ysora's ground is &7regolith&r. Everything starts here: one day it will become metal, water and food."
+        - ""
+        - "Break some by hand, sixteen blocks will do for a start."
+    tasks:
+      - {type: item, item: gscore:regolith, count: 16}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: pioche
+    dependencies: [reveil]
+    title: {fr: "Creuser", en: "Dig"}
+    icon: minecraft:wooden_pickaxe
+    x: 2
+    y: 4
+    description:
+      fr:
+        - "La caisse contient des planches et des bâtons. Fabriquez une &epioche en bois&r : à mains nues, la roche d'Ysora vous coûterait des doigts."
+      en:
+        - "The crate holds planks and sticks. Craft a &ewooden pickaxe&r: bare-handed, Ysora's rock would cost you fingers."
+    tasks:
+      - {type: item, item: minecraft:wooden_pickaxe}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: pierre
+    dependencies: [pioche]
+    title: {fr: "La roche d'Ysora", en: "Ysora's rock"}
+    icon: gscore:cobbled_regolith_stone
+    x: 4
+    y: 4
+    description:
+      fr:
+        - "Le régolithe compacté en roche : assemblez quatre &ecailloux de pierre&r en carré (2x2) pour obtenir de la &epierre de régolithe&r. Les cailloux sortent du tamis."
+        - ""
+        - "Huit blocs : de quoi bâtir un four et un peu plus."
+      en:
+        - "Regolith packed into rock: place four &estone pebbles&r in a square (2x2) to craft &ecobbled regolith stone&r. Pebbles come out of the sieve."
+        - ""
+        - "Eight blocks: enough for a furnace and a bit more."
+    tasks:
+      - {type: item, item: gscore:cobbled_regolith_stone, count: 8}
+    rewards:
+      - {type: item, item: minecraft:string, count: 4}
+
+  - id: marteau
+    dependencies: [pierre]
+    title: {fr: "Réduire en poudre", en: "Grind it down"}
+    icon: exdeorum:wooden_hammer
+    x: 6
+    y: 4
+    description:
+      fr:
+        - "Un &emarteau en bois&r écrase la pierre de régolithe en régolithe : clic droit sur le bloc. Pierre, poussière, pierre : le cycle d'Ysora."
+        - ""
+        - "Le marteau brise aussi le blindage de la Méridienne en ferraille. Notez-le pour plus tard."
+      en:
+        - "A &ewooden hammer&r crushes cobbled regolith stone back into regolith: right-click the block. Stone, dust, stone: the Ysora cycle."
+        - ""
+        - "The hammer also breaks Meridian hull plating into scrap. Remember that for later."
+    tasks:
+      - {type: item, item: exdeorum:wooden_hammer}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: plaque
+    dependencies: [reveil]
+    title: {fr: "Plaque de coque", en: "Hull plate"}
+    icon: galactic:hull_plate
+    x: 2
+    y: 0
+    description:
+      fr:
+        - "Composant pivot de l'ère 0. Recette : &esix ferrailles&r et &edeux silex&r sur l'établi, en anneau, silex en haut et en bas (S F S / S _ S / S F S)."
+        - ""
+        - "Vous l'avez peut-être remarqué : le premier tamis en exige une. Le bois est rare ici, j'ai donc adapté la recette."
+      en:
+        - "Pivot component of era 0. Recipe: &esix scrap&r and &etwo flint&r on the crafting table, in a ring, flint at top and bottom (S F S / S _ S / S F S)."
+        - ""
+        - "You may have noticed the first sieve needs one. Wood is scarce here, so I adjusted the recipe."
+    tasks:
+      - {type: item, item: galactic:hull_plate}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: tamis
+    dependencies: [plaque]
+    title: {fr: "Le tamis", en: "The sieve"}
+    icon: exdeorum:oak_sieve
+    x: 4
+    y: 0
+    description:
+      fr:
+        - "Le &etamis en chêne&r est votre première machine. Posez-le, équipez-le d'une maille, puis clic droit avec du régolithe : le sol rend ce qu'il cache."
+        - ""
+        - "Seule la plaque de coque le distingue d'un tamis ordinaire. Ysora n'a pas voulu que ce soit facile."
+      en:
+        - "The &eoak sieve&r is your first machine. Place it, fit a mesh, then right-click with regolith: the ground gives up what it hides."
+        - ""
+        - "Only the hull plate sets it apart from an ordinary sieve. Ysora did not want this to be easy."
+    tasks:
+      - {type: item, item: exdeorum:oak_sieve}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: maille
+    dependencies: [tamis]
+    title: {fr: "Maille de ficelle", en: "String mesh"}
+    icon: exdeorum:string_mesh
+    x: 6
+    y: 0
+    description:
+      fr:
+        - "Une &emaille de ficelle&r (quatre ficelles, voir la caisse) met le tamis en mode survie : ferraille, silex, glace de régolithe, spores de spiruline, cailloux, un peu de minerai."
+        - ""
+        - "Les taux sont modestes. Tamisez beaucoup, ça paie."
+      en:
+        - "A &estring mesh&r (four strings, see the crate) sets the sieve to survival mode: scrap, flint, regolith ice, spirulina spores, pebbles, a little ore."
+        - ""
+        - "Drop rates are modest. Sift a lot, it pays off."
+    tasks:
+      - {type: item, item: exdeorum:string_mesh}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: ferraille
+    dependencies: [maille]
+    title: {fr: "Ce qu'il reste de la Méridienne", en: "What remains of the Meridian"}
+    icon: galactic:meridian_scrap
+    x: 8
+    y: 0
+    description:
+      fr:
+        - "La coque s'est dispersée sur des kilomètres, puis enfouie. Le tamis récupère des éclats de &eferraille de la Méridienne&r : votre premier métal."
+        - ""
+        - "Seize morceaux. Fondus au four, ils donnent des pépites de fer."
+      en:
+        - "The hull scattered over kilometres, then got buried. The sieve recovers shards of &eMeridian scrap&r: your first metal."
+        - ""
+        - "Sixteen pieces. Smelted in a furnace, they yield iron nuggets."
+    tasks:
+      - {type: item, item: galactic:meridian_scrap, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: glace
+    dependencies: [maille]
+    title: {fr: "De la glace dans la poussière", en: "Ice in the dust"}
+    icon: galactic:regolith_ice
+    x: 8
+    y: -2
+    description:
+      fr:
+        - "Ysora n'a pas d'eau en surface, mais le sous-sol en a gardé des traces. Le tamis les sort sous forme de &eglace de régolithe&r."
+        - ""
+        - "Quatre morceaux suffisent pour un premier essai."
+      en:
+        - "Ysora has no surface water, but the subsoil kept some traces. The sieve brings them up as &eregolith ice&r."
+        - ""
+        - "Four pieces are enough for a first try."
+    tasks:
+      - {type: item, item: galactic:regolith_ice, count: 4}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: creuset
+    dependencies: [glace]
+    title: {fr: "Fondre la glace", en: "Melt the ice"}
+    icon: exdeorum:oak_crucible
+    x: 10
+    y: -2
+    description:
+      fr:
+        - "Le &ecreuset en chêne&r fait fondre la glace de régolithe &eSANS chaleur&r : posez-le, clic droit avec la glace, patientez. Pas de feu dessous, pas de combustible."
+        - ""
+        - "La glace se verse morceau par morceau. Je n'ai pas fait le calcul du rendement, il est triste."
+      en:
+        - "The &eoak crucible&r melts regolith ice with &eNO heat&r: place it, right-click with the ice, wait. No fire underneath, no fuel."
+        - ""
+        - "Ice goes in piece by piece. I have not run the yield numbers, they are sad."
+    tasks:
+      - {type: item, item: exdeorum:oak_crucible}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: eau
+    dependencies: [creuset]
+    title: {fr: "Premier litre", en: "First litre"}
+    icon: minecraft:water_bucket
+    x: 12
+    y: -2
+    description:
+      fr:
+        - "Récupérez l'eau du creuset dans un &eseau&r. Attention : sur Ysora, l'eau &everse&r à terre &es'évapore&r aussitôt. Elle ne se place pas dans le monde."
+        - ""
+        - "Gardez-la dans un creuset, un tonneau ou un récipient : la pluie reviendra, mais pas avant l'ère suivante."
+      en:
+        - "Collect the crucible's water in a &ebucket&r. Careful: on Ysora, water &epoured&r on the ground &eevaporates&r at once. It cannot be placed in the world."
+        - ""
+        - "Keep it in a crucible, a barrel or a container: rain will return, but not before a later era."
+    tasks:
+      - {type: item, item: minecraft:water_bucket}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 1}
+
+  - id: tonneau
+    dependencies: [eau]
+    title: {fr: "Le tonneau", en: "The barrel"}
+    icon: exdeorum:oak_barrel
+    x: 14
+    y: -2
+    description:
+      fr:
+        - "Le &etonneau en chêne&r garde l'eau, la fait fermenter et accueille la vie. C'est le seul endroit où vider un seau ne gaspille rien."
+        - ""
+        - "Posez-le, clic droit avec le seau d'eau, et laissez-le faire."
+      en:
+        - "The &eoak barrel&r holds water, ferments it, and hosts life. It is the only place where emptying a bucket wastes nothing."
+        - ""
+        - "Place it, right-click with the water bucket, and let it be."
+    tasks:
+      - {type: item, item: exdeorum:oak_barrel}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: spiruline
+    dependencies: [tonneau, maille]
+    title: {fr: "Une vie minuscule", en: "A tiny life"}
+    subtitle: {fr: "Nourriture", en: "Food"}
+    icon: galactic:spirulina
+    x: 16
+    y: -2
+    description:
+      fr:
+        - "Les &espores de spiruline&r sortent du tamis, très rarement. Jetez-en une dans un tonneau plein d'eau : un &etapis de spiruline&r se forme."
+        - ""
+        - "Le tapis donne quatre &espirulines&r. Deux spirulines refont une spore : l'élevage est lancé. Je ne promets pas que ce soit bon."
+      en:
+        - "&eSpirulina spores&r come out of the sieve, very rarely. Drop one in a barrel full of water: a &espirulina mat&r grows."
+        - ""
+        - "The mat gives four &espirulina&r. Two spirulina make a spore again: the farm is running. I do not promise it tastes good."
+    tasks:
+      - {type: item, item: galactic:spirulina, count: 8}
+    rewards:
+      - {type: item, item: galactic:spirulina_spores, count: 2}
+
+  - id: barre
+    dependencies: [spiruline]
+    title: {fr: "Ration maison", en: "Home-made ration"}
+    icon: galactic:nutrient_bar
+    x: 18
+    y: -4
+    description:
+      fr:
+        - "Cuisez un &etapis de spiruline&r au fumoir ou au feu de camp : vous obtenez une &ebarre nutritive&r."
+        - ""
+        - "Quatre barres, pour ne plus dépendre des rations de la capsule."
+      en:
+        - "Cook a &espirulina mat&r in a smoker or on a campfire to get a &enutrient bar&r."
+        - ""
+        - "Four bars, so you no longer depend on the pod rations."
+    tasks:
+      - {type: item, item: galactic:nutrient_bar, count: 4}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: compost
+    dependencies: [spiruline]
+    title: {fr: "Du compost à la terre", en: "From compost to soil"}
+    icon: minecraft:dirt
+    x: 18
+    y: -2
+    description:
+      fr:
+        - "La spiruline se composte dans le tonneau. Quand il est plein, il se transforme en &eterre&r : la première, sur ce sol de cendre."
+        - ""
+        - "Quatre blocs de terre. Rien ne pousse encore, mais vous avez de quoi planter."
+      en:
+        - "Spirulina composts in the barrel. When it is full, it turns into &edirt&r: the first on this ashen ground."
+        - ""
+        - "Four dirt blocks. Nothing grows yet, but you now have something to plant in."
+    tasks:
+      - {type: item, item: minecraft:dirt, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: arbre
+    dependencies: [compost]
+    title: {fr: "Une serre de fortune", en: "A makeshift greenhouse"}
+    icon: minecraft:oak_log
+    x: 20
+    y: -2
+    description:
+      fr:
+        - "Faites pousser des arbres sur la terre que vous avez fabriquée. Le bois servira aux filtres, aux outils et à tout le reste."
+        - ""
+        - "Seize bûches. Ysora ne sait pas encore ce qu'est une forêt, vous allez le lui apprendre."
+      en:
+        - "Grow trees on the soil you made. Wood will go into filters, tools and everything after."
+        - ""
+        - "Sixteen logs. Ysora does not yet know what a forest is, you will teach it."
+    tasks:
+      - {type: item, item: minecraft:oak_log, count: 16}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: fer
+    dependencies: [ferraille]
+    title: {fr: "Le métal de l'épave", en: "The wreck's metal"}
+    icon: minecraft:iron_ingot
+    x: 10
+    y: 0
+    description:
+      fr:
+        - "Un four transforme une ferraille en &etrois pépites de fer&r. Neuf pépites font un lingot. Le calcul demande de la patience."
+        - ""
+        - "Quatre lingots : l'ossature d'un futur Cœur de Genèse."
+      en:
+        - "A furnace turns one scrap into &ethree iron nuggets&r. Nine nuggets make an ingot. The maths demand patience."
+        - ""
+        - "Four ingots: the frame of a future Genesis Core."
+    tasks:
+      - {type: item, item: minecraft:iron_ingot, count: 4}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: four
+    dependencies: [pierre]
+    title: {fr: "Le four", en: "The furnace"}
+    icon: minecraft:furnace
+    x: 4
+    y: 6
+    description:
+      fr:
+        - "Huit blocs de pierre en cercle, comme sur n'importe quel monde : un &efour&r. Il fond la ferraille, cuit le régolithe et fait le charbon de bois."
+        - ""
+        - "Pour le carburant, brûlez du bois. Vous en trouverez moins que prévu."
+      en:
+        - "Eight stone blocks in a ring, like on any world: a &efurnace&r. It melts scrap, smelts regolith and makes charcoal."
+        - ""
+        - "For fuel, burn wood. You will find less than you hoped."
+    tasks:
+      - {type: item, item: minecraft:furnace}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 1}
+
+  - id: verre
+    dependencies: [four]
+    title: {fr: "Verre de régolithe", en: "Regolith glass"}
+    icon: galactic:regolith_glass
+    x: 6
+    y: 6
+    description:
+      fr:
+        - "Cuisez du &erégolithe&r au four : vous obtenez du &everre de régolithe&r. Il sert aux serres, aux filtres et à l'atmosphère de demain."
+        - ""
+        - "Seize blocs. Le Cœur de Genèse en demandera davantage plus tard."
+      en:
+        - "Smelt &eregolith&r in the furnace to get &eregolith glass&r. It goes into greenhouses, filters and tomorrow's atmosphere."
+        - ""
+        - "Sixteen blocks. The Genesis Core will ask for more later."
+    tasks:
+      - {type: item, item: galactic:regolith_glass, count: 16}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: silex
+    dependencies: [fer]
+    title: {fr: "Maille de silex", en: "Flint mesh"}
+    icon: exdeorum:flint_mesh
+    x: 12
+    y: 0
+    description:
+      fr:
+        - "La &emaille de silex&r est plus fine : meilleurs taux pour la ferraille et la glace, et surtout des morceaux de &ecuivre&r, de &efer&r, de &ezinc&r et d'&eétain&r. Un peu de redstone aussi."
+        - ""
+        - "Remplacez la maille du tamis, rien d'autre ne change."
+      en:
+        - "The &eflint mesh&r is finer: better rates for scrap and ice, and above all chunks of &ecopper&r, &eiron&r, &ezinc&r and &etin&r. A little redstone too."
+        - ""
+        - "Swap the sieve's mesh, nothing else changes."
+    tasks:
+      - {type: item, item: exdeorum:flint_mesh}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: minerais
+    dependencies: [silex]
+    title: {fr: "Les morceaux de minerai", en: "Ore chunks"}
+    icon: exdeorum:copper_ore_chunk
+    x: 14
+    y: 0
+    description:
+      fr:
+        - "Tamisez le régolithe avec la maille de silex : quatre &emorceaux de cuivre&r et quatre &emorceaux de fer&r."
+        - ""
+        - "Ne les fondez pas tout de suite. Le broyeur de l'ère suivante en tirera nettement plus."
+      en:
+        - "Sift regolith with the flint mesh: four &ecopper chunks&r and four &eiron chunks&r."
+        - ""
+        - "Do not smelt them yet. The crusher in the next era will get far more out of them."
+    tasks:
+      - {type: item, item: exdeorum:copper_ore_chunk, count: 4}
+      - {type: item, item: exdeorum:iron_ore_chunk, count: 4}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: filtre
+    dependencies: [arbre, ferraille]
+    title: {fr: "Filtre à charbon", en: "Carbon filter"}
+    icon: galactic:carbon_filter
+    x: 20
+    y: 0
+    description:
+      fr:
+        - "Un &efiltre à charbon&r : une ferraille en haut et en bas, trois &echarbons&r en ligne au milieu (charbon ou charbon de bois). Le charbon de bois sort de vos bûches cuites au four."
+        - ""
+        - "Le Cœur de Genèse en consommera huit pour son premier palier. Deux d'abord, pour apprendre."
+      en:
+        - "A &ecarbon filter&r: one scrap at the top and bottom, three &ecoal&r in a row in the middle (coal or charcoal). Charcoal comes from logs smelted in the furnace."
+        - ""
+        - "The Genesis Core will use eight for its first stage. Two first, to learn."
+    tasks:
+      - {type: item, item: galactic:carbon_filter, count: 2}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: blindage
+    dependencies: [plaque]
+    title: {fr: "Blindage", en: "Plating"}
+    icon: galactic:hull_plating
+    x: 4
+    y: 2
+    description:
+      fr:
+        - "Quatre &eplaques de coque&r en carré (2x2) donnent quatre &eblindages de la Méridienne&r. C'est une coque, pas un décor : il protégera le Cœur."
+        - ""
+        - "Huit blocs. Et si vous regrettez, le marteau les remet en ferraille."
+      en:
+        - "Four &ehull plates&r in a square (2x2) yield four &eMeridian plating&r blocks. It is hull, not decoration: it will protect the Core."
+        - ""
+        - "Eight blocks. If you regret it, the hammer turns them back into scrap."
+    tasks:
+      - {type: item, item: galactic:hull_plating, count: 8}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: signal
+    dependencies: [verre, blindage]
+    title: {fr: "Le signal du cratère", en: "The crater signal"}
+    icon: minecraft:beacon
+    shape: hexagon
+    size: 1.5
+    x: 22
+    y: 2
+    description:
+      fr:
+        - "Mes capteurs captent un signal régulier, très ancien, venu du fond du cratère d'impact. Ce n'est pas un appel de la flotte. Ce n'est pas humain non plus."
+        - ""
+        - "Vous avez réuni le verre et le blindage. J'ai de quoi vous remettre un &eCœur de Genèse&r : prenez-le."
+      en:
+        - "My sensors pick up a steady, very old signal from the bottom of the impact crater. It is not a call from the fleet. It is not human either."
+        - ""
+        - "You have gathered the glass and the plating. I can hand you a &eGenesis Core&r: take it."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: gscore:genesis_core, count: 1}
+
+  - id: coeur
+    dependencies: [signal]
+    title: {fr: "Le Cœur de Genèse", en: "The Genesis Core"}
+    subtitle: {fr: "Fin de l'ère 0", en: "End of era 0"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    x: 24
+    y: 0
+    description:
+      fr:
+        - "Posez le &eCœur de Genèse&r et regardez-le. Les inscriptions qui le couvrent sont antérieures à la colonie, antérieures à l'humanité : l'œuvre des &eArchitectes&r."
+        - ""
+        - "Il est éteint, mais il attend. Chaque palier changera la planète, et le premier exige une &eatmosphère&r. Rendez-vous à l'ère 1."
+      en:
+        - "Place the &eGenesis Core&r and look at it. The inscriptions covering it predate the colony, predate humanity: the work of the &eArchitects&r."
+        - ""
+        - "It is dormant, but it waits. Each stage will change the planet, and the first requires an &eatmosphere&r. See you in era 1."
+    tasks:
+      - {type: observation, to_observe: gscore:genesis_core}
+    rewards:
+      - {type: xp_levels, amount: 3}
