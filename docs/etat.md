@@ -31,7 +31,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 
 ## Pas encore vérifié
 
-- Client : premier lancement en cours (instance Prism « Galactic Science Genese (dev) »). Rendu des textures, des biomes, des boss, des interfaces : pas encore vu.
+- Client : l'instance Prism « Galactic Science Genese (dev) » (`packtool prism`) lance le jeu et charge les 119 mods sans plantage ; l'entrée dans le monde et le rendu (textures, biomes, boss, interfaces) n'ont pas encore été vus : la capture de fenêtre attend l'accord de Nicolas.
 - Joueur réel : progrès accordés en jeu, quêtes cochées, combats de boss joués, insertion par tuyaux.
 - Équilibrage réel (durée des ères, coûts en énergie), test multijoueur à plusieurs.
 
