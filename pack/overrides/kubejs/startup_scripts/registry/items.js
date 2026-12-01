@@ -41,4 +41,9 @@ StartupEvents.registry('item', event => {
 
   // Consortium Hélion : monnaie des contrats (chapitre helion/contrats)
   event.create('galactic:helion_credit').maxStackSize(64)
+
+  // Composants mécaniques (Create + IE), utilisés par les machines de manutention et la robotique
+  event.create('galactic:precision_bearing')
+  event.create('galactic:incomplete_servo_actuator').maxStackSize(1)
+  event.create('galactic:servo_actuator').rarity('uncommon')
 })
