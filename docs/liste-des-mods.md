@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 118 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 119 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -151,6 +151,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 118 
 | [Iceberg [Neo/Forge]](https://www.curseforge.com/minecraft/mc-mods/iceberg) | `Iceberg-1.21.1-neoforge-1.3.2.jar` | both | Bibliothèque requise par Bibliothèque client |
 | [Searchables](https://www.curseforge.com/minecraft/mc-mods/searchables) | `Searchables-neoforge-1.21.1-1.0.2.jar` | both | Bibliothèque requise par Bibliothèque de recherche |
 | [Common Storage Lib](https://modrinth.com/mod/common-storage-lib) | `common-storage-lib-neoforge-1.21.1-0.0.10.jar` | both | Bibliothèque requise par Ad Astra |
+| [FTB Filter System](https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system) | `ftb-filter-system-neoforge-21.1.5.jar` | both | Filtres d'objets des quêtes (tâches « n'importe quel objet du tag ») |
 
 ## stockage
 
