@@ -71,7 +71,7 @@ Sous Linux, rendez le script exécutable : `chmod +x start.sh`.
 
 ## 5. Le mod gscore : configuration
 
-Le mod maison (version 0.7.0) écrit cinq fichiers de configuration serveur dans le dossier du monde : `<monde>/serverconfig/`. Éditez-les serveur arrêté. Pour les mondes neufs, un fichier placé dans `defaultconfigs/` du serveur sert de modèle.
+Le mod maison (version 0.7.0) écrit cinq fichiers de configuration serveur dans `config/` (NeoForge 1.21.1 range les configurations serveur dans ce dossier, constaté sur les serveurs de test : `<monde>/serverconfig/` ne contient aucun fichier gscore). Éditez-les serveur arrêté.
 
 | Fichier | Contenu |
 |---|---|
@@ -177,7 +177,7 @@ Les exigences des cinq anneaux sont des datapacks : `kubejs/data/gscore/gscore/s
 | `[phase3]` `shadowHealth`, `shadowDamage`, `shadowRespawnSeconds` | `40.0`, `6.0`, `30` | les ombres |
 | `[rekindled]` `stopSolarStorms`, `cropGrowthMultiplier` | `true`, `2.0` | ce que la victoire change pour toujours |
 
-Le fichier `gscore-silence-server.toml` du pack (offrande `galactic:synthesis_core`) est placé dans `pack/overrides/config/`, donc dans `config/` du zip serveur. Les configurations de type serveur de NeoForge se lisent normalement dans `<monde>/serverconfig/`. Ce point n'a pas été vérifié en jeu : après le premier lancement, ouvrez `<monde>/serverconfig/gscore-silence-server.toml` et contrôlez la valeur de `offeringItem`. Si elle est `minecraft:nether_star`, l'autel n'acceptera pas le noyau de Synthèse annoncé par le livre de quêtes : mettez `galactic:synthesis_core`.
+Le fichier `gscore-silence-server.toml` du pack (offrande `galactic:synthesis_core`) est livré dans `config/`, là où NeoForge 1.21.1 lit les configurations serveur : après un démarrage, la valeur `offeringItem = "galactic:synthesis_core"` y est conservée (serveur de test).
 
 **Combat final et chunks.** Pendant le combat du Cœur du Silence, le mod charge en force les 25 chunks de l'arène. Le combat se termine donc même si plus aucun joueur n'est connecté.
 
@@ -227,7 +227,7 @@ Faites aussi une copie manuelle du dossier du monde avant chaque mise à jour du
 1. Arrêtez le serveur, faites une copie du dossier du monde.
 2. Décompressez le nouveau zip serveur par dessus le dossier, en remplaçant `mods/`. Supprimez d'abord l'ancien contenu de `mods/` pour ne pas garder d'anciens jars.
 3. `config/` et `kubejs/` sont remplacés par ceux du zip. Si vous avez modifié des fichiers à la main, reportez vos changements.
-4. Les fichiers de `<monde>/serverconfig/` ne sont pas touchés par le zip.
+4. Les fichiers de `config/` que vous avez modifiés sont écrasés par ceux du zip : gardez une copie de vos réglages.
 5. Relancez. Si la version de NeoForge change, adaptez `NEOFORGE_VERSION` dans le script : sans cela, il garde l'ancienne.
 
 Un monde déjà créé garde son terrain et son épave. Le générateur d'Ysora est enregistré dans le monde.
@@ -240,7 +240,7 @@ Un monde déjà créé garde son terrain et son épave. Le générateur d'Ysora 
 
 **server.properties.** `spawn-protection=0` is important: the starting wreck is at spawn, and non-operators could not build there otherwise. `view-distance=8` and `simulation-distance=6` keep the load down. `max-tick-time=-1` turns the watchdog off. `sync-chunk-writes=false` speeds up saves, with a small risk of losing recent progress after a crash.
 
-**gscore config.** Five files in `<world>/serverconfig/`: `gscore-server.toml` (world effects, pylons, wreck), `gscore-gate-server.toml` (Gates of the Architects), `gscore-boss-server.toml` (Crater Guardian), `gscore-engine-server.toml` (Stellar Engine) and `gscore-silence-server.toml` (Heart of the Silence). Edit them with the server stopped. The key tables are in section 5 above. The pack ships a `gscore-silence-server.toml` that sets the altar offering to `galactic:synthesis_core`; it sits in `config/`, and whether NeoForge reads it from there is unverified. After the first launch, check `offeringItem` in `<world>/serverconfig/gscore-silence-server.toml` and set it to `galactic:synthesis_core` if it still says `minecraft:nether_star`. The Gate Key is consumed when the Gate controller is crafted, not when a Gate opens, so `keyItem` stays empty. Stage requirements are datapacks in `kubejs/data/gscore/gscore/genesis_stage/`.
+**gscore config.** Five files in `config/` (NeoForge 1.21.1 keeps server configs there): `gscore-server.toml` (world effects, pylons, wreck), `gscore-gate-server.toml` (Gates of the Architects), `gscore-boss-server.toml` (Crater Guardian), `gscore-engine-server.toml` (Stellar Engine) and `gscore-silence-server.toml` (Heart of the Silence). Edit them with the server stopped. The key tables are in section 5 above. The pack ships a `gscore-silence-server.toml` that sets the altar offering to `galactic:synthesis_core`; it sits in `config/`, where NeoForge 1.21.1 reads it (value kept after a test server start). The Gate Key is consumed when the Gate controller is crafted, not when a Gate opens, so `keyItem` stays empty. Stage requirements are datapacks in `kubejs/data/gscore/gscore/genesis_stage/`.
 
 **Commands.** `/gscore stage get|set`, `/gscore gate attune|close`, `/gscore wreck place`, plus `/gscore guardian summon`, `/gscore engine build|ring set|status` and `/gscore silence build|summon|status|level|lanterns|attack|abort` (mostly test tools; `silence abort` and `silence build` unstick a broken fight). All at permission level 2.
 
