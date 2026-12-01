@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.engine;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.api.GenesisApi;
+import fr.galacticscience.gscore.silence.SilenceConfig;
 import fr.galacticscience.gscore.state.PlanetState;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,6 +26,17 @@ public final class StellarEngine {
 
     public static void setEffectiveRings(int rings) {
         effectiveRings = rings;
+    }
+
+    /** True once the Heart of the Silence has been beaten. Written on the server thread, read from anywhere. */
+    private static volatile boolean starRekindled;
+
+    public static boolean starRekindled() {
+        return starRekindled;
+    }
+
+    public static void setStarRekindled(boolean rekindled) {
+        starRekindled = rekindled;
     }
 
     private static boolean ring(int ring) {
@@ -60,9 +72,19 @@ public final class StellarEngine {
         return ring(3) && EngineConfig.STELLAR_DAWN.get() ? EngineConfig.DAY_LENGTH_MULTIPLIER.get() : 1.0;
     }
 
-    /** Ring 3: extra random ticks for crops, as a share of the vanilla rate, 0 when the effect is off. */
+    /**
+     * Ring 3: extra random ticks for crops, as a share of the vanilla rate, 0 when the effect is off. Once the star is
+     * rekindled the growth the ring gives is multiplied again (config {@code cropGrowthMultiplier}, 2.0: twice as fast).
+     */
     public static double cropBonus() {
-        return ring(3) && EngineConfig.DAWN_CROPS.get() ? EngineConfig.CROP_GROWTH_BONUS.get() : 0.0;
+        if (!ring(3) || !EngineConfig.DAWN_CROPS.get()) {
+            return 0.0;
+        }
+        double bonus = EngineConfig.CROP_GROWTH_BONUS.get();
+        if (starRekindled && SilenceConfig.SPEC.isLoaded()) {
+            bonus = (1.0 + bonus) * SilenceConfig.REKINDLED_CROP_MULTIPLIER.get() - 1.0;
+        }
+        return bonus;
     }
 
     /** Ring 4: FE the engine produces every tick, 0 when the effect is off. */
@@ -91,11 +113,13 @@ public final class StellarEngine {
         // until the engine ticks, an engine that is registered is taken at its word
         boolean works = EngineSite.existing(server) != null && stageReached(server);
         effectiveRings = works ? PlanetState.get(server).getEngineRings() : 0;
+        starRekindled = PlanetState.get(server).isStarRekindled();
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         effectiveRings = 0;
+        starRekindled = false;
     }
 
     private StellarEngine() {

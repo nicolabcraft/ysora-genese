@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.effect;
 
 import fr.galacticscience.gscore.GsConfig;
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.silence.SilenceConfig;
 import fr.galacticscience.gscore.state.PlanetState;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Random solar storms while the planet has no magnetosphere (below stage 4). The storm only
+ * Random solar storms while the planet has no magnetosphere (below stage 4), and never again once the star is rekindled. The storm only
  * exists as a state for now, other mods read it with {@code GenesisApi.isSolarStorm}.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
@@ -26,7 +27,8 @@ public final class SolarStorm {
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         PlanetState state = PlanetState.get(server);
-        boolean allowed = GsConfig.SOLAR_STORMS.get() && state.getStage() < MAGNETOSPHERE_STAGE;
+        boolean stopped = state.isStarRekindled() && SilenceConfig.REKINDLED_STOPS_STORMS.get();
+        boolean allowed = GsConfig.SOLAR_STORMS.get() && state.getStage() < MAGNETOSPHERE_STAGE && !stopped;
         RandomSource random = server.overworld().getRandom();
 
         if (state.isSolarStorm()) {

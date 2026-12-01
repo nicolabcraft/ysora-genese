@@ -8,6 +8,7 @@ import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModCreativeTabs;
 import fr.galacticscience.gscore.registry.ModEntities;
 import fr.galacticscience.gscore.registry.ModItems;
+import fr.galacticscience.gscore.silence.SilenceConfig;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,5 +28,6 @@ public final class GsCore {
         container.registerConfig(ModConfig.Type.SERVER, GateConfig.SPEC, "gscore-gate-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, GuardianConfig.SPEC, "gscore-boss-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, EngineConfig.SPEC, "gscore-engine-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SilenceConfig.SPEC, "gscore-silence-server.toml");
     }
 }

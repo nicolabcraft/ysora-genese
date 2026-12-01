@@ -11,6 +11,7 @@ import fr.galacticscience.gscore.gate.GateFrameBlock;
 import fr.galacticscience.gscore.gate.GatePortalBlock;
 import fr.galacticscience.gscore.silence.RiftPortalBlock;
 import fr.galacticscience.gscore.silence.SilenceAltarBlock;
+import fr.galacticscience.gscore.silence.StellarLanternBlock;
 import fr.galacticscience.gscore.terraform.TerraformingPylonBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
@@ -188,6 +189,24 @@ public final class ModBlocks {
                     .lightLevel(state -> 5)
                     .noLootTable()
                     .sound(SoundType.DEEPSLATE));
+
+    /** One of the four lanterns on the pillars of the arena. Unbreakable: the fight depends on them. */
+    public static final DeferredBlock<StellarLanternBlock> STELLAR_LANTERN = BLOCKS.registerBlock("stellar_lantern",
+            StellarLanternBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> state.getValue(StellarLanternBlock.LIT) ? 15 : 1)
+                    .noLootTable()
+                    .sound(SoundType.LANTERN));
+
+    /** The trophy of the victories after the end of the story: a decorative block. */
+    public static final DeferredBlock<Block> SILENCE_TROPHY = BLOCKS.registerSimpleBlock("silence_trophy",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .strength(2.0F, 6.0F)
+                    .lightLevel(state -> 9)
+                    .sound(SoundType.AMETHYST));
 
     private ModBlocks() {
     }

@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.6.0 (jalons 1 à 6). Il demande GeckoLib (même version que le pack, 4.9.3).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.7.0 (jalons 1 à 7). Il demande GeckoLib (même version que le pack, 4.9.3).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -16,6 +16,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Gardien du Cratère** (`gscore:crater_guardian`) : premier boss du pack, invoqué par la **Balise du Cratère** (`gscore:crater_beacon`) à partir du palier 3. Il lâche le **Cœur de Gardien** (`gscore:guardian_core`) que le palier 4 exige (voir plus bas).
 - **Moteur Stellaire** (`gscore:stellar_engine_core`) : infrastructure de fin de jeu au palier 6, cinq anneaux construits et activés l'un après l'autre, chacun avec un effet réel (voir plus bas).
 - **Le Silence** (`gscore:silence`) : dimension finale que le dernier anneau ouvre par la Faille, avec son arène construite en code (voir plus bas).
+- **Cœur du Silence** (`gscore:silence_heart`) : boss final d'équipe, invoqué à l'autel de l'arène du Silence avec une offrande. Le vaincre rallume l'étoile d'Ysora : c'est la vraie fin de l'histoire (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -195,11 +196,50 @@ La dimension `gscore:silence` est dans les données du mod : un type de dimensio
 - au centre, l'autel `gscore:silence_altar` sur un socle de glyphes ;
 - au sud, une arche de retour : deux montants, un linteau et la surface de la Faille (`gscore:rift_portal`), qui ramène à côté du noyau du Moteur, ou au point d'apparition de la planète s'il n'y a plus de Moteur. On arrive 5 blocs devant l'arche, face à l'autel.
 
+Quatre des huit piliers (un sur deux) portent au sommet une **Lanterne stellaire** (`gscore:stellar_lantern`), éteinte au départ : elles servent à la phase 1 du combat.
+
 Les blocs de la dimension sont incassables en survie (comme la bedrock) : l'arène est un combat de boss.
 
-**Pour le jalon suivant.** Le boss final sera invoqué depuis l'autel. `SilenceArena.altarPos(server)` donne sa position (`0, 65, 0` dans la dimension `SilenceArena.DIMENSION`), `SilenceArena.arrivalPos()` le point d'arrivée, `SilenceArena.ensureBuilt(level)` et `SilenceArena.build(level)` construisent l'arène. L'autel répond pour l'instant par un message.
+**Pour les développeurs.** `SilenceArena.altarPos(server)` donne la position de l'autel (`0, 65, 0` dans la dimension `SilenceArena.DIMENSION`), `SilenceArena.arrivalPos()` le point d'arrivée, `SilenceArena.ensureBuilt(level)` et `SilenceArena.build(level)` construisent (ou réparent) l'arène, lanternes comprises. Le boss final est invoqué depuis l'autel, voir la section suivante.
 
 **Progrès.** `gscore:endgame/stellar_ring_1` à `stellar_ring_5` suivent les anneaux activés (accordés aux joueurs connectés et à la connexion, retirés si le nombre d'anneaux baisse, comme les progrès de palier) et `gscore:endgame/silence` est accordé à l'entrée dans la dimension.
+
+## Le Cœur du Silence
+
+Le boss final du pack. Le vaincre rallume l'étoile d'Ysora, ce qui clôt l'histoire, et le combat se rejoue ensuite à volonté.
+
+### Pour les joueurs
+
+**L'invoquer.** Dans l'arène du Silence, clic droit sur l'autel avec l'**offrande** (par défaut une étoile du Nether, le pack met la Synthèse). Une offrande est consommée à chaque invocation (pas en créatif). Pendant 10 secondes : l'autel boit l'offrande, la lumière s'éteint (effet d'obscurité, sons de battement qui s'accélère, spirale d'ombre vers l'autel), puis le Cœur apparaît. Un seul combat à la fois : pendant un combat ou une mise en scène, l'autel répond qu'il est occupé.
+
+**Le Cœur.** Un cœur sombre de 4 blocs qui flotte au dessus de l'autel, avec trois anneaux qui tournent autour de lui. Il a 1500 points de vie (750 coeurs) au niveau 0, **+60 % par joueur de plus dans l'arène** (calculé à l'invocation, augmenté si d'autres joueurs arrivent), il ne quitte pas l'arène, ne disparaît pas, et ne craint ni les chutes, ni le feu, ni les perles d'Ender. Le jeu plafonne la jauge de vie d'une entité à 1024 : au dessus, la jauge reste à 1024 et les dégâts reçus sont réduits en proportion (la vie effective reste celle de la configuration, et `/gscore silence status` l'affiche). Une barre de boss indique la phase. Un seul coup ne peut pas faire sauter une phase.
+
+| Phase | Vie | Ce qui se passe |
+|---|---|---|
+| 1 : Éclipse | 100 à 70 % | Les 4 lanternes des piliers sont éteintes. **Le Cœur est invulnérable tant qu'au moins une est éteinte** (un message dans la barre d'action le rappelle à qui le frappe). Pour allumer une lanterne, un joueur reste **8 secondes** dans son cercle de 3 blocs au sol (la barre d'action donne le pourcentage ; plusieurs joueurs dans le même cercle n'accélèrent pas : il faut se répartir ; seul dans l'arène, il ne faut que **4 secondes**). Une lanterne allumée **tient 30 secondes** : le Cœur la réteint ensuite, sauf si les quatre sont allumées en même temps, auquel cas elles restent allumées et le Cœur est à nu jusqu'à la fin de la phase. Attaque : des **orbes d'ombre** lents à tête chercheuse, qu'un coup (ou une flèche) détruit sans dégâts. |
+| 2 : Gravité | 70 à 35 % | Les lanternes se consument. **Attraction** vers le centre (2,5 secondes d'avertissement, un anneau de particules qui se resserre, 3 secondes de traction, puis une explosion autour du Cœur). **Rayons** qui balaient l'arène : une ligne de particules rouges apparaît 1,5 seconde avant, puis les rayons tournent et blessent au contact (ils sont à hauteur de cheville : un saut passe au dessus). **Chute de fragments de vide** : des cercles rouges se posent au sol, l'impact tombe 1,8 seconde plus tard. Il garde les orbes. |
+| 3 : Implosion | sous 35 % | Le bord de l'arène **s'effondre anneau par anneau** (6 anneaux de 3 blocs, un toutes les 12 secondes, chacun clignote 3 secondes avant de tomber ; la plateforme finit au rayon 14, les piliers gardent leur colonne). **Deux ombres** apparaissent : des copies affaiblies d'un joueur (même peau, même nom, même armure et même arme), qui reviennent par deux 30 secondes après la mort des deux. Il attaque plus vite (délais réduits de 40 %). Tous les blocs de l'arène sont **remis en place à la fin du combat, à sa victoire comme à l'abandon**. |
+
+**Tomber dans le vide** (sous la plateforme) renvoie au point d'arrivée avec 10 points de dégâts, sans jamais tuer : il reste au moins un demi coeur.
+
+**Abandon.** Si aucun joueur vivant n'est dans l'arène pendant **60 secondes**, le Cœur disparaît, l'arène est réparée et **l'offrande est perdue**.
+
+**Victoire.**
+- Le Cœur lâche toujours 1 **Cœur d'étoile** (`gscore:star_heart`, objet épique) et de l'expérience.
+- Tous les joueurs de l'arène reçoivent le progrès `gscore:endgame/ending` (FTB Quests et KubeJS le lisent comme n'importe quel progrès).
+- La planète retient `starRekindled` : **l'étoile est rallumée pour toujours**. Les tempêtes solaires ne reviennent plus, même si le palier est baissé à la main (réglable), et **la croissance des cultures de l'anneau 3 du Moteur Stellaire est doublée** (réglable : la croissance en plus que donne l'anneau est multipliée par 2).
+- À la première victoire, **VESTA conclut l'histoire** devant tout le serveur : sept lignes, trois secondes d'écart (l'étoile rallumée, la flotte qui peut descendre, ce que deviennent les Échos). Les victoires suivantes n'envoient qu'une ligne.
+
+**Après la fin.** Une nouvelle offrande relance le combat, plus dur : le **niveau du Silence** monte de 1 à chaque victoire, et chaque niveau ajoute **25 % de vie et de dégâts** au combat suivant (réglable). À partir de la deuxième victoire, le Cœur lâche aussi un **Trophée du Silence** (`gscore:silence_trophy`), bloc décoratif. Le niveau est mémorisé avec la planète et se lit avec `/gscore silence level`.
+
+### Pour les développeurs
+
+- Entité `gscore:silence_heart` (GeckoLib : `geo/entity/silence_heart.geo.json`, `animations/entity/silence_heart.animation.json` avec idle, cast et death, texture 64x64 et couche lumineuse `silence_heart_glowing.png`). Le combat est conduit par `SilenceHeart.customServerAiStep` (phases, lanternes, attaques, effondrement, abandon) ; `SilenceFight` tient la mise en scène de l'autel (dans l'état de la planète, un redémarrage ne la perd pas), le chargement forcé des 25 chunks de l'arène pendant le combat (le combat se termine même sans joueur) et la vérification qu'un combat marqué en cours a toujours son Cœur ; `SilenceVictory` applique la victoire.
+- Autres entités : `gscore:shadow_orb` (orbe, détruit par un coup) et `gscore:silence_shadow` (ombre, copie un joueur).
+- Les lanternes sont des blocs `gscore:stellar_lantern` (propriété `lit`), posés sur les piliers par `SilenceArena.build` et remis à leur place à l'invocation si elles manquent. `SilenceArena.collapseBand(level, anneau)` retire un anneau, `SilenceArena.build(level)` répare tout.
+- L'état de la planète garde `starRekindled`, le niveau du Silence, les ticks de mise en scène restants et le drapeau « combat en cours ».
+- Le journal du serveur trace le combat : éveil, lanternes allumées et éteintes, passages de phase, attaques, anneaux effondrés avec leur nombre de blocs, réparation de l'arène, chute dans le vide, mort, abandon.
+- Butin : table `gscore:entities/silence_heart` (un Cœur d'étoile) ; le trophée est ajouté par le code après la première victoire.
 
 ## API pour les autres mods et KubeJS
 
@@ -232,7 +272,8 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/gscore/tags/block/regolith_ground.json` | sol qui soigne le Gardien en phase 3 |
 | `data/<ns>/gscore/stellar_ring/<n>.json` | exigence d'un anneau du Moteur Stellaire : `ring` (1 à 5), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de compte à rebours). Ceux du mod sont dans `data/gscore/gscore/stellar_ring/`, un pack les remplace en réutilisant le même chemin |
 | `data/gscore/dimension_type/silence.json`, `data/gscore/dimension/silence.json`, `data/gscore/worldgen/biome/silence.json` | la dimension du Silence |
-| `data/gscore/advancement/endgame/` | progrès des anneaux et de l'entrée dans le Silence |
+| `data/gscore/advancement/endgame/` | progrès des anneaux, de l'entrée dans le Silence et de la fin (`ending`, accordé à la victoire sur le Cœur du Silence) |
+| `data/gscore/loot_table/entities/silence_heart.json` | butin du Cœur du Silence (un Cœur d'étoile) |
 
 ## Configuration
 
@@ -291,6 +332,28 @@ Fichier serveur `serverconfig/gscore-engine-server.toml` (Moteur Stellaire). Cha
 | `[ring5]` `enabled` | `true` | ouvre la Faille |
 | `[ring5]` `teleportEntities` | `false` | laisse passer mobs et objets au sol, les joueurs passent toujours |
 
+Fichier serveur `serverconfig/gscore-silence-server.toml` (Cœur du Silence).
+
+| Section et clé | Défaut | Rôle |
+|---|---|---|
+| `[silence_heart]` `offeringItem` | `minecraft:nether_star` | id de l'objet que l'autel demande, un par invocation (le pack met `galactic:synthesis_core`). Un id inconnu laisse l'autel muet |
+| `[silence_heart]` `ritualSeconds` | `10` | durée de la mise en scène entre l'offrande et l'apparition |
+| `[silence_heart]` `abandonSeconds` | `60` | secondes sans joueur vivant dans l'arène avant que le Cœur disparaisse (offrande perdue) |
+| `[silence_heart]` `health` | `1500.0` | points de vie effectifs pour un joueur au niveau 0 (jauge plafonnée à 1024, dégâts réduits au dessus) |
+| `[silence_heart]` `extraPlayerHealth` | `0.6` | vie gagnée par joueur au delà du premier, en part de la vie de base |
+| `[silence_heart]` `levelBonus` | `0.25` | vie et dégâts gagnés par niveau du Silence (+25 %) |
+| `[phase1]` `relightSeconds` | `8` | secondes dans le cercle pour allumer une lanterne |
+| `[phase1]` `soloRelightSeconds` | `4` | la même durée quand un seul joueur est dans l'arène |
+| `[phase1]` `lanternHoldSeconds` | `30` | durée d'une lanterne allumée avant que le Cœur la réteigne (sauf si les quatre brûlent) |
+| `[damage]` `orbDamage`, `pullDamage`, `beamDamage`, `fragmentDamage` | `14`, `18`, `12`, `14` | dégâts de chaque attaque au niveau 0 |
+| `[phase3]` `collapseIntervalSeconds` | `12` | secondes entre deux effondrements de l'anneau de plateforme (4 à 120) |
+| `[phase3]` `collapseBands` | `6` | nombre d'anneaux de 3 blocs qui s'effondrent, 0 à 8 |
+| `[phase3]` `voidFallDamage` | `10.0` | dégâts d'une chute dans le vide (jamais mortels) |
+| `[phase3]` `shadowHealth`, `shadowDamage` | `40.0`, `6.0` | vie et dégâts d'une ombre au niveau 0 |
+| `[phase3]` `shadowRespawnSeconds` | `30` | délai avant deux nouvelles ombres quand les deux sont mortes, 0 pour une seule invocation |
+| `[rekindled]` `stopSolarStorms` | `true` | plus aucune tempête solaire une fois l'étoile rallumée |
+| `[rekindled]` `cropGrowthMultiplier` | `2.0` | facteur sur la croissance en plus de l'anneau 3 une fois l'étoile rallumée, 1.0 pour ne rien changer |
+
 Section `[wreck]` (dans `gscore-server.toml`) :
 
 | Clé | Défaut | Rôle |
@@ -325,6 +388,12 @@ Permission de niveau 2.
 - `/gscore engine ring set <0-5>` : fixe le nombre d'anneaux activés, comme s'ils avaient été livrés (les progrès suivent).
 - `/gscore engine status` : anneaux activés et en marche, et ce que chaque effet vaut en ce moment (rayon et rythme des pylônes, jour, cultures, énergie, Faille).
 - `/gscore silence build` : construit ou répare l'arène du Silence.
+- `/gscore silence summon [ritual]` : invoque le Cœur tout de suite, sans offrande ni mise en scène ; avec `ritual`, joue la mise en scène de 10 secondes comme si l'offrande avait été faite. Refusée si un combat est en cours.
+- `/gscore silence status` : combat en cours, niveau, étoile rallumée, et l'état du Cœur (vie, phase, lanternes, protection, anneaux effondrés, ombres).
+- `/gscore silence level [set <n>]` : lit le niveau du Silence (et ce qu'il ajoute au prochain combat), ou le fixe.
+- `/gscore silence lanterns <light|dark>` : allume toutes les lanternes, ou les éteint, comme si les joueurs l'avaient fait.
+- `/gscore silence attack <orbs|pull|beams|fragments>` : lance une attaque du Cœur tout de suite, même sans joueur dans l'arène. Pour tester.
+- `/gscore silence abort` : termine le combat sans victoire (ni butin, ni progrès) et répare l'arène.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
 
 ## Construire le mod
@@ -346,5 +415,7 @@ puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py 
 Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe. Celles des Portes (cadre, contrôleur, portail animé) le sont par `python tools/gen_gate_textures.py`.
 
 Les textures du Moteur Stellaire et du Silence (dont la Faille animée) le sont par `python tools/gen_engine_textures.py`.
+
+Le modèle, les animations et les textures du Cœur du Silence, de la lanterne, du trophée, du Cœur d'étoile et de l'orbe, leurs modèles et états de blocs, le butin et le progrès de fin sont générés par `python tools/gen_silence_heart.py` (Pillow requis), de façon déterministe.
 
 Le modèle, les animations et les textures du Gardien, de la Balise, des piliers et du Cœur de Gardien sont générés par `python tools/gen_guardian.py` (Pillow requis), de façon déterministe : aucun fichier n'est téléchargé.

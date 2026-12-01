@@ -37,6 +37,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SILENT_GLYPH = ITEMS.registerSimpleBlockItem(ModBlocks.SILENT_GLYPH);
     public static final DeferredItem<BlockItem> SILENCE_ALTAR = ITEMS.registerSimpleBlockItem(ModBlocks.SILENCE_ALTAR);
 
+    /** Dropped by the Heart of the Silence: the proof that the star of Ysora burns again. */
+    public static final DeferredItem<Item> STAR_HEART = ITEMS.registerSimpleItem("star_heart",
+            new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16));
+    public static final DeferredItem<BlockItem> SILENCE_TROPHY = ITEMS.registerSimpleBlockItem(ModBlocks.SILENCE_TROPHY,
+            new Item.Properties().rarity(Rarity.EPIC));
+    public static final DeferredItem<BlockItem> STELLAR_LANTERN = ITEMS.registerSimpleBlockItem(ModBlocks.STELLAR_LANTERN);
+    /** Only the look of the orbs the Heart throws. Not in any tab. */
+    public static final DeferredItem<Item> SHADOW_ORB = ITEMS.registerSimpleItem("shadow_orb", new Item.Properties());
+
     private ModItems() {
     }
 }

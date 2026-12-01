@@ -29,6 +29,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SILENT_STONE.get());
                         output.accept(ModItems.SILENT_GLYPH.get());
                         output.accept(ModItems.SILENCE_ALTAR.get());
+                        output.accept(ModItems.STELLAR_LANTERN.get());
+                        output.accept(ModItems.STAR_HEART.get());
+                        output.accept(ModItems.SILENCE_TROPHY.get());
                         output.accept(ModItems.REGOLITH.get());
                         output.accept(ModItems.REGOLITH_STONE.get());
                         output.accept(ModItems.COBBLED_REGOLITH_STONE.get());
