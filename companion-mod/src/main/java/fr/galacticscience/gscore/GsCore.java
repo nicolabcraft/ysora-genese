@@ -1,5 +1,6 @@
 package fr.galacticscience.gscore;
 
+import fr.galacticscience.gscore.gate.GateConfig;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModCreativeTabs;
@@ -19,5 +20,6 @@ public final class GsCore {
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, GsConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, GateConfig.SPEC, "gscore-gate-server.toml");
     }
 }

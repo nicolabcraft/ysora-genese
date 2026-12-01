@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.core.GenesisCoreBlockEntity;
+import fr.galacticscience.gscore.gate.GateControllerBlockEntity;
 import fr.galacticscience.gscore.terraform.TerraformingPylonBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,6 +20,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerraformingPylonBlockEntity>> TERRAFORMING_PYLON =
             BLOCK_ENTITIES.register("terraforming_pylon", () ->
                     BlockEntityType.Builder.of(TerraformingPylonBlockEntity::new, ModBlocks.TERRAFORMING_PYLON.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GateControllerBlockEntity>> GATE_CONTROLLER =
+            BLOCK_ENTITIES.register("gate_controller", () ->
+                    BlockEntityType.Builder.of(GateControllerBlockEntity::new, ModBlocks.GATE_CONTROLLER.get()).build(null));
 
     private ModBlockEntities() {
     }

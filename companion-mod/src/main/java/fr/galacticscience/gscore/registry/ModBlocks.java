@@ -2,12 +2,16 @@ package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.core.GenesisCoreBlock;
+import fr.galacticscience.gscore.gate.GateControllerBlock;
+import fr.galacticscience.gscore.gate.GateFrameBlock;
+import fr.galacticscience.gscore.gate.GatePortalBlock;
 import fr.galacticscience.gscore.terraform.TerraformingPylonBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -53,6 +57,36 @@ public final class ModBlocks {
                     .strength(4.0F, 20.0F)
                     .lightLevel(state -> 5)
                     .sound(SoundType.METAL));
+
+    public static final DeferredBlock<GateFrameBlock> GATE_FRAME = BLOCKS.registerBlock("gate_frame",
+            GateFrameBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .requiresCorrectToolForDrops()
+                    .strength(25.0F, 1200.0F)
+                    .lightLevel(state -> state.getValue(GateFrameBlock.LIT) ? 12 : 0)
+                    .sound(SoundType.DEEPSLATE_BRICKS));
+
+    public static final DeferredBlock<GateControllerBlock> GATE_CONTROLLER = BLOCKS.registerBlock("gate_controller",
+            GateControllerBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .requiresCorrectToolForDrops()
+                    .strength(25.0F, 1200.0F)
+                    .lightLevel(state -> state.getValue(GateControllerBlock.ACTIVE) ? 14 : 3)
+                    .sound(SoundType.DEEPSLATE_BRICKS));
+
+    public static final DeferredBlock<GatePortalBlock> GATE_PORTAL = BLOCKS.registerBlock("gate_portal",
+            GatePortalBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .noCollission()
+                    .noOcclusion()
+                    .noLootTable()
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 11)
+                    .pushReaction(PushReaction.BLOCK)
+                    .sound(SoundType.GLASS));
 
     private ModBlocks() {
     }

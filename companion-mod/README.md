@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.3.0 (jalons 1 à 3).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.4.0 (jalons 1 à 4).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -11,6 +11,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Pylônes de terraformation** (`gscore:terraforming_pylon`) : étendent la zone vivante autour de la base (voir plus bas).
 - **Règles du monde** par palier, chacune désactivable : pas de pluie avant le palier 2, évaporation de l'eau du seau avant le palier 2, pas d'animaux avant le palier 3, tempêtes solaires avant le palier 4.
 - **Progrès** `gscore:genesis/root` et `gscore:genesis/stage_1` à `stage_6` : accordés à tous les joueurs à chaque palier atteint, retirés si le palier redescend. FTB Quests et KubeJS les lisent comme n'importe quel progrès.
+- **Portes des Architectes** (`gscore:gate_controller`, `gscore:gate_frame`) : multibloc qui s'active au palier 5 et mène au Vide, à Sylve et au Manteau (voir plus bas).
 - **Épave de la Méridienne** : à la création d'un monde neuf, cratère, fuselage brisé, capsule cryogénique, poste de VESTA et barils de butin au point d'apparition, où tous les joueurs se réveillent (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
@@ -44,6 +45,43 @@ Un pylône ne fonctionne que si la planète est au palier 1 ou plus. À chaque o
 - La recette n'est pas fournie, elle est écrite dans le pack.
 
 Les biomes `gscore:terraformed_*` sont des biomes complets du mod (spawns d'animaux de ferme dans la prairie et la forêt, ciel bleu, herbe sèche dans la steppe) et sont ajoutés au tag `minecraft:is_overworld`. Les animaux restent soumis à la règle du palier 3 (`gscore:needs_biosphere`) et l'eau du seau reste soumise à celle du palier 2, quel que soit le biome.
+
+## Les Portes des Architectes
+
+Les strongholds sont retirés du monde : sans Porte, le Vide (End) est inaccessible. Sylve (Twilight Forest) et le Manteau (Nether) y sont aussi accessibles, pour le lore.
+
+**Le cadre.** Un contour vertical de 5 de large sur 6 de haut en `gscore:gate_frame`, coins compris, avec `gscore:gate_controller` au centre du bord inférieur. L'intérieur (3 x 4) reste vide. Le contrôleur reconnaît le cadre dans les deux orientations (axe X ou Z).
+
+```
+F F F F F
+F . . . F
+F . . . F
+F . . . F
+F . . . F
+F F C F F      F = gate_frame, C = gate_controller
+```
+
+**L'ouverture.** Clic droit sur le contrôleur avec un objet d'accord. L'objet est consommé et fixe la destination :
+
+| Destination | Objet d'accord par défaut | Tag d'objets (données du mod, un pack les remplace) |
+|---|---|---|
+| le Vide (`minecraft:the_end`) | `minecraft:ender_eye` | `gscore:gate_attunement/the_end` |
+| Sylve (`twilightforest:twilight_forest`) | `minecraft:diamond` | `gscore:gate_attunement/twilight_forest` |
+| le Manteau (`minecraft:the_nether`) | `minecraft:obsidian` | `gscore:gate_attunement/the_nether` |
+
+Conditions, dans cet ordre, chacune avec son message traduit : la destination existe dans ce monde (Sylve n'existe que si Twilight Forest est installé), palier de la planète assez haut (5 par défaut, 3 pour le Manteau), cadre complet, intérieur vide, énergie du contrôleur (FE par câble ou tuyau, comme le Cœur), et la clé si le pack en configure une (prise dans l'inventaire du joueur). Un joueur en créatif n'use ni objet d'accord ni clé.
+
+Main vide : l'état de la Porte. Accroupi, main vide, sur une Porte ouverte : la refermer.
+
+**Porte ouverte.** L'intérieur se remplit de `gscore:gate_portal` (sans collision, particules, son) et le cadre s'allume. Un joueur qui y reste une seconde, ou une entité si `teleportEntities`, est emmené vers la destination par la mécanique de portail de Minecraft. La Porte se referme au bout de `openSeconds`, ou si le cadre est brisé.
+
+**Arrivée.**
+- Le Vide : plateforme d'obsidienne vanilla (obsidienne en 100, 48, 0, arrivée en 100, 49, 0), comme un portail de l'End, pour que le combat du dragon fonctionne.
+- Les autres : coordonnées de la Porte mises à l'échelle (1 pour 8 pour le Manteau), puis premier sol sûr trouvé dans 16 blocs. Seuls les chunks de l'arrivée et de la Porte de retour sont chargés.
+
+**Retour.** À l'arrivée, si aucune Porte de retour n'existe à moins de `returnGateSearchRadius` blocs, le mod en construit une : plateforme si besoin, volume dégagé, cadre complet, contrôleur déjà accordé sur la dimension d'origine et ouvert pour toujours. Elle est à 3 blocs devant le point d'arrivée. Dans le Vide, elle prolonge la plateforme d'obsidienne. Entrer dans une Porte de retour ramène à la Porte d'origine de ce joueur (mémorisée par joueur), sinon à la Porte qui a fait construire celle-ci, sinon au spawn.
+
+Les blocs du cadre, le contrôleur et le portail sont à l'épreuve du dragon et du wither (tags `minecraft:dragon_immune`, `minecraft:wither_immune`). Aucune recette n'est fournie : le pack les écrit.
 
 ## L'épave de la Méridienne
 
@@ -91,6 +129,7 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/<ns>/gscore/genesis_stage/<nom>.json` | exigence d'un palier : `stage` (1 à 6), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de séquence). Les paliers du mod sont dans `data/gscore/gscore/genesis_stage/` et un pack les remplace en réutilisant le même chemin |
 | `data/gscore/tags/block/terraformable.json` | blocs de surface que les pylônes convertissent |
 | `data/gscore/tags/entity_type/needs_biosphere.json` | animaux absents avant le palier 3 |
+| `data/gscore/tags/item/gate_attunement/<destination>.json` | objets d'accord d'une Porte : `the_end`, `twilight_forest`, `the_nether` |
 | `data/gscore/loot_table/chests/meridian_*.json` | tables de butin de l'épave, et `chests/parts/*.json` pour les objets du pack (conditionnées par `neoforge:item_exists`) |
 | `data/gscore/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
 | `data/gscore/advancement/genesis/` | progrès des paliers |
@@ -120,6 +159,18 @@ Section `[pylon]` :
 | `maxRadiusPerStage` | `[16, 24, 32, 48, 64, 96]` | rayon maximum aux paliers 1 à 6 |
 | `forestPromotionChance` | `0.25` | chance qu'une colonne de prairie revisitée passe en forêt (palier 3 et plus) |
 
+Fichier serveur `serverconfig/gscore-gate-server.toml` (Portes des Architectes), section `[gate]` :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `minStage` | `5` | palier pour ouvrir une Porte vers le Vide ou Sylve, 1 à 6 |
+| `netherMinStage` | `3` | palier pour ouvrir une Porte vers le Manteau |
+| `energyPerActivation` | `1000000` | FE que le contrôleur doit contenir et qui sont consommés, 0 pour gratuit |
+| `keyItem` | `""` | id d'objet de la clé consommée dans l'inventaire du joueur (le pack met `galactic:gate_key`), vide pour aucune. Un id qui ne correspond à aucun objet garde les Portes fermées |
+| `openSeconds` | `60` | durée d'ouverture, 0 pour rester ouverte jusqu'à fermeture à la main ou cadre brisé. Les Portes de retour ne se ferment jamais |
+| `teleportEntities` | `false` | laisse passer mobs et objets au sol, les joueurs passent toujours |
+| `returnGateSearchRadius` | `64` | une arrivée ne construit de Porte de retour que s'il n'y en a pas déjà une dans ce rayon (horizontal) |
+
 Section `[wreck]` (dans `gscore-server.toml`) :
 
 | Clé | Défaut | Rôle |
@@ -131,6 +182,8 @@ Section `[wreck]` (dans `gscore-server.toml`) :
 Permission de niveau 2.
 
 - `/gscore stage get` : affiche le palier.
+- `/gscore gate attune <x y z> <the_end|twilight_forest|the_nether>` : ouvre la Porte comme un objet d'accord, sans l'objet ni la clé (palier, cadre, intérieur et énergie sont vérifiés).
+- `/gscore gate close <x y z>` : referme la Porte.
 - `/gscore stage set <0-6>` : fixe le palier. Vers le bas, les progrès au dessus du palier sont retirés à tous les joueurs, et à la connexion de ceux qui étaient absents.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
 
@@ -150,4 +203,4 @@ gradlew build -PbuildDirOverride=G:/dev-tmp/galactic/mod-build
 
 puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py server` y prend les jars `gscore-*.jar` pour les mettre dans le serveur de test.
 
-Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe.
+Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe. Celles des Portes (cadre, contrôleur, portail animé) le sont par `python tools/gen_gate_textures.py`.

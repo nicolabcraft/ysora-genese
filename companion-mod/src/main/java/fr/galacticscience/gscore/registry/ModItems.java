@@ -16,6 +16,9 @@ public final class ModItems {
             properties -> new GenesisCoreItem(ModBlocks.GENESIS_CORE.get(), properties));
     public static final DeferredItem<BlockItem> TERRAFORMING_PYLON = ITEMS.registerSimpleBlockItem(ModBlocks.TERRAFORMING_PYLON);
 
+    public static final DeferredItem<BlockItem> GATE_FRAME = ITEMS.registerSimpleBlockItem(ModBlocks.GATE_FRAME);
+    public static final DeferredItem<BlockItem> GATE_CONTROLLER = ITEMS.registerSimpleBlockItem(ModBlocks.GATE_CONTROLLER);
+
     private ModItems() {
     }
 }
