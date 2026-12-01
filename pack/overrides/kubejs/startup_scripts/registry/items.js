@@ -25,4 +25,9 @@ StartupEvents.registry('item', event => {
   // Ère 3 : Biosphère (Mekanism, Industrial Foregoing, Ars Nouveau)
   event.create('galactic:organic_circuit').rarity('uncommon')   // pivot vivant : électronique et Résonance
   event.create('galactic:biosphere_seed').rarity('rare')        // graine de biosphère, exigée par le Cœur
+
+  // Ère 4 : Magnétosphère (AE2, NuclearCraft, Malum, Iron's Spells, Ad Astra)
+  event.create('galactic:ionic_processor').rarity('rare')     // électronique fine, pivot technologique
+  event.create('galactic:resonance_alloy').rarity('rare')     // pivot de la Résonance
+  event.create('galactic:magnetic_coil')                      // bobine du générateur de magnétosphère
 })
