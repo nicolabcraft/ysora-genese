@@ -1,0 +1,588 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "source"
+	group: "4F5ADAE20CBBE581"
+	icon: {
+		id: "ars_nouveau:source_gem"
+	}
+	id: "2999186A52BEA360"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["57613D61196A4479"]
+			icon: {
+				id: "ars_nouveau:source_gem"
+			}
+			id: "51BCFEECA4FE66CA"
+			rewards: [{
+				count: 4
+				id: "10B45B2DE5AE4DD8"
+				item: { count: 1, id: "ars_nouveau:source_gem" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "3E6B30C5EC85D6A7"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51BCFEECA4FE66CA"]
+			icon: {
+				id: "ars_nouveau:novice_spell_book"
+			}
+			id: "0CE30E1049086101"
+			rewards: [{
+				id: "7CAC1E19FE07351E"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "0B3E29EB92D6ED76"
+				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0CE30E1049086101"]
+			icon: {
+				id: "ars_nouveau:scribes_table"
+			}
+			id: "6D510474D61066C8"
+			rewards: [{
+				id: "40033B2EFDFE708C"
+				type: "xp_levels"
+				xp_levels: 2
+			}]
+			tasks: [{
+				id: "4B9A8A563FF2E5FD"
+				item: { count: 1, id: "ars_nouveau:scribes_table" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D510474D61066C8"]
+			icon: {
+				id: "ars_nouveau:blank_glyph"
+			}
+			id: "3525C6204B2780AB"
+			rewards: [{
+				id: "2B53B3E859CA6C30"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "6205D980E6DD12A4"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3525C6204B2780AB"]
+			icon: {
+				id: "ars_nouveau:source_jar"
+			}
+			id: "253C6C86FD76F4AE"
+			rewards: [{
+				id: "32D1D71C79E5BB72"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "143097DAF4CEE73F"
+				type: "checkmark"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51BCFEECA4FE66CA"]
+			icon: {
+				id: "ars_nouveau:volcanic_sourcelink"
+			}
+			id: "5C4E6A2503C1C91C"
+			rewards: [{
+				id: "680E5F3453EE3C3B"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "43E3F28C7C537FE4"
+				item: { count: 1, id: "ars_nouveau:volcanic_sourcelink" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["51BCFEECA4FE66CA"]
+			icon: {
+				id: "ars_nouveau:agronomic_sourcelink"
+			}
+			id: "72B0659BA3CF218E"
+			rewards: [{
+				id: "35CE233B746651B5"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "446BF7FB757DEA84"
+				item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: [
+				"5C4E6A2503C1C91C"
+				"72B0659BA3CF218E"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "ars_nouveau:source_jar"
+			}
+			id: "7316B7AC42EFC504"
+			rewards: [{
+				count: 8
+				id: "5DB913940414B989"
+				item: { count: 1, id: "ars_nouveau:source_gem" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 3L
+				id: "207B8A77A3CA992A"
+				item: { count: 1, id: "ars_nouveau:source_jar" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7316B7AC42EFC504"]
+			icon: {
+				id: "ars_nouveau:relay"
+			}
+			id: "69C48741835BE04B"
+			rewards: [{
+				id: "65F9DF15CDDD91D3"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "22418CA75D8748A0"
+					item: { count: 1, id: "ars_nouveau:relay" }
+					type: "item"
+				}
+				{
+					id: "4F03E5C9997161BE"
+					item: { count: 1, id: "ars_nouveau:dominion_wand" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"69C48741835BE04B"
+				"04D6DDFA0A1C532E"
+			]
+			icon: {
+				id: "ars_nouveau:source_gem_block"
+			}
+			id: "5DA54DDBCF267732"
+			rewards: [
+				{
+					count: 4
+					id: "56AE2A52901E83A8"
+					item: { count: 1, id: "ars_nouveau:source_gem_block" }
+					type: "item"
+				}
+				{
+					id: "23F19565EBE0634A"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				count: 128L
+				id: "03EB3EDE61922457"
+				item: { count: 1, id: "ars_nouveau:source_gem" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["72B0659BA3CF218E"]
+			icon: {
+				id: "ars_nouveau:magebloom_fiber"
+			}
+			id: "3179DA02B7AD60D4"
+			rewards: [
+				{
+					count: 16
+					id: "1D868D79971CC98A"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					type: "item"
+				}
+				{
+					id: "0751C38A60D6C718"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [{
+				count: 96L
+				id: "103BCA8DEFE58F04"
+				item: { count: 1, id: "ars_nouveau:magebloom_fiber" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["69C48741835BE04B"]
+			icon: {
+				id: "ars_nouveau:ritual_brazier"
+			}
+			id: "0C9BA0147823FE8E"
+			rewards: [{
+				id: "7A82CA5AB0352028"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "230E3A96B24F4B63"
+				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0C9BA0147823FE8E"]
+			icon: {
+				id: "ars_nouveau:ritual_harvest"
+			}
+			id: "44CFA0B19F9FFFEC"
+			rewards: [{
+				id: "7DDCB2D0035926C1"
+				type: "xp"
+				xp: 45
+			}]
+			tasks: [{
+				id: "60122248FD4BB082"
+				item: { count: 1, id: "ars_nouveau:ritual_harvest" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0C9BA0147823FE8E"]
+			icon: {
+				id: "ars_nouveau:ritual_overgrowth"
+			}
+			id: "07D1C86055D428DB"
+			rewards: [{
+				id: "7D30385A72799033"
+				type: "xp"
+				xp: 55
+			}]
+			tasks: [
+				{
+					id: "56428640265AC4F3"
+					item: { count: 1, id: "ars_nouveau:ritual_overgrowth" }
+					type: "item"
+				}
+				{
+					id: "13B86D2700B88899"
+					item: { count: 1, id: "ars_nouveau:ritual_fertility" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0C9BA0147823FE8E"]
+			icon: {
+				id: "ars_nouveau:ritual_binding"
+			}
+			id: "5EBB80080069065A"
+			rewards: [{
+				id: "2EBDA63F643721D2"
+				type: "xp_levels"
+				xp_levels: 3
+			}]
+			tasks: [{
+				advancement: "ars_nouveau:familiar"
+				criterion: ""
+				id: "26C91B5B9CF6ED17"
+				type: "advancement"
+			}]
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5EBB80080069065A"]
+			icon: {
+				id: "ars_creo:starbuncle_wheel"
+			}
+			id: "269DFAF870B0E31D"
+			rewards: [{
+				id: "6380706DBB407A2B"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "39673A184C549949"
+				item: { count: 1, id: "ars_creo:starbuncle_wheel" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"269DFAF870B0E31D"
+				"5C7535E1B251F2C8"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "create:shaft"
+			}
+			id: "3AECDE6FC195FE43"
+			rewards: [{
+				count: 8
+				id: "7091D70639546C05"
+				item: { count: 1, id: "create:cogwheel" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3B341E08B3D93C15"
+				type: "checkmark"
+			}]
+			x: 12.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["253C6C86FD76F4AE"]
+			icon: {
+				id: "ars_nouveau:apprentice_spell_book"
+			}
+			id: "0C86B5CA38F75D67"
+			rewards: [{
+				id: "3EB1F1F29F968916"
+				type: "xp_levels"
+				xp_levels: 3
+			}]
+			tasks: [{
+				id: "277966FBAA2D2D94"
+				item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0C86B5CA38F75D67"]
+			icon: {
+				id: "ars_elemental:lesser_fire_focus"
+			}
+			id: "3954CDE9D1BB2CF1"
+			rewards: [{
+				id: "197E41C7B539B5B4"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "27E1E21E947F194F"
+				item: { count: 1, id: "ars_elemental:lesser_fire_focus" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0C86B5CA38F75D67"]
+			icon: {
+				id: "ars_elemental:lesser_water_focus"
+			}
+			id: "3C8E4DF72FF8D9F0"
+			rewards: [{
+				id: "7D14C07E5F53387F"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "5EDBFB38A8CE1C82"
+				item: { count: 1, id: "ars_elemental:lesser_water_focus" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0C86B5CA38F75D67"]
+			icon: {
+				id: "ars_elemental:lesser_air_focus"
+			}
+			id: "693BE7D1D5822DA5"
+			rewards: [{
+				id: "3871BD376745A27F"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "20096B04044D4079"
+				item: { count: 1, id: "ars_elemental:lesser_air_focus" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0C86B5CA38F75D67"]
+			icon: {
+				id: "ars_elemental:lesser_earth_focus"
+			}
+			id: "17D77A6A50BD4893"
+			rewards: [{
+				id: "16319B37C97D2E9A"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "379BE4464B8E96B0"
+				item: { count: 1, id: "ars_elemental:lesser_earth_focus" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"3954CDE9D1BB2CF1"
+				"3C8E4DF72FF8D9F0"
+				"693BE7D1D5822DA5"
+				"17D77A6A50BD4893"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "ars_elemental:mark_of_mastery"
+			}
+			id: "6182C7D2316C1660"
+			rewards: [{
+				id: "6F249BFB0FA06FA2"
+				type: "xp_levels"
+				xp_levels: 4
+			}]
+			tasks: [{
+				id: "4FB61E749B5A1893"
+				item: { count: 1, id: "ars_elemental:mark_of_mastery" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["69C48741835BE04B"]
+			icon: {
+				id: "ars_nouveau:repository"
+			}
+			id: "37C8B9A98CC20230"
+			rewards: [{
+				id: "0741F59BAC731C75"
+				type: "xp"
+				xp: 55
+			}]
+			tasks: [
+				{
+					count: 4L
+					id: "01D8348BEF07E681"
+					item: { count: 1, id: "ars_nouveau:repository" }
+					type: "item"
+				}
+				{
+					id: "15625510D4467E6D"
+					item: { count: 1, id: "ars_nouveau:repository_controller" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"0C86B5CA38F75D67"
+				"5DA54DDBCF267732"
+			]
+			icon: {
+				id: "ars_nouveau:archmage_spell_book"
+			}
+			id: "09F86DE9671C14C1"
+			rewards: [
+				{
+					id: "29EB06C6C5288872"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 2
+					id: "08C428B5F8BD3E1E"
+					item: { count: 1, id: "ars_nouveau:source_gem_block" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "6DA0E0B76E27F224"
+				item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"09F86DE9671C14C1"
+				"44CFA0B19F9FFFEC"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "ars_nouveau:music_disc_aria_biblio"
+			}
+			id: "3C6C95E9C8783FC8"
+			rewards: [{
+				id: "41AD124C015A2E11"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "3B522EB88ACA21C6"
+				type: "checkmark"
+			}]
+			x: 16.0d
+			y: -2.0d
+		}
+	]
+}

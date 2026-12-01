@@ -1,0 +1,840 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "contrats"
+	group: "06D2F08540EA310A"
+	icon: {
+		id: "galactic:helion_credit"
+	}
+	id: "0B163CCC36B7E561"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6163335000B122C5"]
+			icon: {
+				id: "galactic:helion_credit"
+			}
+			id: "1DE217D60B2FE393"
+			rewards: [{
+				count: 5
+				id: "784BEFC75786803E"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "4E52C7DA9E5AC4DD"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["1DE217D60B2FE393"]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "3F902DAD111984E9"
+			rewards: [{
+				count: 3
+				id: "446909DECEE8BD1D"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3D339D5017C0BAA0"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["3F902DAD111984E9"]
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			id: "65148477D66BFEB3"
+			rewards: [
+				{
+					count: 6
+					id: "415C96931FDF0F48"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "6E1E4BC89D5F95E1"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 128L
+				id: "2FEA3C1787C0586A"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/iron)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["3F902DAD111984E9"]
+			icon: {
+				id: "minecraft:copper_ingot"
+			}
+			id: "7D296F5B1DC6575C"
+			rewards: [
+				{
+					count: 6
+					id: "4D44CF135C885CD1"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "467A4F175937640F"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 128L
+				id: "09454E03837F5D2A"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/copper)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 4.0d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["3F902DAD111984E9"]
+			icon: {
+				id: "galactic:survival_ration"
+			}
+			id: "0BABDAEB71BFD771"
+			rewards: [
+				{
+					count: 5
+					id: "29FE7D2CE169D329"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "28EA0F5D0FABBC20"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 32L
+				id: "783BA0CF7CCC72DC"
+				item: { count: 1, id: "galactic:survival_ration" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["3F902DAD111984E9"]
+			icon: {
+				id: "galactic:regolith_glass"
+			}
+			id: "69BA7B716EF2806C"
+			rewards: [
+				{
+					count: 6
+					id: "13A2DEBE45DF3971"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "6D2E75CAF7A54C58"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 128L
+				id: "21757722AB561006"
+				item: { count: 1, id: "galactic:regolith_glass" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["3F902DAD111984E9"]
+			icon: {
+				id: "minecraft:copper_ingot"
+			}
+			id: "68EF390F4657DAC3"
+			rewards: [
+				{
+					count: 10
+					id: "163CE487DB9C089E"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "3D3513FAFAE2AE8B"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "29ED5FB40682B6F6"
+				stage: "helion_bronze"
+				type: "gamestage"
+			}]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["68EF390F4657DAC3"]
+			icon: {
+				id: "immersiveengineering:ingot_steel"
+			}
+			id: "01563E53C7718990"
+			rewards: [
+				{
+					count: 12
+					id: "4DD7DF4C5004FB4A"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "41C46613F51F5FC5"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 64L
+				id: "471092E2E8B43A2C"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/steel)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["68EF390F4657DAC3"]
+			icon: {
+				id: "create:brass_ingot"
+			}
+			id: "377ED081A2D444D7"
+			rewards: [
+				{
+					count: 12
+					id: "2FCA7CB9C26BBF8F"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "1DEB2025370CF6B2"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 64L
+				id: "1CE804411ACCB9BC"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/brass)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"01563E53C7718990"
+				"377ED081A2D444D7"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:gold_ingot"
+			}
+			id: "2E19416EB3C10E59"
+			rewards: [{
+				count: 3
+				id: "75AD7EB8A578A3CD"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "61D8F6523529C2B6"
+				type: "checkmark"
+			}]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["68EF390F4657DAC3"]
+			icon: {
+				id: "pneumaticcraft:plastic"
+			}
+			id: "0E50C8BB06DB4243"
+			rewards: [
+				{
+					count: 12
+					id: "416A6DAFED738933"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "6A03DEE7742903A4"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 64L
+				id: "1795B604DFAAEE5F"
+				item: { count: 1, id: "pneumaticcraft:plastic" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["68EF390F4657DAC3"]
+			icon: {
+				id: "mekanism:basic_control_circuit"
+			}
+			id: "5C85AACEB7EEC9A4"
+			rewards: [
+				{
+					count: 12
+					id: "4120EA0A8B322950"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "4A03489BC804DFF9"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 32L
+				id: "03E5CCA5118674F8"
+				item: { count: 1, id: "mekanism:basic_control_circuit" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"2E19416EB3C10E59"
+				"0E50C8BB06DB4243"
+			]
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			id: "0F34628322B1D866"
+			rewards: [
+				{
+					count: 20
+					id: "40B741EAC9307C45"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "39D15736E4055988"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "509665B134CD4E83"
+				stage: "helion_silver"
+				type: "gamestage"
+			}]
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0F34628322B1D866"]
+			icon: {
+				id: "galactic:valve_circuit"
+			}
+			id: "676C31EA99EE02C9"
+			rewards: [
+				{
+					count: 24
+					id: "7D0AC02C8D16E74F"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "6084219CF4FD20D8"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 16L
+				id: "7D975598BD752484"
+				item: { count: 1, id: "galactic:valve_circuit" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0F34628322B1D866"]
+			icon: {
+				id: "galactic:pressure_cell"
+			}
+			id: "2A20C24360C9A68B"
+			rewards: [
+				{
+					count: 24
+					id: "7715F5B101CDD8EC"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "444DB2CD0E1E0C0F"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 16L
+				id: "3687300C249261AE"
+				item: { count: 1, id: "galactic:pressure_cell" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0F34628322B1D866"]
+			icon: {
+				id: "galactic:organic_circuit"
+			}
+			id: "7BF12F8B0EDA63CA"
+			rewards: [
+				{
+					count: 28
+					id: "2D17983ABDAA4AE6"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "7C9FD1F5BCACEF9D"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 8L
+				id: "586C3F28C56C7CA1"
+				item: { count: 1, id: "galactic:organic_circuit" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0F34628322B1D866"]
+			icon: {
+				id: "mekanism:advanced_control_circuit"
+			}
+			id: "37B73499D6E6BBD4"
+			rewards: [
+				{
+					count: 30
+					id: "22A2F74EBEB39475"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "288CF4D22672D629"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 32L
+				id: "1B1AD93CCD89FD7B"
+				item: { count: 1, id: "mekanism:advanced_control_circuit" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"676C31EA99EE02C9"
+				"2A20C24360C9A68B"
+				"7BF12F8B0EDA63CA"
+			]
+			icon: {
+				id: "minecraft:gold_ingot"
+			}
+			id: "522F746D6F14F88C"
+			rewards: [
+				{
+					count: 30
+					id: "5BD4549ECDC4F495"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "2E075E526F4FB850"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "54A4B178385771C5"
+				stage: "helion_gold"
+				type: "gamestage"
+			}]
+			x: 14.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"522F746D6F14F88C"
+				"756D288D6BECE8ED"
+			]
+			icon: {
+				id: "galactic:ionic_processor"
+			}
+			id: "5D0B58EFAC4DD3F6"
+			rewards: [
+				{
+					count: 48
+					id: "3A905DAA5F616217"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "7237AB8A95562632"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 16L
+				id: "47584F18775B0756"
+				item: { count: 1, id: "galactic:ionic_processor" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"522F746D6F14F88C"
+				"30F61419E7FADA31"
+			]
+			icon: {
+				id: "galactic:resonance_alloy"
+			}
+			id: "57E94F1D6CF8EDBF"
+			rewards: [
+				{
+					count: 50
+					id: "4D0D95C4B2F8530B"
+					item: { count: 1, id: "galactic:helion_credit" }
+					type: "item"
+				}
+				{
+					command: "scoreboard players add {p} helion_rep 1"
+					id: "7F50CEA12FE48227"
+					permission_level: 4
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				consume_items: true
+				count: 8L
+				id: "4B0F76609CFFAE19"
+				item: { count: 1, id: "galactic:resonance_alloy" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["3F902DAD111984E9"]
+			icon: {
+				id: "minecraft:chest"
+			}
+			id: "61E9A9B758EDE9BE"
+			rewards: [{
+				count: 2
+				id: "6624C22A375E452C"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "22276329AC8BB452"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 13.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["61E9A9B758EDE9BE"]
+			icon: {
+				id: "minecraft:cooked_beef"
+			}
+			id: "3C5F93C8E76D9875"
+			rewards: [{
+				count: 16
+				id: "38A310FA1F3129B5"
+				item: { count: 1, id: "minecraft:cooked_beef" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 4L
+				id: "456BACAEB64A8260"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["61E9A9B758EDE9BE"]
+			icon: {
+				id: "minecraft:experience_bottle"
+			}
+			id: "1FCFFF345B2B4254"
+			rewards: [{
+				count: 16
+				id: "464FA863BFC641B3"
+				item: { count: 1, id: "minecraft:experience_bottle" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 8L
+				id: "737EEAEFBBD1D3F3"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 17.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["61E9A9B758EDE9BE"]
+			icon: {
+				id: "minecraft:golden_apple"
+			}
+			id: "1EDA6688A401970D"
+			rewards: [{
+				count: 4
+				id: "0FF11B7A627494AA"
+				item: { count: 1, id: "minecraft:golden_apple" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 16L
+				id: "10DAF4A93104D0FB"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 13.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"68EF390F4657DAC3"
+				"61E9A9B758EDE9BE"
+			]
+			icon: {
+				id: "sophisticatedstorage:iron_chest"
+			}
+			id: "069A86C725321E4D"
+			rewards: [{
+				id: "7494A2879246CD6C"
+				item: { count: 1, id: "sophisticatedstorage:iron_chest" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 12L
+				id: "266A50B37D963039"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 15.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"68EF390F4657DAC3"
+				"61E9A9B758EDE9BE"
+			]
+			icon: {
+				id: "sophisticatedbackpacks:backpack"
+			}
+			id: "0C265F652E1121C2"
+			rewards: [{
+				id: "55D544A700E2D788"
+				item: { count: 1, id: "sophisticatedbackpacks:backpack" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 24L
+				id: "0DB09EA488716A66"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 17.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"0F34628322B1D866"
+				"61E9A9B758EDE9BE"
+			]
+			icon: {
+				id: "minecraft:totem_of_undying"
+			}
+			id: "1245076BFEEB5E70"
+			rewards: [{
+				id: "3EBCF3E81DE37FC1"
+				item: { count: 1, id: "minecraft:totem_of_undying" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 60L
+				id: "3C2CA255AB53F5FC"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 15.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"0F34628322B1D866"
+				"61E9A9B758EDE9BE"
+			]
+			icon: {
+				id: "apotheosis:gem_dust"
+			}
+			id: "1BCD1461B0157B0A"
+			rewards: [{
+				count: 16
+				id: "615387500DE31A64"
+				item: { count: 1, id: "apotheosis:gem_dust" }
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: true
+				count: 30L
+				id: "0D6326BE796C9B56"
+				item: { count: 1, id: "galactic:helion_credit" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 17.0d
+		}
+	]
+}

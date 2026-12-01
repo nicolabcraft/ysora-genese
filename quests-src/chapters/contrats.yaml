@@ -42,13 +42,13 @@ quests:
       fr:
         - "&eArticle 1.&r Chaque contrat est &erépétable&r : livrez les marchandises demandées, réclamez votre paiement, le contrat se rouvre. Les marchandises livrées sont &econsommées&r."
         - ""
-        - "&eArticle 2.&r La réputation se mesure à ce que vous avez en poche : trois paliers, Bronze, Argent et Or, ouvrent des contrats mieux payés. Ne dépensez pas vos crédits trop tôt."
+        - "&eArticle 2.&r La réputation se mesure aux contrats remplis : 10 pour Bronze, 40 pour Argent, 100 pour Or. Chaque palier ouvre des contrats mieux payés. Vos crédits, eux, se dépensent librement."
         - ""
         - "&eArticle 3.&r Nos crédits s'échangent contre des biens de confort. Jamais de composants d'ère : le Consortium ne tient pas à ce que la colonie progresse trop vite."
       en:
         - "&eArticle 1.&r Each contract is &erepeatable&r: deliver the requested goods, claim your payment, the contract reopens. Delivered goods are &econsumed&r."
         - ""
-        - "&eArticle 2.&r Reputation is measured by what you hold in your pocket: three tiers, Bronze, Silver and Gold, open better-paid contracts. Do not spend your credits too early."
+        - "&eArticle 2.&r Reputation is measured by contracts fulfilled: 10 for Bronze, 40 for Silver, 100 for Gold. Each level opens better-paid contracts. Your credits can be spent freely."
         - ""
         - "&eArticle 3.&r Our credits trade for comfort goods. Never era components: the Consortium does not wish the colony to progress too fast."
     tasks:
@@ -76,6 +76,7 @@ quests:
       - {type: "item", item: "#c:ingots/iron", count: 128, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 6}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_cuivre
     dependencies: [reglement]
@@ -97,6 +98,7 @@ quests:
       - {type: "item", item: "#c:ingots/copper", count: 128, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 6}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_nourriture
     dependencies: [reglement]
@@ -118,6 +120,7 @@ quests:
       - {type: "item", item: "galactic:survival_ration", count: 32, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 5}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_verre
     dependencies: [reglement]
@@ -139,6 +142,7 @@ quests:
       - {type: "item", item: "galactic:regolith_glass", count: 128, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 6}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_bronze
     dependencies: [reglement]
@@ -150,15 +154,15 @@ quests:
     y: 7
     description:
       fr:
-        - "Le Consortium consulte votre dossier. Vous détenez &e25 crédits&r. Il note votre solvabilité : le niveau &eBronze&r est accordé, avec accès aux contrats de seconde catégorie et à une première gamme de biens."
+        - "Le Consortium consulte votre dossier. Vous avez rempli &e10 contrats&r. Il note votre solvabilité : le niveau &eBronze&r est accordé, avec accès aux contrats de seconde catégorie et à une première gamme de biens."
         - ""
-        - "Le niveau est mesuré à ce que vous avez en poche. Ne le dépensez pas tant qu'il n'est pas acquis."
+        - "Le niveau suit le nombre de contrats remplis : chaque contrat livré ajoute un point de réputation, qui ne se perd pas."
       en:
-        - "The Consortium reviews your file. You hold &e25 credits&r. It notes your solvency: &eBronze&r level is granted, with access to second-category contracts and a first range of goods."
+        - "The Consortium reviews your file. You have fulfilled &e10 contracts&r. It notes your solvency: &eBronze&r level is granted, with access to second-category contracts and a first range of goods."
         - ""
-        - "The level is measured by what you hold. Do not spend it until it is secured."
+        - "The level follows the number of contracts fulfilled: each delivered contract adds one reputation point, which is never lost."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 25}
+      - {type: "stage", stage: "helion_bronze"}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 10}
       - {type: "xp_levels", amount: 5}
@@ -183,6 +187,7 @@ quests:
       - {type: "item", item: "#c:ingots/steel", count: 64, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_laiton
     dependencies: [rep_bronze]
@@ -204,6 +209,7 @@ quests:
       - {type: "item", item: "#c:ingots/brass", count: 64, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_metal
     dependencies: [c_acier, c_laiton]
@@ -246,6 +252,7 @@ quests:
       - {type: "item", item: "pneumaticcraft:plastic", count: 64, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_circuit
     dependencies: [rep_bronze]
@@ -267,6 +274,7 @@ quests:
       - {type: "item", item: "mekanism:basic_control_circuit", count: 32, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 12}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_argent
     dependencies: [c_metal, c_plastique]
@@ -278,15 +286,15 @@ quests:
     y: 6
     description:
       fr:
-        - "Vous détenez &e100 crédits&r. Le niveau &eArgent&r est accordé : les contrats de troisième catégorie, plus lourds, mieux payés, s'ouvrent."
+        - "Vous avez rempli &e40 contrats&r. Le niveau &eArgent&r est accordé : les contrats de troisième catégorie, plus lourds, mieux payés, s'ouvrent."
         - ""
         - "Le Consortium remarque aussi que vous avez de plus en plus de moyens, et de moins en moins de questions. Ce n'est pas un reproche."
       en:
-        - "You hold &e100 credits&r. &eSilver&r level is granted: third-category contracts, heavier and better paid, open."
+        - "You have fulfilled &e40 contracts&r. &eSilver&r level is granted: third-category contracts, heavier and better paid, open."
         - ""
         - "The Consortium also notes that you have ever more means, and ever fewer questions. This is not a reproach."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 100}
+      - {type: "stage", stage: "helion_silver"}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 20}
       - {type: "xp_levels", amount: 8}
@@ -311,6 +319,7 @@ quests:
       - {type: "item", item: "galactic:valve_circuit", count: 16, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 24}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_pression
     dependencies: [rep_argent]
@@ -332,6 +341,7 @@ quests:
       - {type: "item", item: "galactic:pressure_cell", count: 16, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 24}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_organique
     dependencies: [rep_argent]
@@ -353,6 +363,7 @@ quests:
       - {type: "item", item: "galactic:organic_circuit", count: 8, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 28}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_circuit_av
     dependencies: [rep_argent]
@@ -374,6 +385,7 @@ quests:
       - {type: "item", item: "mekanism:advanced_control_circuit", count: 32, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 30}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_or
     dependencies: [c_valve, c_pression, c_organique]
@@ -385,15 +397,15 @@ quests:
     y: 6
     description:
       fr:
-        - "Vous détenez &e250 crédits&r. Le niveau &eOr&r est accordé : contrats de haut niveau, accès aux grosses commandes. Pour un partenaire de ce rang, le Consortium offre une vraie ligne directe."
+        - "Vous avez rempli &e100 contrats&r. Le niveau &eOr&r est accordé : contrats de haut niveau, accès aux grosses commandes. Pour un partenaire de ce rang, le Consortium offre une vraie ligne directe."
         - ""
         - "Une question reste ouverte : pourquoi un tel intérêt pour Ysora ? Notre réponse : la rentabilité. Mais je vois des lignes que je ne devrais pas voir."
       en:
-        - "You hold &e250 credits&r. &eGold&r level is granted: high-level contracts, access to large orders. For a partner of this rank, the Consortium offers a real direct line."
+        - "You have fulfilled &e100 contracts&r. &eGold&r level is granted: high-level contracts, access to large orders. For a partner of this rank, the Consortium offers a real direct line."
         - ""
         - "One question stays open: why so much interest in Ysora? Our answer: profitability. But I see lines I should not see."
     tasks:
-      - {type: "item", item: "galactic:helion_credit", count: 250}
+      - {type: "stage", stage: "helion_gold"}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 30}
       - {type: "xp_levels", amount: 12}
@@ -418,6 +430,7 @@ quests:
       - {type: "item", item: "galactic:ionic_processor", count: 16, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 48}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_alliage
     dependencies: [rep_or, magnetosphere:alliage]
@@ -439,6 +452,7 @@ quests:
       - {type: "item", item: "galactic:resonance_alloy", count: 8, consume: true}
     rewards:
       - {type: "item", item: "galactic:helion_credit", count: 50}
+      - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: boutique
     dependencies: [reglement]

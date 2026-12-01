@@ -1,0 +1,692 @@
+id: energie
+group: technologie
+icon: createaddition:alternator
+order: 3
+title: {fr: "Énergie", en: "Energy"}
+subtitle: {fr: "Du premier alternateur au réacteur : produire, stocker, choisir", en: "From the first alternator to the reactor: produce, store, choose"}
+quests:
+  - id: intro
+    dependencies: [hydrosphere:courant]
+    title: {fr: "Les watts d'Ysora", en: "Ysora's watts"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: createaddition:alternator
+    shape: hexagon
+    size: 2
+    x: 0
+    y: 0
+    description:
+      fr:
+        - "Un alternateur tourne, et le Cœur a enfin un courant. C'est un début. Chaque palier qui vient demande plus : des machines qui chauffent, des réseaux qui ne dorment jamais, un champ magnétique à tenir."
+        - ""
+        - "Ce chapitre est un arbre à plusieurs étages. En haut, &eCreate Additions&r et &eImmersive Engineering&r, la rotation devenue électricité. Plus bas, &eMekanism&r, &ePowah&r et &eNuclearCraft&r, qui se recoupent beaucoup. Tout au fond, &eDraconic Evolution&r."
+        - ""
+        - "À chaque étage, vous choisirez une voie : l'une ou l'autre suffit pour avancer. Mais toutes les chaînes d'usine sont demandées avec des quantités réelles, parce qu'un générateur qui s'arrête fait tomber le reste."
+      en:
+        - "An alternator turns, and the Core finally has a current. It is a start. Every coming stage asks for more: machines that run hot, networks that never sleep, a magnetic field to hold."
+        - ""
+        - "This chapter is a tree with several floors. At the top, &eCreate Additions&r and &eImmersive Engineering&r, rotation turned into electricity. Further down, &eMekanism&r, &ePowah&r and &eNuclearCraft&r, which overlap a lot. At the very bottom, &eDraconic Evolution&r."
+        - ""
+        - "At each floor you will pick a path: either one is enough to move on. But every factory chain is asked for in real quantities, because a generator that stops brings the rest down."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: createaddition:capacitor, count: 2}
+
+  - id: moteur
+    dependencies: [intro]
+    title: {fr: "Le moteur électrique", en: "The electric motor"}
+    subtitle: {fr: "Tutoriel : du courant vers la rotation", en: "Tutorial: current into rotation"}
+    icon: createaddition:electric_motor
+    x: 2
+    y: -6
+    description:
+      fr:
+        - "L'alternateur transforme la rotation en watts. Le &emoteur électrique&r fait l'inverse : il reçoit du courant et fait tourner un arbre de Create, à la vitesse que vous réglez avec la molette."
+        - ""
+        - "Le geste exact : posez le moteur, branchez-lui un câble, puis &eclic droit&r sur le côté de l'arbre pour régler la vitesse. Il consomme de façon continue : mesurez avant de le brancher au réseau principal."
+      en:
+        - "The alternator turns rotation into watts. The &eelectric motor&r does the opposite: it takes current and turns a Create shaft, at the speed you set with the scroll wheel."
+        - ""
+        - "The exact motion: place the motor, plug a wire into it, then &eright click&r the side of the shaft to set the speed. It draws power continuously: measure before connecting it to the main network."
+    tasks:
+      - {type: item, item: createaddition:electric_motor}
+    rewards:
+      - {type: xp, amount: 25}
+
+  - id: connecteurs
+    dependencies: [moteur]
+    title: {fr: "Connecteurs et bobines", en: "Connectors and spools"}
+    subtitle: {fr: "Tutoriel : câbler à la Create", en: "Tutorial: Create wiring"}
+    icon: createaddition:connector
+    x: 4
+    y: -6
+    description:
+      fr:
+        - "Les câbles de Create Additions ne passent pas par des tuyaux : ils se tendent entre &econnecteurs&r, comme ceux d'Immersive Engineering. Tenez une &ebobine&r en main, &eclic droit&r sur un connecteur, puis sur l'autre."
+        - ""
+        - "Le petit connecteur supporte le courant faible, le grand le courant fort. Plus le câble est long, plus il se déchire facilement : mettez un relais au milieu, ou arrêtez de jouer avec la gravité."
+      en:
+        - "Create Additions wires do not go through pipes: they stretch between &econnectors&r, like Immersive Engineering's. Hold a &espool&r, &eright click&r a connector, then the other."
+        - ""
+        - "The small connector carries low current, the large one high current. The longer a wire, the more easily it snaps: put a relay in the middle, or stop arguing with gravity."
+    tasks:
+      - {type: item, item: createaddition:connector, count: 4}
+      - {type: item, item: createaddition:copper_spool}
+    rewards:
+      - {type: item, item: createaddition:copper_spool, count: 2}
+
+  - id: accumulateur
+    dependencies: [connecteurs]
+    title: {fr: "L'accumulateur", en: "The accumulator"}
+    subtitle: {fr: "Tutoriel : stockage de Create Additions", en: "Tutorial: Create Additions storage"}
+    icon: createaddition:accumulator
+    x: 6
+    y: -6
+    description:
+      fr:
+        - "L'&eaccumulateur&r est un multibloc extensible : on empile des modules et la capacité grandit avec la taille. Reliez-en un à l'alternateur et le moulin n'a plus à suivre chaque pic de consommation."
+        - ""
+        - "Posez une tour de modules, branchez un connecteur sur l'un d'eux. Un signal de redstone sortant donne la charge en pourcentage, pratique pour couper un générateur de secours."
+      en:
+        - "The &eaccumulator&r is an expandable multiblock: you stack modules and capacity grows with size. Link one to the alternator and the mill no longer has to follow every consumption spike."
+        - ""
+        - "Place a tower of modules, plug a connector into one. An outgoing redstone signal gives the charge percentage, handy to cut a backup generator."
+    tasks:
+      - {type: item, item: createaddition:accumulator, count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: biocarburant
+    dependencies: [accumulateur]
+    title: {fr: "Le brûleur à paille", en: "The straw burner"}
+    subtitle: {fr: "Tutoriel : chaleur de biocarburant", en: "Tutorial: biofuel heat"}
+    icon: createaddition:liquid_blaze_burner
+    x: 8
+    y: -6
+    description:
+      fr:
+        - "Un &ebrûleur de blaze&r qui boit au lieu de manger : le &ebrûleur à paille&r (liquide) se nourrit d'huile de graine ou de bioéthanol. Il chauffe vos bassins de Create sans une seule bûche."
+        - ""
+        - "Le bioéthanol vient de la fermentation de vos récoltes. Mettre une usine d'huile sur l'orge n'est pas gaspiller : c'est l'ordre naturel des choses sur une planète sans pétrole."
+      en:
+        - "A &eblaze burner&r that drinks instead of eating: the &estraw burner&r (liquid) feeds on seed oil or bioethanol. It heats your Create basins without a single log."
+        - ""
+        - "Bioethanol comes from fermenting your harvests. Putting an oil mill on barley is not waste: it is the natural order of things on a planet without oil."
+    tasks:
+      - {type: item, item: createaddition:liquid_blaze_burner}
+    rewards:
+      - {type: item, item: createaddition:biomass_pellet, count: 16}
+
+  - id: moulin
+    dependencies: [intro]
+    title: {fr: "Moulin et dynamo", en: "Windmill and dynamo"}
+    subtitle: {fr: "Tutoriel : Immersive Engineering", en: "Tutorial: Immersive Engineering"}
+    icon: immersiveengineering:dynamo
+    x: 2
+    y: -2
+    description:
+      fr:
+        - "Immersive Engineering a sa propre rotation : un &emoulin à vent&r ou une &eroue à eau&r tourne, et la &edynamo cinétique&r posée contre lui la transforme en courant basse tension."
+        - ""
+        - "Le moulin demande de la place et du vent, la roue de l'eau courante. Elles se montent au marteau d'ingénieur, comme les autres multiblocs de l'industrie."
+      en:
+        - "Immersive Engineering has its own rotation: a &ewindmill&r or a &ewater wheel&r turns, and the &ekinetic dynamo&r placed against it turns that into low-voltage current."
+        - ""
+        - "The windmill needs room and wind, the wheel running water. They are put together with the engineer's hammer, like the other industrial multiblocks."
+    tasks:
+      - {type: item, item: immersiveengineering:windmill}
+      - {type: item, item: immersiveengineering:dynamo}
+    rewards:
+      - {type: item, item: immersiveengineering:wire_copper, count: 16}
+
+  - id: capacite
+    dependencies: [moulin]
+    title: {fr: "Moyenne tension", en: "Medium voltage"}
+    subtitle: {fr: "Tutoriel : transformateurs", en: "Tutorial: transformers"}
+    icon: immersiveengineering:capacitor_mv
+    x: 4
+    y: -2
+    description:
+      fr:
+        - "Le cuivre perd beaucoup sur la distance. Pour aller loin, on monte la tension : un &etransformateur&r relève le courant de basse à moyenne tension, un autre le redescend à l'arrivée."
+        - ""
+        - "Un &eaccumulateur moyenne tension&r tamponne le réseau. Placez le transformateur contre un connecteur basse tension d'un côté et moyenne de l'autre : il ne se branche que d'une façon, le sens est marqué dessus."
+      en:
+        - "Copper loses a lot over distance. To go far, you raise the voltage: a &etransformer&r steps current from low to medium voltage, another brings it back down at the end."
+        - ""
+        - "A &emedium-voltage capacitor&r buffers the network. Place the transformer against a low-voltage connector on one side and a medium one on the other: it only connects one way, the direction is marked on it."
+    tasks:
+      - {type: item, item: immersiveengineering:transformer}
+      - {type: item, item: immersiveengineering:capacitor_mv}
+    rewards:
+      - {type: item, item: immersiveengineering:connector_hv, count: 2}
+
+  - id: thermo
+    dependencies: [capacite]
+    title: {fr: "La pile de la chaleur", en: "The heat battery"}
+    subtitle: {fr: "Tutoriel : générateur thermoélectrique", en: "Tutorial: thermoelectric generator"}
+    icon: immersiveengineering:thermoelectric_generator
+    x: 6
+    y: -2
+    description:
+      fr:
+        - "Le &egénérateur thermoélectrique&r produit du courant avec une simple différence de température : une face chaude (lave, bloc de magma, source de chaleur) et une face froide (glace, eau)."
+        - ""
+        - "Il ne tourne jamais, ne fait aucun bruit, ne demande aucun carburant à ravitailler. Mais il produit peu : on l'utilise en grappe, sur le bord du cratère de lave que vous avez peut-être déjà pompé."
+      en:
+        - "The &ethermoelectric generator&r makes current from a plain temperature difference: a hot face (lava, magma block, heat source) and a cold one (ice, water)."
+        - ""
+        - "It never turns, makes no noise, needs no fuel to restock. But it produces little: use it in clusters, on the rim of the lava pool you may already have pumped."
+    tasks:
+      - {type: item, item: immersiveengineering:thermoelectric_generator, count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: diesel
+    dependencies: [thermo]
+    title: {fr: "Le groupe électrogène", en: "The diesel generator"}
+    subtitle: {fr: "Tutoriel : générateur diesel", en: "Tutorial: diesel generator"}
+    icon: immersiveengineering:diesel_generator
+    x: 8
+    y: -2
+    description:
+      fr:
+        - "Le &egénérateur diesel&r est un multibloc à fluide : des canalisations, un réservoir de biodiesel, et un bloc qui rugit en échange d'une grande quantité de courant."
+        - ""
+        - "Son carburant peut être du biodiesel du chapitre Industrie. Une chaîne qui produit le carburant et une chaîne qui le brûle, c'est déjà une centrale. Surveillez le niveau : il s'arrête net quand le réservoir se vide."
+      en:
+        - "The &ediesel generator&r is a fluid multiblock: pipes, a biodiesel tank, and a block that roars in exchange for a large amount of current."
+        - ""
+        - "Its fuel can be biodiesel from the Industry chapter. One chain producing fuel and one chain burning it is already a power plant. Watch the level: it stops dead when the tank runs dry."
+    tasks:
+      - {type: item, item: immersiveengineering:diesel_generator}
+    rewards:
+      - {type: item, item: immersiveengineering:tank}
+
+  - id: reseau_stable
+    dependencies: [accumulateur, capacite]
+    dependency_requirement: one
+    title: {fr: "Un réseau qui tient", en: "A network that holds"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: immersiveengineering:capacitor_lv
+    shape: hexagon
+    size: 1.5
+    x: 10
+    y: -4
+    description:
+      fr:
+        - "Deux écoles, un même but : un réseau qui encaisse les pics. &eCreate Additions&r, avec ses accumulateurs empilables et ses câbles qui s'accrochent à la machinerie. &eImmersive Engineering&r, avec ses transformateurs et sa moyenne tension qui porte loin."
+        - ""
+        - "Une seule suffit pour passer. Si vous les mélangez, un connecteur reste un connecteur : les deux mondes ne se parlent pas directement, passez par un convertisseur ou un adaptateur de Flux."
+      en:
+        - "Two schools, one goal: a network that absorbs spikes. &eCreate Additions&r, with its stackable accumulators and wires that hook onto machinery. &eImmersive Engineering&r, with its transformers and medium voltage that carries far."
+        - ""
+        - "One is enough to move on. If you mix them, a connector is still a connector: the two worlds do not talk directly, go through a converter or a Flux adapter."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: galactic:survival_ration, count: 2}
+
+  - id: ecran
+    dependencies: [reseau_stable]
+    title: {fr: "L'écran de tâche", en: "The task screen"}
+    subtitle: {fr: "Tutoriel : livrer des FE", en: "Tutorial: delivering FE"}
+    icon: ftbquests:screen_1
+    x: 12
+    y: -4
+    description:
+      fr:
+        - "Pour livrer de l'énergie à une quête, il faut un &eécran de tâche&r. Posez-le, ouvrez-le avec la &eclé de configuration&r, liez-le à la quête voulue, puis branchez un câble d'énergie sur l'une de ses faces."
+        - ""
+        - "L'écran absorbe du courant jusqu'à atteindre la quantité demandée, et ne rend rien. Prévoyez un réseau à part, avec un interrupteur : sinon vos machines perdent leur part."
+      en:
+        - "To deliver energy to a quest, you need a &etask screen&r. Place it, open it with the &econfigurator&r, link it to the quest you want, then plug an energy cable into one of its faces."
+        - ""
+        - "The screen absorbs current until it reaches the requested amount, and gives nothing back. Plan a separate network, with a switch: otherwise your machines lose their share."
+    tasks:
+      - {type: item, item: ftbquests:screen_1}
+      - {type: item, item: ftbquests:task_screen_configurator}
+      - {type: forge_energy, value: 100000, max_input: 10000}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: usine_courant
+    dependencies: [ecran]
+    title: {fr: "Une première centrale", en: "A first power plant"}
+    subtitle: {fr: "Usine : 2 millions de FE", en: "Factory: 2 million FE"}
+    icon: immersiveengineering:capacitor_mv
+    shape: hexagon
+    size: 1.5
+    x: 14
+    y: -4
+    description:
+      fr:
+        - "Deux millions de FE ne se récoltent pas à la main. C'est la consommation d'une usine de taille moyenne pendant un quart d'heure, et le Cœur en voudra cinq fois plus pour le prochain palier."
+        - ""
+        - "Il vous faut un moulin qui ne dépend pas du vent d'un jour, un stockage qui lisse, et un carburant qui coule tout seul. Si votre chaîne tient &e20 000 FE/t&r un moment, vous avez une centrale, pas un jouet."
+      en:
+        - "Two million FE are not gathered by hand. That is the consumption of a medium-sized factory for a quarter of an hour, and the Core will want five times that for the next stage."
+        - ""
+        - "You need a mill that does not depend on one day's wind, storage that smooths out, and fuel that flows on its own. If your chain holds &e20,000 FE/t&r for a while, you have a plant, not a toy."
+    tasks:
+      - {type: forge_energy, value: 2000000, max_input: 20000}
+    rewards:
+      - {type: item, item: immersiveengineering:capacitor_mv, count: 2}
+      - {type: item, item: createaddition:capacitor, count: 4}
+      - {type: xp_levels, amount: 8}
+
+  - id: meka_solaire
+    dependencies: [reseau_stable, biosphere:circuit_meka]
+    title: {fr: "Soleil de Mekanism", en: "Mekanism sun"}
+    subtitle: {fr: "Tutoriel : générateur solaire", en: "Tutorial: solar generator"}
+    icon: mekanismgenerators:solar_generator
+    x: 10
+    y: 2
+    description:
+      fr:
+        - "Le &egénérateur solaire&r de Mekanism se pose à ciel ouvert et produit pendant le jour. Il ne tourne pas, ne chauffe pas, ne s'arrête pas : à l'ombre, il ne donne rien."
+        - ""
+        - "Sur Ysora, le ciel est parfois plein de poussière. Si vous manquez de place, le &egénérateur solaire avancé&r produit davantage pour la même surface. L'énergie circule par câble universel, comme les autres machines."
+      en:
+        - "Mekanism's &esolar generator&r is placed in the open and produces by day. It does not turn, does not heat, does not stop: in the shade, it gives nothing."
+        - ""
+        - "On Ysora, the sky is sometimes full of dust. If you lack room, the &eadvanced solar generator&r produces more for the same surface. Energy flows through universal cable, like other machines."
+    tasks:
+      - {type: item, item: mekanismgenerators:solar_generator, count: 4}
+    rewards:
+      - {type: item, item: mekanismgenerators:solar_panel, count: 4}
+
+  - id: meka_bio
+    dependencies: [reseau_stable, biosphere:circuit_meka]
+    title: {fr: "Le biogénérateur", en: "The bio-generator"}
+    subtitle: {fr: "Tutoriel : brûler le vivant", en: "Tutorial: burning the living"}
+    icon: mekanismgenerators:bio_generator
+    x: 12
+    y: 2
+    description:
+      fr:
+        - "Le &ebiogénérateur&r brûle des déchets organiques : biomasse, paille, bioéthanol. Il demande une alimentation continue, et la fournit sans broncher."
+        - ""
+        - "C'est la suite naturelle d'une ferme. Chaque excédent de récolte qui ne finit pas en nourriture finit en watts. Entre le brûleur de Create et ce bloc, vous avez deux manières d'utiliser la même matière."
+      en:
+        - "The &ebio-generator&r burns organic waste: biomass, straw, bioethanol. It needs a continuous supply, and gives back without complaint."
+        - ""
+        - "It is the natural sequel to a farm. Every surplus harvest that does not end up as food ends up as watts. Between Create's burner and this block, you have two ways to use the same matter."
+    tasks:
+      - {type: item, item: mekanismgenerators:bio_generator, count: 2}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: meka_cubes
+    dependencies: [meka_solaire]
+    title: {fr: "Cubes d'énergie", en: "Energy cubes"}
+    subtitle: {fr: "Tutoriel : stockage de Mekanism", en: "Tutorial: Mekanism storage"}
+    icon: mekanism:advanced_energy_cube
+    x: 14
+    y: 2
+    description:
+      fr:
+        - "Un &ecube d'énergie&r stocke du courant et l'échange avec ses six faces. Il se configure : une face reçoit, l'autre donne, et la touche de configuration vous montre laquelle."
+        - ""
+        - "Les paliers (basique, avancé, élite, ultime) s'améliorent avec des alliages et des circuits. Posez-en un pour chaque groupe de machines : un générateur qui tombe en panne n'éteint pas toute la base."
+      en:
+        - "An &eenergy cube&r stores current and exchanges it on all six faces. It is configurable: one face receives, another gives, and the configuration key shows you which."
+        - ""
+        - "The tiers (basic, advanced, elite, ultimate) are upgraded with alloys and circuits. Place one for each machine group: a failing generator does not black out the whole base."
+    tasks:
+      - {type: item, item: mekanism:basic_energy_cube}
+      - {type: item, item: mekanism:advanced_energy_cube}
+      - {type: item, item: mekanism:basic_universal_cable, count: 16}
+    rewards:
+      - {type: item, item: mekanism:advanced_universal_cable, count: 8}
+
+  - id: powah_furnator
+    dependencies: [reseau_stable]
+    title: {fr: "Fournaise et magma", en: "Furnator and magma"}
+    subtitle: {fr: "Tutoriel : générateurs de Powah", en: "Tutorial: Powah generators"}
+    icon: powah:furnator_starter
+    x: 10
+    y: 5
+    description:
+      fr:
+        - "&ePowah&r fait des générateurs simples et durables. Le &efurnator&r brûle ce qu'un four brûle. Le &emagmator&r boit de la lave. Aucun multibloc, aucun réglage : un bloc, un carburant, du courant."
+        - ""
+        - "Ils s'améliorent par paliers de cristaux. Les plus puissants demandent un orbe d'énergie, mais le palier de départ suffit pour alimenter une petite salle des machines."
+      en:
+        - "&ePowah&r makes simple, durable generators. The &efurnator&r burns what a furnace burns. The &emagmator&r drinks lava. No multiblock, no settings: one block, one fuel, current."
+        - ""
+        - "They improve in crystal tiers. The strongest require an energizing orb, but the starter tier is enough to power a small machine room."
+    tasks:
+      - {type: item, item: powah:furnator_starter}
+      - {type: item, item: powah:magmator_starter}
+    rewards:
+      - {type: item, item: powah:energy_cable_starter, count: 8}
+
+  - id: powah_solaire
+    dependencies: [powah_furnator]
+    title: {fr: "Panneau solaire de Powah", en: "Powah solar panel"}
+    subtitle: {fr: "Tutoriel : solaire modulaire", en: "Tutorial: modular solar"}
+    icon: powah:solar_panel_starter
+    x: 12
+    y: 5
+    description:
+      fr:
+        - "Le &epanneau solaire&r de Powah est un bloc plat qui produit un nombre fixe de FE par tick au soleil. Les paliers suivants (de base à blazing) multiplient le rendement sans changer la forme."
+        - ""
+        - "C'est le plus modeste des trois soleils du chapitre, et le plus économique à étendre : un panneau par case, un câble entre deux, et la production augmente régulièrement."
+      en:
+        - "Powah's &esolar panel&r is a flat block that produces a fixed number of FE per tick in sunlight. Later tiers (basic to blazing) multiply the output without changing the shape."
+        - ""
+        - "It is the most modest of the chapter's three suns, and the cheapest to extend: one panel per tile, a cable between two, and output rises steadily."
+    tasks:
+      - {type: item, item: powah:solar_panel_starter, count: 4}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: powah_orbe
+    dependencies: [powah_solaire, magnetosphere:tempetes]
+    title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
+    subtitle: {fr: "Tutoriel : cristaux de Powah", en: "Tutorial: Powah crystals"}
+    icon: powah:energizing_orb
+    x: 14
+    y: 5
+    description:
+      fr:
+        - "L'&eorbe d'énergie&r recharge des objets et fabrique des cristaux. Posez-la au centre, entourez-la de &etiges d'énergie&r reliées à un réseau, et déposez les ingrédients dessus : les tiges déversent leur courant et la transformation commence."
+        - ""
+        - "C'est aussi la machine qui décode les fragments d'Architecte. Les tiges demandent beaucoup de FE par seconde : alimentez-les avec un stockage tampon, pas directement avec un panneau."
+      en:
+        - "The &eenergizing orb&r recharges items and makes crystals. Place it in the middle, surround it with &eenergizing rods&r linked to a network, and drop the ingredients on it: the rods pour out their current and the transformation begins."
+        - ""
+        - "It is also the machine that decodes Architect fragments. The rods draw a lot of FE per second: power them from a buffer, not directly from a panel."
+    tasks:
+      - {type: item, item: powah:energizing_orb}
+      - {type: item, item: powah:energizing_rod_starter, count: 4}
+    rewards:
+      - {type: item, item: powah:crystal_blazing, count: 4}
+
+  - id: powah_reacteur
+    dependencies: [powah_orbe]
+    title: {fr: "Le réacteur de Powah", en: "The Powah reactor"}
+    subtitle: {fr: "Tutoriel : réacteur à uraninite", en: "Tutorial: uraninite reactor"}
+    icon: powah:reactor_starter
+    x: 16
+    y: 5
+    description:
+      fr:
+        - "Le &eréacteur de Powah&r n'est pas un grand multibloc. C'est un bloc central, des &ebriques de réacteur&r autour, de l'&euraninite&r qu'on lui dépose et de l'eau qu'on lui souffle. Il chauffe et produit."
+        - ""
+        - "Sa recette demande une bobine magnétique : ce n'est pas un détail. Le champ qu'elle crée garde le cœur du réacteur en place, et c'est la même idée qui garde Ysora sous le ciel. Seize unités d'uraninite pour commencer."
+      en:
+        - "The &ePowah reactor&r is not a great multiblock. It is a central block, &ereactor bricks&r around it, &euraninite&r you drop into it and water you feed it. It heats up and produces."
+        - ""
+        - "Its recipe asks for a magnetic coil: that is no detail. The field it creates keeps the reactor core in place, and it is the same idea that holds Ysora under the sky. Sixteen units of uraninite to begin."
+    tasks:
+      - {type: item, item: powah:reactor_starter}
+      - {type: item, item: powah:uraninite, count: 16}
+    rewards:
+      - {type: item, item: powah:uraninite, count: 8}
+      - {type: xp, amount: 50}
+
+  - id: nc_solaire
+    dependencies: [reseau_stable]
+    title: {fr: "Soleil de NuclearCraft", en: "NuclearCraft sun"}
+    subtitle: {fr: "Tutoriel : panneaux de NuclearCraft", en: "Tutorial: NuclearCraft panels"}
+    icon: nuclearcraft:solar_panel_basic
+    x: 10
+    y: 8
+    description:
+      fr:
+        - "&eNuclearCraft&r a ses propres panneaux solaires : basique, avancé, DU, élite. Ils se branchent par câbles de NuclearCraft, ou directement sur n'importe quel réseau FE."
+        - ""
+        - "Chaque palier demande des matériaux plus rares et produit davantage. Placez-les loin de la forêt : une ombre d'arbre les bloque, et un panneau qui ne voit pas le ciel coûte autant qu'un qui produit."
+      en:
+        - "&eNuclearCraft&r has its own solar panels: basic, advanced, DU, elite. They connect via NuclearCraft cables, or directly to any FE network."
+        - ""
+        - "Each tier needs rarer materials and produces more. Place them away from the forest: a tree's shadow blocks them, and a panel that cannot see the sky costs as much as one that produces."
+    tasks:
+      - {type: item, item: nuclearcraft:solar_panel_basic, count: 4}
+    rewards:
+      - {type: xp, amount: 35}
+
+  - id: nc_fission
+    dependencies: [nc_solaire, magnetosphere:tempetes]
+    title: {fr: "Fission de NuclearCraft", en: "NuclearCraft fission"}
+    subtitle: {fr: "Tutoriel : réacteur de fission", en: "Tutorial: fission reactor"}
+    icon: nuclearcraft:fission_reactor_controller
+    x: 12
+    y: 8
+    description:
+      fr:
+        - "Le &eréacteur de fission&r se construit en cube creux : des parois de &ecarter de réacteur&r, un &econtrôleur&r, des &ecellules de combustible&r à l'intérieur, et des dissipateurs thermiques pour évacuer la chaleur."
+        - ""
+        - "Le &econstructeur de multiblocs&r pose la structure à votre place, et le &econcepteur de réacteur&r simule l'agencement avant de l'abattre dans le monde. Utilisez-le : un cœur mal refroidi, c'est une explosion."
+      en:
+        - "The &efission reactor&r is built as a hollow cube: &ereactor casing&r walls, a &econtroller&r, &efuel cells&r inside, and heat sinks to carry the heat away."
+        - ""
+        - "The &emultiblock builder&r places the structure for you, and the &ereactor designer&r simulates the layout before you commit it to the world. Use it: a badly cooled core is an explosion."
+    tasks:
+      - {type: item, item: nuclearcraft:fission_reactor_controller}
+      - {type: item, item: nuclearcraft:fission_reactor_solid_fuel_cell, count: 4}
+      - {type: item, item: nuclearcraft:fission_reactor_casing, count: 24}
+    rewards:
+      - {type: item, item: nuclearcraft:fission_reactor_glass, count: 4}
+      - {type: xp, amount: 50}
+
+  - id: nc_dissipateurs
+    dependencies: [nc_fission]
+    title: {fr: "Refroidir le cœur", en: "Cooling the core"}
+    subtitle: {fr: "Tutoriel : dissipateurs thermiques", en: "Tutorial: heat sinks"}
+    icon: nuclearcraft:water_heat_sink
+    x: 14
+    y: 8
+    description:
+      fr:
+        - "Un &edissipateur thermique&r n'est pas un bloc au hasard : chaque type a une règle de placement (au contact d'une cellule, d'un autre dissipateur, du bord) et ne refroidit que si la règle est remplie."
+        - ""
+        - "Le dissipateur à eau demande une cellule voisine. Celui à redstone, un contact avec une cellule et un mur. Le concepteur vérifie tout cela d'un coup d'œil, avant que vous gaspilliez une demi-journée de matériaux."
+      en:
+        - "A &eheat sink&r is not a block placed at random: each type has a placement rule (touching a cell, another sink, the edge) and only cools if the rule is met."
+        - ""
+        - "The water sink needs a neighbouring cell. The redstone one, contact with a cell and a wall. The designer checks all that at a glance, before you waste half a day of materials."
+    tasks:
+      - {type: item, item: nuclearcraft:water_heat_sink, count: 8}
+      - {type: item, item: nuclearcraft:fission_reactor_designer}
+    rewards:
+      - {type: xp, amount: 45}
+
+  - id: meka_turbine
+    dependencies: [meka_cubes]
+    title: {fr: "La turbine", en: "The turbine"}
+    subtitle: {fr: "Tutoriel : turbine industrielle", en: "Tutorial: industrial turbine"}
+    icon: mekanismgenerators:turbine_casing
+    x: 10
+    y: 11
+    description:
+      fr:
+        - "La &eturbine&r de Mekanism transforme de la vapeur en courant. Un grand cylindre : &eboîtier&r à l'extérieur, une &etige de rotor&r au centre, des &epales&r sur la tige, des &evalves&r pour la vapeur et des &eévents&r pour la sortie."
+        - ""
+        - "Plus il y a de pales, plus elle absorbe de vapeur. La vapeur vient d'un réacteur de fission ou d'un autre générateur de chaleur. Un &econdenseur saturant&r renvoie l'eau à la source."
+      en:
+        - "Mekanism's &eturbine&r turns steam into current. A tall cylinder: &ecasing&r outside, a &erotor shaft&r in the middle, &eblades&r on the shaft, &evalves&r for steam and &events&r for the output."
+        - ""
+        - "The more blades, the more steam it absorbs. Steam comes from a fission reactor or another heat generator. A &esaturating condenser&r sends water back to the source."
+    tasks:
+      - {type: item, item: mekanismgenerators:turbine_casing, count: 16}
+      - {type: item, item: mekanismgenerators:turbine_rotor, count: 4}
+      - {type: item, item: mekanismgenerators:turbine_blade, count: 8}
+      - {type: item, item: mekanismgenerators:turbine_valve}
+    rewards:
+      - {type: item, item: mekanismgenerators:turbine_vent, count: 2}
+
+  - id: meka_fission
+    dependencies: [meka_turbine, magnetosphere:tempetes]
+    title: {fr: "Fission de Mekanism", en: "Mekanism fission"}
+    subtitle: {fr: "Tutoriel : réacteur à eau", en: "Tutorial: water reactor"}
+    icon: mekanismgenerators:fission_fuel_assembly
+    x: 12
+    y: 11
+    description:
+      fr:
+        - "Le &eréacteur de fission&r de Mekanism chauffe de l'eau pour fabriquer de la vapeur, que la turbine transforme en courant. Il se construit avec un &eboîtier&r, un &epanier de combustible&r, des &eassemblages de barres de contrôle&r et au moins un &eport&r."
+        - ""
+        - "Le port est un détail volontaire : sa recette demande une bobine magnétique, comme tout ce qui garde l'atome en place. Posez un &eadaptateur logique&r pour couper le réacteur sur redstone, parce qu'il ne pardonnera pas un oubli."
+      en:
+        - "Mekanism's &efission reactor&r heats water to make steam, which the turbine turns into current. It is built from a &ecasing&r, a &efuel assembly&r, &econtrol rod assemblies&r and at least one &eport&r."
+        - ""
+        - "The port is a deliberate detail: its recipe asks for a magnetic coil, like everything that keeps the atom in place. Add a &elogic adapter&r to shut the reactor down on redstone, because it will not forgive an oversight."
+    tasks:
+      - {type: item, item: mekanismgenerators:fission_reactor_casing, count: 20}
+      - {type: item, item: mekanismgenerators:fission_fuel_assembly}
+      - {type: item, item: mekanismgenerators:control_rod_assembly}
+      - {type: item, item: mekanismgenerators:fission_reactor_port}
+    rewards:
+      - {type: item, item: mekanismgenerators:fission_reactor_logic_adapter}
+      - {type: xp, amount: 50}
+
+  - id: soleil
+    dependencies: [meka_solaire, powah_solaire, nc_solaire]
+    dependency_requirement: one
+    title: {fr: "Un soleil, trois chemins", en: "One sun, three paths"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: mekanismgenerators:advanced_solar_generator
+    shape: hexagon
+    size: 1.5
+    x: 16
+    y: 2
+    description:
+      fr:
+        - "Mekanism, Powah, NuclearCraft : trois panneaux, trois logiques. Le premier est le plus généreux par case, le deuxième le plus facile à étendre, le troisième s'intègre dans une centrale nucléaire."
+        - ""
+        - "Vous n'avez besoin que d'un seul pour franchir ce point. Mais la nuit existe : un panneau seul ne suffit jamais, ajoutez un stockage ou une deuxième source."
+      en:
+        - "Mekanism, Powah, NuclearCraft: three panels, three logics. The first is the most generous per tile, the second the easiest to extend, the third fits inside a nuclear plant."
+        - ""
+        - "You only need one of them to pass this point. But night exists: a panel alone is never enough, add storage or a second source."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: mekanism:basic_energy_cube}
+
+  - id: atome
+    dependencies: [meka_fission, nc_fission, powah_reacteur]
+    dependency_requirement: one
+    title: {fr: "L'atome, au choix", en: "The atom, your choice"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: mekanismgenerators:fission_reactor_casing
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 8
+    description:
+      fr:
+        - "Le réacteur de &ePowah&r, compact et simple. Le réacteur de &eMekanism&r, à eau et à turbine. Le réacteur de &eNuclearCraft&r, qui se dessine comme un puzzle. Trois manières de dompter la même énergie."
+        - ""
+        - "Aucune n'est meilleure : elles demandent des quantités de matière différentes, des réglages différents, des risques différents. Choisissez celle que votre usine sait nourrir en combustible."
+      en:
+        - "&ePowah&r's reactor, compact and simple. &eMekanism&r's reactor, with water and a turbine. &eNuclearCraft&r's reactor, laid out like a puzzle. Three ways to tame the same energy."
+        - ""
+        - "None is better: they ask for different quantities of matter, different settings, different risks. Pick the one your factory can feed with fuel."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: powah:uraninite, count: 8}
+      - {type: xp, amount: 40}
+
+  - id: meka_induction
+    dependencies: [meka_cubes]
+    title: {fr: "La matrice d'induction", en: "The induction matrix"}
+    subtitle: {fr: "Tutoriel : stockage massif de Mekanism", en: "Tutorial: Mekanism bulk storage"}
+    icon: mekanism:induction_casing
+    x: 14
+    y: 11
+    description:
+      fr:
+        - "Une &ematrice d'induction&r est un cube creux de boîtiers, rempli de &ecellules&r (qui donnent la capacité) et de &efournisseurs&r (qui donnent le débit). Un &eport&r permet de brancher les câbles."
+        - ""
+        - "Elle encaisse tout un réseau : c'est le réservoir où se vident les pics de plusieurs centrales. Les fournisseurs limitent le courant qui sort : ne mettez pas trop de cellules sans fournisseurs, ou la matrice se remplit et ne rend rien."
+      en:
+        - "An &einduction matrix&r is a hollow cube of casings, filled with &ecells&r (which give capacity) and &eproviders&r (which give throughput). A &eport&r lets you plug in cables."
+        - ""
+        - "It absorbs a whole network: it is the reservoir where several plants' spikes drain. Providers limit the current that leaves: do not put too many cells without providers, or the matrix fills and gives nothing back."
+    tasks:
+      - {type: item, item: mekanism:induction_casing, count: 24}
+      - {type: item, item: mekanism:induction_port}
+      - {type: item, item: mekanism:basic_induction_cell, count: 4}
+      - {type: item, item: mekanism:basic_induction_provider, count: 2}
+    rewards:
+      - {type: item, item: mekanism:advanced_induction_cell, count: 2}
+      - {type: xp, amount: 50}
+
+  - id: de_noyau
+    dependencies: [meka_cubes, eveil:decode]
+    title: {fr: "Le noyau d'énergie", en: "The energy core"}
+    subtitle: {fr: "Tutoriel : stockage de Draconic Evolution", en: "Tutorial: Draconic Evolution storage"}
+    icon: draconicevolution:energy_core
+    x: 16
+    y: 11
+    description:
+      fr:
+        - "Le &enoyau d'énergie&r de Draconic Evolution est une sphère : un bloc central et quatre &estabilisateurs&r placés aux quatre points cardinaux, à la même distance. Ils forment une structure qui grossit avec chaque palier."
+        - ""
+        - "Il stocke des milliards de FE. On le remplit avec des &epylônes&r et des &ecristaux relais&r qui envoient le courant par faisceau. Les décoder demande les fragments de l'Éveil : c'est un luxe qui a un prix."
+      en:
+        - "The Draconic Evolution &eenergy core&r is a sphere: a central block and four &estabilizers&r placed at the four cardinal points, at the same distance. They form a structure that grows with each tier."
+        - ""
+        - "It stores billions of FE. It is filled with &epylons&r and &erelay crystals&r that send current by beam. Decoding them takes the Awakening's fragments: a luxury with a price."
+    tasks:
+      - {type: item, item: draconicevolution:energy_core}
+      - {type: item, item: draconicevolution:energy_core_stabilizer, count: 4}
+      - {type: item, item: draconicevolution:energy_pylon, count: 2}
+    rewards:
+      - {type: item, item: draconicevolution:basic_relay_crystal, count: 2}
+      - {type: xp, amount: 60}
+
+  - id: reserve
+    dependencies: [meka_induction, de_noyau]
+    dependency_requirement: one
+    title: {fr: "La grande réserve", en: "The great reserve"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: mekanism:ultimate_energy_cube
+    shape: hexagon
+    size: 1.5
+    x: 18
+    y: 11
+    description:
+      fr:
+        - "Une matrice d'induction de &eMekanism&r : solide, modulaire, bien connue. Un noyau d'énergie de &eDraconic Evolution&r : spectaculaire, énorme, un peu capricieux."
+        - ""
+        - "L'un ou l'autre fait une réserve digne d'une planète en reconstruction. Le plan final de ce chapitre ne vous demande pas de choisir la plus grande : il vous demande de choisir celle que vous saurez alimenter."
+      en:
+        - "A &eMekanism&r induction matrix: solid, modular, well known. A &eDraconic Evolution&r energy core: spectacular, enormous, somewhat temperamental."
+        - ""
+        - "Either one makes a reserve worthy of a planet being rebuilt. This chapter's final plan does not ask you to pick the biggest: it asks you to pick the one you can keep fed."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 6}
+
+  - id: usine_finale
+    dependencies: [atome, reserve, usine_courant]
+    title: {fr: "La centrale du Cœur", en: "The Core's power plant"}
+    subtitle: {fr: "Usine : 100 millions de FE", en: "Factory: 100 million FE"}
+    icon: draconicevolution:energy_core
+    shape: hexagon
+    size: 2
+    x: 20
+    y: 8
+    description:
+      fr:
+        - "Cent millions de FE. Ce n'est plus de la production, c'est un équilibre : un réacteur qui consomme son combustible à un rythme sûr, une turbine qui absorbe sa vapeur, une réserve qui lisse les pics, et un câblage qui ne fond pas."
+        - ""
+        - "Le Cœur n'en demandera jamais autant d'un coup, mais les paliers qui viennent oui, par vagues. Une centrale capable de cela est une centrale capable de tout le reste : l'aube d'Ysora peut compter dessus."
+      en:
+        - "One hundred million FE. This is no longer production, it is balance: a reactor burning its fuel at a safe pace, a turbine absorbing its steam, a reserve smoothing the spikes, and wiring that does not melt."
+        - ""
+        - "The Core will never ask for this much at once, but the coming stages will, in waves. A plant capable of this is a plant capable of all the rest: Ysora's dawn can count on it."
+    tasks:
+      - {type: forge_energy, value: 100000000, max_input: 1000000}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_ingot, count: 4}
+      - {type: item, item: powah:crystal_nitro, count: 4}
+      - {type: xp_levels, amount: 15}

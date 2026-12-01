@@ -1,0 +1,860 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "industrie"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "immersiveengineering:ingot_steel"
+	}
+	id: "7DDDE84292CA87E2"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2F1F940C994C36A1"]
+			icon: {
+				id: "immersiveengineering:ingot_steel"
+			}
+			id: "20DB39058B5FA0E9"
+			rewards: [{
+				count: 4
+				id: "36A1E8C3BCDD4F21"
+				item: { count: 1, id: "immersiveengineering:ingot_steel" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "0E497BE9B64D1680"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["20DB39058B5FA0E9"]
+			icon: {
+				id: "immersiveengineering:manual"
+			}
+			id: "078820F972C69AE9"
+			rewards: [{
+				id: "43339340E135A40A"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "11A5C1D6EF041FA5"
+				item: { count: 1, id: "immersiveengineering:manual" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["078820F972C69AE9"]
+			icon: {
+				id: "immersiveengineering:wire_copper"
+			}
+			id: "52B8D49D46A05EF1"
+			rewards: [{
+				count: 16
+				id: "0993FF362B1B5199"
+				item: { count: 1, id: "immersiveengineering:wire_copper" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "688DD2ADF190E6F0"
+					item: { count: 1, id: "immersiveengineering:wire_copper" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0F7E484EF12C2F7F"
+					item: { count: 1, id: "immersiveengineering:connector_lv" }
+					type: "item"
+				}
+				{
+					id: "55DF4C41E5AA5FB9"
+					item: { count: 1, id: "immersiveengineering:wirecutter" }
+					type: "item"
+				}
+				{
+					id: "3B887F67FA3E8DD5"
+					item: { count: 1, id: "immersiveengineering:voltmeter" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["52B8D49D46A05EF1"]
+			icon: {
+				id: "immersiveengineering:conveyor_basic"
+			}
+			id: "2C9255F1C81EF60D"
+			rewards: [{
+				count: 8
+				id: "4FF1220150013920"
+				item: { count: 1, id: "immersiveengineering:conveyor_basic" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "555AF3EE01B60BE9"
+					item: { count: 1, id: "immersiveengineering:conveyor_basic" }
+					type: "item"
+				}
+				{
+					id: "4FF00D720713AD99"
+					item: { count: 1, id: "immersiveengineering:sorter" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["52B8D49D46A05EF1"]
+			icon: {
+				id: "immersiveengineering:metal_press"
+			}
+			id: "5B002612B641BEEA"
+			rewards: [
+				{
+					count: 16
+					id: "3A1B0112960501DC"
+					item: { count: 1, id: "immersiveengineering:plate_steel" }
+					type: "item"
+				}
+				{
+					id: "0825609BF91DDD3F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_metalpress"
+					criterion: ""
+					id: "64A0B39C4EC412B3"
+					type: "advancement"
+				}
+				{
+					count: 64L
+					id: "6049452BCB7EDFFF"
+					item: { count: 1, id: "immersiveengineering:plate_steel" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["52B8D49D46A05EF1"]
+			icon: {
+				id: "immersiveengineering:alloy_smelter"
+			}
+			id: "5B4F76ABADCD59D7"
+			rewards: [{
+				count: 8
+				id: "0F46F7D73D167E63"
+				item: { count: 1, id: "immersiveengineering:wire_electrum" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "48BF649E0F54D92F"
+					item: { count: 1, id: "immersiveengineering:alloy_smelter" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "68C55A3BA98C146D"
+					item: { count: 1, id: "immersiveengineering:ingot_electrum" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "0062718B039E6105"
+					item: { count: 1, id: "immersiveengineering:ingot_constantan" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["5B002612B641BEEA"]
+			icon: {
+				id: "immersiveengineering:arc_furnace"
+			}
+			id: "00177CDD0FBA48D5"
+			rewards: [{
+				id: "477B18CF2FC1602E"
+				type: "xp_levels"
+				xp_levels: 4
+			}]
+			tasks: [{
+				advancement: "immersiveengineering:multiblocks/mb_arcfurnace"
+				criterion: ""
+				id: "7DEFEEA5CCC3B8FE"
+				type: "advancement"
+			}]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"5B002612B641BEEA"
+				"00177CDD0FBA48D5"
+			]
+			icon: {
+				id: "immersiveengineering:storage_steel"
+			}
+			id: "19FCAFEA98EE6CB3"
+			rewards: [
+				{
+					count: 32
+					id: "4562D5D6409D2ECE"
+					item: { count: 1, id: "immersiveengineering:plate_steel" }
+					type: "item"
+				}
+				{
+					count: 4
+					id: "6B01D4D55A312784"
+					item: { count: 1, id: "immersiveengineering:component_steel" }
+					type: "item"
+				}
+				{
+					id: "2FE50DED62D2C466"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [{
+				count: 512L
+				id: "454FDF450149843F"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/steel)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5B4F76ABADCD59D7"
+				"52B8D49D46A05EF1"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "immersiveengineering:component_electronic"
+			}
+			id: "2D885B5785AABD87"
+			rewards: [{
+				count: 8
+				id: "422821244678ABC5"
+				item: { count: 1, id: "immersiveengineering:electron_tube" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "7CDE090087F2A618"
+				item: { count: 1, id: "immersiveengineering:component_electronic" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["19FCAFEA98EE6CB3"]
+			icon: {
+				id: "immersiveengineering:squeezer"
+			}
+			id: "37D55805A309CA72"
+			rewards: [{
+				id: "2248CF5C68E320E7"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_squeezer"
+					criterion: ""
+					id: "7163E8FD8C3B9AC5"
+					type: "advancement"
+				}
+				{
+					advancement: "immersiveengineering:multiblocks/mb_fermenter"
+					criterion: ""
+					id: "3AE43D3C0BFFB5A7"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["37D55805A309CA72"]
+			icon: {
+				id: "immersiveengineering:refinery"
+			}
+			id: "73937F69249F55E4"
+			rewards: [{
+				count: 8
+				id: "0B8DA733F1F4495F"
+				item: { count: 1, id: "immersiveengineering:fluid_pipe" }
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "immersiveengineering:multiblocks/mb_refinery"
+				criterion: ""
+				id: "1C0CC3CDF2E26DD1"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["37D55805A309CA72"]
+			icon: {
+				id: "immersiveengineering:silo"
+			}
+			id: "6329CCCEE9976B3F"
+			rewards: [{
+				id: "64556FE9F121B62F"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_silo"
+					criterion: ""
+					id: "256572CD7FFE1375"
+					type: "advancement"
+				}
+				{
+					advancement: "immersiveengineering:multiblocks/mb_tank"
+					criterion: ""
+					id: "447CCE87ABB395DC"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["73937F69249F55E4"]
+			icon: {
+				id: "immersiveengineering:diesel_generator"
+			}
+			id: "6B1FB57F8F1FC5C1"
+			rewards: [{
+				count: 2
+				id: "63F3F36937AB18B3"
+				item: { count: 1, id: "immersiveengineering:capacitor_lv" }
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "immersiveengineering:multiblocks/mb_dieselgen"
+				criterion: ""
+				id: "0D00AD007F8AC3A4"
+				type: "advancement"
+			}]
+			x: 14.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["540C19CAA453C710"]
+			icon: {
+				id: "pneumaticcraft:pneumatic_dynamo"
+			}
+			id: "7D30AC4557B62325"
+			rewards: [{
+				count: 8
+				id: "045B94B8CBD07596"
+				item: { count: 1, id: "pneumaticcraft:ingot_iron_compressed" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "3725CE626F3B0D90"
+					item: { count: 1, id: "pneumaticcraft:pneumatic_dynamo" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "34792AB18F73C694"
+					item: { count: 1, id: "pneumaticcraft:advanced_pressure_tube" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6B1FB57F8F1FC5C1"
+				"7D30AC4557B62325"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "immersiveengineering:transformer"
+			}
+			id: "1D1AA2D682285A02"
+			rewards: [
+				{
+					id: "602BD0B993DCCF54"
+					item: { count: 1, id: "immersiveengineering:capacitor_mv" }
+					type: "item"
+				}
+				{
+					id: "3153009B872BBA70"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "38A223C1C335D70F"
+					item: { count: 1, id: "immersiveengineering:transformer" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7061DEE17D4F83CA"
+					item: { count: 1, id: "immersiveengineering:connector_mv" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "7B6C421B38056B3E"
+					item: { count: 1, id: "immersiveengineering:wire_electrum" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"1D1AA2D682285A02"
+				"756D288D6BECE8ED"
+			]
+			icon: {
+				id: "immersiveengineering:bucket_wheel"
+			}
+			id: "7896ECD9055C7104"
+			rewards: [
+				{
+					id: "51814C82D820E085"
+					item: { count: 1, id: "immersiveengineering:drillhead_steel" }
+					type: "item"
+				}
+				{
+					id: "20B6698B47F28C8B"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				advancement: "immersiveengineering:multiblocks/mb_excavator"
+				criterion: ""
+				id: "4CCA415C0A62244B"
+				type: "advancement"
+			}]
+			x: 18.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["20DB39058B5FA0E9"]
+			icon: {
+				id: "pneumaticcraft:pressure_tube"
+			}
+			id: "32BD73CF781F973D"
+			rewards: [{
+				count: 8
+				id: "56975F3B55E89B6E"
+				item: { count: 1, id: "pneumaticcraft:pressure_tube" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "73265ED730733DBC"
+					item: { count: 1, id: "pneumaticcraft:pressure_tube" }
+					type: "item"
+				}
+				{
+					id: "38DAE1D5A560C97A"
+					item: { count: 1, id: "pneumaticcraft:pressure_gauge" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "4C58F0DEE135CA99"
+					item: { count: 1, id: "pneumaticcraft:advanced_pressure_tube" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["32BD73CF781F973D"]
+			icon: {
+				id: "pneumaticcraft:advanced_air_compressor"
+			}
+			id: "540C19CAA453C710"
+			rewards: [{
+				id: "6B2D75DB0E7344FB"
+				item: { count: 1, id: "pneumaticcraft:air_canister" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "03870DA9A7C7AFA4"
+					item: { count: 1, id: "pneumaticcraft:advanced_air_compressor" }
+					type: "item"
+				}
+				{
+					id: "4A5B9A62F1EA1D49"
+					item: { count: 1, id: "pneumaticcraft:air_canister" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["540C19CAA453C710"]
+			icon: {
+				id: "pneumaticcraft:thermopneumatic_processing_plant"
+			}
+			id: "3C139B96417AF283"
+			rewards: [{
+				id: "4EE326E4EE4F7018"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "531A8253848D48DF"
+					item: { count: 1, id: "pneumaticcraft:thermopneumatic_processing_plant" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "15FCC0ACB05093D0"
+					item: { count: 1, id: "pneumaticcraft:heat_pipe" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3C139B96417AF283"]
+			icon: {
+				id: "pneumaticcraft:oil_bucket"
+			}
+			id: "0437BCB68271C307"
+			rewards: [{
+				count: 4
+				id: "5F859ECAF3B56A09"
+				item: { count: 1, id: "minecraft:bucket" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 8L
+				id: "55D8EE351EC5A55D"
+				item: { count: 1, id: "pneumaticcraft:oil_bucket" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0437BCB68271C307"]
+			icon: {
+				id: "pneumaticcraft:refinery"
+			}
+			id: "2FAE28D3CAE2AEF6"
+			rewards: [{
+				id: "5EF923011EC006B7"
+				type: "xp_levels"
+				xp_levels: 4
+			}]
+			tasks: [
+				{
+					id: "348A50B588CEBD7D"
+					item: { count: 1, id: "pneumaticcraft:refinery" }
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "371ED93F7D0AE704"
+					item: { count: 1, id: "pneumaticcraft:refinery_output" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2FAE28D3CAE2AEF6"]
+			icon: {
+				id: "pneumaticcraft:plastic"
+			}
+			id: "705FF153BD013584"
+			rewards: [
+				{
+					count: 32
+					id: "04BD37B9A75A0F7B"
+					item: { count: 1, id: "pneumaticcraft:plastic" }
+					type: "item"
+				}
+				{
+					count: 16
+					id: "6E5365B736CCFB65"
+					item: { count: 1, id: "pneumaticcraft:ingot_iron_compressed" }
+					type: "item"
+				}
+				{
+					id: "245FDABF2A2CFCF0"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [{
+				count: 192L
+				id: "17F462C9DE6EE0BD"
+				item: { count: 1, id: "pneumaticcraft:plastic" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["705FF153BD013584"]
+			icon: {
+				id: "pneumaticcraft:uv_light_box"
+			}
+			id: "00A7FC2AD593E05A"
+			rewards: [{
+				count: 4
+				id: "7FA1387B205F5090"
+				item: { count: 1, id: "pneumaticcraft:empty_pcb" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "438A854BAB880488"
+					item: { count: 1, id: "pneumaticcraft:uv_light_box" }
+					type: "item"
+				}
+				{
+					id: "68FF483932B07881"
+					item: { count: 1, id: "pneumaticcraft:etching_tank" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "07DC5B17748D7D20"
+					item: { count: 1, id: "pneumaticcraft:empty_pcb" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["00A7FC2AD593E05A"]
+			icon: {
+				id: "pneumaticcraft:printed_circuit_board"
+			}
+			id: "0D5746937A6B1177"
+			rewards: [
+				{
+					count: 4
+					id: "4AEFE7DC41CEB69F"
+					item: { count: 1, id: "pneumaticcraft:printed_circuit_board" }
+					type: "item"
+				}
+				{
+					id: "78C3DB5F77571998"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3B7DAE79F51C4E4E"
+					item: { count: 1, id: "pneumaticcraft:printed_circuit_board" }
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "5FFBF1FB3267AEE3"
+					item: { count: 1, id: "pneumaticcraft:transistor" }
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "251D8C8F7FE83F19"
+					item: { count: 1, id: "pneumaticcraft:capacitor" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"2D885B5785AABD87"
+				"0D5746937A6B1177"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "galactic:valve_circuit"
+			}
+			id: "6A7A5DB5BC608D5F"
+			rewards: [
+				{
+					count: 4
+					id: "35D604B04977C384"
+					item: { count: 1, id: "galactic:valve_circuit" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4B514D2417C5E879"
+					item: { count: 1, id: "galactic:pressure_cell" }
+					type: "item"
+				}
+				{
+					id: "3A44795223558CA1"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 32L
+				id: "0E1A8C756295FA73"
+				item: { count: 1, id: "galactic:valve_circuit" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["0D5746937A6B1177"]
+			icon: {
+				id: "pneumaticcraft:assembly_controller"
+			}
+			id: "412A023D8DC7AEFC"
+			rewards: [{
+				id: "45F7E1662EAA1E34"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [
+				{
+					id: "12BFD2114FA76CFE"
+					item: { count: 1, id: "pneumaticcraft:assembly_controller" }
+					type: "item"
+				}
+				{
+					id: "4333E6A8762D3E12"
+					item: { count: 1, id: "pneumaticcraft:assembly_platform" }
+					type: "item"
+				}
+				{
+					id: "566F8EFEFDCD7DB0"
+					item: { count: 1, id: "pneumaticcraft:assembly_drill" }
+					type: "item"
+				}
+				{
+					id: "590FC729CB78687C"
+					item: { count: 1, id: "pneumaticcraft:assembly_laser" }
+					type: "item"
+				}
+				{
+					id: "1CA8C5461EF9D908"
+					item: { count: 1, id: "pneumaticcraft:assembly_io_unit_import" }
+					type: "item"
+				}
+				{
+					id: "614D356A5C052FBA"
+					item: { count: 1, id: "pneumaticcraft:assembly_io_unit_export" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"0D5746937A6B1177"
+				"756D288D6BECE8ED"
+			]
+			icon: {
+				id: "pneumaticcraft:drone"
+			}
+			id: "4F7B58B29E60C822"
+			rewards: [
+				{
+					count: 8
+					id: "528C117E4487C18B"
+					item: { count: 1, id: "pneumaticcraft:programming_puzzle" }
+					type: "item"
+				}
+				{
+					id: "46C4800E2665166F"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "61639E6DBE6C76F6"
+					item: { count: 1, id: "pneumaticcraft:programmer" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "46CA40521974D255"
+					item: { count: 1, id: "pneumaticcraft:drone" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "7789229C88E61125"
+					item: { count: 1, id: "pneumaticcraft:programming_puzzle" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 6.0d
+		}
+	]
+}

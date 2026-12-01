@@ -1,0 +1,749 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "minerais"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "mekanism:ingot_osmium"
+	}
+	id: "4C04581E5A6DDFF1"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["001BF2790F06331F"]
+			icon: {
+				id: "mekanism:ingot_osmium"
+			}
+			id: "39162BE15A8D11BA"
+			rewards: [{
+				id: "46FF36255401EE02"
+				item: { count: 1, id: "minecraft:iron_pickaxe" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "7C701A5D3FD0609F"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39162BE15A8D11BA"]
+			icon: {
+				id: "mekanism:raw_osmium"
+			}
+			id: "55E6D89A4CFFD24F"
+			rewards: [
+				{
+					count: 32
+					id: "39E1A5083C0809E0"
+					item: { count: 1, id: "minecraft:torch" }
+					type: "item"
+				}
+				{
+					id: "44093A9EADA24CC5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "26FB660285F2805C"
+					item: { count: 1, id: "mekanism:raw_osmium" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "2B51B0E1AA68A3A0"
+					item: { count: 1, id: "mekanism:raw_tin" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["55E6D89A4CFFD24F"]
+			icon: {
+				id: "create:crushing_wheel"
+			}
+			id: "17C28DFEBF655994"
+			rewards: [{
+				count: 16
+				id: "57A047F71593FBD3"
+				item: { count: 1, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 64L
+				id: "1008E7BDDF64318F"
+				item: { count: 1, id: "create:crushed_raw_tin" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["55E6D89A4CFFD24F"]
+			icon: {
+				id: "immersiveengineering:crusher"
+			}
+			id: "599CBFDE47B62A6B"
+			rewards: [{
+				count: 16
+				id: "6C6BBEC148E58FB6"
+				item: { count: 1, id: "immersiveengineering:dust_iron" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_crusher"
+					criterion: ""
+					id: "4507A0F6E78E47D5"
+					type: "advancement"
+				}
+				{
+					count: 32L
+					id: "1C98A00A5EC3A968"
+					item: { count: 1, id: "immersiveengineering:dust_iron" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"55E6D89A4CFFD24F"
+				"1FB69DDC07E04B42"
+			]
+			icon: {
+				id: "mekanism:enrichment_chamber"
+			}
+			id: "0D25903077F1334E"
+			rewards: [{
+				count: 16
+				id: "0008F24850867974"
+				item: { count: 1, id: "mekanism:dust_iron" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 32L
+				id: "61417326AB3AC13F"
+				item: { count: 1, id: "mekanism:dust_iron" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"17C28DFEBF655994"
+				"599CBFDE47B62A6B"
+				"0D25903077F1334E"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:copper_ingot"
+			}
+			id: "66F5EB1632832B7B"
+			rewards: [
+				{
+					count: 32
+					id: "6F94AD40F8B2151D"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+				{
+					id: "0ED5339AD61BB45C"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				count: 256L
+				id: "7A2BD93535480AA4"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/copper)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66F5EB1632832B7B"]
+			icon: {
+				id: "mekanism:basic_enriching_factory"
+			}
+			id: "7D365D99D2F87736"
+			rewards: [
+				{
+					id: "12C368D462760D7F"
+					item: { count: 1, id: "mekanism:basic_tier_installer" }
+					type: "item"
+				}
+				{
+					id: "53F7D6DEF691DD45"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [
+				{
+					id: "6E29D02C75A71463"
+					item: { count: 1, id: "mekanism:basic_enriching_factory" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "023BEBD57AAD40FE"
+					item: { count: 1, id: "mekanism:basic_tier_installer" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D365D99D2F87736"]
+			icon: {
+				id: "mekanism:basic_logistical_transporter"
+			}
+			id: "743A2EA78F2D18BD"
+			rewards: [{
+				count: 16
+				id: "2505EA60AD02769C"
+				item: { count: 1, id: "mekanism:basic_logistical_transporter" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "21144330CFD1B762"
+					item: { count: 1, id: "mekanism:basic_logistical_transporter" }
+					type: "item"
+				}
+				{
+					id: "24E20F0DF9A342CF"
+					item: { count: 1, id: "mekanism:logistical_sorter" }
+					type: "item"
+				}
+				{
+					id: "5E42D5872FAE656C"
+					item: { count: 1, id: "mekanism:configurator" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"66F5EB1632832B7B"
+				"4A05905B53FB8C87"
+			]
+			icon: {
+				id: "mekanism:electrolytic_separator"
+			}
+			id: "04BFEAA6C0F0A932"
+			rewards: [{
+				count: 8
+				id: "24AE8186EEDAE13F"
+				item: { count: 1, id: "mekanism:basic_pressurized_tube" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "30B23C5AC4FB40C4"
+					item: { count: 1, id: "mekanism:electrolytic_separator" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "542BCD446C0E051B"
+					item: { count: 1, id: "mekanism:basic_pressurized_tube" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["04BFEAA6C0F0A932"]
+			icon: {
+				id: "mekanism:purification_chamber"
+			}
+			id: "27DC9389C01A0AB6"
+			rewards: [{
+				id: "6760AC1BC69AA486"
+				type: "xp_levels"
+				xp_levels: 4
+			}]
+			tasks: [
+				{
+					id: "02636FEDC3624E6F"
+					item: { count: 1, id: "mekanism:purification_chamber" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "52672DF08C9C120D"
+					item: { count: 1, id: "mekanism:clump_iron" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["27DC9389C01A0AB6"]
+			icon: {
+				id: "mekanism:chemical_injection_chamber"
+			}
+			id: "0E83EB3CA8009AA4"
+			rewards: [{
+				id: "1BDE810E4D0A34AB"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [
+				{
+					id: "695A60AAA65AB5C2"
+					item: { count: 1, id: "mekanism:chemical_infuser" }
+					type: "item"
+				}
+				{
+					id: "62C0C2CE8DBC42E1"
+					item: { count: 1, id: "mekanism:chemical_injection_chamber" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "59533C32463B2DE4"
+					item: { count: 1, id: "mekanism:shard_iron" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0E83EB3CA8009AA4"]
+			icon: {
+				id: "mekanism:chemical_crystallizer"
+			}
+			id: "0E5EA6481AD7F4E2"
+			rewards: [
+				{
+					count: 2
+					id: "6A0819BA1808FF28"
+					item: { count: 1, id: "mekanism:advanced_tier_installer" }
+					type: "item"
+				}
+				{
+					id: "601877DD3B371B17"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "336FD429FF934874"
+					item: { count: 1, id: "mekanism:chemical_dissolution_chamber" }
+					type: "item"
+				}
+				{
+					id: "745FDD3207A67F87"
+					item: { count: 1, id: "mekanism:chemical_washer" }
+					type: "item"
+				}
+				{
+					id: "66C9A47886C2CFF4"
+					item: { count: 1, id: "mekanism:chemical_crystallizer" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "28FFC27974C2DD86"
+					item: { count: 1, id: "mekanism:crystal_iron" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"743A2EA78F2D18BD"
+				"27DC9389C01A0AB6"
+			]
+			icon: {
+				id: "mekanism:digital_miner"
+			}
+			id: "3335821D03118165"
+			rewards: [
+				{
+					id: "1243109B15E375E2"
+					item: { count: 1, id: "mekanism:upgrade_speed" }
+					type: "item"
+				}
+				{
+					id: "18EBDDD6781348B7"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [{
+				id: "794EDDD8043DB217"
+				item: { count: 1, id: "mekanism:digital_miner" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D25903077F1334E"]
+			icon: {
+				id: "mekanism:alloy_reinforced"
+			}
+			id: "715F87E1E30D07BD"
+			rewards: [{
+				count: 4
+				id: "27F53B4215500E4B"
+				item: { count: 1, id: "mekanism:alloy_infused" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 16L
+					id: "1D0899A058576CF6"
+					item: { count: 1, id: "mekanism:alloy_infused" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "1B5892DD069002FA"
+					item: { count: 1, id: "mekanism:alloy_reinforced" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["715F87E1E30D07BD"]
+			icon: {
+				id: "mekanism:steel_casing"
+			}
+			id: "2E6D391AF609A72E"
+			rewards: [
+				{
+					count: 4
+					id: "584EB539ABD5C3BA"
+					item: { count: 1, id: "mekanism:steel_casing" }
+					type: "item"
+				}
+				{
+					id: "5DC4E82275D4977D"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				count: 24L
+				id: "66147E8CB6ECA3F1"
+				item: { count: 1, id: "mekanism:steel_casing" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"7D365D99D2F87736"
+				"66F5EB1632832B7B"
+			]
+			icon: {
+				id: "mekanism:ingot_tin"
+			}
+			id: "336F803143F7FB3F"
+			rewards: [
+				{
+					count: 8
+					id: "0986EDE0F235A51B"
+					item: { count: 1, id: "mekanism:ingot_bronze" }
+					type: "item"
+				}
+				{
+					id: "6549BA58A36E6ED1"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				count: 256L
+				id: "3F4CDB9A16088AD7"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/tin)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 16.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7D365D99D2F87736"]
+			icon: {
+				id: "create:zinc_ingot"
+			}
+			id: "289B308335D3A978"
+			rewards: [
+				{
+					count: 16
+					id: "473F0501E0F7C4AB"
+					item: { count: 1, id: "create:zinc_ingot" }
+					type: "item"
+				}
+				{
+					id: "422E4DD8134A182C"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				count: 256L
+				id: "26C903B8C4B109E9"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/zinc)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0E5EA6481AD7F4E2"
+				"7D365D99D2F87736"
+			]
+			icon: {
+				id: "mekanism:ingot_osmium"
+			}
+			id: "5CEC39676E51BA36"
+			rewards: [
+				{
+					count: 4
+					id: "2B180D95A205A3D7"
+					item: { count: 1, id: "mekanism:advanced_tier_installer" }
+					type: "item"
+				}
+				{
+					count: 16
+					id: "5989E27EC596C4BB"
+					item: { count: 1, id: "mekanism:alloy_infused" }
+					type: "item"
+				}
+				{
+					id: "2F1AC0B19F43122C"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 1000L
+				id: "07653D6E2A36A63B"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/osmium)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 18.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0E83EB3CA8009AA4"]
+			icon: {
+				id: "mekanism:ingot_lead"
+			}
+			id: "10B9CBB00EAEE841"
+			rewards: [
+				{
+					count: 16
+					id: "2ABE30F7DA3A6989"
+					item: { count: 1, id: "mekanism:ingot_lead" }
+					type: "item"
+				}
+				{
+					id: "555114BF678F1863"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				count: 256L
+				id: "50193C160E0298A6"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/lead)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 16.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0E83EB3CA8009AA4"]
+			icon: {
+				id: "immersiveengineering:ingot_nickel"
+			}
+			id: "719EF7BA329A8C03"
+			rewards: [
+				{
+					count: 16
+					id: "6984FA159559752B"
+					item: { count: 1, id: "immersiveengineering:ingot_nickel" }
+					type: "item"
+				}
+				{
+					id: "7DF71325130EF2D0"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 128L
+					id: "14D754CF877BA01C"
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/nickel)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
+					type: "item"
+				}
+				{
+					count: 128L
+					id: "408D8C39F8002F24"
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/aluminum)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0E5EA6481AD7F4E2"]
+			icon: {
+				id: "minecraft:gold_ingot"
+			}
+			id: "74582AB16EB5FA09"
+			rewards: [
+				{
+					count: 8
+					id: "7F24C0A8F0425905"
+					item: { count: 1, id: "immersiveengineering:ingot_electrum" }
+					type: "item"
+				}
+				{
+					id: "47FB106937E5EE17"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [
+				{
+					count: 64L
+					id: "596FF403F4136A70"
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/silver)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
+					type: "item"
+				}
+				{
+					count: 128L
+					id: "17585DACF13EA04E"
+					item: { count: 1, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5CEC39676E51BA36"]
+			icon: {
+				id: "mekanism:ingot_uranium"
+			}
+			id: "020428232F35F5F7"
+			rewards: [
+				{
+					count: 16
+					id: "5B75F1F0DEBCEE63"
+					item: { count: 1, id: "mekanism:ingot_lead" }
+					type: "item"
+				}
+				{
+					id: "2F2E1B58A63C13F7"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [{
+				count: 64L
+				id: "142ADF2E0455E06B"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "item_tag(c:ingots/uranium)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 20.0d
+			y: 3.0d
+		}
+	]
+}

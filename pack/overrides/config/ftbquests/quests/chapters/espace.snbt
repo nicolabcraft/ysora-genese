@@ -1,0 +1,610 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "espace"
+	group: "47081FBD6D6F522F"
+	icon: {
+		id: "ad_astra:tier_1_rocket"
+	}
+	id: "1BEA281A5C4D9B76"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2998B59E5E56AB05"]
+			icon: {
+				id: "ad_astra:tier_1_rocket"
+			}
+			id: "4AF5B5F4CCFF4D66"
+			rewards: [{
+				count: 4
+				id: "126375D58E199D0E"
+				item: { count: 1, id: "galactic:survival_ration" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "7192EA752D616F80"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4AF5B5F4CCFF4D66"]
+			icon: {
+				id: "ad_astra:oxygen_loader"
+			}
+			id: "2AA94EED89A5C435"
+			rewards: [{
+				id: "4A12A9B2628D31CE"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "4FCD2451C6E99C98"
+				item: { count: 1, id: "ad_astra:oxygen_loader" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2AA94EED89A5C435"]
+			icon: {
+				id: "ad_astra:oxygen_distributor"
+			}
+			id: "4ED9110837774F09"
+			rewards: [{
+				id: "78C93F268214C020"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [
+				{
+					id: "4468A583CFB25F8F"
+					item: { count: 1, id: "ad_astra:oxygen_distributor" }
+					type: "item"
+				}
+				{
+					id: "182C0767D88AE0FE"
+					item: { count: 1, id: "ad_astra:airlock" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4ED9110837774F09"]
+			icon: {
+				id: "ad_astra:gravity_normalizer"
+			}
+			id: "098B83D372EB5613"
+			rewards: [{
+				id: "5A9949C8200FFFFC"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [{
+				id: "3AD1090E7EC13794"
+				item: { count: 1, id: "ad_astra:gravity_normalizer" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4AF5B5F4CCFF4D66"]
+			icon: {
+				id: "ad_astra:fuel_refinery"
+			}
+			id: "577CA157E1217DBD"
+			rewards: [
+				{
+					count: 4
+					id: "67082407694C9D9C"
+					item: { count: 1, id: "ad_astra:steel_ingot" }
+					type: "item"
+				}
+				{
+					id: "773B60D3550C3C4F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "30034C4DC69BB8B6"
+				item: { count: 1, id: "ad_astra:fuel_bucket" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4AF5B5F4CCFF4D66"]
+			icon: {
+				id: "patchouli:guide_book"
+			}
+			id: "63B8DB322F508228"
+			rewards: [{
+				id: "1F9896C65653DE3F"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "344F524F08AE2D4B"
+				item: {
+					components: {
+						"patchouli:book": "ad_astra:astrodux"
+					}
+					count: 1
+					id: "patchouli:guide_book"
+				}
+				type: "item"
+			}]
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["38ACC45FFFCBD3AF"]
+			icon: {
+				id: "ad_astra:tier_1_rover"
+			}
+			id: "3712B3DE8978D7A2"
+			rewards: [{
+				id: "01C8FD20C8BF2549"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [{
+				id: "432DE0D0F0D130EC"
+				item: { count: 1, id: "ad_astra:tier_1_rover" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["38ACC45FFFCBD3AF"]
+			icon: {
+				id: "mekanism:jetpack"
+			}
+			id: "3BE100819C7C0675"
+			rewards: [{
+				id: "13D9DA903C0C2761"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [{
+				id: "35360CB3BE4355A3"
+				item: { count: 1, id: "mekanism:jetpack" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"3712B3DE8978D7A2"
+				"3BE100819C7C0675"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:compass"
+			}
+			id: "113454A21BE4FA33"
+			rewards: [
+				{
+					count: 2
+					id: "11D070AA3B9C0E59"
+					item: { count: 1, id: "ad_astra:desh_plate" }
+					type: "item"
+				}
+				{
+					id: "5A0680B387566BF1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "2D84B9BCF0971CFB"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["38ACC45FFFCBD3AF"]
+			icon: {
+				id: "ad_astra:lunarian_wandering_trader_spawn_egg"
+			}
+			id: "5D523015C7941404"
+			rewards: [
+				{
+					count: 4
+					id: "1836864CBC4F0892"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+				{
+					id: "673DE6C55114047F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				id: "2C27FFA1F23FA3D5"
+				structure: "ad_astra:lunarian_village"
+				type: "structure"
+			}]
+			x: 8.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["11A97EB0598C82BE"]
+			icon: {
+				id: "ad_astra:desh_block"
+			}
+			id: "019AD82B56BF7E93"
+			rewards: [
+				{
+					count: 16
+					id: "1F80D9E948FFC9BF"
+					item: { count: 1, id: "ad_astra:desh_plate" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "6C46AB5783F4BF0B"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "42736C334DADD2EB"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 16L
+				id: "37F26FF4DA4F1A84"
+				item: { count: 1, id: "ad_astra:desh_block" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"019AD82B56BF7E93"
+				"577CA157E1217DBD"
+			]
+			icon: {
+				id: "ad_astra:tier_2_rocket"
+			}
+			id: "133D3B59DD97D339"
+			rewards: [{
+				id: "53E2CD6B43F12BBB"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "54D428D83478DCBC"
+				item: { count: 1, id: "ad_astra:tier_2_rocket" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["133D3B59DD97D339"]
+			icon: {
+				id: "ad_astra:earth_globe"
+			}
+			id: "7A9B41E26CA43B0D"
+			optional: true
+			rewards: [{
+				id: "0C62B742F3BBE5F8"
+				type: "xp"
+				xp: 80
+			}]
+			tasks: [{
+				dimension: "ad_astra:earth_orbit"
+				id: "2F6A6DA0F9C0583C"
+				type: "dimension"
+			}]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["133D3B59DD97D339"]
+			icon: {
+				id: "ad_astra:mars_globe"
+			}
+			id: "18DF6B461729975C"
+			rewards: [{
+				id: "188220AA5068D66B"
+				type: "xp_levels"
+				xp_levels: 6
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				dimension: "ad_astra:mars"
+				id: "53033D00109CE480"
+				type: "dimension"
+			}]
+			x: 12.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["18DF6B461729975C"]
+			icon: {
+				id: "ad_astra:mars_stone_bricks"
+			}
+			id: "736BD4856AADE19F"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "1FA574DC3055ADE9"
+					item: { count: 1, id: "minecraft:diamond" }
+					type: "item"
+				}
+				{
+					id: "1381BE649B4ED9AD"
+					type: "xp"
+					xp: 90
+				}
+			]
+			tasks: [{
+				id: "7975C8374255CD47"
+				structure: "ad_astra:mars_temple"
+				type: "structure"
+			}]
+			x: 14.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["18DF6B461729975C"]
+			icon: {
+				id: "ad_astra:ostrum_ingot"
+			}
+			id: "534E909411D219E8"
+			rewards: [
+				{
+					count: 16
+					id: "22CD5FBA3DCB5DE8"
+					item: { count: 1, id: "ad_astra:ostrum_plate" }
+					type: "item"
+				}
+				{
+					count: 6
+					id: "3734298459A5EF6A"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "58DEDFC23BA581A3"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 64L
+				id: "58DF2BD553A11127"
+				item: { count: 1, id: "ad_astra:ostrum_ingot" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["534E909411D219E8"]
+			icon: {
+				id: "ad_astra:tier_3_rocket"
+			}
+			id: "61B4B126769C52AC"
+			rewards: [{
+				id: "5B661259C4D747D4"
+				type: "xp_levels"
+				xp_levels: 6
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "0F8C97BAC4A77F39"
+				item: { count: 1, id: "ad_astra:tier_3_rocket" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["61B4B126769C52AC"]
+			icon: {
+				id: "ad_astra:venus_globe"
+			}
+			id: "0878C04F4C04531E"
+			rewards: [{
+				id: "7931A638A47E1834"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				dimension: "ad_astra:venus"
+				id: "43D38683E39F973B"
+				type: "dimension"
+			}]
+			x: 16.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["61B4B126769C52AC"]
+			icon: {
+				id: "ad_astra:mercury_globe"
+			}
+			id: "2535C1A79EE320E0"
+			optional: true
+			rewards: [{
+				id: "15D1990D09FFA50B"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				dimension: "ad_astra:mercury"
+				id: "0B862658C1146A95"
+				type: "dimension"
+			}]
+			x: 16.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["0878C04F4C04531E"]
+			icon: {
+				id: "ad_astra:calorite_ingot"
+			}
+			id: "680863E812EFB815"
+			rewards: [
+				{
+					count: 16
+					id: "20511062F76E68DB"
+					item: { count: 1, id: "ad_astra:calorite_plate" }
+					type: "item"
+				}
+				{
+					count: 6
+					id: "6DB42763C3F06F3C"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "2135569A71B99042"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 64L
+				id: "561EEACB8D3E44AA"
+				item: { count: 1, id: "ad_astra:calorite_ingot" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["680863E812EFB815"]
+			icon: {
+				id: "ad_astra:tier_4_rocket"
+			}
+			id: "3C54E8B386412A5F"
+			rewards: [{
+				id: "6054D60AC3D898CB"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "29445D3BEE2767DA"
+				item: { count: 1, id: "ad_astra:tier_4_rocket" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C54E8B386412A5F"]
+			icon: {
+				id: "ad_astra:cryo_freezer"
+			}
+			id: "3AA2AF53BF2C5A25"
+			rewards: [{
+				id: "04D4D7EB8A5FA1AA"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "2456C8D14E8E6202"
+				item: { count: 1, id: "ad_astra:cryo_fuel_bucket" }
+				type: "item"
+			}]
+			x: 22.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["3C54E8B386412A5F"]
+			icon: {
+				id: "ad_astra:glacio_globe"
+			}
+			id: "4C3AA9732FC80B9E"
+			rewards: [{
+				id: "6D3F3BE6F99666FE"
+				type: "xp_levels"
+				xp_levels: 10
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				dimension: "ad_astra:glacio"
+				id: "0FA36B9A6EA67484"
+				type: "dimension"
+			}]
+			x: 22.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"18DF6B461729975C"
+				"0878C04F4C04531E"
+				"4C3AA9732FC80B9E"
+			]
+			icon: {
+				id: "ad_astra:desh_block"
+			}
+			id: "009257D3E2B1136D"
+			rewards: [
+				{
+					count: 8
+					id: "29C440C31749F5D6"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6BCFEECC942C85C0"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+				{
+					id: "45BE1ED1FA926857"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "3CC1238AAE6B6972"
+				type: "checkmark"
+			}]
+			x: 24.0d
+			y: 8.0d
+		}
+	]
+}

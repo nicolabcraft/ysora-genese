@@ -437,6 +437,8 @@ def cmd_boot(args) -> int:
         "started": done is not None, "startup_seconds": round(done, 1) if done else None,
         "exit_code": p.returncode, "saved_on_stop": saved, "log_errors": len(errs),
         "kubejs_errors": {k: len(v) for k, v in kjs.items()},
+        "invalid_items": sorted(set(re.findall(r"Tried to load invalid item: .*?minecraft:item\]: ([a-z0-9_.:/-]+)", text))),
+        "gs_check": (re.findall(r"\[GS-CHECK\] (\d+ OK, \d+ FAIL)", text) or [None])[-1],
     }
     BUILD.mkdir(exist_ok=True)
     (BUILD / "boot-report.json").write_text(json.dumps({**report, "errors": errs[:200], "kubejs": kjs}, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -449,7 +451,8 @@ def cmd_boot(args) -> int:
     crash = sorted((srv / "crash-reports").glob("*.txt")) if (srv / "crash-reports").exists() else []
     if crash:
         print("  CRASH", crash[-1])
-    ok = done is not None and not any(kjs.values()) and not crash
+    ok = (done is not None and not any(kjs.values()) and not crash and not report["invalid_items"]
+          and (report["gs_check"] is None or report["gs_check"].endswith(" 0 FAIL")))
     if args.strict:
         ok = ok and not errs
     return 0 if ok else 1

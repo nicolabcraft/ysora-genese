@@ -1,0 +1,495 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "gardiens"
+	group: "2D3BDB319DF826CC"
+	icon: {
+		id: "cataclysm:ignis_spawn_egg"
+	}
+	id: "47AE6600B75C9E3A"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6EEC212CB6EB8421"]
+			icon: {
+				id: "cataclysm:ignis_spawn_egg"
+			}
+			id: "67984D76A5158288"
+			rewards: [{
+				count: 4
+				id: "6A3CDEF14641C7D8"
+				item: { count: 1, id: "galactic:survival_ration" }
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "677A2A271BB03160"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["67984D76A5158288"]
+			icon: {
+				id: "minecraft:golden_apple"
+			}
+			id: "69246FBEF9804B94"
+			rewards: [{
+				id: "6DD6CF93B49500AA"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [
+				{
+					count: 4L
+					id: "542A52E84AAC8ABC"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "456E4A21D97F4F5E"
+					item: { count: 1, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["69246FBEF9804B94"]
+			icon: {
+				id: "minecraft:obsidian"
+			}
+			id: "4F45DF5B7EA990DB"
+			rewards: [{
+				id: "7CEBE6EFF16BA4D4"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "039B05C75362A503"
+				type: "checkmark"
+			}]
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["67984D76A5158288"]
+			icon: {
+				id: "gateways:gate_pearl"
+			}
+			id: "7F5F5B3748031898"
+			rewards: [{
+				id: "27844FDD147FA0E2"
+				type: "xp"
+				xp: 70
+			}]
+			tasks: [{
+				id: "07620062A7F4A5E8"
+				item: { count: 1, id: "gateways:gate_pearl" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7F5F5B3748031898"]
+			icon: {
+				id: "minecraft:slime_ball"
+			}
+			id: "635D7753EFD02E25"
+			rewards: [
+				{
+					count: 8
+					id: "76BC7EDEFADB4F98"
+					item: { count: 1, id: "minecraft:slime_ball" }
+					type: "item"
+				}
+				{
+					id: "20D9AEE4C0558CFB"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [{
+				entity: "minecraft:slime"
+				id: "7422760C16B23877"
+				type: "kill"
+				value: 12L
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["635D7753EFD02E25"]
+			icon: {
+				id: "minecraft:zombie_head"
+			}
+			id: "796634358D544664"
+			rewards: [
+				{
+					count: 8
+					id: "1EED9039378323F4"
+					item: { count: 1, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+				{
+					id: "47A9AF199CC67474"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				entity: "minecraft:witch"
+				id: "35F923FF4AF7F655"
+				type: "kill"
+				value: 3L
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["635D7753EFD02E25"]
+			icon: {
+				id: "minecraft:wither_skeleton_skull"
+			}
+			id: "7CADBF1792CEAEEA"
+			rewards: [
+				{
+					count: 8
+					id: "7FC635335AA7C872"
+					item: { count: 1, id: "minecraft:blaze_rod" }
+					type: "item"
+				}
+				{
+					id: "508CD1A808B2AB95"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [{
+				entity: "minecraft:wither_skeleton"
+				id: "126C654E8161E18C"
+				type: "kill"
+				value: 10L
+			}]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"796634358D544664"
+				"7CADBF1792CEAEEA"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:iron_sword"
+			}
+			id: "042067B247AFD41F"
+			rewards: [
+				{
+					count: 2
+					id: "3BE6C8370496987D"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+				{
+					id: "002AAE62F5C2DFF2"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				id: "52AA4D8217414C73"
+				type: "checkmark"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["69246FBEF9804B94"]
+			icon: {
+				id: "cataclysm:flame_eye"
+			}
+			id: "18B7788145C55D65"
+			rewards: [{
+				id: "61D132D727814C36"
+				type: "xp"
+				xp: 80
+			}]
+			tasks: [{
+				id: "6800BE27ECBFDB72"
+				item: { count: 1, id: "cataclysm:flame_eye" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["18B7788145C55D65"]
+			icon: {
+				id: "cataclysm:ignis_spawn_egg"
+			}
+			id: "4207A1B2C0558E99"
+			rewards: [
+				{
+					count: 2
+					id: "7930D4F1DAF3D033"
+					item: { count: 1, id: "cataclysm:ignitium_ingot" }
+					type: "item"
+				}
+				{
+					id: "41C24D674F8E63C0"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				entity: "cataclysm:ignis"
+				id: "3E431D6FDCBAC13D"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["69246FBEF9804B94"]
+			icon: {
+				id: "cataclysm:monstrous_eye"
+			}
+			id: "51353BA15D7EED36"
+			rewards: [{
+				id: "4A6B7B808CEF48BD"
+				type: "xp"
+				xp: 80
+			}]
+			tasks: [{
+				id: "6EF915960900BCEA"
+				item: { count: 1, id: "cataclysm:monstrous_eye" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["51353BA15D7EED36"]
+			icon: {
+				id: "cataclysm:netherite_monstrosity_spawn_egg"
+			}
+			id: "4EBB939A8AEAC02F"
+			rewards: [{
+				id: "1ED34F7387AAA3EC"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				entity: "cataclysm:netherite_monstrosity"
+				id: "16C51748FCE4F12A"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["69246FBEF9804B94"]
+			icon: {
+				id: "cataclysm:mech_eye"
+			}
+			id: "136FE2CD5ADFE55A"
+			rewards: [{
+				id: "2AC7F03E87877FFB"
+				type: "xp"
+				xp: 80
+			}]
+			tasks: [{
+				id: "73DE8D5DEEB76849"
+				item: { count: 1, id: "cataclysm:mech_eye" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["136FE2CD5ADFE55A"]
+			icon: {
+				id: "cataclysm:the_harbinger_spawn_egg"
+			}
+			id: "57215054F6D3CEC0"
+			rewards: [{
+				id: "30FCE826A72730A6"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				entity: "cataclysm:the_harbinger"
+				id: "136D279DEC9CAEFA"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"4207A1B2C0558E99"
+				"4EBB939A8AEAC02F"
+				"57215054F6D3CEC0"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			id: "70E6236FABC4E754"
+			rewards: [
+				{
+					count: 2
+					id: "704ED40FF7C02936"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+				{
+					id: "2C55C810F7BAB7A7"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				id: "1D64AD159484AE54"
+				type: "checkmark"
+			}]
+			x: 8.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["70E6236FABC4E754"]
+			icon: {
+				id: "galactic:architect_fragment"
+			}
+			id: "69E3DA6D9F56452B"
+			rewards: [
+				{
+					count: 8
+					id: "22661E0EA5CBA47B"
+					item: { count: 1, id: "minecraft:diamond" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "6633AB53DCD6D7F0"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "7372579C80FC03C6"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 32L
+				id: "04273E5BFD2C2D7F"
+				item: { count: 1, id: "galactic:architect_fragment" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"69246FBEF9804B94"
+				"4D596F3AFD67D0C6"
+			]
+			icon: {
+				id: "cataclysm:void_eye"
+			}
+			id: "715F40C8F408004C"
+			rewards: [{
+				id: "54149A81E5A7E087"
+				type: "xp"
+				xp: 100
+			}]
+			tasks: [{
+				id: "66876F364FE8FF0E"
+				item: { count: 1, id: "cataclysm:void_eye" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["715F40C8F408004C"]
+			icon: {
+				id: "cataclysm:ender_guardian_spawn_egg"
+			}
+			id: "1D261DB8639746B1"
+			rewards: [{
+				id: "506BEC7AAB174D95"
+				type: "xp_levels"
+				xp_levels: 10
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				entity: "cataclysm:ender_guardian"
+				id: "1A12C2A6B253A67D"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 17.0d
+		}
+		{
+			dependencies: [
+				"69E3DA6D9F56452B"
+				"042067B247AFD41F"
+			]
+			icon: {
+				id: "galactic:decoded_fragment"
+			}
+			id: "65B4764BF1819349"
+			rewards: [
+				{
+					count: 4
+					id: "2320E527AB1D805E"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "5B5F2EAA18F156C6"
+					item: { count: 1, id: "galactic:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "1EC9B3E84F3F33D1"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "54FFDE6C800D8C4A"
+				type: "checkmark"
+			}]
+			x: 12.0d
+			y: 10.0d
+		}
+	]
+}
