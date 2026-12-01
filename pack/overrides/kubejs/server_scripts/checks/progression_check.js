@@ -100,6 +100,10 @@ const GS_MACHINES = [
   ['functionalstorage:diamond_upgrade', ['c:ingots/steel']],
   ['functionalstorage:gold_upgrade', ['c:ingots/steel']],
   ['waystones:warp_stone', ['galactic:decoded_fragment']],
+  ['extendedae:machine_frame', ['galactic:ionic_processor']],
+  ['advanced_ae:quantum_alloy', ['galactic:decoded_fragment'], '_from_block$'],
+  ['waystones:warp_scroll', ['irons_spellbooks:arcane_essence']],
+  ['waystones:return_scroll', ['irons_spellbooks:arcane_essence']],
 ]
 
 // Sorties qu'aucune recette du type donné ne doit produire (contournements fermés).
