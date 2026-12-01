@@ -1,6 +1,7 @@
 package fr.galacticscience.gscore;
 
 import fr.galacticscience.gscore.boss.GuardianConfig;
+import fr.galacticscience.gscore.engine.EngineConfig;
 import fr.galacticscience.gscore.gate.GateConfig;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import fr.galacticscience.gscore.registry.ModBlocks;
@@ -25,5 +26,6 @@ public final class GsCore {
         container.registerConfig(ModConfig.Type.SERVER, GsConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, GateConfig.SPEC, "gscore-gate-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, GuardianConfig.SPEC, "gscore-boss-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, EngineConfig.SPEC, "gscore-engine-server.toml");
     }
 }

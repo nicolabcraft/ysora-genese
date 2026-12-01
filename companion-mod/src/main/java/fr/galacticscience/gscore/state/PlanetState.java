@@ -22,6 +22,13 @@ public final class PlanetState extends SavedData {
     private static final String CORE_DIMENSION_KEY = "core_dimension";
     private static final String CORE_POS_KEY = "core_pos";
     private static final String WRECK_DONE_KEY = "wreck_done";
+    private static final String ENGINE_DIMENSION_KEY = "engine_dimension";
+    private static final String ENGINE_POS_KEY = "engine_pos";
+    private static final String ENGINE_RINGS_KEY = "engine_rings";
+    private static final String SILENCE_BUILT_KEY = "silence_built";
+
+    /** Number of rings of the Stellar Engine (kept here so that the state does not depend on the engine package). */
+    public static final int ENGINE_RING_MAX = 5;
 
     private static final Factory<PlanetState> FACTORY = new Factory<>(PlanetState::new, PlanetState::load, null);
 
@@ -30,6 +37,10 @@ public final class PlanetState extends SavedData {
     @Nullable
     private GlobalPos corePos;
     private boolean wreckDone;
+    @Nullable
+    private GlobalPos enginePos;
+    private int engineRings;
+    private boolean silenceBuilt;
 
     public static PlanetState get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
@@ -45,6 +56,13 @@ public final class PlanetState extends SavedData {
             state.corePos = GlobalPos.of(ResourceKey.create(Registries.DIMENSION, dimension),
                     BlockPos.of(tag.getLong(CORE_POS_KEY)));
         }
+        state.engineRings = Mth.clamp(tag.getInt(ENGINE_RINGS_KEY), 0, ENGINE_RING_MAX);
+        state.silenceBuilt = tag.getBoolean(SILENCE_BUILT_KEY);
+        ResourceLocation engineDimension = ResourceLocation.tryParse(tag.getString(ENGINE_DIMENSION_KEY));
+        if (engineDimension != null && tag.contains(ENGINE_POS_KEY)) {
+            state.enginePos = GlobalPos.of(ResourceKey.create(Registries.DIMENSION, engineDimension),
+                    BlockPos.of(tag.getLong(ENGINE_POS_KEY)));
+        }
         return state;
     }
 
@@ -56,6 +74,12 @@ public final class PlanetState extends SavedData {
         if (corePos != null) {
             tag.putString(CORE_DIMENSION_KEY, corePos.dimension().location().toString());
             tag.putLong(CORE_POS_KEY, corePos.pos().asLong());
+        }
+        tag.putInt(ENGINE_RINGS_KEY, engineRings);
+        tag.putBoolean(SILENCE_BUILT_KEY, silenceBuilt);
+        if (enginePos != null) {
+            tag.putString(ENGINE_DIMENSION_KEY, enginePos.dimension().location().toString());
+            tag.putLong(ENGINE_POS_KEY, enginePos.pos().asLong());
         }
         return tag;
     }
@@ -100,6 +124,37 @@ public final class PlanetState extends SavedData {
 
     public void setWreckDone(boolean wreckDone) {
         this.wreckDone = wreckDone;
+        setDirty();
+    }
+
+    /** Where the one Stellar Engine of the planet stands, null while none is placed. */
+    @Nullable
+    public GlobalPos getEnginePos() {
+        return enginePos;
+    }
+
+    public void setEnginePos(@Nullable GlobalPos enginePos) {
+        this.enginePos = enginePos;
+        setDirty();
+    }
+
+    /** Rings of the Stellar Engine that have been activated, from 0 to 5. They stay earned if the engine is broken. */
+    public int getEngineRings() {
+        return engineRings;
+    }
+
+    public void setEngineRings(int rings) {
+        this.engineRings = Mth.clamp(rings, 0, ENGINE_RING_MAX);
+        setDirty();
+    }
+
+    /** True once the arena of the Silence has been built: it is built a single time, at the first arrival. */
+    public boolean isSilenceBuilt() {
+        return silenceBuilt;
+    }
+
+    public void setSilenceBuilt(boolean silenceBuilt) {
+        this.silenceBuilt = silenceBuilt;
         setDirty();
     }
 }

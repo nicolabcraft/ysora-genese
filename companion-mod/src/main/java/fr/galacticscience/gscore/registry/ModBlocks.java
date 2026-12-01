@@ -4,9 +4,13 @@ import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.boss.CraterBeaconBlock;
 import fr.galacticscience.gscore.boss.CrumblingRegolithBlock;
 import fr.galacticscience.gscore.core.GenesisCoreBlock;
+import fr.galacticscience.gscore.engine.StellarEngineCoreBlock;
+import fr.galacticscience.gscore.engine.StellarRingBlock;
 import fr.galacticscience.gscore.gate.GateControllerBlock;
 import fr.galacticscience.gscore.gate.GateFrameBlock;
 import fr.galacticscience.gscore.gate.GatePortalBlock;
+import fr.galacticscience.gscore.silence.RiftPortalBlock;
+import fr.galacticscience.gscore.silence.SilenceAltarBlock;
 import fr.galacticscience.gscore.terraform.TerraformingPylonBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
@@ -116,6 +120,74 @@ public final class ModBlocks {
                     .strength(4.0F, 1200.0F)
                     .lightLevel(state -> state.getValue(CraterBeaconBlock.CHARGING) ? 15 : 8)
                     .sound(SoundType.METAL));
+
+    /** Master block of the Stellar Engine, at the middle of its base. */
+    public static final DeferredBlock<StellarEngineCoreBlock> STELLAR_ENGINE_CORE = BLOCKS.registerBlock("stellar_engine_core",
+            StellarEngineCoreBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .requiresCorrectToolForDrops()
+                    .strength(10.0F, 1200.0F)
+                    .lightLevel(state -> 12)
+                    .sound(SoundType.NETHERITE_BLOCK));
+
+    /** The 9 x 9 base and the pillars of the Stellar Engine. */
+    public static final DeferredBlock<Block> STELLAR_CASING = BLOCKS.registerSimpleBlock("stellar_casing",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .requiresCorrectToolForDrops()
+                    .strength(8.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK));
+
+    /** The blocks of the five rings of the Stellar Engine. */
+    public static final DeferredBlock<StellarRingBlock> STELLAR_RING = BLOCKS.registerBlock("stellar_ring",
+            StellarRingBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .requiresCorrectToolForDrops()
+                    .strength(8.0F, 1200.0F)
+                    .lightLevel(state -> state.getValue(StellarRingBlock.LIT) ? 13 : 0)
+                    .sound(SoundType.NETHERITE_BLOCK));
+
+    /** The surface of the Rift: above the engine core, and in the return arch of the Silence. */
+    public static final DeferredBlock<RiftPortalBlock> RIFT_PORTAL = BLOCKS.registerBlock("rift_portal",
+            RiftPortalBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .noCollission()
+                    .noOcclusion()
+                    .noLootTable()
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 12)
+                    .pushReaction(PushReaction.BLOCK)
+                    .sound(SoundType.GLASS));
+
+    /** Dark stone of the Silence. Unbreakable in survival: the arena is a boss fight. */
+    public static final DeferredBlock<Block> SILENT_STONE = BLOCKS.registerSimpleBlock("silent_stone",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(-1.0F, 3600000.0F)
+                    .noLootTable()
+                    .sound(SoundType.DEEPSLATE));
+
+    /** Silent stone engraved with an extinguished cyan pattern. A very faint light. */
+    public static final DeferredBlock<Block> SILENT_GLYPH = BLOCKS.registerSimpleBlock("silent_glyph",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 2)
+                    .noLootTable()
+                    .sound(SoundType.DEEPSLATE));
+
+    /** The altar in the middle of the arena, where the boss of the Silence will be summoned. */
+    public static final DeferredBlock<SilenceAltarBlock> SILENCE_ALTAR = BLOCKS.registerBlock("silence_altar",
+            SilenceAltarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 5)
+                    .noLootTable()
+                    .sound(SoundType.DEEPSLATE));
 
     private ModBlocks() {
     }

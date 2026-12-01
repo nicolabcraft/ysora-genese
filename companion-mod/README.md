@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.5.0 (jalons 1 à 5). Il demande GeckoLib (même version que le pack, 4.9.3).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.6.0 (jalons 1 à 6). Il demande GeckoLib (même version que le pack, 4.9.3).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -14,6 +14,8 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Portes des Architectes** (`gscore:gate_controller`, `gscore:gate_frame`) : multibloc qui s'active au palier 5 et mène au Vide, à Sylve et au Manteau (voir plus bas).
 - **Épave de la Méridienne** : à la création d'un monde neuf, cratère, fuselage brisé, capsule cryogénique, poste de VESTA et barils de butin au point d'apparition, où tous les joueurs se réveillent (voir plus bas).
 - **Gardien du Cratère** (`gscore:crater_guardian`) : premier boss du pack, invoqué par la **Balise du Cratère** (`gscore:crater_beacon`) à partir du palier 3. Il lâche le **Cœur de Gardien** (`gscore:guardian_core`) que le palier 4 exige (voir plus bas).
+- **Moteur Stellaire** (`gscore:stellar_engine_core`) : infrastructure de fin de jeu au palier 6, cinq anneaux construits et activés l'un après l'autre, chacun avec un effet réel (voir plus bas).
+- **Le Silence** (`gscore:silence`) : dimension finale que le dernier anneau ouvre par la Faille, avec son arène construite en code (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -148,6 +150,57 @@ Un seul coup ne peut pas faire sauter une phase : la vie s'arrête au seuil de l
 - Tag de blocs `gscore:regolith_ground` : le sol qui soigne le boss en phase 3 (régolithe et pierre de régolithe), remplaçable par un datapack.
 - Le journal du serveur trace le combat : éveil, piliers brisés, passages de phase, mort.
 
+## Le Moteur Stellaire
+
+L'étoile d'Ysora faiblit. Le Moteur Stellaire est la grande machine qui la rallume, et son dernier anneau ouvre la voie vers le Cœur du Silence. Il ne se pose qu'à partir du palier 6 (`minStage`), dans l'overworld, et il n'y en a qu'un par planète : la position est mémorisée avec l'état de la planète, comme celle du Cœur de Genèse. Une pose refusée se casse une tick plus tard et lâche son objet.
+
+**La structure.** Le noyau (`gscore:stellar_engine_core`) est le bloc maître. Il est validé en code, à partir de ce schéma (le noyau est en C, les distances sont en blocs) :
+
+| Partie | Forme |
+|---|---|
+| Socle | 9 x 9 de `gscore:stellar_casing`, un bloc sous le noyau (le noyau repose sur le bloc du milieu) |
+| Pilastres | une colonne de 2 `gscore:stellar_casing` à chacun des quatre coins du contour de 7 x 7, du socle jusqu'à l'anneau 1 |
+| Anneau n | le contour de 7 x 7 (24 blocs) de `gscore:stellar_ring`, à 1 + n blocs au dessus du noyau : l'anneau 1 à +2, l'anneau 5 à +6 |
+| Faille | les 3 blocs au dessus du noyau, à laisser libres |
+
+Les anneaux flottent l'un sur l'autre, donc le noyau reste accessible de tous les côtés et on se tient dessus pour entrer dans la Faille.
+
+**Activer un anneau.** Seul l'anneau suivant compte : un anneau n'est pris en compte que si le précédent est activé, et que son contour est complet. Le noyau reçoit les objets de l'anneau par clic droit, par tuyau ou par câble, et l'énergie (FE) comme le Cœur de Genèse. Quand tout est livré et que l'anneau est construit, un compte à rebours démarre ; à la fin, tout est consommé et l'anneau s'allume. Les exigences viennent des fichiers `data/<ns>/gscore/stellar_ring/<n>.json` (même format que `genesis_stage`, avec `ring` de 1 à 5 à la place de `stage`). Celles du mod sont des valeurs provisoires en objets vanilla, le pack les remplace.
+
+Clic droit main vide : le nombre d'anneaux en marche, le prochain anneau, les blocs de structure qui manquent (avec la position du premier), les objets et l'énergie qui manquent, ou le compte à rebours. Comparateur : de 0 à 15 selon les anneaux activés et le compte à rebours en cours, 15 une fois les cinq allumés.
+
+**Les anneaux déjà activés sont gardés** dans l'état de la planète. Si un bloc de la structure disparaît, ou si la planète repasse sous le palier 6, les anneaux concernés s'éteignent et leurs effets s'arrêtent, mais rien n'est à livrer à nouveau : réparer suffit. Casser le noyau efface la Faille et libère l'emplacement.
+
+**Les cinq effets.** Chacun est réel, a besoin de son anneau en marche et se désactive dans la configuration.
+
+| Anneau | Effet |
+|---|---|
+| 1 | rayon maximum de tous les pylônes de terraformation multiplié par 1,5 |
+| 2 | les pylônes font deux fois plus d'opérations par seconde et dépensent moitié moins d'énergie par opération |
+| 3 | **Aube stellaire** : le cycle jour/nuit avance deux fois moins vite pendant le jour (le jour dure deux fois plus longtemps), et les cultures (tag `minecraft:crops`) des biomes terraformés poussent plus vite (ticks aléatoires supplémentaires près des joueurs et dans les chunks en forceload) |
+| 4 | le noyau produit 100 000 FE par tick et l'offre à chacune de ses faces (les blocs voisins qui acceptent de l'énergie se remplissent seuls ; câbles et tuyaux peuvent aussi en tirer, un tampon garde 20 ticks de production) |
+| 5 | **la Faille** : un portail `gscore:rift_portal` s'ouvre au dessus du noyau et mène à `gscore:silence`. Les joueurs passent après une seconde, les mobs et objets seulement si `teleportEntities` |
+
+Les fluides ne servent à rien ici : les exigences sont des objets et de l'énergie.
+
+## Le Silence
+
+La dimension `gscore:silence` est dans les données du mod : un type de dimension sans ciel ni lumière (heure fixée à la nuit, effets sombres du Manteau), le biome `gscore:silence` (aucune apparition naturelle) et un générateur plat vide.
+
+**L'arène.** Elle est construite en code, une seule fois, à la première arrivée (par la Faille, ou par n'importe quel autre moyen : téléportation, commande) ; `/gscore silence build` la répare. Elle est toujours la même :
+
+- une plateforme circulaire de rayon 32 en `gscore:silent_stone`, dont le dessous se rétrécit en cône ;
+- des motifs `gscore:silent_glyph` (pierre gravée d'un cyan éteint, très faible lumière) : un anneau autour de l'autel, un anneau en tirets, le bord et quatre rayons ;
+- huit piliers de 12 blocs de haut à 22 blocs du centre, coiffés de glyphes ;
+- au centre, l'autel `gscore:silence_altar` sur un socle de glyphes ;
+- au sud, une arche de retour : deux montants, un linteau et la surface de la Faille (`gscore:rift_portal`), qui ramène à côté du noyau du Moteur, ou au point d'apparition de la planète s'il n'y a plus de Moteur. On arrive 5 blocs devant l'arche, face à l'autel.
+
+Les blocs de la dimension sont incassables en survie (comme la bedrock) : l'arène est un combat de boss.
+
+**Pour le jalon suivant.** Le boss final sera invoqué depuis l'autel. `SilenceArena.altarPos(server)` donne sa position (`0, 65, 0` dans la dimension `SilenceArena.DIMENSION`), `SilenceArena.arrivalPos()` le point d'arrivée, `SilenceArena.ensureBuilt(level)` et `SilenceArena.build(level)` construisent l'arène. L'autel répond pour l'instant par un message.
+
+**Progrès.** `gscore:endgame/stellar_ring_1` à `stellar_ring_5` suivent les anneaux activés (accordés aux joueurs connectés et à la connexion, retirés si le nombre d'anneaux baisse, comme les progrès de palier) et `gscore:endgame/silence` est accordé à l'entrée dans la dimension.
+
 ## API pour les autres mods et KubeJS
 
 Classe `fr.galacticscience.gscore.api.GenesisApi` :
@@ -177,6 +230,9 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/gscore/advancement/boss/crater_guardian.json` | progrès accordé à la mort du Gardien du Cratère |
 | `data/gscore/loot_table/entities/crater_guardian.json` | butin du Gardien (un Cœur de Gardien) |
 | `data/gscore/tags/block/regolith_ground.json` | sol qui soigne le Gardien en phase 3 |
+| `data/<ns>/gscore/stellar_ring/<n>.json` | exigence d'un anneau du Moteur Stellaire : `ring` (1 à 5), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de compte à rebours). Ceux du mod sont dans `data/gscore/gscore/stellar_ring/`, un pack les remplace en réutilisant le même chemin |
+| `data/gscore/dimension_type/silence.json`, `data/gscore/dimension/silence.json`, `data/gscore/worldgen/biome/silence.json` | la dimension du Silence |
+| `data/gscore/advancement/endgame/` | progrès des anneaux et de l'entrée dans le Silence |
 
 ## Configuration
 
@@ -215,6 +271,26 @@ Fichier serveur `serverconfig/gscore-gate-server.toml` (Portes des Architectes),
 | `teleportEntities` | `false` | laisse passer mobs et objets au sol, les joueurs passent toujours |
 | `returnGateSearchRadius` | `64` | une arrivée ne construit de Porte de retour que s'il n'y en a pas déjà une dans ce rayon (horizontal) |
 
+Fichier serveur `serverconfig/gscore-engine-server.toml` (Moteur Stellaire). Chaque effet se coupe avec `enabled` de sa section, sans toucher aux autres.
+
+| Section et clé | Défaut | Rôle |
+|---|---|---|
+| `[engine]` `minStage` | `6` | palier pour poser le Moteur et le faire marcher, 1 à 6 |
+| `[ring1]` `enabled` | `true` | effet de l'anneau 1 |
+| `[ring1]` `pylonRadiusMultiplier` | `1.5` | facteur sur le rayon maximum des pylônes, 1 à 4 |
+| `[ring2]` `enabled` | `true` | effet de l'anneau 2 |
+| `[ring2]` `pylonSpeedMultiplier` | `2.0` | facteur sur le nombre d'opérations par seconde d'un pylône, 1 à 8 |
+| `[ring2]` `pylonEnergyCostMultiplier` | `0.5` | facteur sur les FE par opération, 0 à 1 |
+| `[ring3]` `enabled` | `true` | jour plus long (overworld) |
+| `[ring3]` `dayLengthMultiplier` | `2.0` | le cycle avance autant de fois moins vite pendant le jour, 1 à 10 |
+| `[ring3]` `fasterCrops` | `true` | cultures plus rapides dans les biomes terraformés |
+| `[ring3]` `cropGrowthBonus` | `1.0` | ticks aléatoires en plus, en part du rythme normal (1.0 : deux fois plus vite), 0 à 10 |
+| `[ring3]` `cropRadiusChunks` | `4` | chunks autour de chaque joueur où les cultures ont le bonus, 1 à 8 |
+| `[ring4]` `enabled` | `true` | production d'énergie |
+| `[ring4]` `energyPerTick` | `100000` | FE produits par tick, 0 à 100 000 000 |
+| `[ring5]` `enabled` | `true` | ouvre la Faille |
+| `[ring5]` `teleportEntities` | `false` | laisse passer mobs et objets au sol, les joueurs passent toujours |
+
 Section `[wreck]` (dans `gscore-server.toml`) :
 
 | Clé | Défaut | Rôle |
@@ -245,6 +321,10 @@ Permission de niveau 2.
 - `/gscore gate close <x y z>` : referme la Porte.
 - `/gscore stage set <0-6>` : fixe le palier. Vers le bas, les progrès au dessus du palier sont retirés à tous les joueurs, et à la connexion de ceux qui étaient absents.
 - `/gscore guardian summon <x y z>` : fait ce que fait la Balise quand son compte à rebours se termine (piliers, vie selon les joueurs présents, barre de boss), tout de suite et sans les conditions. Refusée si un Gardien est déjà en vie à proximité. Pour tester.
+- `/gscore engine build <x y z> [anneaux]` : pose le Moteur Stellaire complet (noyau, socle, pilastres et 0 à 5 anneaux, 5 par défaut) autour de la position du noyau, en dégageant le volume. Mêmes refus qu'une vraie pose (palier, overworld, un seul Moteur). Pour tester et pour les cartes.
+- `/gscore engine ring set <0-5>` : fixe le nombre d'anneaux activés, comme s'ils avaient été livrés (les progrès suivent).
+- `/gscore engine status` : anneaux activés et en marche, et ce que chaque effet vaut en ce moment (rayon et rythme des pylônes, jour, cultures, énergie, Faille).
+- `/gscore silence build` : construit ou répare l'arène du Silence.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
 
 ## Construire le mod
@@ -264,5 +344,7 @@ gradlew build -PbuildDirOverride=G:/dev-tmp/galactic/mod-build
 puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py server` y prend les jars `gscore-*.jar` pour les mettre dans le serveur de test.
 
 Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe. Celles des Portes (cadre, contrôleur, portail animé) le sont par `python tools/gen_gate_textures.py`.
+
+Les textures du Moteur Stellaire et du Silence (dont la Faille animée) le sont par `python tools/gen_engine_textures.py`.
 
 Le modèle, les animations et les textures du Gardien, de la Balise, des piliers et du Cœur de Gardien sont générés par `python tools/gen_guardian.py` (Pillow requis), de façon déterministe : aucun fichier n'est téléchargé.

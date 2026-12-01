@@ -9,7 +9,6 @@ import fr.galacticscience.gscore.api.GenesisStage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 
 /** Builds the chat lines shown when a player right clicks the Genesis Core. */
 final class CoreStatus {
@@ -35,7 +34,7 @@ final class CoreStatus {
         for (int entry = 0; entry < missing.length; entry++) {
             if (missing[entry] > 0) {
                 lines.add(Component.translatable("message.gscore.core.missing_item", missing[entry],
-                        ingredientName(next.items().get(entry).ingredient())));
+                        DeliveryRequirement.ingredientName(next.items().get(entry).ingredient())));
             }
         }
         int missingEnergy = next.energy() - energyStored;
@@ -51,15 +50,6 @@ final class CoreStatus {
                 .withStyle(ChatFormatting.YELLOW));
         result.addAll(lines);
         return result;
-    }
-
-    private static Component ingredientName(Ingredient ingredient) {
-        ItemStack[] options = ingredient.getItems();
-        if (options.length == 0) {
-            return Component.literal("?");
-        }
-        Component name = options[0].getHoverName();
-        return options.length > 1 ? Component.translatable("message.gscore.core.or_equivalent", name) : name;
     }
 
     private CoreStatus() {

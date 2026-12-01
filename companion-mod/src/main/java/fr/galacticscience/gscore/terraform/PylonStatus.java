@@ -5,6 +5,7 @@ import java.util.List;
 
 import fr.galacticscience.gscore.GsConfig;
 import fr.galacticscience.gscore.api.GenesisStage;
+import fr.galacticscience.gscore.engine.StellarEngine;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
@@ -18,7 +19,7 @@ final class PylonStatus {
             return List.of(Component.translatable("message.gscore.pylon.asleep", FIRST_STAGE,
                     GenesisStage.displayName(FIRST_STAGE), stage).withStyle(ChatFormatting.RED));
         }
-        int cost = GsConfig.PYLON_ENERGY_PER_OPERATION.get();
+        int cost = StellarEngine.pylonCost(GsConfig.PYLON_ENERGY_PER_OPERATION.get());
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("message.gscore.pylon.radius", Math.min(radius, max), max)
                 .withStyle(ChatFormatting.GREEN));

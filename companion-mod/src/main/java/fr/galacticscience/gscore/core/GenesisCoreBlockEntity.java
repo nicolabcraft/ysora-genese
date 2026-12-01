@@ -128,24 +128,7 @@ public class GenesisCoreBlockEntity extends BlockEntity {
             return 0;
         }
         double countdown = next.duration() == 0 ? (progress > 0 ? 1.0 : 0.0) : Math.min(1.0, (double) progress / next.duration());
-        return Mth.ceil(MAX_SIGNAL * (deliveredShare(next) + countdown) / 2.0);
-    }
-
-    /** Mean of the delivered share of every item entry and of the energy. */
-    private double deliveredShare(StageRequirement requirement) {
-        int[] missing = requirement.missing(inventory.contents());
-        double sum = 0;
-        int parts = 0;
-        for (int entry = 0; entry < missing.length; entry++) {
-            int count = requirement.items().get(entry).count();
-            sum += (double) (count - missing[entry]) / count;
-            parts++;
-        }
-        if (requirement.energy() > 0) {
-            sum += Math.min(1.0, (double) energy.getEnergyStored() / requirement.energy());
-            parts++;
-        }
-        return parts == 0 ? 1.0 : sum / parts;
+        return Mth.ceil(MAX_SIGNAL * (next.deliveredShare(inventory.contents(), energy.getEnergyStored()) + countdown) / 2.0);
     }
 
     public List<Component> describeStatus(ServerLevel level) {

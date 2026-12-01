@@ -23,6 +23,12 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.GATE_FRAME.get());
                         output.accept(ModItems.CRATER_BEACON.get());
                         output.accept(ModItems.GUARDIAN_CORE.get());
+                        output.accept(ModItems.STELLAR_ENGINE_CORE.get());
+                        output.accept(ModItems.STELLAR_CASING.get());
+                        output.accept(ModItems.STELLAR_RING.get());
+                        output.accept(ModItems.SILENT_STONE.get());
+                        output.accept(ModItems.SILENT_GLYPH.get());
+                        output.accept(ModItems.SILENCE_ALTAR.get());
                         output.accept(ModItems.REGOLITH.get());
                         output.accept(ModItems.REGOLITH_STONE.get());
                         output.accept(ModItems.COBBLED_REGOLITH_STONE.get());

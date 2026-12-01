@@ -2,6 +2,7 @@ package fr.galacticscience.gscore;
 
 import java.util.List;
 
+import fr.galacticscience.gscore.engine.StellarEngine;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Server config: every planet stage effect can be switched off on its own, the pylons are tunable. */
@@ -76,8 +77,16 @@ public final class GsConfig {
         SPEC = builder.build();
     }
 
-    /** Largest radius a pylon may reach at this stage, 0 while pylons are asleep (below stage 1). */
+    /**
+     * Largest radius a pylon may reach at this stage, 0 while pylons are asleep (below stage 1). Ring 1 of the
+     * Stellar Engine widens it.
+     */
     public static int pylonMaxRadius(int stage) {
+        return StellarEngine.pylonRadius(pylonBaseMaxRadius(stage));
+    }
+
+    /** The configured maximum radius at this stage, without the Stellar Engine. */
+    public static int pylonBaseMaxRadius(int stage) {
         List<? extends Integer> radii = PYLON_MAX_RADIUS_PER_STAGE.get();
         if (stage < 1 || radii.isEmpty()) {
             return 0;

@@ -5,6 +5,7 @@ import java.util.List;
 import fr.galacticscience.gscore.GsConfig;
 import fr.galacticscience.gscore.api.GenesisApi;
 import fr.galacticscience.gscore.core.GenesisEnergy;
+import fr.galacticscience.gscore.engine.StellarEngine;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -49,7 +50,7 @@ public class TerraformingPylonBlockEntity extends BlockEntity {
 
     public void serverTick(ServerLevel level) {
         long time = level.getGameTime();
-        if (time % GsConfig.PYLON_OPERATION_INTERVAL_TICKS.get() == 0) {
+        if (time % StellarEngine.pylonInterval(GsConfig.PYLON_OPERATION_INTERVAL_TICKS.get()) == 0) {
             operate(level);
         }
         if (time % SIGNAL_INTERVAL == 0) {
@@ -59,7 +60,7 @@ public class TerraformingPylonBlockEntity extends BlockEntity {
 
     private void operate(ServerLevel level) {
         int stage = GenesisApi.getStage(level.getServer());
-        int cost = GsConfig.PYLON_ENERGY_PER_OPERATION.get();
+        int cost = StellarEngine.pylonCost(GsConfig.PYLON_ENERGY_PER_OPERATION.get());
         if (GsConfig.pylonMaxRadius(stage) == 0 || energy.getEnergyStored() < cost) {
             return;
         }

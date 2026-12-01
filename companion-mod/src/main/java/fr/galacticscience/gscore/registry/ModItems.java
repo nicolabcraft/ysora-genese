@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.core.GenesisCoreItem;
+import fr.galacticscience.gscore.engine.StellarEngineItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -25,6 +26,16 @@ public final class ModItems {
     /** Dropped by the Crater Guardian: what stage 4 asks for. */
     public static final DeferredItem<Item> GUARDIAN_CORE = ITEMS.registerSimpleItem("guardian_core",
             new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(16));
+
+    public static final DeferredItem<StellarEngineItem> STELLAR_ENGINE_CORE = ITEMS.registerItem("stellar_engine_core",
+            properties -> new StellarEngineItem(ModBlocks.STELLAR_ENGINE_CORE.get(), properties.rarity(Rarity.EPIC)));
+    public static final DeferredItem<BlockItem> STELLAR_CASING = ITEMS.registerSimpleBlockItem(ModBlocks.STELLAR_CASING);
+    public static final DeferredItem<BlockItem> STELLAR_RING = ITEMS.registerSimpleBlockItem(ModBlocks.STELLAR_RING);
+
+    /** The blocks of the Silence only exist as items for builders and maps: they are unbreakable in survival. */
+    public static final DeferredItem<BlockItem> SILENT_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.SILENT_STONE);
+    public static final DeferredItem<BlockItem> SILENT_GLYPH = ITEMS.registerSimpleBlockItem(ModBlocks.SILENT_GLYPH);
+    public static final DeferredItem<BlockItem> SILENCE_ALTAR = ITEMS.registerSimpleBlockItem(ModBlocks.SILENCE_ALTAR);
 
     private ModItems() {
     }

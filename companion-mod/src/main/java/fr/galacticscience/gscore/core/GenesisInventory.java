@@ -16,10 +16,10 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * needs and never gives anything back to automation.
  */
 public final class GenesisInventory extends ItemStackHandler {
-    private final Supplier<StageRequirement> requirement;
+    private final Supplier<? extends DeliveryRequirement> requirement;
     private final Runnable onChanged;
 
-    public GenesisInventory(int slots, Supplier<StageRequirement> requirement, Runnable onChanged) {
+    public GenesisInventory(int slots, Supplier<? extends DeliveryRequirement> requirement, Runnable onChanged) {
         super(slots);
         this.requirement = requirement;
         this.onChanged = onChanged;
@@ -30,7 +30,7 @@ public final class GenesisInventory extends ItemStackHandler {
     }
 
     private int acceptableCount(ItemStack stack) {
-        @Nullable StageRequirement current = requirement.get();
+        @Nullable DeliveryRequirement current = requirement.get();
         return current == null ? 0 : current.acceptableCount(stack, stacks);
     }
 
@@ -55,8 +55,8 @@ public final class GenesisInventory extends ItemStackHandler {
         return ItemStack.EMPTY;
     }
 
-    /** Removes the items of {@code stage}. Returns false and changes nothing if some are missing. */
-    public boolean consume(StageRequirement stage) {
+    /** Removes the items of {@code stage} (a stage or a ring requirement). Returns false and changes nothing if some are missing. */
+    public boolean consume(DeliveryRequirement stage) {
         int[] consumed = new int[stacks.size()];
         for (int missing : stage.allocate(stacks, consumed)) {
             if (missing > 0) {
