@@ -22,3 +22,20 @@ ServerEvents.recipes(event => {
     C: 'galactic:magnetic_coil'
   }).id(ID('gate_key'))
 })
+
+// Portes des Architectes (mod gscore). La Clé de Porte est consommée une fois, à la fabrication
+// du contrôleur : ouvrir une Porte ne coûte ensuite que de l'énergie et un objet d'accord.
+ServerEvents.recipes(event => {
+  event.shaped('4x gscore:gate_frame', ['SSS', 'SRS', 'SSS'], {
+    S: 'minecraft:polished_deepslate',
+    R: 'galactic:resonance_alloy'
+  }).id('galactic:era5/gate_frame')
+
+  event.shaped('gscore:gate_controller', ['FDF', 'CKC', 'FPF'], {
+    F: 'gscore:gate_frame',
+    D: 'galactic:decoded_fragment',
+    C: 'galactic:magnetic_coil',
+    K: 'galactic:gate_key',
+    P: 'galactic:ionic_processor'
+  }).id('galactic:era5/gate_controller')
+})

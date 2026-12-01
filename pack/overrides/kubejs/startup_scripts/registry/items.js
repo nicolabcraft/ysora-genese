@@ -38,4 +38,7 @@ StartupEvents.registry('item', event => {
 
   // Ère 6 : Synthèse
   event.create('galactic:synthesis_core').rarity('epic')
+
+  // Consortium Hélion : monnaie des contrats (chapitre helion/contrats)
+  event.create('galactic:helion_credit').maxStackSize(64)
 })
