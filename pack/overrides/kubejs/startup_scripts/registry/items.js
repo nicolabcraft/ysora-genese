@@ -21,4 +21,8 @@ StartupEvents.registry('item', event => {
   // Ère 2 : Hydrosphère (atteinte avec l'industrie d'IE et la pression de PneumaticCraft)
   event.create('galactic:valve_circuit')            // circuit à lampes, pivot électrique
   event.create('galactic:pressure_cell').rarity('uncommon')
+
+  // Ère 3 : Biosphère (Mekanism, Industrial Foregoing, Ars Nouveau)
+  event.create('galactic:organic_circuit').rarity('uncommon')   // pivot vivant : électronique et Résonance
+  event.create('galactic:biosphere_seed').rarity('rare')        // graine de biosphère, exigée par le Cœur
 })
