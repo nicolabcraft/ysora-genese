@@ -18,6 +18,7 @@ public final class ModCreativeTabs {
                     .icon(() -> new ItemStack(ModItems.GENESIS_CORE.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.GENESIS_CORE.get());
+                        output.accept(ModItems.TERRAFORMING_PYLON.get());
                         output.accept(ModItems.REGOLITH.get());
                         output.accept(ModItems.REGOLITH_STONE.get());
                         output.accept(ModItems.COBBLED_REGOLITH_STONE.get());

@@ -18,8 +18,8 @@ public final class GenesisApi {
     }
 
     /**
-     * Sets the stage, announces it to every player, grants the stage advancements
-     * and posts a {@link GenesisStageChangedEvent}. Does nothing if the stage does not change.
+     * Sets the stage, announces it to every player, grants the stage advancements (and takes back
+     * the ones above the new stage when it goes down) and posts a {@link GenesisStageChangedEvent}. Does nothing if the stage does not change.
      *
      * @throws IllegalArgumentException if the stage is not between 0 and 6
      */
@@ -39,7 +39,7 @@ public final class GenesisApi {
                 Component.translatable("message.gscore.stage_changed", stage, GenesisStage.displayName(stage))
                         .withStyle(ChatFormatting.AQUA),
                 false);
-        StageAdvancements.grantToAll(server, stage);
+        StageAdvancements.syncAll(server, stage);
         NeoForge.EVENT_BUS.post(new GenesisStageChangedEvent(server, previous, stage));
     }
 

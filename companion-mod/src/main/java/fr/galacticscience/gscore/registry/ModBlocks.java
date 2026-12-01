@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.registry;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.core.GenesisCoreBlock;
+import fr.galacticscience.gscore.terraform.TerraformingPylonBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -42,6 +43,15 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(5.0F, 1200.0F)
                     .lightLevel(state -> 7)
+                    .sound(SoundType.METAL));
+
+    public static final DeferredBlock<TerraformingPylonBlock> TERRAFORMING_PYLON = BLOCKS.registerBlock("terraforming_pylon",
+            TerraformingPylonBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .requiresCorrectToolForDrops()
+                    .strength(4.0F, 20.0F)
+                    .lightLevel(state -> 5)
                     .sound(SoundType.METAL));
 
     private ModBlocks() {

@@ -7,6 +7,7 @@ import com.mojang.serialization.MapCodec;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -22,7 +23,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-/** The Genesis Core: it terraforms the planet once it has received what the next stage needs. */
+/**
+ * The Genesis Core: it terraforms the planet once it has received what the next stage needs.
+ * There is one per planet and it only stands in the overworld.
+ */
 public class GenesisCoreBlock extends BaseEntityBlock {
     public static final MapCodec<GenesisCoreBlock> CODEC = simpleCodec(GenesisCoreBlock::new);
 
@@ -53,6 +57,23 @@ public class GenesisCoreBlock extends BaseEntityBlock {
         }
         return createTickerHelper(type, ModBlockEntities.GENESIS_CORE.get(),
                 (tickLevel, pos, tickState, core) -> core.serverTick((ServerLevel) tickLevel));
+    }
+
+    /** A core that got there without going through the item (commands, structures) is checked right after. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide && !state.is(oldState.getBlock())) {
+            level.scheduleTick(pos, this, 1);
+        }
+    }
+
+    /** Registers the core, or breaks it (with its drop) if the planet may not have it. */
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!CoreSite.claim(level, pos)) {
+            level.destroyBlock(pos, true);
+        }
     }
 
     /** Right click with items puts what the core still needs inside it. */
@@ -102,6 +123,9 @@ public class GenesisCoreBlock extends BaseEntityBlock {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof GenesisCoreBlockEntity core) {
             core.dropContents(level, pos);
             level.updateNeighbourForOutputSignal(pos, this);
+            if (level instanceof ServerLevel serverLevel) {
+                CoreSite.release(serverLevel, pos);
+            }
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

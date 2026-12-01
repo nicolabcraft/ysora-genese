@@ -5,8 +5,8 @@ import java.util.function.IntSupplier;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 /**
- * FE buffer of the Genesis Core. Its capacity is what the next stage needs, it only
- * receives and never gives energy back.
+ * FE buffer that only receives and never gives energy back. The capacity comes from a supplier:
+ * what the next stage needs for the Genesis Core, a config value for the terraforming pylons.
  */
 public final class GenesisEnergy implements IEnergyStorage {
     private final IntSupplier capacity;

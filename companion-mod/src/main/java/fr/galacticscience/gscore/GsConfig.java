@@ -1,8 +1,10 @@
 package fr.galacticscience.gscore;
 
+import java.util.List;
+
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server config: every planet stage effect can be switched off on its own. */
+/** Server config: every planet stage effect can be switched off on its own, the pylons are tunable. */
 public final class GsConfig {
     public static final ModConfigSpec SPEC;
 
@@ -11,6 +13,13 @@ public final class GsConfig {
     public static final ModConfigSpec.BooleanValue NO_ANIMALS_BEFORE_BIOSPHERE;
     public static final ModConfigSpec.BooleanValue SOLAR_STORMS;
     public static final ModConfigSpec.IntValue SOLAR_STORM_AVERAGE_INTERVAL_MINUTES;
+
+    public static final ModConfigSpec.IntValue PYLON_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue PYLON_ENERGY_PER_OPERATION;
+    public static final ModConfigSpec.IntValue PYLON_OPERATION_INTERVAL_TICKS;
+    public static final ModConfigSpec.IntValue PYLON_OPERATIONS_PER_RADIUS;
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> PYLON_MAX_RADIUS_PER_STAGE;
+    public static final ModConfigSpec.DoubleValue FOREST_PROMOTION_CHANCE;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -33,7 +42,38 @@ public final class GsConfig {
                 .defineInRange("solarStormAverageIntervalMinutes", 30, 1, 1440);
         builder.pop();
 
+        builder.comment("Terraforming pylons. A pylon only works from stage 1.").push("pylon");
+        PYLON_ENERGY_CAPACITY = builder
+                .comment("Size of the FE buffer of a pylon.")
+                .defineInRange("energyCapacity", 50_000, 1, 1_000_000_000);
+        PYLON_ENERGY_PER_OPERATION = builder
+                .comment("FE used by an operation that changes something. 0 makes the pylons free.")
+                .defineInRange("energyPerOperation", 100, 0, 1_000_000);
+        PYLON_OPERATION_INTERVAL_TICKS = builder
+                .comment("Ticks between two operations. An operation terraforms one random column inside the radius.")
+                .defineInRange("operationIntervalTicks", 20, 1, 1200);
+        PYLON_OPERATIONS_PER_RADIUS = builder
+                .comment("Operations needed to grow the radius of a pylon by one block, until the maximum of the stage.")
+                .defineInRange("operationsPerRadius", 10, 1, 100_000);
+        PYLON_MAX_RADIUS_PER_STAGE = builder
+                .comment("Maximum radius of a pylon, in blocks, for the stages 1 to 6 in this order.")
+                .defineList("maxRadiusPerStage", List.of(16, 24, 32, 48, 64, 96), () -> 16,
+                        radius -> radius instanceof Integer value && value >= 1 && value <= 256);
+        FOREST_PROMOTION_CHANCE = builder
+                .comment("From stage 3, chance that a meadow column visited again by a pylon turns into forest.")
+                .defineInRange("forestPromotionChance", 0.25, 0.0, 1.0);
+        builder.pop();
+
         SPEC = builder.build();
+    }
+
+    /** Largest radius a pylon may reach at this stage, 0 while pylons are asleep (below stage 1). */
+    public static int pylonMaxRadius(int stage) {
+        List<? extends Integer> radii = PYLON_MAX_RADIUS_PER_STAGE.get();
+        if (stage < 1 || radii.isEmpty()) {
+            return 0;
+        }
+        return radii.get(Math.min(stage, radii.size()) - 1);
     }
 
     private GsConfig() {

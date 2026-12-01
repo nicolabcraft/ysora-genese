@@ -121,10 +121,83 @@ def genesis_core():
     return img
 
 
+PYLON_STEEL = (52, 60, 56)
+PYLON_GLOW = (110, 235, 140)
+
+
+def pylon_side():
+    rng = random.Random(61)
+    img = Image.new("RGB", (SIZE, SIZE))
+    for y in range(SIZE):
+        for x in range(SIZE):
+            edge = min(x, SIZE - 1 - x)
+            if edge == 0:
+                color = shade(PYLON_STEEL, -24)
+            elif edge == 1:
+                color = shade(PYLON_STEEL, 16)
+            else:
+                color = noisy(shade(PYLON_STEEL, -8), rng, 4)
+            img.putpixel((x, y), color)
+    # a glowing conduit runs up the middle, with a bright node every 5 pixels
+    for y in range(SIZE):
+        for x in (7, 8):
+            img.putpixel((x, y), (30, 96, 60))
+        if y % 5 == 2:
+            for x in (6, 7, 8, 9):
+                img.putpixel((x, y), PYLON_GLOW)
+            for x in (5, 10):
+                img.putpixel((x, y), (30, 96, 60))
+    return img
+
+
+def pylon_top():
+    rng = random.Random(67)
+    img = Image.new("RGB", (SIZE, SIZE))
+    centre = (SIZE - 1) / 2
+    for y in range(SIZE):
+        for x in range(SIZE):
+            edge = min(x, y, SIZE - 1 - x, SIZE - 1 - y)
+            radius = math.hypot(x - centre, y - centre)
+            if edge == 0:
+                color = shade(PYLON_STEEL, -24)
+            elif edge == 1:
+                color = shade(PYLON_STEEL, 16)
+            elif radius <= 1.8:
+                color = (220, 255, 230)
+            elif radius <= 3.2:
+                color = PYLON_GLOW
+            elif 4.4 <= radius <= 5.4:
+                color = shade((40, 130, 80), rng.randint(-8, 8))
+            else:
+                color = noisy(shade(PYLON_STEEL, -8), rng, 4)
+            img.putpixel((x, y), color)
+    return img
+
+
+def pylon_bottom():
+    rng = random.Random(71)
+    img = Image.new("RGB", (SIZE, SIZE))
+    for y in range(SIZE):
+        for x in range(SIZE):
+            edge = min(x, y, SIZE - 1 - x, SIZE - 1 - y)
+            if edge == 0:
+                color = shade(PYLON_STEEL, -30)
+            elif edge == 1:
+                color = shade(PYLON_STEEL, 4)
+            else:
+                color = noisy(shade(PYLON_STEEL, -18), rng, 4)
+            img.putpixel((x, y), color)
+    for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        img.putpixel((x, y), (130, 140, 135))
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, draw in (("regolith", regolith), ("regolith_stone", regolith_stone),
-                       ("cobbled_regolith_stone", cobbled_regolith_stone), ("genesis_core", genesis_core)):
+                       ("cobbled_regolith_stone", cobbled_regolith_stone), ("genesis_core", genesis_core),
+                       ("terraforming_pylon_side", pylon_side), ("terraforming_pylon_top", pylon_top),
+                       ("terraforming_pylon_bottom", pylon_bottom)):
         draw().save(OUT / f"{name}.png", optimize=True)
         print("wrote", OUT / f"{name}.png")
 

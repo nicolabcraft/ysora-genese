@@ -1,0 +1,120 @@
+# gscore, mod compagnon de Galactic Science : Genèse
+
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.2.0 (jalons 1 et 2).
+
+Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
+
+## Ce que fait le mod
+
+- **État de la planète** : un palier de 0 à 6, mémorisé avec le monde principal (monde mort, atmosphère, hydrosphère, biosphère, magnétosphère, éveil, synthèse).
+- **Cœur de Genèse** (`gscore:genesis_core`) : reçoit les objets et l'énergie du palier suivant (clic droit avec les objets, ou tuyaux et câbles). Quand tout est là, une séquence démarre, consomme tout et monte la planète d'un palier. Un seul Cœur par planète, et seulement dans le monde principal.
+- **Pylônes de terraformation** (`gscore:terraforming_pylon`) : étendent la zone vivante autour de la base (voir plus bas).
+- **Règles du monde** par palier, chacune désactivable : pas de pluie avant le palier 2, évaporation de l'eau du seau avant le palier 2, pas d'animaux avant le palier 3, tempêtes solaires avant le palier 4.
+- **Progrès** `gscore:genesis/root` et `gscore:genesis/stage_1` à `stage_6` : accordés à tous les joueurs à chaque palier atteint, retirés si le palier redescend. FTB Quests et KubeJS les lisent comme n'importe quel progrès.
+- **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
+
+## Le Cœur de Genèse
+
+- Clic droit main vide : liste ce qui manque pour le palier suivant.
+- Comparateur : moitié pour la part livrée, moitié pour la séquence en cours, 15 une fois le palier 6 atteint.
+- Poser un second Cœur est refusé avec un message (le premier est indiqué par ses coordonnées). Un Cœur posé par commande ou par structure est vérifié une tick plus tard : s'il est de trop, il se casse et lâche son objet.
+- Casser le Cœur libère l'emplacement. Un Cœur dont le bloc a disparu sans passer par la casse (région supprimée) est oublié dès qu'on cherche à en poser un autre.
+- Le Cœur ne se pose que dans l'overworld : ailleurs, la pose est refusée.
+
+## Les pylônes de terraformation
+
+Un pylône ne fonctionne que si la planète est au palier 1 ou plus. À chaque opération (toutes les `operationIntervalTicks` ticks) :
+
+1. Il choisit une colonne au hasard dans son rayon courant, avec une répartition uniforme sur le disque. Une colonne dans un chunk non chargé est ignorée : le mod ne charge jamais de chunk.
+2. Il réécrit le biome de la colonne, toutes les cellules 4x4x4 entre 8 blocs sous la surface et 16 blocs au dessus, puis envoie la mise à jour aux joueurs et marque le chunk à sauvegarder.
+3. Il convertit le bloc de surface s'il est dans le tag `gscore:terraformable` (régolithe, pierre de régolithe, terre, terre stérile).
+
+| Palier | Biome écrit | Surface |
+|---|---|---|
+| 1 et 2 | `gscore:terraformed_steppe` | régolithe en terre stérile (70 %) ou terre (30 %) |
+| 3 et plus | `gscore:terraformed_meadow`, qui vieillit en `gscore:terraformed_forest` | herbe, avec parfois herbe courte et fleurs, et en forêt de rares pousses de chêne ou de bouleau |
+
+- Le biome d'une colonne est sa seule mémoire : quand le palier monte, les colonnes déjà faites sont refaites au fil des visites. Une colonne de prairie revisitée a `forestPromotionChance` de passer en forêt.
+- L'énergie (FE) n'est dépensée que pour une opération qui change vraiment quelque chose. Une colonne déjà finie est gratuite.
+- Le rayon part de 3 blocs et grandit d'un bloc toutes les `operationsPerRadius` opérations, jusqu'au maximum du palier.
+- Clic droit main vide : rayon courant et maximum, énergie, palier requis.
+- Comparateur : rayon courant divisé par rayon maximum, de 0 à 15.
+- Énergie : accepte des FE de tous les côtés, n'en rend jamais.
+- La recette n'est pas fournie, elle est écrite dans le pack.
+
+Les biomes `gscore:terraformed_*` sont des biomes complets du mod (spawns d'animaux de ferme dans la prairie et la forêt, ciel bleu, herbe sèche dans la steppe) et sont ajoutés au tag `minecraft:is_overworld`. Les animaux restent soumis à la règle du palier 3 (`gscore:needs_biosphere`) et l'eau du seau reste soumise à celle du palier 2, quel que soit le biome.
+
+## API pour les autres mods et KubeJS
+
+Classe `fr.galacticscience.gscore.api.GenesisApi` :
+
+| Méthode | Rôle |
+|---|---|
+| `getStage(MinecraftServer)` | palier courant, de 0 à 6 (thread serveur) |
+| `setStage(MinecraftServer, int)` | change le palier, annonce, accorde ou retire les progrès, poste l'événement. `IllegalArgumentException` hors de 0 à 6 |
+| `isSolarStorm(MinecraftServer)` | vrai pendant une tempête solaire |
+| `getStageUnsafe()` | palier depuis n'importe quel thread (génération des chunks) |
+
+Événement `GenesisStageChangedEvent` sur `NeoForge.EVENT_BUS` : `getOldStage()`, `getNewStage()`, `getServer()`. Non annulable.
+
+`GenesisStage` donne les bornes (`MIN`, `MAX`), les identifiants (`id`) et les noms traduits (`displayName`).
+
+## Datapacks
+
+| Chemin | Contenu |
+|---|---|
+| `data/<ns>/gscore/genesis_stage/<nom>.json` | exigence d'un palier : `stage` (1 à 6), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de séquence). Les paliers du mod sont dans `data/gscore/gscore/genesis_stage/` et un pack les remplace en réutilisant le même chemin |
+| `data/gscore/tags/block/terraformable.json` | blocs de surface que les pylônes convertissent |
+| `data/gscore/tags/entity_type/needs_biosphere.json` | animaux absents avant le palier 3 |
+| `data/gscore/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
+| `data/gscore/advancement/genesis/` | progrès des paliers |
+
+## Configuration
+
+Fichier serveur `serverconfig/gscore-server.toml` du monde (copie par défaut dans `defaultconfigs/`).
+
+Section `[effects]` :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `noRainBeforeHydrosphere` | `true` | pas de pluie avant le palier 2 |
+| `bucketEvaporation` | `true` | l'eau d'un seau vidé s'évapore avant le palier 2 |
+| `noAnimalsBeforeBiosphere` | `true` | pas d'apparition naturelle des animaux du tag avant le palier 3 |
+| `solarStorms` | `true` | tempêtes solaires avant le palier 4 |
+| `solarStormAverageIntervalMinutes` | `30` | délai moyen entre deux tempêtes, 1 à 1440 |
+
+Section `[pylon]` :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `energyCapacity` | `50000` | taille du tampon FE d'un pylône |
+| `energyPerOperation` | `100` | FE par opération qui change quelque chose, 0 pour des pylônes gratuits |
+| `operationIntervalTicks` | `20` | ticks entre deux opérations, 1 à 1200 |
+| `operationsPerRadius` | `10` | opérations pour gagner un bloc de rayon |
+| `maxRadiusPerStage` | `[16, 24, 32, 48, 64, 96]` | rayon maximum aux paliers 1 à 6 |
+| `forestPromotionChance` | `0.25` | chance qu'une colonne de prairie revisitée passe en forêt (palier 3 et plus) |
+
+## Commandes
+
+Permission de niveau 2.
+
+- `/gscore stage get` : affiche le palier.
+- `/gscore stage set <0-6>` : fixe le palier. Vers le bas, les progrès au dessus du palier sont retirés à tous les joueurs, et à la connexion de ceux qui étaient absents.
+
+## Construire le mod
+
+Java 21, Gradle fourni (`gradlew`).
+
+```
+gradlew build
+```
+
+Le jar est dans `build/libs/gscore-<version>.jar`. Si le disque du projet manque de place, déplacer le dossier de build :
+
+```
+gradlew build -PbuildDirOverride=G:/dev-tmp/galactic/mod-build
+```
+
+puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py server` y prend les jars `gscore-*.jar` pour les mettre dans le serveur de test.
+
+Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe.
