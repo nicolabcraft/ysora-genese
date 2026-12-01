@@ -335,8 +335,54 @@ quests:
     rewards:
       - {type: xp, amount: 80}
 
+  - id: balise
+    dependencies: [tempetes]
+    title: {fr: "La Balise du Cratère", en: "The Crater Beacon"}
+    subtitle: {fr: "Ce qui garde le Cœur", en: "What guards the Core"}
+    icon: gscore:crater_beacon
+    x: 6
+    y: 11
+    description:
+      fr:
+        - "Le Cœur réclame un &eCœur de Gardien&r pour générer le champ magnétique. Les Architectes avaient posté une sentinelle au fond du cratère : un golem de régolithe qui dort depuis leur chute."
+        - ""
+        - "Fabriquez la &eBalise du Cratère&r et posez-la dans l'overworld, à ciel ouvert, au centre d'une arène dégagée de 12 blocs de rayon. Je ne réveille rien sans votre accord : préparez-vous d'abord."
+      en:
+        - "The Core demands a &eGuardian Core&r to generate the magnetic field. The Architects posted a sentry at the bottom of the crater: a regolith golem asleep since their fall."
+        - ""
+        - "Craft the &eCrater Beacon&r and place it in the overworld, under open sky, at the centre of a clear arena 12 blocks in radius. I wake nothing without your consent: prepare first."
+    tasks:
+      - {type: item, item: "gscore:crater_beacon"}
+    rewards:
+      - {type: xp, amount: 80}
+
+  - id: gardien_cratere
+    dependencies: [balise]
+    title: {fr: "Le Gardien du Cratère", en: "The Crater Guardian"}
+    subtitle: {fr: "Combat de boss en trois phases", en: "Three-phase boss fight"}
+    icon: gscore:guardian_core
+    shape: gear
+    size: 1.5
+    x: 9
+    y: 11
+    description:
+      fr:
+        - "&eCarapace&r : tant que ses quatre piliers de régolithe tiennent, il ne prend qu'une fraction des coups. Cassez les piliers d'abord."
+        - "&eTempête&r : sous les deux tiers de sa vie, il appelle la foudre sur vous (un cercle de particules vous prévient) et réveille des Échos éteints. Bougez."
+        - "&eRage&r : sous le tiers, il charge en ligne droite et se régénère tant qu'il touche du régolithe. Convertissez le sol de l'arène avant le combat, par exemple avec un pylône."
+        - "Il gagne de la vie pour chaque joueur supplémentaire. Récompense : le &eCœur de Gardien&r."
+      en:
+        - "&eShell&r: while its four regolith pillars stand, it takes only a fraction of every hit. Break the pillars first."
+        - "&eStorm&r: below two thirds of its life, it calls lightning on you (a particle circle warns you) and wakes Faded Echoes. Keep moving."
+        - "&eRage&r: below one third, it charges in straight lines and regenerates while touching regolith. Convert the arena floor before the fight, for instance with a pylon."
+        - "It gains health for each extra player. Reward: the &eGuardian Core&r."
+    tasks:
+      - {type: kill, entity: "gscore:crater_guardian", count: 1}
+    rewards:
+      - {type: xp_levels, amount: 10}
+
   - id: palier4
-    dependencies: [bobine, circuits_av, reseau]
+    dependencies: [bobine, circuits_av, reseau, gardien_cratere]
     title: {fr: "Magnétosphère", en: "Magnetosphere"}
     subtitle: {fr: "Palier 4 du Cœur", en: "Core stage 4"}
     icon: gscore:genesis_core

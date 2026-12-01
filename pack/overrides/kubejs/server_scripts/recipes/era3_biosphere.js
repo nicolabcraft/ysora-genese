@@ -64,3 +64,15 @@ ServerEvents.recipes(event => {
     source: 2000
   }).id(ID('biosphere_seed'))
 })
+
+// Balise du Cratère (mod gscore) : invoque le Gardien du Cratère au palier Biosphère.
+// Son Cœur de Gardien est exigé par le Cœur de Genèse pour la Magnétosphère.
+ServerEvents.recipes(event => {
+  event.shaped('gscore:crater_beacon', ['RPR', 'OCO', 'HHH'], {
+    R: 'gscore:regolith_stone',
+    P: 'galactic:pressure_cell',
+    O: 'galactic:organic_circuit',
+    C: 'mekanism:basic_control_circuit',
+    H: 'galactic:hull_plating'
+  }).id('galactic:era3/crater_beacon')
+})
