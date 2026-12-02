@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.0 (jalons 1 à 9). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.1 (jalons 1 à 9, identité visuelle). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -19,6 +19,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Cœur du Silence** (`gscore:silence_heart`) : boss final d'équipe, invoqué à l'autel de l'arène du Silence avec une offrande. Le vaincre rallume l'étoile d'Ysora : c'est la vraie fin de l'histoire (voir plus bas).
 - **Archives des Architectes** : ruines générées sur Ysora (`gscore:architect_ruin`) avec une épreuve de quatre glyphes, des Échos de pierre et une chambre au butin, **Décodeur** (`gscore:decoder`) qui transforme les fragments en recherches, et **recherches** (datapack) qui verrouillent réellement l'artisanat tant qu'on ne les connaît pas (voir plus bas).
 - **Oxygène d'Ysora** : l'air du monde principal est irrespirable (Ad Astra). Le module de secours de l'épave est une serre scellée avec deux chênes, un **Collecteur d'oxygène** (`gscore:oxygen_collector`, il fait de l'oxygène avec les feuilles), un distributeur d'Ad Astra et un **Récolteur stellaire** (`gscore:stellar_harvester`) qui brûle un **Éclat d'étoile** (`gscore:stellar_shard`). L'air redevient respirable par palier (voir plus bas).
+- **Identité visuelle** : logo « Relief de régolithe », plaque Genèse, panorama de crépuscule, boutons de pierre, phrases jaunes du menu, et un écran titre à boutons d'aventure (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -363,6 +364,16 @@ Pour verrouiller ailleurs, le pack garde ses scripts KubeJS : il peut lire le m�
 - Les textures, modèles et états de blocs sont écrits par `python tools/gen_archive_textures.py` (Pillow requis). Les six recherches d'exemple, leurs progrès et leurs étiquettes par `python tools/gen_research.py`.
 - Un glyphe ou un terminal posé à la main fonctionne sans ruine : le glyphe dort (« Ce glyphe est éteint »), le terminal parle.
 
+## L'écran titre
+
+Tout est dans le mod, sans pack de ressources à part ni FancyMenu.
+
+- **Ressources** (`assets/minecraft/...`, elles remplacent celles de Minecraft) : logo `textures/gui/title/minecraft.png`, plaque `edition.png`, panorama `background/panorama_0..5.png` (0 avant, 1 droite, 2 arrière, 3 gauche, 4 haut, 5 bas), boutons `textures/gui/sprites/widget/button*.png` (ils valent pour tous les écrans du jeu), phrases jaunes `texts/splashes.txt` (30 lignes, en anglais seulement : Minecraft n'a qu'un fichier de phrases non traduit). Le `pack.png` du mod et son logo (`logo.png`, `logoFile`) sont l'emblème.
+- **Code client** (`client/TitleScreenClient`, jamais chargé par un serveur dédié) : après la construction de l'écran titre, « Solo » devient « Commencer l'aventure » et « Multijoueur » « Rejoindre une colonie » (clés `gscore.title.*` en français et en anglais, les libellés de Minecraft ne changent pas ailleurs), Mods remonte d'un cran, un bouton « Site web » prend la place (ouvre https://nicolabcraft.xyz par l'écran de confirmation de lien de Minecraft), et Realms devient une icône de 20x20 à droite du bouton d'accessibilité, avec l'infobulle « Realms ».
+- Les boutons sont trouvés par leur clé de traduction, jamais par rang : le bouton ajouté par un autre mod reste où il est. Si le bouton « Solo » est introuvable (écran remplacé par un autre mod), rien n'est touché.
+- Réglage client `gscore-client.toml` : `[titleScreen] customButtons = false` rend les boutons et libellés de Minecraft. Le logo, le panorama et les textures de boutons restent ceux du mod.
+- Le logo est généré par `python tools/identite/generer_identite.py` (`--ligne1`, `--ligne2`, `--edition` pour changer le texte). Il écrit dans `docs/identite/` (PNG et SVG de source pour la page CurseForge et le README) ; il reste à copier les PNG dans les ressources du mod (liste dans l'en-tête du script).
+
 ## API pour les autres mods et KubeJS
 
 Classe `fr.galacticscience.gscore.api.GenesisApi` :
@@ -541,6 +552,14 @@ Fichier serveur `gscore-oxygen-server.toml` (au même endroit que les autres fic
 | `[harvester] radius` | `4` | portée sans câble du récolteur stellaire |
 | `[harvester] maxOutputPerTick` | `200` | FE par tick au plus, toutes machines ensemble |
 | `[harvester] shardTotalEnergy` | `1720000` | FE d'un éclat neuf (environ 3 jours de jeu pour la baie de l'épave) |
+
+### Client
+
+Fichier `gscore-client.toml` (dossier `config` du joueur, jamais créé par un serveur dédié).
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `[titleScreen] customButtons` | `true` | libellés d'aventure, bouton Site web et Realms en icône sur l'écran titre. `false` : boutons de Minecraft |
 
 ## Commandes
 

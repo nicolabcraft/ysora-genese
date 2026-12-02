@@ -2,6 +2,7 @@ package fr.galacticscience.gscore;
 
 import fr.galacticscience.gscore.archive.ArchiveConfig;
 import fr.galacticscience.gscore.boss.GuardianConfig;
+import fr.galacticscience.gscore.client.ClientConfig;
 import fr.galacticscience.gscore.engine.EngineConfig;
 import fr.galacticscience.gscore.gate.GateConfig;
 import fr.galacticscience.gscore.oxygen.OxygenConfig;
@@ -43,5 +44,6 @@ public final class GsCore {
         container.registerConfig(ModConfig.Type.SERVER, SilenceConfig.SPEC, "gscore-silence-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, ArchiveConfig.SPEC, "gscore-archives-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, OxygenConfig.SPEC, "gscore-oxygen-server.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC, "gscore-client.toml");
     }
 }

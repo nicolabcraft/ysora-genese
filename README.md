@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/identite/apercu-fond-sombre.png" alt="Galactic Science : Genèse" width="480">
+</p>
+
 # Galactic Science : Genèse
 
 Refonte du modpack *Galactic Science* (1.7.10) en grand pack moderne pour **Minecraft 1.21.1, NeoForge 21.1.268**.
@@ -16,7 +20,8 @@ Le joueur se réveille dans l'épave du vaisseau-colonie *Méridienne*, sur Ysor
 | `pack/server-overrides/` | réglages propres au serveur dédié |
 | `quests-src/` | livre de quêtes en YAML (FR et EN), compilé vers FTB Quests |
 | `companion-mod/` | mod Java `gscore` : planète, Cœur de Genèse, pylônes, épave, Portes |
-| `tools/` | outils : build du pack, quêtes, textures, génération du monde |
+| `docs/identite/` | logo et emblème (PNG et SVG), aperçus pour la page CurseForge |
+| `tools/` | outils : build du pack, quêtes, textures, génération du monde, logo (`tools/identite/`) |
 
 ## Construire et tester
 
