@@ -43,10 +43,9 @@ HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 URL_RE = re.compile(r"^https?://\S+$")
 
 # Liens de la communauté, écrits à un seul endroit. Un segment de texte peut écrire `url: "@discord"`.
-# TODO(Nicolas) : remplacer DISCORD par le vrai lien d'invitation (il n'a pas encore été donné).
 LINKS = {
     "site": "https://nicolabcraft.xyz",
-    "discord": "https://discord.gg/TODO-LIEN-DISCORD",
+    "discord": "https://discord.gg/NMJB3y69DZ",
     "bugs": "https://github.com/nicolabcraft/ysora-genese/issues",
 }
 LINK_RE = re.compile(r"^@(" + "|".join(LINKS) + r")$")
