@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 119 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -9,6 +9,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 119 
 | [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) | `FarmersDelight-1.21.1-1.3.4.jar` | both | Cuisine, cultures sous serre |
 | [Mystical Agriculture](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture) | `MysticalAgriculture-1.21.1-8.0.29.jar` | both | Ressources renouvelables, paliers verrouillés par la progression |
 | [Hostile Neural Networks](https://www.curseforge.com/minecraft/mc-mods/hostile-neural-networks) | `HostileNeuralNetworks-1.21.1-6.5.1.jar` | both | Butin de créatures par simulation, fin de milieu de partie |
+| [Modern Chickens](https://modrinth.com/mod/modern-chickens) | `ModernChickens-1.21.1-2.6.1-NeoForge.jar` | both | Poulets à ressources : arbre d'élevage, ponte automatisée en milieu et fin de partie |
 
 ## combat
 
@@ -98,6 +99,16 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 119 
 | [Sodium](https://www.curseforge.com/minecraft/mc-mods/sodium) | `sodium-neoforge-0.8.13+mc1.21.1.jar` | client | Rendu |
 | [ImmediatelyFast](https://www.curseforge.com/minecraft/mc-mods/immediatelyfast) | `ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar` | client | Rendu de l'interface et des entités |
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | `entityculling-neoforge-1.11.3-mc1.21.1.jar` | client | Ne dessine pas les entités cachées |
+| [Chunky (Forge/NeoForge)](https://www.curseforge.com/minecraft/mc-mods/chunky-pregenerator-forge) | `Chunky-NeoForge-1.4.23.jar` | both | Prégénération du monde autour du spawn (moins de coups de lag en jeu) |
+| [Lithium (Fabric/NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lithium) | `lithium-neoforge-0.15.4+mc1.21.1.jar` | both | Optimise les ticks, l'IA des mobs, les collisions et la génération (serveur et client) |
+| [MoreCulling](https://www.curseforge.com/minecraft/mc-mods/moreculling) | `moreculling-neoforge-1.21.1-1.0.11.jar` | client | Ne dessine pas les faces de blocs et d'objets cachées |
+| [BadOptimizations](https://www.curseforge.com/minecraft/mc-mods/badoptimizations) | `BadOptimizations-3.0.1-1.20.6-1.21.8.jar` | client | Petites optimisations de rendu et de chargement |
+| [Structure Layout Optimizer](https://www.curseforge.com/minecraft/mc-mods/structure-layout-optimizer) | `structure_layout_optimizer-neoforge-1.0.13.jar` | server | Génération des structures plus rapide (utile avec les structures de gscore) |
+| [Clumps](https://www.curseforge.com/minecraft/mc-mods/clumps) | `Clumps-neoforge-1.21.1-19.0.0.1.jar` | both | Fusionne les orbes d'expérience (le livre de quêtes en donne beaucoup) |
+| [Ksyxis](https://www.curseforge.com/minecraft/mc-mods/ksyxis) | `Ksyxis-1.4.6.jar` | server | Création et ouverture du monde plus rapides (zone de spawn) |
+| [ServerCore](https://www.curseforge.com/minecraft/mc-mods/servercore) | `servercore-neoforge-1.5.19+1.21.1.jar` | server | Serveur dédié : entités, chunks et ticks plus légers |
+| [Dynamic FPS](https://www.curseforge.com/minecraft/mc-mods/dynamic-fps) | `dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar` | client | Réduit les FPS quand la fenêtre est en arrière-plan |
+| [LightSpeedRe](https://modrinth.com/mod/lightspeedre) | `lightspeed-1.21.1-2.0.14.jar` | client | Cache des ressources : écran titre environ 8 % plus vite sur nos mesures |
 
 ## socle
 
