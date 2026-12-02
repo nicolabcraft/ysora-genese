@@ -31,7 +31,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 
 ## Pas encore vérifié
 
-- Client : l'instance Prism « Galactic Science Genese (dev) » (`packtool prism`) lance le jeu et charge les 119 mods sans plantage ; l'entrée dans le monde et le rendu (textures, biomes, boss, interfaces) n'ont pas encore été vus : la capture de fenêtre attend l'accord de Nicolas.
+- Client : l'instance Prism « Ysora Genese (dev) » (`packtool prism`) lance le jeu et charge les 119 mods sans plantage ; l'entrée dans le monde et le rendu (textures, biomes, boss, interfaces) n'ont pas encore été vus : la capture de fenêtre attend l'accord de Nicolas.
 - Joueur réel : progrès accordés en jeu, quêtes cochées, combats de boss joués, insertion par tuyaux.
 - Équilibrage réel (durée des ères, coûts en énergie), test multijoueur à plusieurs.
 
@@ -49,7 +49,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 
 ## Espace de noms et anciennes sauvegardes
 
-- Depuis le 2026-12-02 tous les objets, blocs, biomes et recettes propres au pack sont dans l'espace `gscore` (celui du mod compagnon, nommé « Galactic Science » dans JEI et Jade). L'ancien espace `galactic` n'existe plus. Migration rejouable : `python tools/migrate_namespace.py`.
+- Depuis le 2026-12-02 tous les objets, blocs, biomes et recettes propres au pack sont dans l'espace `gscore` (celui du mod compagnon, nommé « Ysora : Genèse » dans JEI et Jade). L'ancien espace `galactic` n'existe plus. Migration rejouable : `python tools/migrate_namespace.py`.
 - Les mondes créés avant cette date contiennent des `galactic:*` devenus inconnus (objets perdus, biomes remplacés). Le pack n'est pas publié : accepté, repartir d'un monde neuf.
 - Le nom affiché du mod se règle à un seul endroit : `mod_name` dans `companion-mod/gradle.properties` (plus la clé de langue `itemGroup.gscore`).
 

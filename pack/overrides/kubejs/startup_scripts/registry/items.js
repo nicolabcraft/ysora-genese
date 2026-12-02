@@ -1,4 +1,4 @@
-// Galactic Science : Genèse - objets propres au pack (espace de noms "gscore", celui du mod compagnon).
+// Ysora : Genèse - objets propres au pack (espace de noms "gscore", celui du mod compagnon).
 // Les noms affichés sont dans assets/gscore/lang/{fr_fr,en_us}.json.
 // Textures : assets/gscore/textures/item/<id>.png (16x16).
 

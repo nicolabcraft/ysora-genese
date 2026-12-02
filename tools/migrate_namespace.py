@@ -2,7 +2,7 @@
 """Migration de l'espace de noms KubeJS `galactic` vers `gscore` (mod compagnon).
 
 Pourquoi : aucun mod ne s'appelle « galactic », donc JEI et Jade affichaient
-« galactic » comme mod d'origine. Sous `gscore` (displayName « Galactic Science »)
+« galactic » comme mod d'origine. Sous `gscore` (displayName « Ysora : Genèse »)
 les objets du pack portent le bon nom.
 
 Ce que fait le script (rejouable, idempotent) :

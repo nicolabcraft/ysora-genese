@@ -1,4 +1,4 @@
-# Player guide: Galactic Science: Genesis
+# Player guide: Ysora: Genesis
 
 A modpack for Minecraft 1.21.1, NeoForge 21.1.268. Pack version: 0.1.0, still in development. The last section is honest about what has been checked and what has not.
 

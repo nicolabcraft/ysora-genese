@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/identite/apercu-fond-sombre.png" alt="Galactic Science : Genèse" width="480">
+  <img src="docs/identite/apercu-fond-sombre.png" alt="Ysora : Genèse" width="480">
 </p>
 
-# Galactic Science : Genèse
+# Ysora : Genèse
 
-Refonte du modpack *Galactic Science* (1.7.10) en grand pack moderne pour **Minecraft 1.21.1, NeoForge 21.1.268**.
+*Ysora : Genèse* est un grand modpack moderne, inspiré de *Galactic Science* (1.7.10), pour **Minecraft 1.21.1, NeoForge 21.1.268**.
 
 Le joueur se réveille dans l'épave du vaisseau-colonie *Méridienne*, sur Ysora, une planète morte. Il doit la terraformer palier par palier avec le **Cœur de Genèse** : chaque palier change vraiment les règles du monde (pluie, eau, vie, tempêtes solaires, Portes des Architectes).
 

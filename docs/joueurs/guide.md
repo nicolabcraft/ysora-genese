@@ -1,4 +1,4 @@
-# Guide du joueur : Galactic Science : Genèse
+# Guide du joueur : Ysora : Genèse
 
 Pack pour Minecraft 1.21.1, NeoForge 21.1.268. Version du pack : 0.1.0, encore en développement. La dernière section dit honnêtement ce qui a été vérifié et ce qui ne l'est pas.
 

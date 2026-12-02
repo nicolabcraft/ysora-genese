@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outil de build du pack Galactic Science : Genèse.
+"""Outil de build du pack Ysora : Genèse.
 
 Commandes :
   resolve   lit pack/mods.toml, résout chaque mod vers un fichier CurseForge
@@ -43,7 +43,7 @@ _LOCAL = tomllib.loads((ROOT / "local.toml").read_text(encoding="utf-8")) if (RO
 BUILD = Path(_LOCAL["build_dir"]) if "build_dir" in _LOCAL else ROOT / "build"
 CACHE = BUILD / "cache"
 RUN = Path(os.environ["GS_RUN"]) if os.environ.get("GS_RUN") else Path(_LOCAL.get("run_dir", ROOT / "run"))
-UA = {"User-Agent": "galactic-science-packtool/1.0"}
+UA = {"User-Agent": "ysora-genese-packtool/1.0"}
 
 MC_VERSION = "1.21.1"
 LOADER = "NeoForge"
@@ -598,7 +598,7 @@ def main() -> int:
     s = sp.add_parser("export"); s.set_defaults(f=cmd_export)
     s = sp.add_parser("list"); s.set_defaults(f=cmd_list)
     s = sp.add_parser("prism", help="instance Prism Launcher pour tester le client")
-    s.add_argument("--name", default="Galactic Science Genese (dev)"); s.add_argument("--prism")
+    s.add_argument("--name", default="Ysora Genese (dev)"); s.add_argument("--prism")
     s.add_argument("--mem", type=int, default=8192); s.set_defaults(f=cmd_prism)
     a = ap.parse_args()
     return a.f(a)

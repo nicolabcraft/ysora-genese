@@ -1,5 +1,5 @@
 @echo off
-rem Galactic Science : Genese - demarrage du serveur (Windows).
+rem Ysora : Genese - demarrage du serveur (Windows).
 rem Installe NeoForge au premier lancement, puis demarre avec user_jvm_args.txt.
 set NEOFORGE_VERSION=21.1.268
 cd /d "%~dp0"

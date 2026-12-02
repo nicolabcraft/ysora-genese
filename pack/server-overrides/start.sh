@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Galactic Science : Genèse - démarrage du serveur (Linux, macOS).
+# Ysora : Genèse - démarrage du serveur (Linux, macOS).
 # Installe NeoForge au premier lancement, puis démarre avec user_jvm_args.txt.
 set -e
 NEOFORGE_VERSION=21.1.268

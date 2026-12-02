@@ -6,7 +6,7 @@ Texte prêt à coller. Français d'abord, anglais ensuite. Les chiffres viennent
 
 ## Français
 
-# Galactic Science : Genèse
+# Ysora : Genèse
 
 **Vous vous réveillez dans l'épave d'un vaisseau-colonie, sur une planète morte. Rendez-lui la vie, puis rallumez son étoile.**
 
@@ -72,13 +72,13 @@ Un zip serveur est généré avec les scripts de démarrage (`start.sh`, `start.
 
 ### Crédits
 
-Ce pack n'existe que grâce au travail des auteurs des mods qu'il rassemble. La liste complète, avec un lien vers la page de chaque mod, est dans `docs/liste-des-mods.md` du dépôt, et dans le fichier `modlist.html` du zip client. Merci à toutes et à tous. Le pack s'inspire du modpack *Galactic Science* pour Minecraft 1.7.10.
+Ce pack n'existe que grâce au travail des auteurs des mods qu'il rassemble. La liste complète, avec un lien vers la page de chaque mod, est dans `docs/liste-des-mods.md` du dépôt, et dans le fichier `modlist.html` du zip client. Merci à toutes et à tous. Le pack s'inspire du modpack *Galactic Science* (Minecraft 1.7.10) de SirWill et Caithleen ; c'est une refonte de fan, indépendante et non officielle.
 
 ---
 
 ## English
 
-# Galactic Science: Genesis
+# Ysora: Genesis
 
 **You wake up in the wreck of a colony ship, on a dead planet. Bring it back to life, then relight its star.**
 
@@ -144,7 +144,7 @@ A server zip is generated with start scripts (`start.sh`, `start.bat`) and defau
 
 ### Credits
 
-This pack exists only thanks to the authors of the mods it brings together. The full list, with a link to each mod's page, is in `docs/liste-des-mods.md` in the repository, and in the `modlist.html` file of the client zip. Thank you all. The pack is inspired by the *Galactic Science* modpack for Minecraft 1.7.10.
+This pack exists only thanks to the authors of the mods it brings together. The full list, with a link to each mod's page, is in `docs/liste-des-mods.md` in the repository, and in the `modlist.html` file of the client zip. Thank you all. The pack is inspired by the *Galactic Science* modpack (Minecraft 1.7.10) by SirWill and Caithleen; it is an independent, unofficial fan rework.
 
 ---
 

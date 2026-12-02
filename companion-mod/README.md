@@ -1,6 +1,6 @@
-# gscore, mod compagnon de Galactic Science : Genèse
+# gscore, mod compagnon de Ysora : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.1 (jalons 1 à 9, identité visuelle). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.3 (jalons 1 à 9, identité visuelle, nom Ysora : Genèse). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 

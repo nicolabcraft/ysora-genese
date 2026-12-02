@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Textures des poulets d'Ysora (mod Modern Chickens) pour Galactic Science : Genèse.
+"""Textures des poulets d'Ysora (mod Modern Chickens) pour Ysora : Genèse.
 
 Pour chaque poulet déclaré dans pack/overrides/kubejs/startup_scripts/chickens.js, le script dessine :
   - la peau de l'entité, 64x32, au gabarit du poulet de Minecraft (tête, bec, caroncule, corps, patte, aile) ;

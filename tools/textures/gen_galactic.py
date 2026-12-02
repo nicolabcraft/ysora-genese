@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Textures 16x16 des objets et blocs KubeJS « gscore: » de Galactic Science : Genèse.
+"""Textures 16x16 des objets et blocs KubeJS « gscore: » de Ysora : Genèse.
 
 Chaque texture est dessinée en code, sous forme de grille de 16 lignes de 16
 caractères. Le caractère « . » est transparent ; les autres caractères renvoient
@@ -1026,7 +1026,7 @@ def planche(images: list[tuple[str, Image.Image]], chemin: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Génère les textures 16x16 de Galactic Science.")
+    parser = argparse.ArgumentParser(description="Génère les textures 16x16 de Ysora : Genèse.")
     parser.add_argument("--sans-planche", action="store_true", help="N'écrit pas la planche de contrôle.")
     parser.add_argument("--planche", type=Path, default=PLANCHE_PAR_DEFAUT,
                         help=f"Chemin de la planche (défaut : {PLANCHE_PAR_DEFAUT}).")

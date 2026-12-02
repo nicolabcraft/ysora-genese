@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quest book generator for Galactic Science : Genese.
+"""Quest book generator for Ysora : Genese.
 
 Turns readable YAML (quests-src/) into a FTB Quests 1.21.1 quest book (SNBT),
 with texts stored in lang/en_us.snbt and lang/fr_fr.snbt.

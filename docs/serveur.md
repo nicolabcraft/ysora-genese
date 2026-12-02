@@ -1,4 +1,4 @@
-# Guide serveur : Galactic Science : Genèse
+# Guide serveur : Ysora : Genèse
 
 Pour les hébergeurs et administrateurs. Minecraft 1.21.1, NeoForge 21.1.268, pack version 0.1.0. Résumé anglais en fin de document.
 
@@ -19,8 +19,8 @@ python tools/packtool.py export
 ```
 
 Les sorties vont dans le dossier de build (`build/` par défaut, ou `build_dir` de `local.toml`) :
-- `Galactic-Science-Genese-0.1.0.zip` : pack client, format CurseForge ;
-- `Galactic-Science-Genese-0.1.0-server.zip` : pack serveur.
+- `Ysora-Genese-0.1.0.zip` : pack client, format CurseForge ;
+- `Ysora-Genese-0.1.0-server.zip` : pack serveur.
 
 Contenu du zip serveur, tel que l'écrit `tools/packtool.py` :
 - `mods/` : les mods des côtés `both` et `server`, plus le jar `gscore-*.jar` du mod maison ;

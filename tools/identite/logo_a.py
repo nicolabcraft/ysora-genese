@@ -34,11 +34,28 @@ def shift(m, dx, dy):
     return o
 
 
-def stone_logo(lines, W=256, H=44, seed=7, ext=3):
-    """lines : liste de textes (une par ligne), centrés. Retourne image RGBA (H, W, 4) à l'échelle d'1 cellule = 1 pixel de jeu."""
+def big_bitmap(text, sx, sy, gap, fat=0):
+    """Texte sur une ligne, police 5x7 agrandie sx (largeur) x sy (hauteur), gap colonnes entre lettres (accents ignorés)."""
+    cols = []
+    for i, ch in enumerate(text):
+        g = glyph5(ch)[2:9]
+        g = np.kron(g, np.ones((sy, sx), dtype=bool))
+        g = dilate(np.pad(g, 1), 1) if fat else g   # trait épaissi d'1 pixel de chaque côté
+        cols.append(g)
+        if i < len(text) - 1:
+            cols.append(np.zeros((g.shape[0], gap), dtype=bool))
+    return np.concatenate(cols, axis=1)
+
+
+def stone_logo(lines, W=256, H=44, seed=7, ext=3, big=None):
+    """lines : liste de textes (une par ligne), centrés. Retourne image RGBA (H, W, 4) à l'échelle d'1 cellule = 1 pixel de jeu.
+    big=(sx, sy, gap) : une seule ligne en grand (lettres 5x7 agrandies), à la place des lignes en gras."""
     rng = np.random.default_rng(seed)
     face = np.zeros((H, W), dtype=bool)
-    bms = [text_bitmap(t, gap=1, bold=True) for t in lines]
+    if big:
+        bms = [big_bitmap(t, *big) for t in lines]
+    else:
+        bms = [text_bitmap(t, gap=1, bold=True) for t in lines]
     # on recoupe les 2 lignes d'accent vides en haut/bas du bitmap gras (24 lignes -> utile 16 + marges)
     hs = [b.shape[0] for b in bms]
     top = 2
@@ -238,10 +255,26 @@ def emblem_cube(N=64, seed=11):
     return img
 
 
-def build(out_dir, lines=("GALACTIC", "SCIENCE"), edition="GENÈSE"):
+def apercu(out_dir, logo, ed):
+    """apercu-fond-sombre.png et apercu-fond-clair.png : logo + plaque comme dans le menu (plaque centrée sous le logo), rognés."""
+    for nom, bg in (("sombre", (12, 15, 21, 255)), ("clair", (233, 231, 223, 255))):
+        im = Image.new("RGBA", (1024, 250), bg)
+        lg = Image.fromarray(logo, "RGBA").resize((1024, 176), Image.NEAREST)
+        pl = Image.fromarray(ed, "RGBA").resize((512, 56), Image.NEAREST)
+        im.alpha_composite(lg, (0, 14))
+        im.alpha_composite(pl, (256, 14 + 148))
+        diff = np.array(im).astype(int) - np.array(bg)
+        ys, xs = np.where(np.abs(diff).sum(axis=2) > 12)
+        m = 14
+        box = (max(xs.min() - m, 0), max(ys.min() - m, 0), min(xs.max() + m + 1, 1024), min(ys.max() + m + 1, 250))
+        im.crop(box).save(Path(out_dir) / f"apercu-fond-{nom}.png", optimize=True)
+
+
+def build(out_dir, lines=("YSORA",), edition="GENÈSE", big=(5, 4, 5, 1)):
+    """Une seule ligne : lettres agrandies (big). Plusieurs lignes : police grasse empilée (big ignoré)."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    logo = stone_logo(list(lines))
+    logo = stone_logo(list(lines), big=big if len(lines) == 1 else None)
     ed = edition_plate(edition)
     emb = emblem_cube()
     # svg sources (cellule = 4 unités)
@@ -257,6 +290,7 @@ def build(out_dir, lines=("GALACTIC", "SCIENCE"), edition="GENÈSE"):
     ed_c[:14] = ed
     save_png_nearest(ed_c, out_dir / "edition-512x64.png", 4)
     save_png_nearest(emb, out_dir / "emblem-512.png", 8)
+    apercu(out_dir, logo, ed)
     return logo, ed, emb
 
 

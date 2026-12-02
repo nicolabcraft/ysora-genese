@@ -65,7 +65,7 @@ La terraformation est **locale et extensible** : des pylônes étendent la zone 
 
 **Concept A, enrichi par B.** Le Cœur de Genèse donne au pack sa mécanique identitaire (comparable en ambition au World Engine de StoneBlock 4, sans le copier : ici c'est la planète elle-même qui change). Les Portes des Architectes de B deviennent la couche d'exploration au palier 5. Les contrats de C deviennent le système Hélion.
 
-Nom de travail : **Galactic Science : Genèse**.
+Nom du pack : **Ysora : Genèse** (nom de travail jusqu'au 2026-12-02 : « Galactic Science : Genèse »).
 
 ## Systèmes exclusifs prévus (mod compagnon `gscore` + KubeJS)
 
