@@ -113,12 +113,11 @@ ServerEvents.recipes(event => {
     energy: energy
   }).id(ID(`dousing/${name}`))
 
-  dousing('quartz_chicken', 'glass_chicken', 'quartz_chicken', 'gscore:ionic_processor', 2, 30000)
-  dousing('resonance_chicken', 'glow_chicken', 'resonance_chicken', 'gscore:resonance_alloy', 2, 30000)
-  dousing('draconium_chicken', 'uranium_chicken', 'draconium_chicken', 'gscore:decoded_fragment', 4, 60000)
-  dousing('architect_chicken', 'resonance_chicken', 'architect_chicken', 'gscore:decoded_fragment', 4, 60000)
-  dousing('supreme_chicken', 'draconium_chicken', 'supreme_chicken', 'gscore:synthesis_core', 2, 100000)
-  dousing('synthesis_chicken', 'architect_chicken', 'synthesis_chicken', 'gscore:synthesis_core', 4, 100000)
+  // Table partagée avec les pages JEI des poulets : startup_scripts/obtention.js (GS_CHICKEN_BATH).
+  Object.keys(global.GS_CHICKEN_BATH).forEach(name => {
+    const [input, reagent, amount, energy] = global.GS_CHICKEN_BATH[name]
+    dousing(name, input, name, reagent, amount, energy)
+  })
 })
 
 // ---------------------------------------------------------------- vérification au démarrage du serveur
