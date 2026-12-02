@@ -34,14 +34,16 @@ ServerEvents.loaded(event => {
     }
   }
   const jeiHolders = server.recipeManager.getRecipes().toArray()
+  // Variables déclarées une fois hors de la boucle : Rhino refuse un const redéclaré à chaque tour
+  // quand le corps contient try et continue (« redeclaration of var »).
+  let jeiHolder, jeiOpt, jeiJson
   for (let i = 0; i < jeiHolders.length; i++) {
-    const jeiHolder = jeiHolders[i]
+    jeiHolder = jeiHolders[i]
     idsRecettes.add(String(jeiHolder.id()))
     try {
-      const jeiRes = Recipe.CODEC.encodeStart(ops, jeiHolder.value())
-      const jeiOpt = jeiRes.result()
+      jeiOpt = Recipe.CODEC.encodeStart(ops, jeiHolder.value()).result()
       if (!jeiOpt.isPresent()) continue
-      const jeiJson = JSON.parse(String(jeiOpt.get()))
+      jeiJson = JSON.parse(String(jeiOpt.get()))
       for (const k of ['result', 'results', 'output', 'outputs']) {
         if (jeiJson[k] !== undefined) collect(jeiJson[k])
       }
