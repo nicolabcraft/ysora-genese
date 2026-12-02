@@ -52,7 +52,15 @@ LINK_RE = re.compile(r"^@(" + "|".join(LINKS) + r")$")
 
 CREDIT_ITEM = "gscore:helion_credit"   # item given by the short form "credits: N"
 FILTER_ITEM = "ftbfiltersystem:smart_filter"
-SHAPES = {"circle", "square", "rsquare", "diamond", "hexagon", "octagon", "pentagon", "heart", "gear", "none"}
+# Formes de FTB Quests, plus les deux du thème « console de vaisseau » (dossiers textures/shapes/<nom>/ dans
+# pack/overrides/kubejs/assets/ftbquests/) : ysora_console pour les quêtes, ysora_console_hex pour les jalons.
+SHAPES = {"circle", "square", "rsquare", "diamond", "hexagon", "octagon", "pentagon", "heart", "gear", "none",
+          "ysora_console", "ysora_console_hex"}
+# Fond des chapitres : une image 16:9 posée derrière les quêtes (clé `background` du livre), qui couvre la carte
+# du chapitre avec une marge. Sans effet sur les images déclarées dans le chapitre.
+BACKGROUND_MARGIN = 5.0   # marge (en cases de quête) autour de la carte
+BACKGROUND_ORDER = -100   # ordre d'empilement : derrière tout le reste
+BACKGROUND_RATIO = 16 / 9
 PROGRESSION_MODES = {"default", "flexible", "linear"}
 TEXT_COLORS = {"black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray",
                "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white", "rainbow"}
@@ -202,9 +210,9 @@ QUEST_KEYS = {
     "min_width", "icon_scale", "hidden_lines", "repeat_cooldown",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
-                "default_min_width", "progression_mode", "hide_quest_details_until_startable"}
+                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background"}
 IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha", "color", "dependency", "url"}
-BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items"}
+BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items", "background"}
 GROUP_KEYS = {"id", "title"}
 TABLE_KEYS = {"title", "icon", "loot_size", "rewards", "use_title", "hide_tooltip"}
 TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight", "credits", "random_bonus",
@@ -427,6 +435,7 @@ class Book:
         self.chapters: list[dict] = []   # validated chapter dicts
         self.tables: dict[str, dict] = {}
         self.emergency_items: list[dict] = []
+        self.background: str | None = None   # image de fond des chapitres (ns:chemin), ou None
 
 
 def load(src: Path) -> tuple[Book | None, Errors]:
@@ -446,6 +455,8 @@ def load(src: Path) -> tuple[Book | None, Errors]:
         book.icon = bdata["icon"]
     if isinstance(bdata.get("settings"), dict):
         book.settings = bdata["settings"]
+    if bdata.get("background") is not None and _res(w, bdata["background"], "background", errs):
+        book.background = bdata["background"]
     book.emergency_items = []
     for i, e in enumerate(bdata.get("emergency_items") or []):
         ew = f"book.yaml emergency item {i}"
@@ -499,6 +510,9 @@ def load(src: Path) -> tuple[Book | None, Errors]:
     _check_id_collisions(book, errs)
     if not errs:   # a broken graph (unknown dependency, cycle) cannot be drawn
         _check_layout(book, errs)
+    if not errs:
+        _add_backgrounds(book)
+        _check_id_collisions(book, errs)   # the generated images get ids too
     return book, errs
 
 
@@ -609,6 +623,8 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
             errs.add(w, "'hide_quest_details_until_startable' must be true or false")
         else:
             opts["hide_quest_details_until_startable"] = data["hide_quest_details_until_startable"]
+    if "background" in data and not isinstance(data["background"], bool):
+        errs.add(w, "'background' must be true or false")
     images = _load_images(w, data.get("images"), errs)
     quests_in = data.get("quests")
     if not isinstance(quests_in, list) or not quests_in:
@@ -630,7 +646,8 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
         quests.append(_load_quest(w, cid, q, errs))
     return {"id": cid, "group": group, "icon": data.get("icon") or book.icon,
             "title": title or {}, "subtitle": subtitle, "order": order,
-            "file": fname, "quests": quests, "images": images, "opts": opts}
+            "file": fname, "quests": quests, "images": images, "opts": opts,
+            "background": data.get("background") is not False}
 
 
 def _load_images(w: str, images, errs: Errors) -> list[dict]:
@@ -961,6 +978,35 @@ def _check_layout(book: Book, errs: Errors) -> None:
                          "(move quests or hide a secondary line with 'hidden_lines')")
 
 
+def background_image(c: dict, image: str) -> dict:
+    """Chapter background: a 16:9 image centred on the quest map, covering it with a margin.
+
+    Image coordinates are quest cells and x, y is the centre (FTB Quests default). Positions are snapped to
+    quarter cells so that the output does not depend on float noise.
+    """
+    pos = c["layout"]["pos"]
+    sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in c["quests"]}
+    xs0 = [pos[i][0] - sizes[i] / 2 for i in pos]
+    xs1 = [pos[i][0] + sizes[i] / 2 for i in pos]
+    ys0 = [pos[i][1] - sizes[i] / 2 for i in pos]
+    ys1 = [pos[i][1] + sizes[i] / 2 for i in pos]
+    w = max(xs1) - min(xs0) + 2 * BACKGROUND_MARGIN
+    h = max(ys1) - min(ys0) + 2 * BACKGROUND_MARGIN
+    w = max(w, h * BACKGROUND_RATIO)
+    q4 = lambda v: round(v * 4) / 4
+    return {"image": image, "x": q4((min(xs0) + max(xs1)) / 2), "y": q4((min(ys0) + max(ys1)) / 2),
+            "width": q4(w), "height": q4(w / BACKGROUND_RATIO), "order": BACKGROUND_ORDER, "generated": True}
+
+
+def _add_backgrounds(book: Book) -> None:
+    """Append the book background to every chapter that does not opt out (last, so image ids stay stable)."""
+    if not book.background:
+        return
+    for c in book.chapters:
+        if c["background"] and not any(im.get("generated") for im in c["images"]):
+            c["images"].append(background_image(c, book.background))
+
+
 def layout_summary(book: Book) -> list[dict]:
     """Per chapter: quests, drawn lines, hidden lines, crossings, traversals, overlaps."""
     rows = []
@@ -1029,7 +1075,7 @@ DEFAULT_SETTINGS = {
     "default_autoclaim_rewards": "disabled",
     "default_consume_items": False,
     "default_quest_disable_jei": False,
-    "default_quest_shape": "circle",
+    "default_quest_shape": "ysora_console",
     "default_reward_team": False,
     "detection_delay": 10,
     "disable_gui": False,
@@ -1043,9 +1089,9 @@ DEFAULT_SETTINGS = {
     "loot_crate_no_drop": {"boss": 0, "monster": 0, "passive": 0},
     "pause_game": False,
     "presets": {
-        "goal": {"shape": "hexagon", "size": D(2.0)},
+        "goal": {"shape": "ysora_console_hex", "size": D(2.0)},
         "info": {"shape": "gear", "size": D(1.0)},
-        "normal": {"shape": "square", "size": D(1.0)},
+        "normal": {"shape": "ysora_console", "size": D(1.0)},
     },
     "progression_mode": "flexible",
     "show_lock_icons": True,

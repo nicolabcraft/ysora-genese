@@ -32,6 +32,7 @@ icon: gscore:regolith            # icône par défaut des chapitres sans icône
 groups:                          # l'ordre de la liste est l'ordre dans le livre
   - id: genese
     title: {fr: "&6Genèse", en: "&6Genesis"}
+background: "gscore:textures/gui/quetes/fond_nebuleuse.png"   # optionnel : fond 16:9 de tous les chapitres (voir « Fond des chapitres »)
 settings: {}                     # optionnel : surcharge de data.snbt (ex. emergency_items_cooldown: 900)
 emergency_items:                 # optionnel : objets du bouton « Objets de secours » natif de FTB Quests
   - {item: ad_astra:space_helmet}
@@ -47,11 +48,12 @@ icon: minecraft:crafting_table   # optionnel
 order: 0                         # optionnel, tri dans le groupe
 title:    {fr: "...", en: "..."} # obligatoire
 subtitle: {fr: "...", en: "..."} # optionnel
-default_quest_shape: hexagon     # optionnel, forme des quêtes sans `shape` (défaut du livre : circle)
+default_quest_shape: rsquare     # optionnel, forme des quêtes sans `shape` (défaut du livre : ysora_console)
 default_min_width: 250           # optionnel, largeur minimale du panneau d'une quête (250)
 progression_mode: linear         # optionnel : default, flexible ou linear
 hide_quest_details_until_startable: true   # optionnel, détails cachés tant que la quête n'est pas démarrable
 images: [...]                    # optionnel, décors du chapitre (voir plus bas)
+background: false                # optionnel : pas de fond de chapitre pour celui-ci (défaut : fond du livre)
 quests: [...]
 ```
 
@@ -76,6 +78,12 @@ images:
 
 Les textures du jeu (par exemple `ftbquests:textures/...`) sont acceptées. Pour les images du livre, les placer dans `pack/overrides/kubejs/assets/<ns>/textures/`. Id FTB de l'image : `@chapter:<chapitre>:image:<n>`.
 
+### Fond des chapitres et thème du livre
+
+`background` (dans `book.yaml`) est une image 16:9 que `tools/quests.py` ajoute à **chaque chapitre** : elle est centrée sur la carte des quêtes, couvre la carte avec une marge de 5 cases, et passe derrière tout (`order: -100`). Elle est ajoutée en dernier : les ids des images déclarées dans le chapitre ne changent pas. `background: false` dans un chapitre la retire. Fichier : `pack/overrides/kubejs/assets/gscore/textures/gui/quetes/`.
+
+Le thème visuel (console de vaisseau : cadres graphite, formes `ysora_console*`, états vert et cyan, lignes de dépendance) est dans `pack/overrides/kubejs/assets/ftbquests/` : `ftb_quests_theme.txt` (seules les clés changées, il se superpose à celui de FTB Quests) et `textures/` (`shapes/<forme>/{background,outline,shape}.png`, 128x128 blanc teinté par le jeu ; `gui/ysora/`). Toute nouvelle forme se déclare en ajoutant son dossier de textures **et** son nom à `SHAPES` de `tools/quests.py`. La fenêtre de détail d'une quête reste celle de FTB Quests : ne pas toucher aux clés `quest_view_*`, `button`, `panel`, `text_color`.
+
 ## Quête
 
 | Champ | Obligatoire | Notes |
@@ -86,7 +94,7 @@ Les textures du jeu (par exemple `ftbquests:textures/...`) sont acceptées. Pour
 | `description` | non | `{fr, en}`, chaque langue = liste de lignes (`""` = ligne vide, `"{@pagebreak}"` = saut de page). Codes `&a`, `&r`... autorisés. Une ligne peut aussi être une image ou des segments cliquables (voir « Textes riches ») |
 | `icon` | non | `ns:item` ou `{id, components}` |
 | `x`, `y` | non | les deux ou aucun. Sans position : placement automatique en couches (x = profondeur de dépendance, y = lignes centrées) |
-| `shape` | non | `circle`, `square`, `rsquare`, `diamond`, `hexagon`, `octagon`, `pentagon`, `heart`, `gear` ou `none` (sans cadre, seule l'icône reste : points d'ancrage) |
+| `shape` | non | `circle`, `square`, `rsquare`, `diamond`, `hexagon`, `octagon`, `pentagon`, `heart`, `gear`, `ysora_console` (quête du thème Ysora), `ysora_console_hex` (jalon du thème Ysora) ou `none` (sans cadre, seule l'icône reste : points d'ancrage) |
 | `size` | non | nombre décimal > 0 (`0.75`, `1.5`, `2`) |
 | `min_width` | non | largeur minimale du panneau, entier > 0 |
 | `icon_scale` | non | échelle de l'icône, nombre > 0 |
@@ -107,7 +115,7 @@ Toute clé inconnue est une erreur (protège des fautes de frappe).
 
 Aucune quête du livre n'a de `x`/`y` : le générateur place chaque chapitre tout seul (`tools/quests_layout.py`). Chaque quête a pour parent principal sa dépendance la plus profonde, l'arbre ainsi formé est étalé sur une ligne par feuille (donc sans croisement), les colonnes s'élargissent quand un éventail est raide. Une dépendance secondaire n'est dessinée que si sa ligne ne croise ni ne frôle rien, sinon elle est masquée.
 
-`python tools/quests.py layout` affiche par chapitre le nombre de lignes, de lignes masquées, de **croisements** (deux lignes qui se coupent), de **traversées** (une ligne qui passe à moins d'une demi-quête d'une autre quête) et de **chevauchements** (quêtes trop proches). `build` et `python tools/test_quests.py` échouent si l'un de ces trois nombres dépasse 0, y compris pour un chapitre à positions manuelles. Les jalons sont en `shape: hexagon`.
+`python tools/quests.py layout` affiche par chapitre le nombre de lignes, de lignes masquées, de **croisements** (deux lignes qui se coupent), de **traversées** (une ligne qui passe à moins d'une demi-quête d'une autre quête) et de **chevauchements** (quêtes trop proches). `build` et `python tools/test_quests.py` échouent si l'un de ces trois nombres dépasse 0, y compris pour un chapitre à positions manuelles. Les jalons sont en `shape: ysora_console_hex`, les autres quêtes prennent la forme par défaut du livre (`ysora_console`).
 
 ## Tâches
 
