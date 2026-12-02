@@ -53,9 +53,10 @@ ServerEvents.loaded(event => {
   let total = 0, avecRecette = 0, avecInfo = 0, manquants = 0
   const cles = BuiltInRegistries.ITEM.keySet().toArray()
   const ids = []
+  let cleId
   for (let i = 0; i < cles.length; i++) {
-    const id = String(cles[i])
-    if (id.startsWith('gscore:')) ids.push(id)
+    cleId = String(cles[i])
+    if (cleId.startsWith('gscore:')) ids.push(cleId)
   }
   ids.sort()
   ids.forEach(id => {
