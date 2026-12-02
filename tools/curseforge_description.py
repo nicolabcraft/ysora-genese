@@ -33,6 +33,7 @@ CDN = "https://media.forgecdn.net/attachments/2318/"
 URLS = {k: f"{CDN}{n}/{k}-png.png" for k, n in {
     "confort": 846, "construction": 847, "exploration": 848, "histoire": 849, "infos": 850,
     "magie": 851, "performance": 852, "stockage": 853, "technologie": 854, "agriculture": 855,
+    "banniere-curseforge-840": 958,
 }.items()}
 
 
@@ -563,11 +564,10 @@ def build_page():
     if inconnus:
         sys.exit(f"ids de categories_data.py absents du lock : {inconnus}")
     head = (f"<!-- Description CurseForge, générée par tools/curseforge_description.py (ne pas éditer à la main).\n"
-            f"     Avant de coller sur CurseForge : téléverser chaque image de docs/identite/categories/ dans la galerie\n"
-            f"     du projet, puis remplacer chaque {PH}/<nom>.png par l'adresse copiée (liste dans\n"
-            f"     docs/identite/categories/LISEZMOI.md). L'image du haut est docs/identite/banniere-curseforge-840.png. -->\n")
-    top = (f"<!-- IMAGE banniere-curseforge-840.png : docs/identite/banniere-curseforge-840.png, remplacer {PH}/banniere-curseforge-840.png -->\n"
-           f'<p style="text-align:center"><img src="{PH}/banniere-curseforge-840.png" alt="Ysora : Genèse" width="840"></p>\n')
+            f"     Images : adresses de la galerie CurseForge dans URLS (en haut du script). Une image sans adresse\n"
+            f"     apparaît en {PH}/<nom>.png, à téléverser puis à ajouter dans URLS (voir\n"
+            f"     docs/identite/categories/LISEZMOI.md). -->\n")
+    top = f'<p style="text-align:center"><img src="{img_src("banniere-curseforge-840")}" alt="Ysora : Genèse" width="840"></p>\n'
     return (head + top + EN_MARK + "\n" + moitie(0, mods, len(mods)) + "\n\n<hr>\n\n" + FR_MARK + "\n<h2>Français</h2>\n"
             + moitie(1, mods, len(mods)) + "\n")
 

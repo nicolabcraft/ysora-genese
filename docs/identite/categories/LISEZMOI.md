@@ -8,7 +8,7 @@ CurseForge n'héberge pas les images d'une description par un lien relatif : il 
 
 Les dix bannières de catégorie sont téléversées (2026-12-02). Leurs adresses sont dans `URLS`, en haut de `tools/curseforge_description.py` (forme `https://media.forgecdn.net/attachments/2318/<numéro>/<nom>-png.png`), et la page générée les utilise déjà.
 
-Reste la bannière du haut, `../banniere-curseforge-840.png` : la téléverser, puis ajouter son adresse dans `URLS` sous la clé `banniere-curseforge-840` (ou remplacer `URL_A_REMPLACER/banniere-curseforge-840.png` dans la page). Le contrôle `--verif` liste les images encore à téléverser.
+La bannière du haut (`../banniere-curseforge-840.png`) est téléversée aussi (numéro 958). Le contrôle `--verif` liste les images encore à téléverser.
 
 Ensuite, copier le contenu de `docs/curseforge-description.html` dans l'éditeur de description en mode source (les commentaires `<!-- -->` peuvent rester ou partir).
 
