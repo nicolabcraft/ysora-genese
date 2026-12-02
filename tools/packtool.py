@@ -372,6 +372,7 @@ ERR_PATTERNS = [
 IGNORED = [
     re.compile(p) for p in (
         r"Failed to load properties for",  # bruit connu
+        r"Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",  # mixin client de relics chargé sur serveur, sans effet
     )
 ]
 
