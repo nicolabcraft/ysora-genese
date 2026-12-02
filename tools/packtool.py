@@ -109,6 +109,32 @@ def cf_project(slug_or_id) -> dict:
     return http_json(f"https://api.cfwidget.com/minecraft/mc-mods/{slug_or_id}")
 
 
+def cf_project_api(slug_or_id) -> dict:
+    """Repli quand cfwidget est incomplet ou ne connaît pas le mod : l'API publique
+    CurseForge (miroir api.curse.tools, sans clé). Renvoie la forme de cfwidget,
+    limitée aux fichiers NeoForge 1.21.1."""
+    base = "https://api.curse.tools/v1"
+    if isinstance(slug_or_id, int) or str(slug_or_id).isdigit():
+        proj = http_json(f"{base}/mods/{slug_or_id}")["data"]
+    else:
+        hits = http_json(f"{base}/mods/search?gameId=432&classId=6&slug={urllib.parse.quote(str(slug_or_id))}")["data"]
+        if not hits:
+            raise RuntimeError(f"slug {slug_or_id} introuvable sur CurseForge")
+        proj = hits[0]
+    rel = {1: "release", 2: "beta", 3: "alpha"}
+    files, index = [], 0
+    while True:
+        page = http_json(f"{base}/mods/{proj['id']}/files?gameVersion={MC_VERSION}&modLoaderType=6&pageSize=50&index={index}")
+        for f in page["data"]:
+            files.append({"id": f["id"], "name": f["fileName"], "filesize": f["fileLength"],
+                          "type": rel.get(f["releaseType"], "alpha"), "uploaded_at": f["fileDate"],
+                          "versions": f["gameVersions"]})
+        index += 50
+        if index >= page["pagination"]["totalCount"]:
+            break
+    return {"id": proj["id"], "title": proj["name"], "files": files}
+
+
 BASELINE, BASE_PROJECTS = {}, {}
 _bl = Path(__file__).with_name("baseline-sb4.json")
 if _bl.exists():
@@ -179,8 +205,13 @@ def cmd_resolve(args) -> int:
             e = dict(prev)
             e.update(side=m["side"], branch=m.get("branch", ""), why=m.get("why", ""))
             return e
-        proj = cf_project(m.get("pid") or BASE_PROJECTS.get(str(m["cf"])) or m["cf"])
-        f = pick_file(proj, m)
+        ref = m.get("pid") or BASE_PROJECTS.get(str(m["cf"])) or m["cf"]
+        try:
+            proj = cf_project(ref)
+            f = pick_file(proj, m)
+        except Exception:  # cfwidget incomplet (fichiers récents absents) ou slug inconnu
+            proj = cf_project_api(ref)
+            f = pick_file(proj, m)
         return {
             "id": m["id"], "cf": m["cf"], "title": proj["title"], "projectID": proj["id"],
             "fileID": f["id"], "filename": f["name"], "size": f["filesize"],

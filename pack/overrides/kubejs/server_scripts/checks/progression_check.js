@@ -122,6 +122,17 @@ const GS_MACHINES = [
   ['chickens:avian_fluid_converter', ['gscore:ionic_processor']],
   ['chickens:avian_dousing_machine', ['gscore:ionic_processor', 'gscore:magnetic_coil']],
   ['chickens:roost_generator', ['gscore:decoded_fragment']],
+  // Ajouts de la vague 2026-12-02 (recettes/mods/botania.js, undergarden.js, scannable.js, rftoolsbuilder.js, createoreexcavation.js).
+  ['botania:orechid', ['gscore:ionic_processor']],
+  ['botania:orechid_ignem', ['gscore:ionic_processor']],
+  ['botania:bubbell', ['gscore:valve_circuit']],
+  ['botania:mana_fluxfield', ['gscore:ionic_processor']],
+  ['undergarden:catalyst', ['gscore:valve_circuit']],
+  ['scannable:scanner', ['gscore:ionic_processor']],
+  ['rftoolsbuilder:builder', ['gscore:ionic_processor']],
+  ['createoreexcavation:drilling_machine', ['gscore:valve_circuit']],
+  // Click Machine : pas de recette modifiée, le verrou est la fleur de chorus (End, ère 5). On vérifie qu'il tient.
+  ['clickmachine:click_machine', ['minecraft:chorus_flower']],
 ]
 
 // Sorties qu'aucune recette du type donné ne doit produire (contournements fermés).
@@ -130,6 +141,11 @@ const GS_FORBID = [
   ['minecraft:ender_pearl', 'alchemistry:combiner'],
   ['minecraft:shulker_shell', 'alchemistry:combiner'],
   ['minecraft:wither_skeleton_skull', 'alchemistry:combiner'],
+  // Create Ore Excavation : pas de diamant, d'émeraude, de débris antique ni d'eau par veine.
+  ['createoreexcavation:raw_diamond', 'createoreexcavation:drilling'],
+  ['createoreexcavation:raw_emerald', 'createoreexcavation:drilling'],
+  ['minecraft:ancient_debris', 'createoreexcavation:drilling'],
+  ['minecraft:water', 'createoreexcavation:extracting'],
 ]
 
 ServerEvents.loaded(event => {
