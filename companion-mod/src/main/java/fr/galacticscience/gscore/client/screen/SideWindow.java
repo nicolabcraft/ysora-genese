@@ -60,7 +60,8 @@ final class SideWindow {
     static final int TAB_WIDTH = 26;
     static final int TAB_HEIGHT = 18;
     static final int OPEN_TAB_X = -TAB_WIDTH;
-    static final int OPEN_TAB_Y = 6;
+    /** Under the display hung above the screen (inset by 4 pixels), against the graphite panel that starts at y = 32. */
+    static final int OPEN_TAB_Y = 36;
     private static final int TYPE_TAB_FIRST = 14;
     private static final int TYPE_TAB_PITCH = 28;
 
@@ -181,7 +182,8 @@ final class SideWindow {
         List<Component> tooltip = null;
 
         graphics.pose().pushPose();
-        graphics.pose().translate(left, topScreen, 250);
+        // Over the items of the slots (flat items sit at z 250, their counts at 300), under the tooltips (400).
+        graphics.pose().translate(left, topScreen, 350);
 
         // The tabs of the kinds, on the left of the window.
         for (int i = 0; i < channels.size(); i++) {

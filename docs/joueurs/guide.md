@@ -16,7 +16,7 @@ Votre but : rendre Ysora habitable, palier par palier, en nourrissant le Cœur. 
 
 Le livre de quêtes suit ce chemin. Ouvrez-le dès le réveil. Le chapitre « Ère 0 : Naufrage » compte 26 quêtes.
 
-1. **Réveil dans le module de secours.** À la création d'un monde neuf, vous vous réveillez dans l'épave de la *Méridienne*, au fond de son cratère, avec une combinaison pleine d'oxygène. L'air d'Ysora est irrespirable (voir « L'oxygène d'Ysora ») : entrez par le sas dans le module de secours, un dôme de verre scellé. Prenez ce qu'il y a dans le coffre, puis le chapitre « Respirer sur Ysora » du livre. Fouillez les barils : rations, ferraille, silex, ficelle. Chaque joueur a son propre butin (Lootr). La première quête donne aussi une caisse d'amorçage : 8 ferrailles de la Méridienne, 4 silex, 4 ficelles, 16 planches de chêne, 4 bûches de chêne, 8 bâtons et 3 rations de survie.
+1. **Réveil dans le module de secours.** À la création d'un monde neuf, vous vous réveillez dans l'épave de la *Méridienne*, au fond de son cratère, avec une combinaison pleine d'oxygène. L'air d'Ysora est irrespirable (voir « L'oxygène d'Ysora ») : suivez les balises orange jusqu'au module de secours, un dôme de verre scellé à une centaine de blocs de l'épave (une demi-minute de marche), et entrez par le sas. Prenez ce qu'il y a dans le coffre, puis le chapitre « Ère 0 : Respirer » du livre. Fouillez les barils : rations, ferraille, silex, ficelle. Chaque joueur a son propre butin (Lootr). La première quête donne aussi une caisse d'amorçage : 8 ferrailles de la Méridienne, 4 silex, 4 ficelles, 16 planches de chêne, 4 bûches de chêne, 8 bâtons et 3 rations de survie.
 2. **Le régolithe.** Ramassez 16 blocs de régolithe (`gscore:regolith`). C'est la base de tout. Faites une pioche en bois, cassez de la pierre de régolithe pour obtenir de la pierre pavée de régolithe, puis un marteau (Ex Deorum).
 3. **La plaque de coque et le tamis.** La plaque de coque est le premier composant du pack. Elle sert à faire le tamis en chêne. Il faut ensuite une maille de ficelle pour tamiser.
 4. **Tamiser le régolithe.** Le tamis donne de la ferraille de la Méridienne, du silex, de la glace de régolithe, des spores de spiruline, des cailloux et, plus rarement, des morceaux de minerai de fer et de cuivre. La maille de silex, plus tard, donne de meilleurs résultats.
@@ -100,7 +100,7 @@ L'air du monde est **irrespirable** jusqu'à ce que la planète le rende à la v
 - **Les créatures** : les villageois, les animaux apprivoisés, tenus en laisse ou élevés chez vous respirent comme vous. La faune sauvage d'Ysora est adaptée et respire partout.
 - **L'air revient** avec la planète : palier 1 (Atmosphère), il est respirable dans les biomes terraformés par vos pylônes ; palier 2 (Hydrosphère), partout. La recette « eau vers oxygène » s'ouvre alors aussi.
 
-Le chapitre « Respirer sur Ysora » du livre de quêtes vous guide pas à pas.
+Le chapitre « Ère 0 : Respirer » du livre de quêtes vous guide pas à pas.
 
 ### Le Cœur de Genèse
 

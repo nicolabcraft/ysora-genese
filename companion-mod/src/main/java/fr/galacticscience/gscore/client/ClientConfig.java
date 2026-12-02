@@ -9,6 +9,7 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue TITLE_SCREEN_BUTTONS;
     public static final ModConfigSpec.BooleanValue BLOCK_ANIMATIONS;
     public static final ModConfigSpec.BooleanValue INTRO_CINEMATIC;
+    public static final ModConfigSpec.BooleanValue INTRO_SHIP_MODEL;
     public static final ModConfigSpec.BooleanValue VESTA_VOICE;
     public static final ModConfigSpec.BooleanValue VESTA_SUBTITLES;
     public static final ModConfigSpec.ConfigValue<String> VESTA_LANGUAGE;
@@ -22,6 +23,10 @@ public final class ClientConfig {
                 .comment("The crash cinematic (the Meridian crossing the sky and hitting the ground) when you arrive on a new world.",
                         "False: you wake up in the wreck right away. The cinematic can be skipped with the Skip intro key (default Space).")
                 .define("cinematic", true);
+        INTRO_SHIP_MODEL = builder
+                .comment("Draw the hull of the Meridian inside its fireball during the crash cinematic.",
+                        "False (default): only the fireball and its trail of smoke cross the sky, as a ship burning up on re-entry looks from afar.")
+                .define("shipModel", false);
         builder.pop();
         builder.comment("VESTA, the voice of the ship.").push("vesta");
         VESTA_VOICE = builder

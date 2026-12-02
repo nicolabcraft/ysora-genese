@@ -12,6 +12,7 @@ import earth.terrarium.adastra.api.systems.OxygenApi;
 import earth.terrarium.adastra.common.systems.EnvironmentEffects;
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.intro.IntroSequence;
+import fr.galacticscience.gscore.mixin.OxygenDistributorInvoker;
 import fr.galacticscience.gscore.state.PlanetState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -40,6 +41,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
  * space suit stands on the spawn cell of the dome, and for each real tick the probe does what a player there would cause: the
  * planet tick of Ad Astra on the chunks around the dome (vanilla only random ticks chunks near a player) and the tick of the
  * suit. Every 30 seconds it logs a {@code [GS-DOME]} line: suit, air, leaves, collector, distributor, harvester, airlock.
+ * The chunks of the module are forced for the length of the watch: with nobody online the level stops ticking block entities after
+ * 15 seconds, and the machines would stand still.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class DomeProbe {
@@ -71,6 +74,7 @@ public final class DomeProbe {
         IntroSequence.arrive(player, false);
         player.moveTo(dome.getX() + 0.5, dome.getY(), dome.getZ() + 0.5, 0.0F, 0.0F);
         long now = level.getGameTime();
+        forceChunks(level, dome, true);
         watch = new Watch(level, dome, player, now, now + seconds * 20L);
         String line = report(watch, now);
         LOGGER.info("[GS-DOME] {}", line);
@@ -117,8 +121,19 @@ public final class DomeProbe {
             LOGGER.info("[GS-DOME] {}", report(w, now));
         }
         if (now >= w.end()) {
+            forceChunks(level, w.dome(), false);
             watch = null;
             LOGGER.info("[GS-DOME] watch over");
+        }
+    }
+
+    private static void forceChunks(ServerLevel level, BlockPos dome, boolean add) {
+        int cx = SectionPos.blockToSectionCoord(dome.getX());
+        int cz = SectionPos.blockToSectionCoord(dome.getZ());
+        for (int x = cx - 1; x <= cx + 1; x++) {
+            for (int z = cz - 1; z <= cz + 1; z++) {
+                level.setChunkForced(x, z, add);
+            }
         }
     }
 
@@ -205,13 +220,9 @@ public final class DomeProbe {
         return total;
     }
 
-    /** Blocks of the bubble of the distributor (its own count, read by name: the class is internal to Ad Astra). */
+    /** Blocks of the bubble of the distributor (its own count, through the invoker: the class is internal to Ad Astra). */
     private static Object bubble(BlockEntity distributor) {
-        try {
-            return distributor.getClass().getMethod("distributedBlocksCount").invoke(distributor);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            return "?";
-        }
+        return distributor instanceof OxygenDistributorInvoker invoker ? invoker.gscore$bubbleCount() : "?";
     }
 
     private DomeProbe() {

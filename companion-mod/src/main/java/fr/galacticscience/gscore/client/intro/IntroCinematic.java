@@ -91,6 +91,9 @@ public final class IntroCinematic {
     private static final double FLIGHT_SLOPE = 0.46;
     private static final double[] DISTANCES = {46.0, 36.0, 26.0};
 
+    /** Height of each black bar of the letterbox, as a part of the screen height. The subtitles sit in the bottom one. */
+    private static final float BAR = 0.11F;
+
     private static final ResourceLocation OVERLAY_LAYER = ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "vesta_overlay");
 
     private static Phase phase = Phase.OFF;
@@ -120,6 +123,19 @@ public final class IntroCinematic {
 
     /** The voice whose subtitle is on screen: its cue, the language it speaks, and the ticks between which the box shows. */
     private record SpokenLine(IntroCues.Cue cue, String language, int from, int until) {
+    }
+
+    /**
+     * Where the subtitles end while the cinematic runs: the lines are centred in the bottom black bar, white on black, away from
+     * the flash of the impact. Null when the cinematic is not playing (the subtitles then sit above the health bar).
+     */
+    @Nullable
+    public static Integer subtitleBottom(int screenHeight, int lineCount) {
+        if (phase != Phase.PLAYING) {
+            return null;
+        }
+        int bar = (int) (screenHeight * BAR);
+        return screenHeight - Math.max(2, (bar - lineCount * 10) / 2);
     }
 
     /** True from the packet to the end of the waking up: the player is out of control. */
@@ -436,6 +452,37 @@ public final class IntroCinematic {
             particle(minecraft, ParticleTypes.FLAME, nose.x + gauss(2.0), nose.y + gauss(2.0), nose.z + gauss(2.0),
                     gauss(0.1), gauss(0.1), gauss(0.1));
         }
+        if (!ClientConfig.INTRO_SHIP_MODEL.get()) {
+            fireball(minecraft, tick, tail, nose, along, heat);
+        }
+    }
+
+    /**
+     * Without the hull: a ball of fire from the tail to the nose, white hot at the front, that grows as the ship comes down, with
+     * sparks thrown back and a thick smoke line behind. From afar it reads as a ship burning up on re-entry.
+     */
+    private static void fireball(Minecraft minecraft, int tick, Vec3 tail, Vec3 nose, Vec3 along, double heat) {
+        double size = 2.0 + 2.5 * heat;
+        if (tick % 2 == 0) {
+            particle(minecraft, ParticleTypes.FLASH, nose.x, nose.y, nose.z, 0.0, 0.0, 0.0);
+        }
+        for (int i = 0; i < 14; i++) {
+            // denser towards the nose
+            double t = 1.0 - Math.pow(RANDOM.nextDouble(), 2.2);
+            Vec3 at = tail.add(nose.subtract(tail).scale(t));
+            double spread = size * (0.35 + 0.65 * t);
+            particle(minecraft, ParticleTypes.FLAME, at.x + gauss(spread), at.y + gauss(spread), at.z + gauss(spread),
+                    -along.x * 0.4 + gauss(0.08), -along.y * 0.4 + gauss(0.08), -along.z * 0.4 + gauss(0.08));
+        }
+        for (int i = 0; i < 2; i++) {
+            particle(minecraft, ParticleTypes.SMALL_FLAME, nose.x + gauss(size), nose.y + gauss(size), nose.z + gauss(size),
+                    -along.x * 0.9 + gauss(0.2), -along.y * 0.9 + gauss(0.2), -along.z * 0.9 + gauss(0.2));
+            particle(minecraft, ParticleTypes.LAVA, nose.x + gauss(size), nose.y + gauss(size), nose.z + gauss(size), 0.0, 0.0, 0.0);
+        }
+        for (int i = 0; i < 3; i++) {
+            particle(minecraft, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, tail.x + gauss(1.5), tail.y + gauss(1.5), tail.z + gauss(1.5),
+                    gauss(0.02), 0.01, gauss(0.02));
+        }
     }
 
     private static void impactEffects(Minecraft minecraft) {
@@ -482,7 +529,8 @@ public final class IntroCinematic {
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
-        if (phase != Phase.PLAYING || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ticks < FLIGHT_START || ticks >= IMPACT) {
+        if (phase != Phase.PLAYING || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ticks < FLIGHT_START || ticks >= IMPACT
+                || !ClientConfig.INTRO_SHIP_MODEL.get()) {
             return;
         }
         float time = ticks + event.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -617,7 +665,7 @@ public final class IntroCinematic {
                 if (time > BLACK - 10) {
                     bars = Mth.clamp((BLACK - time) / 10.0F, 0.0F, 1.0F);
                 }
-                int barHeight = (int) (height * 0.11F * bars);
+                int barHeight = (int) (height * BAR * bars);
                 graphics.fill(0, 0, width, barHeight, 0xFF000000);
                 graphics.fill(0, height - barHeight, width, height, 0xFF000000);
                 if (time >= IMPACT && time < IMPACT + 14) {
@@ -634,7 +682,7 @@ public final class IntroCinematic {
                 Font font = Minecraft.getInstance().font;
                 Component hint = Component.translatable("gscore.intro.skip");
                 int color = ((int) (alpha * 255.0F) << 24) | 0xFFFFFF;
-                graphics.drawString(font, hint, width - font.width(hint) - 12, height - (int) (height * 0.11F) - 16, color, false);
+                graphics.drawString(font, hint, width - font.width(hint) - 10, Math.max(4, ((int) (height * BAR) - 8) / 2), color, false);
             }
         }
         renderSpokenLine(graphics, delta);

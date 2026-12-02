@@ -17,4 +17,8 @@ public interface OxygenDistributorInvoker {
     /** Floods the room from the distributor, marks it breathable and remembers it, as the distributor does every 5 seconds. */
     @Invoker(value = "tickOxygen", remap = false)
     void gscore$tickOxygen(ServerLevel level, BlockPos pos, BlockState state);
+
+    /** Blocks of the bubble, for the test of the module. Called through here: reflection on the class trips on its client methods. */
+    @Invoker(value = "distributedBlocksCount", remap = false)
+    int gscore$bubbleCount();
 }

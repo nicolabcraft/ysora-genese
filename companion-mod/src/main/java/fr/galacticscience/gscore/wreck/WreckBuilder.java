@@ -91,6 +91,8 @@ public final class WreckBuilder {
     private final int cx;
     private final int cz;
     private final int[] ground = new int[SIDE * SIDE];
+    /** The ground out of the square of the wreck (the emergency module and the way to it), read once per column, as it is needed. */
+    private final Map<Long, Integer> farGround = new HashMap<>();
     private final Set<Long> occupied = new HashSet<>();
     private final List<int[]> supports = new ArrayList<>();
     private final List<BlockPos> barrels = new ArrayList<>();
@@ -234,13 +236,19 @@ public final class WreckBuilder {
         int dx = x - cx;
         int dz = z - cz;
         if (Math.abs(dx) > HALF || Math.abs(dz) > HALF) {
-            return surfaceY(x, z);
+            return farGround.computeIfAbsent(BlockPos.asLong(x, 0, z), key -> surfaceY(x, z));
         }
         return ground[(dx + HALF) * SIDE + dz + HALF];
     }
 
     private void setGround(int x, int z, int y) {
-        ground[(x - cx + HALF) * SIDE + z - cz + HALF] = y;
+        int dx = x - cx;
+        int dz = z - cz;
+        if (Math.abs(dx) > HALF || Math.abs(dz) > HALF) {
+            farGround.put(BlockPos.asLong(x, 0, z), y);
+            return;
+        }
+        ground[(dx + HALF) * SIDE + dz + HALF] = y;
     }
 
     /**
@@ -803,6 +811,14 @@ public final class WreckBuilder {
     private static final int[] OAK_B_SPOT = {3, -3};
     /** Machines against the west wall: harvester, collector, distributor in a row (the collector feeds the distributor), then the locker. */
     private static final int WALL_U = -6;
+    /**
+     * The module stands well away from the wreck (a walk of about half a minute, a few percent of the suit), on the flattest of
+     * these places around it. Orange beacons mark the way.
+     */
+    private static final int[] BAY_DISTANCES = {96, 112};
+    private static final int BAY_ANGLES = 16;
+    /** Blocks between two beacons on the way from the wreck to the module. */
+    private static final int BEACON_SPACING = 9;
     /** The four ways to turn the module: the airlock points along {vx, vz}. */
     private static final int[][] FRONTS = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
 
@@ -853,19 +869,26 @@ public final class WreckBuilder {
     private BayPlan buildBay() {
         Frame frame = null;
         double bestScore = Double.MAX_VALUE;
-        for (int[] front : FRONTS) {
-            for (int step = 0; step < 16; step++) {
-                for (int distance : new int[] {16, 19, 22, 25}) {
-                    double angle = step * Math.PI / 8 + 0.3;
-                    int centerX = cx + (int) Math.round(Math.cos(angle) * distance);
-                    int centerZ = cz + (int) Math.round(Math.sin(angle) * distance);
-                    Frame candidate = Frame.facing(centerX, centerZ, front);
-                    double towards = ((cx - centerX) * front[0] + (cz - centerZ) * front[1]) / Math.max(1.0, Math.hypot(cx - centerX, cz - centerZ));
-                    double score = scoreBay(candidate, distance) + 8 * (1 - towards);
-                    if (score < bestScore) {
-                        bestScore = score;
-                        frame = candidate;
+        for (int step = 0; step < BAY_ANGLES; step++) {
+            for (int distance : BAY_DISTANCES) {
+                double angle = step * Math.PI * 2 / BAY_ANGLES + 0.3;
+                int centerX = cx + (int) Math.round(Math.cos(angle) * distance);
+                int centerZ = cz + (int) Math.round(Math.sin(angle) * distance);
+                // the airlock turned to the wreck as well as the four ways allow
+                int[] front = FRONTS[0];
+                double towards = -2;
+                for (int[] each : FRONTS) {
+                    double dot = ((cx - centerX) * each[0] + (cz - centerZ) * each[1]) / Math.max(1.0, Math.hypot(cx - centerX, cz - centerZ));
+                    if (dot > towards) {
+                        towards = dot;
+                        front = each;
                     }
+                }
+                Frame candidate = Frame.facing(centerX, centerZ, front);
+                double score = scoreBay(candidate, distance) + 8 * (1 - towards);
+                if (score < bestScore) {
+                    bestScore = score;
+                    frame = candidate;
                 }
             }
         }
@@ -1288,9 +1311,6 @@ public final class WreckBuilder {
             for (int v = -DOME_R_INT - 4; v <= PATH_LAST - 6; v++) {
                 int x = f.x(u, v);
                 int z = f.z(u, v);
-                if (Math.abs(x - cx) > HALF - 3 || Math.abs(z - cz) > HALF - 3) {
-                    return Double.MAX_VALUE;
-                }
                 if (onFloor(u, v)) {
                     heights.add(groundAt(x, z));
                     if (!free(x, z)) {
@@ -1439,9 +1459,10 @@ public final class WreckBuilder {
     }
 
     /**
-     * Orange beacons from the wreck to the emergency module: every 4 blocks along the straight line, a post of two orange concrete
-     * blocks with a lantern on top, on the ground, skipping the cells the hull or the module already use. They end at the pad
-     * in front of the airlock, so the way from the wake cell to the dome is lit and cannot be missed.
+     * Orange beacons from the wreck to the emergency module: every {@link #BEACON_SPACING} blocks along the straight line, a post
+     * of two orange concrete blocks with an orange industrial lamp of Ad Astra on top (a lantern would not last: Ad Astra breaks
+     * them where there is no air), on the ground, skipping the cells the hull or the module already use. They end at the pad in
+     * front of the airlock, so the way from the wake cell to the dome is lit and cannot be missed.
      */
     private void beacons(BayPlan bay, BlockPos from) {
         BlockPos pad = cell(bay.frame, bay.floorY, 0, 0, PAD_LAST);
@@ -1452,17 +1473,15 @@ public final class WreckBuilder {
             return;
         }
         BlockState post = Blocks.ORANGE_CONCRETE.defaultBlockState();
-        BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
+        Block lampBlock = adAstraBlock("orange_industrial_lamp");
+        BlockState lamp = lampBlock != null ? with(lampBlock.defaultBlockState(), "face", "floor") : Blocks.OCHRE_FROGLIGHT.defaultBlockState();
         double px = -dz / length;
         double pz = dx / length;
         int[] shifts = {0, 1, -1, 2, -2, 3, -3};
-        for (double along = 5; along < length - 2; along += 4) {
+        for (double along = 6; along < length - 2; along += BEACON_SPACING) {
             for (int shift : shifts) {
                 int x = Mth.floor(from.getX() + 0.5 + dx / length * along + px * shift);
                 int z = Mth.floor(from.getZ() + 0.5 + dz / length * along + pz * shift);
-                if (Math.abs(x - cx) > HALF - 2 || Math.abs(z - cz) > HALF - 2) {
-                    continue;
-                }
                 int y = groundAt(x, z) + 1;
                 boolean clear = true;
                 for (int dy = -1; dy <= 4; dy++) {
@@ -1474,7 +1493,7 @@ public final class WreckBuilder {
                 }
                 plan.put(x, y, z, post);
                 plan.put(x, y + 1, z, post);
-                plan.put(x, y + 2, z, lantern);
+                plan.put(x, y + 2, z, lamp);
                 break;
             }
         }

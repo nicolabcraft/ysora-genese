@@ -168,12 +168,13 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         double x = mouseX - leftPos;
         double y = mouseY - topPos;
+        // The tabs of the open window lie over the opening tab: they come first.
+        if (sideWindow.isOpen() && sideWindow.mouseClicked(x, y, button, windowTop())) {
+            return true;
+        }
         if (button == 0 && sideWindow.onOpenTab(x, y)) {
             sideWindow.toggle();
             SideWindow.click();
-            return true;
-        }
-        if (sideWindow.isOpen() && sideWindow.mouseClicked(x, y, button, windowTop())) {
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);

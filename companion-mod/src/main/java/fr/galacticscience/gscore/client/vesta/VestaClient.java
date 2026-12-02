@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.client.ClientConfig;
+import fr.galacticscience.gscore.client.intro.IntroCinematic;
 import fr.galacticscience.gscore.vesta.VestaLines;
 import fr.galacticscience.gscore.vesta.VestaSounds;
 import net.minecraft.Util;
@@ -162,7 +163,7 @@ public final class VestaClient {
     /**
      * The subtitle: one small line of text centred just above the health and food bars, the speaker in orange then the line in
      * white, on a light shadow like the vanilla subtitles. Long lines wrap upwards. The crash cinematic uses it too for the ship
-     * announcer and the radio. The height of the bars comes from the vanilla HUD (armour, air and mount rows push it up).
+     * announcer and the radio, and moves it into its bottom black bar. The height of the bars comes from the vanilla HUD (armour, air and mount rows push it up).
      */
     public static void drawBox(GuiGraphics graphics, Component label, Component text, float fade) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -174,7 +175,8 @@ public final class VestaClient {
         int maxWidth = Math.min(320, graphics.guiWidth() - 40);
         List<FormattedCharSequence> lines = font.split(FormattedText.of(prefix + text.getString(), Style.EMPTY), maxWidth);
         int bars = Math.max(39, Math.max(minecraft.gui.leftHeight, minecraft.gui.rightHeight));
-        int bottom = graphics.guiHeight() - bars - 3;
+        Integer cinematic = IntroCinematic.subtitleBottom(graphics.guiHeight(), lines.size());
+        int bottom = cinematic != null ? cinematic : graphics.guiHeight() - bars - 3;
         int y = bottom - lines.size() * 10;
         int shadow = withAlpha(0x99000000, fade);
         for (int i = 0; i < lines.size(); i++) {

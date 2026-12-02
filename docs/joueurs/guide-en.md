@@ -16,7 +16,7 @@ Your goal: make Ysora livable, stage by stage, by feeding the Core. Then find ou
 
 The quest book follows this path. Open it as soon as you wake up. The chapter "Era 0: Shipwreck" has 26 quests.
 
-1. **Waking up in the emergency module.** When a new world is created, you wake up in the wreck of the *Meridienne*, at the bottom of its crater, wearing a suit full of oxygen. Ysora's air is not breathable (see "Ysora's oxygen"): go through the airlock into the emergency module, a sealed glass dome. Take what the locker holds, then follow the chapter "Breathing on Ysora" of the book. Search the barrels: rations, scrap, flint, string. Each player gets their own loot (Lootr). The first quest also gives you a starter crate: 8 Meridienne scrap, 4 flint, 4 string, 16 oak planks, 4 oak logs, 8 sticks and 3 survival rations.
+1. **Waking up in the emergency module.** When a new world is created, you wake up in the wreck of the *Meridienne*, at the bottom of its crater, wearing a suit full of oxygen. Ysora's air is not breathable (see "Ysora's oxygen"): follow the orange beacons to the emergency module, a sealed glass dome about a hundred blocks from the wreck (half a minute on foot), and go in through the airlock. Take what the locker holds, then follow the chapter "Era 0: Breathing" of the book. Search the barrels: rations, scrap, flint, string. Each player gets their own loot (Lootr). The first quest also gives you a starter crate: 8 Meridienne scrap, 4 flint, 4 string, 16 oak planks, 4 oak logs, 8 sticks and 3 survival rations.
 2. **Regolith.** Gather 16 regolith blocks (`gscore:regolith`). Everything starts here. Make a wooden pickaxe, break regolith stone to get cobbled regolith stone, then craft a hammer (Ex Deorum).
 3. **The hull plate and the sieve.** The hull plate is the first component of the pack. It is needed for the oak sieve. You also need a string mesh to sieve.
 4. **Sieving regolith.** The sieve gives Meridienne scrap, flint, regolith ice, spirulina spores, pebbles and, more rarely, iron and copper ore chunks. The flint mesh gives better results later.
@@ -100,7 +100,7 @@ The world's air is **not breathable** until the planet brings it back to life. O
 - **Creatures**: villagers and animals that are tamed, leashed or bred at your place breathe like you. Ysora's wild fauna is adapted and breathes everywhere.
 - **The air returns** with the planet: at stage 1 (Atmosphere) it is breathable in the biomes your pylons terraform; at stage 2 (Hydrosphere), everywhere. The "water to oxygen" recipe opens then too.
 
-The quest chapter "Breathing on Ysora" guides you step by step.
+The quest chapter "Era 0: Breathing" guides you step by step.
 
 ### The Genesis Core
 
