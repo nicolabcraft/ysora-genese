@@ -26,10 +26,12 @@ public final class OxygenSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> BREATH_DEEP = register("oxygen.breath_deep");
     /** VESTA, two soft notes: the air is out of the safe range. */
     public static final DeferredHolder<SoundEvent, SoundEvent> VESTA_CHIME = register("oxygen.vesta_chime");
-    /** VESTA, one short beep each second while the reserve is under a quarter. */
+    /** VESTA, one short beep. No longer played by the server (the alarm below replaced it); kept so that old scripts can still play it. */
     public static final DeferredHolder<SoundEvent, SoundEvent> VESTA_BEEP = register("oxygen.vesta_beep");
-    /** VESTA, the two stroke alarm: no more air. */
+    /** VESTA, the two stroke alarm. No longer played by the server; kept for old scripts. */
     public static final DeferredHolder<SoundEvent, SoundEvent> VESTA_ALARM = register("oxygen.vesta_alarm");
+    /** The soft two-pulse alarm the client loops slowly while the breath reserve is under half (client side, see OxygenAlarmHud). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALARM = register("oxygen.alarm");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(

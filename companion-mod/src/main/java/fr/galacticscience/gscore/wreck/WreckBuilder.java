@@ -1,5 +1,6 @@
 package fr.galacticscience.gscore.wreck;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -61,8 +62,13 @@ public final class WreckBuilder {
     /** The locker of the emergency module: the space suit and the oak saplings, always the same. */
     public static final ResourceKey<LootTable> LOCKER = lootTable("chests/meridian_locker");
 
-    /** What a build did: where players wake up, the capsule, the barrels, and how many blocks changed. */
-    public record Result(BlockPos spawn, BlockPos capsule, List<BlockPos> barrels, int changed, @Nullable Bay bay) {
+    /**
+     * What a build did: where players wake up (inside the fuselage, next to the capsule) and the way they face, the capsule,
+     * the barrels, how many blocks changed, and the sites the intro needs: where the Meridian hit the ground, the heading it
+     * flew, and the spawn cell inside the emergency module (glass dome), null when the module could not be placed.
+     */
+    public record Result(BlockPos spawn, float spawnYaw, BlockPos capsule, List<BlockPos> barrels, int changed, @Nullable Bay bay,
+            BlockPos crash, float crashHeading, @Nullable BlockPos domeSpawn) {
     }
 
     /** The emergency module with its trees and machines (floor level, positions of the two machines and the two trees). */
@@ -190,11 +196,18 @@ public final class WreckBuilder {
         vent(main.origin, main.axis, -4.0 * flip);
         debris();
 
-        BlockPos spawn = bayPlan != null ? bayPlan.spawn : chooseSpawn(capsule);
+        BlockPos domeSpawn = bayPlan != null ? bayPlan.spawn : null;
+        BlockPos spawn = chooseWake(capsule);
+        if (bayPlan != null) {
+            beacons(bayPlan, spawn);
+        }
+        float spawnYaw = bayPlan != null ? yawTowards(spawn, bayPlan.spawn) : capsule.forward.getOpposite().toYRot();
+        BlockPos crash = BlockPos.containing(main.at(main.length * 0.5, 0, 0));
+        float crashHeading = (float) (Math.atan2(-main.axis.x, main.axis.z) * 180.0 / Math.PI);
         int changed = plan.apply();
         fillLoot();
         Bay bay = bayPlan != null ? finishBay(bayPlan) : null;
-        return new Result(spawn, capsule.center, List.copyOf(barrels), changed, bay);
+        return new Result(spawn, spawnYaw, capsule.center, List.copyOf(barrels), changed, bay, crash, crashHeading, domeSpawn);
     }
 
     // ------------------------------------------------------------------ terrain
@@ -1347,6 +1360,119 @@ public final class WreckBuilder {
     }
 
     // ------------------------------------------------------------------ spawn and loot
+
+    /** Minecraft yaw (0 looks south, 90 looks west) from one cell to another. */
+    private static float yawTowards(BlockPos from, BlockPos to) {
+        return (float) (Math.atan2(-(to.getX() - from.getX()), to.getZ() - from.getZ()) * 180.0 / Math.PI);
+    }
+
+    /**
+     * Where players wake up: on the floor of the fuselage, behind the head of the capsule (the capsule is open at the foot, so the
+     * sleeper has just got out of it). The first free cell whose way out is not walled in (see {@link #hasWayOut}); the
+     * cell in front of the capsule foot with open sky when none qualifies.
+     */
+    private BlockPos chooseWake(Capsule capsule) {
+        BlockPos bay = capsule.center.above();
+        int[][] spots = {{-2, 0}, {-2, 1}, {-2, -1}, {-3, 0}, {-3, 1}, {-3, -1}, {-2, 2}, {-2, -2}, {-4, 0}};
+        for (int[] spot : spots) {
+            BlockPos cell = bay.relative(capsule.forward, spot[0]).relative(capsule.across, spot[1]);
+            int floor = floorBelow(cell);
+            if (floor == Integer.MIN_VALUE) {
+                continue;
+            }
+            BlockPos feet = new BlockPos(cell.getX(), floor + 1, cell.getZ());
+            if (plan.get(feet.getX(), feet.getY(), feet.getZ()).isAir() && plan.get(feet.getX(), feet.getY() + 1, feet.getZ()).isAir()
+                    && hasWayOut(feet)) {
+                return feet;
+            }
+        }
+        return chooseSpawn(capsule);
+    }
+
+    /**
+     * True when a walk of at most one block up or down per step, two cells high, leads from the cell to a place 12 blocks away
+     * under open sky. A bounded search over the planned blocks, so a wake cell is never inside a closed hull.
+     */
+    private boolean hasWayOut(BlockPos start) {
+        Set<Long> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        queue.add(start);
+        seen.add(start.asLong());
+        int visited = 0;
+        while (!queue.isEmpty() && visited < 6000) {
+            BlockPos at = queue.poll();
+            visited++;
+            int dx = at.getX() - start.getX();
+            int dz = at.getZ() - start.getZ();
+            if (dx * dx + dz * dz >= 144 && open(at.getX(), at.getY(), at.getZ())) {
+                return true;
+            }
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                for (int dy = 1; dy >= -1; dy--) {
+                    BlockPos next = at.relative(direction).above(dy);
+                    if (seen.contains(next.asLong()) || !walkable(next)) {
+                        continue;
+                    }
+                    if (dy == 1 && !plan.get(at.getX(), at.getY() + 2, at.getZ()).isAir()) {
+                        continue;
+                    }
+                    seen.add(next.asLong());
+                    queue.add(next);
+                    break;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Feet cell with two cells of air above it and something solid underneath. */
+    private boolean walkable(BlockPos feet) {
+        return plan.get(feet.getX(), feet.getY(), feet.getZ()).isAir() && plan.get(feet.getX(), feet.getY() + 1, feet.getZ()).isAir()
+                && !plan.get(feet.getX(), feet.getY() - 1, feet.getZ()).isAir()
+                && plan.get(feet.getX(), feet.getY() - 1, feet.getZ()).getFluidState().isEmpty();
+    }
+
+    /**
+     * Orange beacons from the wreck to the emergency module: every 4 blocks along the straight line, a post of two orange concrete
+     * blocks with a lantern on top, on the ground, skipping the cells the hull or the module already use. They end at the pad
+     * in front of the airlock, so the way from the wake cell to the dome is lit and cannot be missed.
+     */
+    private void beacons(BayPlan bay, BlockPos from) {
+        BlockPos pad = cell(bay.frame, bay.floorY, 0, 0, PAD_LAST);
+        double dx = pad.getX() - from.getX();
+        double dz = pad.getZ() - from.getZ();
+        double length = Math.hypot(dx, dz);
+        if (length < 8) {
+            return;
+        }
+        BlockState post = Blocks.ORANGE_CONCRETE.defaultBlockState();
+        BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
+        double px = -dz / length;
+        double pz = dx / length;
+        int[] shifts = {0, 1, -1, 2, -2, 3, -3};
+        for (double along = 5; along < length - 2; along += 4) {
+            for (int shift : shifts) {
+                int x = Mth.floor(from.getX() + 0.5 + dx / length * along + px * shift);
+                int z = Mth.floor(from.getZ() + 0.5 + dz / length * along + pz * shift);
+                if (Math.abs(x - cx) > HALF - 2 || Math.abs(z - cz) > HALF - 2) {
+                    continue;
+                }
+                int y = groundAt(x, z) + 1;
+                boolean clear = true;
+                for (int dy = -1; dy <= 4; dy++) {
+                    BlockState state = plan.get(x, y + dy, z);
+                    clear &= dy < 0 ? !state.isAir() && state.getFluidState().isEmpty() : state.isAir();
+                }
+                if (!clear || plan.has(x, y, z)) {
+                    continue;
+                }
+                plan.put(x, y, z, post);
+                plan.put(x, y + 1, z, post);
+                plan.put(x, y + 2, z, lantern);
+                break;
+            }
+        }
+    }
 
     /** The cell in front of the capsule foot with open sky above, so that the world spawn lands exactly there. */
     private BlockPos chooseSpawn(Capsule capsule) {
