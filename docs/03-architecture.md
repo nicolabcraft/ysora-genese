@@ -69,7 +69,7 @@ Les recettes exactes vivent dans `pack/overrides/kubejs/server_scripts/` et sont
 - **Ferraille de la Méridienne** : butin de l'épave et du tamisage, premier métal.
 - **Spiruline** : algue cultivée en tonneau d'eau, nourriture de l'ère 0.
 - **Ysorite** : minerai propre à Ysora, apparaît en profondeur à partir de l'Hydrosphère (pluie et érosion), base de l'alliage de Résonance.
-  Dans les grandes œuvres (`docs/grandes-oeuvres.md`), l'**ysorite** est aussi un lingot forgé au four à arc d'Immersive Engineering (acier, nickel, coke) : il sert à la grande mine de l'ère 2, sans lien avec le minerai.
+  Dans les grandes œuvres (`docs/grandes-oeuvres.md`), l'**ysorite** est aussi un lingot forgé au four à arc d'Immersive Engineering (acier, nickel, coke) : il sert à la grande mine de l'ère 2, sans lien avec le minerai. Choix de Nicolas (2026-12-02) : l'alliage reste tel quel.
 
 ## 6. Boss et dimensions
 
