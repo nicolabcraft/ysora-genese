@@ -108,7 +108,7 @@ public final class OxygenCommands {
         return answer(context, line);
     }
 
-    /** Opens both doors of the airlock, as a player who leaves them behind (they should close by themselves). */
+    /** Opens both doors of the airlock, as a player who leaves them behind: the air of the dome leaks. */
     private static int domeDoors(CommandContext<CommandSourceStack> context) {
         BlockPos dome = fr.galacticscience.gscore.state.PlanetState.get(context.getSource().getServer()).getDomePos();
         if (dome == null) {
