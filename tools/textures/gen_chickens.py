@@ -99,20 +99,35 @@ def faces(u: int, v: int, w: int, h: int, d: int) -> dict[str, tuple[int, int, i
     }
 
 
+def teintes(p: dict) -> dict[str, Couleur]:
+    """Palette d'un poulet, calquée sur la façon de colorer de Modern Chickens : plumage sombre et saturé
+    dans la couleur de la ressource, mouchetures plus claires, bec ocre, caroncule rouge, yeux noirs."""
+    prim, sec = p["primary"], p["secondary"]
+    mix = melange(prim, sec, 0.25)
+    lum = (0.3 * mix[0] + 0.59 * mix[1] + 0.11 * mix[2]) / 255
+    base = assombrir(mix, 0.40 - 0.28 * lum)          # les ressources claires restent claires (quartz, verre, suprême)
+    return {
+        "base": base,
+        "ombre": assombrir(base, 0.3),
+        "creux": assombrir(base, 0.5),
+        "clair": eclaircir(base, 0.16),
+        "reflet": eclaircir(prim, 0.3),
+        "bec": (163, 124, 56),
+        "bec_ombre": (105, 81, 36),
+        "caroncule": (255, 0, 0),
+        "caroncule_objet": (180, 0, 0),
+        "patte": (123, 112, 57),
+    }
+
+
+# Pixels de la tête peints d'une autre couleur dans la peau du poulet de Minecraft (gabarit de Modern Chickens).
+OEILS = ((3, 4), (6, 4))
+ROUGES_TETE = ((4, 7), (5, 7), (4, 8), (5, 8), (8, 2), (9, 2))
+
+
 def peau_entite(p: dict) -> Image.Image:
     rng = random.Random(p["name"])
-    prim, sec, era = p["primary"], p["secondary"], p["era"]
-    plume = melange(prim, (244, 238, 226), 0.18)       # plumage : la couleur de la ressource adoucie
-    plume_ombre = assombrir(plume, 0.22)
-    plume_clair = eclaircir(plume, 0.22)
-    aile = melange(sec, prim, 0.25)
-    aile_clair = melange(aile, prim, 0.6)
-    bec = (232, 168, 52)
-    bec_ombre = (178, 112, 30)
-    patte = (216, 148, 44)
-    carb = (196, 52, 44)
-    oeil = (24, 24, 30)
-
+    t = teintes(p)
     im = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     px = im.load()
 
@@ -122,125 +137,89 @@ def peau_entite(p: dict) -> Image.Image:
             for i in range(w):
                 px[x + i, y + j] = choix(i, j) + (255,)
 
-    def bruit(base, ombre, clair, p_ombre=0.22, p_clair=0.14):
+    def plumage(niveau: str):
+        """niveau : « haut » (plus clair), « normal », « bas » (plus sombre)."""
         def f(i, j):
             r = rng.random()
-            if r < p_ombre:
-                return ombre
-            if r < p_ombre + p_clair:
-                return clair
-            return base
+            if r < 0.04:
+                return t["reflet"]
+            c = t["base"]
+            if niveau == "haut":
+                c = t["clair"]
+            elif niveau == "bas":
+                c = t["ombre"]
+            if r < 0.30:
+                return assombrir(c, 0.10 + 0.10 * rng.random())
+            if r < 0.50:
+                return eclaircir(c, 0.06 + 0.08 * rng.random())
+            return c
         return f
 
-    # tête : plumage clair, joues plus sombres
-    for nom, rect in faces(*PAVES["tete"]).items():
-        remplir(rect, bruit(plume_clair, plume, eclaircir(plume_clair, 0.25), 0.25, 0.1))
-    # bec
-    for nom, rect in faces(*PAVES["bec"]).items():
-        remplir(rect, bruit(bec, bec_ombre, eclaircir(bec, 0.3), 0.2, 0.1))
-    # caroncule
-    for nom, rect in faces(*PAVES["caroncule"]).items():
-        remplir(rect, bruit(carb, assombrir(carb, 0.3), eclaircir(carb, 0.2)))
-    # corps : plumage, dos plus foncé, poitrine claire (dessous), mouchetures de la couleur de la ressource
-    f_corps = faces(*PAVES["corps"])
-    for nom, rect in f_corps.items():
-        if nom == "dessous":
-            remplir(rect, bruit(eclaircir(plume, 0.25), plume, eclaircir(plume, 0.45), 0.2, 0.2))
-        elif nom == "dessus":
-            remplir(rect, bruit(plume_ombre, assombrir(plume_ombre, 0.2), plume, 0.2, 0.15))
-        else:
-            remplir(rect, bruit(plume, plume_ombre, plume_clair))
-    mouchetures = 10 + 2 * era
-    for _ in range(mouchetures):
-        nom = rng.choice(["dessus", "droite", "gauche", "avant", "arriere"])
-        x, y, w, h = f_corps[nom]
-        px[x + rng.randrange(w), y + rng.randrange(h)] = eclaircir(prim, 0.35) + (255,)
-    # patte
-    for nom, rect in faces(*PAVES["patte"]).items():
-        remplir(rect, bruit(patte, assombrir(patte, 0.28), eclaircir(patte, 0.25)))
-    # aile : couleur secondaire, bout de plume clair ; ère 4 et plus, reflets métalliques en bandes
-    f_aile = faces(*PAVES["aile"])
-    for nom, rect in f_aile.items():
-        remplir(rect, bruit(aile, assombrir(aile, 0.25), aile_clair, 0.25, 0.18))
-    if era >= 4:
-        for nom in ("droite", "gauche"):
-            x, y, w, h = f_aile[nom]
-            for j in range(0, h, 2):
-                for i in range(w):
-                    px[x + i, y + j] = eclaircir(aile_clair, 0.35) + (255,)
-    # yeux : sur la face avant de la tête (x 3 et 6, y 4) ; ère 5 et plus, ils brillent
-    couleur_oeil = eclaircir(sec, 0.55) if era >= 5 else oeil
-    px[3, 4] = couleur_oeil + (255,)
-    px[6, 4] = couleur_oeil + (255,)
-    # ère 6 : huppe dorée sur le dessus de la tête
-    if era >= 6:
-        x, y, w, h = faces(*PAVES["tete"])["dessus"]
-        for j in range(h):
-            for i in range(w):
-                px[x + i, y + j] = melange((236, 196, 70), (255, 240, 170), (i + j) % 2 * 0.5) + (255,)
+    # plumage : tête, corps, patte et aile ; dessus clair, dessous sombre
+    for nom in ("tete", "corps", "patte", "aile"):
+        for face, rect in faces(*PAVES[nom]).items():
+            niveau = "haut" if face == "dessus" else "bas" if face == "dessous" else "normal"
+            remplir(rect, plumage(niveau))
+    # bec : ocre à deux tons
+    for rect in faces(*PAVES["bec"]).values():
+        remplir(rect, lambda i, j: t["bec"] if rng.random() < 0.65 else t["bec_ombre"])
+    # caroncule : rouge franc
+    for rect in faces(*PAVES["caroncule"]).values():
+        remplir(rect, lambda i, j: t["caroncule"])
+    for xy in ROUGES_TETE:
+        px[xy] = t["caroncule"] + (255,)
+    for xy in OEILS:
+        px[xy] = (0, 0, 0, 255)
     return im
 
 
 # ---------------------------------------------------------------------------
-# Icône d'objet 16x16 : poulet vu de côté, tourné vers la gauche
+# Icône d'objet 16x16 : poulet vu de face, comme les icônes de Modern Chickens
 # ---------------------------------------------------------------------------
 
+# Légende : A dessus de la tête, B oeil, C front, D bec clair, E bec sombre, F/I joues, H caroncule, W pattes,
+# 1 bord du corps (sombre), 2 corps (ton moyen), 3 corps (clair), 4 corps (ombré), 5 bas du corps (sombre), P reflet.
 DESSIN_OBJET = [
     "................",
-    "......RR........",
-    ".....RRRR.......",
-    "....HHHHH.......",
-    "...HHEHHHH......",
-    ".KKHHHHHHH......",
-    "..KRHHHHBBB.....",
-    "...RBBBBBBBBB...",
-    "...BBBBBBBBBBB..",
-    "...BBWWWWBBBBBB.",
-    "...BBWWWWWBBBBB.",
-    "....BBWWWWWBBB..",
-    ".....BBBBBBBB...",
-    "......BBBBBB....",
-    ".......L..L.....",
-    "......LL.LL.....",
+    "................",
+    "......AAAA......",
+    "......BCCB......",
+    "......DDDD......",
+    "......EEEE......",
+    ".....FAHHAF.....",
+    "....122HH321....",
+    "....12323P21....",
+    "....13232321....",
+    "....12323231....",
+    ".....145451.....",
+    "......W..W......",
+    ".....WWWWWW.....",
+    "................",
+    "................",
 ]
 
 
 def icone_objet(p: dict) -> Image.Image:
-    prim, sec, era = p["primary"], p["secondary"], p["era"]
-    plume = melange(prim, (244, 238, 226), 0.12)
+    t = teintes(p)
+    rng = random.Random(p["name"] + "objet")
     palette = {
-        "B": plume,
-        "H": eclaircir(plume, 0.3),
-        "W": melange(sec, prim, 0.3),
-        "R": (206, 58, 48),
-        "K": (236, 172, 54),
-        "L": (214, 146, 44),
-        "E": eclaircir(sec, 0.6) if era >= 5 else (24, 24, 30),
+        "A": t["ombre"], "B": (0, 0, 0), "C": t["clair"],
+        "D": t["bec"], "E": t["bec_ombre"],
+        "F": t["creux"], "H": t["caroncule_objet"],
+        "W": t["patte"], "P": t["reflet"],
+        "1": t["creux"], "2": t["base"], "3": t["clair"], "4": t["ombre"], "5": t["creux"],
     }
-    contour = (28, 28, 32)
-    forme = {}
-    for y, ligne in enumerate(DESSIN_OBJET):
-        assert len(ligne) == 16, ligne
-        for x, c in enumerate(ligne):
-            if c != ".":
-                forme[(x, y)] = palette[c]
-    # ombre au bas-droit des plumes : un cran plus sombre sur les pixels dont le voisin du bas est vide
-    for (x, y), c in list(forme.items()):
-        if (x, y + 1) not in forme and DESSIN_OBJET[y][x] in "BW":
-            forme[(x, y)] = assombrir(c, 0.18)
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     px = im.load()
-    for (x, y) in forme:
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            n = (x + dx, y + dy)
-            if n not in forme and 0 <= n[0] < 16 and 0 <= n[1] < 16:
-                px[n] = contour + (255,)
-    for (x, y), c in forme.items():
-        px[x, y] = c + (255,)
-    # ère 6 : huppe dorée
-    if era >= 6:
-        for x in (6, 7):
-            px[x, 1] = (240, 204, 80, 255)
+    for y, ligne in enumerate(DESSIN_OBJET):
+        assert len(ligne) == 16, (y, ligne)
+        for x, c in enumerate(ligne):
+            if c == ".":
+                continue
+            col = palette[c]
+            if c in "23" and rng.random() < 0.3:
+                col = assombrir(col, 0.08) if rng.random() < 0.5 else eclaircir(col, 0.08)
+            px[x, y] = col + (255,)
     return im
 
 
