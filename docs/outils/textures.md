@@ -60,3 +60,14 @@ python tools/textures/gen_galactic.py
 ```
 
 Chaque PNG fait 16x16 en RGBA. Un objet mal dessiné se voit sur la planche : il doit être reconnaissable au premier coup d'œil dans un inventaire.
+
+## Composants au style AE2 et poulets de Modern Chickens
+
+- `tools/textures/ae2_style.py` dessine en code les composants (puces isométriques, noyaux octogonaux, cartes, cristaux, lingot) au style d'Applied Energistics 2. `gen_galactic.py` les appelle avec `procedural("item", fonction)` ; les textures sans contour automatique (le contour est intégré au dessin). Rien n'est copié du jar d'AE2 : seul le style (formes, rampes de teintes, éclairage haut gauche) a été observé.
+- `tools/textures/gen_chickens.py` colore les poulets comme Modern Chickens : peau 64x32 au gabarit du poulet de Minecraft (plumage sombre et saturé, mouchetures, bec ocre, caroncule rouge, yeux noirs), icône 16x16 de face.
+- `python tools/textures/planche_avant_apres.py AVANT_DIR SORTIE.png` fait la planche avant / après (x8 et x1) ; AVANT_DIR contient l'arborescence `pack/overrides/kubejs/assets/...` d'avant (`git show REV:chemin`).
+
+## Obtention visible dans JEI
+
+`python tools/jei_check.py [--log logs/kubejs/server.log]` : chaque objet `gscore:` a une recette ou une page d'information (`global.GS_OBTENTION` dans `startup_scripts/obtention.js`, textes `jei.gscore.info.<nom>` en FR et EN, affichés par `client_scripts/jei_info.js`). Le contrôle `[GS-JEI]` du démarrage serveur (`server_scripts/checks/jei_check.js`) liste ce qui manque.
+
