@@ -3,7 +3,8 @@
 Usage:
   python tools/gen_models.py                  writes textures, models and blockstates, then checks them
   python tools/gen_models.py --sheet out.png  also draws an isometric contact sheet of every model
-  python tools/gen_models.py --check          only checks that every model texture exists
+  python tools/gen_models.py --check          only checks the models: textures exist, no coplanar faces of two elements (z-fighting),
+                                              nothing sticks out of the 0..16 block
 
 Writes into src/main/resources/assets/gscore:
   textures/block/part/*.png   shared 16x16 materials (Architect stone, brass, crystals, Meridian hull, grille, fan...)
@@ -664,7 +665,8 @@ class Model:
             center = list(c)
             center[a_i], center[b_i] = pa, pb
             size = [0, 0, 0]
-            size[n_i] = height
+            # every other bar is a hair thinner: neighbouring bars overlap at the corners and would share their top plane
+            size[n_i] = height - (0.06 if k % 2 else 0)
             if ang == 0:
                 size[a_i], size[b_i], rot_a = length, thick, 0
             elif ang == 90:
@@ -684,7 +686,10 @@ class Model:
         for width, hh, dy in tiers:
             y0 = cy + dy
             for yaw in (0, 45):
-                self.bar((cx, y0 + hh / 2, cz), (width, hh, width), yaw, tex, glow)
+                # the turned copy is a hair lower at both ends: its top and bottom must not lie in the plane of the straight
+                # one, or the two fight for the same pixels where they overlap
+                trim = 0.03 if yaw else 0.0
+                self.bar((cx, y0 + hh / 2, cz), (width, hh - 2 * trim, width), yaw, tex, glow)
 
     def textures(self):
         used = []
@@ -734,9 +739,9 @@ def genesis_core(part="world"):
         m.gem(CORE_CRYSTAL_AT, 3.8, 7.4, "cyan_crystal_pulse", glow=True)
         return m
     m.box((0, 0, 0), (16, 3, 16), {"side": "rune_band", "up": "stone_light", "down": "stone_deep"}, label="plinth")
-    m.box((2, 3, 2), (14, 5, 14), {"side": "stone_light", "up": "stone", "down": "stone"}, label="tier")
+    m.box((2, 3, 2), (14, 5, 14), {"side": "stone_light", "up": "stone"}, label="tier")
     for sx, sz in ((1, 1), (13, 1), (1, 13), (13, 13)):
-        m.box((sx, 3, sz), (sx + 2, 11, sz + 2), {"side": "circuit", "up": "brass", "down": "stone"}, label="post")
+        m.box((sx, 3, sz), (sx + 2, 11, sz + 2), {"side": "circuit", "up": "brass"}, label="post")
         m.box((sx - 0.5, 11, sz - 0.5), (sx + 2.5, 12, sz + 2.5), "brass", label="post cap")
     cy = 10.2
     for sx, sz, yaw in ((-1, -1, -45), (1, -1, 45), (-1, 1, 45), (1, 1, -45)):
@@ -755,14 +760,14 @@ def terraforming_pylon():
     m.box((4, 2, 4), (12, 3, 12), "brass", label="collar")
     # four buttresses leaning against the column
     m.box((7, 3, 3.5), (9, 10, 5.5), "stone_light", rot=((8, 3, 4.5), "x", 22.5), label="fin n")
-    m.box((7, 3, 10.5), (9, 10, 12.5), "stone_light", rot=((8, 3, 11.5), "x", -22.5), label="fin s")
+    m.box((7.03, 3, 10.5), (8.97, 10, 12.5), "stone_light", rot=((8, 3, 11.5), "x", -22.5), label="fin s")
     m.box((10.5, 3, 7), (12.5, 10, 9), "stone_light", rot=((11.5, 3, 8), "z", 22.5), label="fin e")
-    m.box((3.5, 3, 7), (5.5, 10, 9), "stone_light", rot=((4.5, 3, 8), "z", -22.5), label="fin w")
+    m.box((3.5, 3, 7.03), (5.5, 10, 8.97), "stone_light", rot=((4.5, 3, 8), "z", -22.5), label="fin w")
     m.box((6, 3, 6), (10, 12, 10), {"side": "pylon_column", "up": "green_glow", "down": "stone"}, label="column")
     m.box((5, 12, 5), (11, 13, 11), "brass", label="crown")
     for sx, sz in ((4, 4), (11, 4), (4, 11), (11, 11)):
         m.box((sx, 12, sz), (sx + 1, 15, sz + 1), "brass_dark", label="prong")
-    m.gem((8, 14, 8), 3.6, 5, "green_crystal", glow=True)
+    m.gem((8, 13.9, 8), 3.2, 3.3, "green_crystal", glow=True)
     return m
 
 
@@ -775,10 +780,11 @@ def gate_controller(active):
     m.box((0, 7, 0), (16, 8, 16), {"side": "brass", "up": "stone", "down": "stone"}, label="trim")
     # a cross shaped slab, engraved, inlaid in the top
     m.box((1, 8, 6), (15, 9, 10), {"up": circuit, "side": "stone_light", "down": "stone"}, label="slab we")
-    m.box((6, 8, 1), (10, 9, 15), {"up": circuit, "side": "stone_light", "down": "stone"}, label="slab ns")
+    m.box((6, 8, 1), (10, 9, 6), {"up": circuit, "side": "stone_light", "down": "stone"}, label="slab n")
+    m.box((6, 8, 10), (10, 9, 15), {"up": circuit, "side": "stone_light", "down": "stone"}, label="slab s")
     corners(1, 15, 8, 12, {"side": "stone_light", "up": "brass", "down": "stone"}, m)
     m.box((6, 9, 6), (10, 11, 10), {"side": "stone_light", "up": "brass", "down": "stone"}, label="seat")
-    m.gem((8, 14, 8), 3.4, 6.5, crystal, glow=active)
+    m.gem((8, 13.25, 8), 3.4, 4.4, crystal, glow=active)
     for sx, sz, yaw in ((-1, -1, -45), (1, -1, 45), (-1, 1, 45), (1, 1, -45)):
         m.bar((8 + 3.2 * sx, 11, 8 + 3.2 * sz), (3, 0.8, 0.8), yaw, "brass")
     return m
@@ -787,14 +793,14 @@ def gate_controller(active):
 def crater_beacon(active):
     m = Model("crater_beacon_active" if active else "crater_beacon", particle="ember")
     m.box((2, 0, 5), (14, 3, 11), {"side": "ember", "up": "stone", "down": "stone_deep"}, label="base ew")
-    m.box((5, 0, 2), (11, 3, 14), {"side": "ember", "up": "stone", "down": "stone_deep"}, label="base ns")
-    m.bar((8, 1.5, 8), (9.4, 3, 9.4), 45, {"side": "ember", "up": "stone", "down": "stone_deep"})
+    m.box((5, 0, 2), (11, 2.94, 14), {"side": "ember", "up": "stone"}, label="base ns")
+    m.bar((8, 1.4, 8), (9.4, 2.8, 9.4), 45, {"side": "ember", "up": "stone"})
     m.box((4, 3, 4), (12, 4, 12), "brass", label="collar")
     m.box((6, 4, 6), (10, 9, 10), {"side": "stone_light", "up": "brass", "down": "stone"}, label="stem")
     m.box((7, 4.5, 4.5), (9, 4.5 + 5, 6.5), "brass_dark", rot=((8, 4.5, 5.5), "x", 22.5), label="claw n")
-    m.box((7, 4.5, 9.5), (9, 4.5 + 5, 11.5), "brass_dark", rot=((8, 4.5, 10.5), "x", -22.5), label="claw s")
+    m.box((7.03, 4.5, 9.5), (8.97, 4.5 + 5, 11.5), "brass_dark", rot=((8, 4.5, 10.5), "x", -22.5), label="claw s")
     m.box((9.5, 4.5, 7), (11.5, 4.5 + 5, 9), "brass_dark", rot=((10.5, 4.5, 8), "z", 22.5), label="claw e")
-    m.box((4.5, 4.5, 7), (6.5, 4.5 + 5, 9), "brass_dark", rot=((5.5, 4.5, 8), "z", -22.5), label="claw w")
+    m.box((4.5, 4.5, 7.03), (6.5, 4.5 + 5, 8.97), "brass_dark", rot=((5.5, 4.5, 8), "z", -22.5), label="claw w")
     m.gem((8, 11.4, 8), 3.6, 6, "cyan_crystal_pulse" if active else "cyan_crystal_dim", glow=active)
     if active:
         m.ring((8, 11.4, 8), 4.4, 0.8, 0.8, "y", "cyan_glow_pulse", glow=True)
@@ -815,7 +821,7 @@ def stellar_engine_core():
     m.ring((8, cy, 8), 3.6, 1, 1, "z", "brass")
     for sx, sz, yaw in ((-1, -1, -45), (1, -1, 45), (-1, 1, 45), (1, 1, -45)):
         m.bar((8 + 5.2 * sx, cy, 8 + 5.2 * sz), (4, 1, 1), yaw, "brass_dark")
-    m.gem((8, cy, 8), 4.4, 6.4, "star", glow=True)
+    m.gem((8, cy - 0.1, 8), 4.4, 6.4, "star", glow=True)
     return m
 
 
@@ -826,10 +832,10 @@ def silence_altar():
     m.box((5, 4, 5), (11, 9, 11), {"side": "stone_light", "up": "stone", "down": "stone"}, label="stem")
     # the bowl: four walls around a dark well
     m.box((3, 9, 3), (13, 10, 13), {"side": "stone", "up": "stone_deep", "down": "stone"}, label="well floor")
-    m.box((3, 10, 3), (13, 12, 4), {"side": "circuit", "up": "stone_light", "down": "stone"}, label="wall n")
-    m.box((3, 10, 12), (13, 12, 13), {"side": "circuit", "up": "stone_light", "down": "stone"}, label="wall s")
-    m.box((3, 10, 4), (4, 12, 12), {"side": "circuit", "up": "stone_light", "down": "stone"}, label="wall w")
-    m.box((12, 10, 4), (13, 12, 12), {"side": "circuit", "up": "stone_light", "down": "stone"}, label="wall e")
+    m.box((3, 10, 3), (13, 12, 4), {"side": "circuit", "up": "stone_light"}, label="wall n")
+    m.box((3, 10, 12), (13, 12, 13), {"side": "circuit", "up": "stone_light"}, label="wall s")
+    m.box((3, 10, 4), (4, 12, 12), {"side": "circuit", "up": "stone_light"}, label="wall w")
+    m.box((12, 10, 4), (13, 12, 12), {"side": "circuit", "up": "stone_light"}, label="wall e")
     for sx, sz, rx, rz in ((2.5, 2.5, 1, 1), (12.5, 2.5, -1, 1), (2.5, 12.5, 1, -1), (12.5, 12.5, -1, -1)):
         m.box((sx, 10, sz), (sx + 1, 15, sz + 1), "stone_light", label="horn")
     m.gem((8, 11.8, 8), 3, 4.6, "cyan_crystal_dim")
@@ -903,7 +909,7 @@ def archive_terminal():
     m.box((3, 12, 3), (13, 13, 13), "brass", label="crown")
     for sx, sz in ((3, 3), (11, 3), (3, 11), (11, 11)):
         m.box((sx, 13, sz), (sx + 2, 15, sz + 2), "brass_dark", label="claw")
-    m.gem((8, 14.4, 8), 3, 3.2, "cyan_crystal", glow=True)
+    m.gem((8, 14.0, 8), 3, 3.2, "cyan_crystal", glow=True)
     m.box((6, 5, 3.4), (10, 10, 4), {"north": "screen_wave_scroll", "*": "graphite"},
           uv={"north": [0, 0, 16, 16]}, glow=True, label="screen")
     return m
@@ -919,8 +925,8 @@ def oxygen_collector(part="world"):
     y = FAN_Y
     if part in ("rotor", "item"):
         m.box((7, y + 1.2, 7), (9, y + 2.4, 9), "hull_orange", label="hub")
-        for yaw, along_x in ((0, True), (0, False), (45, True), (-45, True)):
-            size = (8, 0.5, 1.4) if along_x else (1.4, 0.5, 8)
+        for (yaw, along_x), thick in zip(((0, True), (0, False), (45, True), (-45, True)), (0.5, 0.44, 0.38, 0.32)):
+            size = (8, thick, 1.4) if along_x else (1.4, thick, 8)
             m.bar((8, y + 1.5, 8), size, yaw, "pipe")
     if part == "rotor":
         return m
@@ -939,7 +945,7 @@ def oxygen_collector(part="world"):
     m.box((13, y + 1, 3), (14, y + 2, 13), "hull_white", label="shroud e")
     m.box((3, y + 1, 3), (13, y + 1.2, 13), {"up": "fan_well", "*": "graphite"}, label="fan well")
     # fluid fittings on the east and west faces
-    for x0, x1, c0, c1 in ((15, 16, 15.4, 16), (0, 1, 0, 0.6)):
+    for x0, x1, c0, c1 in ((15, 16, 15.05, 15.6), (0, 1, 0.4, 0.95)):
         m.box((x0, 5, 5.5), (x1, 9, 10.5), "pipe", label="pipe")
         m.box((c0, 4.5, 4.5), (c1, 9.5, 11.5), "hull_orange", label="collar")
     return m
@@ -962,11 +968,11 @@ def stellar_harvester(lit):
         m.box((sx, 8, sz), (sx + 1, 14, sz + 1), "rail_brass", label="rail")
     m.box((3.5, 14, 3.5), (12.5, 15, 12.5), sides("brass_dark", "lid_brass", "stone_deep"), label="ring high")
     m.box((5, 15, 5), (11, 16, 11), sides("brass", "lid_brass", "brass"), label="cap")
-    m.gem((8, 11, 8), 6.0, 8.4, shard, glow=lit)
+    m.gem((8, 11.15, 8), 6.0, 6.2, shard, glow=lit)
     # cables out to the sides, with a clamp
-    for (f, t, c1, c2) in (((15, 4, 7.2), (16, 5.4, 8.8), (15.4, 3.8, 6.6), (16, 6, 9.4)),
-                           ((0, 4, 7.2), (1, 5.4, 8.8), (0, 3.8, 6.6), (0.6, 6, 9.4)),
-                           ((7.2, 4, 15), (8.8, 5.4, 16), (6.6, 3.8, 15.4), (9.4, 6, 16))):
+    for (f, t, c1, c2) in (((15, 4, 7.2), (16, 5.4, 8.8), (15.3, 3.8, 6.6), (15.9, 6, 9.4)),
+                           ((0, 4, 7.2), (1, 5.4, 8.8), (0.1, 3.8, 6.6), (0.7, 6, 9.4)),
+                           ((7.2, 4, 15), (8.8, 5.4, 16), (6.6, 3.8, 15.3), (9.4, 6, 15.9))):
         m.box(f, t, "cable", label="cable")
         m.box(c1, c2, "brass_dark", label="clamp")
     return m
@@ -1034,6 +1040,107 @@ def check_animations():
     return errors
 
 
+def world_quads(data):
+    """Every face of every element as (element index, face, unit normal, four corners), rotations applied. Pixels."""
+    quads = []
+    for index, e in enumerate(data["elements"]):
+        rot = e.get("rotation")
+        for face, fd in e["faces"].items():
+            p0, e1, e2 = face_quad(face, e["from"], e["to"], fd["uv"])
+            n = np.array(NORMAL[face], dtype=float)
+            if rot:
+                m = rotation_matrix(rot["axis"], rot["angle"])
+                o = np.array(rot["origin"])
+                p0 = m @ (p0 - o) + o
+                e1, e2, n = m @ e1, m @ e2, m @ n
+            quads.append((index, face, n, [p0, p0 + e1, p0 + e1 + e2, p0 + e2]))
+    return quads
+
+
+def clip_area(subject, clip):
+    """Area of the overlap of two convex polygons given as lists of 2D points (Sutherland-Hodgman)."""
+    def side(a, b, p):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+
+    def orient(poly):
+        return sum(poly[k][0] * poly[(k + 1) % len(poly)][1] - poly[(k + 1) % len(poly)][0] * poly[k][1] for k in range(len(poly)))
+
+    if orient(clip) < 0:
+        clip = clip[::-1]
+    out = subject
+    for k in range(len(clip)):
+        a, b = clip[k], clip[(k + 1) % len(clip)]
+        inp, out = out, []
+        for q in range(len(inp)):
+            cur, prev = inp[q], inp[q - 1]
+            sc, sp = side(a, b, cur), side(a, b, prev)
+            if sc >= 0:
+                if sp < 0:
+                    t = sp / (sp - sc)
+                    out.append((prev[0] + t * (cur[0] - prev[0]), prev[1] + t * (cur[1] - prev[1])))
+                out.append(cur)
+            elif sp >= 0:
+                t = sp / (sp - sc)
+                out.append((prev[0] + t * (cur[0] - prev[0]), prev[1] + t * (cur[1] - prev[1])))
+        if not out:
+            return 0.0
+    return abs(orient(out)) / 2
+
+
+def coplanar_faces(name, data, eps=1e-3, min_area=0.1):
+    """Faces of two different elements that look the same way, lie in the same plane and overlap: they fight for the pixel
+    (z-fighting, a texture that flickers or bleeds through). Rotated elements are included, their faces are put in place first.
+    Faces that look opposite ways (two boxes touching) are fine and not reported."""
+    groups = {}
+    for quad in world_quads(data):
+        index, face, n, corners = quad
+        n = n / np.linalg.norm(n)
+        key = (tuple(int(round(c * 1000)) for c in n), round(float(np.dot(n, corners[0])), 2))
+        groups.setdefault(key, []).append(quad)
+        # a plane that sits right on a rounding boundary: also file it under the neighbour offset
+        groups.setdefault((key[0], round(key[1] + 0.01, 2)), []).append(quad)
+    found = set()
+    for quads in groups.values():
+        for i, (ia, fa, na, ca) in enumerate(quads):
+            for ib, fb, nb, cb in quads[i + 1:]:
+                if ia == ib or abs(np.dot(na, ca[0]) - np.dot(nb, cb[0])) > eps * 10:
+                    continue
+                # project on two axes of the plane
+                u = ca[1] - ca[0]
+                u = u / np.linalg.norm(u)
+                v = np.cross(na / np.linalg.norm(na), u)
+                pa = [(float(np.dot(c, u)), float(np.dot(c, v))) for c in ca]
+                pb = [(float(np.dot(c, u)), float(np.dot(c, v))) for c in cb]
+                area = clip_area(pa, pb)
+                if area > min_area:
+                    la = data["elements"][ia].get("name", f"#{ia}")
+                    lb = data["elements"][ib].get("name", f"#{ib}")
+                    found.add(f"{name}: coplanar {fa} faces of '{la}' and '{lb}' (elements {min(ia, ib)} and {max(ia, ib)}) overlap {area:.2f} px2")
+    return sorted(found)
+
+
+def rotated_bounds(e):
+    """Axis aligned bounds of an element once its rotation is applied (corners of the box turned around the origin)."""
+    lo, hi = e["from"], e["to"]
+    rot = e.get("rotation")
+    corners = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    if rot:
+        m = rotation_matrix(rot["axis"], rot["angle"])
+        o = np.array(rot["origin"])
+        corners = [tuple(m @ (np.array(c) - o) + o) for c in corners]
+    return [float(min(c[i] for c in corners)) for i in range(3)], [float(max(c[i] for c in corners)) for i in range(3)]
+
+
+def out_of_block(name, data, eps=0.01):
+    """Elements that stick out of the 0..16 cube (after their rotation): they are cut by the culling or bleed into the neighbours."""
+    found = []
+    for index, e in enumerate(data["elements"]):
+        lo, hi = rotated_bounds(e)
+        if min(lo) < -eps or max(hi) > 16 + eps:
+            found.append(f"{name}: '{e.get('name', f'#{index}')}' leaves the 0..16 block ({[round(v, 2) for v in lo]} to {[round(v, 2) for v in hi]})")
+    return found
+
+
 def check():
     errors = check_animations()
     for m in MODELS:
@@ -1042,6 +1149,8 @@ def check():
             ns, _, path = ref.partition(":")
             if ns != "gscore" or not (ASSETS / "textures" / f"{path}.png").exists():
                 errors.append(f"{m.name}: texture {key} -> {ref} missing")
+        errors += coplanar_faces(m.name, data)
+        errors += out_of_block(m.name, data)
         for e in data["elements"]:
             for face, fd in e["faces"].items():
                 if fd["texture"][1:] not in data["textures"]:

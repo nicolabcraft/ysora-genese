@@ -4,6 +4,7 @@ import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
 import fr.galacticscience.gscore.oxygen.StellarHarvesterBlockEntity;
 import fr.galacticscience.gscore.registry.ModMenus;
+import fr.galacticscience.gscore.side.MachineSides;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -16,8 +17,8 @@ import net.minecraft.world.item.ItemStack;
 /** The screen of the Stellar Harvester: one slot for the Star Shard, what is left in it and what it gives. */
 public class HarvesterMenu extends MachineMenu {
     public static final int HEIGHT = 192;
-    public static final int SHARD_X = 33;
-    public static final int SHARD_Y = 63;
+    public static final int SHARD_X = 21;
+    public static final int SHARD_Y = 51;
 
     /** FE left in the shard. */
     public static final int REMAINING = 0;
@@ -31,11 +32,13 @@ public class HarvesterMenu extends MachineMenu {
     public static final int MAX_OUTPUT = 5;
     public static final int RADIUS = 6;
     private static final int VALUES = 7;
+    /** The three values of the faces come right after. */
 
     /** Client side: the block position comes from the opening packet. */
     public HarvesterMenu(int containerId, Inventory inventory, BlockPos pos) {
         super(ModMenus.HARVESTER.get(), containerId, OxygenRegistry.STELLAR_HARVESTER.get(),
-                ContainerLevelAccess.create(inventory.player.level(), pos), WideData.client(VALUES));
+                ContainerLevelAccess.create(inventory.player.level(), pos), WideData.client(VALUES + 3));
+        initSides(MachineSides.HARVESTER, VALUES, null);
         addSlot(new ShardSlot(new SimpleContainer(1)));
         addPlayerSlots(inventory, HEIGHT);
     }
@@ -44,14 +47,15 @@ public class HarvesterMenu extends MachineMenu {
     public HarvesterMenu(int containerId, Inventory inventory, StellarHarvesterBlockEntity harvester) {
         super(ModMenus.HARVESTER.get(), containerId, OxygenRegistry.STELLAR_HARVESTER.get(),
                 ContainerLevelAccess.create(harvester.getLevel(), harvester.getBlockPos()),
-                WideData.server(
+                WideData.server(sideValues(harvester,
                         () -> (int) Math.min(Integer.MAX_VALUE, harvester.remainingEnergy()),
                         OxygenConfig.SHARD_TOTAL_ENERGY::get,
                         harvester::getRate,
                         harvester::getTargetCount,
                         harvester::getShardState,
                         OxygenConfig.HARVESTER_MAX_OUTPUT_PER_TICK::get,
-                        OxygenConfig.HARVESTER_RADIUS::get));
+                        OxygenConfig.HARVESTER_RADIUS::get)));
+        initSides(MachineSides.HARVESTER, VALUES, harvester);
         addSlot(new ShardSlot(new BlockSlots(1, slot -> harvester.getShard(), (slot, stack) -> harvester.setShard(stack),
                 harvester::setChanged, player -> !harvester.isRemoved())));
         addPlayerSlots(inventory, HEIGHT);
@@ -78,9 +82,14 @@ public class HarvesterMenu extends MachineMenu {
     }
 
     /** Only a Star Shard, one at a time. */
-    private static final class ShardSlot extends Slot {
+    private final class ShardSlot extends Slot {
         ShardSlot(Container container) {
             super(container, 0, SHARD_X, SHARD_Y);
+        }
+
+        @Override
+        public boolean isActive() {
+            return !sidesOpen();
         }
 
         @Override

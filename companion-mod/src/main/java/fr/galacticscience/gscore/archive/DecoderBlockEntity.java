@@ -7,7 +7,12 @@ import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
 
 import fr.galacticscience.gscore.registry.ModBlockEntities;
+import fr.galacticscience.gscore.side.MachineSides;
+import fr.galacticscience.gscore.side.SideAccess;
+import fr.galacticscience.gscore.side.SideConfig;
+import fr.galacticscience.gscore.side.SideHost;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -31,7 +36,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  *
  * <p>NBT: {@code Input} and {@code Output} (item stacks), {@code Energy} (FE), {@code Progress} (ticks), {@code Operator} (player UUID).
  */
-public class DecoderBlockEntity extends BlockEntity {
+public class DecoderBlockEntity extends BlockEntity implements SideHost {
     private static final String INPUT_KEY = "Input";
     private static final String OUTPUT_KEY = "Output";
     private static final String ENERGY_KEY = "Energy";
@@ -58,6 +63,7 @@ public class DecoderBlockEntity extends BlockEntity {
 
     private final IItemHandler items = new Items();
     private final IEnergyStorage energyStorage = new Energy();
+    private final SideConfig sides = new SideConfig(MachineSides.DECODER);
 
     public DecoderBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DECODER.get(), pos, state);
@@ -69,6 +75,24 @@ public class DecoderBlockEntity extends BlockEntity {
 
     public IEnergyStorage getEnergyStorage() {
         return energyStorage;
+    }
+
+    @Override
+    public SideConfig getSides() {
+        return sides;
+    }
+
+    @Override
+    public void sidesChanged() {
+        setChanged();
+        if (level != null) {
+            level.invalidateCapabilities(worldPosition);
+        }
+    }
+
+    @Override
+    public Direction getFacing() {
+        return getBlockState().getValue(DecoderBlock.FACING);
     }
 
     public void setOperator(@Nullable UUID operator) {
@@ -176,6 +200,9 @@ public class DecoderBlockEntity extends BlockEntity {
     }
 
     public void serverTick(ServerLevel level) {
+        if (level.getGameTime() % 8 == 0) {
+            SideAccess.ejectItems(level, worldPosition, this, items, 64);
+        }
         DecodingEntry entry = input.isEmpty() ? null : DecodingRegistry.find(input);
         boolean working = false;
         if (entry == null || input.getCount() < entry.count() || operator == null) {
@@ -304,6 +331,7 @@ public class DecoderBlockEntity extends BlockEntity {
             tag.putUUID(OPERATOR_KEY, operator);
         }
         tag.putString(LAST_KEY, lastResearch);
+        sides.save(tag);
     }
 
     @Override
@@ -315,6 +343,7 @@ public class DecoderBlockEntity extends BlockEntity {
         progress = Math.max(0, tag.getInt(PROGRESS_KEY));
         operator = tag.hasUUID(OPERATOR_KEY) ? tag.getUUID(OPERATOR_KEY) : null;
         lastResearch = tag.getString(LAST_KEY);
+        sides.load(tag);
     }
 
     /** Pipes and hoppers: input only into slot 0, output only out of slot 1. */
