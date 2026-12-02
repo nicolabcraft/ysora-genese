@@ -1,16 +1,20 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "circuit_on": "gscore:block/part/circuit_on",
-    "stone_light": "gscore:block/part/stone_light",
-    "stone": "gscore:block/part/stone",
+    "base_cyan": "gscore:block/part/base_cyan",
     "stone_deep": "gscore:block/part/stone_deep",
+    "panel_cyan": "gscore:block/part/panel_cyan",
+    "plate_stone": "gscore:block/part/plate_stone",
+    "vent_cyan": "gscore:block/part/vent_cyan",
+    "plate_dark": "gscore:block/part/plate_dark",
     "brass": "gscore:block/part/brass",
-    "graphite": "gscore:block/part/graphite",
-    "screen_wave_on": "gscore:block/part/screen_wave_on",
+    "lid_stone": "gscore:block/part/lid_stone",
     "brass_dark": "gscore:block/part/brass_dark",
-    "cyan_crystal": "gscore:block/part/cyan_crystal",
-    "screen_on": "gscore:block/part/screen_on",
+    "lamp_cyan": "gscore:block/part/lamp_cyan",
+    "lamp_gold": "gscore:block/part/lamp_gold",
+    "deck_blink": "gscore:block/part/deck_blink",
+    "cyan_crystal_pulse": "gscore:block/part/cyan_crystal_pulse",
+    "screen_scroll_on": "gscore:block/part/screen_scroll_on",
     "particle": "gscore:block/part/stone"
   },
   "elements": [
@@ -22,45 +26,45 @@
       ],
       "to": [
         16.0,
-        8.0,
+        2.0,
         15.0
       ],
       "faces": {
         "north": {
           "uv": [
             0.0,
-            8.0,
+            14.0,
             16.0,
             16.0
           ],
-          "texture": "#circuit_on"
+          "texture": "#base_cyan"
         },
         "south": {
           "uv": [
             0.0,
-            8.0,
+            14.0,
             16.0,
             16.0
           ],
-          "texture": "#stone_light"
+          "texture": "#base_cyan"
         },
         "east": {
           "uv": [
             1.0,
-            8.0,
+            14.0,
             15.0,
             16.0
           ],
-          "texture": "#stone_light"
+          "texture": "#base_cyan"
         },
         "west": {
           "uv": [
             1.0,
-            8.0,
+            14.0,
             15.0,
             16.0
           ],
-          "texture": "#stone_light"
+          "texture": "#base_cyan"
         },
         "up": {
           "uv": [
@@ -69,7 +73,7 @@
             16.0,
             15.0
           ],
-          "texture": "#stone"
+          "texture": "#stone_deep"
         },
         "down": {
           "uv": [
@@ -79,6 +83,75 @@
             15.0
           ],
           "texture": "#stone_deep"
+        }
+      },
+      "name": "plinth"
+    },
+    {
+      "from": [
+        1.0,
+        2.0,
+        2.0
+      ],
+      "to": [
+        15.0,
+        8.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            8.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#panel_cyan"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            8.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#plate_stone"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            8.0,
+            14.0,
+            14.0
+          ],
+          "texture": "#vent_cyan"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            8.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#vent_cyan"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            15.0
+          ],
+          "texture": "#plate_dark"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#plate_dark"
         }
       },
       "name": "cabinet"
@@ -138,7 +211,7 @@
             16.0,
             15.0
           ],
-          "texture": "#stone"
+          "texture": "#lid_stone"
         },
         "down": {
           "uv": [
@@ -147,10 +220,148 @@
             16.0,
             15.0
           ],
-          "texture": "#stone"
+          "texture": "#brass_dark"
         }
       },
       "name": "trim"
+    },
+    {
+      "from": [
+        2.0,
+        3.0,
+        1.4
+      ],
+      "to": [
+        3.5,
+        4.5,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            11.5,
+            14.0,
+            13.0
+          ],
+          "texture": "#lamp_cyan"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            11.5,
+            3.5,
+            13.0
+          ],
+          "texture": "#lamp_cyan"
+        },
+        "east": {
+          "uv": [
+            14.0,
+            11.5,
+            14.6,
+            13.0
+          ],
+          "texture": "#lamp_cyan"
+        },
+        "west": {
+          "uv": [
+            1.4,
+            11.5,
+            2.0,
+            13.0
+          ],
+          "texture": "#lamp_cyan"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            1.4,
+            3.5,
+            2.0
+          ],
+          "texture": "#lamp_cyan"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            14.0,
+            3.5,
+            14.6
+          ],
+          "texture": "#lamp_cyan"
+        }
+      },
+      "name": "lamp"
+    },
+    {
+      "from": [
+        4.2,
+        3.0,
+        1.4
+      ],
+      "to": [
+        5.7,
+        4.5,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.3,
+            11.5,
+            11.8,
+            13.0
+          ],
+          "texture": "#lamp_gold"
+        },
+        "south": {
+          "uv": [
+            4.2,
+            11.5,
+            5.7,
+            13.0
+          ],
+          "texture": "#lamp_gold"
+        },
+        "east": {
+          "uv": [
+            14.0,
+            11.5,
+            14.6,
+            13.0
+          ],
+          "texture": "#lamp_gold"
+        },
+        "west": {
+          "uv": [
+            1.4,
+            11.5,
+            2.0,
+            13.0
+          ],
+          "texture": "#lamp_gold"
+        },
+        "up": {
+          "uv": [
+            4.2,
+            1.4,
+            5.7,
+            2.0
+          ],
+          "texture": "#lamp_gold"
+        },
+        "down": {
+          "uv": [
+            4.2,
+            14.0,
+            5.7,
+            14.6
+          ],
+          "texture": "#lamp_gold"
+        }
+      },
+      "name": "lamp"
     },
     {
       "from": [
@@ -171,7 +382,7 @@
             14.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "south": {
           "uv": [
@@ -180,7 +391,7 @@
             14.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "east": {
           "uv": [
@@ -189,7 +400,7 @@
             14.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "west": {
           "uv": [
@@ -198,7 +409,7 @@
             7.5,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "up": {
           "uv": [
@@ -207,7 +418,7 @@
             14.0,
             7.5
           ],
-          "texture": "#screen_wave_on"
+          "texture": "#deck_blink"
         },
         "down": {
           "uv": [
@@ -216,7 +427,7 @@
             14.0,
             14.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         }
       },
       "name": "deck",
@@ -249,7 +460,7 @@
             9.5,
             7.0
           ],
-          "texture": "#brass"
+          "texture": "#stone_deep"
         },
         "south": {
           "uv": [
@@ -258,7 +469,7 @@
             9.5,
             7.0
           ],
-          "texture": "#brass"
+          "texture": "#stone_deep"
         },
         "east": {
           "uv": [
@@ -267,7 +478,7 @@
             9.0,
             7.0
           ],
-          "texture": "#brass"
+          "texture": "#stone_deep"
         },
         "west": {
           "uv": [
@@ -276,7 +487,7 @@
             11.0,
             7.0
           ],
-          "texture": "#brass"
+          "texture": "#stone_deep"
         },
         "up": {
           "uv": [
@@ -285,7 +496,7 @@
             9.5,
             11.0
           ],
-          "texture": "#brass"
+          "texture": "#stone_deep"
         },
         "down": {
           "uv": [
@@ -294,7 +505,7 @@
             9.5,
             9.0
           ],
-          "texture": "#brass"
+          "texture": "#stone_deep"
         }
       },
       "name": "reader base"
@@ -456,7 +667,7 @@
             8.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -470,7 +681,7 @@
             8.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -484,7 +695,7 @@
             7.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -498,7 +709,7 @@
             9.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -512,7 +723,7 @@
             8.4275,
             9.4275
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -526,7 +737,7 @@
             8.4275,
             7.4275
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -554,7 +765,7 @@
             8.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -568,7 +779,7 @@
             8.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -582,7 +793,7 @@
             7.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -596,7 +807,7 @@
             9.4275,
             6.4
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -610,7 +821,7 @@
             8.4275,
             9.4275
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -624,7 +835,7 @@
             8.4275,
             7.4275
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -661,7 +872,7 @@
             8.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -675,7 +886,7 @@
             8.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -689,7 +900,7 @@
             7.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -703,7 +914,7 @@
             9.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -717,7 +928,7 @@
             8.855,
             9.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -731,7 +942,7 @@
             8.855,
             7.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -759,7 +970,7 @@
             8.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -773,7 +984,7 @@
             8.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -787,7 +998,7 @@
             7.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -801,7 +1012,7 @@
             9.855,
             5.824000000000002
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -815,7 +1026,7 @@
             8.855,
             9.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -829,7 +1040,7 @@
             8.855,
             7.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -866,7 +1077,7 @@
             8.95,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -880,7 +1091,7 @@
             8.95,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -894,7 +1105,7 @@
             7.949999999999999,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -908,7 +1119,7 @@
             9.95,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -922,7 +1133,7 @@
             8.95,
             9.95
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -936,7 +1147,7 @@
             8.95,
             7.949999999999999
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -964,7 +1175,7 @@
             8.95,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -978,7 +1189,7 @@
             8.95,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -992,7 +1203,7 @@
             7.949999999999999,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1006,7 +1217,7 @@
             9.95,
             5.120000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1020,7 +1231,7 @@
             8.95,
             9.95
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1034,7 +1245,7 @@
             8.95,
             7.949999999999999
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1071,7 +1282,7 @@
             8.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1085,7 +1296,7 @@
             8.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1099,7 +1310,7 @@
             7.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1113,7 +1324,7 @@
             9.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1127,7 +1338,7 @@
             8.855,
             9.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1141,7 +1352,7 @@
             8.855,
             7.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1169,7 +1380,7 @@
             8.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1183,7 +1394,7 @@
             8.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1197,7 +1408,7 @@
             7.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1211,7 +1422,7 @@
             9.855,
             4.48
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1225,7 +1436,7 @@
             8.855,
             9.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1239,7 +1450,7 @@
             8.855,
             7.855
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1276,7 +1487,7 @@
             8.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1290,7 +1501,7 @@
             8.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1304,7 +1515,7 @@
             7.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1318,7 +1529,7 @@
             9.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1332,7 +1543,7 @@
             8.589,
             9.589
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1346,7 +1557,7 @@
             8.589,
             7.589
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1374,7 +1585,7 @@
             8.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1388,7 +1599,7 @@
             8.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1402,7 +1613,7 @@
             7.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1416,7 +1627,7 @@
             9.589,
             3.84
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1430,7 +1641,7 @@
             8.589,
             9.589
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1444,7 +1655,7 @@
             8.589,
             7.589
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1481,7 +1692,7 @@
             8.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1495,7 +1706,7 @@
             8.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1509,7 +1720,7 @@
             7.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1523,7 +1734,7 @@
             9.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1537,7 +1748,7 @@
             8.285,
             9.285
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1551,7 +1762,7 @@
             8.285,
             7.285
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1579,7 +1790,7 @@
             8.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1593,7 +1804,7 @@
             8.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1607,7 +1818,7 @@
             7.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1621,7 +1832,7 @@
             9.285,
             3.264000000000001
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1635,7 +1846,7 @@
             8.285,
             9.285
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1649,7 +1860,7 @@
             8.285,
             7.285
           ],
-          "texture": "#cyan_crystal",
+          "texture": "#cyan_crystal_pulse",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15,
@@ -1686,7 +1897,7 @@
             16.0,
             16.0
           ],
-          "texture": "#screen_on"
+          "texture": "#screen_scroll_on"
         },
         "south": {
           "uv": [
@@ -1695,7 +1906,7 @@
             14.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#brass_dark"
         },
         "east": {
           "uv": [
@@ -1704,7 +1915,7 @@
             5.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#brass_dark"
         },
         "west": {
           "uv": [
@@ -1713,7 +1924,7 @@
             13.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#brass_dark"
         },
         "up": {
           "uv": [
@@ -1731,7 +1942,7 @@
             14.0,
             5.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         }
       },
       "name": "screen",
@@ -1764,7 +1975,7 @@
             10.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "south": {
           "uv": [
@@ -1773,7 +1984,7 @@
             10.0,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "east": {
           "uv": [
@@ -1782,7 +1993,7 @@
             3.5,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "west": {
           "uv": [
@@ -1791,7 +2002,7 @@
             14.5,
             7.0
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "up": {
           "uv": [
@@ -1800,7 +2011,7 @@
             10.0,
             14.5
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         },
         "down": {
           "uv": [
@@ -1809,7 +2020,7 @@
             10.0,
             3.5
           ],
-          "texture": "#graphite"
+          "texture": "#stone_deep"
         }
       },
       "name": "screen back"
