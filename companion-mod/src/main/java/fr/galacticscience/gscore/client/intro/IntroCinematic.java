@@ -510,10 +510,13 @@ public final class IntroCinematic {
         event.registerAboveAll(OVERLAY_LAYER, IntroCinematic::renderOverlay);
     }
 
-    /** While the cinematic runs the normal screen furniture stays away (our own layer excepted). */
+    /**
+     * While the cinematic runs every other layer stays away, ours excepted: the vanilla HUD, the suit bottles and the lack of air
+     * banner of gscore, and the layers of the other mods.
+     */
     @SubscribeEvent
     public static void onLayerPre(RenderGuiLayerEvent.Pre event) {
-        if (phase != Phase.OFF && !event.getName().getNamespace().equals(GsCore.MOD_ID)) {
+        if (phase != Phase.OFF && !event.getName().equals(OVERLAY_LAYER)) {
             event.setCanceled(true);
         }
     }
