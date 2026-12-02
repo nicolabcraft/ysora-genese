@@ -1,0 +1,21 @@
+# Tables de récompenses des quêtes d'exemple du chapitre stockage (voir docs/outils/quetes.md).
+# Un fichier peut contenir plusieurs tables ; la clé de premier niveau est l'id de la table.
+
+caisse_depannage:
+  title: {fr: "Caisse de dépannage", en: "Emergency crate"}
+  loot_size: 1
+  use_title: true
+  icon: minecraft:chest
+  rewards:
+    - {item: minecraft:iron_ingot, count: 8, weight: 40}
+    - {item: minecraft:copper_ingot, count: 8, weight: 40}
+    - {item: gscore:survival_ration, count: 2, weight: 30}
+    - {credits: 3, weight: 20}
+    - {item: minecraft:cooked_beef, count: 4, random_bonus: 4, weight: 10}
+
+lot_conseil:
+  title: {fr: "Lot de bienvenue", en: "Welcome bundle"}
+  rewards:
+    - {item: gscore:survival_ration, count: 1}
+    - {credits: 2}
+    - {command: "/playsound minecraft:entity.experience_orb.pickup master @s", silent: true, elevate_perms: true}

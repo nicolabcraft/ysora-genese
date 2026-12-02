@@ -35,25 +35,28 @@ BOOK = {"title": T("Livre", "Book"), "icon": "minecraft:book",
 class Src:
     """Temporary quests-src tree."""
 
-    def __init__(self, chapters, book=None, tables=None):
+    def __init__(self, chapters, book=None, tables=None, table_files=None):
         self._tmp = tempfile.TemporaryDirectory()
         self.path = Path(self._tmp.name)
         (self.path / "chapters").mkdir()
         self.dump("book.yaml", book or BOOK)
         if tables is not None:
             self.dump("reward_tables.yaml", tables)
+        for rel, data in (table_files or {}).items():
+            (self.path / "reward_tables" / rel).parent.mkdir(parents=True, exist_ok=True)
+            self.dump(f"reward_tables/{rel}", data)
         for c in chapters:
             self.dump(f"chapters/{c['id']}.yaml", c)
 
     def dump(self, rel, data):
         with open(self.path / rel, "w", encoding="utf-8") as f:
-            yaml.safe_dump(data, f, allow_unicode=True)
+            yaml.safe_dump(data, f, allow_unicode=True, sort_keys=False)
 
     def close(self):
         self._tmp.cleanup()
 
 
-class QuestTests(unittest.TestCase):
+class Helpers(unittest.TestCase):
     def load(self, chapters, **kw):
         s = Src(chapters, **kw)
         self.addCleanup(s.close)
@@ -63,6 +66,9 @@ class QuestTests(unittest.TestCase):
         _, errs = self.load(chapters, **kw)
         self.assertTrue(any(needle in e for e in errs.items), f"{needle!r} not in {errs.items}")
         return errs.items
+
+
+class QuestTests(Helpers):
 
     # --- valid input -----------------------------------------------------
     def test_valid_minimal(self):
@@ -269,6 +275,279 @@ class QuestTests(unittest.TestCase):
             quests.write_output(quests.generate(book), out)
             self.assertFalse((out / "old").exists())
             self.assertTrue((out / "lang" / "fr_fr.snbt").is_file())
+
+
+TABLE = {"title": T("Table", "Table"), "rewards": [{"item": "minecraft:stick"}]}
+
+
+class ExtensionTests(Helpers):
+    """Features added for the MLDEG / StoneBlock 4 style."""
+
+    def build(self, chapters, **kw):
+        book, errs = self.load(chapters, **kw)
+        self.assertFalse(errs, errs.items)
+        return book, quests.generate(book)
+
+    # --- quest keys ------------------------------------------------------
+    def test_quest_display_keys(self):
+        q = quest("a", shape="none", size=0.75, min_width=300, icon_scale=1.5, invisible=True,
+                  invisible_until_tasks=1, hide_until_deps_complete=True, dependencies=["b"])
+        _, files = self.build([chapter(quests_=[q, quest("b")])])
+        ch = files["chapters/c1.snbt"]
+        for needle in ('shape: "none"', "size: 0.75d", "min_width: 300", "icon_scale: 1.5d", "invisible: true",
+                       "invisible_until_tasks: 1", "hide_until_deps_complete: true"):
+            self.assertIn(needle, ch)
+
+    def test_quest_display_keys_validated(self):
+        self.assertError([chapter(quests_=[quest("a", shape="blob")])], "'shape' must be one of")
+        self.assertError([chapter(quests_=[quest("a", size=0)])], "'size' must be a number > 0")
+        self.assertError([chapter(quests_=[quest("a", min_width=0)])], "'min_width'")
+        self.assertError([chapter(quests_=[quest("a", icon_scale=-1)])], "'icon_scale'")
+        self.assertError([chapter(quests_=[quest("a", invisible="yes")])], "'invisible' must be true or false")
+        self.assertError([chapter(quests_=[quest("a", invisible_until_tasks=-1)])], "'invisible_until_tasks'")
+
+    # --- chapter keys and images -----------------------------------------
+    def test_chapter_options_and_images(self):
+        images = [{"image": "ftbquests:textures/gui/alert.png", "x": 1, "y": 2.5, "width": 3, "height": 1.5,
+                   "rotation": 45, "order": -1, "alpha": 80, "color": 0, "dependency": "a",
+                   "url": "https://example.org/x"}]
+        c = chapter(quests_=[quest("a")], images=images, default_quest_shape="square", default_min_width=300,
+                    progression_mode="linear", hide_quest_details_until_startable=True)
+        book, files = self.build([c])
+        ch = files["chapters/c1.snbt"]
+        qa = quests.assign_ids(book)["c1:a"]
+        for needle in ('default_quest_shape: "square"', "default_min_width: 300", 'progression_mode: "linear"',
+                       "hide_quest_details_until_startable: true", "rotation: 45.0d", "order: -1", "alpha: 80",
+                       "color: 0", f'dependency: "{qa}"', 'click_action: "open_uri:https://example.org/x"',
+                       'image: "ftbquests:textures/gui/alert.png"', "width: 3.0d", "x: 1.0d", "y: 2.5d"):
+            self.assertIn(needle, ch)
+
+    def test_chapter_defaults_unchanged(self):
+        _, files = self.build([chapter()])
+        ch = files["chapters/c1.snbt"]
+        self.assertIn("default_min_width: 250", ch)
+        self.assertIn('default_quest_shape: ""', ch)
+        self.assertIn("images: [ ]", ch)
+        self.assertNotIn("progression_mode", ch)
+
+    def test_chapter_options_validated(self):
+        self.assertError([chapter(default_quest_shape="blob")], "'default_quest_shape'")
+        self.assertError([chapter(default_min_width="wide")], "'default_min_width'")
+        self.assertError([chapter(progression_mode="free")], "'progression_mode'")
+        self.assertError([chapter(hide_quest_details_until_startable=1)], "'hide_quest_details_until_startable'")
+
+    def test_image_errors(self):
+        ok = {"image": "ns:textures/a.png", "x": 0, "y": 0, "width": 1, "height": 1}
+        self.assertError([chapter(images=[{"x": 0}])], "missing required field 'image'")
+        self.assertError([chapter(images=[dict(ok, alpha=300)])], "'alpha' must be an integer between 0 and 255")
+        self.assertError([chapter(images=[dict(ok, width=0)])], "'width' must be a number > 0")
+        self.assertError([chapter(images=[dict(ok, dependency="ghost")])], "unknown dependency 'ghost'")
+        self.assertError([chapter(images=[dict(ok, url="file:///etc")])], "'url' must start with http")
+        self.assertError([chapter(images=[dict(ok, blur=1)])], "unknown field 'blur'")
+        self.assertError([chapter(images=[dict(ok, image="Bad Id")])], "resource id")
+
+    # --- reward tables ---------------------------------------------------
+    def test_reward_tables_directory(self):
+        files = {"a.yaml": {"t1": TABLE}, "sub/b.yaml": {"t2": dict(TABLE, loot_size=2, use_title=True,
+                                                                     hide_tooltip=True)}}
+        book, out = self.build([chapter(quests_=[quest("a", rewards=[{"type": "loot", "reward_table": "t2"}])])],
+                               table_files=files)
+        self.assertEqual(sorted(book.tables), ["t1", "t2"])
+        t2 = out[f"reward_tables/{quests.assign_ids(book)['@table:t2']}.snbt"]
+        for needle in ("loot_size: 2", "use_title: true", "hide_tooltip: true"):
+            self.assertIn(needle, t2)
+
+    def test_legacy_reward_tables_file_still_read(self):
+        book, _ = self.build([chapter()], tables={"t": TABLE})
+        self.assertIn("t", book.tables)
+
+    def test_duplicate_table_id(self):
+        self.assertError([chapter()], "duplicate reward table id",
+                         table_files={"a.yaml": {"t": TABLE}, "b.yaml": {"t": TABLE}})
+
+    def test_table_entries(self):
+        t = {"title": T("T", "T"), "rewards": [
+            {"credits": 5, "weight": 20},
+            {"item": "minecraft:bread", "count": 2, "random_bonus": 3, "weight": 0.5},
+            {"command": "/say hi", "silent": True, "elevate_perms": True},
+        ]}
+        book, out = self.build([chapter()], table_files={"t.yaml": {"t": t}})
+        s = out[f"reward_tables/{quests.assign_ids(book)['@table:t']}.snbt"]
+        for needle in ('id: "gscore:helion_credit"', "weight: 20.0f", "weight: 0.5f", "random_bonus: 3",
+                       'type: "command"', "permission_level: 4", "silent: true", 'command: "/say hi"'):
+            self.assertIn(needle, s)
+
+    def test_table_entry_errors(self):
+        def bad(entry, needle):
+            self.assertError([chapter()], needle,
+                             table_files={"t.yaml": {"t": {"title": T("T", "T"), "rewards": [entry]}}})
+        bad({"weight": 1}, "exactly one of")
+        bad({"item": "minecraft:stick", "command": "/say"}, "exactly one of")
+        bad({"credits": 2, "item": "minecraft:stick"}, "short form")
+        bad({"credits": 0}, "'count' must be an integer >= 1")
+        bad({"item": "minecraft:stick", "weight": 0}, "'weight' must be a number > 0")
+
+    def test_credits_short_form_in_quest(self):
+        q = quest("a", rewards=[{"credits": 4}, {"credits": 1, "auto": "enabled"}])
+        _, out = self.build([chapter(quests_=[q])])
+        ch = out["chapters/c1.snbt"]
+        self.assertEqual(ch.count('item: { count: 1, id: "gscore:helion_credit" }'), 2)
+        self.assertIn("count: 4", ch)
+        self.assertIn('auto: "enabled"', ch)
+        self.assertError([chapter(quests_=[quest("a", rewards=[{"credits": 4, "type": "xp"}])])], "short form")
+
+    def test_table_reward_types_toast_and_claim_all(self):
+        rewards = [{"type": t, "reward_table": "t"} for t in ("loot", "choice", "random", "all_table")]
+        rewards += [{"type": "loot", "reward_table": "t", "exclude_from_claim_all": False},
+                    {"type": "toast", "title": T("Titre", "Title"), "description": "Texte"}]
+        book, out = self.build([chapter(quests_=[quest("a", rewards=rewards)])], tables={"t": TABLE})
+        ch = out["chapters/c1.snbt"]
+        for typ in ("loot", "choice", "random", "all_table", "toast"):
+            self.assertIn(f'type: "{typ}"', ch)
+        self.assertEqual(ch.count("exclude_from_claim_all: true"), 4)
+        self.assertEqual(ch.count("exclude_from_claim_all: false"), 1)
+        self.assertIn('description: "Texte"', ch)
+        self.assertIn('"Titre"', out["lang/fr_fr.snbt"])
+        self.assertError([chapter(quests_=[quest("a", rewards=[{"type": "all_table", "reward_table": "x"}])])],
+                         "unknown reward_table")
+
+    # --- filter tasks ----------------------------------------------------
+    def test_filter_single_tag_and_auto_title(self):
+        q = quest("a", tasks=[{"type": "filter", "tag": "#minecraft:logs", "count": 4},
+                              {"type": "item", "item": "#c:ores"}])
+        book, out = self.build([chapter(quests_=[q])])
+        ch = out["chapters/c1.snbt"]
+        self.assertIn('"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(minecraft:logs)"', ch)
+        self.assertIn('"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:ores)"', ch)
+        self.assertIn('id: "ftbfiltersystem:smart_filter"', ch)
+        self.assertIn("count: 4L", ch)
+        self.assertIn("Any #minecraft:logs", out["lang/en_us.snbt"])
+        self.assertIn("N'importe quel #c:ores", out["lang/fr_fr.snbt"])
+
+    def test_filter_expressions(self):
+        q = quest("a", tasks=[
+            {"type": "filter", "tag": ["c:ores", "c:gems"], "title": T("Un", "One")},
+            {"type": "filter", "items": ["minecraft:stone", "minecraft:dirt"], "mod": "ae2", "title": T("Deux", "Two")},
+            {"type": "filter", "filter": "and(mod(ae2)not(item(ae2:drive)))", "title": T("Trois", "Three")},
+        ])
+        _, out = self.build([chapter(quests_=[q])])
+        ch = out["chapters/c1.snbt"]
+        self.assertIn('"or(item_tag(c:ores)item_tag(c:gems))"', ch)
+        self.assertIn('"or(item(minecraft:stone)item(minecraft:dirt)mod(ae2))"', ch)
+        self.assertIn('"and(mod(ae2)not(item(ae2:drive)))"', ch)
+        self.assertIn('"Deux"', out["lang/fr_fr.snbt"])
+
+    def test_filter_errors(self):
+        def bad(task, needle):
+            self.assertError([chapter(quests_=[quest("a", tasks=[dict(type="filter", **task)])])], needle)
+        bad({}, "needs at least one of")
+        bad({"tag": ["c:ores", "c:gems"]}, "needs a 'title'")
+        bad({"items": ["minecraft:stone"]}, "needs a 'title'")
+        bad({"tag": "Bad Tag"}, "resource id")
+        bad({"items": ["#c:ores"], "title": T("a", "a")}, "use 'tag'")
+        bad({"filter": "or()", "tag": "c:ores", "title": T("a", "a")}, "cannot be combined")
+        bad({"mod": "Bad Mod", "title": T("a", "a")}, "'mod' must be a mod id")
+
+    # --- text ------------------------------------------------------------
+    def desc(self, fr, en):
+        return {"description": {"fr": fr, "en": en}}
+
+    def test_pagebreak_passes_through(self):
+        d = self.desc(["a", "{@pagebreak}", "b"], ["a", "{@pagebreak}", "b"])
+        _, out = self.build([chapter(quests_=[quest("a", **d)])])
+        self.assertIn('\t\t"{@pagebreak}"\n', out["lang/en_us.snbt"])
+
+    def test_pagebreak_count_must_match(self):
+        d = self.desc(["a", "{@pagebreak}", "b"], ["a", "b"])
+        self.assertError([chapter(quests_=[quest("a", **d)])], "different number of {@pagebreak}")
+
+    def test_json_segments_and_links(self):
+        seg_fr = ["Voir ", {"text": "Wiki", "color": "aqua", "underlined": True, "url": "https://example.org",
+                            "hover": "Ouvrir"},
+                  " puis ", {"text": "la suite", "quest": "b"},
+                  " ou ", {"text": "tester", "command": "/spawn", "bold": True, "color": "#ff8800"}]
+        seg_en = ["See ", {"text": "Wiki", "url": "https://example.org"}]
+        d = self.desc([seg_fr, "plain"], [seg_en, "plain"])
+        book, out = self.build([chapter(quests_=[quest("a", **d), quest("b")])])
+        qb = quests.assign_ids(book)["c1:b"]
+        fr = out["lang/fr_fr.snbt"]
+        for needle in ('[\\"\\", \\"Voir \\", {\\"text\\": \\"Wiki\\", \\"color\\": \\"aqua\\"',
+                       '\\"underlined\\": true', '\\"clickEvent\\": {\\"action\\": \\"open_url\\"',
+                       '\\"hoverEvent\\": {\\"action\\": \\"show_text\\", \\"contents\\": \\"Ouvrir\\"}',
+                       f'{{\\"action\\": \\"change_page\\", \\"value\\": \\"{qb}\\"}}',
+                       '{\\"action\\": \\"run_command\\", \\"value\\": \\"/spawn\\"}', '\\"color\\": \\"#ff8800\\"'):
+            self.assertIn(needle, fr)
+        self.assertIn('\\"action\\": \\"open_url\\"', out["lang/en_us.snbt"])
+
+    def test_image_line(self):
+        d = self.desc([{"image": "ftb:textures/quests/x.png", "width": 80, "height": 40, "align": "left"}, "t"],
+                      [{"image": "ftb:textures/quests/x.png"}, "t"])
+        _, out = self.build([chapter(quests_=[quest("a", **d)])])
+        self.assertIn('"{image:ftb:textures/quests/x.png width:80 height:40 align:left}"', out["lang/fr_fr.snbt"])
+        self.assertIn('"{image:ftb:textures/quests/x.png width:100 height:100 align:center}"',
+                      out["lang/en_us.snbt"])
+
+    def test_rich_text_errors(self):
+        def bad(line, needle):
+            self.assertError([chapter(quests_=[quest("a", **self.desc([line], ["x"]))])], needle)
+        bad([{"text": "a", "color": "pink"}], "unknown colour")
+        bad([{"text": "a", "url": "javascript:alert(1)"}], "'url' must start with http")
+        bad([{"text": "a", "url": "https://x.org", "command": "/spawn"}], "only one of")
+        bad([{"text": "a", "command": "spawn"}], "must start with /")
+        bad([{"text": "a", "quest": "ghost"}], "unknown quest link 'ghost'")
+        bad([{"txt": "a"}], "a segment must be a string or a mapping with 'text'")
+        bad([{"text": "a", "glow": True}], "unknown field 'glow'")
+        bad([{"text": "Un " + chr(0x2014) + " tiret"}], "dash")
+        bad({"image": "Bad Id"}, "resource id")
+        bad({"image": "ns:a.png", "align": "top"}, "align")
+        bad([], "empty list of segments")
+
+
+class StyleTests(unittest.TestCase):
+    """Style measures of the quest book (docs/etudes/references-mldeg.md, 1.7).
+
+    Warnings only are printed; a quest without description or without reward fails the test."""
+
+    def synthetic(self):
+        qs = [quest("a", description=T(["x"], ["x"]), rewards=[{"type": "xp", "amount": 1}]),
+              quest("b", dependencies=["a"], optional=True, description=T(["x"], ["x"]),
+                    rewards=[{"type": "xp", "amount": 1}, {"type": "item", "item": "minecraft:stick"}]),
+              quest("c", dependencies=["a"], description=T(["x"], ["x"]),
+                    rewards=[{"type": "xp_levels", "amount": 1}]),
+              quest("d", dependencies=["b"])]
+        s = Src([chapter(quests_=qs)])
+        self.addCleanup(s.close)
+        book, errs = quests.load(s.path)
+        self.assertFalse(errs, errs.items)
+        return book
+
+    def test_style_report_numbers(self):
+        rows, failures = quests.style_report(self.synthetic())
+        r = rows[0]
+        self.assertEqual((r["quests"], r["open"], r["optional"], r["xp_only"]), (4, 25.0, 25.0, 50.0))
+        self.assertEqual((r["no_desc"], r["no_reward"]), (1, 1))
+        self.assertEqual(r["warnings"], [])
+        self.assertEqual(sorted(failures), ["c1:d has no description", "c1:d has no reward"])
+
+    def test_style_warnings_do_not_fail(self):
+        qs = [quest("a", description=T(["x"], ["x"]), rewards=[{"type": "xp", "amount": 1}]),
+              quest("b", dependencies=["a"], description=T(["x"], ["x"]), rewards=[{"type": "xp", "amount": 1}])]
+        s = Src([chapter(quests_=qs)])
+        self.addCleanup(s.close)
+        book, _ = quests.load(s.path)
+        rows, failures = quests.style_report(book)
+        self.assertEqual(failures, [])
+        self.assertEqual(rows[0]["warnings"], ["optional", "xp_only"])
+        table = quests.format_style(rows)
+        self.assertIn("100*", table)
+        self.assertIn("2 warning(s)", table)
+
+    def test_book_style(self):
+        book, errs = quests.load(quests.DEFAULT_SRC)
+        self.assertFalse(errs, errs.items)
+        rows, failures = quests.style_report(book)
+        print("\n" + quests.format_style(rows))
+        self.assertEqual(failures, [], "every quest needs a description and a reward")
 
 
 class SnbtTests(unittest.TestCase):

@@ -8,6 +8,7 @@ Commands:
   build   validate, then clear and rewrite pack/overrides/config/ftbquests/quests
   check   validate only, write nothing
   stats   print chapter, quest, task and reward counts
+  style   print the style table (share of open, optional, XP-only quests per chapter)
 
 Only external dependency: PyYAML. Format documented in docs/outils/quetes.md.
 """
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import shutil
 import sys
@@ -33,6 +35,16 @@ DASHES = (chr(0x2014), chr(0x2013))  # em and en dash are forbidden in texts
 
 SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 RES_RE = re.compile(r"^#?[a-z0-9_.-]+:[a-z0-9_./-]+$")
+HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+URL_RE = re.compile(r"^https?://\S+$")
+
+CREDIT_ITEM = "gscore:helion_credit"   # item given by the short form "credits: N"
+FILTER_ITEM = "ftbfiltersystem:smart_filter"
+SHAPES = {"circle", "square", "rsquare", "diamond", "hexagon", "octagon", "pentagon", "heart", "gear", "none"}
+PROGRESSION_MODES = {"default", "flexible", "linear"}
+TEXT_COLORS = {"black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray",
+               "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white", "rainbow"}
+PAGEBREAK = "{@pagebreak}"
 
 
 # --------------------------------------------------------------------------
@@ -150,6 +162,7 @@ TASK_SPECS = {
     "fluid": ({"fluid"}, {"amount"}),
     "forge_energy": ({"value"}, {"max_input"}),
     "location": ({"dimension", "position"}, {"size", "ignore_dimension"}),
+    "filter": (set(), {"tag", "items", "mod", "filter", "count", "consume"}),
     "stage": ({"stage"}, {"team"}),
     "custom": (set(), {"max_progress", "check_timer"}),
 }
@@ -162,21 +175,30 @@ REWARD_SPECS = {
     "loot": ({"reward_table"}, set()),
     "choice": ({"reward_table"}, set()),
     "random": ({"reward_table"}, set()),
+    "all_table": ({"reward_table"}, set()),
+    "toast": (set(), {"description"}),
     "stage": ({"stage"}, set()),
     "advancement": ({"advancement"}, {"criterion"}),
     "custom": (set(), {"tags"}),
 }
+TABLE_REWARD_TYPES = ("loot", "choice", "random", "all_table")
 
 QUEST_KEYS = {
     "id", "title", "subtitle", "description", "icon", "x", "y", "shape", "size",
     "dependencies", "dependency_requirement", "optional", "hide_until_deps_visible",
-    "repeatable", "tasks", "rewards",
+    "repeatable", "tasks", "rewards", "hide_until_deps_complete", "invisible", "invisible_until_tasks",
+    "min_width", "icon_scale",
 }
-CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests"}
+CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
+                "default_min_width", "progression_mode", "hide_quest_details_until_startable"}
+IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha", "color", "dependency", "url"}
 BOOK_KEYS = {"title", "icon", "groups", "settings"}
 GROUP_KEYS = {"id", "title"}
-TABLE_KEYS = {"title", "icon", "loot_size", "rewards"}
-TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight"}
+TABLE_KEYS = {"title", "icon", "loot_size", "rewards", "use_title", "hide_tooltip"}
+TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight", "credits", "random_bonus",
+                     "command", "elevate_perms", "silent"}
+SEGMENT_KEYS = {"text", "color", "bold", "italic", "underlined", "url", "quest", "command", "hover"}
+IMAGE_LINE_KEYS = {"image", "width", "height", "align"}
 
 
 class Errors:
@@ -216,8 +238,80 @@ def _unknown(where: str, d: dict, allowed: set, errs: Errors) -> None:
             errs.add(where, f"unknown field '{k}'")
 
 
-def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool = False):
-    """Validate a {fr, en} text. Returns {lang: str|list[str]} or None."""
+def _has_dash(v) -> bool:
+    if isinstance(v, str):
+        return any(d in v for d in DASHES)
+    if isinstance(v, dict):
+        return any(_has_dash(x) for x in v.values())
+    if isinstance(v, list):
+        return any(_has_dash(x) for x in v)
+    return False
+
+
+def _check_rich_line(where: str, field: str, x, errs: Errors) -> bool:
+    """Validate a description line given as a mapping or list instead of a string.
+
+    A mapping with 'image' is an image line; a mapping with 'text' or a list of
+    strings and mappings is a line of JSON text segments (colours, links, hovers).
+    """
+    if isinstance(x, dict) and "image" in x:
+        _unknown(where, x, IMAGE_LINE_KEYS, errs)
+        ok = _res(where, x["image"], f"{field} image", errs)
+        for k in ("width", "height"):
+            if k in x:
+                ok = _pos_int(where, x[k], f"{field} {k}", errs) and ok
+        if x.get("align", "center") not in ("left", "center", "right"):
+            errs.add(where, f"'{field}' image align must be left, center or right")
+            ok = False
+        return ok
+    segs = x if isinstance(x, list) else [x]
+    if not segs:
+        errs.add(where, f"'{field}' has an empty list of segments")
+        return False
+    ok = True
+    for sg in segs:
+        if isinstance(sg, str):
+            continue
+        if not isinstance(sg, dict) or "text" not in sg:
+            errs.add(where, f"'{field}': a segment must be a string or a mapping with 'text'")
+            ok = False
+            continue
+        _unknown(where, sg, SEGMENT_KEYS, errs)
+        if not isinstance(sg["text"], str):
+            errs.add(where, f"'{field}': segment 'text' must be a string")
+            ok = False
+        col = sg.get("color")
+        if col is not None and col not in TEXT_COLORS and not (isinstance(col, str) and HEX_COLOR_RE.match(col)):
+            errs.add(where, f"'{field}': unknown colour {col!r} (name or #RRGGBB)")
+            ok = False
+        for k in ("bold", "italic", "underlined"):
+            if k in sg and not isinstance(sg[k], bool):
+                errs.add(where, f"'{field}': '{k}' must be true or false")
+                ok = False
+        acts = [k for k in ("url", "quest", "command") if k in sg]
+        if len(acts) > 1:
+            errs.add(where, f"'{field}': use only one of url, quest, command in a segment")
+            ok = False
+        if "url" in sg and not (isinstance(sg["url"], str) and URL_RE.match(sg["url"])):
+            errs.add(where, f"'{field}': 'url' must start with http:// or https://")
+            ok = False
+        if "command" in sg and not (isinstance(sg["command"], str) and sg["command"].startswith("/")):
+            errs.add(where, f"'{field}': 'command' must start with /")
+            ok = False
+        if "quest" in sg and not isinstance(sg["quest"], str):
+            errs.add(where, f"'{field}': 'quest' must be a quest id ('chapter:quest' or local id)")
+            ok = False
+        if "hover" in sg and not isinstance(sg["hover"], str):
+            errs.add(where, f"'{field}': 'hover' must be a string")
+            ok = False
+    return ok
+
+
+def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool = False, rich: bool = False):
+    """Validate a {fr, en} text. Returns {lang: str|list[str]} or None.
+
+    With rich=True a line may also be a mapping or list (image line or JSON segments).
+    """
     if v is None:
         if required:
             errs.add(where, f"missing text '{field}' (fr and en)")
@@ -233,11 +327,16 @@ def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool =
             continue
         if lines:
             items = [t] if isinstance(t, str) else t
-            if not isinstance(items, list) or not all(isinstance(x, str) for x in items):
-                errs.add(where, f"'{field}.{lang}' must be a string or a list of strings")
+            fits = (lambda x: isinstance(x, (str, dict, list))) if rich else (lambda x: isinstance(x, str))
+            if not isinstance(items, list) or not all(fits(x) for x in items):
+                errs.add(where, f"'{field}.{lang}' must be a string or a list of strings"
+                                + (" (a line may also be a mapping or a list of segments)" if rich else ""))
                 continue
-            txt = [x.rstrip("\n") for x in items]
-            if any(d in x for x in txt for d in DASHES):
+            txt = [x.rstrip("\n") if isinstance(x, str) else x for x in items]
+            if any(not isinstance(x, str) and not _check_rich_line(where, f"{field}.{lang}", x, errs)
+                   for x in txt):
+                continue
+            if any(_has_dash(x) for x in txt):
                 errs.add(where, f"'{field}.{lang}' contains an em or en dash (forbidden)")
             out[lang] = txt
         else:
@@ -254,12 +353,23 @@ def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool =
     extra = set(v) - set(LANGS)
     if extra:
         errs.add(where, f"'{field}' has unknown languages {sorted(extra)}")
+    if lines and len(out) == len(LANGS):
+        pages = {lang: sum(1 for x in out[lang] if isinstance(x, str) and x.strip() == PAGEBREAK) for lang in LANGS}
+        if len(set(pages.values())) > 1:
+            errs.add(where, f"'{field}' has a different number of {PAGEBREAK} in each language ({pages})")
     return out if len(out) == len(LANGS) else None
 
 
 def _res(where: str, value, field: str, errs: Errors) -> bool:
     if not isinstance(value, str) or not RES_RE.match(value):
         errs.add(where, f"'{field}' must be a resource id like namespace:path (got {value!r})")
+        return False
+    return True
+
+
+def _pos_num(where: str, value, field: str, errs: Errors) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+        errs.add(where, f"'{field}' must be a number > 0 (got {value!r})")
         return False
     return True
 
@@ -343,12 +453,14 @@ def load(src: Path) -> tuple[Book | None, Errors]:
         t = _text(f"{w} group '{gid}'", g.get("title"), "title", errs, True)
         book.groups.append({"id": gid, "title": t or {}})
 
-    # reward tables
-    tpath = src / "reward_tables.yaml"
-    if tpath.is_file():
+    # reward tables: reward_tables/**/*.yaml (one or several tables per file) and the legacy reward_tables.yaml
+    tfiles = [src / "reward_tables.yaml"] if (src / "reward_tables.yaml").is_file() else []
+    if (src / "reward_tables").is_dir():
+        tfiles += sorted((src / "reward_tables").rglob("*.yaml"))
+    for tpath in tfiles:
         tdata = _read_yaml(tpath, errs)
         for tid, t in (tdata or {}).items():
-            _load_table("reward_tables.yaml", str(tid), t, book, errs)
+            _load_table(tpath.relative_to(src).as_posix(), str(tid), t, book, errs)
 
     # chapters
     cdir = src / "chapters"
@@ -366,10 +478,28 @@ def load(src: Path) -> tuple[Book | None, Errors]:
     return book, errs
 
 
+def _expand_credits(where: str, e, errs: Errors, typed: bool):
+    """Short form {credits: N} -> an item entry giving N Helion Credits."""
+    if not isinstance(e, dict) or "credits" not in e:
+        return e
+    clash = [k for k in ("type", "item", "count", "components", "nbt", "command") if k in e]
+    if clash:
+        errs.add(where, f"'credits' is a short form: do not combine it with {', '.join(clash)}")
+        return e
+    out = {k: v for k, v in e.items() if k != "credits"}
+    out.update(item=CREDIT_ITEM, count=e["credits"])
+    if typed:
+        out["type"] = "item"
+    return out
+
+
 def _load_table(w: str, tid: str, t, book: Book, errs: Errors) -> None:
     where = f"{w} table '{tid}'"
     if not SLUG_RE.match(tid):
         errs.add(where, "invalid table id (use a-z 0-9 _)")
+        return
+    if tid in book.tables:
+        errs.add(where, "duplicate reward table id")
         return
     if not isinstance(t, dict):
         errs.add(where, "must be a mapping")
@@ -379,27 +509,39 @@ def _load_table(w: str, tid: str, t, book: Book, errs: Errors) -> None:
     _icon(where, t.get("icon"), errs)
     loot_size = t.get("loot_size", 1)
     _pos_int(where, loot_size, "loot_size", errs)
+    for k in ("use_title", "hide_tooltip"):
+        if k in t and not isinstance(t[k], bool):
+            errs.add(where, f"'{k}' must be true or false")
     rewards = t.get("rewards")
     if not isinstance(rewards, list) or not rewards:
         errs.add(where, "'rewards' must be a non-empty list")
         rewards = []
+    expanded = []
     for i, r in enumerate(rewards):
         rw = f"{where} reward {i}"
         if not isinstance(r, dict):
             errs.add(rw, "must be a mapping")
             continue
+        r = _expand_credits(rw, r, errs, False)
+        expanded.append(r)
         _unknown(rw, r, TABLE_REWARD_KEYS, errs)
-        if "item" not in r:
-            errs.add(rw, "missing required field 'item'")
-        else:
+        kinds = [k for k in ("item", "command") if k in r]
+        if len(kinds) != 1:
+            errs.add(rw, "needs exactly one of 'item', 'credits' or 'command'")
+        if "item" in r:
             _res(rw, r["item"], "item", errs)
+        if "command" in r and not (isinstance(r["command"], str) and r["command"]):
+            errs.add(rw, "'command' must be a non-empty string")
         _pos_int(rw, r.get("count", 1), "count", errs)
+        if "random_bonus" in r and (isinstance(r["random_bonus"], bool) or not isinstance(r["random_bonus"], int)
+                                    or r["random_bonus"] < 1):
+            errs.add(rw, "'random_bonus' must be an integer >= 1")
         wt = r.get("weight", 1)
         if isinstance(wt, bool) or not isinstance(wt, (int, float)) or wt <= 0:
             errs.add(rw, "'weight' must be a number > 0")
         _components(rw, r, errs)
-    book.tables[tid] = {"id": tid, "title": title or {}, "icon": t.get("icon"),
-                        "loot_size": loot_size, "rewards": rewards}
+    book.tables[tid] = {"id": tid, "title": title or {}, "icon": t.get("icon"), "loot_size": loot_size,
+                        "rewards": expanded, "use_title": t.get("use_title"), "hide_tooltip": t.get("hide_tooltip")}
 
 
 def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Errors):
@@ -425,6 +567,25 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
     if isinstance(order, bool) or not isinstance(order, int):
         errs.add(w, "'order' must be an integer")
         order = 0
+    opts = {}
+    if "default_quest_shape" in data:
+        if data["default_quest_shape"] not in SHAPES:
+            errs.add(w, f"'default_quest_shape' must be one of {sorted(SHAPES)}")
+        else:
+            opts["default_quest_shape"] = data["default_quest_shape"]
+    if "default_min_width" in data and _pos_int(w, data["default_min_width"], "default_min_width", errs):
+        opts["default_min_width"] = data["default_min_width"]
+    if "progression_mode" in data:
+        if data["progression_mode"] not in PROGRESSION_MODES:
+            errs.add(w, f"'progression_mode' must be one of {sorted(PROGRESSION_MODES)}")
+        else:
+            opts["progression_mode"] = data["progression_mode"]
+    if "hide_quest_details_until_startable" in data:
+        if not isinstance(data["hide_quest_details_until_startable"], bool):
+            errs.add(w, "'hide_quest_details_until_startable' must be true or false")
+        else:
+            opts["hide_quest_details_until_startable"] = data["hide_quest_details_until_startable"]
+    images = _load_images(w, data.get("images"), errs)
     quests_in = data.get("quests")
     if not isinstance(quests_in, list) or not quests_in:
         errs.add(w, "'quests' must be a non-empty list")
@@ -445,7 +606,43 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
         quests.append(_load_quest(w, cid, q, errs))
     return {"id": cid, "group": group, "icon": data.get("icon") or book.icon,
             "title": title or {}, "subtitle": subtitle, "order": order,
-            "file": fname, "quests": quests}
+            "file": fname, "quests": quests, "images": images, "opts": opts}
+
+
+def _load_images(w: str, images, errs: Errors) -> list[dict]:
+    """Validate the chapter background images (decorations placed on the quest map)."""
+    if images is None:
+        return []
+    if not isinstance(images, list):
+        errs.add(w, "'images' must be a list")
+        return []
+    out = []
+    for i, im in enumerate(images):
+        iw = f"{w} image {i}"
+        if not isinstance(im, dict):
+            errs.add(iw, "an image must be a mapping")
+            continue
+        _unknown(iw, im, IMAGE_KEYS, errs)
+        for f in ("image", "x", "y", "width", "height"):
+            if f not in im:
+                errs.add(iw, f"missing required field '{f}'")
+        if "image" in im:
+            _res(iw, im["image"], "image", errs)
+        for f in ("x", "y", "rotation"):
+            if f in im and (isinstance(im[f], bool) or not isinstance(im[f], (int, float))):
+                errs.add(iw, f"'{f}' must be a number")
+        for f in ("width", "height"):
+            if f in im:
+                _pos_num(iw, im[f], f, errs)
+        for f, lo, hi in (("order", -1000, 1000), ("alpha", 0, 255), ("color", 0, 0xFFFFFF)):
+            if f in im and (isinstance(im[f], bool) or not isinstance(im[f], int) or not lo <= im[f] <= hi):
+                errs.add(iw, f"'{f}' must be an integer between {lo} and {hi}")
+        if "dependency" in im and not isinstance(im["dependency"], str):
+            errs.add(iw, "'dependency' must be a quest id ('chapter:quest' or local id)")
+        if "url" in im and not (isinstance(im["url"], str) and URL_RE.match(im["url"])):
+            errs.add(iw, "'url' must start with http:// or https://")
+        out.append(im)
+    return out
 
 
 def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
@@ -454,7 +651,7 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
     _unknown(w, q, QUEST_KEYS, errs)
     title = _text(w, q.get("title"), "title", errs, True)
     subtitle = _text(w, q.get("subtitle"), "subtitle", errs, False)
-    desc = _text(w, q.get("description"), "description", errs, False, lines=True)
+    desc = _text(w, q.get("description"), "description", errs, False, lines=True, rich=True)
     _icon(w, q.get("icon"), errs)
     for k in ("x", "y"):
         v = q.get(k)
@@ -471,11 +668,21 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
     if not isinstance(deps, list) or not all(isinstance(d, str) for d in deps):
         errs.add(w, "'dependencies' must be a list of ids")
         deps = []
-    for k in ("optional", "hide_until_deps_visible", "repeatable"):
+    for k in ("optional", "hide_until_deps_visible", "hide_until_deps_complete", "invisible", "repeatable"):
         if k in q and not isinstance(q[k], bool):
             errs.add(w, f"'{k}' must be true or false")
-    if "size" in q and (isinstance(q["size"], bool) or not isinstance(q["size"], (int, float)) or q["size"] <= 0):
-        errs.add(w, "'size' must be a number > 0")
+    if "size" in q:
+        _pos_num(w, q["size"], "size", errs)
+    if "icon_scale" in q:
+        _pos_num(w, q["icon_scale"], "icon_scale", errs)
+    if "min_width" in q:
+        _pos_int(w, q["min_width"], "min_width", errs)
+    if "invisible_until_tasks" in q and (isinstance(q["invisible_until_tasks"], bool)
+                                         or not isinstance(q["invisible_until_tasks"], int)
+                                         or q["invisible_until_tasks"] < 0):
+        errs.add(w, "'invisible_until_tasks' must be an integer >= 0")
+    if "shape" in q and q["shape"] not in SHAPES:
+        errs.add(w, f"'shape' must be one of {sorted(SHAPES)} (got {q['shape']!r})")
     tasks = q.get("tasks")
     if not isinstance(tasks, list) or not tasks:
         errs.add(w, "'tasks' must be a non-empty list")
@@ -484,6 +691,7 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
     if not isinstance(rewards, list):
         errs.add(w, "'rewards' must be a list")
         rewards = []
+    rewards = [_expand_credits(f"{w} reward {i}", r, errs, True) for i, r in enumerate(rewards)]
     for i, t in enumerate(tasks):
         _check_entry(f"{w} task {i}", t, TASK_SPECS, TASK_COMMON, "task", errs)
     for i, r in enumerate(rewards):
@@ -527,8 +735,59 @@ def _check_entry(w: str, e, specs: dict, common: set, kind: str, errs: Errors) -
             if v is not None and not (isinstance(v, list) and len(v) == 3
                                       and all(isinstance(n, int) and not isinstance(n, bool) for n in v)):
                 errs.add(w, f"'{f}' must be a list of 3 integers")
-    if typ in ("loot", "choice", "random") and "reward_table" in e and not isinstance(e["reward_table"], str):
+    if typ in TABLE_REWARD_TYPES and "reward_table" in e and not isinstance(e["reward_table"], str):
         errs.add(w, "'reward_table' must be a table id")
+    if typ == "toast" and "description" in e:
+        d = e["description"]
+        if not isinstance(d, str) or not d or "\n" in d:
+            errs.add(w, "'description' must be a one-line string (plain text or a translation key)")
+        elif any(x in d for x in DASHES):
+            errs.add(w, "'description' contains an em or en dash (forbidden)")
+    if typ == "filter":
+        _check_filter(w, e, errs)
+
+
+def _filter_parts(e: dict) -> tuple[list[str], list[str], str | None, str | None]:
+    """(tags, items, mod, raw expression) of a filter task, tags without the leading #."""
+    tag = e.get("tag")
+    tags = [tag] if isinstance(tag, str) else list(tag or [])
+    return [t.lstrip("#") for t in tags], list(e.get("items") or []), e.get("mod"), e.get("filter")
+
+
+def _single_tag(e: dict) -> str | None:
+    tags, items, mod, raw = _filter_parts(e)
+    return tags[0] if len(tags) == 1 and not items and not mod and not raw else None
+
+
+def _check_filter(w: str, e: dict, errs: Errors) -> None:
+    tag, items, mod, raw = e.get("tag"), e.get("items"), e.get("mod"), e.get("filter")
+    if not any(k in e for k in ("tag", "items", "mod", "filter")):
+        errs.add(w, "task 'filter' needs at least one of tag, items, mod, filter")
+        return
+    if raw is not None and any(k in e for k in ("tag", "items", "mod")):
+        errs.add(w, "'filter' (raw expression) cannot be combined with tag, items or mod")
+    if tag is not None:
+        tl = [tag] if isinstance(tag, str) else tag
+        if not isinstance(tl, list) or not tl or not all(isinstance(t, str) for t in tl):
+            errs.add(w, "'tag' must be a tag id or a non-empty list of tag ids")
+        else:
+            for t in tl:
+                _res(w, t, "tag", errs)
+    if items is not None:
+        if not isinstance(items, list) or not items or not all(isinstance(i, str) for i in items):
+            errs.add(w, "'items' must be a non-empty list of item ids")
+        else:
+            for i in items:
+                if i.startswith("#"):
+                    errs.add(w, f"'items' entries are item ids, use 'tag' for {i!r}")
+                else:
+                    _res(w, i, "items", errs)
+    if mod is not None and not (isinstance(mod, str) and re.match(r"^[a-z0-9_.-]+$", mod)):
+        errs.add(w, "'mod' must be a mod id (a-z 0-9 _ . -)")
+    if raw is not None and not (isinstance(raw, str) and raw.strip()):
+        errs.add(w, "'filter' must be a non-empty filter expression")
+    if "title" not in e and not _single_tag(e):
+        errs.add(w, "a filter that is not a single tag needs a 'title' (fr and en)")
 
 
 def _resolve_dep(book_chapters: dict, cid: str, dep: str):
@@ -541,6 +800,16 @@ def _resolve_dep(book_chapters: dict, cid: str, dep: str):
     if ch and any(q["id"] == qn for q in ch["quests"]):
         return c, qn
     return None
+
+
+def _line_refs(lines) -> list[str]:
+    """Quest ids linked from the JSON segments of description lines."""
+    out = []
+    for x in lines:
+        for sg in (x if isinstance(x, list) else [x]):
+            if isinstance(sg, dict) and isinstance(sg.get("quest"), str):
+                out.append(sg["quest"])
+    return out
 
 
 def _check_deps(book: Book, errs: Errors) -> None:
@@ -561,9 +830,19 @@ def _check_deps(book: Book, errs: Errors) -> None:
             q["dep_keys"] = edges
             graph[(c["id"], q["id"])] = edges
             for r in q["rewards"]:
-                if isinstance(r, dict) and r.get("type") in ("loot", "choice", "random"):
+                if isinstance(r, dict) and r.get("type") in TABLE_REWARD_TYPES:
                     if r.get("reward_table") not in book.tables:
                         errs.add(w, f"unknown reward_table '{r.get('reward_table')}'")
+            for lang, lines in (q["desc"] or {}).items():
+                for ref in _line_refs(lines):
+                    if _resolve_dep(by_id, c["id"], ref) is None:
+                        errs.add(w, f"description ({lang}): unknown quest link '{ref}'")
+        for i, im in enumerate(c["images"]):
+            if "dependency" in im:
+                r = _resolve_dep(by_id, c["id"], im["dependency"])
+                if r is None:
+                    errs.add(f"{c['file']} image {i}", f"unknown dependency '{im['dependency']}'")
+                im["dep_key"] = r
     # cycle detection (iterative DFS)
     state: dict[tuple, int] = {}
     for start in graph:
@@ -603,6 +882,8 @@ def assign_ids(book: Book) -> dict[str, str]:
         paths[f"@group:{g['id']}"] = ""
     for c in book.chapters:
         paths[f"@chapter:{c['id']}"] = ""
+        for i in range(len(c["images"])):
+            paths[f"@chapter:{c['id']}:image:{i}"] = ""
         for q in c["quests"]:
             base = f"{c['id']}:{q['id']}"
             paths[base] = ""
@@ -666,12 +947,27 @@ def _snap(v: float) -> float:
 def _item_stack(item: str, count: int = 1, comps: dict | None = None):
     # "#namespace:path" asks for any item of a tag, through an FTB Filter System smart filter.
     if item.startswith("#"):
-        tag = item[1:]
-        return {"id": "ftbfiltersystem:smart_filter", "count": count,
-                "components": {"ftbfiltersystem:filter": f"item_tag({tag})"}}
+        return _filter_stack(f"ftbfiltersystem:item_tag({item[1:]})", count)
     if comps:
         return {"id": item, "count": count, "components": _conv(comps)}
     return Inline({"id": item, "count": count})
+
+
+def _filter_stack(expr: str, count: int = 1):
+    return {"id": FILTER_ITEM, "count": count, "components": {"ftbfiltersystem:filter": expr}}
+
+
+def filter_expr(spec: dict) -> str:
+    """FTB Filter System expression of a 'filter' task, written like StoneBlock 4 does."""
+    tags, items, mod, raw = _filter_parts(spec)
+    if raw:
+        return raw.strip()
+    if _single_tag(spec):
+        return f"ftbfiltersystem:item_tag({tags[0]})"
+    parts = [f"item_tag({t})" for t in tags] + [f"item({i})" for i in items]
+    if mod:
+        parts.append(f"mod({mod})")
+    return "or(" + "".join(parts) + ")"
 
 
 def _conv(v):
@@ -702,6 +998,13 @@ def build_task(spec: dict, hid: str) -> dict:
     if t == "item":
         out["type"] = "item"
         out["item"] = _item_stack(spec["item"], 1, comps)
+        if spec.get("count", 1) != 1:
+            out["count"] = L(spec["count"])
+        if spec.get("consume"):
+            out["consume_items"] = True
+    elif t == "filter":
+        out["type"] = "item"
+        out["item"] = _filter_stack(filter_expr(spec), 1)
         if spec.get("count", 1) != 1:
             out["count"] = L(spec["count"])
         if spec.get("consume"):
@@ -774,8 +1077,13 @@ def build_reward(spec: dict, hid: str, table_ids: dict[str, str]) -> dict:
             out["silent"] = True
         if spec.get("player_command"):
             out["player_command"] = True
-    elif t in ("loot", "choice", "random"):
+    elif t in TABLE_REWARD_TYPES:
         out.update(type=t, table_id=L(int(table_ids[spec["reward_table"]], 16)))
+        out["exclude_from_claim_all"] = bool(spec.get("exclude_from_claim_all", True))
+    elif t == "toast":
+        out["type"] = "toast"
+        if spec.get("description"):
+            out["description"] = spec["description"]
     elif t == "stage":
         out.update(type="gamestage", stage=spec["stage"])
     elif t == "advancement":
@@ -790,7 +1098,7 @@ def build_reward(spec: dict, hid: str, table_ids: dict[str, str]) -> dict:
         out["auto"] = spec["auto"]
     if "team_reward" in spec:
         out["team_reward"] = bool(spec["team_reward"])
-    if spec.get("exclude_from_claim_all"):
+    if spec.get("exclude_from_claim_all") and t not in TABLE_REWARD_TYPES:
         out["exclude_from_claim_all"] = True
     return out
 
@@ -856,11 +1164,12 @@ def generate(book: Book) -> dict[str, str]:
             raw = q["raw"]
             put(f"quest.{qid}.title", q["title"])
             put(f"quest.{qid}.quest_subtitle", q["subtitle"])
-            put(f"quest.{qid}.quest_desc", q["desc"])
+            put(f"quest.{qid}.quest_desc", None if not q["desc"] else
+                {code: [render_line(x, ids, chap_by_id, ch["id"]) for x in q["desc"][code]] for code in LANGS})
             tasks = []
             for i, t in enumerate(q["tasks"]):
                 tid = ids[f"{base}:task:{i}"]
-                put(f"task.{tid}.title", _loc(t.get("title")))
+                put(f"task.{tid}.title", _loc(t.get("title")) or _auto_task_title(t))
                 tasks.append(build_task(t, tid))
             rewards = []
             for i, r in enumerate(q["rewards"]):
@@ -888,22 +1197,49 @@ def generate(book: Book) -> dict[str, str]:
                 qo["optional"] = True
             if raw.get("hide_until_deps_visible"):
                 qo["hide_until_deps_visible"] = True
+            if raw.get("hide_until_deps_complete"):
+                qo["hide_until_deps_complete"] = True
+            if raw.get("invisible"):
+                qo["invisible"] = True
+            if raw.get("invisible_until_tasks"):
+                qo["invisible_until_tasks"] = raw["invisible_until_tasks"]
+            if raw.get("min_width"):
+                qo["min_width"] = raw["min_width"]
+            if raw.get("icon_scale"):
+                qo["icon_scale"] = D(raw["icon_scale"])
             if raw.get("repeatable"):
                 qo["can_repeat"] = True
             quests_out.append(qo)
+        images_out = []
+        for i, im in enumerate(ch["images"]):
+            io: dict = {"id": ids[f"@chapter:{ch['id']}:image:{i}"], "image": im["image"],
+                        "x": D(im["x"]), "y": D(im["y"]), "width": D(im["width"]), "height": D(im["height"]),
+                        "rotation": D(im.get("rotation", 0))}
+            for k in ("order", "alpha", "color"):
+                if k in im:
+                    io[k] = im[k]
+            if im.get("dep_key"):
+                io["dependency"] = ids["{}:{}".format(*im["dep_key"])]
+            if im.get("url"):
+                io["click_action"] = "open_uri:" + im["url"]
+            images_out.append(io)
+        opts = ch["opts"]
         chapter_out = {
             "default_hide_dependency_lines": False,
-            "default_min_width": 250,
-            "default_quest_shape": "",
+            "default_min_width": opts.get("default_min_width", 250),
+            "default_quest_shape": opts.get("default_quest_shape", ""),
             "filename": ch["id"],
             "group": ids[f"@group:{ch['group']}"],
             "icon": _icon_value(ch["icon"]),
             "id": cid,
-            "images": [],
+            "images": images_out,
             "order_index": per_group[ch["group"]],
             "quest_links": [],
             "quests": quests_out,
         }
+        for k in ("progression_mode", "hide_quest_details_until_startable"):
+            if k in opts:
+                chapter_out[k] = opts[k]
         per_group[ch["group"]] += 1
         files[f"chapters/{ch['id']}.snbt"] = snbt(chapter_out) + "\n"
 
@@ -912,13 +1248,24 @@ def generate(book: Book) -> dict[str, str]:
         put(f"reward_table.{hid}.title", t["title"])
         rewards = []
         for i, r in enumerate(t["rewards"]):
-            ro: dict = {"id": ids[f"@table:{tid}:reward:{i}"],
-                        "item": _item_stack(r["item"], 1, r.get("components", r.get("nbt"))),
-                        "weight": F(r.get("weight", 1))}
-            if r.get("count", 1) != 1:
-                ro["count"] = r["count"]
+            ro: dict = {"id": ids[f"@table:{tid}:reward:{i}"], "weight": F(r.get("weight", 1))}
+            if "command" in r:
+                ro.update(type="command", command=r["command"])
+                if r.get("elevate_perms"):
+                    ro["permission_level"] = 4
+                if r.get("silent"):
+                    ro["silent"] = True
+            else:
+                ro["item"] = _item_stack(r["item"], 1, r.get("components", r.get("nbt")))
+                if r.get("count", 1) != 1:
+                    ro["count"] = r["count"]
+                if "random_bonus" in r:
+                    ro["random_bonus"] = r["random_bonus"]
             rewards.append(ro)
         tobj: dict = {"id": hid, "loot_size": t["loot_size"], "order_index": n, "rewards": rewards}
+        for k in ("use_title", "hide_tooltip"):
+            if t.get(k) is not None:
+                tobj[k] = t[k]
         if t["icon"]:
             tobj["icon"] = _icon_value(t["icon"])
         files[f"reward_tables/{hid}.snbt"] = snbt(tobj) + "\n"
@@ -930,6 +1277,49 @@ def generate(book: Book) -> dict[str, str]:
 
 def _loc(v):
     return v if isinstance(v, dict) and all(k in v for k in LANGS) else None
+
+
+def _auto_task_title(t: dict):
+    """Default title of a tag task: 'Any #tag' (StoneBlock 4 does the same)."""
+    tag = None
+    if t.get("type") == "item" and isinstance(t.get("item"), str) and t["item"].startswith("#"):
+        tag = t["item"][1:]
+    elif t.get("type") == "filter":
+        tag = _single_tag(t)
+    if tag:
+        return {"fr": f"N'importe quel #{tag}", "en": f"Any #{tag}"}
+    return None
+
+
+def render_line(x, ids: dict, chapters: dict, cid: str) -> str:
+    """One description line as FTB text: a plain string, an {image:...} line or a JSON segment array."""
+    if isinstance(x, str):
+        return x
+    if isinstance(x, dict) and "image" in x:
+        return (f"{{image:{x['image']} width:{x.get('width', 100)} height:{x.get('height', 100)} "
+                f"align:{x.get('align', 'center')}}}")
+    out: list = [""]
+    for sg in (x if isinstance(x, list) else [x]):
+        if isinstance(sg, str):
+            out.append(sg)
+            continue
+        d: dict = {"text": sg["text"]}
+        if sg.get("color"):
+            d["color"] = sg["color"]
+        for k in ("bold", "italic", "underlined"):
+            if sg.get(k):
+                d[k] = True
+        if "url" in sg:
+            d["clickEvent"] = {"action": "open_url", "value": sg["url"]}
+        elif "command" in sg:
+            d["clickEvent"] = {"action": "run_command", "value": sg["command"]}
+        elif "quest" in sg:
+            c, n = _resolve_dep(chapters, cid, sg["quest"])
+            d["clickEvent"] = {"action": "change_page", "value": ids[f"{c}:{n}"]}
+        if "hover" in sg:
+            d["hoverEvent"] = {"action": "show_text", "contents": sg["hover"]}
+        out.append(d)
+    return json.dumps(out, ensure_ascii=False)
 
 
 def write_output(files: dict[str, str], out: Path) -> None:
@@ -957,6 +1347,71 @@ def stats(book: Book) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Style report (docs/etudes/references-mldeg.md, section 1.7)
+# --------------------------------------------------------------------------
+
+# Targets: open quests >= 10 %, optional quests >= 20 %, XP-only rewards <= 50 %.
+STYLE_MIN_OPEN, STYLE_MIN_OPTIONAL, STYLE_MAX_XP_ONLY = 10.0, 20.0, 50.0
+XP_TYPES = ("xp", "xp_levels")
+
+
+def style_report(book: Book) -> tuple[list[dict], list[str]]:
+    """Per chapter style measures. Returns (rows, failures).
+
+    A row is {chapter, quests, open, optional, xp_only, no_desc, no_reward, warnings}, shares in %.
+    Failures (a quest without description or without reward) are blocking; the rest only warns.
+    """
+    rows, failures = [], []
+    for c in book.chapters:
+        qs = c["quests"]
+        n = len(qs) or 1
+        no_dep = sum(1 for q in qs if not q["dep_keys"])
+        optional = sum(1 for q in qs if q["raw"].get("optional"))
+        xp_only = sum(1 for q in qs if q["rewards"] and all(
+            isinstance(r, dict) and r.get("type") in XP_TYPES for r in q["rewards"]))
+        no_desc = [q["id"] for q in qs if not q["desc"]]
+        no_reward = [q["id"] for q in qs if not q["rewards"]]
+        row = {"chapter": c["id"], "quests": len(qs), "open": 100.0 * no_dep / n,
+               "optional": 100.0 * optional / n, "xp_only": 100.0 * xp_only / n,
+               "no_desc": len(no_desc), "no_reward": len(no_reward), "warnings": []}
+        if row["open"] < STYLE_MIN_OPEN:
+            row["warnings"].append("open")
+        if row["optional"] < STYLE_MIN_OPTIONAL:
+            row["warnings"].append("optional")
+        if row["xp_only"] > STYLE_MAX_XP_ONLY:
+            row["warnings"].append("xp_only")
+        rows.append(row)
+        failures += [f"{c['id']}:{qid} has no description" for qid in no_desc]
+        failures += [f"{c['id']}:{qid} has no reward" for qid in no_reward]
+    return rows, failures
+
+
+def format_style(rows: list[dict]) -> str:
+    """Text table of style_report rows; '*' marks a value outside its target."""
+    head = ("chapter", "quests", "open %", "optional %", "XP only %", "no desc", "no reward")
+    lines = []
+    for r in rows:
+        mark = lambda key: "*" if key in r["warnings"] else " "
+        lines.append((r["chapter"], str(r["quests"]), f"{r['open']:.0f}{mark('open')}",
+                      f"{r['optional']:.0f}{mark('optional')}", f"{r['xp_only']:.0f}{mark('xp_only')}",
+                      str(r["no_desc"]), str(r["no_reward"])))
+    tot = sum(r["quests"] for r in rows) or 1
+    lines.append(("TOTAL", str(sum(r["quests"] for r in rows)),
+                  f"{sum(r['open'] * r['quests'] for r in rows) / tot:.0f}",
+                  f"{sum(r['optional'] * r['quests'] for r in rows) / tot:.0f}",
+                  f"{sum(r['xp_only'] * r['quests'] for r in rows) / tot:.0f}",
+                  str(sum(r["no_desc"] for r in rows)), str(sum(r["no_reward"] for r in rows))))
+    widths = [max(len(head[i]), *(len(x[i]) for x in lines)) for i in range(len(head))]
+    fmt = lambda row: "  ".join(v.ljust(widths[i]) if i == 0 else v.rjust(widths[i]) for i, v in enumerate(row))
+    out = [fmt(head), "  ".join("-" * w for w in widths)] + [fmt(x) for x in lines[:-1]]
+    out += ["  ".join("-" * w for w in widths), fmt(lines[-1])]
+    warned = sum(len(r["warnings"]) for r in rows)
+    out.append(f"* = outside target (open >= {STYLE_MIN_OPEN:.0f}, optional >= {STYLE_MIN_OPTIONAL:.0f}, "
+               f"XP only <= {STYLE_MAX_XP_ONLY:.0f}): {warned} warning(s)")
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------
 
@@ -972,7 +1427,7 @@ def _load_or_fail(src: Path) -> Book:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["build", "check", "stats"])
+    ap.add_argument("command", choices=["build", "check", "stats", "style"])
     ap.add_argument("--src", type=Path, default=DEFAULT_SRC, help="source directory (default: quests-src)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
     args = ap.parse_args(argv)
@@ -991,6 +1446,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"rewards: {sum(s['rewards'].values())}")
         for k, v in sorted(s["rewards"].items()):
             print(f"  {k}: {v}")
+    elif args.command == "style":
+        rows, failures = style_report(book)
+        print(format_style(rows))
+        for f in failures:
+            print(f"FAIL: {f}", file=sys.stderr)
+        return 1 if failures else 0
     else:
         files = generate(book)
         write_output(files, args.out)
