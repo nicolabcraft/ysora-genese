@@ -7,7 +7,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 | Élément | Valeur | Source |
 |---|---|---|
 | Mods | 218 (NeoForge 1.21.1), dépendances complètes ; 88 ajoutés le 2026-12-02 (`docs/etudes/ajout-mods-2026-12-02.md`) | `pack/mods.lock.json`, `packtool deps` |
-| Quêtes | 541 dans 24 chapitres, FR et EN | `python tools/quests.py stats` |
+| Quêtes | 652 dans 30 chapitres, FR et EN | `python tools/quests.py stats` |
 | Recettes KubeJS | 176 ajoutées, 100 retirées, 4 modifiées, 0 en échec | `packtool boot`, `logs/kubejs/server.log` |
 | Contrôle de progression | 96 machines clés vérifiées, 0 échec | ligne `[GS-CHECK]` du boot |
 | Objets et blocs KubeJS | 28 objets et 2 blocs `gscore:`, 28 textures | `tools/textures/gen_galactic.py` |
