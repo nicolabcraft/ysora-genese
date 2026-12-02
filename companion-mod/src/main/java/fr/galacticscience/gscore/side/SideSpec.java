@@ -37,6 +37,11 @@ public final class SideSpec {
         return allowed[channel.ordinal()] != 0;
     }
 
+    /** True when the machine can push this channel out by itself on a face set to a single direction output. Energy never ejects. */
+    public boolean canEject(SideChannel channel) {
+        return channel != SideChannel.ENERGY && allows(channel, SideMode.OUTPUT);
+    }
+
     public boolean allows(SideChannel channel, SideMode mode) {
         return (allowed[channel.ordinal()] & mode.bit()) != 0;
     }

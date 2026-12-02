@@ -55,6 +55,12 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
         };
     }
 
+    /** The faces window starts under the tabs, which stay in view and in reach. */
+    @Override
+    protected int windowTop() {
+        return TAB_Y + TAB_HEIGHT + 3;
+    }
+
     @Override
     protected int displayColor() {
         return LCD_CYAN;
@@ -62,9 +68,9 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0 && !menu.sidesOpen()) {
-            double x = mouseX - leftPos;
-            double y = mouseY - topPos;
+        double x = mouseX - leftPos;
+        double y = mouseY - topPos;
+        if (button == 0 && !windowCovers(x, y)) {
             for (int tab = 0; tab < TAB_KEYS.length; tab++) {
                 int left = TAB_X + tab * (TAB_WIDTH + TAB_GAP);
                 if (x >= left && x < left + TAB_WIDTH && y >= TAB_Y && y < TAB_Y + TAB_HEIGHT) {

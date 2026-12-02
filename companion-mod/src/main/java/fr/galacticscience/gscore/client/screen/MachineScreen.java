@@ -6,17 +6,12 @@ import java.util.function.Supplier;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.menu.MachineMenu;
-import fr.galacticscience.gscore.side.SideChannel;
-import fr.galacticscience.gscore.side.SideConfig;
-import fr.galacticscience.gscore.side.SideMode;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -26,7 +21,8 @@ import net.minecraft.world.entity.player.Inventory;
  * screen; the tubes, the arrow and the lamps are cut out of the free area on the right of the same file. Everything is drawn in
  * screen coordinates (0,0 is the top left of the screen) because the pose is moved there while the widgets are drawn.
  *
- * <p>The "Faces" button opens a panel over the machine that sets, face by face, what goes in and out of the machine.
+ * <p>A tab on the left edge opens the faces window ({@link SideWindow}), laid out like the side configuration of Mekanism, that sets
+ * face by face what goes in and out of the machine. It is drawn over the screen, so the widgets of the screen stay where they are.
  */
 abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScreen<T> {
     static final int WIDTH = 176;
@@ -58,24 +54,6 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
     static final int LAMP_X = 158;
     static final int LAMP_Y = 24;
 
-    // The faces button, on the row of the inventory label, and the panel it opens
-    private static final int SIDES_BUTTON_X = 126;
-    private static final int SIDES_BUTTON_WIDTH = 42;
-    private static final int SIDES_BUTTON_HEIGHT = 11;
-    private static final int PANEL_X = 6;
-    private static final int PANEL_Y = 36;
-    private static final int PANEL_WIDTH = 164;
-    private static final int PANEL_HEIGHT = 59;
-    private static final int FACE_WIDTH = 52;
-    private static final int FACE_HEIGHT = 19;
-    private static final int FACE_ROW_1 = 54;
-    private static final int FACE_ROW_2 = 75;
-    /** The faces in the order of the grid: front, right, top over back, left, bottom. */
-    private static final int[] FACE_ORDER = {0, 1, 4, 2, 3, 5};
-
-    private static final int[] MODE_FILL = {0xFF3F3A41, 0xFF417191, 0xFFC98B2B, 0xFF4A9A6A};
-    private static final int[] MODE_TEXT = {0xFF9D98A2, 0xFFF2F0F4, 0xFF14121A, 0xFF14121A};
-
     /** Lamp colours, in the order they sit in the file. */
     enum Lamp { GREEN, AMBER, OFF, RED }
 
@@ -83,13 +61,14 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
     }
 
     private final List<Tip> tips = new ArrayList<>();
-    private SideChannel sideChannel;
+    private final SideWindow sideWindow;
 
     protected MachineScreen(T menu, Inventory inventory, Component title, int height) {
         super(menu, inventory, title);
         this.imageWidth = WIDTH;
         this.imageHeight = height;
         this.inventoryLabelY = height - 94;
+        this.sideWindow = new SideWindow(menu);
     }
 
     static ResourceLocation texture(String name) {
@@ -114,12 +93,11 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
         graphics.pose().pushPose();
         graphics.pose().translate(leftPos, topPos, 0);
         graphics.blit(background(), 0, 0, 0, 0, WIDTH, imageHeight, 256, 256);
-        if (menu.sidesOpen()) {
-            drawSides(graphics, mouseX - leftPos, mouseY - topPos);
-        } else {
-            drawWidgets(graphics, mouseX - leftPos, mouseY - topPos);
-        }
-        drawSidesButton(graphics);
+        drawWidgets(graphics, mouseX - leftPos, mouseY - topPos);
+        sideWindow.drawOpenTab(graphics);
+        tip(SideWindow.OPEN_TAB_X, SideWindow.OPEN_TAB_Y, SideWindow.TAB_WIDTH, SideWindow.TAB_HEIGHT,
+                () -> List.of(t("gscore.menu.sides.tip"), gray("gscore.menu.sides.tip2"),
+                        gray(menu.sideSpec().rotates() ? "gscore.menu.sides.rotates" : "gscore.menu.sides.fixed")));
         graphics.pose().popPose();
     }
 
@@ -133,11 +111,42 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+        if (sideWindow.isOpen()) {
+            sideWindow.render(graphics, font, leftPos, topPos, windowTop(), mouseX, mouseY);
+        }
+    }
+
+    /** Where the faces window starts, in screen coordinates. A screen with tabs of its own moves it under them. */
+    protected int windowTop() {
+        return SideWindow.DEFAULT_TOP;
+    }
+
+    /** True when the point (in screen coordinates) is on the faces window or its tabs, which sit over the rest of the screen. */
+    protected final boolean windowCovers(double x, double y) {
+        return sideWindow.covers(x, y, windowTop());
+    }
+
+    /** Nothing under the faces window can be pointed at: no highlight, no tooltip, no click on a slot. */
+    @Override
+    protected boolean isHovering(int x, int y, int width, int height, double mouseX, double mouseY) {
+        return !windowCovers(mouseX - leftPos, mouseY - topPos) && super.isHovering(x, y, width, height, mouseX, mouseY);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == 256 && sideWindow.isOpen()) {
+            sideWindow.close();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     /** Item tooltips as usual; over a widget with a tooltip, its lines. */
     @Override
     protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (windowCovers(mouseX - leftPos, mouseY - topPos)) {
+            return;
+        }
         super.renderTooltip(graphics, mouseX, mouseY);
         if (!menu.getCarried().isEmpty() || hoveredSlot != null && hoveredSlot.hasItem()) {
             return;
@@ -153,134 +162,21 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
         }
     }
 
-    // ---- the faces panel
-
-    private static boolean inside(double x, double y, int left, int top, int width, int height) {
-        return x >= left && x < left + width && y >= top && y < top + height;
-    }
-
-    private int sidesButtonY() {
-        return inventoryLabelY - 1;
-    }
-
-    private void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-    }
-
-    private List<SideChannel> sideChannels() {
-        List<SideChannel> channels = new ArrayList<>();
-        for (SideChannel channel : SideChannel.values()) {
-            if (menu.sideSpec().has(channel)) {
-                channels.add(channel);
-            }
-        }
-        return channels;
-    }
-
-    private SideChannel currentChannel() {
-        List<SideChannel> channels = sideChannels();
-        if (sideChannel == null || !channels.contains(sideChannel)) {
-            sideChannel = channels.isEmpty() ? SideChannel.ITEM : channels.get(0);
-        }
-        return sideChannel;
-    }
-
-    private int channelTabWidth() {
-        return Math.min(54, (PANEL_WIDTH - 4 - 2 * (sideChannels().size() - 1)) / Math.max(1, sideChannels().size()));
-    }
-
-    private int faceX(int slot) {
-        return PANEL_X + 4 + (slot % 3) * (FACE_WIDTH + 2);
-    }
-
-    private int faceY(int slot) {
-        return slot < 3 ? FACE_ROW_1 : FACE_ROW_2;
-    }
+    // ---- the faces window
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         double x = mouseX - leftPos;
         double y = mouseY - topPos;
-        if ((button == 0 || button == 1) && inside(x, y, SIDES_BUTTON_X, sidesButtonY(), SIDES_BUTTON_WIDTH, SIDES_BUTTON_HEIGHT)) {
-            menu.setSidesOpen(!menu.sidesOpen());
-            click();
+        if (button == 0 && sideWindow.onOpenTab(x, y)) {
+            sideWindow.toggle();
+            SideWindow.click();
             return true;
         }
-        if (menu.sidesOpen() && (button == 0 || button == 1) && inside(x, y, PANEL_X, PANEL_Y, PANEL_WIDTH, PANEL_HEIGHT)) {
-            List<SideChannel> channels = sideChannels();
-            for (int i = 0; i < channels.size(); i++) {
-                if (inside(x, y, PANEL_X + 2 + i * (channelTabWidth() + 2), PANEL_Y + 3, channelTabWidth(), 11)) {
-                    sideChannel = channels.get(i);
-                    click();
-                    return true;
-                }
-            }
-            for (int slot = 0; slot < FACE_ORDER.length; slot++) {
-                if (inside(x, y, faceX(slot), faceY(slot), FACE_WIDTH, FACE_HEIGHT) && minecraft != null && minecraft.gameMode != null) {
-                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
-                            MachineMenu.sideButton(currentChannel(), FACE_ORDER[slot], button == 1));
-                    click();
-                    return true;
-                }
-            }
+        if (sideWindow.isOpen() && sideWindow.mouseClicked(x, y, button, windowTop())) {
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
-    }
-
-    private void drawSidesButton(GuiGraphics graphics) {
-        int x = SIDES_BUTTON_X;
-        int y = sidesButtonY();
-        boolean on = menu.sidesOpen();
-        graphics.fill(x, y, x + SIDES_BUTTON_WIDTH, y + SIDES_BUTTON_HEIGHT, on ? TAB_ON : TAB_OFF);
-        graphics.fill(x, y, x + SIDES_BUTTON_WIDTH, y + 1, 0x4DFFFFFF);
-        graphics.fill(x, y + SIDES_BUTTON_HEIGHT - 1, x + SIDES_BUTTON_WIDTH, y + SIDES_BUTTON_HEIGHT, 0x66000000);
-        textCenter(graphics, t(on ? "gscore.menu.sides.back" : "gscore.menu.sides").getString(), x + SIDES_BUTTON_WIDTH / 2, y + 2,
-                on ? LITE : DIM, false);
-        tip(x, y, SIDES_BUTTON_WIDTH, SIDES_BUTTON_HEIGHT, () -> List.of(t("gscore.menu.sides.tip"), gray("gscore.menu.sides.tip2")));
-    }
-
-    private void drawSides(GuiGraphics graphics, int mouseX, int mouseY) {
-        text(graphics, title, 9, 5, displayColor(), false);
-        text(graphics, t("gscore.menu.sides.title"), 9, 15, displayColor(), false);
-        text(graphics, t(menu.sideSpec().rotates() ? "gscore.menu.sides.rotates" : "gscore.menu.sides.fixed"), 9, 25,
-                displayColor(), false);
-        lamp(graphics, LAMP_X, LAMP_Y, Lamp.GREEN);
-
-        graphics.fill(PANEL_X, PANEL_Y, PANEL_X + PANEL_WIDTH, PANEL_Y + PANEL_HEIGHT, 0xFF111016);
-        graphics.fill(PANEL_X + 1, PANEL_Y + 1, PANEL_X + PANEL_WIDTH - 1, PANEL_Y + PANEL_HEIGHT - 1, 0xFF2A272C);
-
-        List<SideChannel> channels = sideChannels();
-        int tabWidth = channelTabWidth();
-        for (int i = 0; i < channels.size(); i++) {
-            SideChannel channel = channels.get(i);
-            int x = PANEL_X + 2 + i * (tabWidth + 2);
-            int y = PANEL_Y + 3;
-            boolean on = channel == currentChannel();
-            graphics.fill(x, y, x + tabWidth, y + 11, on ? TAB_ON : TAB_OFF);
-            graphics.fill(x, y, x + tabWidth, y + 1, 0x4DFFFFFF);
-            textCenter(graphics, t("gscore.menu.sides.channel." + channel.key()).getString(), x + tabWidth / 2, y + 2, on ? LITE : DIM, false);
-        }
-
-        boolean rotates = menu.sideSpec().rotates();
-        SideChannel channel = currentChannel();
-        for (int slot = 0; slot < FACE_ORDER.length; slot++) {
-            int face = FACE_ORDER[slot];
-            SideMode mode = menu.sides().mode(channel, face);
-            int x = faceX(slot);
-            int y = faceY(slot);
-            graphics.fill(x, y, x + FACE_WIDTH, y + FACE_HEIGHT, MODE_FILL[mode.ordinal()]);
-            graphics.fill(x, y, x + FACE_WIDTH, y + 1, 0x4DFFFFFF);
-            graphics.fill(x, y + FACE_HEIGHT - 1, x + FACE_WIDTH, y + FACE_HEIGHT, 0x66000000);
-            Component faceName = t("gscore.menu.sides.face." + (rotates ? "rel." : "abs.") + face);
-            textCenter(graphics, faceName.getString(), x + FACE_WIDTH / 2, y + 2, MODE_TEXT[mode.ordinal()], false);
-            textCenter(graphics, t("gscore.menu.sides.mode." + mode.ordinal()).getString(), x + FACE_WIDTH / 2, y + 10,
-                    MODE_TEXT[mode.ordinal()], false);
-            tip(x, y, FACE_WIDTH, FACE_HEIGHT, () -> List.of(
-                    t("gscore.menu.sides.tip.face", faceName, t("gscore.menu.sides.mode.long." + mode.ordinal())),
-                    gray("gscore.menu.sides.mode.desc." + mode.ordinal()),
-                    gray("gscore.menu.sides.tip.click")));
-        }
     }
 
     // ---- widgets, all in screen coordinates
@@ -290,11 +186,11 @@ abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScr
         tips.add(new Tip(x, y, width, height, lines));
     }
 
-    protected static Component t(String key, Object... args) {
+    protected static MutableComponent t(String key, Object... args) {
         return Component.translatable(key, args);
     }
 
-    protected static Component gray(String key, Object... args) {
+    protected static MutableComponent gray(String key, Object... args) {
         return Component.translatable(key, args).withStyle(ChatFormatting.GRAY);
     }
 

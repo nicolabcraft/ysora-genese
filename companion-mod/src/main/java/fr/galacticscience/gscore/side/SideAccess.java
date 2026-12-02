@@ -50,11 +50,14 @@ public final class SideAccess {
     }
 
     /**
-     * Pushes items out of {@code source} into what touches every face set to a single direction output. Returns true when
+     * Pushes items out of {@code source} into what touches every face set to a single direction output, unless the player switched the automatic ejection of items off. Returns true when
      * something moved. {@code perFace} caps the items moved through one face in one call.
      */
     public static boolean ejectItems(ServerLevel level, BlockPos pos, SideHost host, IItemHandler source, int perFace) {
         boolean moved = false;
+        if (!host.getSides().autoEject(SideChannel.ITEM)) {
+            return false;
+        }
         for (int face = 0; face < SideConfig.FACES; face++) {
             if (!host.getSides().mode(SideChannel.ITEM, face).ejects()) {
                 continue;
@@ -85,6 +88,9 @@ public final class SideAccess {
     /** Pushes fluid out of {@code source} into what touches every face set to a single direction output. */
     public static boolean ejectFluids(ServerLevel level, BlockPos pos, SideHost host, IFluidHandler source, int perFace) {
         boolean moved = false;
+        if (!host.getSides().autoEject(SideChannel.FLUID)) {
+            return false;
+        }
         for (int face = 0; face < SideConfig.FACES; face++) {
             if (!host.getSides().mode(SideChannel.FLUID, face).ejects()) {
                 continue;

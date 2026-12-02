@@ -22,7 +22,8 @@ import net.minecraft.world.level.block.Block;
  * distance check. Machine slots are added first by the subclass, the player slots come after them.
  *
  * <p>It also carries the configuration of the faces. The last three values of the data are the packed modes of the item, fluid
- * and energy channels (see {@link #sideValues}); a click on a button of the screen cycles one face on the server.
+ * and energy channels with their ejection switch (see {@link #sideValues}); a click on a button of the faces window changes one
+ * face, one switch or a whole channel on the server.
  */
 public abstract class MachineMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess access;
@@ -103,7 +104,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         }
     }
 
-    /** Client side: whether the faces panel is open, which hides the slots of the machine. */
+    /** Client side: whether the faces window is open, which hides the slots of the machine. */
     public final boolean sidesOpen() {
         return sidesOpen;
     }
@@ -117,22 +118,72 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         return ((channel.ordinal() * SideConfig.FACES + face) << 1) | (backwards ? 1 : 0);
     }
 
-    /** Server side: a click on a face button of the screen. */
+    private static final int RESET_FACE = 64;
+    private static final int TOGGLE_EJECT = 100;
+    private static final int CLEAR_ALL = 110;
+    private static final int DEFAULT_ALL = 120;
+
+    /** The id of the button that sets {@code face} of {@code channel} to zero (closed). */
+    public static int sideResetButton(SideChannel channel, int face) {
+        return RESET_FACE + channel.ordinal() * SideConfig.FACES + face;
+    }
+
+    /** The id of the button that switches the automatic ejection of {@code channel}. */
+    public static int sideEjectButton(SideChannel channel) {
+        return TOGGLE_EJECT + channel.ordinal();
+    }
+
+    /** The id of the button that closes every face of {@code channel}, or restores its defaults. */
+    public static int sideClearButton(SideChannel channel, boolean defaults) {
+        return (defaults ? DEFAULT_ALL : CLEAR_ALL) + channel.ordinal();
+    }
+
+    /** Server side: a click on a button of the faces window of the screen. */
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (sideHost == null || id < 0) {
+        if (sideHost == null || id < 0 || !stillValid(player)) {
             return false;
         }
-        int channelIndex = (id >> 1) / SideConfig.FACES;
-        int face = (id >> 1) % SideConfig.FACES;
-        if (channelIndex >= SideChannel.values().length || !stillValid(player)) {
+        int channels = SideChannel.values().length;
+        if (id < RESET_FACE) {
+            int channelIndex = (id >> 1) / SideConfig.FACES;
+            int face = (id >> 1) % SideConfig.FACES;
+            if (channelIndex >= channels) {
+                return false;
+            }
+            SideChannel channel = SideChannel.values()[channelIndex];
+            if (!sideSpec.has(channel)) {
+                return false;
+            }
+            sides.cycle(channel, face, (id & 1) != 0);
+        } else if (id < RESET_FACE + channels * SideConfig.FACES) {
+            int index = id - RESET_FACE;
+            SideChannel channel = SideChannel.values()[index / SideConfig.FACES];
+            if (!sideSpec.has(channel)) {
+                return false;
+            }
+            sides.clear(channel, index % SideConfig.FACES);
+        } else if (id >= TOGGLE_EJECT && id < TOGGLE_EJECT + channels) {
+            SideChannel channel = SideChannel.values()[id - TOGGLE_EJECT];
+            if (!sideSpec.canEject(channel)) {
+                return false;
+            }
+            sides.setAutoEject(channel, !sides.autoEject(channel));
+        } else if (id >= CLEAR_ALL && id < CLEAR_ALL + channels) {
+            SideChannel channel = SideChannel.values()[id - CLEAR_ALL];
+            if (!sideSpec.has(channel)) {
+                return false;
+            }
+            sides.clearAll(channel);
+        } else if (id >= DEFAULT_ALL && id < DEFAULT_ALL + channels) {
+            SideChannel channel = SideChannel.values()[id - DEFAULT_ALL];
+            if (!sideSpec.has(channel)) {
+                return false;
+            }
+            sides.restoreDefaults(channel);
+        } else {
             return false;
         }
-        SideChannel channel = SideChannel.values()[channelIndex];
-        if (!sideSpec.has(channel)) {
-            return false;
-        }
-        sides.cycle(channel, face, (id & 1) != 0);
         sideHost.sidesChanged();
         return true;
     }

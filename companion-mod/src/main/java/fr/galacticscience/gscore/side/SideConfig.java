@@ -15,9 +15,12 @@ import net.minecraft.nbt.CompoundTag;
 public final class SideConfig {
     public static final int FACES = 6;
     private static final String KEY = "Sides";
+    /** The thirteenth bit of the packed value of a channel: automatic ejection switched off. Zero means on, as it always was. */
+    private static final int EJECT_OFF = 1 << (FACES * 2);
 
     private final SideSpec spec;
     private final SideMode[][] modes = new SideMode[SideChannel.values().length][FACES];
+    private final boolean[] ejectOff = new boolean[SideChannel.values().length];
 
     public SideConfig(SideSpec spec) {
         this.spec = spec;
@@ -33,6 +36,39 @@ public final class SideConfig {
         for (SideChannel channel : SideChannel.values()) {
             Arrays.fill(modes[channel.ordinal()], spec.defaultMode(channel));
         }
+        Arrays.fill(ejectOff, false);
+    }
+
+    /** Whether a face of this channel set to a single direction output pushes by itself. On unless the player switched it off. */
+    public boolean autoEject(SideChannel channel) {
+        return !ejectOff[channel.ordinal()];
+    }
+
+    /** Switches the automatic ejection of a channel, if the machine has any. */
+    public void setAutoEject(SideChannel channel, boolean on) {
+        if (spec.canEject(channel)) {
+            ejectOff[channel.ordinal()] = !on;
+        }
+    }
+
+    /** Puts one face to zero: closed when the machine allows it, its default otherwise. */
+    public void clear(SideChannel channel, int face) {
+        if (face >= 0 && face < FACES && spec.has(channel)) {
+            modes[channel.ordinal()][face] = spec.allows(channel, SideMode.OFF) ? SideMode.OFF : spec.defaultMode(channel);
+        }
+    }
+
+    /** Closes every face of a channel (see {@link #clear}). */
+    public void clearAll(SideChannel channel) {
+        for (int face = 0; face < FACES; face++) {
+            clear(channel, face);
+        }
+    }
+
+    /** Every face of a channel and its ejection back to what the machine did before faces could be set. */
+    public void restoreDefaults(SideChannel channel) {
+        Arrays.fill(modes[channel.ordinal()], spec.defaultMode(channel));
+        ejectOff[channel.ordinal()] = false;
     }
 
     /** The face of the block, from 0 to 5, that {@code side} of the world is, for a block that looks towards {@code facing}. */
@@ -83,9 +119,9 @@ public final class SideConfig {
         }
     }
 
-    /** The six faces of a channel as two bits each, for the data slots of a menu. */
+    /** The six faces of a channel as two bits each, then the ejection switch, for the data slots of a menu. */
     public int pack(SideChannel channel) {
-        int packed = 0;
+        int packed = ejectOff[channel.ordinal()] ? EJECT_OFF : 0;
         for (int face = 0; face < FACES; face++) {
             packed |= mode(channel, face).ordinal() << (face * 2);
         }
@@ -94,6 +130,7 @@ public final class SideConfig {
 
     /** Reads what {@link #pack} made. A mode the machine does not allow falls back to its default. */
     public void unpack(SideChannel channel, int packed) {
+        ejectOff[channel.ordinal()] = spec.canEject(channel) && (packed & EJECT_OFF) != 0;
         for (int face = 0; face < FACES; face++) {
             SideMode mode = SideMode.byId(packed >> (face * 2));
             modes[channel.ordinal()][face] = spec.allows(channel, mode) ? mode : spec.defaultMode(channel);
