@@ -28,7 +28,7 @@ import net.minecraft.util.FormattedCharSequence;
  *
  * <p>Left click moves a face to the next mode, right click to the previous one, shift click puts it to zero (closed). The
  * colours are those of Mekanism: grey closed, red input, blue output, purple both. The sizes and the places of the squares,
- * buttons and tabs follow it too; the drawings are our own. Everything here is in screen coordinates (0,0 is the top left of the
+ * buttons and tabs follow it too, and the icons are Mekanism's own textures (MIT, see docs/credits-interface.md). Everything here is in screen coordinates (0,0 is the top left of the
  * machine screen).
  */
 final class SideWindow {
@@ -52,9 +52,9 @@ final class SideWindow {
     private static final int EJECT_Y = 6;
     private static final int CLEAR_X = 136;
     private static final int CLEAR_Y = 95;
-    private static final int CLOSE_X = 4;
-    private static final int CLOSE_Y = 4;
-    private static final int CLOSE_SIZE = 9;
+    private static final int CLOSE_X = 3;
+    private static final int CLOSE_Y = 3;
+    private static final int CLOSE_SIZE = 12;
 
     // The tab that opens the window sits on the left edge of the screen; the tabs of the kinds sit on the left of the window.
     static final int TAB_WIDTH = 26;
@@ -69,12 +69,15 @@ final class SideWindow {
     private static final int SHINE = 0x4DFFFFFF;
     private static final int SHADE = 0x66000000;
     private static final int LCD_BACK = 0xFF0E1612;
-    private static final int TAB_ON = MachineScreen.TAB_ON;
-    private static final int TAB_OFF = MachineScreen.TAB_OFF;
+    /** The icons are dark on light, as in Mekanism, so the tabs and buttons that carry them are light. */
+    private static final int TAB_ON = 0xFF9CC4DC;
+    private static final int TAB_OFF = 0xFFA7A3AD;
+    private static final int BUTTON_BG = 0xFFB4B0BA;
+    private static final int BUTTON_ON = 0xFF8FD3A4;
 
     /** Mekanism's colours: closed grey, input red, output blue, both purple. */
     private static final int[] MODE_COLOR = {0xFFCFCFCF, 0xFFC9071F, 0xFF366BD0, 0xFFA460D9};
-    private static final int[] CHANNEL_COLOR = {0xFFC98B2B, 0xFF417191, 0xFF4A9A6A};
+    private static final int[] CHANNEL_COLOR = {0xFFE3B06A, 0xFF8DB5D6, 0xFF8FD3A4};
 
     private final MachineMenu menu;
     private SideChannel channel;
@@ -153,11 +156,10 @@ final class SideWindow {
         graphics.fill(x + width - 1, y, x + width, y + height, SHADE);
     }
 
-    private static void mask(GuiGraphics graphics, String name, int x, int y, int size, int color) {
+    /** A texture of {@code size} pixels square, drawn as it is (the icons are Mekanism's, in their own colours). */
+    private static void icon(GuiGraphics graphics, String name, int x, int y, int size) {
         RenderSystem.enableBlend();
-        graphics.setColor(((color >> 16) & 255) / 255.0F, ((color >> 8) & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
         graphics.blit(icon(name), x, y, 0, 0, size, size, size, size);
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     /** The tab that opens the window, on the left edge of the screen. Drawn with the background. */
@@ -165,7 +167,7 @@ final class SideWindow {
         boolean on = isOpen();
         graphics.fill(OPEN_TAB_X - 1, OPEN_TAB_Y - 1, 0, OPEN_TAB_Y + TAB_HEIGHT + 1, FRAME);
         bevel(graphics, OPEN_TAB_X, OPEN_TAB_Y, TAB_WIDTH, TAB_HEIGHT, on ? TAB_ON : TAB_OFF);
-        mask(graphics, "faces", OPEN_TAB_X + 6, OPEN_TAB_Y + 3, 12, on ? MachineScreen.LITE : MachineScreen.DIM);
+        icon(graphics, "faces", OPEN_TAB_X + 4, OPEN_TAB_Y, 18);
     }
 
     /** Draws the window over everything, with its tooltip. {@code top} is where it starts. */
@@ -189,7 +191,7 @@ final class SideWindow {
             boolean on = each == channel;
             graphics.fill(x - 1, y - 1, LEFT + 1, y + TAB_HEIGHT + 1, FRAME);
             bevel(graphics, x, y, TAB_WIDTH, TAB_HEIGHT, on ? CHANNEL_COLOR[each.ordinal()] : TAB_OFF);
-            mask(graphics, each.key(), x + 6, y + 3, 12, on ? MachineScreen.ON_FILL : MachineScreen.DIM);
+            icon(graphics, each.key(), x + 4, y, 18);
             if (inside(mx, my, x, y, TAB_WIDTH, TAB_HEIGHT)) {
                 tooltip = List.of(MachineScreen.t("gscore.menu.sides.channel." + each.key()),
                         MachineScreen.gray("gscore.menu.sides.channel.tip"));
@@ -202,8 +204,8 @@ final class SideWindow {
 
         // The close button on the left, the title between it and the ejection switch.
         boolean overClose = inside(mx, my, LEFT + CLOSE_X, top + CLOSE_Y, CLOSE_SIZE, CLOSE_SIZE);
-        bevel(graphics, LEFT + CLOSE_X, top + CLOSE_Y, CLOSE_SIZE, CLOSE_SIZE, overClose ? 0xFF6A3A3A : TAB_OFF);
-        mask(graphics, "close", LEFT + CLOSE_X + 1, top + CLOSE_Y + 1, 7, MachineScreen.LITE);
+        bevel(graphics, LEFT + CLOSE_X, top + CLOSE_Y, CLOSE_SIZE, CLOSE_SIZE, overClose ? 0xFFD08A8A : BUTTON_BG);
+        icon(graphics, "close", LEFT + CLOSE_X, top + CLOSE_Y, 12);
         Component title = MachineScreen.t("gscore.menu.sides.window", MachineScreen.t("gscore.menu.sides.channel." + channel.key()));
         graphics.drawString(font, MenuText.fit(font, title, 112), LEFT + 16 + (112 - Math.min(112, font.width(title))) / 2, top + 6,
                 MachineScreen.LITE, true);
@@ -221,8 +223,8 @@ final class SideWindow {
         // The buttons on the right: ejection (only when the machine can push) and clear.
         if (canEject) {
             boolean on = sides.autoEject(channel);
-            bevel(graphics, LEFT + EJECT_X, top + EJECT_Y, BUTTON, BUTTON, on ? 0xFF2E5A44 : TAB_OFF);
-            mask(graphics, "eject", LEFT + EJECT_X + 1, top + EJECT_Y + 1, 12, on ? MachineScreen.LCD : MachineScreen.DIM);
+            bevel(graphics, LEFT + EJECT_X, top + EJECT_Y, BUTTON, BUTTON, on ? BUTTON_ON : BUTTON_BG);
+            icon(graphics, "eject", LEFT + EJECT_X, top + EJECT_Y, 14);
             if (inside(mx, my, LEFT + EJECT_X, top + EJECT_Y, BUTTON, BUTTON)) {
                 tooltip = List.of(MachineScreen.t("gscore.menu.sides.eject.tip"),
                         MachineScreen.t(on ? "gscore.menu.sides.eject.state.on" : "gscore.menu.sides.eject.state.off")
@@ -230,8 +232,8 @@ final class SideWindow {
                         MachineScreen.gray("gscore.menu.sides.eject.tip2"), MachineScreen.gray("gscore.menu.sides.eject.tip3"));
             }
         }
-        bevel(graphics, LEFT + CLEAR_X, top + CLEAR_Y, BUTTON, BUTTON, TAB_OFF);
-        mask(graphics, "clear", LEFT + CLEAR_X + 1, top + CLEAR_Y + 1, 12, MachineScreen.LITE);
+        bevel(graphics, LEFT + CLEAR_X, top + CLEAR_Y, BUTTON, BUTTON, BUTTON_BG);
+        icon(graphics, "clear", LEFT + CLEAR_X, top + CLEAR_Y, 14);
         if (inside(mx, my, LEFT + CLEAR_X, top + CLEAR_Y, BUTTON, BUTTON)) {
             tooltip = List.of(MachineScreen.t("gscore.menu.sides.clear"), MachineScreen.gray("gscore.menu.sides.clear.tip"),
                     MachineScreen.gray("gscore.menu.sides.clear.tip2"));
