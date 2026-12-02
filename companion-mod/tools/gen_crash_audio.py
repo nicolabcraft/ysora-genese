@@ -191,6 +191,8 @@ def main():
         if cue["type"] == "voice":
             speaker = speakers[cue["speaker"]]
             for lang in langs:
+                # "byLang" remplace des champs pour une langue (ex. une autre voix en français)
+                speaker = {**speakers[cue["speaker"]], **speakers[cue["speaker"]].get("byLang", {}).get(lang, {})}
                 dst = SOUNDS / lang / f"{cue['id']}.ogg"
                 if wanted or not dst.exists():
                     tag = hashlib.sha1(f"{speaker['voice']}|{json.dumps(speaker['settings'], sort_keys=True)}|{cue[lang]}".encode()).hexdigest()[:10]
