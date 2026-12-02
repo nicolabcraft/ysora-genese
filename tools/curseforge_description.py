@@ -585,7 +585,7 @@ def verifier():
         print("BALISES : erreurs", p.errors[:5], "non fermées", p.stack)
     else:
         print("balises : toutes fermées")
-    bad = [c for c in txt if c in "—–"]
+    bad = [c for c in txt if ord(c) in (0x2014, 0x2013)]
     print("tirets cadratins ou demi-cadratins :", len(bad))
     ok &= not bad
     emo = [c for c in txt if 0x1F000 <= ord(c) <= 0x1FFFF or 0x2600 <= ord(c) <= 0x27BF or ord(c) == 0xFE0F]
