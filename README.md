@@ -55,5 +55,5 @@ Voir `docs/etat.md`.
 Inspiré du modpack *Galactic Science* (Minecraft 1.7.10) de SirWill et Caithleen. Ce projet est une refonte de fan, indépendante et non officielle.
 
 - Code (mod compagnon, scripts KubeJS, outils) : licence MIT, voir `LICENSE`.
-- Textures, modèles, quêtes, textes et documentation : tous droits réservés, voir `LICENSE-ASSETS.md`.
+- Textures, modèles, quêtes, textes et documentation : tous droits réservés, voir `LICENSE-ASSETS.md`. Exception : 19 textures d'objets dérivées d'Applied Energistics 2 (CC BY-NC-SA 3.0) et de Mekanism (MIT), créditées dans `docs/credits-textures.md`.
 - Les mods tiers ne sont pas inclus dans ce dépôt et restent sous la licence de leurs auteurs.

@@ -11,7 +11,9 @@ Commandes :
   python tools/textures/gen_galactic.py --sans-planche   écrit seulement les PNG
   python tools/textures/gen_galactic.py --planche CHEMIN écrit la planche ailleurs
 
-Les noms doivent correspondre à startup_scripts/registry/items.js et blocks.js :
+Les composants électroniques et noyaux sont dérivés des textures d'Applied Energistics 2 (CC BY-NC-SA 3.0) et de
+Mekanism (MIT) : applied_style.py lit la texture dans le jar du mod (cache de `python tools/packtool.py fetch`) et la
+recolore. Crédits et licences : docs/credits-textures.md. Les noms doivent correspondre à startup_scripts/registry/items.js et blocks.js :
 le script refuse de tourner si un objet n'a pas de texture, ou si une texture
 ne correspond à aucun objet. Dépendance : Pillow. Doc : docs/outils/textures.md.
 """
@@ -26,7 +28,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ae2_style as ae2  # noqa: E402
+import applied_style as ap  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[2]
 PACK = RACINE / "pack" / "overrides" / "kubejs"
@@ -379,32 +381,33 @@ SPRITES["hull_plating"] = sprite(
 
 
 # ---------------------------------------------------------------------------
-# Composants au style Applied Energistics 2 (dessinés par ae2_style.py)
+# Composants dérivés d'AE2 (CC BY-NC-SA 3.0) et de Mekanism (MIT)
+# La texture source est lue dans le jar du mod, puis recolorée (applied_style.py).
 # ---------------------------------------------------------------------------
 
 def procedural(kind: str, fabrique) -> dict:
     return {"kind": kind, "make": fabrique}
 
 
-SPRITES["valve_circuit"] = procedural("item", ae2.puce_valve)                      # puce cuivre, lampes ambre
-SPRITES["organic_circuit"] = procedural("item", ae2.puce_organique)                # puce verte vivante
-SPRITES["ionic_processor"] = procedural("item", ae2.puce_ionique)                  # puce bleu nuit, broches cyan
-SPRITES["precision_bearing"] = procedural("item", ae2.roulement)
-SPRITES["magnetic_coil"] = procedural("item", ae2.bobine)
-SPRITES["atmospheric_mechanism"] = procedural("item", lambda: ae2.noyau_atmosphere(True))
-SPRITES["incomplete_atmospheric_mechanism"] = procedural("item", lambda: ae2.noyau_atmosphere(False))
-SPRITES["synthesis_core"] = procedural("item", ae2.noyau_synthese)
-SPRITES["biosphere_seed"] = procedural("item", ae2.graine_biosphere)
-SPRITES["gate_key"] = procedural("item", ae2.cle_portail)
-SPRITES["helion_credit"] = procedural("item", ae2.credit_helion)
-SPRITES["hull_plate"] = procedural("item", ae2.plaque_coque)
-SPRITES["carbon_filter"] = procedural("item", ae2.filtre_carbone)
-SPRITES["pressure_cell"] = procedural("item", ae2.cellule_pression)
-SPRITES["servo_actuator"] = procedural("item", lambda: ae2.servomoteur(True))
-SPRITES["incomplete_servo_actuator"] = procedural("item", lambda: ae2.servomoteur(False))
-SPRITES["architect_fragment"] = procedural("item", ae2.fragment_architecte)
-SPRITES["decoded_fragment"] = procedural("item", ae2.fragment_decode)
-SPRITES["resonance_alloy"] = procedural("item", ae2.lingot_resonance)
+SPRITES["valve_circuit"] = procedural("item", ap.circuit_valve)                    # AE2 logic_processor, cuivre et lampes ambre
+SPRITES["organic_circuit"] = procedural("item", ap.circuit_organique)              # AE2 calculation_processor, vert vivant
+SPRITES["ionic_processor"] = procedural("item", ap.processeur_ionique)             # AE2 engineering_processor, bleu électrique
+SPRITES["precision_bearing"] = procedural("item", ap.roulement)                    # AE2 annihilation_core, acier
+SPRITES["magnetic_coil"] = procedural("item", ap.bobine)                           # AE2 spatial_cell_component_16, cuivre et pôles
+SPRITES["atmospheric_mechanism"] = procedural("item", lambda: ap.noyau_atmosphere(True))
+SPRITES["incomplete_atmospheric_mechanism"] = procedural("item", lambda: ap.noyau_atmosphere(False))
+SPRITES["synthesis_core"] = procedural("item", ap.noyau_synthese)                  # AE2 singularity, or
+SPRITES["biosphere_seed"] = procedural("item", ap.graine_biosphere)                # AE2 fluix_pearl, vert
+SPRITES["gate_key"] = procedural("item", ap.cle_portail)                           # AE2 advanced_card, violet
+SPRITES["helion_credit"] = procedural("item", ap.credit_helion)                    # AE2 basic_card, crème
+SPRITES["hull_plate"] = procedural("item", ap.plaque_coque)                        # AE2 engineering_processor_press
+SPRITES["carbon_filter"] = procedural("item", ap.filtre_carbone)                   # AE2 printed_silicon + fentes
+SPRITES["pressure_cell"] = procedural("item", ap.cellule_pression)                 # AE2 item_storage_cell_1k, ambre
+SPRITES["servo_actuator"] = procedural("item", lambda: ap.servomoteur(True))       # Mekanism module_motorized_servo_unit
+SPRITES["incomplete_servo_actuator"] = procedural("item", lambda: ap.servomoteur(False))
+SPRITES["architect_fragment"] = procedural("item", ap.fragment_architecte)         # AE2 fluix_crystal, pierre
+SPRITES["decoded_fragment"] = procedural("item", ap.fragment_decode)               # AE2 fluix_crystal, or et cyan
+SPRITES["resonance_alloy"] = procedural("item", ap.lingot_resonance)               # Mekanism ingot_refined_obsidian, indigo
 
 
 # ---------------------------------------------------------------------------
@@ -464,6 +467,12 @@ def verifier_registre() -> list[str]:
     return erreurs
 
 
+def verifier_credits() -> list[str]:
+    """Chaque texture dérivée d'un jar doit figurer dans docs/credits-textures.md (auteur, licence, source)."""
+    doc = (RACINE / "docs" / "credits-textures.md").read_text(encoding="utf-8")
+    return [f"{nom} (source {mod})" for mod, nom, _jar, _ref in ap.utilisees() if f"`{nom}`" not in doc]
+
+
 def planche(images: list[tuple[str, Image.Image]], chemin: Path) -> None:
     colonnes = 5
     cellule_l = 250
@@ -509,6 +518,13 @@ def main(argv: list[str] | None = None) -> int:
         img.save(cible, optimize=True)
         rendus.append((nom, img))
         print(f"ecrit {cible.relative_to(RACINE).as_posix()}")
+
+    manquants = verifier_credits()
+    if manquants:
+        print("docs/credits-textures.md ne cite pas ces textures dérivées :", file=sys.stderr)
+        for m in manquants:
+            print(f"  - {m}", file=sys.stderr)
+        return 1
 
     if not args.sans_planche:
         planche(rendus, args.planche)
