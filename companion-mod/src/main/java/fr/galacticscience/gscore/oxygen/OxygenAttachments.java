@@ -18,6 +18,16 @@ public final class OxygenAttachments {
     public static final Supplier<AttachmentType<Integer>> ORIGIN = ATTACHMENTS.register("origin", () ->
             AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 
+    /**
+     * Breath reserve of a creature outside the air (see {@link BreathSystem}). Absent while the creature has never lacked air.
+     * Synced to the player it belongs to, for the HUD; saved with the entity.
+     */
+    public static final Supplier<AttachmentType<BreathState>> BREATH = ATTACHMENTS.register("breath", () ->
+            AttachmentType.builder(() -> BreathState.full(OxygenConfig.BREATH_RESERVE_SECONDS.get()))
+                    .serialize(BreathState.CODEC)
+                    .sync((holder, to) -> holder == to, BreathState.STREAM_CODEC)
+                    .build());
+
     public static final int WILD = 1;
     public static final int BRED = 2;
 

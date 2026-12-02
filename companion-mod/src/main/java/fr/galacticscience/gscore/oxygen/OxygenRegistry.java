@@ -71,6 +71,7 @@ public final class OxygenRegistry {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         OxygenAttachments.ATTACHMENTS.register(modBus);
+        OxygenSounds.SOUNDS.register(modBus);
     }
 
     @SubscribeEvent

@@ -10,6 +10,14 @@ public final class OxygenConfig {
     public static final ModConfigSpec.IntValue AIR_STAGE_TERRAFORMED;
     public static final ModConfigSpec.BooleanValue WILDLIFE_ADAPTED;
 
+    public static final ModConfigSpec.BooleanValue BREATH_ENABLED;
+    public static final ModConfigSpec.IntValue BREATH_RESERVE_SECONDS;
+    public static final ModConfigSpec.IntValue BREATH_REFILL_SECONDS;
+    public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_START;
+    public static final ModConfigSpec.IntValue BREATH_DAMAGE_STEP_SECONDS;
+    public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_STEP;
+    public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_MAX;
+
     public static final ModConfigSpec.IntValue COLLECTOR_RADIUS;
     public static final ModConfigSpec.DoubleValue COLLECTOR_OXYGEN_PER_LEAF_PER_TICK;
     public static final ModConfigSpec.IntValue COLLECTOR_ENERGY_PER_TICK;
@@ -34,6 +42,32 @@ public final class OxygenConfig {
                 .comment("Animals that spawned on their own (and every other creature that is not a villager, a pet, a leashed",
                         "animal or a farm animal) breathe everywhere in the overworld. False: they follow the player rule.")
                 .define("wildlifeAdapted", true);
+        builder.pop();
+
+        builder.comment("Breath reserve. Replaces the immediate damage of Ad Astra (2 hit points every second, empty bubble bar):",
+                "outside the air a creature first spends a reserve of breath, then suffocates with growing damage.",
+                "The damage keeps the Ad Astra source (ad_astra:oxygen). Ad Astra checks the air once per second.").push("breath");
+        BREATH_ENABLED = builder
+                .comment("False gives back the behaviour of Ad Astra (2 hit points per second at once, no reserve).")
+                .define("enabled", true);
+        BREATH_RESERVE_SECONDS = builder
+                .comment("Seconds of breath a creature holds outside the air before it starts to suffocate. 0 means no reserve.")
+                .defineInRange("reserveSeconds", 20, 0, 600);
+        BREATH_REFILL_SECONDS = builder
+                .comment("Seconds needed to fill an empty reserve back up once the air is breathable again.")
+                .defineInRange("refillSeconds", 4, 1, 120);
+        BREATH_DAMAGE_START = builder
+                .comment("Hit points lost per second during the first seconds of suffocation (2 = one heart).")
+                .defineInRange("damageStart", 1.0, 0.5, 100.0);
+        BREATH_DAMAGE_STEP_SECONDS = builder
+                .comment("Every this many seconds of suffocation the damage per second grows by damageStep.")
+                .defineInRange("damageStepSeconds", 5, 1, 120);
+        BREATH_DAMAGE_STEP = builder
+                .comment("Hit points added to the damage per second at each step.")
+                .defineInRange("damageStep", 1.0, 0.0, 100.0);
+        BREATH_DAMAGE_MAX = builder
+                .comment("Highest damage per second. With the defaults a player with 20 hit points and a full reserve dies in about 32 seconds.")
+                .defineInRange("damageMax", 4.0, 0.5, 1000.0);
         builder.pop();
 
         builder.comment("Oxygen Collector: counts the leaves around it and makes oxygen from them.").push("collector");

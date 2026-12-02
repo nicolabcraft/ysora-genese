@@ -1,8 +1,10 @@
 package fr.galacticscience.gscore.wreck;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
@@ -17,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -25,20 +26,21 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
@@ -764,24 +766,38 @@ public final class WreckBuilder {
         }
     }
 
-    // ------------------------------------------------------------------ emergency module (hydroponic bay)
+    // ------------------------------------------------------------------ emergency module (glass dome)
 
-    /** Interior of the module: length along u, width along v, height. */
-    private static final int BAY_U = 15;
-    private static final int BAY_V = 9;
-    private static final int BAY_H = 8;
-    private static final int[] PILLAR_U = {-1, 2, 5, 9, 12, 15};
-    private static final int[] PILLAR_V = {-1, 4, 9};
-    /** The four ways to turn the module: {ux, uz, vx, vz}. */
-    private static final int[][] ORIENTATIONS = {{1, 0, 0, 1}, {0, 1, -1, 0}, {-1, 0, 0, -1}, {0, -1, 1, 0}};
+    /** Radius of the dome: a voxel hemisphere centred on the floor of the module. About 850 blocks of air under it. */
+    private static final double DOME_R = 7.5;
+    private static final int DOME_R_INT = 8;
+    /** The floor goes a little further than the dome, so the foot of the shell always stands on it. */
+    private static final double DOME_FLOOR_R = DOME_R + 1.6;
+    /** The airlock stands in front of the dome, along v: inner door at v = 8 (in the shell), outer door at v = 12. */
+    private static final int LOCK_INNER = 8;
+    private static final int LOCK_OUTER = 12;
+    /** Height of the airlock walls (the roof is one block above). */
+    private static final int LOCK_HEIGHT = 3;
+    /** Floor pad in front of the outer door (rows of v), then the path that follows the ground. */
+    private static final int PAD_LAST = LOCK_OUTER + 2;
+    private static final int PATH_LAST = LOCK_OUTER + 16;
     /** Leaves the first oak must show to the collector, a bit above the 40 that keep the bubble alive. */
     private static final int MIN_LEAVES = 50;
-    private static final int BED_TREE_A_U = 3;
-    private static final int BED_TREE_B_U = 11;
-    private static final int BED_TREE_V = 4;
+    private static final int OAK_HEIGHT = 4;
+    /** Where the two oaks stand (u, v), and the other places tried for the first one when it shows too few leaves. */
+    private static final int[][] OAK_A_SPOTS = {{-3, -3}, {-3, -2}, {-2, -2}};
+    private static final int[] OAK_B_SPOT = {3, -3};
+    /** Machines against the west wall: harvester, collector, distributor in a row (the collector feeds the distributor), then the locker. */
+    private static final int WALL_U = -6;
+    /** The four ways to turn the module: the airlock points along {vx, vz}. */
+    private static final int[][] FRONTS = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
 
-    /** Local frame of the module: {@code u} along its length, {@code v} across, both on the horizontal plane. */
+    /** Local frame of the module: {@code u} across, {@code v} towards the airlock, both on the horizontal plane, origin under the centre of the dome. */
     private record Frame(int ox, int oz, int ux, int uz, int vx, int vz) {
+        static Frame facing(int ox, int oz, int[] front) {
+            return new Frame(ox, oz, -front[1], front[0], front[0], front[1]);
+        }
+
         int x(int u, int v) {
             return ox + ux * u + vx * v;
         }
@@ -790,36 +806,48 @@ public final class WreckBuilder {
             return oz + uz * u + vz * v;
         }
 
-        /** Horizontal direction of increasing v. */
+        /** Horizontal direction of increasing u. */
+        Direction towardsU() {
+            return ux > 0 ? Direction.EAST : ux < 0 ? Direction.WEST : uz > 0 ? Direction.SOUTH : Direction.NORTH;
+        }
+
+        /** Horizontal direction of increasing v: where the airlock points. */
         Direction towardsV() {
             return vx > 0 ? Direction.EAST : vx < 0 ? Direction.WEST : vz > 0 ? Direction.SOUTH : Direction.NORTH;
         }
     }
 
     private record BayPlan(Frame frame, int floorY, BlockPos spawn, BlockPos distributor, BlockPos collector,
-            BlockPos harvester, BlockPos treeA, BlockPos treeB, BlockPos locker) {
+            BlockPos harvester, BlockPos treeA, BlockPos treeB, BlockPos locker, int leavesA, int airCells) {
+    }
+
+    /** A tree laid out in local cells: logs and leaves as {u, dy, v}. */
+    private record Oak(int u, int v, List<int[]> logs, List<int[]> leaves) {
     }
 
     /**
-     * The emergency module of the Meridian, a sealed greenhouse of hull plating and glass: two adult oaks on beds of
-     * earth, the Oxygen Collector next to the first one, an Oxygen Distributor fed by it, the Stellar Harvester that
-     * powers both, a locker with the space suit, and a sliding door. Players wake up inside. It stands on its own near
-     * the crater, on the flattest free ground, because the broken fuselage is full of holes.
-     * Trees are grown after the blocks are written (see {@link #finishBay}).
+     * The emergency module of the Meridian: a glass dome on a white and orange frame, next to the wreck, with a small airlock of
+     * two Ad Astra sliding doors in front. Inside: two small oaks on beds of grass (the first one makes the air, the second one
+     * is for wood), the Oxygen Collector against the first one's side of the room, the Oxygen Distributor it feeds, the Stellar
+     * Harvester that powers both, a locker with the space suit, a bed and lamps. Players wake up inside.
+     *
+     * <p>Everything is computed from the seed and the ground snapshot, so a world always gets the same module. On a slope the
+     * floor takes the median height of the ground; the low side gets a foundation and an embankment, and the way out of the
+     * airlock follows the ground (never a wall in front of the door).
      */
     @Nullable
     private BayPlan buildBay() {
         Frame frame = null;
         double bestScore = Double.MAX_VALUE;
-        for (int k = 0; k < ORIENTATIONS.length; k++) {
+        for (int[] front : FRONTS) {
             for (int step = 0; step < 16; step++) {
-                for (int distance : new int[] {15, 18, 21, 24}) {
+                for (int distance : new int[] {16, 19, 22, 25}) {
                     double angle = step * Math.PI / 8 + 0.3;
                     int centerX = cx + (int) Math.round(Math.cos(angle) * distance);
                     int centerZ = cz + (int) Math.round(Math.sin(angle) * distance);
-                    int[] o = ORIENTATIONS[k];
-                    Frame candidate = new Frame(centerX - o[0] * 7 - o[2] * 4, centerZ - o[1] * 7 - o[3] * 4, o[0], o[1], o[2], o[3]);
-                    double score = scoreBay(candidate, distance);
+                    Frame candidate = Frame.facing(centerX, centerZ, front);
+                    double towards = ((cx - centerX) * front[0] + (cz - centerZ) * front[1]) / Math.max(1.0, Math.hypot(cx - centerX, cz - centerZ));
+                    double score = scoreBay(candidate, distance) + 8 * (1 - towards);
                     if (score < bestScore) {
                         bestScore = score;
                         frame = candidate;
@@ -827,81 +855,436 @@ public final class WreckBuilder {
                 }
             }
         }
-        if (frame == null) {
+        if (frame == null || bestScore == Double.MAX_VALUE) {
             return null;
         }
         Frame f = frame;
         int floorY = bayFloor(f);
 
-        BlockState plating = hullPlating;
-        BlockState glass = Blocks.GLASS.defaultBlockState();
-        for (int u = -1; u <= BAY_U; u++) {
-            for (int v = -1; v <= BAY_V; v++) {
+        domeFoundation(f, floorY);
+        domeShell(f, floorY);
+        airlock(f, floorY);
+
+        // the bed of the trees, the machines, the locker
+        BlockState grass = Blocks.GRASS_BLOCK.defaultBlockState();
+        Oak oakA = chooseOak(f, floorY);
+        Oak oakB = oak(f, OAK_B_SPOT[0], OAK_B_SPOT[1], 2);
+        for (Oak oak : List.of(oakA, oakB)) {
+            for (int du = -1; du <= 1; du++) {
+                for (int dv = -1; dv <= 1; dv++) {
+                    BlockPos p = cell(f, floorY, oak.u + du, 0, oak.v + dv);
+                    plan.put(p.getX(), p.getY(), p.getZ(), grass);
+                }
+            }
+            growOak(f, floorY, oak);
+        }
+
+        BlockPos harvester = cell(f, floorY, WALL_U, 0, -2);
+        BlockPos collector = cell(f, floorY, WALL_U, 0, -1);
+        BlockPos distributor = cell(f, floorY, WALL_U, 0, 0);
+        BlockPos locker = cell(f, floorY, WALL_U, 0, 2);
+        BlockPos spawn = cell(f, floorY, 0, 0, 1);
+        plan.put(harvester.getX(), harvester.getY(), harvester.getZ(), OxygenRegistry.STELLAR_HARVESTER.get().defaultBlockState());
+        plan.put(collector.getX(), collector.getY(), collector.getZ(), OxygenRegistry.OXYGEN_COLLECTOR.get().defaultBlockState());
+        Block distributorBlock = adAstraBlock("oxygen_distributor");
+        if (distributorBlock != null) {
+            BlockState state = with(with(distributorBlock.defaultBlockState(), "face", "floor"), "facing", f.towardsU().getName());
+            plan.put(distributor.getX(), distributor.getY(), distributor.getZ(), state);
+        }
+        placeBarrel(locker, LOCKER);
+        furnishDome(f, floorY);
+
+        int leavesA = 0;
+        for (int[] leaf : oakA.leaves) {
+            if (Math.abs(leaf[0] - WALL_U) <= OxygenConfig.COLLECTOR_RADIUS.get() && Math.abs(leaf[1]) <= OxygenConfig.COLLECTOR_RADIUS.get()
+                    && Math.abs(leaf[2] + 1) <= OxygenConfig.COLLECTOR_RADIUS.get()) {
+                leavesA++;
+            }
+        }
+        int air = 0;
+        for (int u = -9; u <= 9; u++) {
+            for (int v = -9; v <= 9; v++) {
+                for (int dy = 0; dy <= 8; dy++) {
+                    air += domeInside(u, dy, v) ? 1 : 0;
+                }
+            }
+        }
+        air += 3 * 3 * 3;
+
+        approach(f, floorY);
+        embankment(f, floorY);
+        BlockPos treeA = cell(f, floorY, oakA.u, 1, oakA.v);
+        BlockPos treeB = cell(f, floorY, oakB.u, 1, oakB.v);
+        return new BayPlan(f, floorY, spawn, distributor, collector, harvester, treeA, treeB, locker, leavesA, air);
+    }
+
+    /** World position of a local cell: {@code dy} 0 is the first layer of air above the floor. */
+    private static BlockPos cell(Frame f, int floorY, int u, int dy, int v) {
+        return new BlockPos(f.x(u, v), floorY + 1 + dy, f.z(u, v));
+    }
+
+    // ------------------------------------------------------------------ dome shape
+
+    /** True for the cells of air of the hemisphere. */
+    private static boolean domeInside(int u, int dy, int v) {
+        return dy >= 0 && u * u + v * v + (dy + 0.5) * (dy + 0.5) < DOME_R * DOME_R;
+    }
+
+    /** The skin: the cells that touch the air of the dome on a side or from above, and are not air themselves. */
+    private static boolean domeSkin(int u, int dy, int v) {
+        return dy >= 0 && !domeInside(u, dy, v) && (domeInside(u - 1, dy, v) || domeInside(u + 1, dy, v) || domeInside(u, dy, v - 1)
+                || domeInside(u, dy, v + 1) || domeInside(u, dy - 1, v));
+    }
+
+    private static boolean inLockFootprint(int u, int v) {
+        return Math.abs(u) <= 2 && v >= LOCK_INNER && v <= LOCK_OUTER;
+    }
+
+    /** Floor of the module and its foundation: the disk of the dome, the airlock, the pad before it. */
+    private boolean onFloor(int u, int v) {
+        return u * u + v * v < DOME_FLOOR_R * DOME_FLOOR_R || Math.abs(u) <= 2 && v >= LOCK_INNER - 1 && v <= PAD_LAST;
+    }
+
+    private void domeFoundation(Frame f, int floorY) {
+        BlockState smooth = Blocks.SMOOTH_STONE.defaultBlockState();
+        for (int u = -11; u <= 11; u++) {
+            for (int v = -11; v <= PAD_LAST; v++) {
+                if (!onFloor(u, v)) {
+                    continue;
+                }
                 int x = f.x(u, v);
                 int z = f.z(u, v);
-                boolean wall = u == -1 || u == BAY_U || v == -1 || v == BAY_V;
                 int g = groundAt(x, z);
                 for (int y = g + 1; y < floorY; y++) {
-                    if (!plan.has(x, y, z)) {
-                        plan.put(x, y, z, fillBlock(x, y, z));
-                    }
+                    plan.put(x, y, z, fillBlock(x, y, z));
                 }
-                if (wall) {
-                    plan.put(x, floorY, z, plating);
-                    for (int h = 1; h <= BAY_H; h++) {
-                        plan.put(x, floorY + h, z, bayWall(u, v, h, plating, glass));
-                    }
-                } else {
-                    plan.put(x, floorY, z, bayBed(u, v) ? Blocks.DIRT.defaultBlockState() : bayFloorBlock(x, z));
-                    for (int h = 1; h <= BAY_H; h++) {
-                        plan.put(x, floorY + h, z, air);
-                    }
-                }
-                plan.put(x, floorY + BAY_H + 1, z, bayRoof(u, v, wall, plating, glass));
-                for (int y = floorY + BAY_H + 2; y <= g; y++) {
-                    plan.cut(x, y, z);
-                }
+                boolean pad = v > LOCK_OUTER;
+                plan.put(x, floorY, z, pad || hash(x, 0, z, 11) < 0.2 ? hullPlating : smooth);
                 occupied.add(BlockPos.asLong(x, 0, z));
                 setGround(x, z, floorY);
             }
         }
-
-        int y0 = floorY + 1;
-        BlockPos harvester = new BlockPos(f.x(2, 1), y0, f.z(2, 1));
-        BlockPos collector = new BlockPos(f.x(3, 1), y0, f.z(3, 1));
-        BlockPos distributor = new BlockPos(f.x(4, 1), y0, f.z(4, 1));
-        BlockPos locker = new BlockPos(f.x(8, 7), y0, f.z(8, 7));
-        BlockPos spawn = new BlockPos(f.x(7, 7), y0, f.z(7, 7));
-        plan.put(harvester.getX(), y0, harvester.getZ(), OxygenRegistry.STELLAR_HARVESTER.get().defaultBlockState());
-        plan.put(collector.getX(), y0, collector.getZ(), OxygenRegistry.OXYGEN_COLLECTOR.get().defaultBlockState());
-        Block distributorBlock = adAstraBlock("oxygen_distributor");
-        if (distributorBlock != null) {
-            BlockState state = with(with(distributorBlock.defaultBlockState(), "face", "floor"), "facing", "north");
-            plan.put(distributor.getX(), y0, distributor.getZ(), state);
+        // keep the surroundings of the module free of debris
+        for (int u = -DOME_R_INT - 3; u <= DOME_R_INT + 3; u++) {
+            for (int v = -DOME_R_INT - 3; v <= PATH_LAST; v++) {
+                if (u * u + v * v <= (DOME_R + 3) * (DOME_R + 3) || Math.abs(u) <= 3 && v > 0 && v <= PATH_LAST) {
+                    occupied.add(BlockPos.asLong(f.x(u, v), 0, f.z(u, v)));
+                }
+            }
         }
-        placeBarrel(locker, LOCKER);
-        bayDoor(f, floorY);
+    }
 
-        BlockPos treeA = new BlockPos(f.x(BED_TREE_A_U, BED_TREE_V), y0, f.z(BED_TREE_A_U, BED_TREE_V));
-        BlockPos treeB = new BlockPos(f.x(BED_TREE_B_U, BED_TREE_V), y0, f.z(BED_TREE_B_U, BED_TREE_V));
-        return new BayPlan(f, floorY, spawn, distributor, collector, harvester, treeA, treeB, locker);
+    /** White and orange frame, glass between the ribs, the apex a sea lantern; the inside is cleared. */
+    private void domeShell(Frame f, int floorY) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (int u = -DOME_R_INT - 1; u <= DOME_R_INT + 1; u++) {
+            for (int v = -DOME_R_INT - 1; v <= DOME_R_INT + 1; v++) {
+                for (int dy = 0; dy <= DOME_R_INT; dy++) {
+                    BlockPos p = cell(f, floorY, u, dy, v);
+                    if (domeInside(u, dy, v)) {
+                        plan.put(p.getX(), p.getY(), p.getZ(), air);
+                    } else if (domeSkin(u, dy, v)) {
+                        plan.put(p.getX(), p.getY(), p.getZ(), domeSkinBlock(u, dy, v));
+                    }
+                }
+            }
+        }
+    }
+
+    private BlockState domeSkinBlock(int u, int dy, int v) {
+        if (u == 0 && v == 0) {
+            return Blocks.SEA_LANTERN.defaultBlockState();
+        }
+        double hr = Math.hypot(u, v);
+        double phi = Math.toDegrees(Math.atan2(dy + 0.5, hr));
+        double theta = Math.toDegrees(Math.atan2(v, u));
+        int band = phi < 36 ? 0 : phi < 63 ? 1 : 2;
+        double step = 45.0;
+        double offset = band == 1 ? 22.5 : 0.0;
+        double shifted = theta - offset + step / 2;
+        double delta = Math.abs(shifted - Math.floor(shifted / step) * step - step / 2);
+        boolean rib = Math.toRadians(delta) * Math.max(hr, 1.0) <= 0.5;
+        if (dy == 0) {
+            return Blocks.ORANGE_CONCRETE.defaultBlockState();
+        }
+        if (dy == 1 || phi >= 84 || rib) {
+            return Blocks.WHITE_CONCRETE.defaultBlockState();
+        }
+        return Blocks.GLASS.defaultBlockState();
+    }
+
+    // ------------------------------------------------------------------ airlock
+
+    /**
+     * Two Ad Astra sliding doors 3 blocks apart in a short white tunnel with an orange roof: the inner one in the shell of the
+     * dome (v = 8), the outer one at v = 12. Both seal when closed. Plating posts frame each door.
+     */
+    private void airlock(Frame f, int floorY) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockState white = Blocks.WHITE_CONCRETE.defaultBlockState();
+        BlockState orange = Blocks.ORANGE_CONCRETE.defaultBlockState();
+        for (int u = -2; u <= 2; u++) {
+            for (int v = LOCK_INNER; v <= LOCK_OUTER; v++) {
+                boolean post = Math.abs(u) == 2 && (v == LOCK_INNER || v == LOCK_OUTER);
+                boolean wall = Math.abs(u) == 2;
+                for (int dy = 0; dy <= LOCK_HEIGHT; dy++) {
+                    BlockPos p = cell(f, floorY, u, dy, v);
+                    BlockState state;
+                    if (dy == LOCK_HEIGHT) {
+                        state = orange;
+                    } else if (post) {
+                        state = hullPlating;
+                    } else if (wall) {
+                        state = dy == 0 ? orange : white;
+                    } else {
+                        state = air;
+                    }
+                    plan.put(p.getX(), p.getY(), p.getZ(), state);
+                }
+            }
+        }
+        // the dome skin that stands in the way of the tunnel at v = 7 only touches it at the door: nothing else to do
+        slidingDoor(f, floorY, LOCK_INNER);
+        slidingDoor(f, floorY, LOCK_OUTER);
+        BlockPos lamp = cell(f, floorY, 1, 0, (LOCK_INNER + LOCK_OUTER) / 2);
+        Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
+        if (lampBlock != null) {
+            plan.put(lamp.getX(), lamp.getY(), lamp.getZ(), with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north"));
+        }
+    }
+
+    /**
+     * A 3 x 3 sliding door of Ad Astra across the tunnel at row {@code v}: the controller is the bottom middle block, the parts go
+     * to its left and right and above (the offsets of {@code SlidingDoorPartProperty}). A plain door would leak: this one seals when closed.
+     */
+    private void slidingDoor(Frame f, int floorY, int v) {
+        Block door = adAstraBlock("iron_sliding_door");
+        if (door == null) {
+            return;
+        }
+        Direction facing = f.towardsV();
+        Direction side = facing.getClockWise().getOpposite();
+        BlockPos controller = cell(f, floorY, 0, 0, v);
+        String[][] parts = {{"top_left", "top", "top_right"}, {"left", "center", "right"}, {"bottom_left", "bottom", "bottom_right"}};
+        for (int row = 0; row < 3; row++) {
+            for (int column = 0; column < 3; column++) {
+                BlockPos pos = controller.relative(side, column - 1).above(2 - row);
+                BlockState state = with(with(door.defaultBlockState(), "facing", facing.getName()), "part", parts[row][column]);
+                plan.put(pos.getX(), pos.getY(), pos.getZ(), state);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ oaks
+
+    /** The first oak: the first spot that shows the collector enough leaves, else the one that shows the most. */
+    private Oak chooseOak(Frame f, int floorY) {
+        Oak best = null;
+        int bestSeen = -1;
+        for (int[] spot : OAK_A_SPOTS) {
+            Oak candidate = oak(f, spot[0], spot[1], 1);
+            int seen = 0;
+            for (int[] leaf : candidate.leaves) {
+                if (Math.abs(leaf[0] - WALL_U) <= OxygenConfig.COLLECTOR_RADIUS.get() && Math.abs(leaf[1]) <= OxygenConfig.COLLECTOR_RADIUS.get()
+                        && Math.abs(leaf[2] + 1) <= OxygenConfig.COLLECTOR_RADIUS.get()) {
+                    seen++;
+                }
+            }
+            if (seen > bestSeen) {
+                bestSeen = seen;
+                best = candidate;
+            }
+            if (seen >= MIN_LEAVES) {
+                return candidate;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * A small oak on a bed of grass (the bed is at floor level + 1): four logs, then the leaves of the vanilla oak, in the same
+     * rows as the game's blob foliage (radius 1 at the top, 1, then 2 and 2), the corners dropped by the hash. Only cells of air of
+     * the dome get leaves.
+     */
+    private Oak oak(Frame f, int u, int v, int salt) {
+        List<int[]> logs = new ArrayList<>();
+        List<int[]> leaves = new ArrayList<>();
+        for (int dy = 1; dy <= OAK_HEIGHT; dy++) {
+            logs.add(new int[] {u, dy, v});
+        }
+        int top = OAK_HEIGHT + 1;
+        int[][] rows = {{top, 1}, {top - 1, 1}, {top - 2, 2}, {top - 3, 2}};
+        for (int[] row : rows) {
+            int dy = row[0];
+            int radius = row[1];
+            for (int du = -radius; du <= radius; du++) {
+                for (int dv = -radius; dv <= radius; dv++) {
+                    boolean corner = Math.abs(du) == radius && Math.abs(dv) == radius;
+                    if (corner && (dy == top || hash(f.x(u + du, v + dv), dy, f.z(u + du, v + dv), 40 + salt) < 0.5)) {
+                        continue;
+                    }
+                    if (du == 0 && dv == 0 && dy <= OAK_HEIGHT) {
+                        continue;
+                    }
+                    if (domeInside(u + du, dy, v + dv)) {
+                        leaves.add(new int[] {u + du, dy, v + dv});
+                    }
+                }
+            }
+        }
+        return new Oak(u, v, logs, leaves);
+    }
+
+    /** Writes the logs and the leaves, each leaf with its real distance to a log so the tree does not rot away at once. */
+    private void growOak(Frame f, int floorY, Oak oak) {
+        Map<Long, Integer> distance = new HashMap<>();
+        Map<Long, BlockPos> where = new HashMap<>();
+        for (int[] leaf : oak.leaves) {
+            BlockPos p = cell(f, floorY, leaf[0], leaf[1], leaf[2]);
+            where.put(p.asLong(), p);
+            distance.put(p.asLong(), 7);
+        }
+        Set<Long> logCells = new HashSet<>();
+        for (int[] log : oak.logs) {
+            logCells.add(cell(f, floorY, log[0], log[1], log[2]).asLong());
+        }
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            for (Map.Entry<Long, BlockPos> entry : where.entrySet()) {
+                int best = distance.get(entry.getKey());
+                for (Direction direction : Direction.values()) {
+                    long neighbour = entry.getValue().relative(direction).asLong();
+                    int candidate = logCells.contains(neighbour) ? 1 : distance.containsKey(neighbour) ? distance.get(neighbour) + 1 : 8;
+                    best = Math.min(best, candidate);
+                }
+                if (best < distance.get(entry.getKey())) {
+                    distance.put(entry.getKey(), best);
+                    changed = true;
+                }
+            }
+        }
+        BlockState log = Blocks.OAK_LOG.defaultBlockState();
+        for (long key : logCells) {
+            BlockPos p = BlockPos.of(key);
+            plan.put(p.getX(), p.getY(), p.getZ(), log);
+        }
+        for (Map.Entry<Long, BlockPos> entry : where.entrySet()) {
+            BlockPos p = entry.getValue();
+            plan.put(p.getX(), p.getY(), p.getZ(), Blocks.OAK_LEAVES.defaultBlockState()
+                    .setValue(LeavesBlock.DISTANCE, Math.min(7, distance.get(entry.getKey())))
+                    .setValue(LeavesBlock.PERSISTENT, false));
+        }
+    }
+
+    // ------------------------------------------------------------------ furniture
+
+    /** The bed, the lamps and the lanterns under the ribs. */
+    private void furnishDome(Frame f, int floorY) {
+        Direction towardsU = f.towardsU();
+        BlockPos head = cell(f, floorY, 6, 0, 1);
+        BlockPos foot = head.relative(towardsU.getOpposite());
+        plan.put(head.getX(), head.getY(), head.getZ(), Blocks.ORANGE_BED.defaultBlockState()
+                .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.HEAD));
+        plan.put(foot.getX(), foot.getY(), foot.getZ(), Blocks.ORANGE_BED.defaultBlockState()
+                .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.FOOT));
+        Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
+        if (lampBlock != null) {
+            BlockState lamp = with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north");
+            for (int[] spot : new int[][] {{WALL_U, 3}, {6, -1}, {6, 3}}) {
+                BlockPos p = cell(f, floorY, spot[0], 0, spot[1]);
+                plan.put(p.getX(), p.getY(), p.getZ(), lamp);
+            }
+        }
+        BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
+        for (int[] spot : new int[][] {{0, -4}, {5, -3}, {-5, 4}, {2, 4}}) {
+            for (int dy = 6; dy >= 2; dy--) {
+                if (domeInside(spot[0], dy, spot[1]) && !domeInside(spot[0], dy + 1, spot[1])
+                        && domeSkinBlock(spot[0], dy + 1, spot[1]).is(Blocks.WHITE_CONCRETE)) {
+                    BlockPos p = cell(f, floorY, spot[0], dy, spot[1]);
+                    if (plan.get(p.getX(), p.getY(), p.getZ()).isAir()) {
+                        plan.put(p.getX(), p.getY(), p.getZ(), lantern);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the way out and the slope
+
+    /**
+     * The way from the outer door: a pad of plating (flat, at floor level), then a 3 wide path that follows the ground, at most one
+     * block up or down per row, with the ground above it cleared. It ends where the ground meets it.
+     */
+    private void approach(Frame f, int floorY) {
+        BlockState top = regolithStone;
+        int y = floorY;
+        int met = 0;
+        for (int v = PAD_LAST + 1; v <= PATH_LAST && met < 2; v++) {
+            int g = groundAt(f.x(0, v), f.z(0, v));
+            y = Mth.clamp(g, y - 1, y + 1);
+            met = g == y ? met + 1 : 0;
+            for (int u = -1; u <= 1; u++) {
+                int x = f.x(u, v);
+                int z = f.z(u, v);
+                int column = groundAt(x, z);
+                for (int yy = column + 1; yy < y; yy++) {
+                    plan.put(x, yy, z, fillBlock(x, yy, z));
+                }
+                if (column != y) {
+                    plan.put(x, y, z, top);
+                }
+                for (int yy = y + 1; yy <= column; yy++) {
+                    plan.cut(x, yy, z);
+                }
+                setGround(x, z, y);
+            }
+        }
+    }
+
+    /** Where the ground is lower than the floor, a bank one block lower for each block away from the floor, up to four blocks. */
+    private void embankment(Frame f, int floorY) {
+        for (int u = -DOME_R_INT - 6; u <= DOME_R_INT + 6; u++) {
+            for (int v = -DOME_R_INT - 6; v <= DOME_R_INT + 6; v++) {
+                double d = Math.hypot(u, v);
+                if (onFloor(u, v) || d > DOME_FLOOR_R + 4 || inLockFootprint(u, v)) {
+                    continue;
+                }
+                int x = f.x(u, v);
+                int z = f.z(u, v);
+                int g = groundAt(x, z);
+                int top = floorY - (int) Math.ceil(d - DOME_FLOOR_R);
+                if (top > g) {
+                    for (int y = g + 1; y < top; y++) {
+                        plan.put(x, y, z, fillBlock(x, y, z));
+                    }
+                    plan.put(x, top, z, fillBlock(x, top, z));
+                    setGround(x, z, top);
+                }
+            }
+        }
     }
 
     /** The flatter and the freer the ground under the module and around it, the lower the score. */
     private double scoreBay(Frame f, int distance) {
         List<Integer> heights = new ArrayList<>();
         double penalty = 0;
-        for (int u = -3; u <= BAY_U + 3; u++) {
-            for (int v = -3; v <= BAY_V + 3; v++) {
+        for (int u = -DOME_R_INT - 4; u <= DOME_R_INT + 4; u++) {
+            for (int v = -DOME_R_INT - 4; v <= PATH_LAST - 6; v++) {
                 int x = f.x(u, v);
                 int z = f.z(u, v);
                 if (Math.abs(x - cx) > HALF - 3 || Math.abs(z - cz) > HALF - 3) {
                     return Double.MAX_VALUE;
                 }
-                if (u >= -1 && u <= BAY_U && v >= -1 && v <= BAY_V) {
+                if (onFloor(u, v)) {
                     heights.add(groundAt(x, z));
                     if (!free(x, z)) {
                         penalty += 40;
+                    }
+                } else if (u * u + v * v <= (DOME_R + 3) * (DOME_R + 3) || Math.abs(u) <= 3 && v > 0) {
+                    if (!free(x, z)) {
+                        penalty += 4;
                     }
                 }
             }
@@ -918,68 +1301,15 @@ public final class WreckBuilder {
 
     private int bayFloor(Frame f) {
         List<Integer> heights = new ArrayList<>();
-        for (int u = -1; u <= BAY_U; u++) {
-            for (int v = -1; v <= BAY_V; v++) {
-                heights.add(groundAt(f.x(u, v), f.z(u, v)));
+        for (int u = -11; u <= 11; u++) {
+            for (int v = -11; v <= PAD_LAST; v++) {
+                if (onFloor(u, v)) {
+                    heights.add(groundAt(f.x(u, v), f.z(u, v)));
+                }
             }
         }
         heights.sort(Integer::compare);
         return heights.get(heights.size() / 2);
-    }
-
-    private static boolean contains(int[] values, int value) {
-        for (int candidate : values) {
-            if (candidate == value) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** The beds of earth under the two oaks. */
-    private static boolean bayBed(int u, int v) {
-        return v >= 2 && v <= 6 && (u >= 1 && u <= 5 || u >= 9 && u <= 13);
-    }
-
-    private BlockState bayFloorBlock(int x, int z) {
-        return hash(x, 0, z, 11) < 0.25 ? hullPlating : Blocks.SMOOTH_STONE.defaultBlockState();
-    }
-
-    /** Skirt of plating, glass above, plating pillars and a plating ring under the roof. */
-    private BlockState bayWall(int u, int v, int h, BlockState plating, BlockState glass) {
-        boolean acrossV = v == -1 || v == BAY_V;
-        boolean pillar = acrossV ? contains(PILLAR_U, u) : contains(PILLAR_V, v);
-        return pillar || h <= 2 || h == BAY_H ? plating : glass;
-    }
-
-    private BlockState bayRoof(int u, int v, boolean wall, BlockState plating, BlockState glass) {
-        if (wall) {
-            return plating;
-        }
-        boolean beamU = contains(PILLAR_U, u);
-        if (beamU && v == BED_TREE_V) {
-            return Blocks.SEA_LANTERN.defaultBlockState();
-        }
-        return beamU || contains(PILLAR_V, v) ? plating : glass;
-    }
-
-    /** The exit: a 3 x 3 sliding door of Ad Astra (it seals when closed, unlike a plain door). Glass when Ad Astra is absent. */
-    private void bayDoor(Frame f, int floorY) {
-        Block door = adAstraBlock("iron_sliding_door");
-        if (door == null) {
-            return;
-        }
-        Direction facing = f.towardsV();
-        Direction side = facing.getClockWise().getOpposite();
-        BlockPos controller = new BlockPos(f.x(7, BAY_V), floorY + 1, f.z(7, BAY_V));
-        String[][] parts = {{"top_left", "top", "top_right"}, {"left", "center", "right"}, {"bottom_left", "bottom", "bottom_right"}};
-        for (int row = 0; row < 3; row++) {
-            for (int column = 0; column < 3; column++) {
-                BlockPos pos = controller.relative(side, column - 1).above(2 - row);
-                BlockState state = with(with(door.defaultBlockState(), "facing", facing.getName()), "part", parts[row][column]);
-                plan.put(pos.getX(), pos.getY(), pos.getZ(), state);
-            }
-        }
     }
 
     @Nullable
@@ -996,11 +1326,8 @@ public final class WreckBuilder {
         return property.getValue(value).map(parsed -> state.setValue(property, parsed)).orElse(state);
     }
 
-    /** After the blocks are written: grows the oaks, loads the harvester and primes the machines so the bubble holds at once. */
+    /** After the blocks are written: loads the harvester and primes the machines so the bubble holds at once. */
     private Bay finishBay(BayPlan p) {
-        int leaves = plantOak(p.treeA, p.collector);
-        plantOak(p.treeB, null);
-
         if (level.getBlockEntity(p.harvester) instanceof StellarHarvesterBlockEntity harvester) {
             harvester.insert(new ItemStack(OxygenRegistry.STELLAR_SHARD.get()));
         }
@@ -1016,53 +1343,7 @@ public final class WreckBuilder {
         if (battery != null) {
             battery.receiveEnergy(300, false);
         }
-        return new Bay(p.floorY, p.distributor, p.collector, p.harvester, p.treeA, p.treeB, p.locker, leaves,
-                BAY_U * BAY_V * BAY_H);
-    }
-
-    /**
-     * Grows a vanilla oak at the foot of the trunk. For the oxygen tree the leaves the collector sees are counted, and the
-     * tree is grown again (another shape) until there are enough. Returns the leaves counted.
-     */
-    private int plantOak(BlockPos base, @Nullable BlockPos collector) {
-        ConfiguredFeature<?, ?> oak = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(TreeFeatures.OAK);
-        if (oak == null) {
-            return -1;
-        }
-        ChunkGenerator generator = level.getChunkSource().getGenerator();
-        BlockPos counted = collector != null ? collector : base.above(3);
-        int radius = collector != null ? OxygenConfig.COLLECTOR_RADIUS.get() : 5;
-        int leaves = 0;
-        for (int attempt = 0; attempt < 16; attempt++) {
-            RandomSource treeRandom = RandomSource.create(seed ^ (base.asLong() * 0x9E3779B97F4A7C15L) ^ attempt);
-            oak.place(level, generator, treeRandom, base);
-            leaves = countLeaves(counted, radius);
-            if (collector == null || leaves >= MIN_LEAVES) {
-                break;
-            }
-            clearTree(base);
-        }
-        return leaves;
-    }
-
-    private int countLeaves(BlockPos center, int radius) {
-        int count = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
-            if (level.getBlockState(pos).is(BlockTags.LEAVES)) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    /** Removes logs and leaves around a trunk (nothing else: the machines stay). */
-    private void clearTree(BlockPos base) {
-        for (BlockPos pos : BlockPos.betweenClosed(base.offset(-4, 0, -4), base.offset(4, BAY_H, 4))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS)) {
-                level.setBlock(pos, air, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-            }
-        }
+        return new Bay(p.floorY, p.distributor, p.collector, p.harvester, p.treeA, p.treeB, p.locker, p.leavesA, p.airCells);
     }
 
     // ------------------------------------------------------------------ spawn and loot

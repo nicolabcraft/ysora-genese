@@ -21,8 +21,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * Test commands: {@code /gscore oxygen at <pos>}, {@code /gscore oxygen entity <targets>} and
- * {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same questions the game asks.
+ * Test commands: {@code /gscore oxygen at <pos>}, {@code /gscore oxygen entity <targets>}, {@code /gscore oxygen breath <targets>}
+ * and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same questions the game asks.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class OxygenCommands {
@@ -35,6 +35,8 @@ public final class OxygenCommands {
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(OxygenCommands::at)))
                         .then(Commands.literal("entity")
                                 .then(Commands.argument("targets", EntityArgument.entities()).executes(OxygenCommands::entities)))
+                        .then(Commands.literal("breath")
+                                .then(Commands.argument("targets", EntityArgument.entities()).executes(OxygenCommands::breath)))
                         .then(Commands.literal("recipe")
                                 .then(Commands.argument("id", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                                         .executes(OxygenCommands::recipe)))));
@@ -63,6 +65,27 @@ public final class OxygenCommands {
                     + ", origin=" + entity.getData(OxygenAttachments.ORIGIN.get())), false);
         }
         return breathing;
+    }
+
+    /** Reserve of breath of each target: seconds left, size of the reserve, seconds of suffocation, and the damage of the next second. */
+    private static int breath(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        Collection<? extends Entity> targets = EntityArgument.getEntities(context, "targets");
+        int suffocating = 0;
+        for (Entity entity : targets) {
+            BreathState state = entity.hasData(OxygenAttachments.BREATH.get()) ? entity.getData(OxygenAttachments.BREATH.get()) : null;
+            String text;
+            if (state == null) {
+                text = "full (never lacked air), reserve " + OxygenConfig.BREATH_RESERVE_SECONDS.get() + " s";
+            } else {
+                suffocating += state.suffocating() ? 1 : 0;
+                text = "reserve=" + state.reserve() + "/" + state.max() + " s, choke=" + state.choke() + " s, distress=" + state.distress()
+                        + ", nextDamage=" + (state.reserve() > 0 ? 0.0F : BreathSystem.damageFor(state.choke() + 1));
+            }
+            String line = entity.getName().getString() + " (" + entity.getType().builtInRegistryHolder().key().location()
+                    + "): breath " + text + ", health=" + (entity instanceof net.minecraft.world.entity.LivingEntity living ? living.getHealth() : -1.0F);
+            context.getSource().sendSuccess(() -> Component.literal(line), false);
+        }
+        return suffocating;
     }
 
     private static int recipe(CommandContext<CommandSourceStack> context) {
