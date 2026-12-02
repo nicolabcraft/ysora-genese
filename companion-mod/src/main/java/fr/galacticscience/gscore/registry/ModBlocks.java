@@ -17,11 +17,16 @@ import fr.galacticscience.gscore.silence.RiftPortalBlock;
 import fr.galacticscience.gscore.silence.SilenceAltarBlock;
 import fr.galacticscience.gscore.silence.StellarLanternBlock;
 import fr.galacticscience.gscore.terraform.TerraformingPylonBlock;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -29,6 +34,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GsCore.MOD_ID);
+
+    /** The trophy is a statuette on a plinth, narrower than a cube. */
+    private static final VoxelShape TROPHY_SHAPE = Block.box(2, 0, 2, 14, 15, 14);
 
     public static final DeferredBlock<ColoredFallingBlock> REGOLITH = BLOCKS.registerBlock("regolith",
             props -> new ColoredFallingBlock(new ColorRGBA(0x8A8A8C), props),
@@ -55,6 +63,7 @@ public final class ModBlocks {
             GenesisCoreBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(5.0F, 1200.0F)
                     .lightLevel(state -> 7)
@@ -64,6 +73,7 @@ public final class ModBlocks {
             TerraformingPylonBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GREEN)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(4.0F, 20.0F)
                     .lightLevel(state -> 5)
@@ -82,6 +92,7 @@ public final class ModBlocks {
             GateControllerBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(25.0F, 1200.0F)
                     .lightLevel(state -> state.getValue(GateControllerBlock.ACTIVE) ? 14 : 3)
@@ -121,6 +132,7 @@ public final class ModBlocks {
             CraterBeaconBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(4.0F, 1200.0F)
                     .lightLevel(state -> state.getValue(CraterBeaconBlock.CHARGING) ? 15 : 8)
@@ -131,6 +143,7 @@ public final class ModBlocks {
             StellarEngineCoreBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(10.0F, 1200.0F)
                     .lightLevel(state -> 12)
@@ -189,6 +202,7 @@ public final class ModBlocks {
             SilenceAltarBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .strength(-1.0F, 3600000.0F)
                     .lightLevel(state -> 5)
                     .noLootTable()
@@ -199,14 +213,22 @@ public final class ModBlocks {
             StellarLanternBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .strength(-1.0F, 3600000.0F)
                     .lightLevel(state -> state.getValue(StellarLanternBlock.LIT) ? 15 : 1)
                     .noLootTable()
                     .sound(SoundType.LANTERN));
 
     /** The trophy of the victories after the end of the story: a decorative block. */
-    public static final DeferredBlock<Block> SILENCE_TROPHY = BLOCKS.registerSimpleBlock("silence_trophy",
+    public static final DeferredBlock<Block> SILENCE_TROPHY = BLOCKS.registerBlock("silence_trophy",
+            props -> new Block(props) {
+                @Override
+                protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+                    return TROPHY_SHAPE;
+                }
+            },
             BlockBehaviour.Properties.of()
+                    .noOcclusion()
                     .mapColor(MapColor.GOLD)
                     .strength(2.0F, 6.0F)
                     .lightLevel(state -> 9)
@@ -237,6 +259,7 @@ public final class ModBlocks {
             ArchiveTerminalBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .strength(-1.0F, 3600000.0F)
                     .lightLevel(state -> 7)
                     .noLootTable()
@@ -247,6 +270,7 @@ public final class ModBlocks {
             DecoderBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(3.5F, 12.0F)
                     .lightLevel(state -> state.getValue(DecoderBlock.LIT) ? 9 : 2)

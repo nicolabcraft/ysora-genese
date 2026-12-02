@@ -17,10 +17,17 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.block.Block;
 
 /** A terraforming pylon: it brings the world back to life around it once the planet has an atmosphere. */
 public class TerraformingPylonBlock extends BaseEntityBlock {
     public static final MapCodec<TerraformingPylonBlock> CODEC = simpleCodec(TerraformingPylonBlock::new);
+
+    /** The model is a slim column on a base, not a full cube. */
+    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 16, 13);
 
     public TerraformingPylonBlock(Properties properties) {
         super(properties);
@@ -34,6 +41,11 @@ public class TerraformingPylonBlock extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
     }
 
     @Override

@@ -33,6 +33,7 @@ public final class OxygenRegistry {
             OxygenCollectorBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GREEN)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 8.0F)
                     .sound(SoundType.METAL));
@@ -41,6 +42,7 @@ public final class OxygenRegistry {
             StellarHarvesterBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .strength(3.5F, 10.0F)
                     .lightLevel(state -> state.getValue(StellarHarvesterBlock.LIT) ? 10 : 0)

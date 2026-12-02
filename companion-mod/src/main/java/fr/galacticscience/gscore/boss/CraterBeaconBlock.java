@@ -23,6 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The Crater Beacon. A right click, from stage 3, in the overworld, under the open sky and with a free
@@ -32,6 +35,9 @@ import net.minecraft.world.phys.BlockHitResult;
 public class CraterBeaconBlock extends BaseEntityBlock {
     public static final MapCodec<CraterBeaconBlock> CODEC = simpleCodec(CraterBeaconBlock::new);
     public static final BooleanProperty CHARGING = BooleanProperty.create("charging");
+
+    /** The model is a base with a claw and a crystal, narrower than a cube. */
+    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 15, 14);
 
     public CraterBeaconBlock(Properties properties) {
         super(properties);
@@ -51,6 +57,11 @@ public class CraterBeaconBlock extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
     }
 
     @Override
