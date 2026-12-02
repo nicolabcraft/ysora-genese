@@ -28,8 +28,9 @@ public final class ClientConfig {
                 .comment("VESTA speaks her lines. False: subtitles only (if on). The volume follows the Voice slider of the sound options.")
                 .define("voice", true);
         VESTA_SUBTITLES = builder
-                .comment("Show what VESTA says in a box at the bottom of the screen, even when the game subtitles are off.")
-                .define("subtitles", true);
+                .comment("Show what VESTA and the crash voices say, as a small line just above the health and food bars.",
+                        "Also in Options, Music and Sounds, Voice subtitles.")
+                .define("subtitles", false);
         VESTA_LANGUAGE = builder
                 .comment("Language of her voice: auto (French when the game is in French, English otherwise), fr or en.")
                 .define("language", "auto", value -> value instanceof String text && (text.equals("auto") || text.equals("fr") || text.equals("en")));

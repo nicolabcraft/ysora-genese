@@ -16,8 +16,9 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import java.util.List;
 
 /**
- * Client only: a "Voice language" button at the bottom of the vanilla Music and Sounds screen. It cycles the
- * {@code vesta.language} value of {@code gscore-client.toml} (auto, fr, en), used by VESTA and the crash intro.
+ * Client only: "Voice language" and "Voice subtitles" buttons at the bottom of the vanilla Music and Sounds screen. The first cycles the
+ * {@code vesta.language} value of {@code gscore-client.toml} (auto, fr, en), used by VESTA and the crash intro; the second switches
+ * {@code vesta.subtitles}.
  * The button is added to the screen's option list after its init, so the vanilla rows keep their place.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID, value = Dist.CLIENT)
@@ -34,10 +35,21 @@ public final class SoundOptionsClient {
         }
         for (GuiEventListener widget : event.getListenersList()) {
             if (widget instanceof OptionsList list) {
-                list.addBig(voiceLanguage());
+                list.addSmall(voiceLanguage(), voiceSubtitles());
                 return;
             }
         }
+    }
+
+    private static OptionInstance<Boolean> voiceSubtitles() {
+        return OptionInstance.createBoolean(
+                "gscore.options.voice_subtitles",
+                OptionInstance.cachedConstantTooltip(Component.translatable("gscore.options.voice_subtitles.tooltip")),
+                ClientConfig.VESTA_SUBTITLES.get(),
+                value -> {
+                    ClientConfig.VESTA_SUBTITLES.set(value);
+                    ClientConfig.VESTA_SUBTITLES.save();
+                });
     }
 
     private static OptionInstance<String> voiceLanguage() {

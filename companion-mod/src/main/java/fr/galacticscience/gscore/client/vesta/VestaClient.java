@@ -135,12 +135,9 @@ public final class VestaClient {
 
     // ------------------------------------------------------------------ subtitle box
 
-    private static final int INK = 0xFF1B1B1B;
-    private static final int PAPER = 0xFFF4F4F2;
-    private static final int TEXT = 0xFF1D2126;
-    private static final int ORANGE = 0xFFD8561A;
+    private static final int ORANGE_LIGHT = 0xFFFF8A3D;
 
-    /** The subtitle box: VESTA label, the line, same white and orange paper as the lack of air banner. Drawn at the bottom of the screen. */
+    /** The subtitle of VESTA: a small line above the health and food bars, only when the voice subtitles are on. */
     public static void renderSubtitle(GuiGraphics graphics) {
         Playing current = playing;
         if (current == null || !ClientConfig.VESTA_SUBTITLES.get()) {
@@ -163,30 +160,34 @@ public final class VestaClient {
     }
 
     /**
-     * The subtitle box: a small label, the line, white and orange paper like the lack of air banner. Drawn at the bottom of the
-     * screen; the crash cinematic uses it too for the ship announcer and the radio.
+     * The subtitle: one small line of text centred just above the health and food bars, the speaker in orange then the line in
+     * white, on a light shadow like the vanilla subtitles. Long lines wrap upwards. The crash cinematic uses it too for the ship
+     * announcer and the radio. The height of the bars comes from the vanilla HUD (armour, air and mount rows push it up).
      */
     public static void drawBox(GuiGraphics graphics, Component label, Component text, float fade) {
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
-        int maxWidth = Math.min(380, graphics.guiWidth() - 60);
-        List<FormattedCharSequence> lines = font.split(FormattedText.of(text.getString(), Style.EMPTY), maxWidth);
-        int textWidth = 0;
-        for (FormattedCharSequence line : lines) {
-            textWidth = Math.max(textWidth, font.width(line));
+        if (fade < 0.02F) {
+            return; // the font draws a near zero alpha as opaque
         }
-        int width = Math.max(textWidth, font.width(label)) + 26;
-        int height = 12 + 11 + lines.size() * 10 + 5;
-        int x = (graphics.guiWidth() - width) / 2;
-        int y = graphics.guiHeight() - 92 - height;
-        graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, withAlpha(INK, fade));
-        graphics.fill(x, y, x + width, y + height, withAlpha(PAPER, fade * 0.97F));
-        graphics.fill(x, y, x + 4, y + height, withAlpha(ORANGE, fade));
-        graphics.drawString(font, label, x + 12, y + 5, withAlpha(ORANGE, fade), false);
-        int ty = y + 17;
-        for (FormattedCharSequence line : lines) {
-            graphics.drawString(font, line, x + 12, ty, withAlpha(TEXT, fade), false);
-            ty += 10;
+        String prefix = label.getString() + " : ";
+        int maxWidth = Math.min(320, graphics.guiWidth() - 40);
+        List<FormattedCharSequence> lines = font.split(FormattedText.of(prefix + text.getString(), Style.EMPTY), maxWidth);
+        int bars = Math.max(39, Math.max(minecraft.gui.leftHeight, minecraft.gui.rightHeight));
+        int bottom = graphics.guiHeight() - bars - 3;
+        int y = bottom - lines.size() * 10;
+        int shadow = withAlpha(0x99000000, fade);
+        for (int i = 0; i < lines.size(); i++) {
+            FormattedCharSequence line = lines.get(i);
+            int w = font.width(line);
+            int x = (graphics.guiWidth() - w) / 2;
+            int ly = y + i * 10;
+            graphics.fill(x - 3, ly - 1, x + w + 3, ly + 9, shadow);
+            graphics.drawString(font, line, x, ly, withAlpha(0xFFFFFFFF, fade), false);
+            if (i == 0) {
+                // the speaker, redrawn in orange over the white
+                graphics.drawString(font, label.getString(), x, ly, withAlpha(ORANGE_LIGHT, fade), false);
+            }
         }
     }
 
