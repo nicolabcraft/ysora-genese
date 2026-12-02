@@ -1,0 +1,31 @@
+// Thème du livre de quêtes d'Ysora : Genèse. Les fichiers ftb_quests_theme.txt se superposent à celui de FTB Quests :
+// seules les clés changées sont écrites ici. Clés de ThemeProperties (FTB Quests 2101.1.39).
+//
+// Choix de Nicolas (2026-12-02) : cadres de la console de vaisseau (maquette A : graphite, accents orange,
+// états vert et cyan), fond de nébuleuse de la maquette B (images de chapitre, voir tools/quests.py), et
+// fenêtre de détail d'une quête laissée telle que FTB Quests la dessine (cadre, bandeau, boutons, textes).
+// C'est pourquoi on ne touche ici ni à button, panel, text_color, widget_border, ni aux clés quest_view_*.
+// Les formes ysora_console et ysora_console_hex sont dans textures/shapes/ (détectées automatiquement).
+[*]
+// Fond de la carte : tuile bleu nuit, qui prolonge la nébuleuse autour de l'image de chapitre.
+background:                       ftbquests:textures/gui/ysora/bg_tile.png; tile_size=64
+key_reference_background:         ftbquests:textures/gui/ysora/bg_tile.png; tile_size=64
+// Liste des chapitres, à gauche.
+chapter_panel_background:         part:ftbquests:textures/gui/ysora/panel.png; pos=0,0,32,32; corner=8
+selected_chapter_highlight_1:     #3A43D9FF
+selected_chapter_highlight_2:     #1A43D9FF
+// La fenêtre de quête dessine son fond avec context_menu, qui reprend la clé background ci-dessus : on la fige
+// à sa valeur d'origine (background_squares de FTB Library) pour qu'elle reste identique à FTB Quests.
+quest_view_background:            hollow_rectangle:{{widget_border}}; round_edges + ftblibrary:textures/gui/background_squares.png; color=#DCFFFFFF; tile_size=64; color=#B4B4B4; padding=1
+// Quêtes de la carte : états en vert (fait), cyan (en cours), gris acier (pas commencé), graphite (verrouillé).
+lock_icon:                        ftbquests:textures/gui/ysora/lock.png
+quest_completed_color:            #C83DF0A0
+quest_started_color:              #C835D8F0
+quest_not_started_color:          #96AEBBD0
+quest_locked_color:               #FF3B4352
+// Lignes de dépendance.
+dependency_line_texture:          ftbquests:textures/gui/ysora/dependency.png
+dependency_line_completed_color:  #B43DF0A0
+dependency_line_uncompleted_color: #B435D8F0
+dependency_line_unavailable_color: #643B4352
+dependency_line_thickness:        0.2

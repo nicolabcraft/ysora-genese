@@ -331,6 +331,69 @@ class ExtensionTests(Helpers):
         self.assertIn("images: [ ]", ch)
         self.assertNotIn("progression_mode", ch)
 
+    # --- thème Ysora : formes et fond de chapitre ---------------------------
+    def test_ysora_shapes_accepted(self):
+        qs = [quest("a", shape="ysora_console_hex"), quest("b", shape="ysora_console", dependencies=["a"])]
+        _, files = self.build([chapter(quests_=qs, default_quest_shape="ysora_console")])
+        ch = files["chapters/c1.snbt"]
+        for needle in ('shape: "ysora_console_hex"', 'shape: "ysora_console"', 'default_quest_shape: "ysora_console"'):
+            self.assertIn(needle, ch)
+
+    def test_book_default_shape_is_the_console(self):
+        _, files = self.build([chapter()])
+        data = files["data.snbt"]
+        self.assertIn('default_quest_shape: "ysora_console"', data)
+        self.assertIn('shape: "ysora_console_hex"', data)   # preset "goal"
+
+    def test_shape_textures_exist(self):
+        """Every shape of the book has its three textures (FTB Quests lists textures/shapes/<name>/)."""
+        base = quests.ROOT / "pack" / "overrides" / "kubejs" / "assets" / "ftbquests" / "textures" / "shapes"
+        for name in ("ysora_console", "ysora_console_hex"):
+            for f in ("background.png", "outline.png", "shape.png"):
+                self.assertTrue((base / name / f).is_file(), f"{name}/{f}")
+
+    def test_background_covers_the_quest_map(self):
+        qs = [quest("a"), quest("b", dependencies=["a"], size=2), quest("c", dependencies=["b"])]
+        book = dict(BOOK, background="gscore:textures/gui/quetes/fond.png")
+        b, files = self.build([chapter(quests_=qs)], book=book)
+        c = b.chapters[0]
+        im = c["images"][-1]
+        self.assertTrue(im["generated"])
+        self.assertEqual(im["image"], "gscore:textures/gui/quetes/fond.png")
+        self.assertAlmostEqual(im["width"] / im["height"], 16 / 9, places=1)
+        pos = c["layout"]["pos"]
+        for qid, (x, y) in pos.items():
+            half = float(c["quests"][[q["id"] for q in c["quests"]].index(qid)]["raw"].get("size") or 1) / 2
+            self.assertLessEqual(im["x"] - im["width"] / 2, x - half)
+            self.assertGreaterEqual(im["x"] + im["width"] / 2, x + half)
+            self.assertLessEqual(im["y"] - im["height"] / 2, y - half)
+            self.assertGreaterEqual(im["y"] + im["height"] / 2, y + half)
+        out = files["chapters/c1.snbt"]
+        self.assertIn('image: "gscore:textures/gui/quetes/fond.png"', out)
+        self.assertIn("order: -100", out)
+
+    def test_background_is_last_and_keeps_other_image_ids(self):
+        own = {"image": "ftbquests:textures/gui/alert.png", "x": 0, "y": 0, "width": 1, "height": 1}
+        book = dict(BOOK, background="gscore:textures/gui/quetes/fond.png")
+        b, _ = self.build([chapter(images=[own])], book=book)
+        plain, _ = self.build([chapter(images=[own])])
+        self.assertEqual(len(b.chapters[0]["images"]), 2)
+        self.assertEqual(quests.assign_ids(b)["@chapter:c1:image:0"], quests.assign_ids(plain)["@chapter:c1:image:0"])
+
+    def test_background_opt_out_and_validation(self):
+        book = dict(BOOK, background="gscore:textures/gui/quetes/fond.png")
+        b, _ = self.build([chapter(background=False)], book=book)
+        self.assertEqual(b.chapters[0]["images"], [])
+        self.assertError([chapter(background="no")], "'background' must be true or false", book=book)
+        self.assertError([chapter()], "resource id", book=dict(BOOK, background="Bad Id"))
+
+    def test_book_background_file_exists(self):
+        book, errs = quests.load(quests.DEFAULT_SRC)
+        self.assertFalse(errs, errs.items)
+        ns, _, path = book.background.partition(":")
+        self.assertTrue((quests.ROOT / "pack" / "overrides" / "kubejs" / "assets" / ns / path).is_file(), book.background)
+        self.assertTrue(all(any(i.get("generated") for i in c["images"]) for c in book.chapters))
+
     def test_chapter_options_validated(self):
         self.assertError([chapter(default_quest_shape="blob")], "'default_quest_shape'")
         self.assertError([chapter(default_min_width="wide")], "'default_min_width'")
