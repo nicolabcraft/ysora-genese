@@ -4,6 +4,10 @@ import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
 
+import fr.galacticscience.gscore.side.MachineSides;
+import fr.galacticscience.gscore.side.SideAccess;
+import fr.galacticscience.gscore.side.SideConfig;
+import fr.galacticscience.gscore.side.SideHost;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -27,10 +31,10 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
  * Counts the leaves of the cube around it, uses a little energy and makes {@code ad_astra:oxygen} in proportion to
- * the leaves seen (no leaf, no oxygen). The oxygen leaves through any side to a neighbour that takes it: an Oxygen
+ * the leaves seen (no leaf, no oxygen). The oxygen leaves through the faces set to output (every face unless the player changes it) to a neighbour that takes it: an Oxygen
  * Distributor, an Oxygen Loader, a tank or a pipe.
  */
-public class OxygenCollectorBlockEntity extends BlockEntity {
+public class OxygenCollectorBlockEntity extends BlockEntity implements SideHost {
     public static final ResourceLocation OXYGEN_ID = ResourceLocation.fromNamespaceAndPath("ad_astra", "oxygen");
 
     private static final int SCAN_INTERVAL = 20;
@@ -41,6 +45,7 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
     private final FluidTank tank = new FluidTank(OxygenConfig.COLLECTOR_TANK.get());
     private final Energy energy = new Energy();
     private final IFluidHandler output = new OutputOnly(tank);
+    private final SideConfig sides = new SideConfig(MachineSides.COLLECTOR);
 
     private int leaves;
     private double accumulator;
@@ -59,6 +64,25 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
 
     public IEnergyStorage getEnergy() {
         return energy;
+    }
+
+    @Override
+    public SideConfig getSides() {
+        return sides;
+    }
+
+    @Override
+    public void sidesChanged() {
+        setChanged();
+        if (level != null) {
+            level.invalidateCapabilities(worldPosition);
+        }
+    }
+
+    /** This block has no facing: its faces are the compass ones. */
+    @Override
+    public Direction getFacing() {
+        return Direction.NORTH;
     }
 
     public int getSignal() {
@@ -164,25 +188,13 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
         producing = true;
     }
 
+    /** The oxygen goes out of every face set to output (all of them by default), into what takes it. */
     private void push(ServerLevel level) {
         if (tank.getFluidAmount() <= 0) {
             return;
         }
-        for (Direction direction : Direction.values()) {
-            IFluidHandler neighbour = level.getCapability(Capabilities.FluidHandler.BLOCK,
-                    worldPosition.relative(direction), direction.getOpposite());
-            if (neighbour == null) {
-                continue;
-            }
-            FluidStack offer = tank.drain(PUSH_PER_TICK, IFluidHandler.FluidAction.SIMULATE);
-            if (offer.isEmpty()) {
-                return;
-            }
-            int taken = neighbour.fill(offer, IFluidHandler.FluidAction.EXECUTE);
-            if (taken > 0) {
-                tank.drain(taken, IFluidHandler.FluidAction.EXECUTE);
-                setChanged();
-            }
+        if (SideAccess.ejectFluids(level, worldPosition, this, tank, PUSH_PER_TICK)) {
+            setChanged();
         }
     }
 
@@ -207,6 +219,7 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
         tag.putInt("leaves", leaves);
         tag.putDouble("accumulator", accumulator);
         tag.put("tank", tank.writeToNBT(registries, new CompoundTag()));
+        sides.save(tag);
     }
 
     @Override
@@ -216,6 +229,7 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
         leaves = Math.max(0, tag.getInt("leaves"));
         accumulator = Math.max(0, tag.getDouble("accumulator"));
         tank.readFromNBT(registries, tag.getCompound("tank"));
+        sides.load(tag);
         if (tag.contains("producing")) {
             producing = tag.getBoolean("producing");
         }

@@ -18,8 +18,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The Genesis Core, on the dark cyan display of the Architects read by a human terminal: three tabs, the stage and what the next
- * one asks for, the effects in force, and the hold.
+ * The Genesis Core, on a cyan display read by a human terminal: three tabs, the stage and what the next one asks for, the effects
+ * in force, and the hold.
  */
 public class CoreScreen extends MachineScreen<CoreMenu> {
     private static final ResourceLocation STAGE_BACKGROUND = texture("core_pal");
@@ -29,17 +29,16 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
     private static final String[] TAB_KEYS = {"pal", "eff", "vault"};
     private static final String[] EFFECT_KEYS = {"rain", "water", "fauna", "storm", "air", "gate"};
     private static final int TAB_X = 8;
-    private static final int TAB_Y = 20;
+    private static final int TAB_Y = 38;
     private static final int TAB_WIDTH = 52;
     private static final int TAB_HEIGHT = 12;
     private static final int TAB_GAP = 2;
 
-    private static final int TAB_ON = 0xFFEA7C28;
-    private static final int TAB_OFF = 0xFF797780;
-    private static final int DONE = 0xFF2F8A58;
-    private static final int TODO = 0xFF79777F;
-    private static final int WARN = 0xFFC0392B;
-    private static final int CURRENT = 0xFFEA7C28;
+    private static final int DONE = 0xFF4A9A6A;
+    private static final int TODO = 0xFF3F3A41;
+    private static final int WARN = 0xFFC0503A;
+    private static final int CURRENT = 0xFF8BF5F5;
+    private static final int RING = 0xFFFFFFFF;
     private static final int SHINE = 0x59FFFFFF;
     private static final int SHADE = 0x59000000;
 
@@ -57,8 +56,13 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
     }
 
     @Override
+    protected int displayColor() {
+        return LCD_CYAN;
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+        if (button == 0 && !menu.sidesOpen()) {
             double x = mouseX - leftPos;
             double y = mouseY - topPos;
             for (int tab = 0; tab < TAB_KEYS.length; tab++) {
@@ -85,14 +89,13 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
         StageRequirement requirement = menu.requirement();
         boolean ready = requirement != null && requirement.itemsSatisfied(menu.held()) && energy >= energyNeeded;
 
-        lamp(graphics, 160, 4, progress > 0 || stage >= GenesisStage.MAX ? Lamp.GREEN : ready ? Lamp.AMBER : Lamp.OFF);
+        // The display: name, stage, sequence.
+        display(graphics, 0, title);
+        display(graphics, 1, t("gscore.menu.core.stage", stage, GenesisStage.displayName(stage)));
+        display(graphics, 2, t("gscore.menu.core.seq", progress > 0 && stage < GenesisStage.MAX
+                ? Math.min(99, progress * 100 / Math.max(1, duration)) : 0));
+        lamp(graphics, LAMP_X, LAMP_Y, progress > 0 || stage >= GenesisStage.MAX ? Lamp.GREEN : ready ? Lamp.AMBER : Lamp.OFF);
         drawTabs(graphics);
-
-        Component name = GenesisStage.displayName(stage);
-        Component line = stage >= GenesisStage.MAX || progress <= 0
-                ? t("gscore.menu.core.stage", stage, name)
-                : t("gscore.menu.core.sequence", stage + 1, Math.min(99, progress * 100 / Math.max(1, duration)));
-        textFit(graphics, line, 14, 41, 150, LCD_CYAN);
 
         switch (menu.tab()) {
             case CoreMenu.TAB_EFFECTS -> drawEffects(graphics);
@@ -111,7 +114,7 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
             graphics.fill(x, TAB_Y, x + TAB_WIDTH, TAB_Y + TAB_HEIGHT, on ? TAB_ON : TAB_OFF);
             graphics.fill(x, TAB_Y, x + TAB_WIDTH, TAB_Y + 1, SHINE);
             graphics.fill(x, TAB_Y + TAB_HEIGHT - 1, x + TAB_WIDTH, TAB_Y + TAB_HEIGHT, SHADE);
-            textCenter(graphics, t("gscore.menu.core.tab." + TAB_KEYS[tab]).getString(), x + TAB_WIDTH / 2, TAB_Y + 3, on ? ON_FILL : DIM);
+            textCenter(graphics, t("gscore.menu.core.tab." + TAB_KEYS[tab]).getString(), x + TAB_WIDTH / 2, TAB_Y + 2, on ? ON_FILL : DIM);
         }
     }
 
@@ -130,7 +133,7 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
             graphics.fill(x, y, x + size, y + 1, SHINE);
             graphics.fill(x, y + size - 1, x + size, y + size, SHADE);
             if (node == stage) {
-                int ring = LITE;
+                int ring = RING;
                 graphics.fill(x - 2, y - 2, x + size + 2, y - 1, ring);
                 graphics.fill(x - 2, y + size + 1, x + size + 2, y + size + 2, ring);
                 graphics.fill(x - 2, y - 1, x - 1, y + size + 1, ring);
@@ -206,7 +209,7 @@ public class CoreScreen extends MachineScreen<CoreMenu> {
         int x = 10;
         int right = 166;
         for (int effect = 0; effect < PlanetEffects.COUNT; effect++) {
-            int y = 60 + effect * 11;
+            int y = 58 + effect * 11;
             int code = menu.value(CoreMenu.EFFECTS + effect);
             boolean on = code > 0;
             graphics.fill(x, y + 1, x + 5, y + 6, on ? DONE : WARN);

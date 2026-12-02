@@ -4,6 +4,7 @@ import fr.galacticscience.gscore.archive.DecoderBlockEntity;
 import fr.galacticscience.gscore.archive.DecodingRegistry;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModMenus;
+import fr.galacticscience.gscore.side.MachineSides;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,10 +22,10 @@ import java.util.function.Predicate;
 /** The screen of the Decoder: the fragment to decode, the result, progress, energy and the last research found. */
 public class DecoderMenu extends MachineMenu {
     public static final int HEIGHT = 192;
-    public static final int INPUT_X = 31;
-    public static final int INPUT_Y = 37;
-    public static final int OUTPUT_X = 79;
-    public static final int OUTPUT_Y = 37;
+    public static final int INPUT_X = 21;
+    public static final int INPUT_Y = 49;
+    public static final int OUTPUT_X = 81;
+    public static final int OUTPUT_Y = 49;
 
     /** Progress of the running decoding, 0 to 100. */
     public static final int PROGRESS = 0;
@@ -44,7 +45,8 @@ public class DecoderMenu extends MachineMenu {
     /** Client side: the Decoder datapack lives on the server, so any item may be tried and the server decides. */
     public DecoderMenu(int containerId, Inventory inventory, BlockPos pos) {
         super(ModMenus.DECODER.get(), containerId, ModBlocks.DECODER.get(),
-                ContainerLevelAccess.create(inventory.player.level(), pos), WideData.client(VALUES));
+                ContainerLevelAccess.create(inventory.player.level(), pos), WideData.client(VALUES + 3));
+        initSides(MachineSides.DECODER, VALUES, null);
         this.viewer = null;
         this.decoder = null;
         addMachineSlots(new SimpleContainer(2), stack -> true);
@@ -54,12 +56,13 @@ public class DecoderMenu extends MachineMenu {
     public DecoderMenu(int containerId, Inventory inventory, DecoderBlockEntity decoder) {
         super(ModMenus.DECODER.get(), containerId, ModBlocks.DECODER.get(),
                 ContainerLevelAccess.create(decoder.getLevel(), decoder.getBlockPos()),
-                WideData.server(
+                WideData.server(sideValues(decoder,
                         decoder::getProgressPercent,
                         decoder::getEnergy,
                         decoder::getCapacity,
                         () -> decoder.getStatus((ServerLevel) decoder.getLevel()),
-                        decoder::getEnergyNeeded));
+                        decoder::getEnergyNeeded)));
+        initSides(MachineSides.DECODER, VALUES, decoder);
         this.viewer = inventory.player instanceof ServerPlayer serverPlayer ? serverPlayer : null;
         this.decoder = decoder;
         addMachineSlots(new BlockSlots(2,
@@ -82,11 +85,21 @@ public class DecoderMenu extends MachineMenu {
             public boolean mayPlace(ItemStack stack) {
                 return accepted.test(stack);
             }
+
+            @Override
+            public boolean isActive() {
+                return !sidesOpen();
+            }
         });
         addSlot(new Slot(container, 1, OUTPUT_X, OUTPUT_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
+            }
+
+            @Override
+            public boolean isActive() {
+                return !sidesOpen();
             }
         });
     }

@@ -4,6 +4,7 @@ import fr.galacticscience.gscore.oxygen.OxygenCollectorBlockEntity;
 import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
 import fr.galacticscience.gscore.registry.ModMenus;
+import fr.galacticscience.gscore.side.MachineSides;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -32,14 +33,15 @@ public class CollectorMenu extends MachineMenu {
 
     public CollectorMenu(int containerId, Inventory inventory, BlockPos pos) {
         super(ModMenus.COLLECTOR.get(), containerId, OxygenRegistry.OXYGEN_COLLECTOR.get(),
-                ContainerLevelAccess.create(inventory.player.level(), pos), WideData.client(VALUES));
+                ContainerLevelAccess.create(inventory.player.level(), pos), WideData.client(VALUES + 3));
+        initSides(MachineSides.COLLECTOR, VALUES, null);
         addPlayerSlots(inventory, HEIGHT);
     }
 
     public CollectorMenu(int containerId, Inventory inventory, OxygenCollectorBlockEntity collector) {
         super(ModMenus.COLLECTOR.get(), containerId, OxygenRegistry.OXYGEN_COLLECTOR.get(),
                 ContainerLevelAccess.create(collector.getLevel(), collector.getBlockPos()),
-                WideData.server(
+                WideData.server(sideValues(collector,
                         collector::getLeaves,
                         () -> collector.getEnergy().getEnergyStored(),
                         () -> collector.getEnergy().getMaxEnergyStored(),
@@ -48,7 +50,8 @@ public class CollectorMenu extends MachineMenu {
                         collector::getStatus,
                         () -> (int) Math.round(OxygenConfig.COLLECTOR_OXYGEN_PER_LEAF_PER_TICK.get() * 10_000),
                         OxygenConfig.COLLECTOR_ENERGY_PER_TICK::get,
-                        OxygenConfig.COLLECTOR_RADIUS::get));
+                        OxygenConfig.COLLECTOR_RADIUS::get)));
+        initSides(MachineSides.COLLECTOR, VALUES, collector);
         addPlayerSlots(inventory, HEIGHT);
     }
 

@@ -14,6 +14,7 @@ import fr.galacticscience.gscore.core.StageRequirement;
 import fr.galacticscience.gscore.core.StageRequirements;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModMenus;
+import fr.galacticscience.gscore.side.MachineSides;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -82,7 +83,7 @@ public class CoreMenu extends MachineMenu {
 
     private CoreMenu(int containerId, Inventory inventory, BlockPos pos, Box box) {
         this(containerId, inventory, ContainerLevelAccess.create(inventory.player.level(), pos), box,
-                new GenesisInventory(GenesisCoreBlockEntity.SLOTS, box, () -> { }), WideData.client(VALUES), null, null);
+                new GenesisInventory(GenesisCoreBlockEntity.SLOTS, box, () -> { }), WideData.client(VALUES + 3), null, null);
     }
 
     /** Server side: the hold is the inventory of the core itself. */
@@ -98,6 +99,7 @@ public class CoreMenu extends MachineMenu {
         this.hold = hold;
         this.viewer = viewer;
         this.core = core;
+        initSides(MachineSides.CORE, VALUES, core);
         for (int slot = 0; slot < GenesisCoreBlockEntity.SLOTS; slot++) {
             addSlot(new HoldSlot(hold, slot, VAULT_X + slot % VAULT_COLUMNS * 18, VAULT_Y + slot / VAULT_COLUMNS * 18));
         }
@@ -116,7 +118,7 @@ public class CoreMenu extends MachineMenu {
             sources[EFFECTS + effect] = () -> PlanetEffects.code(which, GenesisApi.getStage(core.getLevel().getServer()),
                     core.getLevel().getServer());
         }
-        return WideData.server(sources);
+        return WideData.server(sideValues(core, sources));
     }
 
     @Nullable
@@ -200,7 +202,7 @@ public class CoreMenu extends MachineMenu {
 
         @Override
         public boolean isActive() {
-            return tab == TAB_VAULT;
+            return tab == TAB_VAULT && !sidesOpen();
         }
 
         @Override

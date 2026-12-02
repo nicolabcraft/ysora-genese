@@ -7,7 +7,12 @@ import org.jetbrains.annotations.Nullable;
 import fr.galacticscience.gscore.api.GenesisApi;
 import fr.galacticscience.gscore.api.GenesisStage;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
+import fr.galacticscience.gscore.side.MachineSides;
+import fr.galacticscience.gscore.side.SideAccess;
+import fr.galacticscience.gscore.side.SideConfig;
+import fr.galacticscience.gscore.side.SideHost;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -21,7 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * Holds what the next stage needs. Once items and energy are all there, a countdown
  * runs, then everything is consumed and the planet moves to the next stage.
  */
-public class GenesisCoreBlockEntity extends BlockEntity {
+public class GenesisCoreBlockEntity extends BlockEntity implements SideHost {
     public static final int SLOTS = 36;
     public static final int MAX_SIGNAL = 15;
 
@@ -33,6 +38,7 @@ public class GenesisCoreBlockEntity extends BlockEntity {
 
     private final GenesisInventory inventory = new GenesisInventory(SLOTS, this::nextRequirement, this::setChanged);
     private final GenesisEnergy energy = new GenesisEnergy(this::requiredEnergy, this::setChanged);
+    private final SideConfig sides = new SideConfig(MachineSides.CORE);
 
     /** Ticks of the running countdown, 0 when idle. */
     private int progress;
@@ -54,6 +60,25 @@ public class GenesisCoreBlockEntity extends BlockEntity {
 
     public int getSignal() {
         return signal;
+    }
+
+    @Override
+    public SideConfig getSides() {
+        return sides;
+    }
+
+    @Override
+    public void sidesChanged() {
+        setChanged();
+        if (level != null) {
+            level.invalidateCapabilities(worldPosition);
+        }
+    }
+
+    /** This block has no facing: its faces are the compass ones. */
+    @Override
+    public Direction getFacing() {
+        return Direction.NORTH;
     }
 
     /** Ticks of the running countdown, 0 when idle. */
@@ -153,6 +178,7 @@ public class GenesisCoreBlockEntity extends BlockEntity {
         tag.putInt(ENERGY_KEY, energy.rawStored());
         tag.putInt(PROGRESS_KEY, progress);
         tag.putInt(PROGRESS_STAGE_KEY, progressStage);
+        sides.save(tag);
     }
 
     @Override
@@ -162,5 +188,6 @@ public class GenesisCoreBlockEntity extends BlockEntity {
         energy.setRawStored(tag.getInt(ENERGY_KEY));
         progress = tag.getInt(PROGRESS_KEY);
         progressStage = tag.getInt(PROGRESS_STAGE_KEY);
+        sides.load(tag);
     }
 }

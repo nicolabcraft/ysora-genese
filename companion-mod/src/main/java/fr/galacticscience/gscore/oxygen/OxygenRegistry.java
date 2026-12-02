@@ -1,5 +1,6 @@
 package fr.galacticscience.gscore.oxygen;
 
+import fr.galacticscience.gscore.side.SideAccess;
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.registry.ModCreativeTabs;
 import net.minecraft.core.registries.Registries;
@@ -77,11 +78,13 @@ public final class OxygenRegistry {
     @SubscribeEvent
     public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, OXYGEN_COLLECTOR_BE.get(),
-                (collector, side) -> collector.getTank());
+                (collector, side) -> SideAccess.fluids(collector.getTank(), collector, side));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, OXYGEN_COLLECTOR_BE.get(),
-                (collector, side) -> collector.getEnergy());
+                (collector, side) -> SideAccess.energy(collector.getEnergy(), collector, side));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, STELLAR_HARVESTER_BE.get(),
-                (harvester, side) -> harvester.getEnergyView());
+                (harvester, side) -> SideAccess.energy(harvester.getEnergyView(), harvester, side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STELLAR_HARVESTER_BE.get(),
+                (harvester, side) -> SideAccess.items(harvester.getShardItems(), harvester, side));
     }
 
     @SubscribeEvent

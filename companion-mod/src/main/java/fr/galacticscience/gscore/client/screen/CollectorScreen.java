@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** The Oxygen Collector: the oxygen tube and the energy tube on the left, display with the flow and the leaves seen. */
+/** The Oxygen Collector: the leaves seen on the left, the oxygen tube and the energy tube on the right, the state under them. */
 public class CollectorScreen extends MachineScreen<CollectorMenu> {
     private static final ResourceLocation BACKGROUND = texture("collector");
     private static final ItemStack LEAF = new ItemStack(Items.OAK_LEAVES);
@@ -37,23 +37,26 @@ public class CollectorScreen extends MachineScreen<CollectorMenu> {
         int cube = menu.value(CollectorMenu.RADIUS) * 2 + 1;
         double flow = status == 0 ? leaves * perLeaf * 20 : 0;
 
-        lamp(graphics, 160, 4, status == 0 ? Lamp.GREEN : status == 2 ? Lamp.AMBER : Lamp.RED);
+        // The display: name, flow, leaves seen.
+        display(graphics, 0, title);
+        display(graphics, 1, t("gscore.menu.collector.flow", MenuText.dec(flow, 1)));
+        display(graphics, 2, t("gscore.menu.collector.leaves", leaves));
+        lamp(graphics, LAMP_X, LAMP_Y, status == 0 ? Lamp.GREEN : status == 2 ? Lamp.AMBER : Lamp.RED);
 
-        tube(graphics, 8, 24, TUBE_CYAN, (double) tank / tankMax);
-        tip(8, 24, TUBE_WIDTH, TUBE_HEIGHT, () -> List.of(t("gscore.menu.tip.oxygen"),
+        graphics.renderItem(LEAF, 19, 48);
+        textCenter(graphics, Integer.toString(leaves), 27, 67, LITE);
+        tip(12, 44, 30, 36, () -> List.of(t("gscore.menu.collector.tip.leaves", leaves),
+                gray("gscore.menu.collector.tip.leaves2", cube), gray("gscore.menu.collector.tip.flow", MenuText.dec(perLeaf, 3))));
+
+        tube(graphics, 96, 38, TUBE_CYAN, (double) tank / tankMax);
+        tip(96, 38, TUBE_WIDTH, TUBE_HEIGHT, () -> List.of(t("gscore.menu.tip.oxygen"),
                 gray("gscore.menu.tip.mb", MenuText.num(tank), MenuText.num(tankMax))));
-        tube(graphics, 28, 24, TUBE_BLUE, (double) energy / energyMax);
-        tip(28, 24, TUBE_WIDTH, TUBE_HEIGHT, () -> List.of(t("gscore.menu.tip.energy"),
+        tube(graphics, 150, 38, TUBE_BLUE, (double) energy / energyMax);
+        tip(150, 38, TUBE_WIDTH, TUBE_HEIGHT, () -> List.of(t("gscore.menu.tip.energy"),
                 gray("gscore.menu.tip.fe", MenuText.num(energy), MenuText.num(energyMax)),
                 gray("gscore.menu.collector.tip.cost", cost)));
 
-        text(graphics, t("gscore.menu.collector.flow", MenuText.dec(flow, 1)), 58, 26, LCD);
-        text(graphics, t("gscore.menu.collector.leaves", leaves), 58, 36, LCD);
-        textFit(graphics, t("gscore.menu.collector.state." + status), 58, 46, 106, LCD);
-
-        graphics.renderItem(LEAF, 57, 63);
-        text(graphics, Integer.toString(leaves), 90, 66, LITE);
-        tip(52, 60, 30, 22, () -> List.of(t("gscore.menu.collector.tip.leaves", leaves),
-                gray("gscore.menu.collector.tip.leaves2", cube), gray("gscore.menu.collector.tip.flow", MenuText.dec(perLeaf, 3))));
+        // The state, centred under the machine, on the line above the inventory label.
+        textFit(graphics, t("gscore.menu.collector.state." + status), 9, 87, 158, DIM);
     }
 }

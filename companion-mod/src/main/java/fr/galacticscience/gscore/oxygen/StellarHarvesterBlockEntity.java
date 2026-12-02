@@ -3,7 +3,12 @@ package fr.galacticscience.gscore.oxygen;
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.galacticscience.gscore.side.MachineSides;
+import fr.galacticscience.gscore.side.SideAccess;
+import fr.galacticscience.gscore.side.SideConfig;
+import fr.galacticscience.gscore.side.SideHost;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -16,16 +21,19 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * Holds one Star Shard and gives its energy to the machines within a few blocks (no cable) or to anything that pulls FE
  * from it. It only burns what machines take: an idle harvester keeps its shard. When the shard is spent it turns into a
  * Dead Star Shard, quietly.
  */
-public class StellarHarvesterBlockEntity extends BlockEntity {
+public class StellarHarvesterBlockEntity extends BlockEntity implements SideHost {
     private static final int SCAN_INTERVAL = 20;
 
     private final EnergyView view = new EnergyView();
+    private final ShardItems shardItems = new ShardItems();
+    private final SideConfig sides = new SideConfig(MachineSides.HARVESTER);
     private ItemStack shard = ItemStack.EMPTY;
     /** FE burned from the current shard. */
     private long burned;
@@ -42,6 +50,30 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
 
     public IEnergyStorage getEnergyView() {
         return view;
+    }
+
+    /** The slot of the shard as hoppers and pipes see it: a live shard goes in, the spent one comes out. */
+    public IItemHandler getShardItems() {
+        return shardItems;
+    }
+
+    @Override
+    public SideConfig getSides() {
+        return sides;
+    }
+
+    @Override
+    public void sidesChanged() {
+        setChanged();
+        if (level != null) {
+            level.invalidateCapabilities(worldPosition);
+        }
+    }
+
+    /** This block has no facing: its faces are the compass ones. */
+    @Override
+    public Direction getFacing() {
+        return Direction.NORTH;
     }
 
     public boolean isEmpty() {
@@ -114,6 +146,9 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
 
     public void serverTick(ServerLevel level) {
         long time = level.getGameTime();
+        if (time % 8 == 0 && !shard.isEmpty() && !hasLiveShard()) {
+            SideAccess.ejectItems(level, worldPosition, this, shardItems, 1);
+        }
         if (time % SCAN_INTERVAL == 0) {
             rate = (int) Math.min(Integer.MAX_VALUE, (lastGiven + SCAN_INTERVAL - 1) / SCAN_INTERVAL);
             lastGiven = 0;
@@ -227,6 +262,7 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
             tag.put("shard", shard.save(registries));
         }
         tag.putLong("burned", burned);
+        sides.save(tag);
     }
 
     @Override
@@ -234,6 +270,49 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         shard = tag.contains("shard") ? ItemStack.parseOptional(registries, tag.getCompound("shard")) : ItemStack.EMPTY;
         burned = Math.max(0, tag.getLong("burned"));
+        sides.load(tag);
+    }
+
+    /** One slot: a live shard can be put in when it is free, only the spent shard can be taken out. */
+    private final class ShardItems implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return 1;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return shard;
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (!shard.isEmpty() || !stack.is(OxygenRegistry.STELLAR_SHARD.get()) || stack.getMaxDamage() <= 0) {
+                return stack;
+            }
+            if (!simulate) {
+                insert(stack);
+            }
+            return stack.getCount() > 1 ? stack.copyWithCount(stack.getCount() - 1) : ItemStack.EMPTY;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (shard.isEmpty() || hasLiveShard() || amount <= 0) {
+                return ItemStack.EMPTY;
+            }
+            return simulate ? shard.copy() : take();
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return stack.is(OxygenRegistry.STELLAR_SHARD.get()) && stack.getMaxDamage() > 0;
+        }
     }
 
     /** What cables and pipes of other mods see: FE that can be pulled, burning the shard. */
