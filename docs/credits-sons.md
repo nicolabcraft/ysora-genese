@@ -28,7 +28,7 @@ Neuf répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/
 | Réplique VESTA | FR durée (ms) | FR moyenne / crête (dB) | EN durée (ms) | EN moyenne / crête (dB) |
 |---|---|---|---|---|
 | crash_breach (intro, 5,2 s) | 4000 | -17,7 / -1,1 | 3229 | -17,5 / -1,3 |
-| wake | 8920 | -17,2 / -1,0 | 8214 | -17,3 / -1,3 |
+| wake (voix d'Alice, premade `Xb7hH8MSUJpSbSDYk0k2`, même filtre) | 10872 | -17,2 / -0,6 | 8246 | -17,3 / -0,6 |
 | exit_wreck | 5203 | -17,2 / -1,4 | 4692 | -17,2 / -1,3 |
 | enter_dome | 7411 | -17,7 / -1,3 | 7541 | -17,6 / -1,2 |
 | breath_low | 4417 | -17,4 / -0,9 | 3273 | -17,3 / -1,2 |

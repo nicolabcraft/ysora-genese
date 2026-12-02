@@ -140,18 +140,20 @@ def main():
 
     durations = {}
     for line in src["lines"]:
+        # une réplique peut avoir sa propre voix ElevenLabs (champ « voice » de tools/vesta/lines.json)
+        line_voice = line.get("voice", voice) if args.backend == "elevenlabs" else voice
         for lang in langs:
             text = line[lang]
             dst = ASSETS / "sounds" / "vesta" / lang / f"{line['id']}.ogg"
             if only is None or line["id"] in only or not dst.exists():
-                tag = hashlib.sha1(f"{args.backend}|{voice}|{lang}|{text}".encode("utf-8")).hexdigest()[:10]
+                tag = hashlib.sha1(f"{args.backend}|{line_voice}|{lang}|{text}".encode("utf-8")).hexdigest()[:10]
                 ext = "mp3" if args.backend == "elevenlabs" else "wav"
                 raw = args.work / "raw" / args.backend / lang / f"{line['id']}.{tag}.{ext}"
                 raw.parent.mkdir(parents=True, exist_ok=True)
                 if args.force or not raw.exists():
                     print(f"synthèse {args.backend} {lang}/{line['id']}")
                     if args.backend == "elevenlabs":
-                        eleven_tts(text, key, voice, raw)
+                        eleven_tts(text, key, line_voice, raw)
                     else:
                         piper_tts(text, lang, args.work, raw)
                 process(raw, dst)
