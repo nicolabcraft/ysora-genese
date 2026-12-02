@@ -27,6 +27,17 @@ from categories_data import SECTIONS, BANNIERES, NOMS_GROUPES, groupe_of, ASSIGN
 LOCK = ROOT / "pack" / "mods.lock.json"
 PAGE = ROOT / "docs" / "curseforge-description.html"
 PH = "URL_A_REMPLACER"
+# Images déjà téléversées dans la galerie CurseForge (adresse media.forgecdn.net). Une image absente d'ici
+# garde l'adresse PH, à remplacer à la main.
+CDN = "https://media.forgecdn.net/attachments/2318/"
+URLS = {k: f"{CDN}{n}/{k}-png.png" for k, n in {
+    "confort": 846, "construction": 847, "exploration": 848, "histoire": 849, "infos": 850,
+    "magie": 851, "performance": 852, "stockage": 853, "technologie": 854, "agriculture": 855,
+}.items()}
+
+
+def img_src(key):
+    return URLS.get(key, f"{PH}/{key}.png")
 
 # ---------------------------------------------------------------- phrases par mod : id | anglais | français
 TEXTES = """
@@ -344,12 +355,12 @@ INFOS = {
           "Emplacements d'armure cosmétique pour soigner l'allure."],
          "Les mods de construction :")),
     "quetes": (
-        ("A fully guided quest book: more than 650 quests in 30 chapters, in English and French.",
+        ("A fully guided quest book: more than 700 quests in 37 chapters, in English and French.",
          ["A \"Start here\" page with all the commands.",
           "Illustrated guides (ore doubling, nuclear power, big machines).",
           "Generous random loot crates."],
          "Quest book mods:"),
-        ("Un livre de quêtes très guidé : plus de 650 quêtes en 30 chapitres, en français et en anglais.",
+        ("Un livre de quêtes très guidé : plus de 700 quêtes en 37 chapitres, en français et en anglais.",
          ["Une page « Commencer ici » avec toutes les commandes.",
           "Des guides illustrés (doublement des minerais, énergie nucléaire, grandes machines).",
           "Des caisses de butin aléatoire généreuses."],
@@ -403,9 +414,10 @@ def lock_mods():
 
 
 def banniere(key, alt, w=840):
-    return (f"<!-- IMAGE {key}.png : téléverser docs/identite/categories/{key}.png dans la galerie CurseForge, "
-            f"puis remplacer {PH}/{key}.png par son adresse -->\n"
-            f'<h2><img src="{PH}/{key}.png" alt="{html.escape(alt)}" width="{w}"></h2>')
+    note = ("" if key in URLS else
+            f"<!-- IMAGE {key}.png : téléverser docs/identite/categories/{key}.png dans la galerie CurseForge, "
+            f"puis remplacer {PH}/{key}.png par son adresse -->\n")
+    return note + f'<h2><img src="{img_src(key)}" alt="{html.escape(alt)}" width="{w}"></h2>'
 
 
 def mod_li(m, lang):
@@ -444,17 +456,18 @@ def moitie(lang, mods, total):
             "<strong>Seven eras of terraforming:</strong> each stage of the Genesis Core asks for tech, magic, exploration and farming together. You cannot finish by playing only one path.",
             "<strong>Tech:</strong> Create, Mekanism (fission, fusion, ore processing up to x5), Immersive Engineering, Applied Energistics 2, Draconic Evolution and many more.",
             "<strong>Magic:</strong> Ars Nouveau, Occultism, Mystical Agriculture and others, tied into the progression.",
-            "<strong>Big machines:</strong> multiblock excavators, nuclear reactors, quantum computing, and the Stellar Engine at the very end.",
-            "<strong>Exploration and bosses:</strong> rockets and planets, new dimensions opened through the Gates, and boss fights like the Crater Guardian.",
+            "<strong>Big machines:</strong> multiblock excavators, nuclear reactors and huge late game projects.",
+            "<strong>Exploration and bosses:</strong> rockets, planets, new dimensions and boss fights.",
             "<strong>Resource chickens</strong> for every material of the pack.",
-            "<strong>A fully guided quest book:</strong> more than 650 quests in 30 chapters, a \"Start here\" page with all the commands, illustrated guides (ore doubling, nuclear power, big machines), and generous random loot crates.",
+            "<strong>A fully guided quest book:</strong> more than 700 quests in 37 chapters, a \"Start here\" page with all the commands, illustrated guides (ore doubling, nuclear power, big machines), and generous random loot crates.",
             "<strong>Multiplayer ready:</strong> claims, homes, teams and a server pack.",
         ]:
             out.append(f"<li>{t}</li>")
         out.append("</ul>")
+        out.append(SPOILER_FIN[0])
         out.append("")
         out.append("<h2>The mods</h2>")
-        out.append(f"<p>{total} mods, grouped by category below. Each name links to its own page: go and thank the authors. The libraries are listed with the performance mods.</p>")
+        out.append(f"<p>{total} mods, grouped by category below. Click a block to open its list. Each name links to its own page: go and thank the authors. The libraries are listed with the performance mods.</p>")
     else:
         out.append("<p><em>C'est mon tout premier modpack. J'y ai mis beaucoup de cœur, et chaque retour m'aide à l'améliorer !</em></p>")
         out.append("<p>Le vaisseau-colonie <strong>Méridienne</strong> s'est écrasé sur <strong>Ysora</strong>, une planète morte, sans eau, sans vie et sans air respirable. Vous vous réveillez dans l'épave, encore en combinaison, avec une seule alliée : <strong>VESTA</strong>, l'IA du vaisseau, qui vous guide dans le désastre.</p>")
@@ -466,34 +479,42 @@ def moitie(lang, mods, total):
             "Une vraie histoire dès la première seconde : scène de crash animée, voix de VESTA avec sous-titres en français et en anglais.",
             "Survie sur une planète hostile : oxygène, combinaison, alarmes d'air, dôme de secours.",
             "Sept ères de terraformation qui demandent technologie, magie, exploration et agriculture ensemble.",
-            "Grosses machines : excavatrices, réacteurs nucléaires, calcul quantique, et le Moteur Stellaire pour finir.",
+            "Grosses machines : excavatrices, réacteurs nucléaires et énormes projets de fin de partie.",
             "Fusées, planètes, nouvelles dimensions, boss.",
             "Poulets à ressources pour chaque matériau.",
-            "Un livre de quêtes très guidé : plus de 650 quêtes en 30 chapitres, une page « Commencer ici », des guides illustrés et des caisses de butin généreuses.",
+            "Un livre de quêtes très guidé : plus de 700 quêtes en 37 chapitres, une page « Commencer ici », des guides illustrés et des caisses de butin généreuses.",
             "Prêt pour le multijoueur.",
         ]:
             out.append(f"<li>{t}</li>")
         out.append("</ul>")
+        out.append(SPOILER_FIN[1])
         out.append("")
         out.append("<h2>Les mods</h2>")
-        out.append(f"<p>{total} mods, classés par catégorie ci-dessous. Chaque nom mène à la page du mod : allez remercier ses auteurs. Les bibliothèques sont listées avec la performance.</p>")
+        out.append(f"<p>{total} mods, classés par catégorie ci-dessous. Cliquez sur un bloc pour ouvrir sa liste. Chaque nom mène à la page du mod : allez remercier ses auteurs. Les bibliothèques sont listées avec la performance.</p>")
     out.append("")
     for key, titre_en, titre_fr, *_ in SECTIONS:
         if key == "infos":
             continue
         groupes = BANNIERES[key]
         out.append(banniere(key, (titre_en, titre_fr)[lang].capitalize()))
+        # Visible : la bannière et la première phrase de chaque groupe. Le reste (détails et liste des mods)
+        # va dans un bloc « spoiler » de CurseForge, fermé par défaut (classe autorisée par CurseForge,
+        # alors que <details> ne l'est pas).
+        out.append("<p>" + " ".join(INFOS[g][lang][0] for g in groupes) + "</p>")
+        nb = sum(liste_section(g, mods, lang)[0] for g in groupes)
+        out.append(f"<p><em>{('Details and mod list', 'Détails et liste des mods')[lang]} ({nb}){':' if en else ' :'}</em></p>")
+        out.append('<div class="spoiler">')
         for g in groupes:
-            intro, puces, tete = INFOS[g][lang]
+            _, puces, tete = INFOS[g][lang]
             if len(groupes) > 1:
                 out.append(f"<h3>{NOMS_GROUPES[g][lang]}</h3>")
-            out.append(f"<p>{intro}</p>")
             if puces:
                 out.append("<ul>\n" + "\n".join(f"<li>{p}</li>" for p in puces) + "\n</ul>")
             n, lst = liste_section(g, mods, lang)
             out.append(f"<p><strong>{tete.rstrip(' :')} ({n}){':' if en else ' :'}</strong></p>")
             out.append(lst)
-            out.append("")
+        out.append("</div>")
+        out.append("")
     # infos : recommandations puis communauté, sous une seule bannière
     out.append(banniere("infos", (SECTIONS[-1][1], SECTIONS[-1][2])[lang].capitalize()))
     out.append(f"<h3>{('Recommendations', 'Recommandations')[lang]}</h3>")
@@ -513,6 +534,20 @@ def moitie(lang, mods, total):
         out.append('Un bug ? Signalez-le sur <a href="https://github.com/nicolabcraft/ysora-genese/issues">GitHub</a>.</p>')
     return "\n".join(out)
 
+
+# Fin de partie : cachée dans un bloc spoiler sous les points forts.
+SPOILER_FIN = (
+    "<p><em>Spoilers, what awaits you later (click to open):</em></p>\n<div class=\"spoiler\">\n<ul>\n"
+    "<li>Seven great works to build across the eras, from the Glacial Vat to the Heart Reactor.</li>\n"
+    "<li>Quantum computing and the Stellar Engine at the very end.</li>\n"
+    "<li>The Crater Guardian and the bosses behind the Gates of the Architects.</li>\n"
+    "</ul>\n</div>",
+    "<p><em>Spoilers, ce qui vous attend plus tard (cliquez pour ouvrir) :</em></p>\n<div class=\"spoiler\">\n<ul>\n"
+    "<li>Sept grandes œuvres à bâtir au fil des ères, de la Cuve glacée au Réacteur-Cœur.</li>\n"
+    "<li>Le calcul quantique et le Moteur Stellaire pour finir.</li>\n"
+    "<li>Le Gardien du Cratère et les boss derrière les Portes des Architectes.</li>\n"
+    "</ul>\n</div>",
+)
 
 EN_MARK = "<!-- ANGLAIS -->"
 FR_MARK = "<!-- FRANÇAIS -->"
@@ -593,10 +628,12 @@ def verifier():
         if manquants:
             ok = False
             print("  manquants ou en double :", manquants)
-    imgs = re.findall(rf'src="{PH}/([^"]+)"', txt)
+    imgs = re.findall(r'<img src="([^"]+)"', txt)
     attendu = len(SECTIONS) + 1  # bannières de section + bannière principale
     print("images :", len(set(imgs)), "distinctes,", len(imgs), "au total, attendu", attendu, "distinctes")
     ok &= len(set(imgs)) == attendu and len(imgs) == 2 * len(SECTIONS) + 1
+    a_remplacer = sorted({i for i in imgs if i.startswith(PH)})
+    print("images encore à téléverser :", a_remplacer or "aucune")
     cnt = counts(mods)
     print("somme des comptes par bannière :", sum(cnt.values()), "pour", len(mods), "mods du lock")
     ok &= sum(cnt.values()) == len(mods)

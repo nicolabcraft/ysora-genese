@@ -4,26 +4,17 @@ Dix images de 840 x 140 px (CurseForge refuse plus de 850 px de large), plus la 
 
 ## Avant de publier la description
 
-CurseForge n'héberge pas les images d'une description par un lien relatif : il faut les téléverser une fois, puis coller leur adresse.
+CurseForge n'héberge pas les images d'une description par un lien relatif : il faut les téléverser dans la galerie du projet, puis coller leur adresse.
 
-1. Sur la page du projet CurseForge, ouvrir la galerie (Images) et téléverser les 11 fichiers ci-dessous.
-2. Pour chaque image, copier son adresse (clic droit sur l'image, copier l'adresse de l'image : `https://media.forgecdn.net/attachments/...`).
-3. Dans `docs/curseforge-description.html`, remplacer chaque `URL_A_REMPLACER/<nom>.png` par l'adresse correspondante. Chaque nom apparaît deux fois (partie anglaise et partie française), sauf la bannière du haut qui apparaît une fois. Une recherche et remplacement par nom suffit, par exemple `URL_A_REMPLACER/magie.png`.
-4. Copier le contenu de la page (les commentaires `<!-- -->` peuvent rester ou partir) dans l'éditeur de description en mode source.
+Les dix bannières de catégorie sont téléversées (2026-12-02). Leurs adresses sont dans `URLS`, en haut de `tools/curseforge_description.py` (forme `https://media.forgecdn.net/attachments/2318/<numéro>/<nom>-png.png`), et la page générée les utilise déjà.
 
-| Fichier à téléverser | Remplace |
-|---|---|
-| `../banniere-curseforge-840.png` | `URL_A_REMPLACER/banniere-curseforge-840.png` |
-| `histoire.png` | `URL_A_REMPLACER/histoire.png` (histoire, survie et quêtes) |
-| `technologie.png` | `URL_A_REMPLACER/technologie.png` (technologie et machines) |
-| `stockage.png` | `URL_A_REMPLACER/stockage.png` (stockage et logistique) |
-| `magie.png` | `URL_A_REMPLACER/magie.png` (magie) |
-| `exploration.png` | `URL_A_REMPLACER/exploration.png` (exploration, espace et combat) |
-| `agriculture.png` | `URL_A_REMPLACER/agriculture.png` (agriculture et poulets) |
-| `construction.png` | `URL_A_REMPLACER/construction.png` (construction) |
-| `confort.png` | `URL_A_REMPLACER/confort.png` (confort et multijoueur) |
-| `performance.png` | `URL_A_REMPLACER/performance.png` (performance et bibliothèques) |
-| `infos.png` | `URL_A_REMPLACER/infos.png` (recommandations et communauté) |
+Reste la bannière du haut, `../banniere-curseforge-840.png` : la téléverser, puis ajouter son adresse dans `URLS` sous la clé `banniere-curseforge-840` (ou remplacer `URL_A_REMPLACER/banniere-curseforge-840.png` dans la page). Le contrôle `--verif` liste les images encore à téléverser.
+
+Ensuite, copier le contenu de `docs/curseforge-description.html` dans l'éditeur de description en mode source (les commentaires `<!-- -->` peuvent rester ou partir).
+
+Les détails et les listes de mods de chaque catégorie sont dans des blocs `<div class="spoiler">`, fermés par défaut sur CurseForge (classe autorisée par CurseForge ; `<details>` ne l'est pas).
+
+Si une bannière est régénérée (le nombre de mods affiché change), il faut la téléverser à nouveau : CurseForge lui donne un nouveau numéro, à reporter dans `URLS`.
 
 ## Régénérer
 
