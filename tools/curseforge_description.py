@@ -523,14 +523,14 @@ def moitie(lang, mods, total):
         out.append("<p><strong>How long?</strong> Around 150 to 300 hours to complete the quest book solo.</p>")
         out.append("<ul>\n<li>Minimum allocated RAM: 6 GB</li>\n<li>Recommended allocated RAM: 8 GB</li>\n<li>Not compatible with OptiFine (Sodium is included).</li>\n</ul>")
         out.append('<p><strong>Voices:</strong> the English voices sound best, so we recommend them. The French voices are decent too. '
-                   'To hear the English voices while playing in French, set <code>language = "en"</code> in the <code>[vesta]</code> '
-                   'section of <code>config/gscore-client.toml</code> (the subtitles follow the voice).</p>')
+                   'To hear the English voices while playing in French, choose English in Options, Music &amp; Sounds,'
+                   '<em>Voice language</em> (the subtitles follow the voice).</p>')
     else:
         out.append("<p><strong>Durée :</strong> environ 150 à 300 heures en solo pour finir le livre de quêtes.</p>")
         out.append("<ul>\n<li>RAM allouée minimum : 6 Go</li>\n<li>RAM allouée conseillée : 8 Go</li>\n<li>Pas compatible avec OptiFine (Sodium est inclus).</li>\n</ul>")
         out.append('<p><strong>Voix :</strong> nous conseillons les voix anglaises, plus réussies. Les voix françaises restent correctes. '
-                   'Pour entendre les voix anglaises en jouant en français, mettez <code>language = "en"</code> dans la section '
-                   '<code>[vesta]</code> de <code>config/gscore-client.toml</code> (les sous-titres suivent alors la voix).</p>')
+                   'Pour entendre les voix anglaises en jouant en français, choisissez English dans Options, Musique et sons, '
+                   '<em>Langue des voix</em> (les sous-titres suivent alors la voix).</p>')
     out.append("")
     out.append(f"<h3>{('Community', 'Communauté')[lang]}</h3>")
     if en:
