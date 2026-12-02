@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Bannières de catégorie de la description CurseForge (pixel art, même identité que la bannière principale).
 
-Une bannière par section de `categories_data.py` : ciel en bandes tramées, crêtes brunes, cristaux cyan,
+Une bannière par section de `categories_data.py` (une section peut regrouper plusieurs groupes de mods) : ciel en bandes tramées, crêtes brunes, cristaux cyan,
 titre anglais en gros, titre français en petit, motif propre à la catégorie, et le nombre de mods lu dans
 `pack/mods.lock.json` (donc à régénérer quand la liste change).
 
     python tools/identite/categories.py                  # écrit docs/identite/categories/*.png
     python tools/identite/categories.py --planche        # écrit aussi la planche de contrôle
-    python tools/identite/categories.py histoire magie   # seulement certaines sections
+    python tools/identite/categories.py histoire magie   # seulement certaines sections (10 bannières au total)
 
 Sans PIL : grille de cellules -> SVG (un <path> par couleur) -> PNG par Edge headless -> palette réduite par ffmpeg.
 Chaque cellule fait 4 px, la bannière 840 x 140 px (CurseForge refuse au-delà de 850 px de large).
@@ -29,7 +29,7 @@ from categories_data import SECTIONS, counts  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "identite" / "categories"
 LOCK = ROOT / "pack" / "mods.lock.json"
-WORK = Path(r"G:/dev-tmp/galactic/description/t")
+WORK = Path(r"G:/dev-tmp/galactic/description-v2/t")
 CELL = 4
 GW, GH = 210, 35  # 840 x 140 px
 
@@ -38,7 +38,7 @@ common.G3.update({
     "0": "###|#.#|#.#|#.#|###", "1": ".#.|##.|.#.|.#.|###", "2": "##.|..#|.#.|#..|###",
     "3": "##.|..#|.#.|..#|##.", "4": "#.#|#.#|###|..#|..#", "5": "###|#..|##.|..#|##.",
     "6": ".##|#..|###|#.#|###", "7": "###|..#|.#.|.#.|.#.", "8": "###|#.#|###|#.#|###",
-    "9": "###|#.#|###|..#|##.",
+    "9": "###|#.#|###|..#|##.", ",": "...|...|...|.#.|#..", "-": "...|...|###|...|...",
 })
 
 # M, N et W en 3 colonnes se confondent : glyphes plus larges pour le petit texte
@@ -672,7 +672,9 @@ def build(key, n_mods):
     title = common.text_bitmap(en)
     assert title.shape[1] <= 121, (key, title.shape)
     cv.bitmap(title, 7, 10, WHITE, DARK)
-    cv.bitmap(text_small(fr), 7, 23, accent, DARK)
+    sous = text_small(fr)
+    assert sous.shape[1] <= 118, (key, sous.shape)  # reste à gauche du motif
+    cv.bitmap(sous, 7, 23, accent, DARK)
     if with_count:
         lab = text_small(f"{n_mods} MODS")
         w = lab.shape[1]
@@ -714,7 +716,7 @@ def main():
     ap.add_argument("sections", nargs="*")
     ap.add_argument("--sortie", default=str(OUT))
     ap.add_argument("--planche", action="store_true")
-    ap.add_argument("--planche-sortie", default=str(ROOT / ".maquettes" / "2026-12-02-description-categories" / "planche.png"))
+    ap.add_argument("--planche-sortie", default=str(ROOT / ".maquettes" / "2026-12-02-description-categories" / "planche-v2.png"))
     a = ap.parse_args()
     lock = json.loads(LOCK.read_text(encoding="utf-8"))["mods"]
     cnt = counts(lock)

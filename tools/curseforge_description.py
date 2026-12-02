@@ -2,7 +2,8 @@
 """Génère docs/curseforge-description.html : description CurseForge, anglais puis français.
 
 Chaque section commence par sa bannière (docs/identite/categories/*.png), suivie d'infos et de la liste des
-mods de la catégorie. La liste vient de pack/mods.lock.json : un mod qui n'a pas de phrase ici est refusé,
+mods de la catégorie. Une bannière peut regrouper plusieurs groupes de mods (histoire, survie et quêtes par
+exemple) : chacun garde son texte et sa liste sous un sous-titre. La liste vient de pack/mods.lock.json : un mod qui n'a pas de phrase ici est refusé,
 et un mod du lock absent de la page aussi.
 
     python tools/curseforge_description.py            # écrit la page
@@ -21,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "identite"))
-from categories_data import SECTIONS, section_of, ASSIGN, counts  # noqa: E402
+from categories_data import SECTIONS, BANNIERES, NOMS_GROUPES, groupe_of, ASSIGN, counts  # noqa: E402
 
 LOCK = ROOT / "pack" / "mods.lock.json"
 PAGE = ROOT / "docs" / "curseforge-description.html"
@@ -414,35 +415,19 @@ def mod_li(m, lang):
 
 
 def liste_section(key, mods, lang):
-    ids = [i for i, k in ASSIGN.items() if k == key]
+    """Liste des mods d'un groupe (clé de categories_data._GROUPS, ou « bibliotheques »)."""
     by_id = {m["id"]: m for m in mods}
-    ms = [by_id[i] for i in ids if i in by_id]
     if key == "bibliotheques":
-        ms = [m for m in mods if section_of(m["id"]) == key]
+        ms = [m for m in mods if groupe_of(m["id"]) == key]
         links = ", ".join(f'<a href="{url(m)}">{html.escape(nom(m))}</a>' for m in ms)
         return len(ms), f"<p>{links}</p>"
+    ms = [by_id[i] for i, k in ASSIGN.items() if k == key and i in by_id]
     return len(ms), "<ul>\n" + "\n".join(mod_li(m, lang) for m in ms) + "\n</ul>"
 
 
 def moitie(lang, mods, total):
     en = lang == 0
     out = []
-    noms_en = {
-        "histoire": "Story and VESTA", "survie": "Survival and oxygen", "technologie": "Technology",
-        "machines": "Big machines", "stockage": "Storage", "magie": "Magic", "exploration": "Exploration",
-        "combat": "Combat and bosses", "agriculture": "Farming and chickens", "construction": "Building",
-        "quetes": "Quest book", "confort": "Comfort", "multijoueur": "Multiplayer", "performance": "Performance",
-        "bibliotheques": "Libraries", "recommandations": "Recommendations", "communaute": "Community",
-    }
-    noms_fr = {
-        "histoire": "Histoire et VESTA", "survie": "Survie et oxygène", "technologie": "Technologie",
-        "machines": "Grandes machines", "stockage": "Stockage et logistique", "magie": "Magie",
-        "exploration": "Exploration et espace", "combat": "Combat et boss", "agriculture": "Agriculture et poulets",
-        "construction": "Construction", "quetes": "Livre de quêtes", "confort": "Confort et interface",
-        "multijoueur": "Multijoueur et serveur", "performance": "Performance et stabilité",
-        "bibliotheques": "Bibliothèques", "recommandations": "Recommandations", "communaute": "Communauté",
-    }
-    noms = noms_en if en else noms_fr
     if en:
         out.append("<p style=\"text-align:center\"><strong>Minecraft 1.21.1 · NeoForge · English and French</strong></p>")
         out.append("<p style=\"text-align:center\"><em>This is my very first modpack. I put a lot of love into it, and every piece of feedback helps!</em></p>")
@@ -469,7 +454,7 @@ def moitie(lang, mods, total):
         out.append("</ul>")
         out.append("")
         out.append("<h2>The mods</h2>")
-        out.append(f"<p>{total} mods, grouped by category below. Each name links to its own page: go and thank the authors. The libraries are listed at the end.</p>")
+        out.append(f"<p>{total} mods, grouped by category below. Each name links to its own page: go and thank the authors. The libraries are listed with the performance mods.</p>")
     else:
         out.append("<p><em>C'est mon tout premier modpack. J'y ai mis beaucoup de cœur, et chaque retour m'aide à l'améliorer !</em></p>")
         out.append("<p>Le vaisseau-colonie <strong>Méridienne</strong> s'est écrasé sur <strong>Ysora</strong>, une planète morte, sans eau, sans vie et sans air respirable. Vous vous réveillez dans l'épave, encore en combinaison, avec une seule alliée : <strong>VESTA</strong>, l'IA du vaisseau, qui vous guide dans le désastre.</p>")
@@ -491,22 +476,27 @@ def moitie(lang, mods, total):
         out.append("</ul>")
         out.append("")
         out.append("<h2>Les mods</h2>")
-        out.append(f"<p>{total} mods, classés par catégorie ci-dessous. Chaque nom mène à la page du mod : allez remercier ses auteurs. Les bibliothèques sont à la fin.</p>")
+        out.append(f"<p>{total} mods, classés par catégorie ci-dessous. Chaque nom mène à la page du mod : allez remercier ses auteurs. Les bibliothèques sont listées avec la performance.</p>")
     out.append("")
-    for key, *_ in SECTIONS:
-        if key in ("recommandations", "communaute"):
+    for key, titre_en, titre_fr, *_ in SECTIONS:
+        if key == "infos":
             continue
-        intro, puces, tete = INFOS[key][lang]
-        out.append(banniere(key, noms[key]))
-        out.append(f"<p>{intro}</p>")
-        if puces:
-            out.append("<ul>\n" + "\n".join(f"<li>{p}</li>" for p in puces) + "\n</ul>")
-        n, lst = liste_section(key, mods, lang)
-        out.append(f"<p><strong>{tete.rstrip(' :')} ({n}){':' if en else ' :'}</strong></p>")
-        out.append(lst)
-        out.append("")
-    # recommandations
-    out.append(banniere("recommandations", noms["recommandations"]))
+        groupes = BANNIERES[key]
+        out.append(banniere(key, (titre_en, titre_fr)[lang].capitalize()))
+        for g in groupes:
+            intro, puces, tete = INFOS[g][lang]
+            if len(groupes) > 1:
+                out.append(f"<h3>{NOMS_GROUPES[g][lang]}</h3>")
+            out.append(f"<p>{intro}</p>")
+            if puces:
+                out.append("<ul>\n" + "\n".join(f"<li>{p}</li>" for p in puces) + "\n</ul>")
+            n, lst = liste_section(g, mods, lang)
+            out.append(f"<p><strong>{tete.rstrip(' :')} ({n}){':' if en else ' :'}</strong></p>")
+            out.append(lst)
+            out.append("")
+    # infos : recommandations puis communauté, sous une seule bannière
+    out.append(banniere("infos", (SECTIONS[-1][1], SECTIONS[-1][2])[lang].capitalize()))
+    out.append(f"<h3>{('Recommendations', 'Recommandations')[lang]}</h3>")
     if en:
         out.append("<p><strong>How long?</strong> Around 150 to 300 hours to complete the quest book solo.</p>")
         out.append("<ul>\n<li>Minimum allocated RAM: 6 GB</li>\n<li>Recommended allocated RAM: 8 GB</li>\n<li>Not compatible with OptiFine (Sodium is included).</li>\n</ul>")
@@ -514,7 +504,7 @@ def moitie(lang, mods, total):
         out.append("<p><strong>Durée :</strong> environ 150 à 300 heures en solo pour finir le livre de quêtes.</p>")
         out.append("<ul>\n<li>RAM allouée minimum : 6 Go</li>\n<li>RAM allouée conseillée : 8 Go</li>\n<li>Pas compatible avec OptiFine (Sodium est inclus).</li>\n</ul>")
     out.append("")
-    out.append(banniere("communaute", noms["communaute"]))
+    out.append(f"<h3>{('Community', 'Communauté')[lang]}</h3>")
     if en:
         out.append('<p>Join the Discord to share your builds, ask for help and follow the updates: <a href="https://discord.gg/NMJB3y69DZ">discord.gg/NMJB3y69DZ</a><br>')
         out.append('Found a bug? Report it on <a href="https://github.com/nicolabcraft/ysora-genese/issues">GitHub</a>.</p>')
@@ -530,7 +520,7 @@ FR_MARK = "<!-- FRANÇAIS -->"
 
 def build_page():
     mods = lock_mods()
-    manque = [m["id"] for m in mods if section_of(m["id"]) != "bibliotheques" and m["id"] not in PHRASES]
+    manque = [m["id"] for m in mods if groupe_of(m["id"]) != "bibliotheques" and m["id"] not in PHRASES]
     if manque:
         sys.exit(f"phrases manquantes pour : {manque}")
     ids = {m["id"] for m in mods}
@@ -604,7 +594,12 @@ def verifier():
             ok = False
             print("  manquants ou en double :", manquants)
     imgs = re.findall(rf'src="{PH}/([^"]+)"', txt)
-    print("images :", len(set(imgs)), "distinctes,", len(imgs), "au total")
+    attendu = len(SECTIONS) + 1  # bannières de section + bannière principale
+    print("images :", len(set(imgs)), "distinctes,", len(imgs), "au total, attendu", attendu, "distinctes")
+    ok &= len(set(imgs)) == attendu and len(imgs) == 2 * len(SECTIONS) + 1
+    cnt = counts(mods)
+    print("somme des comptes par bannière :", sum(cnt.values()), "pour", len(mods), "mods du lock")
+    ok &= sum(cnt.values()) == len(mods)
     print("taille de la page :", len(txt), "caractères")
     return ok
 
