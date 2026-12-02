@@ -11,6 +11,7 @@ import java.util.Set;
 import org.jetbrains.annotations.Nullable;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.mixin.OxygenDistributorInvoker;
 import fr.galacticscience.gscore.oxygen.OxygenCollectorBlockEntity;
 import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
@@ -1355,6 +1356,11 @@ public final class WreckBuilder {
         IEnergyStorage battery = level.getCapability(Capabilities.EnergyStorage.BLOCK, p.distributor, null);
         if (battery != null) {
             battery.receiveEnergy(300, false);
+        }
+        // the bubble from the first tick: otherwise the room stays airless until the distributor's first refresh (up to 5 s), and
+        // the planet tick of Ad Astra eats leaves of the first oak in the meantime (a quarter of them in 3 s)
+        if (level.getBlockEntity(p.distributor) instanceof OxygenDistributorInvoker distributor) {
+            distributor.gscore$tickOxygen(level, p.distributor, level.getBlockState(p.distributor));
         }
         return new Bay(p.floorY, p.distributor, p.collector, p.harvester, p.treeA, p.treeB, p.locker, p.leavesA, p.airCells);
     }

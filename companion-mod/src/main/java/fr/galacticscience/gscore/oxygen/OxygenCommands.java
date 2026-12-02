@@ -21,8 +21,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * Test commands: {@code /gscore oxygen at <pos>}, {@code /gscore oxygen entity <targets>}, {@code /gscore oxygen breath <targets>}
- * and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same questions the game asks.
+ * Test commands: {@code /gscore oxygen at <pos>}, {@code /gscore oxygen entity <targets>}, {@code /gscore oxygen breath <targets>},
+ * {@code /gscore oxygen dome [watch <seconds> | doors]} and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same
+ * questions the game asks.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class OxygenCommands {
@@ -37,6 +38,12 @@ public final class OxygenCommands {
                                 .then(Commands.argument("targets", EntityArgument.entities()).executes(OxygenCommands::entities)))
                         .then(Commands.literal("breath")
                                 .then(Commands.argument("targets", EntityArgument.entities()).executes(OxygenCommands::breath)))
+                        .then(Commands.literal("dome")
+                                .executes(OxygenCommands::dome)
+                                .then(Commands.literal("watch")
+                                        .then(Commands.argument("seconds", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 7200))
+                                                .executes(OxygenCommands::domeWatch)))
+                                .then(Commands.literal("doors").executes(OxygenCommands::domeDoors)))
                         .then(Commands.literal("recipe")
                                 .then(Commands.argument("id", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                                         .executes(OxygenCommands::recipe)))));
@@ -86,6 +93,39 @@ public final class OxygenCommands {
             context.getSource().sendSuccess(() -> Component.literal(line), false);
         }
         return suffocating;
+    }
+
+    /** The emergency module now: air, leaves, machines, airlock (see {@link DomeProbe}). */
+    private static int dome(CommandContext<CommandSourceStack> context) {
+        String line = DomeProbe.describe(context.getSource().getServer());
+        return answer(context, line);
+    }
+
+    /** A fake player in a full suit waits in the dome for that many seconds; a {@code [GS-DOME]} line every 30 s in the log. */
+    private static int domeWatch(CommandContext<CommandSourceStack> context) {
+        int seconds = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "seconds");
+        String line = DomeProbe.start(context.getSource().getServer(), seconds);
+        return answer(context, line);
+    }
+
+    /** Opens both doors of the airlock, as a player who leaves them behind (they should close by themselves). */
+    private static int domeDoors(CommandContext<CommandSourceStack> context) {
+        BlockPos dome = fr.galacticscience.gscore.state.PlanetState.get(context.getSource().getServer()).getDomePos();
+        if (dome == null) {
+            return answer(context, null);
+        }
+        int opened = fr.galacticscience.gscore.wreck.AirlockDoors.openAll(context.getSource().getServer().overworld(), dome);
+        context.getSource().sendSuccess(() -> Component.literal("[GS-DOME] airlock doors opened: " + opened), false);
+        return opened;
+    }
+
+    private static int answer(CommandContext<CommandSourceStack> context, @org.jetbrains.annotations.Nullable String line) {
+        if (line == null) {
+            context.getSource().sendFailure(Component.literal("[GS-DOME] this world has no emergency module"));
+            return 0;
+        }
+        context.getSource().sendSuccess(() -> Component.literal("[GS-DOME] " + line), false);
+        return 1;
     }
 
     private static int recipe(CommandContext<CommandSourceStack> context) {

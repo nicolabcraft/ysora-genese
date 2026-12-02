@@ -3,11 +3,15 @@ package fr.galacticscience.gscore.oxygen;
 import org.jetbrains.annotations.Nullable;
 
 import earth.terrarium.adastra.api.events.AdAstraEvents;
+import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.api.GenesisApi;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -18,6 +22,7 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Who breathes in the overworld of Ysora. Ad Astra declares the overworld airless (datapack override of its planet
@@ -35,9 +40,43 @@ public final class OxygenRules {
     public static final TagKey<EntityType<?>> LIVESTOCK = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath("gscore", "livestock"));
 
-    /** Hooks the entity rule into Ad Astra. Called once at setup. */
+    /**
+     * How far (in blocks, along the six axes) a leaf looks for air. Ad Astra only looks at the six neighbours, so the inside of
+     * a canopy (leaves under leaves) rots even in a working bubble: 4 to 12 leaves of a small oak, enough to starve an Oxygen
+     * Collector that had just what it needed.
+     */
+    public static final int LEAF_SHELTER = 3;
+
+    /** Hooks the entity rule and the leaf rule into Ad Astra. Called once at setup. */
     public static void register() {
         AdAstraEvents.EntityOxygenEvent.register(OxygenRules::entityBreathes);
+        AdAstraEvents.EnvironmentTickEvent.register(OxygenRules::environmentTick);
+    }
+
+    /**
+     * Listener of {@code EnvironmentTickEvent} (random tick of an airless planet, before Ad Astra destroys plants): false spares
+     * the block. A leaf survives when air lies within {@link #LEAF_SHELTER} blocks of it, so a tree that stands in a bubble keeps
+     * its whole canopy. Leaves out in the open still die, and so does a canopy whose bubble goes out.
+     */
+    private static boolean environmentTick(ServerLevel level, BlockPos pos, BlockState state, short temperature) {
+        return !state.is(BlockTags.LEAVES) || !airNear(level, pos, LEAF_SHELTER);
+    }
+
+    /** True when the block or a block up to {@code reach} away along one of the six axes has air (bubble or stage). */
+    public static boolean airNear(Level level, BlockPos pos, int reach) {
+        if (OxygenApi.API.hasOxygen(level, pos)) {
+            return true;
+        }
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (Direction direction : Direction.values()) {
+            for (int step = 1; step <= reach; step++) {
+                if (OxygenApi.API.hasOxygen(level, cursor.setWithOffset(pos, direction.getStepX() * step,
+                        direction.getStepY() * step, direction.getStepZ() * step))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** True when the stage alone makes the whole overworld breathable. */
