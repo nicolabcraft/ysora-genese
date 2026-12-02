@@ -7,8 +7,9 @@ Usage :
 Source des répliques : tools/vesta/lines.json (texte FR et EN, règles de diffusion).
 
 Voix :
-  - elevenlabs (défaut) : voix de bibliothèque « Sarah » (premade), modèle eleven_multilingual_v2, la même voix pour
-    le français et l'anglais. La clé est lue dans la variable d'environnement ELEVENLABS_API_KEY, ou dans le fichier
+  - elevenlabs (défaut) : voix « Voix Sci fi AI » de Nicolas (xMloHcUQTRpj8okKm4wz, voix conçue dans son compte),
+    modèle eleven_multilingual_v2, la même voix pour le français et l'anglais (ancienne voix : Sarah, EXAVITQu4vr4xnSDxMaL,
+    à passer avec --voice). La clé est lue dans la variable d'environnement ELEVENLABS_API_KEY, ou dans le fichier
     donné par --env (ligne ELEVENLABS_API_KEY=...). Elle n'est jamais écrite ni affichée.
   - piper (repli hors ligne, sans clé) : voix fr_FR-siwis-medium et en_GB-alba-medium (CC BY 4.0), moteur piper-tts
     (pip install piper-tts), modèles dans <dossier de travail>/voices (python -m piper.download_voices).
@@ -39,20 +40,21 @@ ROOT = Path(__file__).resolve().parent.parent
 LINES = ROOT / "tools" / "vesta" / "lines.json"
 ASSETS = ROOT / "src" / "main" / "resources" / "assets" / "gscore"
 
-ELEVEN_VOICE = "EXAVITQu4vr4xnSDxMaL"  # Sarah, premade : « Mature, Reassuring, Confident »
+ELEVEN_VOICE = "xMloHcUQTRpj8okKm4wz"  # « Voix Sci fi AI » (voix de Nicolas, conçue sur ElevenLabs) ; avant : Sarah, EXAVITQu4vr4xnSDxMaL
 ELEVEN_MODEL = "eleven_multilingual_v2"
 PIPER_VOICES = {"fr": "fr_FR-siwis-medium", "en": "en_GB-alba-medium"}
 
-# Filtre robot : voix sèche + voix passée dans un ring modulator (porteuse 62 Hz) en parallèle, bitcrush léger, chorus,
-# bande étroite, normalisation, limiteur.
+# Filtre robot LÉGER (la voix de Nicolas est déjà « IA sci-fi » : elle doit rester reconnaissable) : voix sèche + un peu
+# de voix passée dans un ring modulator (porteuse 62 Hz) en parallèle, bitcrush très discret, chorus étroit, bande
+# large, normalisation et limiteur au même niveau qu'avant (moyenne -17 dB, crête -1 dB).
 ROBOT = (
     "[0:a]aformat=sample_rates=44100:channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-50dB,"
     "areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,asplit=2[dry][wet];"
-    "[wet][1:a]amultiply[ring];[dry]volume=0.86[d];[ring]volume=0.9[r];"
+    "[wet][1:a]amultiply[ring];[dry]volume=1.0[d];[ring]volume=0.3[r];"
     "[d][r]amix=inputs=2:duration=first:normalize=0,"
-    "acrusher=bits=12:mode=lin:aa=1:mix=0.3,"
-    "chorus=0.7:0.9:28|41:0.28|0.22:0.25|0.35:1.8|2.2,"
-    "highpass=f=150,lowpass=f=7600,equalizer=f=2400:t=q:w=1.1:g=2.5,"
+    "acrusher=bits=13:mode=lin:aa=1:mix=0.12,"
+    "chorus=0.8:0.9:24|36:0.16|0.12:0.2|0.3:1.6|2.0,"
+    "highpass=f=110,lowpass=f=8200,equalizer=f=2800:t=q:w=1.1:g=1.5,"
     "loudnorm=I=-19:TP=-3:LRA=6,alimiter=limit=0.79,"
     "afade=t=in:d=0.02,areverse,afade=t=in:d=0.06,areverse,apad=pad_dur=0.08[out]"
 )

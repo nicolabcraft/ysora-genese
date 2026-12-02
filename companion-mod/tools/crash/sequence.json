@@ -1,0 +1,266 @@
+{
+  "_comment": "Source de l'ambiance sonore du crash de la Meridienne (cinematique d'intro). tools/gen_crash_audio.py en tire les voix par langue, les effets, assets/gscore/intro/sequence.json (lu par le mod), les evenements de sounds.json et les textes de langue. Temps en secondes depuis le debut de la scene (20 ticks par seconde). Le choc est a 18,0 s (IntroCinematic.IMPACT).",
+  "impactSeconds": 18.0,
+  "speakers": {
+    "ship": {
+      "voice": "Xb7hH8MSUJpSbSDYk0k2",
+      "voiceName": "Alice (premade)",
+      "settings": {
+        "stability": 0.7,
+        "similarity_boost": 0.8,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 1.1
+      },
+      "chain": "highpass=f=220,lowpass=f=5200,equalizer=f=1600:t=q:w=1:g=3,apad=pad_dur=0.35,aecho=0.8:0.55:45|90:0.22|0.12",
+      "loudness": -19,
+      "label": {
+        "fr": "ANNONCE DE BORD",
+        "en": "SHIP ANNOUNCER"
+      },
+      "subtitle": {
+        "fr": "Annonce de bord",
+        "en": "Ship announcement"
+      }
+    },
+    "pilot": {
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "voiceName": "Adam (premade)",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "chain": "highpass=f=380,lowpass=f=3000,acrusher=bits=9:mode=log:aa=0:mix=0.5,acompressor=threshold=0.1:ratio=6:makeup=1",
+      "noise": 0.05,
+      "loudness": -21,
+      "label": {
+        "fr": "PILOTE (RADIO)",
+        "en": "PILOT (RADIO)"
+      },
+      "subtitle": {
+        "fr": "Pilote, radio",
+        "en": "Pilot, radio"
+      }
+    },
+    "control": {
+      "voice": "onwK4e9ZLuTAKqWW03F9",
+      "voiceName": "Daniel (premade)",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.2,
+        "use_speaker_boost": true,
+        "speed": 0.98
+      },
+      "chain": "highpass=f=380,lowpass=f=2900,acrusher=bits=9:mode=log:aa=0:mix=0.55,acompressor=threshold=0.1:ratio=6:makeup=1,volume='if(lt(mod(t,1.15),0.10),0.12,1)':eval=frame",
+      "noise": 0.08,
+      "fadeOut": 0.6,
+      "loudness": -23,
+      "label": {
+        "fr": "CONTRÔLE (RADIO)",
+        "en": "CONTROL (RADIO)"
+      },
+      "subtitle": {
+        "fr": "Contrôle, radio",
+        "en": "Control, radio"
+      }
+    }
+  },
+  "cues": [
+    {
+      "id": "klaxon",
+      "type": "sfx",
+      "t": 0.0,
+      "volume": 0.38,
+      "loop": true,
+      "stop": "impact",
+      "prompt": "Spaceship emergency alarm klaxon, slow repeating two-tone siren heard inside a metal corridor, muffled, ominous, seamless loop",
+      "duration": 6.0,
+      "subtitle": {
+        "fr": "Klaxon d'alerte",
+        "en": "Alert klaxon"
+      }
+    },
+    {
+      "id": "hull_groan",
+      "type": "sfx",
+      "t": 1.0,
+      "volume": 0.7,
+      "prompt": "Huge metal spaceship hull twisting and groaning under stress, long creaking and straining steel, heard from inside",
+      "duration": 4.0,
+      "subtitle": {
+        "fr": "Le métal de la coque se tord",
+        "en": "The hull metal twists"
+      }
+    },
+    {
+      "id": "boom_a",
+      "type": "sfx",
+      "t": 3.1,
+      "volume": 0.75,
+      "prompt": "Distant dull muffled explosion inside a spaceship, deep thud with a rattle of loose metal and debris",
+      "duration": 2.5,
+      "subtitle": {
+        "fr": "Explosion sourde",
+        "en": "Dull explosion"
+      }
+    },
+    {
+      "id": "depressurize",
+      "type": "sfx",
+      "t": 5.0,
+      "volume": 0.45,
+      "prompt": "Air decompression hiss, rapid depressurization leak in a spaceship hull, rushing air with rattling debris, fading out",
+      "duration": 4.0,
+      "subtitle": {
+        "fr": "Dépressurisation",
+        "en": "Depressurization"
+      }
+    },
+    {
+      "id": "reentry",
+      "type": "sfx",
+      "t": 6.0,
+      "volume": 0.5,
+      "stop": "impact",
+      "prompt": "Spacecraft atmospheric re-entry heard from inside the cabin, roaring plasma fire rushing past the hull, rumbling turbulence, building intensity",
+      "duration": 11.0,
+      "subtitle": {
+        "fr": "Rentrée atmosphérique",
+        "en": "Atmospheric re-entry"
+      }
+    },
+    {
+      "id": "boom_b",
+      "type": "sfx",
+      "t": 8.3,
+      "volume": 0.75,
+      "prompt": "Deep muffled explosion far inside a spaceship, heavy bass thump followed by shuddering metal",
+      "duration": 2.5,
+      "subtitle": {
+        "fr": "Explosion sourde",
+        "en": "Dull explosion"
+      }
+    },
+    {
+      "id": "squelch",
+      "type": "sfx",
+      "t": 9.2,
+      "volume": 0.7,
+      "prompt": "Short radio squelch, walkie talkie key click followed by a burst of static hiss",
+      "duration": 1.0,
+      "subtitle": {
+        "fr": "Parasites radio",
+        "en": "Radio static"
+      }
+    },
+    {
+      "id": "metal_tear",
+      "type": "sfx",
+      "t": 14.2,
+      "volume": 0.6,
+      "prompt": "Metal screeching and tearing apart, hull plates ripping loose, violent shriek of tearing steel",
+      "duration": 3.0,
+      "subtitle": {
+        "fr": "Métal arraché",
+        "en": "Metal tearing"
+      }
+    },
+    {
+      "id": "screams",
+      "type": "sfx",
+      "t": 12.9,
+      "volume": 0.22,
+      "prompt": "Distant muffled panicked shouts of a crew heard through a bulkhead, far away, indistinct voices, tense",
+      "duration": 3.0,
+      "subtitle": {
+        "fr": "Cris lointains",
+        "en": "Distant shouts"
+      },
+      "requires": "elevenlabs"
+    },
+    {
+      "id": "radio_fade",
+      "type": "sfx",
+      "t": 19.4,
+      "volume": 0.6,
+      "prompt": "Radio static hiss with faint crackles, a dead radio channel slowly fading out",
+      "duration": 3.0,
+      "subtitle": {
+        "fr": "Radio brouillée",
+        "en": "Radio static"
+      }
+    },
+    {
+      "id": "wake_beep",
+      "type": "sfx",
+      "t": 24.0,
+      "volume": 0.55,
+      "prompt": "A single soft electronic heart monitor beep, clean steady tone held for about half a second, quiet hospital room",
+      "duration": 1.5,
+      "subtitle": {
+        "fr": "Bip",
+        "en": "Beep"
+      }
+    },
+    {
+      "id": "wake_beep",
+      "type": "again",
+      "t": 24.7,
+      "volume": 0.55
+    },
+    {
+      "id": "bord_breach",
+      "type": "voice",
+      "speaker": "ship",
+      "t": 4.95,
+      "fr": "Brèche dans la coque, pont trois. Évacuez vers les modules de survie.",
+      "en": "Hull breach, deck three. Evacuate to the survival modules."
+    },
+    {
+      "id": "radio_pilot",
+      "type": "voice",
+      "speaker": "pilot",
+      "t": 9.4,
+      "fr": "Contrôle, ici la Méridienne ! On a perdu la poussée !",
+      "en": "Control, Meridian here! We've lost thrust!"
+    },
+    {
+      "id": "radio_control",
+      "type": "voice",
+      "speaker": "control",
+      "t": 12.95,
+      "fr": "Répétez... on vous perd !",
+      "en": "Say again... we're losing you!"
+    },
+    {
+      "id": "count_2",
+      "type": "voice",
+      "speaker": "ship",
+      "t": 15.6,
+      "fr": "Deux.",
+      "en": "Two."
+    },
+    {
+      "id": "count_1",
+      "type": "voice",
+      "speaker": "ship",
+      "t": 16.8,
+      "fr": "Un.",
+      "en": "One."
+    }
+  ],
+  "vesta": [
+    {
+      "id": "crash_alarm",
+      "t": 0.2
+    },
+    {
+      "id": "wake",
+      "t": 25.6
+    }
+  ]
+}

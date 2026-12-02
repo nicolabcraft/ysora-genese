@@ -1,5 +1,8 @@
 package fr.galacticscience.gscore.client.intro;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -7,6 +10,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.client.ClientConfig;
 import fr.galacticscience.gscore.client.vesta.VestaClient;
+import fr.galacticscience.gscore.intro.IntroCues;
 import fr.galacticscience.gscore.intro.IntroNetwork;
 import fr.galacticscience.gscore.intro.IntroSounds;
 import net.minecraft.client.Camera;
@@ -24,6 +28,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -50,10 +55,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * watches from a rise, 26 to 46 blocks beside the crash site: the Meridian comes out of the sky trailing fire and smoke, hits the
  * ground, the screen shakes and flashes, fades to black, and the player wakes up where they stand.
  *
- * <p>Timeline in client ticks (20 per second): 0 to 20 fade in; 20 to 200 the ship falls (the descent sound starts at 20, VESTA
- * warns at 15); 200 impact (sound, explosion, flash, shaking); 262 to 292 fade to black; 292 to 336 black; at 336 the camera goes
- * back to the player, the server is told, and 60 more ticks of waking up (the eyes open, two blinks). About 19 s in all. Space or
- * Enter skips straight to the fade to black. The player cannot move or act while it runs and the server makes them immune.
+ * <p>Timeline in client ticks (20 per second): 0 to 20 fade in; 20 to 360 the ship falls (the descent sound starts 9 s before the
+ * impact, VESTA warns at 4); 360 impact (sound, explosion, flash, shaking); 424 to 454 fade to black; 454 to 506 black (silence, then
+ * two beeps); at 506 the camera goes back to the player, the server is told, and 60 more ticks of waking up (the eyes open, two
+ * blinks). About 28 s in all. Space or Enter skips straight to the fade to black. The player cannot move or act while it runs and
+ * the server makes them immune.
+ *
+ * <p>The soundtrack of the fall (klaxon, hull noises, explosions, ship announcer, radio, countdown, re-entry) is a list of cues in
+ * {@link IntroCues} fired at their tick; the voices follow the language of VESTA and have their subtitle box.
  *
  * <p>Everything is ticks and partial ticks, so pausing the game pauses the cinematic.
  */
@@ -64,15 +73,20 @@ public final class IntroCinematic {
     }
 
     private static final int FLIGHT_START = 20;
-    private static final int IMPACT = 200;
-    private static final int FADE_OUT = 262;
-    private static final int BLACK = 292;
-    private static final int RETURN = 336;
+    private static final int IMPACT = 360;
+    private static final int FADE_OUT = 424;
+    private static final int BLACK = 454;
+    private static final int RETURN = 506;
+    /** The descent sound (9.5 s) starts this many ticks before the impact. */
+    private static final int DESCENT_LEAD = 180;
+    private static final int VESTA_ALARM_TICK = 4;
+    /** Ticks the subtitle of a crash voice stays after its sound. */
+    private static final int LINGER = 14;
     private static final int WAKE_TICKS = 60;
     /** Ticks to wait for the world to show up before giving up on the camera (the cinematic is then skipped). */
     private static final int WAIT_LIMIT = 8 * 20;
 
-    private static final double FLIGHT_REACH = 170.0;
+    private static final double FLIGHT_REACH = 190.0;
     private static final double FLIGHT_SLOPE = 0.46;
     private static final double[] DISTANCES = {46.0, 36.0, 26.0};
 
@@ -94,7 +108,18 @@ public final class IntroCinematic {
     private static CameraType savedCameraType;
     @Nullable
     private static SoundInstance descent;
+    /** The sounds of the cues still playing, so that the impact, a skip or the end can cut them. */
+    private static final List<LiveCue> LIVE = new ArrayList<>();
+    @Nullable
+    private static SpokenLine spoken;
     private static final RandomSource RANDOM = RandomSource.create();
+
+    private record LiveCue(IntroCues.Cue cue, SoundInstance sound) {
+    }
+
+    /** The voice whose subtitle is on screen: its cue, the language it speaks, and the ticks between which the box shows. */
+    private record SpokenLine(IntroCues.Cue cue, String language, int from, int until) {
+    }
 
     /** True from the packet to the end of the waking up: the player is out of control. */
     public static boolean isActive() {
@@ -184,6 +209,8 @@ public final class IntroCinematic {
         camera = null;
         shakeRoll = 0.0F;
         stopDescent(minecraft);
+        stopCues(minecraft, false);
+        spoken = null;
         phase = Phase.WAKING;
         ticks = 0;
         sendDone();
@@ -196,10 +223,23 @@ public final class IntroCinematic {
         }
     }
 
+    /** Cuts the sounds of the cues: all of them, or only those that end with the impact. */
+    private static void stopCues(Minecraft minecraft, boolean onlyAtImpact) {
+        LIVE.removeIf(live -> {
+            if (!onlyAtImpact || live.cue.stopAtImpact()) {
+                minecraft.getSoundManager().stop(live.sound);
+                return true;
+            }
+            return false;
+        });
+    }
+
     private static void reset() {
         phase = Phase.OFF;
         camera = null;
         descent = null;
+        LIVE.clear();
+        spoken = null;
         shakeRoll = 0.0F;
         savedCameraType = null;
     }
@@ -213,7 +253,7 @@ public final class IntroCinematic {
 
     private static double flight(float time) {
         double s = Mth.clamp((time - FLIGHT_START) / (IMPACT - FLIGHT_START), 0.0F, 1.0F);
-        return Math.pow(s, 1.7);
+        return Math.pow(s, 1.6);
     }
 
     /** Where the ship is, {@code time} in ticks. Before the flight it waits at the start of its path. */
@@ -286,16 +326,18 @@ public final class IntroCinematic {
 
     private static void tickPlaying(Minecraft minecraft) {
         ticks++;
-        if (ticks == 15) {
+        if (ticks == VESTA_ALARM_TICK) {
             VestaClient.say("crash_alarm");
         }
-        if (ticks == FLIGHT_START) {
+        fireCues(minecraft);
+        if (ticks == IMPACT - DESCENT_LEAD) {
             descent = new SimpleSoundInstance(IntroSounds.DESCENT.get().getLocation(), SoundSource.MASTER, 1.0F, 1.0F,
                     RandomSource.create(), false, 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true);
             minecraft.getSoundManager().play(descent);
         }
         if (ticks == IMPACT) {
             impactEffects(minecraft);
+            stopCues(minecraft, true);
         }
         if (ticks >= FLIGHT_START && ticks < IMPACT) {
             trail(minecraft, ticks);
@@ -307,6 +349,35 @@ public final class IntroCinematic {
         if (ticks >= RETURN) {
             giveBack(minecraft);
         }
+    }
+
+    /** Starts the cues whose tick has come (a cue at tick 0 starts on the first tick). */
+    private static void fireCues(Minecraft minecraft) {
+        for (IntroCues.Cue cue : IntroCues.all()) {
+            if (Math.max(cue.tick(), 1) != ticks) {
+                continue;
+            }
+            String language = VestaClient.language();
+            if (cue.voice() && !ClientConfig.VESTA_VOICE.get()) {
+                showLine(cue, language);
+                continue;
+            }
+            SoundEvent event = IntroSounds.get(cue, language);
+            if (event == null) {
+                continue;
+            }
+            SoundInstance instance = new SimpleSoundInstance(event.getLocation(), cue.voice() ? SoundSource.VOICE : SoundSource.MASTER,
+                    cue.volume(), 1.0F, RandomSource.create(), cue.loop(), 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true);
+            minecraft.getSoundManager().play(instance);
+            LIVE.add(new LiveCue(cue, instance));
+            if (cue.voice()) {
+                showLine(cue, language);
+            }
+        }
+    }
+
+    private static void showLine(IntroCues.Cue cue, String language) {
+        spoken = new SpokenLine(cue, language, ticks, ticks + cue.duration(language) / 50 + LINGER);
     }
 
     private static void moveCamera(Minecraft minecraft) {
@@ -492,6 +563,8 @@ public final class IntroCinematic {
         } else if (phase == Phase.PLAYING && ticks < FADE_OUT) {
             ticks = FADE_OUT;
             stopDescent(minecraft);
+            stopCues(minecraft, false);
+            spoken = null;
         }
     }
 
@@ -560,7 +633,35 @@ public final class IntroCinematic {
                 graphics.drawString(font, hint, width - font.width(hint) - 12, height - (int) (height * 0.11F) - 16, color, false);
             }
         }
+        renderSpokenLine(graphics, delta);
         VestaClient.renderSubtitle(graphics);
+    }
+
+    /** The subtitle box of the ship announcer or the radio, same paper as VESTA's. */
+    private static void renderSpokenLine(GuiGraphics graphics, DeltaTracker delta) {
+        SpokenLine line = spoken;
+        if (line == null || phase != Phase.PLAYING || !ClientConfig.VESTA_SUBTITLES.get()) {
+            return;
+        }
+        if (ticks >= line.until) {
+            spoken = null;
+            return;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        float time = ticks + (minecraft.isPaused() ? 0.0F : delta.getGameTimeDeltaPartialTick(false));
+        float fade = Mth.clamp(Math.min((time - line.from) / 4.0F, (line.until - time) / 6.0F), 0.0F, 1.0F);
+        if (fade <= 0.0F) {
+            return;
+        }
+        Component text = Component.translatable("gscore.intro.line." + line.cue.id());
+        String game = minecraft.options.languageCode;
+        boolean gameFrench = game != null && game.toLowerCase().startsWith("fr");
+        if ((line.language.equals("fr") != gameFrench) && line.cue.text().containsKey(line.language)) {
+            // the voice was forced to another language than the game: the subtitle follows the voice
+            text = Component.literal(line.cue.text().get(line.language));
+        }
+        Component label = Component.translatable("gscore.intro.speaker." + line.cue.speaker());
+        VestaClient.drawBox(graphics, label, text, fade);
     }
 
     private IntroCinematic() {

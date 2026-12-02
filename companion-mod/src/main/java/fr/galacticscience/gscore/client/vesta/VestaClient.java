@@ -152,7 +152,6 @@ public final class VestaClient {
         if (fade <= 0.0F) {
             return;
         }
-        Font font = minecraft.font;
         Component text = Component.translatable("gscore.vesta.line." + current.line.id());
         String game = minecraft.options.languageCode;
         boolean gameFrench = game != null && game.toLowerCase().startsWith("fr");
@@ -160,13 +159,22 @@ public final class VestaClient {
             // the voice was forced to another language than the game: the subtitle follows the voice
             text = Component.literal(current.line.text().get(current.language));
         }
+        drawBox(graphics, Component.literal("VESTA"), text, fade);
+    }
+
+    /**
+     * The subtitle box: a small label, the line, white and orange paper like the lack of air banner. Drawn at the bottom of the
+     * screen; the crash cinematic uses it too for the ship announcer and the radio.
+     */
+    public static void drawBox(GuiGraphics graphics, Component label, Component text, float fade) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Font font = minecraft.font;
         int maxWidth = Math.min(380, graphics.guiWidth() - 60);
         List<FormattedCharSequence> lines = font.split(FormattedText.of(text.getString(), Style.EMPTY), maxWidth);
         int textWidth = 0;
         for (FormattedCharSequence line : lines) {
             textWidth = Math.max(textWidth, font.width(line));
         }
-        Component label = Component.literal("VESTA");
         int width = Math.max(textWidth, font.width(label)) + 26;
         int height = 12 + 11 + lines.size() * 10 + 5;
         int x = (graphics.guiWidth() - width) / 2;
@@ -182,7 +190,7 @@ public final class VestaClient {
         }
     }
 
-    private static int withAlpha(int argb, float alpha) {
+    public static int withAlpha(int argb, float alpha) {
         int a = Mth.clamp((int) (((argb >>> 24) & 0xFF) * alpha), 0, 255);
         return (a << 24) | (argb & 0xFFFFFF);
     }
