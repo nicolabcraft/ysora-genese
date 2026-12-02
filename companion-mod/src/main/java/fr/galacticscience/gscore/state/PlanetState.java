@@ -22,6 +22,11 @@ public final class PlanetState extends SavedData {
     private static final String CORE_DIMENSION_KEY = "core_dimension";
     private static final String CORE_POS_KEY = "core_pos";
     private static final String WRECK_DONE_KEY = "wreck_done";
+    private static final String WAKE_POS_KEY = "wreck_wake_pos";
+    private static final String WAKE_YAW_KEY = "wreck_wake_yaw";
+    private static final String CRASH_POS_KEY = "wreck_crash_pos";
+    private static final String CRASH_HEADING_KEY = "wreck_crash_heading";
+    private static final String DOME_POS_KEY = "wreck_dome_pos";
     private static final String ENGINE_DIMENSION_KEY = "engine_dimension";
     private static final String ENGINE_POS_KEY = "engine_pos";
     private static final String ENGINE_RINGS_KEY = "engine_rings";
@@ -42,6 +47,14 @@ public final class PlanetState extends SavedData {
     private GlobalPos corePos;
     private boolean wreckDone;
     @Nullable
+    private BlockPos wakePos;
+    private float wakeYaw;
+    @Nullable
+    private BlockPos crashPos;
+    private float crashHeading;
+    @Nullable
+    private BlockPos domePos;
+    @Nullable
     private GlobalPos enginePos;
     private int engineRings;
     private boolean silenceBuilt;
@@ -59,6 +72,17 @@ public final class PlanetState extends SavedData {
         state.stage = Mth.clamp(tag.getInt(STAGE_KEY), GenesisStage.MIN, GenesisStage.MAX);
         state.solarStormTicks = Math.max(0, tag.getInt(STORM_KEY));
         state.wreckDone = tag.getBoolean(WRECK_DONE_KEY);
+        if (tag.contains(WAKE_POS_KEY)) {
+            state.wakePos = BlockPos.of(tag.getLong(WAKE_POS_KEY));
+            state.wakeYaw = tag.getFloat(WAKE_YAW_KEY);
+        }
+        if (tag.contains(CRASH_POS_KEY)) {
+            state.crashPos = BlockPos.of(tag.getLong(CRASH_POS_KEY));
+            state.crashHeading = tag.getFloat(CRASH_HEADING_KEY);
+        }
+        if (tag.contains(DOME_POS_KEY)) {
+            state.domePos = BlockPos.of(tag.getLong(DOME_POS_KEY));
+        }
         ResourceLocation dimension = ResourceLocation.tryParse(tag.getString(CORE_DIMENSION_KEY));
         if (dimension != null && tag.contains(CORE_POS_KEY)) {
             state.corePos = GlobalPos.of(ResourceKey.create(Registries.DIMENSION, dimension),
@@ -83,6 +107,17 @@ public final class PlanetState extends SavedData {
         tag.putInt(STAGE_KEY, stage);
         tag.putInt(STORM_KEY, solarStormTicks);
         tag.putBoolean(WRECK_DONE_KEY, wreckDone);
+        if (wakePos != null) {
+            tag.putLong(WAKE_POS_KEY, wakePos.asLong());
+            tag.putFloat(WAKE_YAW_KEY, wakeYaw);
+        }
+        if (crashPos != null) {
+            tag.putLong(CRASH_POS_KEY, crashPos.asLong());
+            tag.putFloat(CRASH_HEADING_KEY, crashHeading);
+        }
+        if (domePos != null) {
+            tag.putLong(DOME_POS_KEY, domePos.asLong());
+        }
         if (corePos != null) {
             tag.putString(CORE_DIMENSION_KEY, corePos.dimension().location().toString());
             tag.putLong(CORE_POS_KEY, corePos.pos().asLong());
@@ -140,6 +175,42 @@ public final class PlanetState extends SavedData {
 
     public void setWreckDone(boolean wreckDone) {
         this.wreckDone = wreckDone;
+        setDirty();
+    }
+
+    /** Where new players wake up inside the wreck (feet position), null on a world without the wreck. */
+    @Nullable
+    public BlockPos getWakePos() {
+        return wakePos;
+    }
+
+    /** Yaw (Minecraft convention) the players look along when they wake up: towards the emergency module. */
+    public float getWakeYaw() {
+        return wakeYaw;
+    }
+
+    /** The point where the Meridian hit the ground (the intro cinematic ends there) and the horizontal heading it flew (degrees, Minecraft yaw). */
+    @Nullable
+    public BlockPos getCrashPos() {
+        return crashPos;
+    }
+
+    public float getCrashHeading() {
+        return crashHeading;
+    }
+
+    /** Centre of the floor of the emergency module (glass dome), null when the wreck has no module. */
+    @Nullable
+    public BlockPos getDomePos() {
+        return domePos;
+    }
+
+    public void setWreckSites(@Nullable BlockPos wakePos, float wakeYaw, @Nullable BlockPos crashPos, float crashHeading, @Nullable BlockPos domePos) {
+        this.wakePos = wakePos;
+        this.wakeYaw = wakeYaw;
+        this.crashPos = crashPos;
+        this.crashHeading = crashHeading;
+        this.domePos = domePos;
         setDirty();
     }
 

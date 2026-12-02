@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.oxygen;
 
 import org.jetbrains.annotations.Nullable;
 
+import fr.galacticscience.gscore.vesta.VestaVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -83,6 +84,7 @@ public final class BreathSystem {
         BreathState state = entity.getData(OxygenAttachments.BREATH.get());
         if (state.distress() && entity instanceof ServerPlayer player) {
             publicSound(player, OxygenSounds.BREATH_DEEP.get(), 0.9F);
+            VestaVoice.say(player, "air_back");
         }
         int max = OxygenConfig.BREATH_RESERVE_SECONDS.get();
         int step = Math.max(1, Mth.ceil(max / (float) OxygenConfig.BREATH_REFILL_SECONDS.get()));
@@ -103,29 +105,32 @@ public final class BreathSystem {
 
     // ------------------------------------------------------------------ sounds
 
-    /** One second of reserve spent: laboured breathing under half, panting under a quarter, VESTA beeps. */
+    /**
+     * One second of reserve spent: laboured breathing under half (with the VESTA chime and her spoken warning the first time),
+     * panting under a quarter, a gasp at the end. The alarm that used to beep here every second is now played by the client
+     * (see {@code OxygenAlarmHud}): a slow loop under half the reserve, with the red pulse on the edges of the screen.
+     */
     private static void warn(ServerPlayer player, int reserve, float level, boolean wasDistress) {
         if (reserve <= 0) {
             publicSound(player, OxygenSounds.GASP.get(), 1.0F);
-            privateSound(player, OxygenSounds.VESTA_ALARM.get(), 0.9F);
         } else if (level <= 0.25F) {
             publicSound(player, OxygenSounds.PANT.get(), 0.9F);
-            privateSound(player, OxygenSounds.VESTA_BEEP.get(), 0.6F);
         } else if (level <= 0.5F) {
             publicSound(player, OxygenSounds.BREATH_SHORT.get(), 0.8F);
             if (!wasDistress) {
                 privateSound(player, OxygenSounds.VESTA_CHIME.get(), 0.8F);
+                VestaVoice.say(player, "breath_low");
             }
         }
     }
 
-    /** Suffocating: the rasp every other second, the alarm every fourth second. */
+    /** Suffocating: the rasp every other second, VESTA says it once at the start. */
     private static void choking(ServerPlayer player, int choke) {
         if (choke % 2 == 1) {
             publicSound(player, OxygenSounds.SUFFOCATE.get(), 1.0F);
         }
-        if (choke % 4 == 1) {
-            privateSound(player, OxygenSounds.VESTA_ALARM.get(), 0.8F);
+        if (choke == 1) {
+            VestaVoice.say(player, "suffocate");
         }
     }
 

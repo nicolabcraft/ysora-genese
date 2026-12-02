@@ -23,6 +23,7 @@ public final class GsConfig {
     public static final ModConfigSpec.DoubleValue FOREST_PROMOTION_CHANCE;
 
     public static final ModConfigSpec.BooleanValue WRECK_ENABLED;
+    public static final ModConfigSpec.BooleanValue INTRO_ENABLED;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -72,6 +73,11 @@ public final class GsConfig {
                 .comment("Build the wreck (crater, hull, loot barrels) and set the world spawn inside it when a new world",
                         "is created. It is built once and never again. The command /gscore wreck place works either way.")
                 .define("enabled", true);
+        INTRO_ENABLED = builder
+                .comment("A player who joins for the first time wakes up inside the wreck, already wearing the Ad Astra space suit",
+                        "with its tank full, and VESTA tells the story (the crash cinematic itself is a client setting).",
+                        "False: new players spawn at the world spawn point like in any world. The commands /gscore intro still work.")
+                .define("introEnabled", true);
         builder.pop();
 
         SPEC = builder.build();

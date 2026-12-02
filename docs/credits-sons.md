@@ -16,6 +16,19 @@ Les sons issus de Freesound sont tous sous licence **Creative Commons 0** (domai
 | `vesta_beep.ogg` | `gscore:oxygen.vesta_beep` | synthétisé par le script (880 Hz, 0,16 s) | propre au projet | sans objet |
 | `vesta_alarm.ogg` | `gscore:oxygen.vesta_alarm` | synthétisé par le script (deux impulsions à 520 Hz) | propre au projet | sans objet |
 
-Aucune voix synthétique n'est utilisée : ElevenLabs n'a pas servi.
+## Voix de VESTA (narration)
 
-Pas encore écoutés par un joueur : les niveaux relatifs (volumes dans `sounds.json`) et les découpes ont été vérifiés par les durées et les crêtes, pas à l'oreille.
+Neuf répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/` et `vesta/en/`, événements `gscore:vesta.<langue>.<id>` (par exemple `vesta.fr.wake`, `vesta.en.wake`). Textes source dans `companion-mod/tools/vesta/lines.json`. Les durées utiles au jeu (`durationMs`) et les textes de sous-titres sont écrits par le script dans `assets/gscore/vesta/lines.json` et les fichiers de langue.
+
+- Voix : **ElevenLabs**, voix de bibliothèque Sarah (`EXAVITQu4vr4xnSDxMaL`), modèle `eleven_multilingual_v2`, puis filtre robot léger avec ffmpeg (modulation en anneau, réducteur de bits, chorus, normalisation, limiteur). Sortie Ogg Vorbis mono 44,1 kHz, qualité 4. La clé est lue dans la variable `ELEVENLABS_API_KEY` ou dans le fichier donné par `--env`, jamais écrite dans le dépôt.
+- Régénération : `PYTHONIOENCODING=utf-8 python -P tools/gen_vesta_voice.py <dossier de travail> --env <fichier .env>` (option `--only id,id` pour quelques répliques, `--force` pour ignorer le cache).
+- Repli hors ligne sans clé : `--backend piper`, voix `fr_FR-siwis-medium` (modèle Piper, corpus SIWIS, CC BY 4.0) et `en_GB-alba-medium` (modèle Piper, corpus Alba, CC BY 4.0) ; licences à revérifier sur la page du modèle avant tout usage. Pas utilisé pour les fichiers livrés.
+- Niveaux mesurés (volumedetect) : `wake` fr crête -1,0 dB, moyenne -17,1 dB ; `wake` en crête -0,9 dB, moyenne -17,7 dB ; `suffocate` fr crête -1,4 dB, moyenne -18,8 dB. Durées (ms, fr / en) : crash_alarm 4598 / 4260, wake 9569 / 6786, exit_wreck 5442 / 5122, enter_dome 8200 / 6742, breath_low 4962 / 3125, suffocate 2388 / 3040, air_back 3027 / 2445, first_machine 3418 / 3157, core_stage1 4680 / 4252.
+
+## Sons de la cinématique et de l'alarme
+
+Synthétisés par `companion-mod/tools/gen_intro_sounds.py` (numpy, aucun échantillon extérieur), propres au projet : `oxygen/alarm.ogg` (0,55 s, deux impulsions, crête -1,9 dB, jouée à 0,8 de volume), `intro/descent.ogg` (9,5 s, crête -3,0 dB), `intro/impact.ogg` (5,0 s, crête -2,5 dB). Sous-titres `subtitles.gscore.oxygen.alarm`, `subtitles.gscore.intro.descent`, `subtitles.gscore.intro.impact`.
+
+Les voix ne sont plus absentes du projet : la note précédente (« Aucune voix synthétique n'est utilisée ») ne vaut que pour les sons du manque d'air listés plus haut.
+
+Pas encore écoutés par un joueur (ni les voix, ni la cinématique) : les niveaux relatifs (volumes dans `sounds.json`) et les découpes ont été vérifiés par les durées et les crêtes, pas à l'oreille.

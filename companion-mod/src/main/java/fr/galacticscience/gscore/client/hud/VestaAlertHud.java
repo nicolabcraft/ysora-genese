@@ -182,6 +182,21 @@ public final class VestaAlertHud {
         graphics.pose().popPose();
     }
 
+    /**
+     * How loud the lack of air is, for the alarm: 0 nothing, 1 the banner is up (reserve or suit under half), 2 urgent (under a
+     * quarter), 3 no air left. Same conditions as the banner, so the alarm and the banner always agree.
+     */
+    static int alarmLevel(LocalPlayer player) {
+        Alert alert = alertFor(player);
+        if (alert == null) {
+            return 0;
+        }
+        if (alert.level <= 0.0F) {
+            return 3;
+        }
+        return alert.urgent ? 2 : 1;
+    }
+
     @Nullable
     private static Alert alertFor(LocalPlayer player) {
         SuitReader.Suit suit = SuitReader.read(player);

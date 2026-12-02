@@ -16,7 +16,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
- * The first time a world is created, builds the wreck at the spawn point and moves the spawn next to the capsule.
+ * The first time a world is created, builds the wreck at the spawn point and moves the world spawn to the cell where players
+ * wake up, inside the fuselage. The wake cell, the crash site and the dome are kept in {@link PlanetState} for the intro.
  * The world is marked as dealt with whatever happens, so the wreck never comes back and never lands on an old world.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
@@ -39,11 +40,12 @@ public final class WreckLifecycle {
             BlockPos vanillaSpawn = overworld.getSharedSpawnPos();
             BlockPos site = WreckBuilder.findSite(overworld, vanillaSpawn);
             WreckBuilder.Result result = WreckBuilder.build(overworld, site, overworld.getSeed());
-            overworld.setDefaultSpawnPos(result.spawn(), 0.0F);
+            overworld.setDefaultSpawnPos(result.spawn(), result.spawnYaw());
+            state.setWreckSites(result.spawn(), result.spawnYaw(), result.crash(), result.crashHeading(), result.domeSpawn());
             server.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);
-            LOGGER.info("Meridian wreck built at {} (default spawn was {}): {} blocks, {} barrels {}, capsule {}, world spawn {}, bay {}",
+            LOGGER.info("Meridian wreck built at {} (default spawn was {}): {} blocks, {} barrels {}, capsule {}, wake cell {} (yaw {}), dome spawn {}, crash {}, bay {}",
                     site, vanillaSpawn, result.changed(), result.barrels().size(), result.barrels(), result.capsule(),
-                    result.spawn(), result.bay());
+                    result.spawn(), result.spawnYaw(), result.domeSpawn(), result.crash(), result.bay());
         } catch (RuntimeException e) {
             LOGGER.error("The Meridian wreck could not be built, the world keeps its default spawn", e);
         }
