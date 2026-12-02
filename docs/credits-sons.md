@@ -27,7 +27,7 @@ Neuf répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/
 
 | Réplique VESTA | FR durée (ms) | FR moyenne / crête (dB) | EN durée (ms) | EN moyenne / crête (dB) |
 |---|---|---|---|---|
-| crash_alarm | 4453 | -17,6 / -1,3 | 4001 | -17,3 / -0,7 |
+| crash_breach (intro, 5,2 s) | 4000 | -17,7 / -1,1 | 3229 | -17,5 / -1,3 |
 | wake | 8920 | -17,2 / -1,0 | 8214 | -17,3 / -1,3 |
 | exit_wreck | 5203 | -17,2 / -1,4 | 4692 | -17,2 / -1,3 |
 | enter_dome | 7411 | -17,7 / -1,3 | 7541 | -17,6 / -1,2 |
@@ -60,8 +60,8 @@ Voix et effets de la cinématique d'intro (client seul), dans `assets/gscore/sou
 | `intro/sfx/klaxon.ogg` | 0,00 | 6000 | -17,2 / -2,1 | 0,38 | ElevenLabs sound effects |
 | `intro/sfx/hull_groan.ogg` | 1,00 | 3554 | -16,9 / -1,9 | 0,7 | ElevenLabs sound effects |
 | `intro/sfx/boom_a.ogg` | 3,10 | 2134 | -18,0 / -2,1 | 0,75 | ElevenLabs sound effects |
-| `intro/fr/bord_breach.ogg` (annonce de bord) | 4,95 | 4251 | -19,4 / -1,9 | 1,0 | ElevenLabs, Alice (premade) |
-| `intro/en/bord_breach.ogg` (ship announcer) | 4,95 | 3606 | -19,5 / -1,7 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/fr/bord_alert.ogg` (annonce de bord) | 0,20 | 4839 | -19,7 / -2,0 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/en/bord_alert.ogg` (ship announcer) | 0,20 | 4541 | -19,1 / -2,1 | 1,0 | ElevenLabs, Alice (premade) |
 | `intro/sfx/depressurize.ogg` | 5,00 | 3355 | -17,0 / -2,0 | 0,45 | ElevenLabs sound effects |
 | `intro/sfx/reentry.ogg` | 6,00 | 9804 | -16,5 / -2,1 | 0,5 | ElevenLabs sound effects |
 | `intro/sfx/boom_b.ogg` | 8,30 | 2383 | -19,5 / -0,5 | 0,75 | ElevenLabs sound effects |

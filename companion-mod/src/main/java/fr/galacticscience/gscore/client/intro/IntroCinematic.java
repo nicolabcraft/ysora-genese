@@ -79,7 +79,8 @@ public final class IntroCinematic {
     private static final int RETURN = 506;
     /** The descent sound (9.5 s) starts this many ticks before the impact. */
     private static final int DESCENT_LEAD = 180;
-    private static final int VESTA_ALARM_TICK = 4;
+    /** VESTA announces the hull breach at 5.2 s (the opening alert is the ship announcer's). Must match tools/crash/sequence.json. */
+    private static final int VESTA_BREACH_TICK = 104;
     /** Ticks the subtitle of a crash voice stays after its sound. */
     private static final int LINGER = 14;
     private static final int WAKE_TICKS = 60;
@@ -326,8 +327,8 @@ public final class IntroCinematic {
 
     private static void tickPlaying(Minecraft minecraft) {
         ticks++;
-        if (ticks == VESTA_ALARM_TICK) {
-            VestaClient.say("crash_alarm");
+        if (ticks == VESTA_BREACH_TICK) {
+            VestaClient.say("crash_breach");
         }
         fireCues(minecraft);
         if (ticks == IMPACT - DESCENT_LEAD) {
