@@ -12,8 +12,6 @@ quests:
     icon: gscore:regolith
     shape: hexagon
     size: 2
-    x: 0
-    y: 4
     description:
       fr:
         - "Mes capteurs sont à moitié aveugles, mais la carte se remplit à mesure que vous marchez. Ce chapitre est votre &ecarnet d'exploration&r : les visages d'Ysora, les pierres tombées du ciel, les ruines laissées avant nous."
@@ -31,13 +29,12 @@ quests:
       - {type: "checkmark"}
     rewards:
       - {type: "item", item: "gscore:survival_ration", count: 2}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: crateres
     dependencies: [intro]
     title: {fr: "Champs de cratères", en: "Crater fields"}
     icon: gscore:cobbled_regolith_stone
-    x: 2
-    y: 0
     description:
       fr:
         - "Ysora a été bombardée longtemps. Les &echamps de cratères&r en gardent la trace : un rebord relevé de pierre pavée de régolithe, un fond creux et lisse. Le sol y est vitrifié par endroits."
@@ -57,8 +54,6 @@ quests:
     dependencies: [intro]
     title: {fr: "Hauts plateaux de basalte", en: "Basalt highlands"}
     icon: minecraft:smooth_basalt
-    x: 2
-    y: 2
     description:
       fr:
         - "Au-dessus des plaines, des plateaux de &ebasalte&r montent jusqu'à plus de cent blocs. Le vent y est constant et la vue dégagée : un bon endroit pour repérer le terrain avant de descendre."
@@ -77,8 +72,6 @@ quests:
     dependencies: [intro]
     title: {fr: "Canyons morts", en: "Dead canyons"}
     icon: minecraft:deepslate
-    x: 2
-    y: 4
     description:
       fr:
         - "Les &ecanyons morts&r fendent la plaine comme des cicatrices. Leurs parois mettent la roche profonde à nu : on y lit les filons sans creuser."
@@ -97,8 +90,6 @@ quests:
     dependencies: [intro]
     title: {fr: "Plaines de glace", en: "Ice plains"}
     icon: gscore:regolith_ice
-    x: 2
-    y: 6
     description:
       fr:
         - "Dans les &eplaines de glace de régolithe&r, une fine couche de glace tassée recouvre le sol par plaques. C'est la seule glace naturelle d'Ysora, et pour longtemps la seule eau que nous aurons."
@@ -118,8 +109,6 @@ quests:
     dependencies: [intro]
     title: {fr: "Retour à l'épave", en: "Back to the wreck"}
     icon: gscore:hull_plating
-    x: 2
-    y: 8
     description:
       fr:
         - "La &eMéridienne&r n'a pas fini de servir. Son blindage, le &ebloc de coque&r, se brise au marteau d'Ex Deorum en ferraille : deux à quatre morceaux à chaque coup."
@@ -139,8 +128,6 @@ quests:
     dependencies: [crateres]
     title: {fr: "La boussole de météorite", en: "The meteorite compass"}
     icon: ae2:meteorite_compass
-    x: 4
-    y: 0
     description:
       fr:
         - "Certains cratères ne sont pas vides : une &emétorite&r y dort, un bloc de pierre céleste caché sous la poussière. &eAE2&r fournit de quoi la trouver, la &eboussole de météorite&r."
@@ -161,8 +148,6 @@ quests:
     icon: ae2:sky_stone_block
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 0
     description:
       fr:
         - "Suivez l'aiguille jusqu'à une &emétorite&r : un cratère rond, une boule de pierre céleste sombre et très dure, parfois un coffre dans la cavité."
@@ -177,13 +162,12 @@ quests:
     rewards:
       - {type: "item", item: "ae2:sky_dust", count: 4}
       - {type: "xp", amount: 70}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: puits
     dependencies: [intro]
     title: {fr: "Le puits des pleurs", en: "The weeping well"}
     icon: malum:tainted_rock
-    x: 4
-    y: 4
     description:
       fr:
         - "Au détour d'un champ, une ruine que je ne reconnais pas : un puits de pierre sombre, des colonnes cassées, un air étrangement lourd. Pas des Architectes. Une autre main a bâti ici, longtemps avant eux."
@@ -203,8 +187,6 @@ quests:
     dependency_requirement: one
     title: {fr: "Premier site fouillé", en: "First site explored"}
     icon: minecraft:brush
-    x: 8
-    y: 2
     description:
       fr:
         - "Une pierre céleste ou un puits sombre : l'un ou l'autre me suffit. Vous avez mis le pied dans un lieu qui n'a pas été fait pour la survie, et c'est ainsi qu'on apprend la forme réelle de cette planète."
@@ -225,8 +207,6 @@ quests:
     icon: gscore:architect_fragment
     shape: hexagon
     size: 1.5
-    x: 10
-    y: 2
     description:
       fr:
         - "Les Architectes ont laissé des &efragments&r : des plaquettes de données gravées, lisibles par mon décodeur une fois traitées à l'&eorbe d'énergie&r de Powah. Pour l'instant, seuls les gardiens en portent. Mes cartes ne montrent pas encore de ruines à fouiller."
@@ -240,13 +220,12 @@ quests:
       - {type: "item", item: "gscore:architect_fragment"}
     rewards:
       - {type: "xp", amount: 90}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: tamis_meca
     dependencies: [glace]
     title: {fr: "Le tamis mécanique", en: "The mechanical sieve"}
     icon: exdeorum:mechanical_sieve
-    x: 4
-    y: 6
     description:
       fr:
         - "Le tamis à la main donne une glace de régolithe pour quatre ou cinq blocs. Pour boire, cuire et cultiver, ce sera bientôt trop lent. Le &etamis mécanique&r d'Ex Deorum tamise tout seul, branché au courant, et accepte les mailles que vous connaissez."
@@ -268,8 +247,6 @@ quests:
     icon: gscore:regolith_ice
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 6
     description:
       fr:
         - "Le Cœur boit l'eau par seaux, les cultures aussi, et le creuset ne rend que 250 mB par morceau de glace. &e256 glaces de régolithe&r représentent plus de mille blocs tamisés : une corvée pour un bras, une promenade pour une machine."
@@ -285,13 +262,13 @@ quests:
       - {type: "item", item: "gscore:survival_ration", count: 8}
       - {type: "item", item: "minecraft:iron_ingot", count: 16}
       - {type: "xp_levels", amount: 6}
+      - {type: loot, reward_table: caisse_ere0}
+      - {type: choice, reward_table: choix_confort}
 
   - id: pylone
     dependencies: [atmosphere:palier1]
     title: {fr: "Un pylône de terraformation", en: "A terraforming pylon"}
     icon: gscore:terraforming_pylon
-    x: 4
-    y: 8
     description:
       fr:
         - "Le &epylône de terraformation&r étend la zone vivante. Posez-le, branchez-le au courant par câble ou tuyau, puis clic droit main vide : je vous donne son rayon, son énergie et ce qu'il attend."
@@ -310,8 +287,6 @@ quests:
     dependencies: [pylone]
     title: {fr: "La steppe naît", en: "The steppe is born"}
     icon: minecraft:dirt
-    x: 6
-    y: 8
     description:
       fr:
         - "Les premières colonnes touchées deviennent une &esteppe terraformée&r : du régolithe qui devient terre stérile, ou terre. Pas de verdure, mais un sol qui boit l'eau au lieu de la rejeter."
@@ -331,8 +306,6 @@ quests:
     dependencies: [steppe, biosphere:palier3]
     title: {fr: "La prairie", en: "The meadow"}
     icon: minecraft:grass_block
-    x: 8
-    y: 8
     description:
       fr:
         - "Au palier de la Biosphère, le pylône change de ton : la &eprairie terraformée&r se couvre d'herbe, de fleurs, et les animaux de ferme reviennent. La steppe déjà faite est refaite au fil des passages."
@@ -353,8 +326,6 @@ quests:
     optional: true
     title: {fr: "La forêt qui vieillit", en: "The aging forest"}
     icon: minecraft:oak_log
-    x: 10
-    y: 8
     description:
       fr:
         - "Une prairie revisitée peut vieillir en &eforêt terraformée&r : de rares pousses de chêne et de bouleau, puis des arbres. C'est lent, c'est le hasard qui travaille."

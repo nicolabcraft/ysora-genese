@@ -8,7 +8,22 @@
 	disable_gui: false
 	drop_book_on_death: false
 	drop_loot_crates: false
-	emergency_items_cooldown: 300
+	emergency_items: [
+		{ count: 1, id: "ad_astra:space_helmet" }
+		{
+			components: {
+				"ad_astra:fluids": [{
+					amount: 1000
+					id: "ad_astra:oxygen"
+				}]
+			}
+			count: 1
+			id: "ad_astra:space_suit"
+		}
+		{ count: 1, id: "ad_astra:space_pants" }
+		{ count: 1, id: "ad_astra:space_boots" }
+	]
+	emergency_items_cooldown: 900
 	fallback_locale: ""
 	grid_scale: 0.5d
 	hide_excluded_quests: false

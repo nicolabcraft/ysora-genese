@@ -209,16 +209,17 @@ class QuestTests(Helpers):
     def test_auto_layout_layers(self):
         qs = [quest("a"), quest("b", dependencies=["a"]), quest("c", dependencies=["a"]),
               quest("d", dependencies=["b", "c"])]
-        book, _ = self.load([chapter(quests_=qs)])
-        pos = quests.auto_layout(book.chapters[0])
-        self.assertEqual(pos["a"][0], 0.0)
+        book, errs = self.load([chapter(quests_=qs)])
+        self.assertFalse(errs, errs.items)
+        pos = book.chapters[0]["layout"]["pos"]
+        self.assertLess(pos["a"][0], pos["b"][0])
         self.assertEqual(pos["b"][0], pos["c"][0])
-        self.assertGreater(pos["b"][0], pos["a"][0])
-        self.assertGreater(pos["d"][0], pos["b"][0])
+        self.assertLess(pos["b"][0], pos["d"][0])
         self.assertNotEqual(pos["b"][1], pos["c"][1])
 
     def test_manual_position_kept(self):
-        book, _ = self.load([chapter(quests_=[quest("a", x=3, y=-1.5)])])
+        book, errs = self.load([chapter(quests_=[quest("a", x=3, y=-1.5)])])
+        self.assertFalse(errs, errs.items)
         out = quests.generate(book)["chapters/c1.snbt"]
         self.assertIn("x: 3.0d", out)
         self.assertIn("y: -1.5d", out)
@@ -501,6 +502,96 @@ class ExtensionTests(Helpers):
         bad({"image": "Bad Id"}, "resource id")
         bad({"image": "ns:a.png", "align": "top"}, "align")
         bad([], "empty list of segments")
+
+
+class LayoutTests(Helpers):
+    """Drawing check: crossings, traversals, hidden secondary lines."""
+
+    def test_geometry(self):
+        import quests_layout as ql
+        self.assertTrue(ql.segments_cross((0, 0), (2, 2), (0, 2), (2, 0)))
+        self.assertFalse(ql.segments_cross((0, 0), (2, 0), (2, 0), (4, 1)))   # shared endpoint
+        self.assertFalse(ql.segments_cross((0, 0), (1, 0), (2, 0), (3, 0)))   # disjoint
+        self.assertAlmostEqual(ql.dist_point_segment((1, 1), (0, 0), (2, 0)), 1.0)
+
+    def test_crossing_fails_the_load(self):
+        qs = [quest("a", x=0, y=0), quest("b", x=0, y=2), quest("c", x=2, y=2, dependencies=["a"]),
+              quest("d", x=2, y=0, dependencies=["b"])]
+        self.assertError([chapter(quests_=qs)], "crossing line")
+
+    def test_line_through_a_quest_fails(self):
+        qs = [quest("a", x=0, y=0), quest("b", x=2, y=0, dependencies=["a"]), quest("c", x=4, y=0, dependencies=["a"])]
+        self.assertError([chapter(quests_=qs)], "through a quest")
+
+    def test_overlap_fails(self):
+        qs = [quest("a", x=0, y=0), quest("b", x=0.5, y=0)]
+        self.assertError([chapter(quests_=qs)], "overlapping")
+
+    def test_hidden_lines_fix_a_crossing(self):
+        qs = [quest("a", x=0, y=0), quest("b", x=0, y=2), quest("c", x=2, y=2, dependencies=["a"]),
+              quest("d", x=2, y=0, dependencies=["b"], hidden_lines=["b"],
+                    description=T(["texte"], ["text"]))]
+        book, errs = self.load([chapter(quests_=qs)])
+        self.assertFalse(errs, errs.items)
+        files = quests.generate(book)
+        ids = quests.assign_ids(book)
+        ch = files["chapters/c1.snbt"]
+        self.assertIn("dep_line_visibility", ch)
+        self.assertIn(ids["c1:b"] + ": false", ch)
+        # the closing note of the description names the hidden requirement, in both languages
+        qd = ids["c1:d"]
+        self.assertIn(f"quest.{qd}.quest_desc", files["lang/fr_fr.snbt"])
+        self.assertIn("Autres pr", files["lang/fr_fr.snbt"])
+        self.assertIn("Other requirements", files["lang/en_us.snbt"])
+
+    def test_hidden_lines_must_be_dependencies(self):
+        qs = [quest("a", x=0, y=0), quest("b", x=2, y=0, hidden_lines=["a"])]
+        self.assertError([chapter(quests_=qs)], "not one of its dependencies")
+
+    def test_mixed_positions_rejected(self):
+        self.assertError([chapter(quests_=[quest("a", x=0, y=0), quest("b")])], "to every quest")
+
+    def test_planar_layout_is_clean_on_a_dense_graph(self):
+        import quests_layout as ql
+        order = [f"q{i}" for i in range(30)]
+        deps = {q: [] for q in order}
+        for i in range(1, 30):
+            deps[order[i]] = [order[(i * 7) % i], order[(i * 3) % i]] if i > 3 else [order[i - 1]]
+            deps[order[i]] = sorted(set(deps[order[i]]))
+        sizes = {q: 1.0 for q in order}
+        pos, hidden = ql.planar_layout(order, deps, sizes)
+        edges = [(d, q) for q in order for d in deps[q] if (d, q) not in hidden]
+        rep = ql.analyse(pos, sizes, edges)
+        self.assertEqual((rep["crossings"], rep["through"], rep["overlaps"]), ([], [], []))
+        # every quest keeps at least one visible line
+        for q in order:
+            if deps[q]:
+                self.assertTrue(any((d, q) not in hidden for d in deps[q]), q)
+
+    def test_repeat_cooldown(self):
+        book, errs = self.load([chapter(quests_=[quest("a", repeatable=True, repeat_cooldown=600)])])
+        self.assertFalse(errs, errs.items)
+        self.assertIn("repeat_cooldown: 600", quests.generate(book)["chapters/c1.snbt"])
+        self.assertError([chapter(quests_=[quest("a", repeat_cooldown=600)])], "needs 'repeatable")
+
+    def test_emergency_items(self):
+        s = Src([chapter()], book={**BOOK, "emergency_items": [
+            {"item": "minecraft:stick", "count": 2},
+            {"item": "minecraft:diamond_pickaxe", "components": {"minecraft:damage": 5}}]})
+        self.addCleanup(s.close)
+        book, errs = quests.load(s.path)
+        self.assertFalse(errs, errs.items)
+        out = quests.generate(book)["data.snbt"]
+        self.assertIn("emergency_items", out)
+        self.assertIn("minecraft:stick", out)
+        self.assertIn("minecraft:damage", out)
+
+    def test_book_has_clean_layout(self):
+        book, errs = quests.load(quests.DEFAULT_SRC)
+        self.assertFalse(errs, errs.items)
+        rows = quests.layout_summary(book)
+        print("\n" + quests.format_layout(rows))
+        self.assertEqual(sum(r["crossings"] + r["through"] + r["overlaps"] for r in rows), 0)
 
 
 class StyleTests(unittest.TestCase):

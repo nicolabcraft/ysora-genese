@@ -12,8 +12,6 @@ quests:
     icon: gscore:genesis_core
     shape: hexagon
     size: 2
-    x: 0
-    y: 6
     description:
       fr:
         - "Les Fragments décodés ont parlé, et les &eÉchos&r avec eux. Voici ce que sont les &ePortes&r : pas des passages, des &eserrures&r. Chacune ferme une salle d'un grand mécanisme enfoui sous la planète, et les Architectes l'ont scellé de l'intérieur."
@@ -39,6 +37,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: gscore:survival_ration, count: 4}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: sylve
     dependencies: [portes]
@@ -46,8 +45,6 @@ quests:
     icon: twilightforest:twilight_oak_sapling
     shape: hexagon
     size: 1.5
-    x: 2
-    y: 1
     description:
       fr:
         - "La première Porte ouverte donne sur &eSylve&r : un crépuscule éternel, des arbres hauts comme des tours, une forêt qui n'existe nulle part ailleurs."
@@ -61,13 +58,12 @@ quests:
       - {type: dimension, dimension: "twilightforest:twilight_forest"}
     rewards:
       - {type: xp_levels, amount: 6}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: trophees
     dependencies: [sylve]
     title: {fr: "Les gardiens de Sylve", en: "The guardians of Sylve"}
     icon: twilightforest:naga_trophy
-    x: 4
-    y: 0
     description:
       fr:
         - "Sylve est tenue par ses propres gardiens. Le &eNaga&r, serpent de pierre, garde la première clairière. Le &eLiche&r, sorcier que la mort n'a pas pu retenir, tient sa tour."
@@ -87,8 +83,6 @@ quests:
     dependencies: [trophees]
     title: {fr: "Lingot ardent", en: "Fiery ingot"}
     icon: twilightforest:fiery_ingot
-    x: 6
-    y: 0
     description:
       fr:
         - "Le &elingot ardent&r s'obtient en forgeant un &eflacon de sang ardent&r avec un &elingot de fer&r. Ce sang vient des créatures du feu de Sylve, plus haut dans ses défis."
@@ -107,8 +101,6 @@ quests:
     dependencies: [sylve]
     title: {fr: "Carminite", en: "Carminite"}
     icon: twilightforest:carminite
-    x: 6
-    y: 2
     description:
       fr:
         - "La &ecarminite&r est une gemme rouge qui relie la magie et la redstone. Elle se prépare d'&eessences de foreuse&r, de &epoudre de redstone&r et d'une &elarme de ghast&r."
@@ -129,8 +121,6 @@ quests:
     icon: minecraft:end_stone
     shape: hexagon
     size: 1.5
-    x: 2
-    y: 10
     description:
       fr:
         - "La deuxième Porte donne sur le &eVide&r : de la pierre pâle suspendue au néant, des îles dérivantes et, loin, un dragon qui n'a pas dormi."
@@ -145,13 +135,12 @@ quests:
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 4}
       - {type: xp_levels, amount: 6}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: draconium
     dependencies: [vide]
     title: {fr: "Draconium", en: "Draconium"}
     icon: draconicevolution:draconium_ingot
-    x: 4
-    y: 10
     description:
       fr:
         - "Le &edraconium&r est le métal de &eDraconic Evolution&r : dense, chargé d'énergie, un peu vivant lui aussi. On le fond, ou on le compacte, comme les autres."
@@ -172,8 +161,6 @@ quests:
     icon: draconicevolution:awakened_core
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 10
     description:
       fr:
         - "Le &enoyau éveillé&r se fabrique par fusion : des &enoyaux wyvern&r, des lingots de draconium éveillé et une étoile du Nether comme catalyseur."
@@ -187,13 +174,12 @@ quests:
       - {type: item, item: draconicevolution:awakened_core}
     rewards:
       - {type: xp, amount: 150}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: antimatiere
     dependencies: [portes]
     title: {fr: "Antimatière", en: "Antimatter"}
     icon: mekanism:pellet_antimatter
-    x: 2
-    y: 4
     description:
       fr:
         - "&eMekanism&r pousse la physique jusqu'à l'antimatière. Elle se produit sous forme de gaz, puis un &ecristalliseur&r la compacte en &epastilles&r."
@@ -212,8 +198,6 @@ quests:
     dependencies: [portes]
     title: {fr: "Circuits ultimes", en: "Ultimate circuits"}
     icon: mekanism:ultimate_control_circuit
-    x: 2
-    y: 7
     description:
       fr:
         - "Le &ecircuit de contrôle ultime&r de &eMekanism&r est la dernière marche : un circuit élite infusé d'&einfusion d'obsidienne raffinée&r dans l'infuseur."
@@ -234,8 +218,6 @@ quests:
     icon: gscore:synthesis_core
     shape: hexagon
     size: 2
-    x: 9
-    y: 5
     description:
       fr:
         - "Dans le &ecœur de fusion&r de Draconic Evolution : le &enoyau éveillé&r en catalyseur, et sur les injecteurs &edeux alliages de Résonance&r, &edeux fragments décodés&r, &eune pastille d'antimatière&r, &eun lingot ardent&r, &ede la carminite&r et &eun circuit ultime&r."
@@ -253,6 +235,7 @@ quests:
       - {type: item, item: gscore:synthesis_core, count: 4}
     rewards:
       - {type: xp, amount: 200}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: chaos
     dependencies: [noyau_eveille]
@@ -260,8 +243,6 @@ quests:
     icon: draconicevolution:chaotic_core
     shape: hexagon
     size: 1.5
-    x: 8
-    y: 12
     description:
       fr:
         - "Le &enoyau chaotique&r est le dernier composant draconique. Il se fusionne autour d'un &egrand éclat du chaos&r, que seul le &eGardien du Chaos&r a laissé."
@@ -275,6 +256,7 @@ quests:
       - {type: item, item: draconicevolution:chaotic_core}
     rewards:
       - {type: xp, amount: 200}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: palier6
     dependencies: [synthese, chaos]
@@ -283,8 +265,6 @@ quests:
     icon: gscore:genesis_core
     shape: hexagon
     size: 2
-    x: 12
-    y: 8
     description:
       fr:
         - "Déposez au Cœur &e4 noyaux de Synthèse&r, &e1 noyau chaotique&r et &e8 clés de Porte&r, puis donnez-lui &e1 000 000 000 FE&r. Il travaille vingt minutes."
@@ -304,14 +284,13 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 8}
       - {type: item, item: minecraft:golden_apple, count: 4}
       - {type: xp_levels, amount: 20}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: suite
     dependencies: [palier6]
     title: {fr: "Le Moteur Stellaire", en: "The Stellar Engine"}
     subtitle: {fr: "Vers la fin", en: "Towards the end"}
     icon: minecraft:nether_star
-    x: 15
-    y: 8
     description:
       fr:
         - "Le noyau d'Ysora répond, les Portes sont ouvertes, et vous détenez les deux sciences. Reste ce pourquoi les Architectes ont échoué : rallumer l'étoile."

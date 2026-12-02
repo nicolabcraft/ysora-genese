@@ -3,11 +3,27 @@ title:
   fr: "Journal de VESTA"
   en: "VESTA Log"
 icon: gscore:regolith
+settings:
+  emergency_items_cooldown: 900      # secondes entre deux retraits (bouton « Objets de secours » du livre)
+emergency_items:                      # la combinaison Ad Astra complète, déjà remplie d'oxygène
+  - {item: "ad_astra:space_helmet"}
+  - item: "ad_astra:space_suit"
+    components: {"ad_astra:fluids": [{id: "ad_astra:oxygen", amount: 1000}]}
+  - {item: "ad_astra:space_pants"}
+  - {item: "ad_astra:space_boots"}
 groups:
+  - id: depart
+    title:
+      fr: "&6Commencer ici"
+      en: "&6Start here"
   - id: histoire
     title:
       fr: "&6Histoire"
       en: "&6Story"
+  - id: guides
+    title:
+      fr: "&bGuides pas à pas"
+      en: "&bStep-by-step guides"
   - id: resonance
     title:
       fr: "&dRésonance"

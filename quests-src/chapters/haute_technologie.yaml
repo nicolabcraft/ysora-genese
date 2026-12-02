@@ -12,8 +12,6 @@ quests:
     icon: oritech:atomic_forge_block
     shape: hexagon
     size: 2
-    x: 0
-    y: 0
     description:
       fr:
         - "Le champ magnétique tient. Les électroniques fines n'ont plus peur du soleil, et avec elles reviennent des machines que les Méridiens n'avaient fait que rêver. Ce chapitre est l'étagère du haut."
@@ -31,14 +29,13 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: gscore:ionic_processor, count: 2}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: or_pulv
     dependencies: [intro]
     title: {fr: "Premières machines Oritech", en: "First Oritech machines"}
     subtitle: {fr: "Tutoriel : pulvérisateur et fonderie", en: "Tutorial: pulverizer and foundry"}
     icon: oritech:pulverizer_block
-    x: 2
-    y: -8
     description:
       fr:
         - "Oritech remplace le four et le broyeur par des machines compactes. Le &epulvérisateur&r transforme un minerai en poussière, la &efonderie&r fond et mélange les métaux. Les deux consomment de l'énergie en continu."
@@ -59,8 +56,6 @@ quests:
     title: {fr: "Le courant d'Oritech", en: "Oritech power"}
     subtitle: {fr: "Tutoriel : générateurs et stockage", en: "Tutorial: generators and storage"}
     icon: oritech:fuel_generator_block
-    x: 4
-    y: -8
     description:
       fr:
         - "Un &egénérateur à combustible&r brûle un carburant, un &egénérateur de base&r ce qu'on lui donne. Ils se placent contre les machines, ou se relient par &econduit d'énergie&r. Un &ecoffre à énergie&r stocke l'excédent."
@@ -82,8 +77,6 @@ quests:
     title: {fr: "Les modules", en: "The addons"}
     subtitle: {fr: "Tutoriel : améliorer une machine", en: "Tutorial: upgrading a machine"}
     icon: oritech:machine_speed_addon
-    x: 6
-    y: -8
     description:
       fr:
         - "Une machine d'Oritech se transforme avec des &emodules&r. Le module de &evitesse&r accélère le travail, celui d'&eefficacité&r réduit la consommation, celui de &erendement&r augmente la sortie. Chacun a un coût en énergie."
@@ -106,8 +99,6 @@ quests:
     title: {fr: "La centrifugeuse", en: "The centrifuge"}
     subtitle: {fr: "Tutoriel : séparer les matières", en: "Tutorial: separating matter"}
     icon: oritech:centrifuge_block
-    x: 8
-    y: -8
     description:
       fr:
         - "La &ecentrifugeuse&r sépare : un minerai concassé donne ses métaux, un fluide donne ses composants. Elle est la plus lente des machines de la première gamme, parce qu'elle fait un travail que d'autres ne font pas."
@@ -131,8 +122,6 @@ quests:
     icon: oritech:centrifuge_block
     shape: hexagon
     size: 1.5
-    x: 10
-    y: -5
     description:
       fr:
         - "&eOritech&r sépare avec une centrifugeuse : concrète, lente, efficace sur les poudres. &eAlchemistry&r sépare avec un dissolveur : plus abstrait, il vous rend des éléments chimiques que vous recomposerez ailleurs."
@@ -146,14 +135,13 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: or_assembleur
     dependencies: [matiere]
     title: {fr: "L'assembleur d'Oritech", en: "The Oritech assembler"}
     subtitle: {fr: "Tutoriel : fabrication par machine", en: "Tutorial: machine crafting"}
     icon: oritech:assembler_block
-    x: 12
-    y: -8
     description:
       fr:
         - "L'&eassembleur&r fabrique des objets complexes à partir de plusieurs entrées : une bobine, un moteur, une batterie, et il rend un composant. Il sert aussi à créer les &eunités de traitement&r qui nourrissent les chaînes suivantes."
@@ -174,8 +162,6 @@ quests:
     title: {fr: "La forge atomique", en: "The atomic forge"}
     subtitle: {fr: "Tutoriel : forge et bras laser", en: "Tutorial: forge and laser arm"}
     icon: oritech:atomic_forge_block
-    x: 14
-    y: -8
     description:
       fr:
         - "La &eforge atomique&r crée des matériaux que le feu seul ne fait pas : l'adamant, le duratium, l'énergite. Un &ebras laser&r posé à côté lui fournit l'énergie de fusion, et c'est lui qui décide de la vitesse."
@@ -199,8 +185,6 @@ quests:
     icon: oritech:processing_unit
     shape: hexagon
     size: 1.5
-    x: 16
-    y: -8
     description:
       fr:
         - "Trente-deux &eunités de traitement&r et seize &esupraconducteurs&r. Chaque unité demande plusieurs étapes (fil, silicium, résine), chaque supraconducteur une forge et un refroidissement. À la main, vous perdriez la journée."
@@ -217,14 +201,14 @@ quests:
       - {type: item, item: oritech:advanced_computing_engine, count: 2}
       - {type: item, item: oritech:duratium_ingot, count: 4}
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: al_dissolveur
     dependencies: [intro]
     title: {fr: "Le dissolveur", en: "The dissolver"}
     subtitle: {fr: "Tutoriel : de l'objet aux éléments", en: "Tutorial: from item to elements"}
     icon: alchemistry:dissolver
-    x: 2
-    y: -3
     description:
       fr:
         - "&eAlchemistry&r voit la matière comme des éléments. Le &edissolveur&r reçoit un objet (un lingot de fer, un bloc de pierre) et rend ses éléments sous forme d'items : du fer, du carbone, du silicium, selon sa composition."
@@ -244,8 +228,6 @@ quests:
     title: {fr: "Le combineur", en: "The combiner"}
     subtitle: {fr: "Tutoriel : recomposer", en: "Tutorial: recomposing"}
     icon: alchemistry:combiner
-    x: 4
-    y: -3
     description:
       fr:
         - "Le &ecombineur&r fait l'inverse : on lui donne des éléments disposés selon un motif, il rend l'objet. C'est une &erecette en grille&r à poser dans son menu, avec des éléments à la place des matières."
@@ -265,8 +247,6 @@ quests:
     title: {fr: "Changer d'état", en: "Changing state"}
     subtitle: {fr: "Tutoriel : liquéfieur, atomiseur, compacteur", en: "Tutorial: liquifier, atomizer, compactor"}
     icon: alchemistry:atomizer
-    x: 6
-    y: -3
     description:
       fr:
         - "Trois machines pour changer la forme d'un élément. Le &eliquéfieur&r fond, l'&eatomiseur&r vaporise, le &ecompacteur&r presse. Elles ne changent pas la matière, seulement la façon dont on peut la transporter."
@@ -290,8 +270,6 @@ quests:
     icon: chemlib:silicon
     shape: hexagon
     size: 1.5
-    x: 8
-    y: -3
     description:
       fr:
         - "Deux cent cinquante-six unités de carbone, deux cent cinquante-six de silicium. Le carbone vient du charbon, le silicium du sable : vous dissolvez les deux en continu et les stockez en pile."
@@ -307,14 +285,14 @@ quests:
     rewards:
       - {type: item, item: chemlib:sulfur, count: 32}
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: al_fission
     dependencies: [al_usine]
     title: {fr: "La chambre de fission", en: "The fission chamber"}
     subtitle: {fr: "Tutoriel : réacteur d'Alchemistry", en: "Tutorial: Alchemistry reactor"}
     icon: alchemistry:fission_chamber_controller
-    x: 10
-    y: -3
     description:
       fr:
         - "La &echambre de fission&r d'Alchemistry coupe un élément en deux plus petits. Un multibloc : un &econtrôleur&r, un &ecœur de fission&r au milieu, des &eparois&r, une &eentrée&r d'éléments, une &esortie&r, et un &eport d'énergie&r."
@@ -337,8 +315,6 @@ quests:
     title: {fr: "La chambre de fusion", en: "The fusion chamber"}
     subtitle: {fr: "Tutoriel : fusionner des éléments", en: "Tutorial: fusing elements"}
     icon: alchemistry:fusion_chamber_controller
-    x: 12
-    y: -3
     description:
       fr:
         - "La &echambre de fusion&r est la sœur de la fission : elle réunit deux éléments pour faire un plus gros. Même squelette de multibloc, avec un &econtrôleur de fusion&r et un &ecœur de fusion&r."
@@ -359,8 +335,6 @@ quests:
     title: {fr: "Les accélérateurs", en: "The accelerators"}
     subtitle: {fr: "Tutoriel : particules de NuclearCraft", en: "Tutorial: NuclearCraft particles"}
     icon: nuclearcraft:linear_accelerator_controller
-    x: 2
-    y: 2
     description:
       fr:
         - "NuclearCraft sait aussi bombarder. L'&eaccélérateur linéaire&r envoie une particule en ligne droite, l'&eaccélérateur en anneau&r la fait tourner jusqu'à la vitesse voulue, puis une chambre de collision la fait heurter une cible."
@@ -383,8 +357,6 @@ quests:
     title: {fr: "Le cœur de fusion", en: "The fusion core"}
     subtitle: {fr: "Tutoriel : réacteur de fusion", en: "Tutorial: fusion reactor"}
     icon: nuclearcraft:fusion_reactor_core
-    x: 4
-    y: 2
     description:
       fr:
         - "Le &eréacteur de fusion&r est un anneau : un &ecœur&r au centre de la chambre, des &econnecteurs&r qui relient l'anneau, des &eélectroaimants&r tout autour, des &eparois&r qui retiennent le plasma."
@@ -410,8 +382,6 @@ quests:
     icon: nuclearcraft:fusion_reactor_core
     shape: hexagon
     size: 1.5
-    x: 14
-    y: -3
     description:
       fr:
         - "&eAlchemistry&r fusionne des éléments pour en produire de nouveaux. &eNuclearCraft&r fusionne des noyaux pour en tirer de l'énergie. Le mot est le même, le but est opposé."
@@ -425,6 +395,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 5}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: nc_usine
     dependencies: [nc_fusion]
@@ -433,8 +404,6 @@ quests:
     icon: nuclearcraft:advanced_processor
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 2
     description:
       fr:
         - "Trente-deux &eprocesseurs avancés&r de NuclearCraft, et seize &ebobines de BSCCO&r pour les aimants. Une machine par étape : l'atelier d'usinage, le fondeur d'alliages, l'assembleur."
@@ -450,14 +419,14 @@ quests:
     rewards:
       - {type: item, item: nuclearcraft:bscco_electromagnet, count: 4}
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: hnn_chambre
     dependencies: [intro, eveil:decode]
     title: {fr: "La chambre de simulation", en: "The simulation chamber"}
     subtitle: {fr: "Tutoriel : Hostile Neural Networks", en: "Tutorial: Hostile Neural Networks"}
     icon: hostilenetworks:sim_chamber
-    x: 2
-    y: 7
     description:
       fr:
         - "Pourquoi chasser une créature quand on peut la simuler ? La &echambre de simulation&r fait tourner un &emodèle de données&r : un petit objet qui retient ce qu'une créature sait faire, et qui s'enrichit chaque fois que vous en tuez une, ou chaque fois qu'on la simule."
@@ -480,8 +449,6 @@ quests:
     title: {fr: "Le fabricateur de butin", en: "The loot fabricator"}
     subtitle: {fr: "Tutoriel : des prédictions aux objets", en: "Tutorial: from predictions to items"}
     icon: hostilenetworks:loot_fabricator
-    x: 4
-    y: 7
     description:
       fr:
         - "La simulation produit des &eprédictions&r : de petits cristaux d'information. Le &efabricateur de butin&r les consomme pour fabriquer les objets qu'une créature laisserait à sa mort."
@@ -505,8 +472,6 @@ quests:
     icon: minecraft:ender_pearl
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 7
     description:
       fr:
         - "Cent vingt-huit perles d'Ender. Le combineur d'Alchemistry n'en fabrique plus : les enderman restent sur Ysora, mais personne n'a envie d'en chasser des centaines. La simulation oui."
@@ -521,14 +486,14 @@ quests:
     rewards:
       - {type: item, item: hostilenetworks:prediction_matrix}
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere5}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: de_fusion
     dependencies: [eveil:decode]
     title: {fr: "La fusion draconique", en: "Draconic fusion"}
     subtitle: {fr: "Tutoriel : noyau et injecteurs", en: "Tutorial: core and injectors"}
     icon: draconicevolution:crafting_core
-    x: 2
-    y: 12
     description:
       fr:
         - "&eDraconic Evolution&r fabrique ses objets en &efusion&r : un &enoyau de fusion&r au centre, des &einjecteurs&r autour de lui, chacun chargé d'un ingrédient. Le geste exact : posez les ingrédients dans les injecteurs, l'objet de base dans le noyau, puis faites un &eclic droit&r sur le noyau pour lancer la recette."
@@ -550,8 +515,6 @@ quests:
     title: {fr: "Le cœur wyvern", en: "The wyvern core"}
     subtitle: {fr: "Tutoriel : premier palier", en: "Tutorial: first tier"}
     icon: draconicevolution:wyvern_core
-    x: 4
-    y: 12
     description:
       fr:
         - "Le &ecœur de draconium&r devient &ecœur wyvern&r par fusion. C'est la brique de tout ce qui vient après : outils, armures, énergie. Il demande de l'&eingot de draconium&r, de l'énergie en quantité et un injecteur de bon palier."
@@ -574,8 +537,6 @@ quests:
     title: {fr: "L'armure du dragon", en: "Dragon's armour"}
     subtitle: {fr: "Tutoriel : plastron wyvern", en: "Tutorial: wyvern chestpiece"}
     icon: draconicevolution:wyvern_chestpiece
-    x: 6
-    y: 12
     description:
       fr:
         - "Le &eplastron wyvern&r est le premier équipement draconique : un objet qui stocke de l'énergie et accueille des &emodules&r (bouclier, vitesse, vol). Il se recharge, il se règle, il se perfectionne."
@@ -597,8 +558,6 @@ quests:
     title: {fr: "Le draconium éveillé", en: "Awakened draconium"}
     subtitle: {fr: "Tutoriel : palier draconique", en: "Tutorial: draconic tier"}
     icon: draconicevolution:awakened_draconium_ingot
-    x: 8
-    y: 12
     description:
       fr:
         - "Le draconium &eéveillé&r est la forme suivante. On le fond à partir du draconium, avec un noyau éveillé de la synthèse. Il porte une énergie si dense que ses blocs brillent dans le noir."
@@ -622,8 +581,6 @@ quests:
     icon: draconicevolution:reactor_core
     shape: hexagon
     size: 2
-    x: 10
-    y: 12
     description:
       fr:
         - "Le &eréacteur draconique&r est un cœur entouré de quatre &estabilisateurs&r, nourri de combustible par des &einjecteurs&r. Il produit une énergie sans commune mesure, et peut exploser s'il est mal tenu. La recette du cœur demande un noyau de synthèse : le pack n'a pas voulu qu'on l'ouvre trop tôt."
@@ -644,6 +601,7 @@ quests:
     rewards:
       - {type: item, item: draconicevolution:awakened_draconium_ingot, count: 4}
       - {type: xp_levels, amount: 15}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: convergence
     dependencies: [or_usine, fusion, nc_usine, hnn_usine, de_reacteur]
@@ -652,8 +610,6 @@ quests:
     icon: gscore:synthesis_core
     shape: hexagon
     size: 2
-    x: 18
-    y: 2
     description:
       fr:
         - "Vous avez monté cinq arsenaux : des machines qui s'améliorent, des éléments qui se recomposent, des particules qui se heurtent, des créatures qu'on simule, un dragon qu'on a fini par comprendre."
@@ -668,3 +624,4 @@ quests:
     rewards:
       - {type: item, item: gscore:ionic_processor, count: 4}
       - {type: xp_levels, amount: 20}
+      - {type: loot, reward_table: caisse_ere6}

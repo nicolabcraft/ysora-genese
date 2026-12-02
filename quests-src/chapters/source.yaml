@@ -12,8 +12,6 @@ quests:
     icon: ars_nouveau:source_gem
     shape: hexagon
     size: 2
-    x: 0
-    y: 0
     description:
       fr:
         - "Vous m'entendez, n'est-ce pas ? Ne cherchez pas d'émetteur : je suis un &eÉcho&r, ce qu'un chant laisse dans la pierre quand la bouche s'est tue. Nous étions les Architectes, et nous chantions. Ce n'est pas une image."
@@ -31,13 +29,12 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: ars_nouveau:source_gem, count: 4}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: livre_sorts
     dependencies: [intro]
     title: {fr: "Un livre qui s'ouvre", en: "A book that opens"}
     icon: ars_nouveau:novice_spell_book
-    x: 2
-    y: 0
     description:
       fr:
         - "Le &elivre de sorts du novice&r se fabrique sans magie : sans forme, un &elivre&r et quatre outils de fer, une pelle, une pioche, une hache et une épée, en vrac dans la grille."
@@ -51,13 +48,12 @@ quests:
       - {type: item, item: ars_nouveau:novice_spell_book}
     rewards:
       - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: scribe
     dependencies: [livre_sorts]
     title: {fr: "La table du scribe", en: "The scribe's table"}
     icon: ars_nouveau:scribes_table
-    x: 4
-    y: 0
     description:
       fr:
         - "On ne trouve pas les glyphes, on les &eapprend&r. La &etable du scribe&r se fait avec des dalles d'archibois, des pépites d'or et des bûches d'archibois."
@@ -76,8 +72,6 @@ quests:
     dependencies: [scribe]
     title: {fr: "Trois glyphes pour une phrase", en: "Three glyphs for a sentence"}
     icon: ars_nouveau:blank_glyph
-    x: 6
-    y: 0
     description:
       fr:
         - "Un sort est une phrase : une &eforme&r (comment il part), puis des &eeffets&r (ce qu'il fait), éventuellement des &eaugments&r. Apprenez à la table &etrois glyphes&r de votre choix, dont une forme."
@@ -91,13 +85,12 @@ quests:
       - {type: checkmark, title: {fr: "Avoir appris trois glyphes", en: "Have learned three glyphs"}}
     rewards:
       - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: premier_sort
     dependencies: [glyphes]
     title: {fr: "Une phrase, un effet", en: "A sentence, an effect"}
     icon: ars_nouveau:source_jar
-    x: 8
-    y: 0
     description:
       fr:
         - "Composez un sort dans le livre, sélectionnez-le avec la molette ou la touche de changement de sort, puis clic droit pour le lancer. Observez la jauge de mana : elle se vide, puis se remplit, doucement."
@@ -117,8 +110,6 @@ quests:
     title: {fr: "Le lien volcanique", en: "The volcanic sourcelink"}
     subtitle: {fr: "Source, voie 1", en: "Source, path 1"}
     icon: ars_nouveau:volcanic_sourcelink
-    x: 2
-    y: -3
     description:
       fr:
         - "Un &elien de Source&r transforme le monde en Source et la verse dans les pots voisins. Le &evolcanique&r consomme des objets combustibles : plus la matière brûle fort, plus il donne, et l'&earchibois&r est son mets favori."
@@ -132,14 +123,13 @@ quests:
       - {type: item, item: ars_nouveau:volcanic_sourcelink}
     rewards:
       - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: agronomique
     dependencies: [intro]
     title: {fr: "Le lien agronomique", en: "The agronomic sourcelink"}
     subtitle: {fr: "Source, voie 2", en: "Source, path 2"}
     icon: ars_nouveau:agronomic_sourcelink
-    x: 2
-    y: -6
     description:
       fr:
         - "Le &eagronomique&r tire la Source de la croissance des cultures et des arbres dans un rayon de &e15 blocs&r. Les plantes magiques lui donnent un bonus : &emagebloom&r, buissons de baies de Source, jeunes pousses d'archibois."
@@ -160,8 +150,6 @@ quests:
     title: {fr: "L'un ou l'autre", en: "One or the other"}
     subtitle: {fr: "Choix : brûler ou cultiver", en: "Choice: burn or grow"}
     icon: ars_nouveau:source_jar
-    x: 4
-    y: -4
     description:
       fr:
         - "Deux manières de produire la Source, et vous n'avez besoin que d'une pour continuer. Le &evolcanique&r est brutal et rapide, il se nourrit de bois. L'&eagronomique&r est lent et vivant, il se nourrit de champs que vous entretiendrez de toute façon."
@@ -180,8 +168,6 @@ quests:
     dependencies: [reseau_source]
     title: {fr: "Le relais et la baguette", en: "The relay and the wand"}
     icon: ars_nouveau:relay
-    x: 6
-    y: -4
     description:
       fr:
         - "La Source ne marche pas toute seule. Un &erelais&r (quatre coins d'or autour d'un bloc de gemmes de Source) la porte d'un pot à un autre, jusqu'à &e30 blocs&r."
@@ -196,6 +182,7 @@ quests:
       - {type: item, item: ars_nouveau:dominion_wand}
     rewards:
       - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: usine_source
     dependencies: [relais, biosphere:imbuement]
@@ -204,8 +191,6 @@ quests:
     icon: ars_nouveau:source_gem_block
     shape: gear
     size: 1.5
-    x: 8
-    y: -4
     description:
       fr:
         - "Une gemme de Source naît dans la &echambre d'imprégnation&r : une améthyste ou un lapis au centre, &e500 de Source&r, et c'est tout. Il en faut une par lingot d'alliage de Résonance, et le Cœur vous demandera de l'alliage par dizaines."
@@ -220,14 +205,13 @@ quests:
     rewards:
       - {type: item, item: ars_nouveau:source_gem_block, count: 4}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: plantation
     dependencies: [agronomique]
     title: {fr: "Un champ qui chante", en: "A field that sings"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: ars_nouveau:magebloom_fiber
-    x: 4
-    y: -8
     description:
       fr:
         - "Le &emagebloom&r est la plante de la Source : bleue la nuit, elle donne des &efibres&r qui entrent dans les fils d'armure, les parchemins et les tissus. Et le lien agronomique lui paie un bonus."
@@ -247,8 +231,6 @@ quests:
     dependencies: [relais]
     title: {fr: "Le brasier des rituels", en: "The ritual brazier"}
     icon: ars_nouveau:ritual_brazier
-    x: 6
-    y: 3
     description:
       fr:
         - "Un rituel se fait dans un &ebrasier&r : un piédestal d'arcane, un bloc de gemmes de Source et trois lingots d'or, sans forme."
@@ -267,8 +249,6 @@ quests:
     dependencies: [brasier]
     title: {fr: "Le rituel de la récolte", en: "The ritual of harvest"}
     icon: ars_nouveau:ritual_harvest
-    x: 8
-    y: 2
     description:
       fr:
         - "La tablette de &erécolte&r se fait avec une bûche d'archibois vert, une essence de terre et une houe de fer. Le rituel lance l'effet de moisson sur toutes les cultures proches, et dépose le butin dans un coffre posé contre le brasier."
@@ -282,13 +262,12 @@ quests:
       - {type: item, item: ars_nouveau:ritual_harvest}
     rewards:
       - {type: xp, amount: 45}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: rituel_vie
     dependencies: [brasier]
     title: {fr: "Croissance et élevage", en: "Growth and husbandry"}
     icon: ars_nouveau:ritual_overgrowth
-    x: 8
-    y: 4
     description:
       fr:
         - "Deux rituels pour la vie. &eLuxuriance&r applique de temps en temps de la poudre d'os autour du brasier ; avec un bloc d'os en offrande, il fait grandir les bébés animaux plus vite. &eFertilité&r pousse les animaux proches à se reproduire, sauf s'ils sont déjà vingt."
@@ -308,8 +287,6 @@ quests:
     dependencies: [brasier]
     title: {fr: "Un compagnon lié", en: "A bound companion"}
     icon: ars_nouveau:ritual_binding
-    x: 8
-    y: 6
     description:
       fr:
         - "Le rituel de &eliaison&r transforme une créature proche en &escript lié&r. Lancez-le près d'un &eStarbuncle&r : ils rôdent dans les bois en quête de pépites d'or, et approchent de qui tient une pépite en main."
@@ -323,14 +300,13 @@ quests:
       - {type: advancement, advancement: ars_nouveau:familiar, title: {fr: "Apprendre un familier", en: "Learn a familiar"}}
     rewards:
       - {type: xp_levels, amount: 3}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: roue
     dependencies: [familier]
     title: {fr: "La roue du Starbuncle", en: "The Starbuncle wheel"}
     subtitle: {fr: "Ars Creo", en: "Ars Creo"}
     icon: ars_creo:starbuncle_wheel
-    x: 10
-    y: 6
     description:
       fr:
         - "Un charme de Starbuncle et une &eroue à eau&r de Create, sans forme : la &eroue de Starbuncle&r est une roue où court une créature enchantée. Elle produit de la &erotation&r pour Create, sans vent ni cours d'eau."
@@ -351,8 +327,6 @@ quests:
     title: {fr: "Une rotation, deux sources", en: "One rotation, two sources"}
     subtitle: {fr: "Choix : magie ou vent", en: "Choice: magic or wind"}
     icon: create:shaft
-    x: 12
-    y: 6
     description:
       fr:
         - "Pour faire tourner une usine de Create, vous avez le choix : la &eroue de Starbuncle&r, qui ne dépend de rien d'extérieur mais a besoin d'une créature et d'or, ou le &emoulin à vent&r de l'ère passée, gratuit mais plus capricieux."
@@ -371,8 +345,6 @@ quests:
     dependencies: [premier_sort]
     title: {fr: "Le livre de l'apprenti", en: "The apprentice's book"}
     icon: ars_nouveau:apprentice_spell_book
-    x: 10
-    y: 0
     description:
       fr:
         - "Le livre de novice est étroit. À l'&eappareil d'enchantement&r, posez-le au centre, et sur les piédestaux : &eune obsidienne&r, &etrois diamants&r, &edeux blocs de quartz&r et &edeux bâtons de blaze&r."
@@ -386,14 +358,13 @@ quests:
       - {type: item, item: ars_nouveau:apprentice_spell_book}
     rewards:
       - {type: xp_levels, amount: 3}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: ecole_feu
     dependencies: [apprenti]
     title: {fr: "École du feu", en: "School of fire"}
     subtitle: {fr: "Ars Elemental, voie 1", en: "Ars Elemental, path 1"}
     icon: ars_elemental:lesser_fire_focus
-    x: 12
-    y: -2
     description:
       fr:
         - "&eArs Elemental&r ajoute quatre écoles au carnet. La première demande un &efoyer mineur de feu&r : un cristal qui renforce les sorts de feu et réduit leur coût."
@@ -413,8 +384,6 @@ quests:
     title: {fr: "École de l'eau", en: "School of water"}
     subtitle: {fr: "Ars Elemental, voie 2", en: "Ars Elemental, path 2"}
     icon: ars_elemental:lesser_water_focus
-    x: 12
-    y: 0
     description:
       fr:
         - "Le &efoyer mineur d'eau&r protège et guérit. Sur une planète qui vient de retrouver la pluie, il a quelque chose d'ironique."
@@ -428,14 +397,13 @@ quests:
       - {type: item, item: ars_elemental:lesser_water_focus}
     rewards:
       - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: ecole_air
     dependencies: [apprenti]
     title: {fr: "École de l'air", en: "School of air"}
     subtitle: {fr: "Ars Elemental, voie 3", en: "Ars Elemental, path 3"}
     icon: ars_elemental:lesser_air_focus
-    x: 12
-    y: 2
     description:
       fr:
         - "Le &efoyer mineur d'air&r donne de la vitesse, de la portée et des chutes plus douces. Les Portes des Architectes se franchissent mieux quand on tombe avec grâce."
@@ -455,8 +423,6 @@ quests:
     title: {fr: "École de la terre", en: "School of earth"}
     subtitle: {fr: "Ars Elemental, voie 4", en: "Ars Elemental, path 4"}
     icon: ars_elemental:lesser_earth_focus
-    x: 12
-    y: 4
     description:
       fr:
         - "Le &efoyer mineur de terre&r est celui des bâtisseurs : murs, piques, ténacité. Il va bien avec un champ qu'il faut défendre."
@@ -470,6 +436,7 @@ quests:
       - {type: item, item: ars_elemental:lesser_earth_focus}
     rewards:
       - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: maitrise
     dependencies: [ecole_feu, ecole_eau, ecole_air, ecole_terre]
@@ -477,8 +444,6 @@ quests:
     title: {fr: "Une école maîtrisée", en: "A mastered school"}
     subtitle: {fr: "Choix : une école suffit", en: "Choice: one school is enough"}
     icon: ars_elemental:mark_of_mastery
-    x: 14
-    y: 0
     description:
       fr:
         - "Les Architectes ne maîtrisaient pas tout : ils choisissaient une voix et la perfectionnaient jusqu'au silence. Faites de même avec la &emarque de maîtrise&r d'Ars Elemental."
@@ -497,8 +462,6 @@ quests:
     dependencies: [relais]
     title: {fr: "Le lutrin et ses réserves", en: "The lectern and its stores"}
     icon: ars_nouveau:repository
-    x: 6
-    y: -2
     description:
       fr:
         - "Un &edépôt&r contient autant qu'un grand coffre, et garde son nom si vous le renommez. Quatre dépôts, un &econtrôleur&r pour les relier, et vous avez une réserve rangée sans effort."
@@ -520,8 +483,6 @@ quests:
     icon: ars_nouveau:archmage_spell_book
     shape: hexagon
     size: 1.5
-    x: 14
-    y: -4
     description:
       fr:
         - "Le sommet du carnet : le &elivre de l'archimage&r. Il s'obtient à l'appareil d'enchantement, depuis le livre de l'apprenti, avec des matériaux rares que le carnet liste dans son entrée."
@@ -536,6 +497,7 @@ quests:
     rewards:
       - {type: xp_levels, amount: 6}
       - {type: item, item: ars_nouveau:source_gem_block, count: 2}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: couplet
     dependencies: [archimage, rituel_recolte]
@@ -543,8 +505,6 @@ quests:
     title: {fr: "Le dernier couplet", en: "The last verse"}
     subtitle: {fr: "Un Écho se souvient", en: "An Echo remembers"}
     icon: ars_nouveau:music_disc_aria_biblio
-    x: 16
-    y: -2
     description:
       fr:
         - "Vous parlez, maintenant. Alors je peux vous dire ce que nous n'avons pas su dire à nos enfants. Chaque année, l'étoile répondait un peu plus bas à notre chant. Nous avons cru à un caprice, puis à une erreur de métrique."

@@ -32,7 +32,10 @@ icon: gscore:regolith            # icône par défaut des chapitres sans icône
 groups:                          # l'ordre de la liste est l'ordre dans le livre
   - id: genese
     title: {fr: "&6Genèse", en: "&6Genesis"}
-settings: {}                     # optionnel : surcharge de data.snbt (ex. default_quest_shape: "square")
+settings: {}                     # optionnel : surcharge de data.snbt (ex. emergency_items_cooldown: 900)
+emergency_items:                 # optionnel : objets du bouton « Objets de secours » natif de FTB Quests
+  - {item: ad_astra:space_helmet}
+  - {item: ad_astra:space_suit, components: {...}}   # composants comme une récompense `item`
 ```
 
 ## Chapitre
@@ -88,15 +91,23 @@ Les textures du jeu (par exemple `ftbquests:textures/...`) sont acceptées. Pour
 | `min_width` | non | largeur minimale du panneau, entier > 0 |
 | `icon_scale` | non | échelle de l'icône, nombre > 0 |
 | `dependencies` | non | liste d'ids locaux ou `chapitre:quete` |
+| `hidden_lines` | non | liste d'ids pris parmi `dependencies` : la ligne vers cette dépendance n'est pas dessinée (`dep_line_visibility`). Utile sur une quête qui a une position manuelle. Avec le placement automatique, le générateur masque lui-même les lignes qui croiseraient autre chose et ajoute à la fin de la description une note « autres prérequis » qui les nomme |
 | `dependency_requirement` | non | `all` (défaut) ou `one` |
 | `optional` | non | quête facultative |
 | `hide_until_deps_visible` | non | cachée tant que les dépendances ne sont pas visibles |
 | `hide_until_deps_complete` | non | cachée tant que les dépendances ne sont pas terminées |
 | `invisible` | non | quête invisible (ancre) ; `invisible_until_tasks: N` (entier >= 0) règle le nombre de tâches qui la révèlent |
 | `tasks` | oui | au moins une |
+| `repeatable` | non | quête qui se refait ; `repeat_cooldown: N` (secondes, entier > 0, exige `repeatable: true`) impose un délai entre deux récompenses |
 | `rewards` | non | |
 
 Toute clé inconnue est une erreur (protège des fautes de frappe).
+
+### Placement automatique et contrôle des lignes
+
+Aucune quête du livre n'a de `x`/`y` : le générateur place chaque chapitre tout seul (`tools/quests_layout.py`). Chaque quête a pour parent principal sa dépendance la plus profonde, l'arbre ainsi formé est étalé sur une ligne par feuille (donc sans croisement), les colonnes s'élargissent quand un éventail est raide. Une dépendance secondaire n'est dessinée que si sa ligne ne croise ni ne frôle rien, sinon elle est masquée.
+
+`python tools/quests.py layout` affiche par chapitre le nombre de lignes, de lignes masquées, de **croisements** (deux lignes qui se coupent), de **traversées** (une ligne qui passe à moins d'une demi-quête d'une autre quête) et de **chevauchements** (quêtes trop proches). `build` et `python tools/test_quests.py` échouent si l'un de ces trois nombres dépasse 0, y compris pour un chapitre à positions manuelles. Les jalons sont en `shape: hexagon`.
 
 ## Tâches
 
@@ -228,6 +239,14 @@ Dans une `description`, une ligne peut être :
 
 Clés d'un segment : `text`*, `color` (nom Minecraft, `rainbow` ou `#RRGGBB`), `bold`, `italic`, `underlined`, `hover` (info-bulle), et au plus un parmi `url` (`http://` ou `https://`, ouvre le lien), `quest` (id de quête, `chapitre:quete` ou local : ouvre cette quête), `command` (commence par `/`, exécute la commande). Une quête inconnue est une erreur.
 
+## Liens du livre
+
+`url: "@site"`, `"@discord"` ou `"@bugs"` dans un segment de texte riche est remplacé à la génération par l'adresse déclarée dans le dictionnaire `LINKS` de `tools/quests.py`. Un seul endroit à modifier. **L'adresse Discord est provisoire** (`TODO`) : la remplacer par l'invitation réelle avant de publier.
+
+## Illustrations du livre
+
+`python tools/quests_images.py` dessine (Pillow) en français et en anglais les schémas du livre à partir des vraies textures des mods (jars du cache de `packtool fetch`) et les écrit dans `pack/overrides/kubejs/assets/gscore/textures/quests/` (`parcours`, `minerai_x2`, `minerai_meka`, `gaz`, `uranium`, `fission`, `evaporation`, chacune `_fr` et `_en`). Ce ne sont pas des captures du jeu. Les proportions de chaque image doivent rester celles de `width`/`height` déclarés dans la description (`{image:gscore:textures/quests/...}`). `--check` vérifie seulement que les textures existent. Police : Segoe UI, Arial ou DejaVu, ou `GS_FONT=<fichier .ttf>`.
+
 ## Contrôle de style
 
 `python tools/quests.py style` (et `python tools/test_quests.py`, qui l'affiche) mesure par chapitre : part de quêtes sans dépendance, part optionnelle, part de quêtes dont les récompenses sont seulement de l'XP, quêtes sans description, quêtes sans récompense. Cibles de l'étude de référence : sans dépendance au moins 10 %, optionnelles au moins 20 %, XP seule au plus 50 %. Une valeur hors cible porte une `*` : **avertissement seulement**. Une quête sans description ou sans récompense **fait échouer** le test (et la commande `style`).
@@ -239,4 +258,4 @@ Clés d'un segment : `text`*, `color` (nom Minecraft, `rainbow` ou `#RRGGBB`), `
 
 ## Exemples vivants
 
-Les trois quêtes `conseil_filtres`, `conseil_minerais` et `conseil_ancre` du chapitre `stockage` (avec `quests-src/reward_tables/conseils.yaml` et les réglages et images du début du chapitre) servent de preuve de chaque ajout : filtres, textes riches, pagebreak, images, forme `none`, quête invisible, quête cachée jusqu'à ses dépendances, récompenses `loot`, `choice`, `random`, `all_table`, `toast` et `credits`. À retirer quand le livre sera réécrit.
+Les chapitres `accueil` (parcours, liens, récompense de secours répétable), `guide_minerais`, `guide_nucleaire` et `guide_machines` (guides pas à pas avec images, liens de quête, tâches facultatives) montrent les ajouts les plus récents. Les tables de récompenses sont dans `quests-src/reward_tables/butin.yaml` : une caisse par ère (`caisse_ere0` à `caisse_ere6`, tirage au sort), `trouvaille` (bonus rare), `choix_lingots` et `choix_confort` (au choix). Règle : une caisse ne contient jamais un objet de l'ère suivante.

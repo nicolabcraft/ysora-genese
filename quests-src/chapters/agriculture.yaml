@@ -12,8 +12,6 @@ quests:
     icon: gscore:spirulina
     shape: hexagon
     size: 2
-    x: 0
-    y: 0
     description:
       fr:
         - "&eVESTA&r. Vous avez réussi la spiruline, ce qui est plus que ce que mes projections annonçaient. Mais une planète ne se nourrit pas d'algues en barrette. Il va falloir apprendre à cultiver, à cuisiner, à élever, et à le faire sans y passer vos journées."
@@ -31,13 +29,12 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: gscore:survival_ration, count: 2}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: batterie
     dependencies: [intro]
     title: {fr: "Une batterie de tonneaux", en: "A battery of barrels"}
     icon: exdeorum:oak_barrel
-    x: 2
-    y: -3
     description:
       fr:
         - "Un tonneau donne un tapis de spiruline à chaque cycle, et un seul tonneau ne tient pas la cadence d'une équipe. &eQuatre tonneaux&r côte à côte, c'est le début d'une chaîne."
@@ -51,6 +48,7 @@ quests:
       - {type: item, item: exdeorum:oak_barrel, count: 4}
     rewards:
       - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: usine_spiruline
     dependencies: [batterie]
@@ -59,8 +57,6 @@ quests:
     icon: gscore:nutrient_bar
     shape: gear
     size: 1.5
-    x: 4
-    y: -3
     description:
       fr:
         - "Les rations de la capsule sont presque finies. La &espiruline&r, elle, ne s'épuise pas, mais cuire un tapis après l'autre à la main vous prend la moitié de la journée. Les &ebarres nutritives&r sont ce qui vous permettra de partir longtemps sans rentrer."
@@ -75,13 +71,12 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 4}
       - {type: xp_levels, amount: 3}
+      - {type: choice, reward_table: choix_confort}
 
   - id: serre
     dependencies: [intro, atmosphere:palier1]
     title: {fr: "Une serre contre les tempêtes", en: "A greenhouse against the storms"}
     icon: gscore:regolith_glass
-    x: 4
-    y: 0
     description:
       fr:
         - "L'air tient, et les tempêtes solaires aussi, par vagues. Une plante laissée dehors grille. Il lui faut un toit : une &eserre&r, murs et plafond de verre de régolithe, assez haute pour des arbres."
@@ -100,8 +95,6 @@ quests:
     dependencies: [serre, hydrosphere:palier2]
     title: {fr: "Le premier semis", en: "The first sowing"}
     icon: minecraft:wheat_seeds
-    x: 6
-    y: 0
     description:
       fr:
         - "Il pleut. Je me permets de le rappeler, parce que c'est la première fois que j'ai le droit de le dire. Les champs sont possibles : une houe, de la terre, de l'eau à quatre blocs de la culture pour que la terre reste humide."
@@ -121,8 +114,6 @@ quests:
     title: {fr: "La moissonneuse de Create", en: "Create's harvester"}
     subtitle: {fr: "Automatisation, voie 1", en: "Automation, path 1"}
     icon: create:mechanical_harvester
-    x: 8
-    y: -2
     description:
       fr:
         - "La &emoissonneuse mécanique&r récolte les cultures mûres de tout ce qu'elle touche, et la &echarrue mécanique&r laboure. Ce ne sont pas des machines fixes : elles se montent sur une &estructure mobile&r, un piston, un roulement ou un portique, collées avec de la glue."
@@ -144,8 +135,6 @@ quests:
     title: {fr: "Semeur et cueilleur", en: "Sower and gatherer"}
     subtitle: {fr: "Automatisation, voie 2", en: "Automation, path 2"}
     icon: industrialforegoing:plant_gatherer
-    x: 8
-    y: 2
     description:
       fr:
         - "Avec un &ecadre de machine&r d'&eIndustrial Foregoing&r, la voie verte : le &esemeur de plantes&r plante sur la zone, le &ecueilleur&r récolte ce qui est mûr, et le &efertilisateur&r pousse la croissance. Ils travaillent sur une surface fixe, sans mouvement."
@@ -161,6 +150,7 @@ quests:
       - {type: item, item: industrialforegoing:plant_fertilizer}
     rewards:
       - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: usine_ble
     dependencies: [moissonneuse, recolte_if, source:rituel_recolte, esprits:foliot_fermier]
@@ -170,8 +160,6 @@ quests:
     icon: minecraft:wheat
     shape: gear
     size: 1.5
-    x: 10
-    y: 0
     description:
       fr:
         - "Quatre manières de moissonner sans y toucher : la &emoissonneuse de Create&r, la chaîne &eIndustrial Foregoing&r, le &erituel de récolte&r d'Ars Nouveau, ou un &efoliot fermier&r d'Occultism. Choisissez, ou mélangez, une seule suffit pour débloquer cette quête."
@@ -186,6 +174,7 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 8}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: usine_bio
     dependencies: [usine_ble, biosphere:bio]
@@ -194,8 +183,6 @@ quests:
     icon: mekanismgenerators:bio_generator
     shape: gear
     size: 1.5
-    x: 12
-    y: 0
     description:
       fr:
         - "Le &ebiocarburant&r de Mekanism tire du courant des restes de cultures, via un &egénérateur à biocarburant&r. Votre champ produit plus que vous ne mangez : transformez le surplus en énergie."
@@ -210,13 +197,12 @@ quests:
     rewards:
       - {type: item, item: mekanismgenerators:bio_generator, count: 2}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: terre_riche
     dependencies: [premier_semis, biosphere:sol_riche]
     title: {fr: "Le compost avancé", en: "Advanced composting"}
     icon: farmersdelight:organic_compost
-    x: 8
-    y: 5
     description:
       fr:
         - "Le &ecompost organique&r de &eFarmer's Delight&r se pose au sol et se remplit de déchets organiques. Il se transforme en &eterre riche&r, qui nourrit tout. Il composte mieux avec du soleil, de l'eau et des champignons."
@@ -235,8 +221,6 @@ quests:
     dependencies: [terre_riche]
     title: {fr: "La marmite et le fourneau", en: "The pot and the stove"}
     icon: farmersdelight:cooking_pot
-    x: 10
-    y: 5
     description:
       fr:
         - "Un repas de &eFarmer's Delight&r se prépare dans la &emarmite&r. Elle exige de la chaleur par en dessous : posez-la sur un &efourneau&r ou un feu de camp, ajoutez les ingrédients, et laissez cuire."
@@ -256,8 +240,6 @@ quests:
     dependencies: [cuisine]
     title: {fr: "Du riz, des tomates", en: "Rice and tomatoes"}
     icon: farmersdelight:tomato
-    x: 12
-    y: 5
     description:
       fr:
         - "Le &eriz&r pousse dans l'eau, les pieds dans une eau peu profonde. La &etomate&r grimpe sur une corde et se cueille d'en haut. Les deux ont besoin de la pluie, et de la terre riche pour bien pousser."
@@ -277,8 +259,6 @@ quests:
     dependencies: [riz_tomate]
     title: {fr: "Un vrai repas", en: "A proper meal"}
     icon: farmersdelight:fried_rice
-    x: 14
-    y: 5
     description:
       fr:
         - "Une soupe de légumes, puis du riz sauté. Ces deux plats sont dans la marmite : l'un avec des légumes, l'autre avec du riz cuit, des œufs et des légumes coupés."
@@ -302,8 +282,6 @@ quests:
     icon: farmersdelight:stove
     shape: gear
     size: 1.5
-    x: 16
-    y: 5
     description:
       fr:
         - "Chaque expédition vers le Manteau et les lunes emporte au moins deux piles de plats. Les cuire à la main est un gâchis : une marmite par fourneau, avec des trémies d'ingrédients, vaut mieux."
@@ -319,13 +297,12 @@ quests:
       - {type: item, item: farmersdelight:rich_soil, count: 16}
       - {type: item, item: minecraft:golden_carrot, count: 16}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: elevage
     dependencies: [biosphere:palier3, premier_semis]
     title: {fr: "Les bêtes reviennent", en: "The animals return"}
     icon: minecraft:wheat
-    x: 12
-    y: -3
     description:
       fr:
         - "Troisième palier, et la zone terraformée donne la vie : des animaux apparaissent, vaches, moutons, cochons, poules. Pour la première fois sur Ysora, quelque chose broute."
@@ -345,8 +322,6 @@ quests:
     dependencies: [elevage, biosphere:cadre]
     title: {fr: "L'éleveur et le nourrisseur", en: "The rancher and the feeder"}
     icon: industrialforegoing:animal_rancher
-    x: 14
-    y: -3
     description:
       fr:
         - "L'&eéleveur d'animaux&r d'&eIndustrial Foregoing&r tond, trait et récolte sans tuer les bêtes de sa zone. Le &enourrisseur&r garde les animaux en âge de se reproduire, et le &eséparateur de bébés&r met les petits à part."
@@ -369,8 +344,6 @@ quests:
     icon: minecraft:white_wool
     shape: gear
     size: 1.5
-    x: 16
-    y: -3
     description:
       fr:
         - "La &eMéridienne&r transportait quarante mille dormeurs. Quand viendra l'heure de les réveiller, il leur faudra des lits, des couvertures, des tentures. La laine est le début de tout cela."
@@ -385,6 +358,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:white_bed, count: 4}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: ma_intro
     dependencies: [biosphere:graine, premier_semis]
@@ -393,8 +367,6 @@ quests:
     icon: mysticalagriculture:inferium_essence
     shape: hexagon
     size: 1.5
-    x: 6
-    y: -6
     description:
       fr:
         - "Les graines mystiques donnent des &eessences&r, et les essences donnent des ressources : des métaux, des gemmes, des matières de combat. Cinq paliers de puissance : &einferium&r, &eprudentium&r, &etertium&r, &eimperium&r, &esupremium&r."
@@ -408,13 +380,12 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: mysticalagriculture:inferium_essence, count: 8}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: ma_inferium
     dependencies: [ma_intro]
     title: {fr: "L'essence d'inferium", en: "Inferium essence"}
     icon: mysticalagriculture:inferium_essence
-    x: 8
-    y: -6
     description:
       fr:
         - "L'&einferium&r est l'essence de base : il se mine dans son minerai, et sert de matière à tout le reste, aux graines de premier palier, à la terre fertile, aux accélérateurs de croissance."
@@ -433,8 +404,6 @@ quests:
     dependencies: [ma_inferium]
     title: {fr: "Une terre qui donne", en: "Soil that gives"}
     icon: mysticalagriculture:inferium_farmland
-    x: 10
-    y: -8
     description:
       fr:
         - "Les cultures mystiques exigent une terre de leur palier : la &eterre d'inferium&r pour le premier, la terre de prudentium pour le deuxième, et ainsi de suite. Elle se fabrique à partir de terre labourée et d'essences."
@@ -453,8 +422,6 @@ quests:
     dependencies: [ma_inferium]
     title: {fr: "La première graine", en: "The first seed"}
     icon: mysticalagriculture:iron_seeds
-    x: 10
-    y: -6
     description:
       fr:
         - "Une &egraine mystique&r se fabrique à l'établi avec la base de graine de prospérité et l'essence correspondante. Les graines de fer, de cuivre ou d'étain sont du premier palier, donc de la Biosphère."
@@ -473,8 +440,6 @@ quests:
     dependencies: [ma_terre, ma_graine]
     title: {fr: "L'accélérateur de croissance", en: "The growth accelerator"}
     icon: mysticalagriculture:inferium_growth_accelerator
-    x: 12
-    y: -7
     description:
       fr:
         - "Un &eaccélérateur de croissance&r accélère les cultures de sa zone, sans les remplacer. Quatre autour d'un champ, et le temps de pousse se réduit sensiblement."
@@ -493,8 +458,6 @@ quests:
     dependencies: [ma_graine]
     title: {fr: "Le moissonneur d'essences", en: "The essence harvester"}
     icon: mysticalagriculture:harvester
-    x: 12
-    y: -5
     description:
       fr:
         - "Le &emoissonneur&r de Mystical Agriculture récolte automatiquement les cultures mystiques de sa zone et dépose le butin dans un coffre voisin. Il remplace la moissonneuse de Create ou la chaîne Industrial Foregoing pour ces champs-là."
@@ -516,8 +479,6 @@ quests:
     icon: mysticalagriculture:iron_essence
     shape: gear
     size: 1.5
-    x: 14
-    y: -6
     description:
       fr:
         - "Une graine rend peu d'essence par récolte, et l'essence de fer se transforme en lingots de façon moins rentable que la fonderie ordinaire. Ce n'est pas un moyen d'économiser du minerai : c'est le moyen de ne plus jamais manquer de ressource de base."
@@ -532,13 +493,12 @@ quests:
     rewards:
       - {type: item, item: mysticalagriculture:mystical_fertilizer, count: 16}
       - {type: xp_levels, amount: 5}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: ma_altar
     dependencies: [ma_inferium]
     title: {fr: "L'autel d'infusion", en: "The infusion altar"}
     icon: mysticalagriculture:infusion_altar
-    x: 14
-    y: -8
     description:
       fr:
         - "Les graines de deuxième palier et plus s'infusent : une graine au centre de l'&eautel d'infusion&r, les essences sur les &epiédestaux&r autour, et un &ecristal d'infusion&r qui s'use à chaque rituel."
@@ -560,8 +520,6 @@ quests:
     title: {fr: "Prudentium : le circuit vivant", en: "Prudentium: the living circuit"}
     subtitle: {fr: "Palier 2", en: "Tier 2"}
     icon: mysticalagriculture:prudentium_essence
-    x: 16
-    y: -8
     description:
       fr:
         - "Le &eprudentium&r est la deuxième essence. Sa conception demande ici un &ecircuit organique&r : la graine ne devient pas une plante, mais un composant. La vie et l'électronique mêlées, comme dans le Cœur."
@@ -581,8 +539,6 @@ quests:
     title: {fr: "Tertium : l'alliage vivant", en: "Tertium: the living alloy"}
     subtitle: {fr: "Palier 3", en: "Tier 3"}
     icon: mysticalagriculture:tertium_essence
-    x: 18
-    y: -8
     description:
       fr:
         - "Le &etertium&r exige l'&ealliage de Résonance&r : il demande à la fois la science et la magie, et la Magnétosphère comme premier pas. Il ouvre les graines de matières de milieu de gamme."
@@ -602,8 +558,6 @@ quests:
     title: {fr: "Imperium : la mémoire des Architectes", en: "Imperium: the Architects' memory"}
     subtitle: {fr: "Palier 4", en: "Tier 4"}
     icon: mysticalagriculture:imperium_essence
-    x: 20
-    y: -8
     description:
       fr:
         - "L'&eimperium&r demande un &efragment décodé&r : la mémoire des Architectes est la condition de sa croissance. Les graines du palier 4 sont rares, chères, et rendent des matières de haut rang."
@@ -625,8 +579,6 @@ quests:
     icon: mysticalagriculture:supremium_essence
     shape: hexagon
     size: 1.5
-    x: 22
-    y: -8
     description:
       fr:
         - "Le &esupremium&r est derrière la &eSynthèse&r : le noyau de synthèse qui a refermé la science et la magie en un seul objet. Les graines du palier 5 donnent les matières de fin de partie."
@@ -640,3 +592,4 @@ quests:
       - {type: item, item: mysticalagriculture:supremium_essence, count: 8}
     rewards:
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere6}

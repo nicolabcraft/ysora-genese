@@ -9,6 +9,7 @@ Commands:
   check   validate only, write nothing
   stats   print chapter, quest, task and reward counts
   style   print the style table (share of open, optional, XP-only quests per chapter)
+  layout  print the line table per chapter (drawn, hidden, crossings; build fails above 0)
 
 Only external dependency: PyYAML. Format documented in docs/outils/quetes.md.
 """
@@ -25,6 +26,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quests_layout as ql  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SRC = ROOT / "quests-src"
 DEFAULT_OUT = ROOT / "pack" / "overrides" / "config" / "ftbquests" / "quests"
@@ -37,6 +41,15 @@ SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 RES_RE = re.compile(r"^#?[a-z0-9_.-]+:[a-z0-9_./-]+$")
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 URL_RE = re.compile(r"^https?://\S+$")
+
+# Liens de la communauté, écrits à un seul endroit. Un segment de texte peut écrire `url: "@discord"`.
+# TODO(Nicolas) : remplacer DISCORD par le vrai lien d'invitation (il n'a pas encore été donné).
+LINKS = {
+    "site": "https://nicolabcraft.xyz",
+    "discord": "https://discord.gg/TODO-LIEN-DISCORD",
+    "bugs": "https://github.com/nicolabcraft/ysora-genese/issues",
+}
+LINK_RE = re.compile(r"^@(" + "|".join(LINKS) + r")$")
 
 CREDIT_ITEM = "gscore:helion_credit"   # item given by the short form "credits: N"
 FILTER_ITEM = "ftbfiltersystem:smart_filter"
@@ -187,12 +200,12 @@ QUEST_KEYS = {
     "id", "title", "subtitle", "description", "icon", "x", "y", "shape", "size",
     "dependencies", "dependency_requirement", "optional", "hide_until_deps_visible",
     "repeatable", "tasks", "rewards", "hide_until_deps_complete", "invisible", "invisible_until_tasks",
-    "min_width", "icon_scale",
+    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
                 "default_min_width", "progression_mode", "hide_quest_details_until_startable"}
 IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha", "color", "dependency", "url"}
-BOOK_KEYS = {"title", "icon", "groups", "settings"}
+BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items"}
 GROUP_KEYS = {"id", "title"}
 TABLE_KEYS = {"title", "icon", "loot_size", "rewards", "use_title", "hide_tooltip"}
 TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight", "credits", "random_bonus",
@@ -292,8 +305,9 @@ def _check_rich_line(where: str, field: str, x, errs: Errors) -> bool:
         if len(acts) > 1:
             errs.add(where, f"'{field}': use only one of url, quest, command in a segment")
             ok = False
-        if "url" in sg and not (isinstance(sg["url"], str) and URL_RE.match(sg["url"])):
-            errs.add(where, f"'{field}': 'url' must start with http:// or https://")
+        if "url" in sg and not (isinstance(sg["url"], str) and (URL_RE.match(sg["url"]) or LINK_RE.match(sg["url"]))):
+            errs.add(where, f"'{field}': 'url' must start with http:// or https://, or be one of "
+                     + ", ".join("@" + k for k in LINKS))
             ok = False
         if "command" in sg and not (isinstance(sg["command"], str) and sg["command"].startswith("/")):
             errs.add(where, f"'{field}': 'command' must start with /")
@@ -413,6 +427,7 @@ class Book:
         self.groups: list[dict] = []     # {id, title}
         self.chapters: list[dict] = []   # validated chapter dicts
         self.tables: dict[str, dict] = {}
+        self.emergency_items: list[dict] = []
 
 
 def load(src: Path) -> tuple[Book | None, Errors]:
@@ -432,6 +447,14 @@ def load(src: Path) -> tuple[Book | None, Errors]:
         book.icon = bdata["icon"]
     if isinstance(bdata.get("settings"), dict):
         book.settings = bdata["settings"]
+    book.emergency_items = []
+    for i, e in enumerate(bdata.get("emergency_items") or []):
+        ew = f"book.yaml emergency item {i}"
+        if not isinstance(e, dict) or not isinstance(e.get("item"), str) or not _res(ew, e.get("item"), "item", errs):
+            errs.add(ew, "needs an 'item' (namespace:path)")
+            continue
+        _unknown(ew, e, {"item", "count", "components"}, errs)
+        book.emergency_items.append(e)
     groups = bdata.get("groups")
     if not isinstance(groups, list) or not groups:
         errs.add(w, "'groups' must be a non-empty list")
@@ -475,6 +498,8 @@ def load(src: Path) -> tuple[Book | None, Errors]:
             book.chapters.append(ch)
     _check_deps(book, errs)
     _check_id_collisions(book, errs)
+    if not errs:   # a broken graph (unknown dependency, cycle) cannot be drawn
+        _check_layout(book, errs)
     return book, errs
 
 
@@ -677,6 +702,16 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
         _pos_num(w, q["icon_scale"], "icon_scale", errs)
     if "min_width" in q:
         _pos_int(w, q["min_width"], "min_width", errs)
+    if "repeat_cooldown" in q:
+        _pos_int(w, q["repeat_cooldown"], "repeat_cooldown", errs)
+        if not q.get("repeatable"):
+            errs.add(w, "'repeat_cooldown' needs 'repeatable: true'")
+    hl = q.get("hidden_lines", [])
+    if isinstance(hl, str):
+        hl = [hl]
+    if not isinstance(hl, list) or not all(isinstance(d, str) for d in hl):
+        errs.add(w, "'hidden_lines' must be a list of dependency ids")
+        hl = []
     if "invisible_until_tasks" in q and (isinstance(q["invisible_until_tasks"], bool)
                                          or not isinstance(q["invisible_until_tasks"], int)
                                          or q["invisible_until_tasks"] < 0):
@@ -697,7 +732,8 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
     for i, r in enumerate(rewards):
         _check_entry(f"{w} reward {i}", r, REWARD_SPECS, REWARD_COMMON, "reward", errs)
     return {"id": qid, "chapter": cid, "file": fname, "raw": q, "title": title or {},
-            "subtitle": subtitle, "desc": desc, "deps": deps, "tasks": tasks, "rewards": rewards}
+            "subtitle": subtitle, "desc": desc, "deps": deps, "tasks": tasks, "rewards": rewards,
+            "hidden_raw": hl}
 
 
 def _check_entry(w: str, e, specs: dict, common: set, kind: str, errs: Errors) -> None:
@@ -869,6 +905,85 @@ def _check_deps(book: Book, errs: Errors) -> None:
                 state[nxt] = 1
                 path.append(nxt)
                 stack.append((nxt, iter(graph[nxt])))
+
+
+# --------------------------------------------------------------------------
+# Layout and line check
+# --------------------------------------------------------------------------
+
+def chapter_layout(c: dict) -> dict:
+    """Positions and hidden dependency lines of one chapter, with the drawing measures.
+
+    Returns {mode, pos, hidden, report, error}. mode is 'auto' (no quest has x and y: planar layout, secondary
+    lines hidden as needed) or 'manual' (positions from the file, lines hidden by `hidden_lines`).
+    """
+    qs = c["quests"]
+    ids = [q["id"] for q in qs]
+    sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in qs}
+    local = {q["id"]: [n for cc, n in q["dep_keys"] if cc == c["id"]] for q in qs}
+    placed = [q for q in qs if q["raw"].get("x") is not None or q["raw"].get("y") is not None]
+    out = {"mode": "auto", "pos": {}, "hidden": set(), "report": None, "error": None}
+    if placed and (len(placed) != len(qs) or any(q["raw"].get("x") is None or q["raw"].get("y") is None
+                                                  for q in placed)):
+        out["error"] = "give 'x' and 'y' to every quest of the chapter, or to none (automatic layout)"
+        return out
+    if not placed:
+        pos, hidden = ql.planar_layout(ids, local, sizes)
+    else:
+        out["mode"] = "manual"
+        pos = {q["id"]: (float(q["raw"]["x"]), float(q["raw"]["y"])) for q in qs}
+        hidden = set()
+        for q in qs:
+            for ref in q["hidden_raw"]:
+                cc, _, nn = ref.rpartition(":")
+                if (cc in ("", c["id"])) and nn in local[q["id"]]:
+                    hidden.add((nn, q["id"]))
+                elif cc and cc != c["id"] and (cc, nn) in q["dep_keys"]:
+                    pass  # a line to another chapter is never drawn anyway
+                else:
+                    out["error"] = f"quest '{q['id']}': hidden_lines '{ref}' is not one of its dependencies"
+    edges = [(d, q) for q in ids for d in local[q] if (d, q) not in hidden]
+    out.update(pos=pos, hidden=hidden, report=ql.analyse(pos, sizes, edges))
+    return out
+
+
+def _check_layout(book: Book, errs: Errors) -> None:
+    for c in book.chapters:
+        lay = chapter_layout(c)
+        c["layout"] = lay
+        if lay["error"]:
+            errs.add(c["file"], lay["error"])
+            continue
+        rep = lay["report"]
+        for kind, label in (("crossings", "crossing line(s)"), ("through", "line(s) through a quest"),
+                            ("overlaps", "overlapping quest(s)")):
+            if rep[kind]:
+                errs.add(c["file"], f"{len(rep[kind])} {label}, e.g. {rep[kind][0]} "
+                         "(move quests or hide a secondary line with 'hidden_lines')")
+
+
+def layout_summary(book: Book) -> list[dict]:
+    """Per chapter: quests, drawn lines, hidden lines, crossings, traversals, overlaps."""
+    rows = []
+    for c in book.chapters:
+        lay = c.get("layout") or chapter_layout(c)
+        rep = lay["report"] or {"crossings": [], "through": [], "overlaps": []}
+        total = sum(len([n for cc, n in q["dep_keys"] if cc == c["id"]]) for q in c["quests"])
+        rows.append({"chapter": c["id"], "mode": lay["mode"], "quests": len(c["quests"]),
+                     "lines": total - len(lay["hidden"]), "hidden": len(lay["hidden"]),
+                     "crossings": len(rep["crossings"]), "through": len(rep["through"]),
+                     "overlaps": len(rep["overlaps"])})
+    return rows
+
+
+def format_layout(rows: list[dict]) -> str:
+    head = ("chapter", "mode", "quests", "lines", "hidden", "crossings", "through", "overlaps")
+    lines = [(r["chapter"], r["mode"], *(str(r[k]) for k in head[2:])) for r in rows]
+    tot = ("TOTAL", "", *(str(sum(r[k] for r in rows)) for k in head[2:]))
+    widths = [max(len(head[i]), *(len(x[i]) for x in lines + [tot])) for i in range(len(head))]
+    fmt = lambda row: "  ".join(v.ljust(widths[i]) if i < 2 else v.rjust(widths[i]) for i, v in enumerate(row))
+    sep = "  ".join("-" * w for w in widths)
+    return "\n".join([fmt(head), sep] + [fmt(x) for x in lines] + [sep, fmt(tot)])
 
 
 # --------------------------------------------------------------------------
@@ -1103,28 +1218,6 @@ def build_reward(spec: dict, hid: str, table_ids: dict[str, str]) -> dict:
     return out
 
 
-def auto_layout(chapter: dict) -> dict[str, tuple[float, float]]:
-    """Layered placement: x = dependency depth, y = rows centred per layer."""
-    quests = chapter["quests"]
-    local = {q["id"]: [d[1] for d in q["dep_keys"] if d[0] == chapter["id"]] for q in quests}
-    depth: dict[str, int] = {}
-
-    def get(qid: str) -> int:
-        if qid not in depth:
-            depth[qid] = 0  # guards recursion; cycles are rejected before
-            depth[qid] = 1 + max((get(d) for d in local[qid]), default=-1)
-        return depth[qid]
-
-    layers: dict[int, list[str]] = {}
-    for q in quests:
-        layers.setdefault(get(q["id"]), []).append(q["id"])
-    pos = {}
-    for d, ids in layers.items():
-        for i, qid in enumerate(ids):
-            pos[qid] = (_snap(d * 2.0), _snap((i - (len(ids) - 1) / 2) * 1.5))
-    return pos
-
-
 def generate(book: Book) -> dict[str, str]:
     """Build all output files as {relative path: text}."""
     ids = assign_ids(book)
@@ -1145,6 +1238,9 @@ def generate(book: Book) -> dict[str, str]:
     files: dict[str, str] = {}
     settings = dict(DEFAULT_SETTINGS)
     settings["icon"] = {"id": book.icon}
+    if book.emergency_items:
+        settings["emergency_items"] = [
+            _item_stack(e["item"], e.get("count", 1), e.get("components")) for e in book.emergency_items]
     settings.update({k: _conv(v) for k, v in book.settings.items()})
     files["data.snbt"] = snbt(settings) + "\n"
     files["chapter_groups.snbt"] = snbt(
@@ -1156,7 +1252,7 @@ def generate(book: Book) -> dict[str, str]:
         cid = ids[f"@chapter:{ch['id']}"]
         put(f"chapter.{cid}.title", ch["title"])
         put(f"chapter.{cid}.chapter_subtitle", ch["subtitle"])
-        layout = auto_layout(ch)
+        lay = ch.get('layout') or chapter_layout(ch)
         quests_out = []
         for q in ch["quests"]:
             base = f"{ch['id']}:{q['id']}"
@@ -1164,8 +1260,10 @@ def generate(book: Book) -> dict[str, str]:
             raw = q["raw"]
             put(f"quest.{qid}.title", q["title"])
             put(f"quest.{qid}.quest_subtitle", q["subtitle"])
+            hid_notes = [(c, n) for c, n in q["dep_keys"] if c == ch["id"] and (n, q["id"]) in lay["hidden"]]
             put(f"quest.{qid}.quest_desc", None if not q["desc"] else
-                {code: [render_line(x, ids, chap_by_id, ch["id"]) for x in q["desc"][code]] for code in LANGS})
+                {code: [render_line(x, ids, chap_by_id, ch["id"]) for x in q["desc"][code]]
+                 + _hidden_note(code, hid_notes, chap_by_id, ids, ch["id"]) for code in LANGS})
             tasks = []
             for i, t in enumerate(q["tasks"]):
                 tid = ids[f"{base}:task:{i}"]
@@ -1176,10 +1274,7 @@ def generate(book: Book) -> dict[str, str]:
                 rid = ids[f"{base}:reward:{i}"]
                 put(f"reward.{rid}.title", _loc(r.get("title")))
                 rewards.append(build_reward(r, rid, table_ids))
-            if raw.get("x") is not None:
-                x, y = float(raw["x"]), float(raw["y"])
-            else:
-                x, y = layout[q["id"]]
+            x, y = lay["pos"][q["id"]]
             qo: dict = {"id": qid, "tasks": tasks, "x": D(x), "y": D(y)}
             if rewards:
                 qo["rewards"] = rewards
@@ -1191,6 +1286,9 @@ def generate(book: Book) -> dict[str, str]:
                 qo["size"] = D(raw["size"])
             if q["dep_keys"]:
                 qo["dependencies"] = [ids[f"{c}:{n}"] for c, n in q["dep_keys"]]
+            hid_deps = [(c, n) for c, n in q["dep_keys"] if c == ch["id"] and (n, q["id"]) in lay["hidden"]]
+            if hid_deps:
+                qo["dep_line_visibility"] = {ids[f"{c}:{n}"]: False for c, n in hid_deps}
             if raw.get("dependency_requirement") == "one":
                 qo["dependency_requirement"] = "one_completed"
             if raw.get("optional"):
@@ -1209,6 +1307,8 @@ def generate(book: Book) -> dict[str, str]:
                 qo["icon_scale"] = D(raw["icon_scale"])
             if raw.get("repeatable"):
                 qo["can_repeat"] = True
+                if raw.get("repeat_cooldown"):
+                    qo["repeat_cooldown"] = raw["repeat_cooldown"]
             quests_out.append(qo)
         images_out = []
         for i, im in enumerate(ch["images"]):
@@ -1291,6 +1391,26 @@ def _auto_task_title(t: dict):
     return None
 
 
+NOTE_HEAD = {"fr": "Autres prérequis (sans ligne tracée) : ", "en": "Other requirements (no line drawn): "}
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"&[0-9a-fk-or]", "", text)
+
+
+def _hidden_note(code: str, deps: list, chapters: dict, ids: dict, cid: str) -> list:
+    """Closing lines of a description that name the dependencies whose line is not drawn."""
+    if not deps:
+        return []
+    segs: list = [{"text": NOTE_HEAD[code], "color": "gray"}]
+    for i, (c, n) in enumerate(deps):
+        title = next(q for q in chapters[c]["quests"] if q["id"] == n)["title"][code]
+        if i:
+            segs.append({"text": ", ", "color": "gray"})
+        segs.append({"text": _plain(title), "color": "aqua", "underlined": True, "quest": f"{c}:{n}"})
+    return ["", render_line(segs, ids, chapters, cid)]
+
+
 def render_line(x, ids: dict, chapters: dict, cid: str) -> str:
     """One description line as FTB text: a plain string, an {image:...} line or a JSON segment array."""
     if isinstance(x, str):
@@ -1310,7 +1430,7 @@ def render_line(x, ids: dict, chapters: dict, cid: str) -> str:
             if sg.get(k):
                 d[k] = True
         if "url" in sg:
-            d["clickEvent"] = {"action": "open_url", "value": sg["url"]}
+            d["clickEvent"] = {"action": "open_url", "value": LINKS.get(sg["url"][1:], sg["url"]) if LINK_RE.match(sg["url"]) else sg["url"]}
         elif "command" in sg:
             d["clickEvent"] = {"action": "run_command", "value": sg["command"]}
         elif "quest" in sg:
@@ -1427,7 +1547,7 @@ def _load_or_fail(src: Path) -> Book:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["build", "check", "stats", "style"])
+    ap.add_argument("command", choices=["build", "check", "stats", "style", "layout"])
     ap.add_argument("--src", type=Path, default=DEFAULT_SRC, help="source directory (default: quests-src)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
     args = ap.parse_args(argv)
@@ -1446,6 +1566,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"rewards: {sum(s['rewards'].values())}")
         for k, v in sorted(s["rewards"].items()):
             print(f"  {k}: {v}")
+    elif args.command == "layout":
+        print(format_layout(layout_summary(book)))
     elif args.command == "style":
         rows, failures = style_report(book)
         print(format_style(rows))

@@ -18,12 +18,20 @@
 				id: "ad_astra:tier_1_rocket"
 			}
 			id: "4AF5B5F4CCFF4D66"
-			rewards: [{
-				count: 4
-				id: "126375D58E199D0E"
-				item: { count: 1, id: "gscore:survival_ration" }
-				type: "item"
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "126375D58E199D0E"
+					item: { count: 1, id: "gscore:survival_ration" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6CC51EFB19A4AA8A"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 2.0d
 			tasks: [{
@@ -31,7 +39,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: 6.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["4AF5B5F4CCFF4D66"]
@@ -49,8 +57,8 @@
 				item: { count: 1, id: "ad_astra:oxygen_loader" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 3.0d
+			x: 3.0d
+			y: -12.5d
 		}
 		{
 			dependencies: ["2AA94EED89A5C435"]
@@ -75,8 +83,8 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 3.0d
+			x: 6.0d
+			y: -12.5d
 		}
 		{
 			dependencies: ["4ED9110837774F09"]
@@ -94,8 +102,8 @@
 				item: { count: 1, id: "ad_astra:gravity_normalizer" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 3.0d
+			x: 9.0d
+			y: -12.5d
 		}
 		{
 			dependencies: ["4AF5B5F4CCFF4D66"]
@@ -121,8 +129,8 @@
 				item: { count: 1, id: "ad_astra:fuel_bucket" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 6.0d
+			x: 3.0d
+			y: -7.34d
 		}
 		{
 			dependencies: ["4AF5B5F4CCFF4D66"]
@@ -146,8 +154,8 @@
 				}
 				type: "item"
 			}]
-			x: 2.0d
-			y: 9.0d
+			x: 3.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["38ACC45FFFCBD3AF"]
@@ -165,8 +173,8 @@
 				item: { count: 1, id: "ad_astra:tier_1_rover" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 11.0d
+			x: 0.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["38ACC45FFFCBD3AF"]
@@ -184,8 +192,8 @@
 				item: { count: 1, id: "mekanism:jetpack" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 13.0d
+			x: 0.0d
+			y: 7.5d
 		}
 		{
 			dependencies: [
@@ -214,8 +222,8 @@
 				id: "2D84B9BCF0971CFB"
 				type: "checkmark"
 			}]
-			x: 6.0d
-			y: 12.0d
+			x: 3.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["38ACC45FFFCBD3AF"]
@@ -241,8 +249,8 @@
 				structure: "ad_astra:lunarian_village"
 				type: "structure"
 			}]
-			x: 8.0d
-			y: 9.0d
+			x: 0.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["11A97EB0598C82BE"]
@@ -268,6 +276,18 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					exclude_from_claim_all: true
+					id: "42E670755A2884F4"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "38935B743AB22F7A"
+					table_id: 2750474390661775549L
+					type: "choice"
+				}
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -277,10 +297,13 @@
 				item: { count: 1, id: "ad_astra:desh_block" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 12.0d
+			x: 0.0d
+			y: 12.5d
 		}
 		{
+			dep_line_visibility: {
+				019AD82B56BF7E93: false
+			}
 			dependencies: [
 				"019AD82B56BF7E93"
 				"577CA157E1217DBD"
@@ -289,11 +312,19 @@
 				id: "ad_astra:tier_2_rocket"
 			}
 			id: "133D3B59DD97D339"
-			rewards: [{
-				id: "53E2CD6B43F12BBB"
-				type: "xp_levels"
-				xp_levels: 5
-			}]
+			rewards: [
+				{
+					id: "53E2CD6B43F12BBB"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					exclude_from_claim_all: true
+					id: "197B8A4F800CF832"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -301,8 +332,8 @@
 				item: { count: 1, id: "ad_astra:tier_2_rocket" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 6.0d
+			x: 6.0d
+			y: -7.34d
 		}
 		{
 			dependencies: ["133D3B59DD97D339"]
@@ -321,8 +352,8 @@
 				id: "2F6A6DA0F9C0583C"
 				type: "dimension"
 			}]
-			x: 10.0d
-			y: 2.0d
+			x: 9.0d
+			y: -10.0d
 		}
 		{
 			dependencies: ["133D3B59DD97D339"]
@@ -330,11 +361,19 @@
 				id: "ad_astra:mars_globe"
 			}
 			id: "18DF6B461729975C"
-			rewards: [{
-				id: "188220AA5068D66B"
-				type: "xp_levels"
-				xp_levels: 6
-			}]
+			rewards: [
+				{
+					id: "188220AA5068D66B"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					exclude_from_claim_all: true
+					id: "702C223F9EC65F71"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -342,8 +381,8 @@
 				id: "53033D00109CE480"
 				type: "dimension"
 			}]
-			x: 12.0d
-			y: 6.0d
+			x: 9.0d
+			y: -4.69d
 		}
 		{
 			dependencies: ["18DF6B461729975C"]
@@ -370,8 +409,8 @@
 				structure: "ad_astra:mars_temple"
 				type: "structure"
 			}]
-			x: 14.0d
-			y: 4.0d
+			x: 12.0d
+			y: -7.5d
 		}
 		{
 			dependencies: ["18DF6B461729975C"]
@@ -397,6 +436,18 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					exclude_from_claim_all: true
+					id: "67FA2234369C2C67"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "3178A46ED814BDAF"
+					table_id: 2750474390661775549L
+					type: "choice"
+				}
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -407,7 +458,7 @@
 				type: "item"
 			}]
 			x: 12.0d
-			y: 9.0d
+			y: -1.88d
 		}
 		{
 			dependencies: ["534E909411D219E8"]
@@ -415,11 +466,19 @@
 				id: "ad_astra:tier_3_rocket"
 			}
 			id: "61B4B126769C52AC"
-			rewards: [{
-				id: "5B661259C4D747D4"
-				type: "xp_levels"
-				xp_levels: 6
-			}]
+			rewards: [
+				{
+					id: "5B661259C4D747D4"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					exclude_from_claim_all: true
+					id: "19CC9E5E814E913F"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -427,8 +486,8 @@
 				item: { count: 1, id: "ad_astra:tier_3_rocket" }
 				type: "item"
 			}]
-			x: 14.0d
-			y: 8.0d
+			x: 15.0d
+			y: -1.88d
 		}
 		{
 			dependencies: ["61B4B126769C52AC"]
@@ -436,11 +495,19 @@
 				id: "ad_astra:venus_globe"
 			}
 			id: "0878C04F4C04531E"
-			rewards: [{
-				id: "7931A638A47E1834"
-				type: "xp_levels"
-				xp_levels: 8
-			}]
+			rewards: [
+				{
+					id: "7931A638A47E1834"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					exclude_from_claim_all: true
+					id: "56F0BB668B6493B2"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -448,8 +515,8 @@
 				id: "43D38683E39F973B"
 				type: "dimension"
 			}]
-			x: 16.0d
-			y: 6.0d
+			x: 18.0d
+			y: -3.75d
 		}
 		{
 			dependencies: ["61B4B126769C52AC"]
@@ -468,8 +535,8 @@
 				id: "0B862658C1146A95"
 				type: "dimension"
 			}]
-			x: 16.0d
-			y: 10.0d
+			x: 18.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0878C04F4C04531E"]
@@ -495,6 +562,18 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					exclude_from_claim_all: true
+					id: "423B5A7D75C955B2"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "522D555DBCD045FA"
+					table_id: 2750474390661775549L
+					type: "choice"
+				}
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -504,8 +583,8 @@
 				item: { count: 1, id: "ad_astra:calorite_ingot" }
 				type: "item"
 			}]
-			x: 18.0d
-			y: 8.0d
+			x: 21.0d
+			y: -3.75d
 		}
 		{
 			dependencies: ["680863E812EFB815"]
@@ -513,11 +592,19 @@
 				id: "ad_astra:tier_4_rocket"
 			}
 			id: "3C54E8B386412A5F"
-			rewards: [{
-				id: "6054D60AC3D898CB"
-				type: "xp_levels"
-				xp_levels: 8
-			}]
+			rewards: [
+				{
+					id: "6054D60AC3D898CB"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					exclude_from_claim_all: true
+					id: "09FBD60DA5E8A237"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -525,8 +612,8 @@
 				item: { count: 1, id: "ad_astra:tier_4_rocket" }
 				type: "item"
 			}]
-			x: 20.0d
-			y: 8.0d
+			x: 24.0d
+			y: -3.75d
 		}
 		{
 			dependencies: ["3C54E8B386412A5F"]
@@ -544,8 +631,8 @@
 				item: { count: 1, id: "ad_astra:cryo_fuel_bucket" }
 				type: "item"
 			}]
-			x: 22.0d
-			y: 11.0d
+			x: 27.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["3C54E8B386412A5F"]
@@ -553,11 +640,19 @@
 				id: "ad_astra:glacio_globe"
 			}
 			id: "4C3AA9732FC80B9E"
-			rewards: [{
-				id: "6D3F3BE6F99666FE"
-				type: "xp_levels"
-				xp_levels: 10
-			}]
+			rewards: [
+				{
+					id: "6D3F3BE6F99666FE"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2BB7B46F8CFB3987"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
@@ -565,10 +660,14 @@
 				id: "0FA36B9A6EA67484"
 				type: "dimension"
 			}]
-			x: 22.0d
-			y: 8.0d
+			x: 27.0d
+			y: -2.5d
 		}
 		{
+			dep_line_visibility: {
+				0878C04F4C04531E: false
+				18DF6B461729975C: false
+			}
 			dependencies: [
 				"18DF6B461729975C"
 				"0878C04F4C04531E"
@@ -596,6 +695,12 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					exclude_from_claim_all: true
+					id: "735E5202E767FA05"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
 			]
 			shape: "hexagon"
 			size: 2.0d
@@ -603,8 +708,8 @@
 				id: "3CC1238AAE6B6972"
 				type: "checkmark"
 			}]
-			x: 24.0d
-			y: 8.0d
+			x: 30.0d
+			y: -2.5d
 		}
 	]
 }

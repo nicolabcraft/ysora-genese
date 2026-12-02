@@ -12,8 +12,6 @@ quests:
     icon: cataclysm:ignis_spawn_egg
     shape: hexagon
     size: 2
-    x: 0
-    y: 8
     description:
       fr:
         - "Sous Ysora, dans le Manteau, dans les ruines du Vide, des gardiens attendent depuis des siècles. Ils portent les &eFragments d'Architecte&r, et sans eux, pas de décodeur, pas de clé, pas de Porte."
@@ -31,13 +29,12 @@ quests:
       - {type: "checkmark"}
     rewards:
       - {type: "item", item: "gscore:survival_ration", count: 4}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: prepa
     dependencies: [intro]
     title: {fr: "Se préparer", en: "Getting ready"}
     icon: minecraft:golden_apple
-    x: 2
-    y: 8
     description:
       fr:
         - "Avant tout combat : &equatre pommes d'or&r et &equatre perles d'ender&r. Les premières guérissent vite et absorbent, les secondes sortent d'un mauvais pas. Mangez avant d'engager, pas pendant."
@@ -57,8 +54,6 @@ quests:
     dependencies: [prepa]
     title: {fr: "Dresser une arène", en: "Building an arena"}
     icon: minecraft:obsidian
-    x: 4
-    y: 8
     description:
       fr:
         - "Un boss tué dans un champ ouvert vous échappe. Aménagez une &earène&r : un sol plat, des murs hauts de quelques blocs, un abri où vous réfugier pour manger, et un accès rapide à la sortie."
@@ -77,8 +72,6 @@ quests:
     dependencies: [intro]
     title: {fr: "La perle de porte", en: "The gate pearl"}
     icon: gateways:gate_pearl
-    x: 2
-    y: 3
     description:
       fr:
         - "Les portails d'assaut des Dériveurs s'ouvrent avec une &eperle de porte&r : une perle d'ender, des ingrédients propres à l'épreuve, et la bonne forme sur l'établi. Chaque épreuve a sa recette dans JEI."
@@ -97,8 +90,6 @@ quests:
     dependencies: [perle]
     title: {fr: "Assaut : la gelée", en: "Assault: the jelly"}
     icon: minecraft:slime_ball
-    x: 4
-    y: 3
     description:
       fr:
         - "La plus petite épreuve : des &eslimes&r, en cinq vagues. Elles sont molles mais pas inoffensives, et se divisent quand on les frappe. Choisissez un endroit où reculer."
@@ -118,8 +109,6 @@ quests:
     dependencies: [slime]
     title: {fr: "Assaut : les nuits d'Ysora", en: "Assault: Ysora nights"}
     icon: minecraft:zombie_head
-    x: 6
-    y: 3
     description:
       fr:
         - "Une épreuve de taille moyenne : zombies, squelettes, araignées, creepers et &esorcières&r, par vagues de plus en plus épaisses. Elle ressemble à une nuit d'Ysora, sans la possibilité de se cacher."
@@ -139,8 +128,6 @@ quests:
     dependencies: [slime]
     title: {fr: "Assaut : la forteresse infernale", en: "Assault: the hellish fortress"}
     icon: minecraft:wither_skeleton_skull
-    x: 6
-    y: 1
     description:
       fr:
         - "La grande épreuve : des &epiglins zombifiés&r, des &esquelettes du Wither&r, des blazes, et un brute en finale. Elle tient son nom du Manteau, et il faut y venir avec de quoi résister au feu."
@@ -161,8 +148,6 @@ quests:
     dependency_requirement: one
     title: {fr: "Tenir un grand assaut", en: "Holding a great assault"}
     icon: minecraft:iron_sword
-    x: 8
-    y: 2
     description:
       fr:
         - "L'une ou l'autre des deux épreuves moyennes et grandes vous aura appris l'essentiel : enchaîner, reculer, se soigner entre deux vagues. Vous savez maintenant ce que valent vos nerfs."
@@ -182,8 +167,6 @@ quests:
     dependencies: [prepa]
     title: {fr: "L'œil de flamme", en: "The flame eye"}
     icon: cataclysm:flame_eye
-    x: 4
-    y: 11
     description:
       fr:
         - "Pour appeler &eIgnis&r, on forge l'&eœil de flamme&r : de la poudre de blaze, de la ferraille de netherite, un œil d'ender et du sable des âmes. Il s'emploie sur l'autel de son arène, dans le Manteau."
@@ -204,8 +187,6 @@ quests:
     icon: cataclysm:ignis_spawn_egg
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 11
     description:
       fr:
         - "&eIgnis&r a la forme d'un chevalier de flamme, armé d'un bouclier, d'une épée, et d'une patience que les boss n'ont pas toujours. Il vous poursuit, il vous cloue au sol, il vous brûle. Une première phase en armure, une seconde en feu."
@@ -220,13 +201,12 @@ quests:
     rewards:
       - {type: "item", item: "cataclysm:ignitium_ingot", count: 2}
       - {type: "xp_levels", amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: oeil_monstre
     dependencies: [prepa]
     title: {fr: "L'œil monstrueux", en: "The monstrous eye"}
     icon: cataclysm:monstrous_eye
-    x: 4
-    y: 13
     description:
       fr:
         - "L'&eœil monstrueux&r demande des seaux de lave, de la ferraille de netherite, de la pierre noire et un œil d'ender. C'est l'invitation à la &eMonstruosité de netherite&r, un colosse de métal et de lave."
@@ -247,8 +227,6 @@ quests:
     icon: cataclysm:netherite_monstrosity_spawn_egg
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 13
     description:
       fr:
         - "Un colosse de netherite qui crache de la lave et vous écrase d'un poing. Gardez vos distances, et ne comptez pas sur un bouclier pour tout encaisser."
@@ -262,13 +240,12 @@ quests:
       - {type: "kill", entity: "cataclysm:netherite_monstrosity"}
     rewards:
       - {type: "xp_levels", amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: oeil_meca
     dependencies: [prepa]
     title: {fr: "L'œil mécanique", en: "The mechanical eye"}
     icon: cataclysm:mech_eye
-    x: 4
-    y: 15
     description:
       fr:
         - "L'&eœil mécanique&r ne demande pas de matière rare : des blocs de redstone, du fer, un œil d'ender. C'est l'appel du &eMessager&r, une machine enfouie, dans les profondeurs d'une usine ancienne."
@@ -289,8 +266,6 @@ quests:
     icon: cataclysm:the_harbinger_spawn_egg
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 15
     description:
       fr:
         - "Le &eMessager&r est un robot de combat : rayons, missiles, séquences longues à apprendre. Il ne tient pas debout longtemps quand on les connaît."
@@ -304,14 +279,13 @@ quests:
       - {type: "kill", entity: "cataclysm:the_harbinger"}
     rewards:
       - {type: "xp_levels", amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: trio
     dependencies: [ignis, monstrosity, harbinger]
     dependency_requirement: one
     title: {fr: "Un gardien est tombé", en: "A guardian has fallen"}
     icon: minecraft:nether_star
-    x: 8
-    y: 13
     description:
       fr:
         - "Un seul gardien suffit pour avancer : Ignis, la Monstruosité ou le Messager, à votre goût. Les trois portent des fragments. Choisissez selon votre équipement et votre humeur."
@@ -333,8 +307,6 @@ quests:
     icon: gscore:architect_fragment
     shape: hexagon
     size: 1.5
-    x: 10
-    y: 13
     description:
       fr:
         - "Le décodeur réclame beaucoup : quatre fragments décodés par clé, plus ceux qu'exige le Cœur lui-même, plus ceux du contrôleur. Un compte simple donne près de &etrente fragments&r. Un seul boss en donne trois."
@@ -350,13 +322,12 @@ quests:
       - {type: "item", item: "minecraft:diamond", count: 8}
       - {type: "item", item: "gscore:survival_ration", count: 8}
       - {type: "xp_levels", amount: 15}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: oeil_vide
     dependencies: [prepa, portes:vide]
     title: {fr: "L'œil du Vide", en: "The Void eye"}
     icon: cataclysm:void_eye
-    x: 4
-    y: 17
     description:
       fr:
         - "Dans le Vide, sur les îles extérieures, une citadelle en ruine garde le dernier gardien. Pour l'appeler, il faut l'&eœil du Vide&r : purpur, coquilles de shulker, briques d'end, un œil d'ender."
@@ -377,8 +348,6 @@ quests:
     icon: cataclysm:ender_guardian_spawn_egg
     shape: hexagon
     size: 1.5
-    x: 6
-    y: 17
     description:
       fr:
         - "L'&eEnder Guardian&r est un colosse de pierre noire et d'ombre, qui lance des ondes, des rayons et vous projette dans le vide. Il porte deux fragments d'Architecte."
@@ -392,6 +361,7 @@ quests:
       - {type: "kill", entity: "cataclysm:ender_guardian"}
     rewards:
       - {type: "xp_levels", amount: 10}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: veilleur
     dependencies: [fragments, assauts]
@@ -399,8 +369,6 @@ quests:
     icon: gscore:decoded_fragment
     shape: hexagon
     size: 2
-    x: 12
-    y: 10
     description:
       fr:
         - "Des assauts tenus, des gardiens abattus, des fragments par dizaines. Je lis dans vos relevés une chose que je n'ose pas nommer : de la confiance."
@@ -416,3 +384,4 @@ quests:
       - {type: "item", item: "minecraft:golden_apple", count: 4}
       - {type: "item", item: "gscore:survival_ration", count: 8}
       - {type: "xp_levels", amount: 12}
+      - {type: loot, reward_table: caisse_ere4}

@@ -1,9 +1,9 @@
 id: oxygene
 group: histoire
 icon: gscore:oxygen_collector
-order: 0
-title: {fr: "Respirer sur Ysora", en: "Breathing on Ysora"}
-subtitle: {fr: "L'air est mort, l'arbre vous garde en vie", en: "The air is dead, the tree keeps you alive"}
+order: 1
+title: {fr: "Ère 0 : Respirer sur Ysora", en: "Era 0: Breathing on Ysora"}
+subtitle: {fr: "Deuxième chapitre de l'ère 0 : l'air, l'arbre, la combinaison", en: "Second chapter of era 0: the air, the tree, the suit"}
 quests:
   - id: jauge
     dependencies: [naufrage:reveil]
@@ -12,8 +12,6 @@ quests:
     icon: ad_astra:oxygen_distributor
     shape: hexagon
     size: 2
-    x: 0
-    y: 0
     description:
       fr:
         - "Dernière précision de &eVESTA&r, et la plus urgente : l'&eair d'Ysora est irrespirable&r. Vous vivez parce que le module de secours est un &edôme de verre scellé&r, avec un &edistributeur d'oxygène&r d'Ad Astra en marche."
@@ -36,14 +34,13 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 2}
       - {type: item, item: gscore:carbon_filter, count: 2}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: arbre
     dependencies: [jauge]
     title: {fr: "L'arbre qui respire", en: "The tree that breathes"}
     subtitle: {fr: "Ne coupez pas le premier chêne", en: "Do not cut the first oak"}
     icon: minecraft:oak_sapling
-    x: 2
-    y: 0
     description:
       fr:
         - "Le dôme abrite &edeux petits chênes&r. Le premier, celui qui se tient du côté des machines, &erespire pour vous&r : ses feuilles font l'oxygène de la bulle."
@@ -68,8 +65,6 @@ quests:
     dependencies: [arbre]
     title: {fr: "Le collecteur d'oxygène", en: "The oxygen collector"}
     icon: gscore:oxygen_collector
-    x: 4
-    y: 0
     description:
       fr:
         - "Le &ecollecteur d'oxygène&r aspire l'oxygène des &efeuilles dans un cube de 5 blocs&r autour de lui, et le pousse dans la machine posée contre lui. Aucune feuille, aucun oxygène."
@@ -93,8 +88,6 @@ quests:
     title: {fr: "L'éclat d'étoile", en: "The star shard"}
     subtitle: {fr: "Une énergie qui s'épuise", en: "Energy that runs out"}
     icon: gscore:stellar_shard
-    x: 6
-    y: 0
     description:
       fr:
         - "Le &erécolteur stellaire&r du module brûle un &eéclat d'étoile&r et alimente sans câble les machines à moins de 4 blocs. Il ne brûle que ce que les machines prennent."
@@ -121,8 +114,6 @@ quests:
     dependencies: [eclat]
     title: {fr: "Une énergie qui dure", en: "Power that lasts"}
     icon: ad_astra:coal_generator
-    x: 8
-    y: 0
     description:
       fr:
         - "Deux sources durables, toutes deux d'Ad Astra, et fabricables dès maintenant avec des matériaux d'Ysora :"
@@ -152,8 +143,6 @@ quests:
     title: {fr: "Un second distributeur", en: "A second distributor"}
     subtitle: {fr: "Une pièce close, un air à vous", en: "A closed room, air of your own"}
     icon: ad_astra:oxygen_distributor
-    x: 10
-    y: 0
     description:
       fr:
         - "Le &edistributeur d'oxygène&r remplit de bulle l'espace où il est posé, mais &eseulement s'il est clos&r : murs, sol et plafond sans trou, en blocs pleins (verre, plaques de coque). Une porte ordinaire, une barre de fer, une clôture ou un escalier fuient : seule une &eporte coulissante d'Ad Astra&r ferme vraiment."
@@ -178,8 +167,6 @@ quests:
     title: {fr: "Porter la combinaison", en: "Wear the suit"}
     subtitle: {fr: "Quatre pièces, un réservoir", en: "Four pieces, one tank"}
     icon: ad_astra:space_suit
-    x: 2
-    y: 2
     description:
       fr:
         - "Pour sortir, portez les &equatre pièces&r : casque, combinaison, pantalon et bottes. Avec une seule pièce manquante, la combinaison ne vous protège pas."
@@ -206,8 +193,6 @@ quests:
     icon: gscore:terraforming_pylon
     shape: hexagon
     size: 2
-    x: 12
-    y: 0
     description:
       fr:
         - "Quand le Cœur de Genèse monte la planète au palier 1, l'&eAtmosphère&r, l'air devient &erespirable dans les biomes terraformés&r, ceux que vos pylônes de terraformation transforment en steppe. Plus besoin de combinaison ni de bulle dans ces zones."
@@ -226,3 +211,4 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 4}
       - {type: xp_levels, amount: 3}
+      - {type: loot, reward_table: caisse_ere0}

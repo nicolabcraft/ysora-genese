@@ -15,8 +15,6 @@ quests:
     icon: minecraft:nether_star
     shape: hexagon
     size: 1.5
-    x: 0
-    y: 4
     description:
       fr:
         - "J'ai enfin décodé la dernière archive des Architectes. Leur soleil ne s'est pas éteint de vieillesse : quelque chose le vide de son énergie, lentement, depuis des millénaires. Ils l'appelaient le &5Silence&r."
@@ -34,14 +32,13 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 5}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: socle
     dependencies: [etoile]
     title: {fr: "Le socle", en: "The base"}
     subtitle: {fr: "Tutoriel : construire le Moteur", en: "Tutorial: building the Engine"}
     icon: gscore:stellar_casing
-    x: 2
-    y: 4
     description:
       fr:
         - "Le Moteur se bâtit autour de son &enoyau&r, dans l'overworld, au palier 6 seulement, et un seul par monde. Posez le noyau au centre d'un socle de &e9 x 9&r en &ecaisson stellaire&r, avec un pilastre à chaque coin."
@@ -56,13 +53,12 @@ quests:
       - {type: item, item: gscore:stellar_engine_core}
     rewards:
       - {type: xp, amount: 500}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau1
     dependencies: [socle]
     title: {fr: "Premier anneau", en: "First ring"}
     icon: gscore:stellar_ring
-    x: 4
-    y: 2
     description:
       fr:
         - "Chaque anneau se construit en &eanneau stellaire&r au-dessus du précédent, puis s'active en livrant au noyau ses exigences (objets et énergie), comme le Cœur de Genèse. Tuyaux et câbles fonctionnent."
@@ -81,8 +77,6 @@ quests:
     dependencies: [anneau1]
     title: {fr: "Deuxième anneau", en: "Second ring"}
     icon: gscore:stellar_ring
-    x: 6
-    y: 2
     description:
       fr:
         - "Calorite de Vénus, noyaux de wyverne, polonium, processeurs ioniques et un milliard de FE. L'anneau double la cadence de vos pylônes et divise leur coût par deux : la planète entière devient atteignable."
@@ -96,13 +90,12 @@ quests:
       - {type: advancement, advancement: "gscore:endgame/stellar_ring_2"}
     rewards:
       - {type: xp_levels, amount: 10}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau3
     dependencies: [anneau2]
     title: {fr: "Troisième anneau : l'Aube", en: "Third ring: the Dawn"}
     icon: gscore:stellar_ring
-    x: 8
-    y: 2
     description:
       fr:
         - "Essence de supremium, lingots ardents de Sylve, fragments décodés, graines de biosphère. Les deux sciences et la vie elle-même, réunies dans un anneau."
@@ -121,8 +114,6 @@ quests:
     dependencies: [anneau3]
     title: {fr: "Quatrième anneau", en: "Fourth ring"}
     icon: gscore:stellar_ring
-    x: 10
-    y: 2
     description:
       fr:
         - "Noyaux de Synthèse, noyaux éveillés, antimatière et etrium de Glacio, avec deux milliards de FE. L'anneau ne consomme plus : il rend."
@@ -136,6 +127,7 @@ quests:
       - {type: advancement, advancement: "gscore:endgame/stellar_ring_4"}
     rewards:
       - {type: xp_levels, amount: 15}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau5
     dependencies: [anneau4]
@@ -143,8 +135,6 @@ quests:
     icon: gscore:stellar_ring
     shape: hexagon
     size: 1.5
-    x: 12
-    y: 2
     description:
       fr:
         - "Huit noyaux de Synthèse, quatre noyaux chaotiques, seize étoiles du Nether, huit Clés de Porte. Le dernier anneau ne vise pas l'étoile : il vise ce qui la vide."
@@ -158,13 +148,12 @@ quests:
       - {type: advancement, advancement: "gscore:endgame/stellar_ring_5"}
     rewards:
       - {type: xp_levels, amount: 15}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: silence
     dependencies: [anneau5]
     title: {fr: "Le Silence", en: "The Silence"}
     icon: gscore:silent_stone
-    x: 12
-    y: 5
     description:
       fr:
         - "Une arène de pierre muette, huit piliers, des glyphes éteints. Les Architectes sont venus jusqu'ici. Ils n'en sont pas repartis."
@@ -184,8 +173,6 @@ quests:
     title: {fr: "Se préparer", en: "Prepare"}
     subtitle: {fr: "Le combat final se joue à plusieurs", en: "The final fight is a team effort"}
     icon: gscore:stellar_lantern
-    x: 10
-    y: 7
     description:
       fr:
         - "&eÉclipse&r : le Cœur est intouchable tant que ses quatre &eLanternes stellaires&r ne brûlent pas ensemble. Une lanterne se rallume si l'on reste dans son cercle quelques secondes ; le Cœur la réteint si les quatre ne sont pas allumées à temps. Répartissez-vous. Détruisez ses orbes d'ombre en les frappant."
@@ -206,8 +193,6 @@ quests:
     dependencies: [preparation]
     title: {fr: "L'offrande", en: "The offering"}
     icon: gscore:synthesis_core
-    x: 8
-    y: 7
     description:
       fr:
         - "L'autel n'écoute qu'une chose : un &eNoyau de Synthèse&r, la science humaine et celle des Architectes enfin réunies. Clic droit sur l'autel avec le noyau, puis dix secondes de silence."
@@ -228,8 +213,6 @@ quests:
     icon: gscore:star_heart
     shape: gear
     size: 2
-    x: 6
-    y: 7
     description:
       fr:
         - "Vainquez le Cœur du Silence."
@@ -250,8 +233,6 @@ quests:
     icon: gscore:star_heart
     shape: hexagon
     size: 2.5
-    x: 4
-    y: 7
     description:
       fr:
         - "Le soleil d'Ysora brûle de nouveau. Les tempêtes ne reviendront pas."
@@ -269,6 +250,7 @@ quests:
       - {type: advancement, advancement: "gscore:endgame/ending"}
     rewards:
       - {type: xp_levels, amount: 50}
+      - {type: loot, reward_table: caisse_ere6}
 
   - id: retour_silence
     dependencies: [fin]
@@ -276,8 +258,6 @@ quests:
     title: {fr: "Le Silence se reforme", en: "The Silence reforms"}
     subtitle: {fr: "Après-jeu : combat rejouable, de plus en plus dur", en: "Post-game: replayable fight, harder each time"}
     icon: gscore:silence_trophy
-    x: 2
-    y: 7
     description:
       fr:
         - "Chaque victoire le fait revenir plus fort : un quart de vie et de dégâts en plus à chaque niveau. À partir de la deuxième victoire, il lâche un &etrophée du Silence&r."
