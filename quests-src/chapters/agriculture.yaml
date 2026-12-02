@@ -29,6 +29,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: gscore:survival_ration, count: 2}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: batterie
     dependencies: [intro]
@@ -47,6 +48,7 @@ quests:
       - {type: item, item: exdeorum:oak_barrel, count: 4}
     rewards:
       - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: usine_spiruline
     dependencies: [batterie]
@@ -69,6 +71,7 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 4}
       - {type: xp_levels, amount: 3}
+      - {type: choice, reward_table: choix_confort}
 
   - id: serre
     dependencies: [intro, atmosphere:palier1]
@@ -147,6 +150,7 @@ quests:
       - {type: item, item: industrialforegoing:plant_fertilizer}
     rewards:
       - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: usine_ble
     dependencies: [moissonneuse, recolte_if, source:rituel_recolte, esprits:foliot_fermier]
@@ -170,6 +174,7 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 8}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: usine_bio
     dependencies: [usine_ble, biosphere:bio]
@@ -192,6 +197,7 @@ quests:
     rewards:
       - {type: item, item: mekanismgenerators:bio_generator, count: 2}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: terre_riche
     dependencies: [premier_semis, biosphere:sol_riche]
@@ -291,6 +297,7 @@ quests:
       - {type: item, item: farmersdelight:rich_soil, count: 16}
       - {type: item, item: minecraft:golden_carrot, count: 16}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: elevage
     dependencies: [biosphere:palier3, premier_semis]
@@ -351,6 +358,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:white_bed, count: 4}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: ma_intro
     dependencies: [biosphere:graine, premier_semis]
@@ -372,6 +380,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: mysticalagriculture:inferium_essence, count: 8}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: ma_inferium
     dependencies: [ma_intro]
@@ -484,6 +493,7 @@ quests:
     rewards:
       - {type: item, item: mysticalagriculture:mystical_fertilizer, count: 16}
       - {type: xp_levels, amount: 5}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: ma_altar
     dependencies: [ma_inferium]
@@ -582,3 +592,4 @@ quests:
       - {type: item, item: mysticalagriculture:supremium_essence, count: 8}
     rewards:
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere6}

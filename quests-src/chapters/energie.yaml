@@ -29,6 +29,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: createaddition:capacitor, count: 2}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: moteur
     dependencies: [intro]
@@ -207,6 +208,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: gscore:survival_ration, count: 2}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: ecran
     dependencies: [reseau_stable]
@@ -251,6 +253,8 @@ quests:
       - {type: item, item: immersiveengineering:capacitor_mv, count: 2}
       - {type: item, item: createaddition:capacitor, count: 4}
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere2}
+      - {type: choice, reward_table: choix_confort}
 
   - id: meka_solaire
     dependencies: [reseau_stable, biosphere:circuit_meka]
@@ -518,6 +522,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: mekanism:basic_energy_cube}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: atome
     dependencies: [meka_fission, nc_fission, powah_reacteur]
@@ -541,6 +546,7 @@ quests:
     rewards:
       - {type: item, item: powah:uraninite, count: 8}
       - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: meka_induction
     dependencies: [meka_cubes]
@@ -608,6 +614,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 6}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: usine_finale
     dependencies: [atome, reserve, usine_courant]
@@ -631,3 +638,5 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 4}
       - {type: item, item: powah:crystal_nitro, count: 4}
       - {type: xp_levels, amount: 15}
+      - {type: loot, reward_table: caisse_ere5}
+      - {type: choice, reward_table: choix_lingots}

@@ -29,6 +29,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: minecraft:iron_pickaxe}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: profondeur
     dependencies: [intro]
@@ -150,6 +151,7 @@ quests:
     rewards:
       - {type: item, item: mekanism:basic_tier_installer}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: convoyage
     dependencies: [usines]
@@ -257,6 +259,7 @@ quests:
     rewards:
       - {type: item, item: mekanism:advanced_tier_installer, count: 2}
       - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: digital_miner
     dependencies: [convoyage, x3]
@@ -337,6 +340,7 @@ quests:
     rewards:
       - {type: item, item: mekanism:ingot_bronze, count: 8}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: zinc_usine
     dependencies: [usines]
@@ -357,6 +361,7 @@ quests:
     rewards:
       - {type: item, item: create:zinc_ingot, count: 16}
       - {type: xp_levels, amount: 4}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: osmium_usine
     dependencies: [x5, usines]
@@ -384,6 +389,8 @@ quests:
       - {type: item, item: mekanism:advanced_tier_installer, count: 4}
       - {type: item, item: mekanism:alloy_infused, count: 16}
       - {type: xp_levels, amount: 12}
+      - {type: loot, reward_table: caisse_ere3}
+      - {type: choice, reward_table: choix_lingots}
 
   - id: plomb_etain
     dependencies: [x4]
@@ -466,3 +473,4 @@ quests:
     rewards:
       - {type: item, item: mekanism:ingot_lead, count: 16}
       - {type: xp_levels, amount: 8}
+      - {type: choice, reward_table: choix_lingots}
