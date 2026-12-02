@@ -1,0 +1,82 @@
+# Galactic Science : Genèse - réglages de Modern Chickens.
+# Écarts avec la configuration d'origine (le reste est inchangé) :
+#  - overworldSpawnChance, netherSpawnChance, endSpawnChance = 0 : aucun poulet ne naît seul sur Ysora ;
+#    les poulets s'obtiennent par les quêtes, les oeufs d'élevage et le croisement (voir kubejs/startup_scripts/chickens.js).
+#  - scalingDrops = false : le gain n'augmente pas la quantité pondue. Sans cela, un poulet de gain 10 pondrait
+#    64 noyaux de synthèse d'un coup. Seule la croissance accélère la ponte.
+#  - enableFluidChickens, enableChemicalChickens, enableGasChickens = false : les poulets de fluides, de chimie et
+#    de gaz de Mekanism (une soixantaine) ne sont pas générés. Seuls les poulets du pack existent.
+# Modern Chickens Configuration
+# Global gameplay and machine options live in this file.
+# Per-chicken data and custom chicken definitions live in custom_chickens.toml.
+# Edit the file while Minecraft is stopped, then restart to apply changes.
+
+[general]
+spawnProbability = 10
+minBroodSize = 1
+maxBroodSize = 2
+netherSpawnChanceMultiplier = 1
+overworldSpawnChance = 0
+netherSpawnChance = 0
+endSpawnChance = 0
+alwaysShowStats = false
+roostSpeed = 1
+breederSpeed = 1
+roosterAuraMultiplier = 1.25
+roosterAuraRange = 4
+nestMaxRoosters = 1
+nestSeedDurationTicks = 1200
+# Mechanical Nest drains this base amount plus the per-roost amount every tick
+# while it is actively boosting at least one roost.
+mechanicalNestBaseEnergyPerTick = 500
+mechanicalNestEnergyPerRoostPerTick = 1000
+# Added energy-cost multiplier per installed Speed Upgrade (5 upgrades = 2.75x).
+mechanicalNestEnergyCostSpeedIncrease = 0.35
+# Fixed Mechanical Nest horizontal aura range; Range Upgrades do not apply.
+mechanicalNestRange = 5
+# Cost for one operation with a full slot of 16 chickens at these tier endpoints.
+mechanicalRoostTier1EnergyCost = 12500
+mechanicalRoostTier10EnergyCost = 650000
+# Preserves the existing 15% compounded Mechanical Roost Speed Upgrade cost increase.
+mechanicalRoostEnergyCostSpeedIncrease = 0.15
+# Roost Generator balance. Generation is baseGeneration * chickenCount * average(stats).
+roostGeneratorBaseGeneration = 50
+roostGeneratorCapacity = 1000000
+# Base Output is a ratio: 0.5 means 50% of current generation can leave per tick.
+roostGeneratorBaseOutputRatio = 0.5
+roostGeneratorExciterGenerationBonus = 0.25
+roostGeneratorExciterFluctuation = 0.2
+# 100 ticks = five seconds in a normal server tick rate.
+roostGeneratorFluctuationIntervalTicks = 100
+roostGeneratorEfficiencyBonus = 0.1
+roostGeneratorOutputBonus = 0.125
+roostGeneratorStabilizerReduction = 0.1
+# Positive fluctuation removed by each Governor, capped at 40% total.
+roostGeneratorGovernorReduction = 0.1
+roostGeneratorSurgeBonus = 0.15
+# Governor converts this fraction of removed positive fluctuation into guaranteed generation.
+roostGeneratorGovernorConversion = 0.5
+disableEggLaying = false
+collectorScanRange = 4
+avianFluxEffectsEnabled = true
+fluxEggCapacityMultiplier = 1
+avianFluxCapacity = 50000
+avianFluxMaxReceive = 4000
+avianFluxMaxExtract = 4000
+avianFluidConverterCapacity = 8000
+avianFluidConverterTransferRate = 2000
+avianFluidConverterEffectsEnabled = true
+avianChemicalConverterCapacity = 8000
+avianChemicalConverterTransferRate = 2000
+avianChemicalConverterEffectsEnabled = true
+liquidEggHazardsEnabled = true
+incubatorEnergyCost = 10000
+incubatorCapacity = 100000
+incubatorMaxReceive = 4000
+scalingDrops = false
+enableFluidChickens = false
+autoRegisterFluidChickens = false
+allowAllLiquidChemicalDousing = true
+enableChemicalChickens = false
+enableGasChickens = false
+roostDropCount = 64

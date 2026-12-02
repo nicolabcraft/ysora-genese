@@ -77,6 +77,7 @@ The book has 24 chapters, 541 quests and 7 groups. Story chapters follow the era
 | Resonance | The Watchers | Occultism | `biosphere:echo` |
 | Resonance | Souls and Spells | Malum, Iron's Spells | `magnetosphere:nether` |
 | Life | Sowing on ash | greenhouses, cooking, husbandry | `naufrage:spiruline` |
+| Life | Ysora's Chickens | resource chickens (Modern Chickens) | `agriculture:elevage` |
 | Exploration | Ysora | biomes, meteorites, ruins | `naufrage:reveil` |
 | Exploration | Space | Ad Astra rockets | `eveil:nasa` |
 | Exploration | The Gates | Gates of the Architects | `eveil:calme` |
@@ -135,6 +136,18 @@ Reputation counts your completed contracts, per player: 10 for Bronze, 40 for Si
 ### Architect fragments
 
 Cataclysm bosses drop Architect Fragments. They are decoded in Powah's energizing orb (2,000,000 FE per fragment), with an ionic processor. Decoded fragments are used for Gate Keys, the Gate controller, advanced rockets and several late-game machines.
+
+### Ysora's chickens
+
+The Modern Chickens mod is in the pack, tuned for Ysora. A chicken lays a resource in a roost: bone and sand in era 3, quartz, osmium and era components in era 4, Architect fragments and synthesis cores in the endgame. The "Ysora's Chickens" chapter (Life group) walks through it.
+
+- No chicken is born on its own, and there are none before stage 3. The first two (ash chicken, algae chicken) are given by the "The first two chickens" quest. Every other chicken comes from breeding in the breeder.
+- Era chickens (quartz, resonance, draconic, Architect, supreme, synthesis) have no parents: they are made at the avian bath, by dousing a starting chicken in an era component with power.
+- The sieve stays the source of base metals: there is no iron, copper, tin, lead, zinc, nickel, gold or silver chicken.
+- Roost, nest, breeder and chicken catcher are crafted with an organic circuit (era 3). Mechanical machines need an ionic processor (era 4), the roost generator a decoded fragment (era 5).
+- They are farm animals: they live under a breathable air bubble, like the rest of the livestock.
+- A chicken's gain does not raise the laid amount (pack setting): only growth speeds up laying.
+- Chicken names stay in French whatever the game language (a limit of the mod).
 
 ### The Stellar Engine
 

@@ -77,6 +77,7 @@ Le livre compte 24 chapitres, 541 quêtes et 7 groupes. Les chapitres d'Histoire
 | Résonance | Les Veilleurs | Occultism | `biosphere:echo` |
 | Résonance | Âmes et sortilèges | Malum, Iron's Spells | `magnetosphere:nether` |
 | Vie | Semer sur la cendre | serres, cuisine, élevage | `naufrage:spiruline` |
+| Vie | Poulets d'Ysora | poulets à ressources (Modern Chickens) | `agriculture:elevage` |
 | Exploration | Ysora | biomes, météorites, ruines | `naufrage:reveil` |
 | Exploration | L'Espace | fusées Ad Astra | `eveil:nasa` |
 | Exploration | Les Portes | Portes des Architectes | `eveil:calme` |
@@ -135,6 +136,18 @@ La réputation compte vos contrats remplis, par joueur : 10 pour Bronze, 40 pour
 ### Les fragments d'Architecte
 
 Les boss de Cataclysm laissent des Fragments d'Architecte. On les décode à l'orbe d'énergisation de Powah (2 000 000 FE par fragment), avec un processeur ionique. Les fragments décodés servent aux clés de Porte, au contrôleur de Porte, aux fusées avancées et à plusieurs machines de fin de partie.
+
+### Les poulets d'Ysora
+
+Le mod Modern Chickens est dans le pack, réglé pour Ysora. Un poulet pond une ressource dans un perchoir : de l'os et du sable à l'ère 3, du quartz, de l'osmium, des composants d'ère à l'ère 4, des fragments d'Architecte et des noyaux de synthèse en fin de partie. Le chapitre « Poulets d'Ysora » (groupe Vie) en fait le tour.
+
+- Aucun poulet ne naît seul, et il n'y en a aucun avant le palier 3. Les deux premiers (poulet cendré, poulet d'algues) sont offerts par la quête « Les deux premiers poulets ». Tous les autres s'obtiennent par croisement dans la couveuse.
+- Les poulets d'ère (quartz, résonance, draconique, Architecte, suprême, synthèse) n'ont pas de parents : on les fait au bain aviaire, en plongeant un poulet de départ dans un composant de l'ère avec du courant.
+- Le tamis reste la source des métaux de base : il n'y a aucun poulet de fer, de cuivre, d'étain, de plomb, de zinc, de nickel, d'or ou d'argent.
+- Perchoir, nid, couveuse et attrape-poulet se fabriquent avec un circuit organique (ère 3). Les machines mécaniques demandent un processeur ionique (ère 4), le générateur à perchoirs un fragment décodé (ère 5).
+- Ce sont des animaux d'élevage : ils vivent sous une bulle d'air respirable, comme le reste de l'élevage.
+- Le gain d'un poulet n'augmente pas la quantité pondue (réglage du pack) : seule la croissance accélère la ponte.
+- Les noms des poulets restent en français quelle que soit la langue du jeu (limite du mod).
 
 ### Le Moteur Stellaire
 
