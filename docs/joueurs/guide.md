@@ -141,7 +141,7 @@ Les boss de Cataclysm laissent des Fragments d'Architecte. On les décode à l'o
 
 Le mod Modern Chickens est dans le pack, réglé pour Ysora. Un poulet pond une ressource dans un perchoir : de l'os et du sable à l'ère 3, du quartz, de l'osmium, des composants d'ère à l'ère 4, des fragments d'Architecte et des noyaux de synthèse en fin de partie. Le chapitre « Poulets d'Ysora » (groupe Vie) en fait le tour.
 
-- Aucun poulet ne naît seul, et il n'y en a aucun avant le palier 3. Les deux premiers (poulet cendré, poulet d'algues) sont offerts par la quête « Les deux premiers poulets ». Tous les autres s'obtiennent par croisement dans la couveuse.
+- Aucun poulet ne naît seul, et il n'y en a aucun avant le palier 3. Les deux premiers (poulet cendré, poulet d'algues) sont offerts par la quête « Les deux premiers poulets ». Tous les autres s'obtiennent par croisement dans la couveuse. Un poulet croisé d'une ère N ne naît qu'une fois la planète au palier N : avant, le croisement ne donne que les parents, et un message en barre d'action le dit quand le croisement a lieu dans le monde (la couveuse refuse en silence).
 - Les poulets d'ère (quartz, résonance, draconique, Architecte, suprême, synthèse) n'ont pas de parents : on les fait au bain aviaire, en plongeant un poulet de départ dans un composant de l'ère avec du courant.
 - Le tamis reste la source des métaux de base : il n'y a aucun poulet de fer, de cuivre, d'étain, de plomb, de zinc, de nickel, d'or ou d'argent.
 - Perchoir, nid, couveuse et attrape-poulet se fabriquent avec un circuit organique (ère 3). Les machines mécaniques demandent un processeur ionique (ère 4), le générateur à perchoirs un fragment décodé (ère 5).

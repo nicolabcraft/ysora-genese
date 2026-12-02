@@ -6,29 +6,8 @@
 //  - Ère 4 (Magnétosphère) : incubateur, perchoir et nid mécaniques, convertisseurs, bain aviaire. Composant : processeur ionique.
 //  - Ère 5 (Éveil) : générateur à perchoirs. Composant : fragment décodé.
 //  - Les poulets « d'ère » (sans parents) se font au bain aviaire contre un composant de leur ère.
-// Chaque verrou est vérifié au démarrage du serveur (lignes [GS-POULETS] du journal ; une erreur y fait échouer le boot).
-
-const GS_CHICKEN_LOCKS = [
-  // sortie, composants qu'exige toute recette qui la produit
-  ['chickens:roost', ['gscore:organic_circuit']],
-  ['chickens:nest', ['gscore:organic_circuit']],
-  ['chickens:breeder', ['gscore:biosphere_seed']],
-  ['chickens:catcher', ['gscore:organic_circuit']],
-  ['chickens:collector', ['gscore:organic_circuit']],
-  ['chickens:henhouse', ['gscore:organic_circuit']],
-  ['chickens:henhouse_acacia', ['gscore:organic_circuit']],
-  ['chickens:henhouse_birch', ['gscore:organic_circuit']],
-  ['chickens:henhouse_dark_oak', ['gscore:organic_circuit']],
-  ['chickens:henhouse_jungle', ['gscore:organic_circuit']],
-  ['chickens:henhouse_spruce', ['gscore:organic_circuit']],
-  ['chickens:incubator', ['gscore:ionic_processor']],
-  ['chickens:mechanical_roost', ['gscore:ionic_processor']],
-  ['chickens:mechanical_nest', ['gscore:ionic_processor']],
-  ['chickens:avian_flux_converter', ['gscore:ionic_processor']],
-  ['chickens:avian_fluid_converter', ['gscore:ionic_processor']],
-  ['chickens:avian_dousing_machine', ['gscore:ionic_processor', 'gscore:magnetic_coil']],
-  ['chickens:roost_generator', ['gscore:decoded_fragment']]
-]
+// Les verrous des 18 machines sont vérifiés au démarrage par checks/progression_check.js (GS_MACHINES, lignes [GS-CHECK]).
+// Le registre des poulets (aucun poulet du mod actif, noms traduisibles) est vérifié plus bas ([GS-POULETS]).
 
 ServerEvents.recipes(event => {
   const ID = path => `gscore:mods/chickens/${path}`
@@ -143,44 +122,50 @@ ServerEvents.recipes(event => {
 })
 
 // ---------------------------------------------------------------- vérification au démarrage du serveur
-// Pour chaque machine : au moins une recette la produit, et TOUTES contiennent les composants attendus.
+// Registre de Modern Chickens : seuls les poulets du pack existent (actifs ou verrouillés par le palier, voir
+// systems/chickens_era_guard.js), et chacun porte un nom traduisible dont la clé existe en anglais et en français.
 ServerEvents.loaded(event => {
-  let server = event.server
-  let Recipe = Java.loadClass('net.minecraft.world.item.crafting.Recipe')
-  let JsonOps = Java.loadClass('com.mojang.serialization.JsonOps')
-  let ops = server.registryAccess().createSerializationContext(JsonOps.INSTANCE)
-
-  let texts = []
-  let holders = server.recipeManager.getRecipes().toArray()
-  for (let i = 0; i < holders.length; i++) {
-    let encoded = Recipe.CODEC.encodeStart(ops, holders[i].value()).result()
-    if (encoded.isPresent()) texts.push({ id: String(holders[i].id()), text: String(encoded.get()) })
-  }
-
+  let Registry = Java.loadClass('strhercules.chickens.ChickensRegistry')
+  let all = Registry.getItems().toArray().concat(Registry.getDisabledItems().toArray())
   let ok = 0
   let fail = 0
-  GS_CHICKEN_LOCKS.forEach(([out, comps]) => {
-    let mine = texts.filter(r => r.text.includes(`"id":"${out}"`))
-    if (mine.length === 0) { fail++; console.error(`[GS-POULETS] FAIL ${out} aucune recette`); return }
-    let missing = []
-    mine.forEach(r => comps.forEach(c => { if (!r.text.includes(`"${c}"`)) missing.push(`${r.id} sans ${c}`) }))
-    if (missing.length > 0) { fail++; console.error(`[GS-POULETS] FAIL ${out} ${missing.join(', ')}`); return }
-    ok++
-    console.info(`[GS-POULETS] OK ${out} (${mine.length} recette) exige ${comps.join(' + ')}`)
-  })
 
-  // Le registre de Modern Chickens : seuls les poulets du pack sont actifs.
-  let Registry = Java.loadClass('strhercules.chickens.ChickensRegistry')
-  let enabled = Registry.getItems().toArray()
+  // 1. Aucun poulet du mod, même verrouillé : un poulet actif hors pack ou un poulet du pack mal numéroté est une erreur.
+  //    Les poulets désactivés par startup_scripts/chickens.js (114) restent dans le registre : ils ne comptent pas.
+  let mine = new Set(global.GS_CHICKENS.map(c => c.name))
   let foreign = 0
-  for (let i = 0; i < enabled.length; i++) {
-    let name = String(enabled[i].getEntityName())
-    if (!/^[a-z]+_chicken$/.test(name) || enabled[i].getId() < 9000001 || enabled[i].getId() > 9000099) {
+  let present = 0
+  for (let i = 0; i < all.length; i++) {
+    let name = String(all[i].getEntityName())
+    if (mine.has(name)) { present++; continue }
+    if (all[i].isEnabled()) {
       foreign++
-      console.error(`[GS-POULETS] FAIL poulet du mod encore actif : ${name} (${enabled[i].getId()})`)
+      console.error(`[GS-POULETS] FAIL poulet du mod encore actif : ${name} (${all[i].getId()})`)
     }
   }
-  if (foreign === 0) { ok++; console.info(`[GS-POULETS] OK ${enabled.length} poulets actifs, tous du pack`) } else fail++
+  if (foreign === 0 && present === mine.size) { ok++; console.info(`[GS-POULETS] OK ${present} poulets du pack, aucun poulet du mod actif`) } else {
+    fail++
+    if (present !== mine.size) console.error(`[GS-POULETS] FAIL ${present} poulets du pack dans le registre, ${mine.size} attendus`)
+  }
+
+  // 2. Noms : clé de langue (Component traduisible) et textes dans les deux fichiers.
+  let en = JsonIO.read('kubejs/assets/chickens/lang/en_us.json')
+  let fr = JsonIO.read('kubejs/assets/chickens/lang/fr_fr.json')
+  let text = (map, key) => (map === null ? null : map.get(key))
+  let badNames = []
+  global.GS_CHICKENS.forEach(c => {
+    let item = Registry.getByEntityName(c.name)
+    let key = 'entity.chickens.pack.' + c.name
+    let contents = item === null ? null : item.getDisplayName().getContents()
+    let gotKey = contents !== null && contents.getKey ? String(contents.getKey()) : null
+    if (gotKey !== key) badNames.push(`${c.name} : clé ${gotKey}`)
+    else if (!text(en, key) || !text(fr, key)) badNames.push(`${c.name} : texte manquant`)
+    else if (String(text(en, key)) !== c.en || String(text(fr, key)) !== c.fr) badNames.push(`${c.name} : texte différent de startup_scripts/chickens.js`)
+  })
+  if (badNames.length === 0) { ok++; console.info(`[GS-POULETS] OK ${global.GS_CHICKENS.length} noms par clé de langue, en et fr`) } else {
+    fail++
+    console.error(`[GS-POULETS] FAIL noms : ${badNames.join(' ; ')}`)
+  }
 
   console.info(`[GS-POULETS] ${ok} OK, ${fail} FAIL`)
 })

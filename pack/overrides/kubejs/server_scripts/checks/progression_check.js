@@ -9,7 +9,7 @@
 //   [GS-CHECK] FAIL <id> <raison>
 // puis un résumé : [GS-CHECK] n OK, m FAIL
 //
-// La liste est produite à partir de docs/recettes/refonte.md et des fichiers recipes/mods/*.js.
+// La liste est produite à partir de docs/recettes/refonte.md et des fichiers recipes/mods/*.js (poulets : recipes/mods/chickens.js).
 
 const GS_MACHINES = [
   ['immersiveengineering:workbench', ['gscore:hull_plate']],
@@ -104,6 +104,24 @@ const GS_MACHINES = [
   ['advanced_ae:quantum_alloy', ['gscore:decoded_fragment'], '_from_block$'],
   ['waystones:warp_scroll', ['irons_spellbooks:arcane_essence']],
   ['waystones:return_scroll', ['irons_spellbooks:arcane_essence']],
+  ['chickens:roost', ['gscore:organic_circuit']],
+  ['chickens:nest', ['gscore:organic_circuit']],
+  ['chickens:breeder', ['gscore:biosphere_seed']],
+  ['chickens:catcher', ['gscore:organic_circuit']],
+  ['chickens:collector', ['gscore:organic_circuit']],
+  ['chickens:henhouse', ['gscore:organic_circuit']],
+  ['chickens:henhouse_acacia', ['gscore:organic_circuit']],
+  ['chickens:henhouse_birch', ['gscore:organic_circuit']],
+  ['chickens:henhouse_dark_oak', ['gscore:organic_circuit']],
+  ['chickens:henhouse_jungle', ['gscore:organic_circuit']],
+  ['chickens:henhouse_spruce', ['gscore:organic_circuit']],
+  ['chickens:incubator', ['gscore:ionic_processor']],
+  ['chickens:mechanical_roost', ['gscore:ionic_processor']],
+  ['chickens:mechanical_nest', ['gscore:ionic_processor']],
+  ['chickens:avian_flux_converter', ['gscore:ionic_processor']],
+  ['chickens:avian_fluid_converter', ['gscore:ionic_processor']],
+  ['chickens:avian_dousing_machine', ['gscore:ionic_processor', 'gscore:magnetic_coil']],
+  ['chickens:roost_generator', ['gscore:decoded_fragment']],
 ]
 
 // Sorties qu'aucune recette du type donné ne doit produire (contournements fermés).

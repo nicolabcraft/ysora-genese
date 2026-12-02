@@ -141,7 +141,7 @@ Cataclysm bosses drop Architect Fragments. They are decoded in Powah's energizin
 
 The Modern Chickens mod is in the pack, tuned for Ysora. A chicken lays a resource in a roost: bone and sand in era 3, quartz, osmium and era components in era 4, Architect fragments and synthesis cores in the endgame. The "Ysora's Chickens" chapter (Life group) walks through it.
 
-- No chicken is born on its own, and there are none before stage 3. The first two (ash chicken, algae chicken) are given by the "The first two chickens" quest. Every other chicken comes from breeding in the breeder.
+- No chicken is born on its own, and there are none before stage 3. The first two (ash chicken, algae chicken) are given by the "The first two chickens" quest. Every other chicken comes from breeding in the breeder. A crossbred chicken of era N is only born once the planet reaches stage N: before that, crossing gives back the parents, and an action bar message says so when the crossing happens in the world (the breeder refuses silently).
 - Era chickens (quartz, resonance, draconic, Architect, supreme, synthesis) have no parents: they are made at the avian bath, by dousing a starting chicken in an era component with power.
 - The sieve stays the source of base metals: there is no iron, copper, tin, lead, zinc, nickel, gold or silver chicken.
 - Roost, nest, breeder and chicken catcher are crafted with an organic circuit (era 3). Mechanical machines need an ionic processor (era 4), the roost generator a decoded fragment (era 5).
