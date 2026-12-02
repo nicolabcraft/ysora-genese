@@ -4,12 +4,15 @@ import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
+import fr.galacticscience.gscore.menu.HarvesterMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -80,15 +83,16 @@ public class StellarHarvesterBlock extends BaseEntityBlock {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    /** Empty hand: shows the state. Sneaking: takes the shard back out (a live one keeps what is left in it). */
+    /** Empty hand: opens the screen. Sneaking: takes the shard back out (a live one keeps what is left in it). */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof StellarHarvesterBlockEntity harvester) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof StellarHarvesterBlockEntity harvester) {
             if (player.isShiftKeyDown() && !harvester.isEmpty()) {
                 ItemStack taken = harvester.take();
                 player.getInventory().placeItemBackInInventory(taken);
-            } else {
-                harvester.describeStatus(serverLevel).forEach(player::sendSystemMessage);
+            } else if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> new HarvesterMenu(id, inventory, harvester),
+                        getName()), pos);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

@@ -31,7 +31,9 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
     private long burned;
     private final List<BlockPos> targets = new ArrayList<>();
     private int budget;
+    /** FE given since the last second, and what the last second gave per tick. */
     private long lastGiven;
+    private int rate;
     private int signal;
 
     public StellarHarvesterBlockEntity(BlockPos pos, BlockState state) {
@@ -66,6 +68,40 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** What the slot of the menu shows: the stack the harvester keeps, live or dead. */
+    public ItemStack getShard() {
+        return shard;
+    }
+
+    /** Puts a stack in the slot of the menu (a swap leaves the old one to the player). An empty stack empties the slot. */
+    public void setShard(ItemStack stack) {
+        if (stack.isEmpty()) {
+            take();
+            return;
+        }
+        shard = stack.copyWithCount(1);
+        burned = hasLiveShard() && shard.getMaxDamage() > 0
+                ? (long) ((double) shard.getDamageValue() / shard.getMaxDamage() * OxygenConfig.SHARD_TOTAL_ENERGY.get())
+                : 0;
+        refreshState(hasLiveShard());
+        setChanged();
+    }
+
+    /** FE given per tick over the last second, rounded up. */
+    public int getRate() {
+        return rate;
+    }
+
+    /** Machines found around the harvester at the last scan. */
+    public int getTargetCount() {
+        return targets.size();
+    }
+
+    /** 0 no shard, 1 spent shard, 2 live shard. */
+    public int getShardState() {
+        return shard.isEmpty() ? 0 : hasLiveShard() ? 2 : 1;
+    }
+
     /** Takes the shard out (live or dead). */
     public ItemStack take() {
         ItemStack out = shard;
@@ -78,6 +114,10 @@ public class StellarHarvesterBlockEntity extends BlockEntity {
 
     public void serverTick(ServerLevel level) {
         long time = level.getGameTime();
+        if (time % SCAN_INTERVAL == 0) {
+            rate = (int) Math.min(Integer.MAX_VALUE, (lastGiven + SCAN_INTERVAL - 1) / SCAN_INTERVAL);
+            lastGiven = 0;
+        }
         if (!hasLiveShard()) {
             return;
         }

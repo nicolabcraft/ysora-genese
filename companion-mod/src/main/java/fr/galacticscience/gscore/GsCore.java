@@ -14,6 +14,7 @@ import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModCreativeTabs;
 import fr.galacticscience.gscore.registry.ModEntities;
 import fr.galacticscience.gscore.registry.ModItems;
+import fr.galacticscience.gscore.registry.ModMenus;
 import fr.galacticscience.gscore.registry.ModStructures;
 import fr.galacticscience.gscore.silence.SilenceConfig;
 import net.neoforged.bus.api.IEventBus;
@@ -30,6 +31,7 @@ public final class GsCore {
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModMenus.MENUS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModStructures.TYPES.register(modBus);
         ModStructures.PIECES.register(modBus);

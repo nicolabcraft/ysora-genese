@@ -37,6 +37,15 @@ public class DecoderBlockEntity extends BlockEntity {
     private static final String ENERGY_KEY = "Energy";
     private static final String PROGRESS_KEY = "Progress";
     private static final String OPERATOR_KEY = "Operator";
+    private static final String LAST_KEY = "Last";
+
+    /** What the screen says. */
+    public static final int STATUS_WAIT_FRAGMENT = 0;
+    public static final int STATUS_RUNNING = 1;
+    public static final int STATUS_WAIT_ENERGY = 2;
+    public static final int STATUS_NO_OPERATOR = 3;
+    public static final int STATUS_NOTHING_TO_LEARN = 4;
+    public static final int STATUS_DONE = 5;
 
     private ItemStack input = ItemStack.EMPTY;
     private ItemStack output = ItemStack.EMPTY;
@@ -44,6 +53,8 @@ public class DecoderBlockEntity extends BlockEntity {
     private int progress;
     @Nullable
     private UUID operator;
+    /** Translation key of the title of the last research decoded here, empty when none yet. */
+    private String lastResearch = "";
 
     private final IItemHandler items = new Items();
     private final IEnergyStorage energyStorage = new Energy();
@@ -81,6 +92,53 @@ public class DecoderBlockEntity extends BlockEntity {
 
     public int getEnergy() {
         return energy;
+    }
+
+    public int getCapacity() {
+        return capacity();
+    }
+
+    public String getLastResearch() {
+        return lastResearch;
+    }
+
+    /** Puts a stack in the input slot of the menu. An empty stack empties it. */
+    public void setInput(ItemStack stack) {
+        input = stack.isEmpty() ? ItemStack.EMPTY : stack;
+        setChanged();
+    }
+
+    /** Puts a stack in the output slot of the menu. An empty stack empties it. */
+    public void setOutput(ItemStack stack) {
+        output = stack.isEmpty() ? ItemStack.EMPTY : stack;
+        setChanged();
+    }
+
+    /** Progress of the running decoding, from 0 to 100. */
+    public int getProgressPercent() {
+        DecodingEntry entry = input.isEmpty() ? null : DecodingRegistry.find(input);
+        return entry == null || entry.duration() <= 0 ? 0 : Math.min(100, progress * 100 / entry.duration());
+    }
+
+    /** FE a full decoding of the input takes, 0 when there is nothing to decode. */
+    public int getEnergyNeeded() {
+        DecodingEntry entry = input.isEmpty() ? null : DecodingRegistry.find(input);
+        return entry == null ? 0 : (int) Math.min(Integer.MAX_VALUE, entry.energy());
+    }
+
+    /** One of the {@code STATUS_} values. */
+    public int getStatus(ServerLevel level) {
+        DecodingEntry entry = input.isEmpty() ? null : DecodingRegistry.find(input);
+        if (entry == null || input.getCount() < entry.count()) {
+            return output.isEmpty() ? STATUS_WAIT_FRAGMENT : STATUS_DONE;
+        }
+        if (operator == null) {
+            return STATUS_NO_OPERATOR;
+        }
+        if (!canLearn(level, entry)) {
+            return STATUS_NOTHING_TO_LEARN;
+        }
+        return progress > 0 ? STATUS_RUNNING : STATUS_WAIT_ENERGY;
     }
 
     private static int capacity() {
@@ -185,6 +243,7 @@ public class DecoderBlockEntity extends BlockEntity {
             input = ItemStack.EMPTY;
         }
         ResearchApi.grant(level.getServer(), operator, learned.id());
+        lastResearch = learned.titleKey();
         for (DecodingEntry.Output out : entry.outputs()) {
             ItemStack stack = out.stack();
             if (stack.isEmpty()) {
@@ -244,6 +303,7 @@ public class DecoderBlockEntity extends BlockEntity {
         if (operator != null) {
             tag.putUUID(OPERATOR_KEY, operator);
         }
+        tag.putString(LAST_KEY, lastResearch);
     }
 
     @Override
@@ -254,6 +314,7 @@ public class DecoderBlockEntity extends BlockEntity {
         energy = Math.max(0, tag.getInt(ENERGY_KEY));
         progress = Math.max(0, tag.getInt(PROGRESS_KEY));
         operator = tag.hasUUID(OPERATOR_KEY) ? tag.getUUID(OPERATOR_KEY) : null;
+        lastResearch = tag.getString(LAST_KEY);
     }
 
     /** Pipes and hoppers: input only into slot 0, output only out of slot 1. */

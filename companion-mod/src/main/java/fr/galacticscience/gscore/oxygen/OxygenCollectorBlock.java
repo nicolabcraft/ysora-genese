@@ -4,9 +4,12 @@ import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
+import fr.galacticscience.gscore.menu.CollectorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -50,11 +53,13 @@ public class OxygenCollectorBlock extends BaseEntityBlock {
                 (tickLevel, pos, tickState, collector) -> collector.serverTick((ServerLevel) tickLevel));
     }
 
-    /** Right click with an empty hand: leaves seen, flow, energy and tank. */
+    /** Right click: opens the screen (leaves seen, flow, energy and tank). */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof OxygenCollectorBlockEntity collector) {
-            collector.describeStatus(serverLevel).forEach(player::sendSystemMessage);
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof OxygenCollectorBlockEntity collector) {
+            serverPlayer.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> new CollectorMenu(id, inventory, collector),
+                    getName()), pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

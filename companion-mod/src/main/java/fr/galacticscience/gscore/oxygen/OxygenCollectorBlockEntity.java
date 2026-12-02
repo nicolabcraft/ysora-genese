@@ -93,6 +93,11 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
         return leaves * OxygenConfig.COLLECTOR_OXYGEN_PER_LEAF_PER_TICK.get();
     }
 
+    /** What the screen says: 0 running, 1 no leaf, 2 stopped (no energy, full tank), 3 the oxygen fluid is missing. */
+    public int getStatus() {
+        return oxygen() == Fluids.EMPTY ? 3 : leaves <= 0 ? 1 : producing ? 0 : 2;
+    }
+
     private static Fluid oxygen() {
         return BuiltInRegistries.FLUID.getOptional(OXYGEN_ID).orElse(Fluids.EMPTY);
     }

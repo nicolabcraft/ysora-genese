@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Ysora : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.4 (jalons 1 à 9, identité visuelle, nom Ysora : Genèse). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.6 (jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -24,7 +24,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 
 ## Le Cœur de Genèse
 
-- Clic droit main vide : liste ce qui manque pour le palier suivant.
+- Clic droit main vide : ouvre l'écran du Cœur (voir « Les écrans des machines »), qui montre le palier, ce qui manque pour le suivant, les effets en cours et la soute. Clic droit avec un objet que le palier suivant demande : il entre directement dans la soute.
 - Comparateur : moitié pour la part livrée, moitié pour la séquence en cours, 15 une fois le palier 6 atteint.
 - Poser un second Cœur est refusé avec un message (le premier est indiqué par ses coordonnées). Un Cœur posé par commande ou par structure est vérifié une tick plus tard : s'il est de trop, il se casse et lâche son objet.
 - Casser le Cœur libère l'emplacement. Un Cœur dont le bloc a disparu sans passer par la casse (région supprimée) est oublié dès qu'on cherche à en poser un autre.
@@ -136,9 +136,9 @@ Les animaux sont marqués par une pièce jointe de données `gscore:origin` : sa
 
 **Mixin.** Une fois l'air respirable, Ad Astra continuerait de détruire feuilles, herbe et cultures à l'air libre, de bloquer l'apparition des animaux et de refuser torches et pousses. `AdAstraOxygenApiMixin` fait suivre au palier les réponses `OxygenApi.hasOxygen(Level)` et `hasOxygen(Level, BlockPos)` (même règle que ci-dessus). Sans effet hors du monde principal.
 
-**Collecteur d'oxygène** (`gscore:oxygen_collector`). Compte les blocs de l'étiquette `#minecraft:leaves` (persistants ou non) dans un cube de 5 blocs de rayon (11 x 11 x 11), toutes les secondes. Il consomme 2 FE par tick quand il produit, et fait `0,025 mB x feuilles` de `ad_astra:oxygen` par tick : 0 feuille, 0 oxygène ; 40 feuilles, 1 mB par tick, ce que boit un distributeur dont la bulle fait moins de 1500 blocs. Réservoir interne de 2000 mB, tampon d'énergie de 2000 FE, il pousse jusqu'à 200 mB par tick dans tout voisin qui accepte l'oxygène (distributeur, chargeur, réservoir, tuyau). Clic droit à main nue : feuilles vues, débit, réservoir, énergie. Sortie comparateur : remplissage du réservoir. Un chêne adulte bien feuillu donne 50 à 55 feuilles dans le cube.
+**Collecteur d'oxygène** (`gscore:oxygen_collector`). Compte les blocs de l'étiquette `#minecraft:leaves` (persistants ou non) dans un cube de 5 blocs de rayon (11 x 11 x 11), toutes les secondes. Il consomme 2 FE par tick quand il produit, et fait `0,025 mB x feuilles` de `ad_astra:oxygen` par tick : 0 feuille, 0 oxygène ; 40 feuilles, 1 mB par tick, ce que boit un distributeur dont la bulle fait moins de 1500 blocs. Réservoir interne de 2000 mB, tampon d'énergie de 2000 FE, il pousse jusqu'à 200 mB par tick dans tout voisin qui accepte l'oxygène (distributeur, chargeur, réservoir, tuyau). Clic droit : ouvre l'écran (feuilles vues, débit, réservoir, énergie). Sortie comparateur : remplissage du réservoir. Un chêne adulte bien feuillu donne 50 à 55 feuilles dans le cube.
 
-**Récolteur stellaire** (`gscore:stellar_harvester`) et **Éclat d'étoile** (`gscore:stellar_shard`). Le récolteur contient un éclat (clic droit avec lui pour le charger, accroupi et clic droit à main nue pour le retirer, ou casser le bloc). Il alimente en FE, sans câble, toute machine qui accepte de l'énergie dans un cube de 4 blocs de rayon, jusqu'à 200 FE par tick en tout, et un câble d'un autre mod peut aussi en tirer. Il ne brûle que ce que les machines prennent. La barre de durabilité de l'éclat est l'énergie restante (1 720 000 FE au départ). À zéro, l'éclat devient un `gscore:dead_star_shard` (sans explosion). Pas de recette pour un éclat neuf au palier 0 : un dans l'épave, un en récompense de quête. Sortie comparateur : charge restante.
+**Récolteur stellaire** (`gscore:stellar_harvester`) et **Éclat d'étoile** (`gscore:stellar_shard`). Le récolteur contient un éclat (clic droit avec lui pour le charger, ou dans la fente de l'écran ; accroupi et clic droit à main nue pour le retirer, ou casser le bloc). Il alimente en FE, sans câble, toute machine qui accepte de l'énergie dans un cube de 4 blocs de rayon, jusqu'à 200 FE par tick en tout, et un câble d'un autre mod peut aussi en tirer. Il ne brûle que ce que les machines prennent. La barre de durabilité de l'éclat est l'énergie restante (1 720 000 FE au départ). À zéro, l'éclat devient un `gscore:dead_star_shard` (sans explosion). Pas de recette pour un éclat neuf au palier 0 : un dans l'épave, un en récompense de quête. Sortie comparateur : charge restante.
 
 **Recette eau vers oxygène.** Ad Astra fait de l'oxygène avec de l'eau (`oxygen_loading`). Le pack la surcharge (`data/ad_astra/recipe/oxygen_loading/oxygen_from_oxygen_loading_water.json`) avec la condition `{"type": "gscore:stage_at_least", "stage": 2}` : elle n'existe qu'à partir de l'Hydrosphère, et l'arbre est la vraie source avant. La recette oxygène vers oxygène reste. Les données sont lues au chargement : quand le palier franchit un seuil demandé par une condition chargée (de 1 à 2, ou de 2 à 1, par exemple), le serveur recharge ses données tout seul (comme `/reload`, une ligne dans le journal), et une fois au démarrage d'un monde déjà au dessus d'un seuil.
 
@@ -316,7 +316,7 @@ Les Architectes ont laissé des archives sous le régolithe. Elles se trouvent d
 
 ### Le Décodeur
 
-`gscore:decoder` : un emplacement d'entrée, un emplacement de sortie, un tampon de FE (`energyCapacity`, `maxReceive`). Clic droit avec un objet à décoder : il va dans l'entrée. Clic droit main vide : reprend la sortie, ou affiche l'état. Tuyaux et trémies : l'entrée accepte les objets décodables (fente 0), la sortie se vide (fente 1) ; l'énergie se reçoit de tous les côtés.
+`gscore:decoder` : un emplacement d'entrée, un emplacement de sortie, un tampon de FE (`energyCapacity`, `maxReceive`). Clic droit avec un objet à décoder : il va dans l'entrée. Clic droit main vide : ouvre l'écran (entrée, sortie, progression, énergie, dernière recherche obtenue). Tuyaux et trémies : l'entrée accepte les objets décodables (fente 0), la sortie se vide (fente 1) ; l'énergie se reçoit de tous les côtés.
 
 **L'opérateur** est le dernier joueur qui a posé le Décodeur ou fait un clic droit dessus : c'est lui qui apprend la recherche (et son équipe avec lui, voir plus bas). Sans opérateur, le Décodeur attend.
 
@@ -635,6 +635,19 @@ Les textures, modèles et états de blocs des Archives (glyphes, dalle, terminal
 Le modèle, les animations et les textures du Cœur du Silence, de la lanterne, du trophée, du Cœur d'étoile et de l'orbe, leurs modèles et états de blocs, le butin et le progrès de fin sont générés par `python tools/gen_silence_heart.py` (Pillow requis), de façon déterministe.
 
 Le modèle, les animations et les textures du Gardien, de la Balise, des piliers et du Cœur de Gardien sont générés par `python tools/gen_guardian.py` (Pillow requis), de façon déterministe : aucun fichier n'est téléchargé.
+
+## Les écrans des machines
+
+Quatre machines s'ouvrent par un clic droit (main vide, ou avec un objet que la machine ne prend pas) sur un écran à elles, au lieu des messages du chat. Le style est l'option C des maquettes : tôle d'acier clair, entête orange de la coque de la Méridienne, afficheur sombre encastré (cyan pour le Cœur, la technologie des Architectes lue par un terminal humain). Textes en français et en anglais, police du jeu, infobulles sur chaque jauge.
+
+| Machine | Écran |
+|---|---|
+| Récolteur stellaire | une fente d'éclat (seulement `gscore:stellar_shard`, un à la fois), un tube de production en FE par tick (sur le maximum configuré), le pourcentage d'énergie restante de l'éclat, et la durée restante en jours du jeu (heures sous un jour) au rythme actuel. Sans demande des machines : « aucune demande ». |
+| Collecteur d'oxygène | aucune fente, un tube d'oxygène, un tube d'énergie, le débit en mB par seconde, les feuilles vues et l'état (en marche, aucune feuille, à l'arrêt, oxygène d'Ad Astra introuvable). |
+| Décodeur | fente d'entrée (seulement ce qu'un décodage accepte), fente de sortie (rien n'y entre), flèche de progression, tube d'énergie, état, dernière recherche obtenue (gardée par le bloc). |
+| Cœur de Genèse | trois onglets. **Palier** : les sept paliers, le palier actuel, ce que le suivant demande (objets livrés sur demandés, énergie, durée de la séquence) ; pendant la séquence, l'afficheur donne son avancement. **Effets** : pluie, eau du seau, animaux, tempêtes solaires, air respirable, portes, avec la valeur en vigueur (lue dans la configuration du serveur). **Soute** : les 36 emplacements du Cœur, qui n'acceptent que ce que le palier suivant demande, dans la quantité demandée, et ne rendent rien (le Cœur consomme tout à la séquence). Majuscule-clic dans l'inventaire y range ce qui manque. |
+
+Côté code : un `AbstractContainerMenu` et un `AbstractContainerScreen` par machine (paquets `menu` et `client.screen`), `MenuType` dans `registry/ModMenus`, écrans liés par `RegisterMenuScreensEvent`. Les valeurs voyagent par des fentes de données doublées (une fente de menu ne porte que 16 bits : `WideData` en coupe chaque valeur en deux). Deux petits paquets serveur vers client portent ce qu'une fente ne peut pas : le titre de la dernière recherche du Décodeur, et ce que le palier suivant demande (un datapack que le client n'a pas). Les fonds sont des textures de 256 x 256 dans `assets/gscore/textures/gui/container/` : l'écran occupe les 176 premiers pixels, les tubes, la flèche et les voyants sont découpés dans la zone libre à droite du même fichier. Les tuyaux et la logique des blocs n'ont pas changé : l'écran travaille sur ce que le bloc garde vraiment.
 
 ## Modèles 3D et animations des blocs
 

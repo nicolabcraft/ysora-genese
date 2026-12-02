@@ -56,6 +56,11 @@ public class GenesisCoreBlockEntity extends BlockEntity {
         return signal;
     }
 
+    /** Ticks of the running countdown, 0 when idle. */
+    public int getProgress() {
+        return progress;
+    }
+
     @Nullable
     private StageRequirement nextRequirement() {
         if (level instanceof ServerLevel serverLevel) {

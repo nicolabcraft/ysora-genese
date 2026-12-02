@@ -4,13 +4,16 @@ import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
+import fr.galacticscience.gscore.menu.DecoderMenu;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -106,16 +109,14 @@ public class DecoderBlock extends BaseEntityBlock {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    /** Right click with an empty hand takes the output, or shows the state of the machine. */
+    /** Right click with an empty hand opens the screen: input, output, progress, energy. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof DecoderBlockEntity decoder) {
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof DecoderBlockEntity decoder) {
             decoder.setOperator(player.getUUID());
-            if (!decoder.getOutput().isEmpty()) {
-                player.getInventory().placeItemBackInInventory(decoder.takeOutput());
-            } else {
-                decoder.describe(serverLevel).forEach(player::sendSystemMessage);
-            }
+            serverPlayer.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> new DecoderMenu(id, inventory, decoder),
+                    getName()), pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

@@ -4,13 +4,16 @@ import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
+import fr.galacticscience.gscore.menu.CoreMenu;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -99,11 +102,13 @@ public class GenesisCoreBlock extends BaseEntityBlock {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    /** Right click with an empty hand lists what is still missing. */
+    /** Right click opens the screen: stage, what is still missing, effects, and the hold. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof GenesisCoreBlockEntity core) {
-            core.describeStatus(serverLevel).forEach(player::sendSystemMessage);
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof GenesisCoreBlockEntity core) {
+            serverPlayer.openMenu(new SimpleMenuProvider((id, inventory, viewer) -> new CoreMenu(id, inventory, core),
+                    getName()), pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
