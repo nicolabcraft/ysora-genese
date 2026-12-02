@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import re
 import shutil
 import sys
@@ -62,7 +61,6 @@ SHAPES = {"circle", "square", "rsquare", "diamond", "hexagon", "octagon", "penta
 BACKGROUND_MARGIN = 5.0   # marge (en cases de quête) autour de la carte
 BACKGROUND_ORDER = -100   # ordre d'empilement : derrière tout le reste
 BACKGROUND_RATIO = 16 / 9
-BACKGROUND_MAX_TILE = 36.0   # largeur max (en cases) d'une image de fond : l'image source (480 x 270) est agrandie d'au plus 2 fois
 PROGRESSION_MODES = {"default", "flexible", "linear"}
 TEXT_COLORS = {"black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray",
                "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white", "rainbow"}
@@ -989,40 +987,19 @@ def _map_box(c: dict) -> tuple[float, float, float, float]:
 
 
 def background_images(c: dict, image: str) -> list[dict]:
-    """Chapter background: 16:9 image(s) covering the quest map with a margin.
+    """Chapter background: one 16:9 image centred on the quest map, covering it with a margin.
 
-    Image coordinates are quest cells and x, y is the centre (FTB Quests default). A map that fits in one image
-    of at most BACKGROUND_MAX_TILE cells (about 2x magnification of the source picture) gets a single image,
-    positions snapped to quarter cells so that the output does not depend on float noise. A wider map is
-    covered by a grid of equal tiles centred on the map, so the picture is never stretched beyond that limit
-    (Poulets, Contrats). Tile edges are snapped to 1/16 cell and each tile overlaps its right and bottom
-    neighbours by 1/16 cell, so that no hairline gap shows between two tiles.
+    Image coordinates are quest cells and x, y is the centre (FTB Quests default). Positions are snapped to
+    quarter cells so that the output does not depend on float noise. Always a single image: a grid of tiles
+    showed hard seams in game (cut planet, dark bands), a wide map gets a bigger, softer picture instead.
     """
     x0, y0, x1, y1 = _map_box(c)
     w = x1 - x0 + 2 * BACKGROUND_MARGIN
     h = y1 - y0 + 2 * BACKGROUND_MARGIN
     w = max(w, h * BACKGROUND_RATIO)
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    if w <= BACKGROUND_MAX_TILE:
-        q4 = lambda v: round(v * 4) / 4
-        return [{"image": image, "x": q4(cx), "y": q4(cy), "width": q4(w), "height": q4(w / BACKGROUND_RATIO),
-                 "order": BACKGROUND_ORDER, "generated": True}]
-    cols = math.ceil(w / BACKGROUND_MAX_TILE)
-    tw = math.ceil(w / cols * 2) / 2                      # tile width, a multiple of half a cell
-    th = tw / BACKGROUND_RATIO
-    rows = max(1, math.ceil((h - 1e-9) / th))
-    q16 = lambda v: round(v * 16) / 16
-    xs = [q16(cx - cols * tw / 2 + i * tw) for i in range(cols + 1)]
-    ys = [q16(cy - rows * th / 2 + j * th) for j in range(rows + 1)]
-    tiles = []
-    for j in range(rows):
-        for i in range(cols):
-            ex = 0.0625 if i < cols - 1 else 0.0
-            ey = 0.0625 if j < rows - 1 else 0.0
-            wd, ht = xs[i + 1] - xs[i] + ex, ys[j + 1] - ys[j] + ey
-            tiles.append({"image": image, "x": xs[i] + wd / 2, "y": ys[j] + ht / 2, "width": wd, "height": ht,
-                          "order": BACKGROUND_ORDER, "generated": True})
-    return tiles
+    q4 = lambda v: round(v * 4) / 4
+    return [{"image": image, "x": q4((x0 + x1) / 2), "y": q4((y0 + y1) / 2), "width": q4(w), "height": q4(w / BACKGROUND_RATIO),
+             "order": BACKGROUND_ORDER, "generated": True}]
 
 
 def _add_backgrounds(book: Book) -> None:

@@ -34,7 +34,7 @@ Mis à jour le 2026-12-01 au soir. « Vérifié » veut dire prouvé par une com
 
 - Client : l'instance Prism « Ysora Genese (dev) » (`packtool prism`) lance le jeu et charge les 119 mods sans plantage ; l'entrée dans le monde et le rendu (textures, biomes, boss, interfaces) n'ont pas encore été vus : la capture de fenêtre attend l'accord de Nicolas.
 - Joueur réel : progrès accordés en jeu, quêtes cochées, combats de boss joués, insertion par tuyaux.
-- Grandes œuvres en jeu : rendu des textures et des images du livre, grille 6 x 6 de l'assembleur mécanique, salle de fusion, aura de Nature's Aura pour l'autel, coût réel de chaque projet en temps ; fonds du livre en tuiles (raccords).
+- Grandes œuvres en jeu : rendu des textures et des images du livre, grille 6 x 6 de l'assembleur mécanique, salle de fusion, aura de Nature's Aura pour l'autel, coût réel de chaque projet en temps.
 - Équilibrage réel (durée des ères, coûts en énergie), test multijoueur à plusieurs.
 
 ## En cours
