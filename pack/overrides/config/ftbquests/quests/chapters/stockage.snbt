@@ -1,15 +1,40 @@
 {
 	default_hide_dependency_lines: false
 	default_min_width: 250
-	default_quest_shape: ""
+	default_quest_shape: "circle"
 	filename: "stockage"
 	group: "0CB2673F3987E4F9"
+	hide_quest_details_until_startable: false
 	icon: {
 		id: "ae2:drive"
 	}
 	id: "09E47CB316A7E44A"
-	images: [ ]
+	images: [
+		{
+			alpha: 60
+			dependency: "7B9F57E3BADEC069"
+			height: 3.5d
+			id: "02DEA8FD8CCD287E"
+			image: "ftbquests:textures/shapes/hexagon/shape.png"
+			order: -1
+			rotation: 0.0d
+			width: 3.5d
+			x: -4.0d
+			y: 3.25d
+		}
+		{
+			click_action: "open_uri:https://docs.neoforged.net/"
+			height: 1.0d
+			id: "75BCC73219631D8E"
+			image: "ftbquests:textures/gui/alert.png"
+			rotation: 0.0d
+			width: 1.0d
+			x: -2.5d
+			y: 7.5d
+		}
+	]
 	order_index: 4
+	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
 		{
@@ -1099,6 +1124,130 @@
 			]
 			x: 22.0d
 			y: 11.0d
+		}
+		{
+			dependencies: ["6B65C6AA857281B0"]
+			icon: {
+				id: "sophisticatedstorage:filter_upgrade"
+			}
+			icon_scale: 1.5d
+			id: "7B9F57E3BADEC069"
+			min_width: 300
+			rewards: [
+				{
+					count: 3
+					id: "6E5320D535358198"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					description: "Gscore : tri"
+					id: "0B45E74C352302F2"
+					type: "toast"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "08584AE4CF14C062"
+					table_id: 6521029044537304771L
+					type: "loot"
+				}
+			]
+			shape: "rsquare"
+			size: 0.75d
+			tasks: [
+				{
+					count: 4L
+					id: "5ABFEDD7D3F08349"
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(minecraft:logs)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
+					type: "item"
+				}
+				{
+					id: "2B3C72E2B82FBFC5"
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "or(item(sophisticatedstorage:chest)item(sophisticatedstorage:upgrade_base))"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7B9F57E3BADEC069"]
+			hide_until_deps_complete: true
+			icon: {
+				id: "minecraft:iron_ore"
+			}
+			id: "55E4EF2661794EB6"
+			rewards: [
+				{
+					exclude_from_claim_all: true
+					id: "3338CC29421B001F"
+					table_id: 6521029044537304771L
+					type: "choice"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2BB794CBD69E78F6"
+					table_id: 6521029044537304771L
+					type: "random"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2DF63D0AA3F37145"
+					table_id: 3992199750997011666L
+					type: "all_table"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [{
+				count: 4L
+				id: "153D685E53D81394"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:ores)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: -4.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["55E4EF2661794EB6"]
+			icon: {
+				id: "minecraft:barrier"
+			}
+			id: "0F480AC60BB8704C"
+			invisible: true
+			rewards: [{
+				id: "41BD6A7E76508BCB"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "none"
+			size: 2.0d
+			tasks: [{
+				advancement: "minecraft:story/root"
+				criterion: ""
+				id: "049E53BBCA4BCACB"
+				type: "advancement"
+			}]
+			x: -6.5d
+			y: 4.0d
 		}
 	]
 }

@@ -80,6 +80,8 @@ Le mod maison (version 0.7.0) écrit cinq fichiers de configuration serveur dans
 | `gscore-boss-server.toml` | Gardien du Cratère |
 | `gscore-engine-server.toml` | Moteur Stellaire |
 | `gscore-silence-server.toml` | Cœur du Silence |
+| `gscore-archives-server.toml` | Archives des Architectes : ruines, Décodeur, verrou d'artisanat |
+| `gscore-oxygen-server.toml` | oxygène : collecteur, récolteur stellaire, respirabilité par palier |
 
 Les sections ci-dessous donnent les clés et leurs valeurs par défaut, lues dans `companion-mod/README.md`.
 

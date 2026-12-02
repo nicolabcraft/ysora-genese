@@ -1,0 +1,235 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "oxygene"
+	group: "6218CE7B9CD3D68C"
+	icon: {
+		id: "gscore:oxygen_collector"
+	}
+	id: "483A3EDD538FFBA6"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["793F78971BCE78DC"]
+			icon: {
+				id: "ad_astra:oxygen_distributor"
+			}
+			id: "565BD0E710D40CDC"
+			rewards: [
+				{
+					count: 2
+					id: "16EF1A7252E83F13"
+					item: { count: 1, id: "gscore:survival_ration" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "589C08E2D379ED22"
+					item: { count: 1, id: "gscore:carbon_filter" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "3F2D51974A17FB3F"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["565BD0E710D40CDC"]
+			icon: {
+				id: "minecraft:oak_sapling"
+			}
+			id: "7DB6606AEF74E557"
+			rewards: [
+				{
+					count: 8
+					id: "7473290ABD5CDB38"
+					item: { count: 1, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "13EB354DFD461979"
+					item: { count: 1, id: "minecraft:dirt" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				count: 2L
+				id: "4BA7A8952D2D3223"
+				item: { count: 1, id: "minecraft:oak_sapling" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7DB6606AEF74E557"]
+			icon: {
+				id: "gscore:oxygen_collector"
+			}
+			id: "414FB63452A700D1"
+			rewards: [{
+				id: "218B77D3C24F97B0"
+				item: { count: 1, id: "gscore:oxygen_collector" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1076A722D58194C7"
+				type: "checkmark"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["414FB63452A700D1"]
+			icon: {
+				id: "gscore:stellar_shard"
+			}
+			id: "5B7673BF2F99FC9D"
+			rewards: [{
+				id: "222CE52A97ED2CA8"
+				item: { count: 1, id: "gscore:stellar_shard" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3F4BB4CA35F16F9F"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B7673BF2F99FC9D"]
+			icon: {
+				id: "ad_astra:coal_generator"
+			}
+			id: "6141FFA53F0C5BF6"
+			rewards: [
+				{
+					count: 16
+					id: "5BFCB061422C95D0"
+					item: { count: 1, id: "minecraft:coal" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "737B312607177070"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4D5353905F82C4EF"
+					item: { count: 1, id: "ad_astra:coal_generator" }
+					type: "item"
+				}
+				{
+					id: "40F888BFA62F60B8"
+					item: { count: 1, id: "ad_astra:solar_panel" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6141FFA53F0C5BF6"]
+			icon: {
+				id: "ad_astra:oxygen_distributor"
+			}
+			id: "360781C885648399"
+			rewards: [
+				{
+					count: 16
+					id: "1A7EDF332AD5A884"
+					item: { count: 1, id: "gscore:regolith_glass" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "0F629E485982EC92"
+					item: { count: 1, id: "gscore:hull_plating" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "0296635869B6F800"
+				item: { count: 1, id: "ad_astra:oxygen_distributor" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["565BD0E710D40CDC"]
+			icon: {
+				id: "ad_astra:space_suit"
+			}
+			id: "062749C31E88678B"
+			rewards: [
+				{
+					count: 8
+					id: "3E2313B6AC418549"
+					item: { count: 1, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "2FFC9F88AF9EE2FE"
+					item: { count: 1, id: "gscore:carbon_filter" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "27F3C33D2671F0EE"
+				item: { count: 1, id: "ad_astra:space_suit" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"360781C885648399"
+				"062749C31E88678B"
+			]
+			icon: {
+				id: "gscore:terraforming_pylon"
+			}
+			id: "39D3FC454D05CA8F"
+			rewards: [
+				{
+					count: 4
+					id: "30DE9D0F19A2702E"
+					item: { count: 1, id: "gscore:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "05BEE340DC71CA79"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				advancement: "gscore:genesis/stage_1"
+				criterion: ""
+				id: "579757B87052C072"
+				type: "advancement"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+}
