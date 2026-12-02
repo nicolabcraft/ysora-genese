@@ -28,10 +28,13 @@ def main() -> int:
     vues = {}
     for mod, nom, jar, ref in ap.utilisees():
         vues[nom] = (ref, jar)
+    for nom in gg.SPRITES:                 # anciens dessins du projet retravaillés (tools/textures/base)
+        if nom not in vues and (ap.BASE / f"{nom}.png").exists():
+            vues[nom] = (f"base:{nom}", "projet")
     apres_dir = gg.TEXTURES / "item"
     police = ImageFont.load_default(size=13)
     petit = ImageFont.load_default(size=11)
-    noms = list(vues)
+    noms = [n for n in gg.SPRITES if n in vues]   # ordre du registre
     cols = 3
     E = 8
     cw = 3 * 16 * E + 3 * 14 + 70          # source, avant, après (x8) + x1
@@ -44,7 +47,7 @@ def main() -> int:
         ref, jar = vues[nom]
         x0 = 10 + (k % cols) * cw
         y0 = 34 + (k // cols) * ch
-        src = ap.source(ref)
+        src = ap.base(ref[5:]) if ref.startswith("base:") else ap.source(ref)
         av = Image.open(avant / f"{nom}.png").convert("RGBA")
         dossier = gg.COMPANION if gg.SPRITES[nom]["kind"] == "companion" else apres_dir
         ap_ = Image.open(dossier / f"{nom}.png").convert("RGBA")

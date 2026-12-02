@@ -34,6 +34,8 @@ SOURCES = {
     "ifo": r"-industrialforegoing-.*\.jar$",
     "bau": r"-baubley-heart-canisters-.*\.jar$",
     "ma": r"-MysticalAgriculture-.*\.jar$",
+    "ug": r"-The_Undergarden-.*\.jar$",
+    "art": r"-artifacts-neoforge-.*\.jar$",
 }
 LICENCES = {
     "ae2": "CC BY-NC-SA 3.0",
@@ -42,6 +44,8 @@ LICENCES = {
     "ifo": "MIT",
     "bau": "MIT",
     "ma": "MIT",
+    "ug": "MIT",
+    "art": "MIT",
 }
 
 _jars: dict[str, zipfile.ZipFile] = {}
@@ -224,26 +228,6 @@ def bobine() -> Image.Image:
     return poser(img, {(7, 1): (226, 70, 60), (8, 1): (70, 130, 230)})
 
 
-def noyau_atmosphere(complet: bool) -> Image.Image:
-    """Mécanisme atmosphérique : propulseur ionique d'Oritech (CC0) ; voyant ciel si complet, voyant éteint sinon."""
-    img = _ref("ori:ion_thruster", "atmospheric_mechanism" if complet else "incomplete_atmospheric_mechanism")
-    if complet:
-        return recolorer(img, [(plage(150, 215, 0.30), decaler(8, 0.9, 1.08))])
-    return recolorer(img, [
-        (plage(150, 215, 0.30), teinte_fixe(215, 0.10, 0.30)),
-        (coloree(0.25), lambda h, s, v: (h, s * 0.4, v * 0.85)),
-    ])
-
-
-def noyau_synthese() -> Image.Image:
-    """Noyau de synthèse : noyau de téléportation de Mekanism (MIT) passé à l'or, éclat blanc au centre."""
-    img = _ref("mek:teleportation_core", "synthesis_core")
-    img = recolorer(img, [
-        (coloree(0.08), lambda h, s, v: (44, min(1.0, 0.35 + s * 1.6), min(1.0, v * 1.05))),
-    ])
-    return poser(img, {(8, 7): (255, 248, 200), (7, 8): (255, 226, 120)})
-
-
 def graine_biosphere() -> Image.Image:
     """Graine de biosphère : graines de Mystical Agriculture (MIT), vert vif."""
     img = _ref("ma:inferium_seeds", "biosphere_seed")
@@ -264,32 +248,6 @@ def credit_helion() -> Image.Image:
                        (7, 5): (250, 224, 120), (7, 10): (190, 120, 24), (5, 7): (250, 224, 120), (10, 7): (190, 120, 24)})
 
 
-def plaque_coque() -> Image.Image:
-    """Plaque de coque : feuille de plastique d'Oritech (CC0) blanc cassé, bande orange (peinture de la Méridienne)."""
-    img = _ref("ori:plastic_sheet", "hull_plate")
-    img = recolorer(img, [(toujours, lambda h, s, v: (42, s * 0.55, min(1.0, v * 1.06)))])
-    bande = {}
-    for y in (7, 8):
-        for x in range(16):
-            c = img.getpixel((x, y))
-            if c[3] and hsv(c)[2] > 0.5 and 0 < x < 15 and img.getpixel((x - 1, y))[3] and img.getpixel((x + 1, y))[3]:
-                bande[(x, y)] = (222, 120, 44) if y == 7 else (176, 84, 26)
-    return poser(img, bande)
-
-
-
-def filtre_carbone() -> Image.Image:
-    """Filtre à carbone : silicium imprimé d'AE2, plaque noire avec fentes de ventilation."""
-    img = _ref("ae2:printed_silicon", "carbon_filter")
-    img = recolorer(img, [(toujours, lambda h, s, v: (h, s, min(1.0, v * 1.12 + 0.01)))])
-    fentes = {}
-    for y in (6, 8, 10):
-        for x in range(5, 11):
-            if img.getpixel((x, y))[3]:
-                fentes[(x, y)] = (12, 12, 16)
-    return poser(img, fentes)
-
-
 def cellule_pression() -> Image.Image:
     """Cellule de pression : bonbonne de Baubley Heart Canisters (MIT), bandes ambre (voyant de pression)."""
     img = _ref("bau:canister", "pressure_cell")
@@ -300,32 +258,6 @@ def cellule_pression() -> Image.Image:
             if c[3] and hsv(c)[2] > 0.45 and 0 < x < 15 and img.getpixel((x - 1, y))[3] and img.getpixel((x + 1, y))[3]:
                 bande[(x, y)] = (240, 168, 28) if y in (5, 9) else (176, 100, 17)
     return poser(img, bande)
-
-
-def servomoteur(complet: bool) -> Image.Image:
-    """Servomoteur : module motorisé de Mekanism (MIT), afficheur vert passé à l'ambre ; inachevé = afficheur éteint, broches ternes."""
-    if complet:
-        img = _ref("mek:module_motorized_servo_unit", "servo_actuator")
-        return recolorer(img, [(plage(120, 190, 0.30), teinte_fixe(34, 0.92, 1.0))])
-    img = _ref("mek:module_motorized_servo_unit", "incomplete_servo_actuator")
-    return recolorer(img, [
-        (plage(120, 190, 0.30), teinte_fixe(210, 0.10, 0.28)),        # afficheur éteint
-        (coloree(0.25), lambda h, s, v: (h, s * 0.45, v * 0.80)),     # broches ternes
-    ])
-
-
-def fragment_architecte() -> Image.Image:
-    """Fragment d'Architecte : cristal d'osmium de Mekanism (MIT), pierre sombre ancienne, glyphe éteint."""
-    img = _ref("mek:crystal_osmium", "architect_fragment")
-    img = recolorer(img, [(toujours, lambda h, s, v: (212, 0.14 + s * 0.3, v * 0.50))])
-    return poser(img, {(8, 7): (70, 92, 104), (8, 8): (54, 72, 84)})
-
-
-def fragment_decode() -> Image.Image:
-    """Fragment décodé : même cristal rechargé : corps cyan, coeur et pointes dorés."""
-    img = _ref("mek:crystal_osmium", "decoded_fragment")
-    img = recolorer(img, [(toujours, lambda h, s, v: (192, 0.45 + s * 0.4, min(1.0, v * 0.95 + 0.06)))])
-    return poser(img, {(8, 7): (255, 232, 130), (8, 8): (250, 200, 70), (8, 6): (255, 246, 190)})
 
 
 def lingot_resonance() -> Image.Image:
@@ -341,37 +273,164 @@ def lingot_resonance() -> Image.Image:
 # Objets du mod compagnon (companion-mod/src/main/resources/assets/gscore/textures/item)
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Deuxième passage : sources plus parlantes et retouches des anciens dessins
+# ---------------------------------------------------------------------------
+
+BASE = Path(__file__).resolve().parent / "base"   # anciens dessins du pack (originaux), repris puis retravaillés
+
+
+def base(nom: str) -> Image.Image:
+    """Ancien dessin du pack (tools/textures/base/<nom>.png, création du projet, pas d'un autre mod)."""
+    return Image.open(BASE / f"{nom}.png").convert("RGBA")
+
+
+def relief(img: Image.Image, haut: float = 1.16, bas: float = 0.84) -> Image.Image:
+    """Éclaire les bords tournés vers le haut et la gauche, assombrit ceux tournés vers le bas et la droite."""
+    sortie = img.copy()
+
+    def vide(x: int, y: int) -> bool:
+        return not (0 <= x < 16 and 0 <= y < 16) or img.getpixel((x, y))[3] == 0
+
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = img.getpixel((x, y))
+            if a == 0:
+                continue
+            f = 1.0
+            if vide(x, y - 1) or vide(x - 1, y):
+                f *= haut
+            if vide(x, y + 1) or vide(x + 1, y):
+                f *= bas
+            sortie.putpixel((x, y), (min(255, round(r * f)), min(255, round(g * f)), min(255, round(b * f)), a))
+    return sortie
+
+
+def noyau_atmosphere(complet: bool) -> Image.Image:
+    """Mécanisme atmosphérique : roue dentée de diamant d'Industrial Foregoing (MIT), cyan lumineux ; inachevé : terne et éteint."""
+    img = _ref("ifo:diamond_gear", "atmospheric_mechanism" if complet else "incomplete_atmospheric_mechanism")
+    if complet:
+        img = recolorer(img, [(coloree(0.20), decaler(6, 1.0, 1.05))])
+        return poser(img, {(7, 7): (240, 255, 255), (8, 8): (240, 255, 255), (7, 8): (150, 235, 245), (8, 7): (150, 235, 245)})
+    return recolorer(img, [(toujours, lambda h, s, v: (215, s * 0.12, v * 0.62))])
+
+
+def noyau_synthese() -> Image.Image:
+    """Noyau de synthèse : ancien médaillon doré du pack, retravaillé (relief, rivets, éclat de gemme)."""
+    img = relief(base("synthesis_core"), 1.18, 0.82)
+    rivets = {(8, 2): (255, 236, 150), (8, 13): (120, 60, 8), (2, 8): (255, 236, 150), (13, 8): (120, 60, 8)}
+    for (x, y), c in rivets.items():
+        if img.getpixel((x, y))[3]:
+            img.putpixel((x, y), c + (255,))
+    for (x, y), c in {(6, 6): (255, 255, 255), (9, 9): (226, 190, 255)}.items():
+        img.putpixel((x, y), c + (255,))
+    return img
+
+
+def plaque_coque() -> Image.Image:
+    """Plaque de coque : feuille de plastique d'Oritech (CC0), blanc cassé, bande de danger orange et sombre, rivets, joint."""
+    img = _ref("ori:plastic_sheet", "hull_plate")
+    img = recolorer(img, [(toujours, lambda h, s, v: (42, s * 0.55, min(1.0, v * 1.06)))])
+    det = {}
+    for y in (6, 7, 8):
+        for x in range(16):
+            c = img.getpixel((x, y))
+            if c[3] and hsv(c)[2] > 0.5 and 0 < x < 15 and img.getpixel((x - 1, y))[3] and img.getpixel((x + 1, y))[3]:
+                det[(x, y)] = (222, 120, 44) if ((x + y) // 2) % 2 == 0 else (52, 52, 60)
+    img = poser(img, det)
+    # rivets aux angles de la plaque (pixels clairs intérieurs les plus proches des 4 coins)
+    clairs = [(x, y) for y in range(16) for x in range(16)
+              if img.getpixel((x, y))[3] and hsv(img.getpixel((x, y)))[2] > 0.7 and (x, y) not in det]
+    if clairs:
+        coins = [min(clairs, key=lambda p: p[0] + p[1]), max(clairs, key=lambda p: p[0] + p[1]),
+                 min(clairs, key=lambda p: p[0] - p[1]), max(clairs, key=lambda p: p[0] - p[1])]
+        img = poser(img, {p: (110, 108, 104) for p in coins})
+    return img
+
+
+def filtre_carbone() -> Image.Image:
+    """Filtre à carbone : filtre d'Industrial Foregoing (MIT), cadre graphite, charbon noir au centre, languettes ambre."""
+    img = _ref("ifo:adult_filter", "carbon_filter")
+    return recolorer(img, [
+        (plage(335, 30, 0.35), teinte_fixe(36, 0.85, 1.05)),                 # languettes rouges -> ambre
+        (plage(20, 70, 0.15), lambda h, s, v: (230, 0.10, 0.12 + v * 0.26)),  # centre crème -> charbon
+        (toujours, lambda h, s, v: (218, 0.10 + s * 0.3, v * 0.64)),          # cadre blanc -> graphite
+    ])
+
+
+def servomoteur(complet: bool) -> Image.Image:
+    """Servomoteur : moteur d'Oritech (CC0) à boulon ambre ; inachevé : moteur terne, boulon absent."""
+    img = _ref("ori:motor", "servo_actuator" if complet else "incomplete_servo_actuator")
+    if complet:
+        return recolorer(img, [(plage(30, 60, 0.35), decaler(-6, 1.05, 1.08))])
+    return recolorer(img, [
+        (plage(25, 70, 0.20), teinte_fixe(215, 0.05, 0.36)),          # marque ambre absente
+        (toujours, lambda h, s, v: (h, s * 0.5, v * 0.80)),
+    ])
+
+
+def fragment_architecte() -> Image.Image:
+    """Fragment d'Architecte : éclat d'Undergarden (MIT) sur son socle de pierre, cristal éteint, tons ardoise."""
+    img = _ref("ug:utheric_shard", "architect_fragment")
+    return recolorer(img, [
+        (plage(335, 30, 0.30), teinte_fixe(205, 0.20, 0.52)),                 # cristal rouge -> ardoise éteinte
+        (coloree(0.15), lambda h, s, v: (210, s * 0.45, v * 0.82)),           # socle brun -> pierre bleutée
+    ])
+
+
+def fragment_decode() -> Image.Image:
+    """Fragment décodé : même éclat rechargé : cristal cyan lumineux avec un coeur doré."""
+    img = _ref("ug:utheric_shard", "decoded_fragment")
+    img = recolorer(img, [
+        (plage(335, 30, 0.30), teinte_fixe(190, 0.70, 1.15)),
+        (coloree(0.15), lambda h, s, v: (210, s * 0.45, v * 0.82)),
+    ])
+    claires = [(x, y) for y in range(16) for x in range(16)
+               if img.getpixel((x, y))[3] and 170 < hsv(img.getpixel((x, y)))[0] < 210 and hsv(img.getpixel((x, y)))[2] > 0.85]
+    return poser(img, {p: (255, 236, 150) for p in claires[:3]})
+
+
 def eclat_etoile_morte() -> Image.Image:
-    """Éclat d'étoile morte : éclat d'osmium de Mekanism (MIT), noirci, veine violette éteinte."""
-    img = _ref("mek:shard_osmium", "dead_star_shard")
-    return recolorer(img, [(toujours, lambda h, s, v: (262, 0.18 + s * 0.4, v * 0.34))])
+    """Éclat d'étoile morte : ancien éclat noir du pack, retravaillé (relief, veines violettes éteintes au centre)."""
+    img = relief(base("dead_star_shard"), 1.30, 0.78)
+    veines = {(8, 6): (86, 60, 128), (8, 7): (120, 84, 176), (7, 8): (104, 72, 156), (8, 8): (160, 120, 220),
+              (9, 8): (104, 72, 156), (8, 9): (86, 60, 128), (6, 8): (66, 48, 100), (10, 8): (66, 48, 100)}
+    return poser(img, {p: c for p, c in veines.items() if img.getpixel(p)[3]})
 
 
 def eclat_stellaire() -> Image.Image:
-    """Éclat stellaire : cristal d'or de Mekanism (MIT), éclairci, étincelle blanche."""
-    img = _ref("mek:crystal_gold", "stellar_shard")
-    img = recolorer(img, [(toujours, lambda h, s, v: (h, s * 0.9, min(1.0, v * 1.1 + 0.03)))])
-    return poser(img, {(7, 5): (255, 255, 235)})
+    """Éclat stellaire : ancienne étoile dorée du pack, retravaillée (relief, coeur incandescent, scintillements)."""
+    img = relief(base("stellar_shard"), 1.22, 0.80)
+    brillants = {(8, 8): (255, 252, 226), (7, 8): (255, 238, 170), (9, 8): (255, 238, 170), (8, 7): (255, 238, 170),
+                 (8, 9): (255, 238, 170), (8, 4): (255, 244, 190), (4, 8): (255, 244, 190), (12, 8): (255, 244, 190)}
+    return poser(img, {p: c for p, c in brillants.items() if img.getpixel(p)[3]})
 
 
 def coeur_etoile() -> Image.Image:
-    """Coeur d'étoile : coeur bleu de Baubley Heart Canisters (MIT), bleu glacier, reflet blanc."""
-    img = _ref("bau:blue_heart", "star_heart")
-    img = recolorer(img, [(coloree(0.2), lambda h, s, v: (198, s * 0.85, min(1.0, v * 1.12)))])
-    return poser(img, {(5, 5): (235, 252, 255), (6, 5): (200, 240, 255)})
+    """Coeur d'étoile : coeur de cristal d'Artifacts (MIT), passé au bleu glacier avec reflets dorés."""
+    img = _ref("art:crystal_heart", "star_heart")
+    img = recolorer(img, [(coloree(0.25), lambda h, s, v: (198, s * 0.85, min(1.0, v * 1.05)))])
+    return poser(img, {(5, 5): (255, 244, 190), (10, 5): (255, 226, 130)})
 
 
 def orbe_ombre() -> Image.Image:
-    """Orbe d'ombre : boule sombre de lentille d'Industrial Foregoing (MIT), violet nuit, coeur pâle."""
-    img = _ref("ifo:laser_lens15", "shadow_orb")
-    img = recolorer(img, [(toujours, lambda h, s, v: (268, 0.45 + (1 - v) * 0.3, v * 0.62))])
-    return poser(img, {(7, 7): (210, 232, 255), (8, 7): (180, 214, 255), (7, 8): (180, 214, 255), (8, 8): (150, 190, 250)})
+    """Orbe d'ombre : ancienne orbe violette du pack (halo, coeur pâle) avec le reflet brillant de la lentille d'Industrial Foregoing."""
+    img = relief(base("shadow_orb"), 1.0, 0.80)
+    lentille = _ref("ifo:laser_lens15", "shadow_orb")
+    # reflet : pixels les plus clairs de la lentille (en haut à gauche), repris en violet pâle sur l'orbe
+    for y in range(8):
+        for x in range(8):
+            c = lentille.getpixel((x, y))
+            if c[3] and hsv(c)[2] > 0.80 and img.getpixel((x, y))[3]:
+                img.putpixel((x, y), (186, 160, 250, 255))
+    return img
 
 
 def noyau_gardien() -> Image.Image:
-    """Noyau du Gardien : lentille d'Oritech (CC0), voyant rouge passé au cyan."""
-    img = _ref("ori:enderic_lens", "guardian_core")
-    return recolorer(img, [(plage(335, 30, 0.30), teinte_fixe(184, 0.75, 1.08))])
+    """Noyau du Gardien : gemme renforcée de Mekanism (MIT), cyan, avec scintillements."""
+    img = _ref("mek:alloy_reinforced", "guardian_core")
+    img = recolorer(img, [(coloree(0.2), lambda h, s, v: (h - 6, s, min(1.0, v * 1.03)))])
+    return poser(img, {(6, 6): (255, 255, 255)})
 
 
 if __name__ == "__main__":

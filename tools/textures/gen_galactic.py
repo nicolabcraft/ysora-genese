@@ -398,25 +398,25 @@ SPRITES["precision_bearing"] = procedural("item", ap.roulement)                 
 SPRITES["magnetic_coil"] = procedural("item", ap.bobine)                           # Oritech magnetic_coil (CC0)
 SPRITES["atmospheric_mechanism"] = procedural("item", lambda: ap.noyau_atmosphere(True))
 SPRITES["incomplete_atmospheric_mechanism"] = procedural("item", lambda: ap.noyau_atmosphere(False))
-SPRITES["synthesis_core"] = procedural("item", ap.noyau_synthese)                  # Mekanism teleportation_core, or
+SPRITES["synthesis_core"] = procedural("item", ap.noyau_synthese)                  # ancien médaillon du pack retravaillé
 SPRITES["biosphere_seed"] = procedural("item", ap.graine_biosphere)                # Mystical Agriculture inferium_seeds, vert
 SPRITES["gate_key"] = procedural("item", ap.cle_portail)                           # Mekanism configuration_card_encoded, violet
 SPRITES["helion_credit"] = procedural("item", ap.credit_helion)                    # Oritech gold_gem (CC0)
-SPRITES["hull_plate"] = procedural("item", ap.plaque_coque)                        # Oritech plastic_sheet (CC0)
-SPRITES["carbon_filter"] = procedural("item", ap.filtre_carbone)                   # AE2 printed_silicon + fentes
+SPRITES["hull_plate"] = procedural("item", ap.plaque_coque)                        # Oritech plastic_sheet (CC0), bande de danger
+SPRITES["carbon_filter"] = procedural("item", ap.filtre_carbone)                   # Industrial Foregoing adult_filter, graphite
 SPRITES["pressure_cell"] = procedural("item", ap.cellule_pression)                 # Baubley canister, bandes ambre
 SPRITES["servo_actuator"] = procedural("item", lambda: ap.servomoteur(True))       # Mekanism module_motorized_servo_unit
 SPRITES["incomplete_servo_actuator"] = procedural("item", lambda: ap.servomoteur(False))
-SPRITES["architect_fragment"] = procedural("item", ap.fragment_architecte)         # Mekanism crystal_osmium, pierre
-SPRITES["decoded_fragment"] = procedural("item", ap.fragment_decode)               # Mekanism crystal_osmium, cyan et or
+SPRITES["architect_fragment"] = procedural("item", ap.fragment_architecte)         # Undergarden utheric_shard, ardoise
+SPRITES["decoded_fragment"] = procedural("item", ap.fragment_decode)               # Undergarden utheric_shard, cyan
 SPRITES["resonance_alloy"] = procedural("item", ap.lingot_resonance)               # Mekanism ingot_refined_obsidian, indigo
 
 # Objets du mod compagnon : écrits dans companion-mod (kind "companion").
-SPRITES["dead_star_shard"] = procedural("companion", ap.eclat_etoile_morte)         # Mekanism shard_osmium, noirci
-SPRITES["stellar_shard"] = procedural("companion", ap.eclat_stellaire)              # Mekanism crystal_gold
-SPRITES["star_heart"] = procedural("companion", ap.coeur_etoile)                    # Baubley blue_heart
-SPRITES["shadow_orb"] = procedural("companion", ap.orbe_ombre)                      # Industrial Foregoing laser_lens15
-SPRITES["guardian_core"] = procedural("companion", ap.noyau_gardien)                # Oritech enderic_lens (CC0)
+SPRITES["dead_star_shard"] = procedural("companion", ap.eclat_etoile_morte)         # ancien éclat du pack retravaillé
+SPRITES["stellar_shard"] = procedural("companion", ap.eclat_stellaire)              # ancienne étoile du pack retravaillée
+SPRITES["star_heart"] = procedural("companion", ap.coeur_etoile)                    # Artifacts crystal_heart
+SPRITES["shadow_orb"] = procedural("companion", ap.orbe_ombre)                      # ancienne orbe du pack + reflet Industrial Foregoing
+SPRITES["guardian_core"] = procedural("companion", ap.noyau_gardien)                # Mekanism alloy_reinforced
 
 
 # ---------------------------------------------------------------------------
