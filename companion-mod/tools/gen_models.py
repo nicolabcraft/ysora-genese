@@ -12,7 +12,12 @@ Writes into src/main/resources/assets/gscore:
 The item models already point at the block models and are not touched.
 
 The pieces of the world: Architect science is dark slate stone, cyan glyphs and brass; human Meridian technology is white and
-orange hull plates over graphite. Rotated elements follow the vanilla rules (one axis, 22.5 degree steps, 45 at most).
+orange hull plates over graphite. The machines (oxygen collector, stellar harvester, decoder) use a steel case geometry (bevelled
+box, ribbed lid, slotted plinth, lamps) in their own colours; the relics of the Architects keep their own sculpted shapes.
+
+Animations: textures with a .png.mcmeta (scrolling screens, pulsing crystals) are written as vertical strips of 16 x 16 frames.
+Two models are split in a static block model and a part that the client turns (see client/render): the fan of the oxygen
+collector and the crystal of the Genesis Core. The matching *_item model holds everything, for the inventory and the hand. Rotated elements follow the vanilla rules (one axis, 22.5 degree steps, 45 at most).
 Every random choice uses a fixed seed, so two runs give the same bytes.
 
 Note: the older gen_*_textures.py scripts still write the cube models of some of these blocks; run this script last.
@@ -316,6 +321,200 @@ def tex_ember(seed=14):
     return img
 
 
+# ---- steel case textures of the machines ------------------------------------------------------------------------------
+def rivets(img, c, color):
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        put(img, x, y, color)
+        put(img, x + 1, y + 1, shade(c, -30))
+
+
+def tex_plate(base, seed, rivet=None):
+    """A bevelled plate: light edge on the upper left, dark edge on the lower right, optional rivets."""
+    img = plate(base, seed, 3)
+    outline(img, 0, 0, 15, 15, shade(base, -22))
+    hline(img, 1, 14, 1, shade(base, 16))
+    vline(img, 1, 2, 14, shade(base, 9))
+    hline(img, 2, 14, 14, shade(base, -12))
+    vline(img, 14, 2, 13, shade(base, -9))
+    if rivet:
+        rivets(img, base, rivet)
+    return img
+
+
+def tex_lid(base, hi, lo, seed):
+    """A lid with horizontal ribs, like a vent hood."""
+    img = plate(base, seed, 2)
+    outline(img, 0, 0, 15, 15, shade(base, -26))
+    for y in range(2, 14, 3):
+        hline(img, 2, 13, y, hi)
+        hline(img, 2, 13, y + 1, lo)
+    vline(img, 1, 1, 14, shade(base, 12))
+    return img
+
+
+def tex_panel(accent, glow, seed):
+    """An inset front panel with a small engraved circuit."""
+    img = tex_plate(STONE, seed)
+    rect(img, 3, 3, 12, 12, STONE_DEEP)
+    outline(img, 3, 3, 12, 12, (14, 16, 22))
+    hline(img, 4, 11, 4, STONE)
+    hline(img, 4, 9, 7, glow)
+    vline(img, 9, 7, 10, glow)
+    hline(img, 5, 9, 10, glow)
+    for p in ((4, 7), (9, 10)):
+        put(img, p[0], p[1], accent)
+    put(img, 11, 5, accent)
+    return img
+
+
+def tex_vent_stone(accent, seed):
+    img = plate(STONE_DEEP, seed, 2)
+    outline(img, 0, 0, 15, 15, STONE)
+    for y in (2, 5, 8, 11):
+        hline(img, 2, 13, y, STONE_LIGHT)
+        hline(img, 2, 13, y + 1, STONE)
+        hline(img, 2, 13, y + 2, (16, 18, 26))
+    hline(img, 2, 13, 14, accent)
+    return img
+
+
+def tex_slit_base(dark, light, slit, slit_hi, slit_lo, seed):
+    """The plinth: dark case and four lit slits, the signature of a powered machine."""
+    img = plate(dark, seed, 2)
+    outline(img, 0, 0, 15, 15, shade(dark, -14))
+    hline(img, 1, 14, 1, light)
+    hline(img, 1, 14, 2, shade(dark, 8))
+    for x in (2, 5, 8, 11):
+        rect(img, x, 6, x + 1, 13, slit_lo)
+        vline(img, x, 6, 13, slit)
+        put(img, x, 6, slit_hi)
+    return img
+
+
+def tex_rail(base, seed):
+    img = plate(base, seed, 3)
+    vline(img, 0, 0, 15, shade(base, 36))
+    vline(img, 1, 0, 15, shade(base, 14))
+    vline(img, 15, 0, 15, shade(base, -40))
+    return img
+
+
+def tex_lamp(color, bg, seed):
+    img = plate(bg, seed, 2)
+    rect(img, 3, 3, 12, 12, color)
+    rect(img, 5, 5, 10, 10, mix(color, (255, 255, 255), 0.5))
+    outline(img, 0, 0, 15, 15, (14, 16, 22))
+    return img
+
+
+def tex_lamp_off(seed):
+    img = plate(STONE_DEEP, seed, 2)
+    rect(img, 3, 3, 12, 12, STONE)
+    outline(img, 0, 0, 15, 15, (14, 16, 22))
+    return img
+
+
+def tex_deck(on_keys, seed):
+    img = plate(STONE_DEEP, seed, 2)
+    outline(img, 0, 0, 15, 15, (12, 14, 18))
+    for y in (2, 5, 8, 11):
+        for x in (2, 5, 8, 11):
+            rect(img, x, y, x + 1, y + 1, STONE_LIGHT)
+    for x, y in on_keys:
+        rect(img, x, y, x + 1, y + 1, CYAN)
+    return img
+
+
+def tex_col_band(seed):
+    """White hull with the orange stripe of the Meridian, low on the plate."""
+    img = tex_hull(WHITE, WHITE_SHADE, seed)
+    rect(img, 1, 11, 14, 12, ORANGE)
+    hline(img, 1, 14, 13, ORANGE_DARK)
+    return img
+
+
+def tex_col_lcd(seed):
+    """Region 0..11 x 0..4: a small LCD with the leaf that feeds the machine."""
+    img = plate(GRAPHITE, seed, 1)
+    rect(img, 0, 0, 11, 4, (4, 26, 14))
+    outline(img, 0, 0, 11, 4, (18, 92, 52))
+    for p in ((5, 1), (6, 1), (4, 2), (5, 2), (6, 2), (7, 2), (5, 3), (6, 3)):
+        put(img, p[0], p[1], GREEN)
+    put(img, 6, 4, GREEN)
+    put(img, 5, 2, GREEN_DARK)
+    for x in (1, 2, 9, 10):
+        put(img, x, 3, GREEN_DARK)
+    return img
+
+
+def tex_fan_well(seed):
+    img = Image.new("RGBA", (S, S))
+    rng = random.Random(seed)
+    for y in range(S):
+        for x in range(S):
+            r = math.hypot(x - 7.5, y - 7.5)
+            c = GRAPHITE_DEEP if r > 7.6 else (shade(GRAPHITE, -6 * (int(r) % 2)) if r > 2.2 else (20, 22, 28))
+            img.putpixel((x, y), shade(c, rng.randint(-2, 2)) + (255,))
+    return img
+
+
+# ---- animated textures: vertical strips of 16 x 16 frames, with a .png.mcmeta ------------------------------------------
+def strip(frames):
+    out = Image.new("RGBA", (S, S * len(frames)))
+    for i, f in enumerate(frames):
+        out.paste(f, (0, i * S))
+    return out
+
+
+def pulse_frames(make, n=12, lo=0.74, hi=1.14):
+    """The same texture breathing between dim and bright: a brightness scale plus a little white at the top of the beat."""
+    base = np.array(make().convert("RGBA")).astype(np.float32)
+    frames = []
+    for i in range(n):
+        k = 0.5 - 0.5 * math.cos(2 * math.pi * i / n)
+        f = base.copy()
+        f[..., :3] = np.clip(f[..., :3] * (lo + (hi - lo) * k) + 36 * max(0.0, k - 0.6) / 0.4, 0, 255)
+        frames.append(Image.fromarray(f.astype(np.uint8), "RGBA"))
+    return strip(frames)
+
+
+def tex_screen_scroll(seed=71):
+    """Lines of text that climb the screen: twelve frames, one pixel each, the border stays put."""
+    widths = [9, 0, 6, 0, 10, 0, 5, 0, 8, 0, 3, 0]
+    frames = []
+    for f in range(12):
+        img = plate((6, 24, 32), seed, 2)
+        for r in range(12):
+            w = widths[(r + f) % 12]
+            for x in range(2, 2 + w):
+                put(img, x, 2 + r, CYAN if (r + f) % 12 == 4 else CYAN_MID)
+        outline(img, 0, 0, 15, 15, (24, 92, 106))
+        frames.append(img)
+    return strip(frames)
+
+
+def tex_wave_scroll(seed=72):
+    """A wave that runs sideways, period of eight pixels so that it loops: the screens of the Archives."""
+    frames = []
+    for f in range(8):
+        img = plate((4, 20, 28), seed, 2)
+        for x in range(1, 15):
+            y = 8 + int(round(3.2 * math.sin(2 * math.pi * (x + f) / 8)))
+            put(img, x, y, CYAN)
+            put(img, x, y + 1, CYAN_MID)
+        for x in range(1, 15, 3):
+            put(img, 1 + (x + f) % 14, 3, CYAN_DIM)
+        outline(img, 0, 0, 15, 15, (24, 92, 106))
+        frames.append(img)
+    return strip(frames)
+
+
+def tex_deck_blink(seed=73):
+    rng = random.Random(seed)
+    spots = [(x, y) for x in (2, 5, 8, 11) for y in (2, 5, 8, 11)]
+    return strip([tex_deck(rng.sample(spots, 4), 97) for _ in range(4)])
+
+
 TEXTURES = {
     "stone": lambda: tex_stone(),
     "stone_light": lambda: tex_stone(STONE_LIGHT, 21),
@@ -328,7 +527,6 @@ TEXTURES = {
     "brass_dark": lambda: tex_brass(BRASS_DARK, 24),
     "cyan_crystal": lambda: tex_facets((190, 255, 255), CYAN, (20, 120, 150), 31),
     "cyan_crystal_dim": lambda: tex_facets((78, 128, 138), (34, 78, 92), (16, 42, 54), 32, dim=True),
-    "cyan_glow": lambda: tex_glow(CYAN, 33),
     "cyan_glow_dim": lambda: tex_glow(CYAN_DIM, 34, 5),
     "star": lambda: tex_star(True, 35),
     "star_dim": lambda: tex_star(False, 36, dim=True),
@@ -339,15 +537,54 @@ TEXTURES = {
     "hull_orange": lambda: tex_hull(ORANGE, ORANGE_DARK, 42),
     "graphite": lambda: tex_graphite(),
     "grille": lambda: tex_grille(),
-    "fan": lambda: tex_fan(),
     "pipe": lambda: tex_pipe(),
     "cable": lambda: tex_cable(),
-    "collector_panel": lambda: tex_collector_panel(),
     "screen": lambda: tex_screen(False),
-    "screen_on": lambda: tex_screen(True),
-    "screen_wave": lambda: tex_screen_wave(False),
-    "screen_wave_on": lambda: tex_screen_wave(True),
     "ember": lambda: tex_ember(),
+    # steel case of the machines: stone and brass (decoder, harvester)
+    "plate_stone": lambda: tex_plate(STONE, 81, BRASS_LIGHT),
+    "plate_dark": lambda: tex_plate(STONE_DEEP, 82),
+    "lid_stone": lambda: tex_lid(STONE_LIGHT, (112, 124, 148), (40, 46, 60), 83),
+    "lid_brass": lambda: tex_lid(BRASS, BRASS_LIGHT, BRASS_DARK, 84),
+    "panel_cyan": lambda: tex_panel(CYAN, CYAN_MID, 85),
+    "panel_brass": lambda: tex_panel(BRASS_LIGHT, BRASS, 86),
+    "vent_cyan": lambda: tex_vent_stone(CYAN_MID, 87),
+    "vent_brass": lambda: tex_vent_stone(BRASS, 88),
+    "base_cyan": lambda: tex_slit_base(STONE_DEEP, STONE_LIGHT, CYAN_MID, CYAN, CYAN_DIM, 89),
+    "base_brass": lambda: tex_slit_base(STONE_DEEP, STONE_LIGHT, BRASS, BRASS_LIGHT, BRASS_DARK, 90),
+    "rail_brass": lambda: tex_rail(BRASS, 91),
+    "lamp_cyan": lambda: tex_lamp(CYAN, STONE_DEEP, 92),
+    "lamp_gold": lambda: tex_lamp(BRASS_LIGHT, STONE_DEEP, 93),
+    "lamp_ember": lambda: tex_lamp(ORANGE, STONE_DEEP, 94),
+    "lamp_star": lambda: tex_lamp(STAR_WHITE, STONE_DEEP, 95),
+    "lamp_off": lambda: tex_lamp_off(96),
+    "deck": lambda: tex_deck([(5, 5), (8, 8)], 97),
+    # steel case of the machines: white and orange hull (oxygen collector)
+    "col_base": lambda: tex_slit_base(GRAPHITE_DEEP, GRAPHITE, ORANGE, (255, 190, 110), ORANGE_DARK, 101),
+    "col_band": lambda: tex_col_band(102),
+    "col_lid": lambda: tex_lid((206, 212, 220), (250, 252, 255), (150, 158, 172), 103),
+    "col_lcd": lambda: tex_col_lcd(104),
+    "fan_well": lambda: tex_fan_well(105),
+    "lamp_green": lambda: tex_lamp(GREEN, GRAPHITE_DEEP, 106),
+    "lamp_orange": lambda: tex_lamp(ORANGE, GRAPHITE_DEEP, 107),
+    "lamp_white": lambda: tex_lamp(WHITE, GRAPHITE_DEEP, 108),
+    # animated strips (frametime and interpolation in ANIMATIONS)
+    "cyan_crystal_pulse": lambda: pulse_frames(lambda: tex_facets((190, 255, 255), CYAN, (20, 120, 150), 31)),
+    "star_pulse": lambda: pulse_frames(lambda: tex_star(True, 35), lo=0.8, hi=1.1),
+    "cyan_glow_pulse": lambda: pulse_frames(lambda: tex_glow(CYAN, 33), lo=0.55, hi=1.05),
+    "screen_scroll_on": lambda: tex_screen_scroll(),
+    "screen_wave_scroll": lambda: tex_wave_scroll(),
+    "deck_blink": lambda: tex_deck_blink(),
+}
+
+# name -> animation block of the .png.mcmeta. interpolate blends the frames: the pulses are smooth, the screens step.
+ANIMATIONS = {
+    "cyan_crystal_pulse": {"frametime": 3, "interpolate": True},
+    "star_pulse": {"frametime": 3, "interpolate": True},
+    "cyan_glow_pulse": {"frametime": 3, "interpolate": True},
+    "screen_scroll_on": {"frametime": 4},
+    "screen_wave_scroll": {"frametime": 3},
+    "deck_blink": {"frametime": 8},
 }
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -486,8 +723,16 @@ def corners(inset_lo, inset_hi, y1, y2, tex, m, size=2, glow=False):
 # ----------------------------------------------------------------------------------------------------------------------
 # The models
 # ----------------------------------------------------------------------------------------------------------------------
-def genesis_core():
-    m = Model("genesis_core", particle="brass")
+CORE_CRYSTAL_AT = (8, 10.2, 8)     # pivot of the crystal that the client turns and floats (pixels)
+
+
+def genesis_core(part="world"):
+    """part: 'world' (block model, no crystal), 'crystal' (the part the renderer turns), 'item' (both, for inventory and hand)."""
+    m = Model({"world": "genesis_core", "crystal": "genesis_core_crystal", "item": "genesis_core_item"}[part],
+              particle="brass")
+    if part == "crystal":
+        m.gem(CORE_CRYSTAL_AT, 3.8, 7.4, "cyan_crystal_pulse", glow=True)
+        return m
     m.box((0, 0, 0), (16, 3, 16), {"side": "rune_band", "up": "stone_light", "down": "stone_deep"}, label="plinth")
     m.box((2, 3, 2), (14, 5, 14), {"side": "stone_light", "up": "stone", "down": "stone"}, label="tier")
     for sx, sz in ((1, 1), (13, 1), (1, 13), (13, 13)):
@@ -499,7 +744,8 @@ def genesis_core():
     m.ring((8, cy, 8), 5.4, 1, 1, "y", "brass")
     m.ring((8, cy, 8), 4.6, 1, 1, "x", "brass_dark")
     m.ring((8, cy, 8), 3.8, 1, 1, "z", "brass")
-    m.gem((8, cy, 8), 3.8, 7.4, "cyan_crystal", glow=True)
+    if part == "item":
+        m.gem(CORE_CRYSTAL_AT, 3.8, 7.4, "cyan_crystal_pulse", glow=True)
     return m
 
 
@@ -524,7 +770,7 @@ def gate_controller(active):
     m = Model("gate_controller_active" if active else "gate_controller", particle="stone")
     rune = "rune_band_on" if active else "rune_band"
     circuit = "circuit_on" if active else "circuit"
-    crystal = "cyan_crystal" if active else "cyan_crystal_dim"
+    crystal = "cyan_crystal_pulse" if active else "cyan_crystal_dim"
     m.box((0, 0, 0), (16, 7, 16), {"side": rune, "up": "stone_light", "down": "stone_deep"}, label="base")
     m.box((0, 7, 0), (16, 8, 16), {"side": "brass", "up": "stone", "down": "stone"}, label="trim")
     # a cross shaped slab, engraved, inlaid in the top
@@ -549,9 +795,9 @@ def crater_beacon(active):
     m.box((7, 4.5, 9.5), (9, 4.5 + 5, 11.5), "brass_dark", rot=((8, 4.5, 10.5), "x", -22.5), label="claw s")
     m.box((9.5, 4.5, 7), (11.5, 4.5 + 5, 9), "brass_dark", rot=((10.5, 4.5, 8), "z", 22.5), label="claw e")
     m.box((4.5, 4.5, 7), (6.5, 4.5 + 5, 9), "brass_dark", rot=((5.5, 4.5, 8), "z", -22.5), label="claw w")
-    m.gem((8, 11.4, 8), 3.6, 6, "cyan_crystal" if active else "cyan_crystal_dim", glow=active)
+    m.gem((8, 11.4, 8), 3.6, 6, "cyan_crystal_pulse" if active else "cyan_crystal_dim", glow=active)
     if active:
-        m.ring((8, 11.4, 8), 4.4, 0.8, 0.8, "y", "cyan_glow", glow=True)
+        m.ring((8, 11.4, 8), 4.4, 0.8, 0.8, "y", "cyan_glow_pulse", glow=True)
     return m
 
 
@@ -592,7 +838,7 @@ def silence_altar():
 
 def stellar_lantern(lit):
     m = Model("stellar_lantern_lit" if lit else "stellar_lantern", particle="brass_dark")
-    crystal = "cyan_crystal" if lit else "cyan_crystal_dim"
+    crystal = "cyan_crystal_pulse" if lit else "cyan_crystal_dim"
     m.box((3, 0, 3), (13, 2, 13), {"side": "brass_dark", "up": "brass", "down": "stone_deep"}, label="foot")
     m.box((4, 2, 4), (12, 3, 12), "brass", label="foot top")
     for sx, sz in ((3.5, 3.5), (11.5, 3.5), (3.5, 11.5), (11.5, 11.5)):
@@ -603,29 +849,48 @@ def stellar_lantern(lit):
     m.box((7, 15, 7), (9, 16, 9), "brass_dark", label="finial")
     m.gem((8, 7.6, 8), 4.4, 8, crystal, glow=lit)
     if lit:
-        m.ring((8, 7.6, 8), 3.4, 0.6, 0.6, "y", "cyan_glow", glow=True)
+        m.ring((8, 7.6, 8), 3.4, 0.6, 0.6, "y", "cyan_glow_pulse", glow=True)
     return m
 
 
+def sides(tex, up=None, down=None, **faces):
+    d = {"side": tex}
+    if up:
+        d["up"] = up
+    if down:
+        d["down"] = down
+    d.update(faces)
+    return d
+
+
+def lamp(m, x, y, z, tex, w=1.5, label="lamp"):
+    """A pilot light on the front (north) face: a small block that stands 0.6 out of the case."""
+    m.box((x, y, z), (x + w, y + w, z + 0.6), {"*": tex}, label=label)
+
+
 def decoder(lit):
+    """Steel case geometry, dark stone, brass trim, cyan screen and crystal."""
     m = Model("decoder_lit" if lit else "decoder", particle="stone")
-    screen = "screen_on" if lit else "screen"
-    wave = "screen_wave_on" if lit else "screen_wave"
-    crystal = "cyan_crystal" if lit else "cyan_crystal_dim"
-    m.box((0, 0, 1), (16, 8, 15), {"side": "stone_light", "north": "circuit_on" if lit else "circuit",
-                                     "up": "stone", "down": "stone_deep"}, label="cabinet")
-    m.box((0, 8, 1), (16, 9, 15), {"side": "brass", "up": "stone", "down": "stone"}, label="trim")
+    screen = "screen_scroll_on" if lit else "screen"
+    deck = "deck_blink" if lit else "deck"
+    crystal = "cyan_crystal_pulse" if lit else "cyan_crystal_dim"
+    m.box((0, 0, 1), (16, 2, 15), sides("base_cyan", "stone_deep", "stone_deep"), label="plinth")
+    m.box((1, 2, 2), (15, 8, 15), sides("plate_stone", "plate_dark", "plate_dark", north="panel_cyan", east="vent_cyan",
+                                        west="vent_cyan"), label="cabinet")
+    m.box((0, 8, 1), (16, 9, 15), sides("brass", "lid_stone", "brass_dark"), label="trim")
+    lamp(m, 2, 3, 1.4, "lamp_cyan" if lit else "lamp_off")
+    lamp(m, 4.2, 3, 1.4, "lamp_gold" if lit else "lamp_off")
     # keyboard deck at the front (north), sloping up toward the back
-    m.box((2, 9, 2), (14, 10, 7.5), {"*": "graphite", "up": wave}, rot=((8, 9, 4.75), "x", -22.5), label="deck")
-    # reader: a brass cradle with a crystal slot
-    m.box((6.5, 9, 7), (9.5, 10, 11), "brass", label="reader base")
+    m.box((2, 9, 2), (14, 10, 7.5), {"*": "stone_deep", "up": deck}, rot=((8, 9, 4.75), "x", -22.5), label="deck")
+    # reader: a cradle with a crystal slot
+    m.box((6.5, 9, 7), (9.5, 10, 11), "stone_deep", label="reader base")
     m.box((6, 10, 7.5), (6.8, 12.5, 10.5), "brass_dark", label="reader w")
     m.box((9.2, 10, 7.5), (10, 12.5, 10.5), "brass_dark", label="reader e")
     m.gem((8, 11.2, 9), 1.9, 3.2, crystal, glow=lit)
     # standing screen at the back, leaning
-    m.box((2, 9, 11), (14, 15, 13), {"side": "graphite", "up": "brass", "north": screen, "down": "graphite"},
+    m.box((2, 9, 11), (14, 15, 13), {"side": "brass_dark", "up": "brass", "north": screen, "down": "stone_deep"},
           uv={"north": [0, 0, 16, 16]}, rot=((8, 9, 12), "x", 22.5), label="screen")
-    m.box((6, 9, 12.5), (10, 13, 14.5), "graphite", label="screen back")
+    m.box((6, 9, 12.5), (10, 13, 14.5), "stone_deep", label="screen back")
     return m
 
 
@@ -633,68 +898,75 @@ def archive_terminal():
     m = Model("archive_terminal", particle="stone")
     m.box((1, 0, 1), (15, 2, 15), {"side": "stone_light", "up": "stone", "down": "stone_deep"}, label="foot")
     m.box((3, 2, 3), (13, 3, 13), "brass", label="foot trim")
-    m.box((4, 3, 4), (12, 12, 12), {"side": "circuit", "north": "screen_wave_on", "up": "stone_light", "down": "stone"},
+    m.box((4, 3, 4), (12, 12, 12), {"side": "circuit", "north": "screen_wave_scroll", "up": "stone_light", "down": "stone"},
           label="stele")
     m.box((3, 12, 3), (13, 13, 13), "brass", label="crown")
     for sx, sz in ((3, 3), (11, 3), (3, 11), (11, 11)):
         m.box((sx, 13, sz), (sx + 2, 15, sz + 2), "brass_dark", label="claw")
     m.gem((8, 14.4, 8), 3, 3.2, "cyan_crystal", glow=True)
-    m.box((6, 5, 3.4), (10, 10, 4), {"north": "screen_wave_on", "*": "graphite"},
+    m.box((6, 5, 3.4), (10, 10, 4), {"north": "screen_wave_scroll", "*": "graphite"},
           uv={"north": [0, 0, 16, 16]}, glow=True, label="screen")
     return m
 
 
-def oxygen_collector():
-    m = Model("oxygen_collector", particle="hull_white")
-    m.box((0, 0, 0), (16, 2, 16), {"side": "graphite", "up": "graphite", "down": "graphite"}, label="frame")
-    m.box((0, 2, 0), (16, 3, 16), "hull_orange", label="orange band")
-    m.box((1, 3, 1), (15, 11, 15), {"side": "collector_panel", "up": "hull_white", "down": "graphite"}, label="housing")
-    # intake grilles on the north and south faces, framed in graphite
-    for z0, z1, gf in ((0, 1, "north"), (15, 16, "south")):
-        m.box((3, 4, z0), (13, 10, z1), {gf: "grille", "up": "graphite", "down": "graphite", "east": "graphite",
-                                         "west": "graphite", "north": "graphite", "south": "graphite", gf: "grille"},
-              label="grille " + gf)
+FAN_Y = 13.5     # top of the roof of the oxygen collector, where the fan shroud starts
+
+
+def oxygen_collector(part="world"):
+    """part: 'world' (no blades), 'rotor' (hub and blades, turned by the client around the Y axis through (8, y, 8)), 'item'."""
+    m = Model({"world": "oxygen_collector", "rotor": "oxygen_collector_rotor", "item": "oxygen_collector_item"}[part],
+              particle="hull_white")
+    y = FAN_Y
+    if part in ("rotor", "item"):
+        m.box((7, y + 1.2, 7), (9, y + 2.4, 9), "hull_orange", label="hub")
+        for yaw, along_x in ((0, True), (0, False), (45, True), (-45, True)):
+            size = (8, 0.5, 1.4) if along_x else (1.4, 0.5, 8)
+            m.bar((8, y + 1.5, 8), size, yaw, "pipe")
+    if part == "rotor":
+        return m
+    m.box((0, 0, 0), (16, 3, 16), sides("col_base", "graphite", "graphite"), label="plinth")
+    m.box((1, 3, 1), (15, 12, 15), sides("col_band", "hull_white", "graphite", south="grille"), label="body")
+    m.box((0, 12, 0), (16, y, 16), sides("graphite", "col_lid", "graphite"), label="roof")
+    # front screen with the leaf, and three pilot lights below it
+    m.box((2, 6, 0), (14, 11, 1), {"north": "col_lcd", "*": "graphite"}, uv={"north": [0, 0, 12, 5]}, label="bezel")
+    for i, c in enumerate(("lamp_green", "lamp_orange", "lamp_white")):
+        lamp(m, 3 + i * 2.2, 4, 0.4, c)
+    # the shroud of the fan
+    m.box((2, y, 2), (14, y + 1, 14), "graphite", label="shroud base")
+    m.box((2, y + 1, 2), (14, y + 2, 3), "hull_white", label="shroud n")
+    m.box((2, y + 1, 13), (14, y + 2, 14), "hull_white", label="shroud s")
+    m.box((2, y + 1, 3), (3, y + 2, 13), "hull_white", label="shroud w")
+    m.box((13, y + 1, 3), (14, y + 2, 13), "hull_white", label="shroud e")
+    m.box((3, y + 1, 3), (13, y + 1.2, 13), {"up": "fan_well", "*": "graphite"}, label="fan well")
     # fluid fittings on the east and west faces
-    for x0, x1, name in ((0, 2, "w"), (14, 16, "e")):
-        pass
-    m.box((14, 5, 5), (16, 9, 11), {"*": "pipe"}, label="pipe e")
-    m.box((15, 4.5, 4.5), (16, 9.5, 11.5), "hull_orange", label="collar e")
-    m.box((0, 5, 5), (2, 9, 11), {"*": "pipe"}, label="pipe w")
-    m.box((0, 4.5, 4.5), (1, 9.5, 11.5), "hull_orange", label="collar w")
-    # the fan on top, in a shroud
-    m.box((2, 11, 2), (14, 12, 14), "graphite", label="shroud base")
-    m.box((2, 12, 2), (14, 13, 3), "hull_white", label="shroud n")
-    m.box((2, 12, 13), (14, 13, 14), "hull_white", label="shroud s")
-    m.box((2, 12, 3), (3, 13, 13), "hull_white", label="shroud w")
-    m.box((13, 12, 3), (14, 13, 13), "hull_white", label="shroud e")
-    m.box((3, 12, 3), (13, 12.2, 13), {"up": "fan", "*": "graphite"}, label="fan disc")
-    m.box((7, 12.2, 7), (9, 13.6, 9), "hull_orange", label="hub")
-    for yaw, along_x in ((0, True), (0, False), (45, True), (-45, True)):
-        size = (8, 0.5, 1.4) if along_x else (1.4, 0.5, 8)
-        m.bar((8, 12.5, 8), size, yaw, "pipe")
-    # two vertical vent stacks
-    m.box((3, 11, 3), (5, 11.5, 5), "hull_orange", label="mark")
+    for x0, x1, c0, c1 in ((15, 16, 15.4, 16), (0, 1, 0, 0.6)):
+        m.box((x0, 5, 5.5), (x1, 9, 10.5), "pipe", label="pipe")
+        m.box((c0, 4.5, 4.5), (c1, 9.5, 11.5), "hull_orange", label="collar")
     return m
 
 
 def stellar_harvester(lit):
+    """Steel case geometry, dark stone and brass, the shard in a cage of brass rails."""
     m = Model("stellar_harvester_lit" if lit else "stellar_harvester", particle="brass_dark")
-    shard = "star" if lit else "star_dim"
-    m.box((0, 0, 0), (16, 3, 16), {"side": "graphite", "up": "stone_light", "down": "graphite"}, label="base")
-    m.box((0, 3, 0), (16, 4, 16), {"side": "brass_dark", "up": "stone", "down": "stone"}, label="base trim")
-    m.box((4, 4, 4), (12, 6, 12), {"side": "brass", "up": "brass_dark", "down": "stone"}, label="cradle cup")
-    m.box((6, 6, 6), (10, 7, 10), "brass", label="cradle seat")
-    # a cradle made of two crossed half rings holds the shard
-    m.ring((8, 11, 8), 4.6, 1.2, 1.2, "x", "brass", ks=range(2, 7))
-    m.ring((8, 11, 8), 4.2, 1.2, 1.2, "z", "brass_dark", ks=(4, 5, 6, 7, 0))
-    for sx, sz in ((2, 2), (12, 2), (2, 12), (12, 12)):
-        m.box((sx, 4, sz), (sx + 2, 6, sz + 2), "brass_dark", label="stud")
-    m.gem((8, 11, 8), 4.6, 8.4, shard, glow=lit)
-    # cables going out to the sides, with a clamp
-    for (f, t, c1, c2) in (((14, 4, 7.2), (16, 5.4, 8.8), (13, 4, 6.6), (14, 6, 9.4)),
-                           ((0, 4, 7.2), (2, 5.4, 8.8), (2, 4, 6.6), (3, 6, 9.4)),
-                           ((7.2, 4, 14), (8.8, 5.4, 16), (6.6, 4, 13), (9.4, 6, 14)),
-                           ((7.2, 4, 0), (8.8, 5.4, 2), (6.6, 4, 2), (9.4, 6, 3))):
+    shard = "star_pulse" if lit else "star_dim"
+    m.box((0, 0, 0), (16, 3, 16), sides("base_brass", "stone_deep", "stone_deep"), label="plinth")
+    m.box((1, 3, 1), (15, 7, 15), sides("plate_stone", "lid_stone", "plate_dark", east="vent_brass", west="vent_brass"),
+          label="body")
+    m.box((3.5, 3.5, 0), (12.5, 6.5, 1), {"north": "panel_brass", "*": "stone_deep"}, label="hatch")
+    lamp(m, 4.6, 4.2, 0.9, "lamp_gold" if lit else "lamp_off")
+    lamp(m, 7.2, 4.2, 0.9, "lamp_ember" if lit else "lamp_off")
+    lamp(m, 9.8, 4.2, 0.9, "lamp_star" if lit else "lamp_off")
+    # the chamber: two crowns, four rails, the shard in the middle
+    m.box((3.5, 7, 3.5), (12.5, 8, 12.5), sides("brass_dark", "lid_brass", "stone_deep"), label="ring low")
+    for sx, sz in ((3.5, 3.5), (11.5, 3.5), (3.5, 11.5), (11.5, 11.5)):
+        m.box((sx, 8, sz), (sx + 1, 14, sz + 1), "rail_brass", label="rail")
+    m.box((3.5, 14, 3.5), (12.5, 15, 12.5), sides("brass_dark", "lid_brass", "stone_deep"), label="ring high")
+    m.box((5, 15, 5), (11, 16, 11), sides("brass", "lid_brass", "brass"), label="cap")
+    m.gem((8, 11, 8), 6.0, 8.4, shard, glow=lit)
+    # cables out to the sides, with a clamp
+    for (f, t, c1, c2) in (((15, 4, 7.2), (16, 5.4, 8.8), (15.4, 3.8, 6.6), (16, 6, 9.4)),
+                           ((0, 4, 7.2), (1, 5.4, 8.8), (0, 3.8, 6.6), (0.6, 6, 9.4)),
+                           ((7.2, 4, 15), (8.8, 5.4, 16), (6.6, 3.8, 15.4), (9.4, 6, 16))):
         m.box(f, t, "cable", label="cable")
         m.box(c1, c2, "brass_dark", label="clamp")
     return m
@@ -712,10 +984,16 @@ def silence_trophy():
     return m
 
 
-MODELS = [genesis_core(), terraforming_pylon(), gate_controller(False), gate_controller(True), crater_beacon(False),
-          crater_beacon(True), stellar_engine_core(), silence_altar(), stellar_lantern(False), stellar_lantern(True),
-          decoder(False), decoder(True), archive_terminal(), oxygen_collector(), stellar_harvester(False),
+MODELS = [genesis_core("world"), genesis_core("crystal"), genesis_core("item"), terraforming_pylon(),
+          gate_controller(False), gate_controller(True), crater_beacon(False), crater_beacon(True), stellar_engine_core(),
+          silence_altar(), stellar_lantern(False), stellar_lantern(True), decoder(False), decoder(True), archive_terminal(),
+          oxygen_collector("world"), oxygen_collector("rotor"), oxygen_collector("item"), stellar_harvester(False),
           stellar_harvester(True), silence_trophy()]
+
+# what the contact sheet draws: the parts the client turns are shown in place (the *_item models hold everything)
+PARTIAL = {"genesis_core", "genesis_core_crystal", "oxygen_collector", "oxygen_collector_rotor"}
+# item models that must follow the full model, because the block model lacks the animated part
+ITEM_MODELS = {"genesis_core": "genesis_core_item", "oxygen_collector": "oxygen_collector_item"}
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -730,12 +1008,34 @@ def generate():
     PART.mkdir(parents=True, exist_ok=True)
     for name, fn in TEXTURES.items():
         fn().save(PART / f"{name}.png")
+        meta = PART / f"{name}.png.mcmeta"
+        if name in ANIMATIONS:
+            write_json(meta, {"animation": ANIMATIONS[name]})
+        elif meta.exists():
+            meta.unlink()
     for m in MODELS:
         write_json(ASSETS / f"models/block/{m.name}.json", m.json())
+    # inventory and hand: the full model, with the part that the world renderer turns
+    for block, full in ITEM_MODELS.items():
+        write_json(ASSETS / f"models/item/{block}.json", {"parent": f"gscore:block/{full}"})
+
+
+def check_animations():
+    errors = []
+    for name in TEXTURES:
+        img = Image.open(PART / f"{name}.png")
+        w, h = img.size
+        meta = PART / f"{name}.png.mcmeta"
+        if name in ANIMATIONS:
+            if w != S or h % S or h == S or not meta.exists():
+                errors.append(f"{name}: animated texture must be {S} wide, several frames tall, with a .mcmeta ({w}x{h})")
+        elif (w, h) != (S, S):
+            errors.append(f"{name}: static texture is {w}x{h}, not {S}x{S}")
+    return errors
 
 
 def check():
-    errors = []
+    errors = check_animations()
     for m in MODELS:
         data = json.loads((ASSETS / f"models/block/{m.name}.json").read_text(encoding="utf-8"))
         for key, ref in data["textures"].items():
@@ -823,7 +1123,7 @@ def render(model_json, size=300, yaw_deg=0, elev=30, tex_cache={}):
     for key, ref in model_json["textures"].items():
         path = ASSETS / "textures" / (ref.partition(":")[2] + ".png")
         if key != "particle":
-            tex[key] = np.array(Image.open(path).convert("RGBA"))
+            tex[key] = np.array(Image.open(path).convert("RGBA"))[:S]      # first frame of an animated strip
 
     def proj(p):
         d = p - center
@@ -878,7 +1178,7 @@ def render(model_json, size=300, yaw_deg=0, elev=30, tex_cache={}):
 
 
 def sheet(path, per_row=5, size=300):
-    names = [m.name for m in MODELS]
+    names = [m.name for m in MODELS if m.name not in PARTIAL]
     tiles = []
     for name in names:
         data = json.loads((ASSETS / f"models/block/{name}.json").read_text(encoding="utf-8"))

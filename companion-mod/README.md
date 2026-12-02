@@ -635,3 +635,11 @@ Les textures, modèles et états de blocs des Archives (glyphes, dalle, terminal
 Le modèle, les animations et les textures du Cœur du Silence, de la lanterne, du trophée, du Cœur d'étoile et de l'orbe, leurs modèles et états de blocs, le butin et le progrès de fin sont générés par `python tools/gen_silence_heart.py` (Pillow requis), de façon déterministe.
 
 Le modèle, les animations et les textures du Gardien, de la Balise, des piliers et du Cœur de Gardien sont générés par `python tools/gen_guardian.py` (Pillow requis), de façon déterministe : aucun fichier n'est téléchargé.
+
+## Modèles 3D et animations des blocs
+
+Les modèles à éléments (style Blockbench) des machines et des reliques sont écrits en dernier par `python tools/gen_models.py` (Pillow et numpy requis ; `--sheet planche.png` dessine une planche isométrique, `--check` contrôle les textures). Les machines humaines (Collecteur d'oxygène, Récolteur stellaire, Décodeur) ont la géométrie d'un caisson d'acier (cadre biseauté, couvercle à nervures, socle à fentes lumineuses, voyants) dans leurs propres couleurs : blanc et orange pour le Collecteur, pierre sombre, laiton et cyan pour le Décodeur, pierre et laiton pour le Récolteur. Les reliques des Architectes gardent leurs formes sculptées, sans socle commun.
+
+Animations, toutes légères :
+- Textures animées (`.png.mcmeta`, bandes verticales de 16 x 16) : écran du Décodeur allumé, écrans du terminal des Archives, touches du Décodeur, cristaux qui pulsent (Cœur de Genèse, Décodeur allumé, contrôleur de portail actif, balise active, lanterne allumée), éclat du Récolteur allumé. Elles font partie du pack de ressources du mod.
+- Rendu par block entity (`fr.galacticscience.gscore.client.render`) : le ventilateur du Collecteur d'oxygène tourne tant qu'il produit (l'état est synchronisé aux clients), et le cristal du Cœur de Genèse tourne et flotte doucement. Les deux parties mobiles sont des modèles à part (`oxygen_collector_rotor`, `genesis_core_crystal`) que le modèle du bloc n'inclut pas ; les modèles d'objet (`oxygen_collector_item`, `genesis_core_item`) les contiennent. Rendu limité à 64 blocs ; `blockAnimations = false` dans `gscore-client.toml` les fige au repos (elles restent visibles).

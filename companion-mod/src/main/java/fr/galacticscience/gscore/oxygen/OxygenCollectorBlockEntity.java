@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -44,6 +45,8 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
     private int leaves;
     private double accumulator;
     private boolean producing;
+    /** What the clients were last told: the fan of the machine turns only while it produces. */
+    private boolean syncedProducing;
     private int signal;
 
     public OxygenCollectorBlockEntity(BlockPos pos, BlockState state) {
@@ -60,6 +63,11 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
 
     public int getSignal() {
         return signal;
+    }
+
+    /** True while the collector makes oxygen. Synced to the clients, for the fan. */
+    public boolean isProducing() {
+        return producing;
     }
 
     /** Starts the collector with some oxygen and energy in it (the wreck bay, so that the bubble holds from the first second). */
@@ -97,6 +105,10 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
         Fluid oxygen = oxygen();
         produce(oxygen);
         push(level);
+        if (time % 10 == 0 && producing != syncedProducing) {
+            syncedProducing = producing;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
         if (time % 20 == 0) {
             int updated = Mth.ceil(15.0 * tank.getFluidAmount() / Math.max(1, tank.getCapacity()));
             if (updated != signal) {
@@ -199,6 +211,21 @@ public class OxygenCollectorBlockEntity extends BlockEntity {
         leaves = Math.max(0, tag.getInt("leaves"));
         accumulator = Math.max(0, tag.getDouble("accumulator"));
         tank.readFromNBT(registries, tag.getCompound("tank"));
+        if (tag.contains("producing")) {
+            producing = tag.getBoolean("producing");
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        tag.putBoolean("producing", producing);
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     /** Receive-only FE buffer. */

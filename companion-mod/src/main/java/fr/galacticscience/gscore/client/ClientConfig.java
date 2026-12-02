@@ -7,6 +7,7 @@ public final class ClientConfig {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.BooleanValue TITLE_SCREEN_BUTTONS;
+    public static final ModConfigSpec.BooleanValue BLOCK_ANIMATIONS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -16,6 +17,13 @@ public final class ClientConfig {
                         "False: the title screen keeps the vanilla buttons and labels. The logo, the panorama and the button",
                         "textures come from the resource pack layer and are not affected by this switch.")
                 .define("customButtons", true);
+        builder.pop();
+        builder.comment("Blocks.").push("blocks");
+        BLOCK_ANIMATIONS = builder
+                .comment("Moving parts drawn by a renderer: the fan of the Oxygen Collector and the crystal of the Genesis Core.",
+                        "False: they stay at rest (nothing disappears). The animated textures (scrolling screens, pulsing",
+                        "crystals) are part of the resource pack and are not affected by this switch.")
+                .define("blockAnimations", true);
         builder.pop();
         SPEC = builder.build();
     }
