@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Ysora : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.7 (jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines en option A, faces configurables, intro du crash et voix de VESTA). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.8 (jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines en option A, faces configurables, intro du crash, voix de VESTA et annonceuse de bord). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
