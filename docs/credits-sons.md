@@ -20,10 +20,22 @@ Les sons issus de Freesound sont tous sous licence **Creative Commons 0** (domai
 
 Neuf répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/` et `vesta/en/`, événements `gscore:vesta.<langue>.<id>` (par exemple `vesta.fr.wake`, `vesta.en.wake`). Textes source dans `companion-mod/tools/vesta/lines.json`. Les durées utiles au jeu (`durationMs`) et les textes de sous-titres sont écrits par le script dans `assets/gscore/vesta/lines.json` et les fichiers de langue.
 
-- Voix : **ElevenLabs**, voix de bibliothèque Sarah (`EXAVITQu4vr4xnSDxMaL`), modèle `eleven_multilingual_v2`, puis filtre robot léger avec ffmpeg (modulation en anneau, réducteur de bits, chorus, normalisation, limiteur). Sortie Ogg Vorbis mono 44,1 kHz, qualité 4. La clé est lue dans la variable `ELEVENLABS_API_KEY` ou dans le fichier donné par `--env`, jamais écrite dans le dépôt.
+- Voix : **ElevenLabs**, voix « Voix Sci fi AI » de Nicolas (`xMloHcUQTRpj8okKm4wz`, voix conçue dans son compte ElevenLabs), modèle `eleven_multilingual_v2`, la même voix en français et en anglais (réglages : stabilité 0,62, similarité 0,8, vitesse 0,95), puis filtre robot **léger** avec ffmpeg (un peu de modulation en anneau à 62 Hz mélangée à la voix sèche, réducteur de bits très discret, chorus étroit, bande 110 Hz à 8,2 kHz, normalisation, limiteur) pour que la voix reste reconnaissable. Même niveau sonore qu'avant. Sortie Ogg Vorbis mono 44,1 kHz, qualité 4. La clé est lue dans la variable `ELEVENLABS_API_KEY` ou dans le fichier donné par `--env`, jamais écrite dans le dépôt. Ancienne voix (jusqu'à la 0.9.7) : Sarah (`EXAVITQu4vr4xnSDxMaL`), voix de bibliothèque ; `--voice EXAVITQu4vr4xnSDxMaL` la remet.
 - Régénération : `PYTHONIOENCODING=utf-8 python -P tools/gen_vesta_voice.py <dossier de travail> --env <fichier .env>` (option `--only id,id` pour quelques répliques, `--force` pour ignorer le cache).
 - Repli hors ligne sans clé : `--backend piper`, voix `fr_FR-siwis-medium` (modèle Piper, corpus SIWIS, CC BY 4.0) et `en_GB-alba-medium` (modèle Piper, corpus Alba, CC BY 4.0) ; licences à revérifier sur la page du modèle avant tout usage. Pas utilisé pour les fichiers livrés.
-- Niveaux mesurés (volumedetect) : `wake` fr crête -1,0 dB, moyenne -17,1 dB ; `wake` en crête -0,9 dB, moyenne -17,7 dB ; `suffocate` fr crête -1,4 dB, moyenne -18,8 dB. Durées (ms, fr / en) : crash_alarm 4598 / 4260, wake 9569 / 6786, exit_wreck 5442 / 5122, enter_dome 8200 / 6742, breath_low 4962 / 3125, suffocate 2388 / 3040, air_back 3027 / 2445, first_machine 3418 / 3157, core_stage1 4680 / 4252.
+- Niveaux et durées mesurés (volumedetect) : voir le tableau ci-dessous (moyenne et crête en dB, durées en ms). Pour comparaison, les anciennes voix de Sarah avaient une moyenne de -16,5 à -18,8 dB et une crête de -0,9 à -2,8 dB ; les nouvelles sont à -17,2 à -18,7 dB de moyenne (crête -0,5 à -2,6 dB), sauf `suffocate` (courte réplique, moyenne -22,1 dB en français et -20,2 dB en anglais, crête -1,3 et -1,0 dB).
+
+| Réplique VESTA | FR durée (ms) | FR moyenne / crête (dB) | EN durée (ms) | EN moyenne / crête (dB) |
+|---|---|---|---|---|
+| crash_alarm | 4453 | -17,6 / -1,3 | 4001 | -17,3 / -0,7 |
+| wake | 8920 | -17,2 / -1,0 | 8214 | -17,3 / -1,3 |
+| exit_wreck | 5203 | -17,2 / -1,4 | 4692 | -17,2 / -1,3 |
+| enter_dome | 7411 | -17,7 / -1,3 | 7541 | -17,6 / -1,2 |
+| breath_low | 4417 | -17,4 / -0,9 | 3273 | -17,3 / -1,2 |
+| suffocate | 2596 | -22,1 / -1,3 | 2976 | -20,2 / -1,0 |
+| air_back | 3177 | -17,8 / -2,1 | 2647 | -18,7 / -1,2 |
+| first_machine | 3117 | -17,4 / -2,6 | 2878 | -17,7 / -1,8 |
+| core_stage1 | 4159 | -17,7 / -1,0 | 4522 | -17,5 / -0,5 |
 
 ## Sons de la cinématique et de l'alarme
 
@@ -32,3 +44,40 @@ Synthétisés par `companion-mod/tools/gen_intro_sounds.py` (numpy, aucun échan
 Les voix ne sont plus absentes du projet : la note précédente (« Aucune voix synthétique n'est utilisée ») ne vaut que pour les sons du manque d'air listés plus haut.
 
 Pas encore écoutés par un joueur (ni les voix, ni la cinématique) : les niveaux relatifs (volumes dans `sounds.json`) et les découpes ont été vérifiés par les durées et les crêtes, pas à l'oreille.
+
+## Ambiance sonore du crash de la Méridienne
+
+Voix et effets de la cinématique d'intro (client seul), dans `assets/gscore/sounds/intro/fr/`, `intro/en/` (voix) et `intro/sfx/` (effets). Source du minutage, des textes et des prompts : `companion-mod/tools/crash/sequence.json`. Génération : `PYTHONIOENCODING=utf-8 python -P tools/gen_crash_audio.py <dossier de travail> --env <fichier .env> [--sfx-backend elevenlabs|local|auto] [--only id,id] [--force] [--excerpt <dossier>]`. Le script écrit les fichiers audio, `assets/gscore/intro/sequence.json` (minutage en ticks et durées, lu par le mod), les événements `intro.<langue>.<id>` et `intro.sfx.<id>` de `sounds.json` et les textes de langue (`gscore.intro.line.<id>`, `gscore.intro.speaker.<personnage>`, sous-titres des effets). L'option `--excerpt` produit aussi `extrait-fr.ogg` et `extrait-en.ogg` : la séquence mixée dans l'ordre réel, avec les mêmes minutages et volumes que le jeu, pour l'écoute hors du jeu.
+
+- **Voix des personnages** : ElevenLabs, modèle `eleven_multilingual_v2`, voix de bibliothèque (premade) : annonceuse de bord Alice (`Xb7hH8MSUJpSbSDYk0k2`), pilote Adam (`pNInz6obpgDQGcFmaJgB`), contrôle Daniel (`onwK4e9ZLuTAKqWW03F9`). Filtre ffmpeg par personnage : haut-parleur de bord avec léger écho pour l'annonceuse, radio brouillée (bande étroite, bitcrush, souffle, coupures pour le contrôle) pour le pilote et le contrôle. Niveau ajusté par gain mesuré, crête limitée à -2 dB. La voix de VESTA, elle, est celle de Nicolas (section précédente).
+- **Effets** : API sound generation d'ElevenLabs (`eleven_text_to_sound_v3`, repli v2), prompts dans `sequence.json`, puis découpe du silence, fondus et crête normalisée à -2 dBFS. Sans la permission `sound_generation` sur la clé, le script bascule sur une synthèse locale (`tools/gen_crash_sfx_local.py`, numpy et scipy, propre au projet) pour tous les effets sauf `screams`, qui n'existe qu'avec l'API.
+- **Licences** : les sons générés avec ElevenLabs (voix et effets) sont produits avec le compte de Nicolas ; leur usage commercial dépend de l'offre ElevenLabs de ce compte (à vérifier avant une publication payante). Les voix premade sont des voix de bibliothèque ElevenLabs soumises aux conditions du service. Aucun échantillon extérieur n'est utilisé.
+- **Sous-titres** : chaque effet a un sous-titre vanilla (`subtitles.gscore.intro.sfx.<id>`, visible si les sous-titres du jeu sont activés) ; chaque voix a en plus sa boîte de sous-titre dans la cinématique (étiquette du personnage, texte de la réplique), qui suit la langue de la voix de VESTA.
+- **Minutage** : 18 s de chute (choc à 18,0 s), contre 10 s avant ; fondu au noir à 21,2 s, noir total à 22,7 s, deux bips à 24,0 s et 24,7 s, retour de la caméra à 25,3 s, puis réveil. Durée totale 28,3 s contre 19,8 s (+8,5 s).
+
+| Son | Début (s) | Durée (ms) | Moyenne / crête (dB) | Volume en jeu | Origine |
+|---|---|---|---|---|---|
+| `intro/sfx/klaxon.ogg` | 0,00 | 6000 | -17,2 / -2,1 | 0,38 | ElevenLabs sound effects |
+| `intro/sfx/hull_groan.ogg` | 1,00 | 3554 | -16,9 / -1,9 | 0,7 | ElevenLabs sound effects |
+| `intro/sfx/boom_a.ogg` | 3,10 | 2134 | -18,0 / -2,1 | 0,75 | ElevenLabs sound effects |
+| `intro/fr/bord_breach.ogg` (annonce de bord) | 4,95 | 4251 | -19,4 / -1,9 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/en/bord_breach.ogg` (ship announcer) | 4,95 | 3606 | -19,5 / -1,7 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/sfx/depressurize.ogg` | 5,00 | 3355 | -17,0 / -2,0 | 0,45 | ElevenLabs sound effects |
+| `intro/sfx/reentry.ogg` | 6,00 | 9804 | -16,5 / -2,1 | 0,5 | ElevenLabs sound effects |
+| `intro/sfx/boom_b.ogg` | 8,30 | 2383 | -19,5 / -0,5 | 0,75 | ElevenLabs sound effects |
+| `intro/sfx/squelch.ogg` | 9,20 | 972 | -27,6 / -1,6 | 0,7 | ElevenLabs sound effects |
+| `intro/fr/radio_pilot.ogg` (pilote (radio)) | 9,40 | 3305 | -21,2 / -3,4 | 1,0 | ElevenLabs, Adam (premade) |
+| `intro/en/radio_pilot.ogg` (pilot (radio)) | 9,40 | 2565 | -21,1 / -4,0 | 1,0 | ElevenLabs, Adam (premade) |
+| `intro/sfx/screams.ogg` | 12,90 | 2442 | -17,4 / -2,2 | 0,22 | ElevenLabs sound effects |
+| `intro/fr/radio_control.ogg` (contrôle (radio)) | 12,95 | 1768 | -25,4 / -3,9 | 1,0 | ElevenLabs, Daniel (premade) |
+| `intro/en/radio_control.ogg` (control (radio)) | 12,95 | 1895 | -23,5 / -6,0 | 1,0 | ElevenLabs, Daniel (premade) |
+| `intro/sfx/metal_tear.ogg` | 14,20 | 2822 | -16,3 / -1,0 | 0,6 | ElevenLabs sound effects |
+| `intro/fr/count_2.ogg` (annonce de bord) | 15,60 | 883 | -19,4 / -4,1 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/en/count_2.ogg` (ship announcer) | 15,60 | 859 | -19,3 / -4,1 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/fr/count_1.ogg` (annonce de bord) | 16,80 | 747 | -20,4 / -3,1 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/en/count_1.ogg` (ship announcer) | 16,80 | 750 | -19,4 / -2,0 | 1,0 | ElevenLabs, Alice (premade) |
+| `intro/sfx/radio_fade.ogg` | 19,40 | 2939 | -32,3 / -2,1 | 0,6 | ElevenLabs sound effects |
+| `intro/sfx/wake_beep.ogg` | 24,00 | 146 | -8,6 / -2,0 | 0,55 | ElevenLabs sound effects |
+| `intro/sfx/wake_beep.ogg` | 24,70 | 146 | -8,6 / -2,0 | 0,55 | ElevenLabs sound effects |
+
+Les extraits d'écoute (`extrait-fr.ogg`, `extrait-en.ogg`) durent environ 34 s et incluent `descent.ogg`, `impact.ogg` et les répliques de VESTA (alerte au début, réveil après les bips). Rien de tout cela n'a encore été écouté dans le jeu : seuls les durées, les niveaux et l'enchaînement mixé hors du jeu sont vérifiés.

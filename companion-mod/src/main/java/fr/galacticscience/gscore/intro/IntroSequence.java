@@ -43,7 +43,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class IntroSequence {
     private static final Logger LOGGER = LogUtils.getLogger();
-    /** The cinematic lasts under 20 s, plus up to 8 s waiting for the chunks: 50 s is a safe limit. */
+    /** The cinematic lasts about 28 s, plus up to 8 s waiting for the chunks: 50 s is a safe limit. */
     private static final int LIMIT_TICKS = 50 * 20;
 
     private static final String HELMET = "{\"id\":\"ad_astra:space_helmet\",\"count\":1}";
