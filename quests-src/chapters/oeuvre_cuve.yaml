@@ -1,0 +1,199 @@
+id: oeuvre_cuve
+group: oeuvres
+icon: gscore:glacial_vat
+order: 0
+title: {fr: "Grande œuvre 0 : La Cuve glacée", en: "Great work 0: The Glacial Vat"}
+subtitle: {fr: "Garder l'eau sur une planète qui la boit", en: "Keeping water on a planet that drinks it"}
+quests:
+  - id: annonce
+    dependencies: [naufrage:coeur]
+    title: {fr: "La Cuve glacée", en: "The Glacial Vat"}
+    subtitle: {fr: "Grande œuvre de l'ère 0", en: "Great work of era 0"}
+    icon: gscore:glacial_vat
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 2.&r"
+        - "L'eau versée sur Ysora s'évapore avant de toucher le sol. Une seule chose la retient : la &eglace de régolithe&r, tant qu'elle reste froide et fermée."
+        - ""
+        - "Le Cœur de Genèse ne se réveillera pas sans preuve que vous savez &econserver&r de l'eau. Je vous propose un ouvrage : &ehuit creusets givrés&r, rangés autour d'un &etonneau de pierre&r. Ce sera la &eCuve glacée&r."
+        - ""
+        - "&7C'est la première grande œuvre. Le Cœur la réclamera pour le palier Atmosphère.&r"
+      en:
+        - "&7VESTA log, day 2.&r"
+        - "Water poured on Ysora evaporates before it touches the ground. Only one thing holds it: &eregolith ice&r, as long as it stays cold and sealed."
+        - ""
+        - "The Genesis Core will not wake up without proof that you can &ekeep&r water. I suggest a build: &eeight frozen crucibles&r, set around a &estone barrel&r. This will be the &eGlacial Vat&r."
+        - ""
+        - "&7This is the first great work. The Core will ask for it for the Atmosphere stage.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 2}
+      - {credits: 1}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan de la Cuve", en: "The Vat's plan"}
+    subtitle: {fr: "Quatre étapes, aucune machine", en: "Four steps, no machine"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_cuve_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Huit &ecreusets de chêne&r. &e2.&r Soixante-quatre &eglaces de régolithe&r, au tamis. &e3.&r Huit &ecreusets givrés&r : un creuset entouré de huit glaces, à l'établi. &e4.&r Les huit autour d'un &etonneau de pierre&r."
+        - ""
+        - "&7Rien d'autre : l'ère 0 n'a ni machine ni courant. C'est une affaire de patience.&r"
+      en:
+        - {image: "gscore:textures/quests/oeuvre_cuve_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Eight &eoak crucibles&r. &e2.&r Sixty-four &eregolith ice&r, from the sieve. &e3.&r Eight &efrozen crucibles&r: one crucible ringed with eight ice, on the crafting table. &e4.&r All eight around a &estone barrel&r."
+        - ""
+        - "&7Nothing else: era 0 has no machine and no power. It is a matter of patience.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 2}
+
+  - id: creusets
+    dependencies: [plan]
+    title: {fr: "Huit creusets", en: "Eight crucibles"}
+    subtitle: {fr: "Du chêne et de la patience", en: "Oak and patience"}
+    icon: exdeorum:oak_crucible
+    description:
+      fr:
+        - "Un &ecreuset de chêne&r se fabrique avec 6 bûches de chêne et une dalle, comme celui de la glace. Il en faut &ehuit&r : environ 56 bûches."
+        - ""
+        - "&6Astuce&r : Ysora n'a presque pas d'arbres. Plantez des pousses (terre de compost au tamis) et poussez-les à la poudre d'os. Un petit bosquet suffit pour toute l'ère."
+      en:
+        - "A &eoak crucible&r takes 6 oak logs and a slab, like the one for ice. You need &eeight&r: about 56 logs."
+        - ""
+        - "&6Tip&r: Ysora has almost no trees. Plant saplings (compost soil from the sieve) and speed them up with bone meal. A small grove is enough for the whole era."
+    tasks:
+      - {type: "item", item: "exdeorum:oak_crucible", count: 8}
+    rewards:
+      - {credits: 1}
+      - {type: "item", item: "minecraft:bone_meal", count: 16}
+
+  - id: glace
+    dependencies: [plan]
+    title: {fr: "Soixante-quatre glaces", en: "Sixty-four ice"}
+    subtitle: {fr: "Le tamis, encore et encore", en: "The sieve, again and again"}
+    icon: gscore:regolith_ice
+    description:
+      fr:
+        - "La &eglace de régolithe&r tombe du tamis, une fois sur quatre environ. Soixante-quatre morceaux, c'est le travail d'une longue séance : lancez le tamis, rangez les prises, recommencez."
+        - ""
+        - "&6Astuce&r : la maille de silex donne un peu plus de glace que la ficelle. Gardez de quoi manger (spiruline) avant de commencer."
+      en:
+        - "&eRegolith ice&r falls from the sieve about one time in four. Sixty-four pieces is a long session: sift, store the catch, start again."
+        - ""
+        - "&6Tip&r: the flint mesh gives a little more ice than string. Keep some food (spirulina) at hand before starting."
+    tasks:
+      - {type: "item", item: "gscore:regolith_ice", count: 64}
+    rewards:
+      - {credits: 2}
+      - {type: "item", item: "gscore:nutrient_bar", count: 4}
+
+  - id: givre
+    dependencies: [creusets, glace]
+    title: {fr: "Huit creusets givrés", en: "Eight frozen crucibles"}
+    subtitle: {fr: "L'établi, huit fois", en: "The crafting table, eight times"}
+    icon: gscore:frozen_crucible
+    description:
+      fr:
+        - "À l'établi : un creuset au centre, &ehuit glaces de régolithe&r tout autour. Le résultat est un &ecreuset givré&r : le givre garde l'eau, le bois l'abrite."
+        - ""
+        - "Faites-le huit fois."
+      en:
+        - "At the crafting table: a crucible in the middle, &eeight regolith ice&r all around. The result is a &efrozen crucible&r: the frost holds the water, the wood shelters it."
+        - ""
+        - "Do it eight times."
+    tasks:
+      - {type: "item", item: "gscore:frozen_crucible", count: 8}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 3}
+
+  - id: tonneau
+    dependencies: [plan]
+    title: {fr: "Le tonneau de pierre", en: "The stone barrel"}
+    subtitle: {fr: "Le cœur de la Cuve", en: "The heart of the Vat"}
+    icon: exdeorum:stone_barrel
+    description:
+      fr:
+        - "Un &etonneau de pierre&r : 5 pierres et une dalle de pierre. La pierre ne laisse rien filtrer, ni chaleur ni eau. C'est lui qui reçoit le contenu des huit creusets givrés."
+      en:
+        - "A &estone barrel&r: 5 stone and a stone slab. Stone lets nothing through, neither heat nor water. It receives the content of the eight frozen crucibles."
+    tasks:
+      - {type: "item", item: "exdeorum:stone_barrel"}
+    rewards:
+      - {credits: 1}
+      - {type: "item", item: "minecraft:coal", count: 8}
+
+  - id: oeuvre
+    dependencies: [givre, tonneau]
+    title: {fr: "Assembler la Cuve", en: "Assemble the Vat"}
+    subtitle: {fr: "Huit creusets, un tonneau", en: "Eight crucibles, one barrel"}
+    icon: gscore:glacial_vat
+    description:
+      fr:
+        - "À l'établi, posez les huit &ecreusets givrés&r en anneau, le &etonneau de pierre&r au milieu."
+        - ""
+        - "&aVous tenez la Cuve glacée.&r Ne la posez pas : le &eCœur de Genèse&r la réclamera. Votre première eau stable sera aussi la première preuve que la planète peut changer."
+      en:
+        - "At the crafting table, set the eight &efrozen crucibles&r in a ring, the &estone barrel&r in the middle."
+        - ""
+        - "&aYou hold the Glacial Vat.&r Do not place it: the &eGenesis Core&r will ask for it. Your first stable water is also the first proof that the planet can change."
+    tasks:
+      - {type: "item", item: "gscore:glacial_vat"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere0}
+      - {credits: 5}
+      - {type: "item", item: "gscore:survival_ration", count: 6}
+      - {type: xp_levels, amount: 5}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir la Cuve au Cœur", en: "Offer the Vat to the Core"}
+    subtitle: {fr: "Palier 1 : Atmosphère", en: "Stage 1: Atmosphere"}
+    icon: gscore:genesis_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "La Cuve glacée est l'un des ingrédients du palier Atmosphère. Déposez-la dans le &eCœur de Genèse&r avec le reste de ses exigences (voir le chapitre Atmosphère)."
+        - ""
+        - "&7Cette quête se termine quand le palier 1 est atteint.&r"
+      en:
+        - "The Glacial Vat is one of the ingredients of the Atmosphere stage. Put it in the &eGenesis Core&r with the rest of its requirements (see the Atmosphere chapter)."
+        - ""
+        - "&7This quest completes when stage 1 is reached.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:genesis/stage_1"}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : l'eau", en: "VESTA log: the water"}
+    subtitle: {fr: "Un souvenir de la Méridienne", en: "A memory from the Meridian"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 0.&r"
+        - "J'ai compté onze rivières sur la carte de bord. J'en ai cherché les lits : ils sont secs et lisses, comme polis par un geste."
+        - ""
+        - "Vous tenez de l'eau dans un creuset givré. C'est peu. C'est la première goutte que je vois rester depuis le Naufrage."
+      en:
+        - "&7VESTA log, archive 0.&r"
+        - "I counted eleven rivers on the ship's chart. I looked for their beds: they are dry and smooth, as if polished by a gesture."
+        - ""
+        - "You hold water in a frozen crucible. It is little. It is the first drop I have seen stay since the Wreck."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 3}

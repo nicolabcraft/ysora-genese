@@ -57,6 +57,10 @@ def tex(spec: str) -> Image.Image:
     if spec not in _TEX:
         ns, _, path = spec.partition(":")
         name = f"assets/{ns}/textures/{path}.png"
+        local = ROOT / "pack" / "overrides" / "kubejs" / name       # objets du pack (gscore:) : textures du depot
+        if local.is_file():
+            _TEX[spec] = Image.open(local).convert("RGBA")
+            return _TEX[spec]
         for z in jars():
             if name in z.namelist():
                 im = Image.open(io.BytesIO(z.read(name))).convert("RGBA")
@@ -340,7 +344,147 @@ def evaporation(lang):
     c.save("evaporation")
 
 
-IMAGES = [parcours, minerai_x2, minerai_meka, gaz, uranium, fission, evaporation]
+# ---------------------------------------------------------------- grandes oeuvres (une image par oeuvre, voir quests-src)
+# Chaque schema : des matieres (colonne de gauche) -> un segment fabrique en serie (milieu) -> l'oeuvre (droite), avec les
+# autres ingredients de l'oeuvre sous elle. Un noeud : (texture ou None, (fr, en), quantite[, couleur si pas de texture]).
+STEEL, WOOD, STONE, MAG = (170, 176, 190), (205, 170, 110), (150, 150, 160), (255, 200, 90)
+OEUVRES = {
+    "cuve": dict(
+        title=("La Cuve glacée", "The Glacial Vat"),
+        inputs=[("gscore:item/regolith_ice", ("Glace de régolithe", "Regolith ice"), "x64"),
+                (None, ("Creuset de chêne", "Oak crucible"), "x8", WOOD)],
+        machine=("établi", "crafting table"),
+        mid=("gscore:item/frozen_crucible", ("Creuset givré", "Frozen crucible"), "x8"),
+        extras=[(None, ("Tonneau de pierre", "Stone barrel"), "x1", STONE)],
+        final=("gscore:item/glacial_vat", ("La Cuve glacée", "The Glacial Vat"), ""),
+        final_machine=("établi", "crafting table")),
+    "moulin": dict(
+        title=("Le Moulin de l'atmosphère", "The Atmosphere Mill"),
+        inputs=[(None, ("Palier de moulin", "Windmill bearing"), "x12", STEEL),
+                (None, ("Voile blanche", "White sail"), "x24", (235, 235, 235)),
+                ("create:item/brass_sheet", ("Plaque de laiton", "Brass sheet"), "x24")],
+        machine=("assemblage Create", "Create assembly"),
+        mid=("gscore:item/wind_rotor", ("Rotor éolien", "Wind rotor"), "x12"),
+        extras=[(None, ("Carter de laiton", "Brass gearbox"), "x12", MAG), (None, ("Carter d'andésite", "Andesite casing"), "x12", STONE)],
+        final=("gscore:item/atmosphere_mill", ("Le Moulin", "The Mill"), ""),
+        final_machine=("6 x 6 assembleurs mécaniques", "6 x 6 mechanical crafters")),
+    "mine": dict(
+        title=("La grande mine d'ysorite", "The Great Ysorite Mine"),
+        inputs=[(None, ("Lingot d'acier", "Steel ingot"), "x24", STEEL),
+                (None, ("Poudre de nickel", "Nickel dust"), "x12", (190, 200, 150)),
+                (None, ("Poudre de coke", "Coke dust"), "x12", (90, 90, 100))],
+        machine=("four à arc", "arc furnace"),
+        mid=("gscore:item/ysorite_ingot", ("Lingot d'ysorite", "Ysorite ingot"), "x12"),
+        extras=[("gscore:item/valve_circuit", ("Circuit à lampes", "Valve circuit"), "x2"),
+                ("immersiveengineering:block/metal_decoration/heavy_engineering", ("Ingénierie lourde", "Heavy engineering"), ("pompes, blocs", "pumps, blocks"))],
+        final=("gscore:item/ysorite_drillhead", ("La grande mine", "The Great Mine"), ""),
+        final_machine=("établi d'ingénieur", "engineer's workbench")),
+    "arche": dict(
+        title=("L'Arche verte", "The Green Ark"),
+        inputs=[(None, ("Pylône de terraformation", "Terraforming pylon"), "x8", MAG),
+                ("naturesaura:item/infused_iron", ("Fer infusé + feuille d'or", "Infused iron + gold leaf"), "x16 + x16"),
+                ("ars_nouveau:item/source_gem", ("Gemme de source", "Source gem"), "x16"),
+                (None, ("Pot de culture en terre cuite", "Terracotta botany pot"), "x16", (200, 120, 90))],
+        machine=("appareil d'enchantement", "enchanting apparatus"),
+        mid=("gscore:item/aura_keystone", ("Clé de voûte d'aura", "Aura keystone"), "x8"),
+        extras=[("gscore:item/biosphere_seed", ("Graine de biosphère", "Biosphere seed"), "x1")],
+        final=("gscore:item/green_ark", ("L'Arche verte", "The Green Ark"), ""),
+        final_machine=("appareil d'enchantement", "enchanting apparatus")),
+    "centrale": dict(
+        title=("La centrale de la Magnétosphère", "The Magnetosphere Plant"),
+        inputs=[("gscore:item/magnetic_coil", ("Bobine magnétique", "Magnetic coil"), "x4"),
+                ("mekanism:item/dust_diamond", ("Diamant (infusion)", "Diamond (infusion)"), "x160")],
+        machine=("infuseur métallurgique", "metallurgic infuser"),
+        mid=("gscore:item/field_stabilizer", ("Stabilisateur de champ", "Field stabilizer"), "x4"),
+        extras=[(None, ("Assemblage de combustible", "Fuel assembly"), "x1", (170, 220, 120)),
+                ("mekanismgenerators:item/turbine_blade", ("Rotor de turbine", "Turbine rotor"), "x1")],
+        final=("gscore:item/magnetosphere_plant", ("La centrale", "The Plant"), ""),
+        final_machine=("orbe d'énergie, 20 M FE", "energizing orb, 20 M FE")),
+    "archive": dict(
+        title=("L'archive ouverte", "The Open Archive"),
+        inputs=[("gscore:item/decoded_fragment", ("Fragment décodé", "Decoded fragment"), "x4"),
+                ("ae2:item/printed_logic_processor", ("Processeur logique imprimé", "Printed logic processor"), "x4"),
+                ("ae2:item/printed_silicon", ("Silicium imprimé", "Printed silicon"), "x4")],
+        machine=("inscripteur AE2", "AE2 inscriber"),
+        mid=("gscore:item/archive_plate", ("Plaque d'archive", "Archive plate"), "x4"),
+        extras=[(None, ("Ordinateur avancé", "Advanced computer"), "x2", MAG),
+                ("advancedperipherals:block/peripheral_casing", ("Boîtier de périph.", "Peripheral casing"), "x2"),
+                ("advanced_ae:item/quantum_alloy", ("Alliage quantique", "Quantum alloy"), "x1")],
+        final=("gscore:item/open_archive", ("L'archive ouverte", "The Open Archive"), ""),
+        final_machine=("établi", "crafting table")),
+    "reacteur": dict(
+        title=("Le Réacteur-Cœur", "The Heart Reactor"),
+        inputs=[("draconicevolution:block/reactor/reactor_core", ("Noyau de réacteur", "Reactor core"), "x1"),
+                ("gscore:item/synthesis_core", ("Noyau de Synthèse", "Synthesis core"), "x2"),
+                ("gscore:item/resonance_alloy", ("Alliage de Résonance", "Resonance alloy"), "x1")],
+        machine=("fusion draconique", "draconic fusion"),
+        mid=(None, ("Cœur éveillé", "Awakened core"), ("catalyseur", "catalyst"), (255, 140, 90)),
+        extras=[(None, ("Cellule ultime", "Ultimate cell"), "x2", (150, 120, 230)),
+                (None, ("Fournisseur ultime", "Ultimate provider"), "x1", (150, 120, 230)),
+                ("alchemistry:block/fusion_chamber_controller_off", ("Chambre de fusion", "Fusion chamber"), "x1")],
+        final=("gscore:item/heart_reactor", ("Le Réacteur-Cœur", "The Heart Reactor"), "")),
+}
+
+
+def _wrap(label: str, limit: int) -> list[str]:
+    words, lines, cur = label.split(), [], ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > limit:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    return lines + [cur]
+
+
+def _node(c, cx, cy, n, w=160, h=104):
+    spec, (fr, en), qty = n[0], n[1], n[2]
+    top = cy - h / 2
+    c.panel((cx - w / 2, top, cx + w / 2, cy + h / 2), fill=PANEL)
+    ix = cx - 22 if qty else cx
+    if spec:
+        c.icon(spec, ix, top + 30, 40)
+    else:
+        c.d.rounded_rectangle((ix - 18, top + 12, ix + 18, top + 48), 7, fill=n[3] if len(n) > 3 else DIM)
+    if qty:
+        q = c.t(*qty) if isinstance(qty, tuple) else qty
+        c.text((ix + 28, top + 30), q, 17 if len(q) < 9 else 13, WARN, "lm")
+    for i, line in enumerate(_wrap(c.t(fr, en), max(8, int(w / 8.4)))[:2]):
+        c.text((cx, top + 56 + i * 16), line, 14, INK, "ma")
+
+
+def _oeuvre(key):
+    def draw(lang):
+        o = OEUVRES[key]
+        c = Canvas(1000, 480, lang)
+        c.text((500, 12), c.t(*o["title"]), 30, INK, "ma")
+        ys = {1: [215], 2: [155, 290], 3: [105, 215, 325], 4: [85, 180, 275, 370]}[len(o["inputs"])]
+        for n, y in zip(o["inputs"], ys):
+            _node(c, 110, y, n, w=180, h=90)
+            c.d.line([(200, y), (270, y), (270, 215)], fill=DIM, width=3)
+        c.arrow(270, 215, 435, "", ACCENT)
+        for i, line in enumerate(_wrap(c.t(*o["machine"]), 16)):
+            c.text((352, 232 + i * 17), line, 14, ACCENT, "ma")
+        _node(c, 520, 215, o["mid"], w=170, h=124)
+        c.arrow(605, 215, 755, "", ACCENT)
+        _node(c, 840, 215, o["final"], w=170, h=124)
+        c.d.rounded_rectangle((753, 150, 927, 280), 14, outline=WARN, width=3)
+        if o.get("final_machine"):
+            for i, line in enumerate(_wrap(c.t(*o["final_machine"]), 24)):
+                c.text((840, 288 + i * 16), line, 14, WARN, "ma")
+        ex = o["extras"]
+        xs = [840] if len(ex) == 1 else [840 + (i - (len(ex) - 1) / 2) * (120 if len(ex) == 2 else 106) for i in range(len(ex))]
+        ew = 160 if len(ex) == 1 else (116 if len(ex) == 2 else 100)
+        for n, x in zip(ex, xs):
+            _node(c, x, 410, n, w=ew, h=100)
+            c.d.line([(x, 360), (x, 330)], fill=WARN, width=3)
+            c.d.polygon([(x, 322), (x - 7, 336), (x + 7, 336)], fill=WARN)
+        c.save(f"oeuvre_{key}")
+    draw.__name__ = f"oeuvre_{key}"
+    return draw
+
+
+IMAGES = [parcours, minerai_x2, minerai_meka, gaz, uranium, fission, evaporation] + [_oeuvre(k) for k in OEUVRES]
 
 
 def main(argv=None) -> int:

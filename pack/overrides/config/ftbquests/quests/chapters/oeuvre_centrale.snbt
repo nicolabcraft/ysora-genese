@@ -1,0 +1,363 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "oeuvre_centrale"
+	group: "70770711C8921F65"
+	icon: {
+		id: "gscore:magnetosphere_plant"
+	}
+	id: "3E56B2B3DF3960F7"
+	images: [{
+		height: 18.5d
+		id: "7363DF4D0E7B3543"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 33.0d
+		x: 8.75d
+		y: 0.0d
+	}]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["06393E72BB7FFDB3"]
+			icon: {
+				id: "gscore:magnetosphere_plant"
+			}
+			id: "521C24A23DFF9227"
+			rewards: [
+				{
+					id: "7FC5FD79412423E7"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "3FCA82D523222CF6"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "2A8472F71918CAF3"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["521C24A23DFF9227"]
+			icon: {
+				id: "minecraft:map"
+			}
+			id: "5823EADDA803B9C2"
+			rewards: [{
+				id: "70F5145F74C68F19"
+				type: "xp_levels"
+				xp_levels: 4
+			}]
+			tasks: [{
+				id: "2CDC48DB4D3F6FBB"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5823EADDA803B9C2"]
+			icon: {
+				id: "gscore:magnetic_coil"
+			}
+			id: "736B9A654034D4A2"
+			rewards: [
+				{
+					count: 4
+					id: "2FE861BED508B937"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "253EAEB8FC1CC26D"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				count: 4L
+				id: "2BBE5B622B5BF8E5"
+				item: { count: 1, id: "gscore:magnetic_coil" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["5823EADDA803B9C2"]
+			icon: {
+				id: "mekanism:metallurgic_infuser"
+			}
+			id: "37397E68859C1127"
+			rewards: [
+				{
+					count: 3
+					id: "5E5E1A6C5DA0C320"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "3C23C59CBA9F7259"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [
+				{
+					advancement: "mekanism:metallurgic_infuser"
+					criterion: ""
+					id: "35A0E02224585BA7"
+					type: "advancement"
+				}
+				{
+					count: 4L
+					id: "566623D62B2E6E32"
+					item: { count: 1, id: "mekanism:enriched_diamond" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.25d
+		}
+		{
+			dependencies: [
+				"736B9A654034D4A2"
+				"37397E68859C1127"
+			]
+			icon: {
+				id: "gscore:field_stabilizer"
+			}
+			id: "2779BEA34F91AAA5"
+			rewards: [
+				{
+					count: 4
+					id: "51833CA2B1471453"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "231988A193CE43B9"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				count: 4L
+				id: "447F7D553E7654EB"
+				item: { count: 1, id: "gscore:field_stabilizer" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["5823EADDA803B9C2"]
+			icon: {
+				id: "mekanismgenerators:fission_fuel_assembly"
+			}
+			id: "109134E749C8F9AA"
+			rewards: [
+				{
+					count: 4
+					id: "0A986687A65D6371"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "3A9C8C929FF1A535"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "5EE65D6017D91465"
+					item: { count: 1, id: "mekanismgenerators:fission_reactor_port" }
+					type: "item"
+				}
+				{
+					id: "5D55223A29E0040F"
+					item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["109134E749C8F9AA"]
+			icon: {
+				id: "mekanismgenerators:turbine_rotor"
+			}
+			id: "066081B5EE467E7A"
+			rewards: [
+				{
+					count: 4
+					id: "2D53854038BECFB1"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "112AE57033A41A34"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "60254CA797D05E03"
+					item: { count: 1, id: "mekanismgenerators:turbine_rotor" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "65E6FE3255025B43"
+					item: { count: 1, id: "mekanismgenerators:turbine_vent" }
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["5823EADDA803B9C2"]
+			icon: {
+				id: "powah:energizing_orb"
+			}
+			id: "08722CCA1E8BEF52"
+			rewards: [
+				{
+					count: 3
+					id: "00D61A25F828EEA0"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "365B7209A6DDE7FD"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				id: "32B8429272843B2D"
+				item: { count: 1, id: "powah:energizing_orb" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.75d
+		}
+		{
+			dep_line_visibility: {
+				08722CCA1E8BEF52: false
+			}
+			dependencies: [
+				"2779BEA34F91AAA5"
+				"066081B5EE467E7A"
+				"08722CCA1E8BEF52"
+			]
+			icon: {
+				id: "gscore:magnetosphere_plant"
+			}
+			id: "5FCF9B77CA4C2A35"
+			rewards: [
+				{
+					exclude_from_claim_all: true
+					id: "5525E6FA34742D49"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+				{
+					count: 12
+					id: "6F323F198CEE6E66"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6F09568585CBBF31"
+					item: { count: 1, id: "gscore:ionic_processor" }
+					type: "item"
+				}
+				{
+					id: "5A18472814041B59"
+					item: { count: 1, id: "gscore:magnetic_coil" }
+					type: "item"
+				}
+				{
+					id: "58159A72CB94E1C8"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			tasks: [{
+				id: "7614D94A4C87C772"
+				item: { count: 1, id: "gscore:magnetosphere_plant" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["5FCF9B77CA4C2A35"]
+			icon: {
+				id: "gscore:genesis_core"
+			}
+			id: "5CC3D243EFAE417F"
+			rewards: [
+				{
+					count: 8
+					id: "55D4E48E0714825C"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "3D88DB8F805B2B73"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "ysora_console_hex"
+			tasks: [{
+				advancement: "gscore:genesis/stage_5"
+				criterion: ""
+				id: "32E140A7A7B7CF75"
+				type: "advancement"
+			}]
+			x: 15.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["5CC3D243EFAE417F"]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "638E497CA851E15E"
+			optional: true
+			rewards: [{
+				id: "4633C05A4F9C2F6A"
+				type: "xp_levels"
+				xp_levels: 8
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "779E6AFA0B2AB652"
+				type: "checkmark"
+			}]
+			x: 18.0d
+			y: -3.75d
+		}
+	]
+}

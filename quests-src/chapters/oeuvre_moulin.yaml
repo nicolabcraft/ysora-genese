@@ -1,0 +1,252 @@
+id: oeuvre_moulin
+group: oeuvres
+icon: gscore:atmosphere_mill
+order: 1
+title: {fr: "Grande œuvre 1 : Le Moulin de l'atmosphère", en: "Great work 1: The Atmosphere Mill"}
+subtitle: {fr: "Douze rotors pour brasser le ciel", en: "Twelve rotors to stir the sky"}
+quests:
+  - id: annonce
+    dependencies: [atmosphere:mecanisme]
+    title: {fr: "Le Moulin de l'atmosphère", en: "The Atmosphere Mill"}
+    subtitle: {fr: "Grande œuvre de l'ère 1", en: "Great work of era 1"}
+    icon: gscore:atmosphere_mill
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 9.&r"
+        - "Le vent d'Ysora ne s'arrête jamais. Il emporte la poussière, mais il pourrait aussi la &ebrasser&r : un grand moulin, assez de pales, et l'air du plateau se mélange. Le ciel s'éclaircirait."
+        - ""
+        - "Je vous propose &edouze rotors éoliens&r et &evingt-quatre carters&r de &eCreate&r et de &eCreate Encased&r, assemblés dans un réseau de &e6 x 6 assembleurs mécaniques&r. C'est le &eMoulin de l'atmosphère&r."
+        - ""
+        - "&7Le Cœur de Genèse le réclamera pour le palier Hydrosphère.&r"
+      en:
+        - "&7VESTA log, day 9.&r"
+        - "Ysora's wind never stops. It carries the dust away, but it could also &estir&r it: one great mill, enough blades, and the plateau's air mixes. The sky would clear."
+        - ""
+        - "I suggest &etwelve wind rotors&r and &etwenty-four casings&r from &eCreate&r and &eCreate Encased&r, assembled in a grid of &e6 x 6 mechanical crafters&r. This is the &eAtmosphere Mill&r."
+        - ""
+        - "&7The Genesis Core will ask for it for the Hydrosphere stage.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 3}
+      - {credits: 1}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan du Moulin", en: "The Mill's plan"}
+    subtitle: {fr: "Rotors, carters, réseau", en: "Rotors, casings, grid"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_moulin_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Douze &epaliers de moulin&r, vingt-quatre &evoiles&r, vingt-quatre &eplaques de laiton&r. &e2.&r Un &edéployeur&r et une &epresse&r : douze &erotors éoliens&r en assemblage séquencé. &e3.&r Douze &ecarters de laiton&r et douze &ecarters d'andésite&r. &e4.&r Trente-six &eassembleurs mécaniques&r en carré de 6, reliés à une rotation. &e5.&r Un clic, et le Moulin sort."
+      en:
+        - {image: "gscore:textures/quests/oeuvre_moulin_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Twelve &ewindmill bearings&r, twenty-four &esails&r, twenty-four &ebrass sheets&r. &e2.&r A &edeployer&r and a &epress&r: twelve &ewind rotors&r by sequenced assembly. &e3.&r Twelve &ebrass gearboxes&r and twelve &eandesite casings&r. &e4.&r Thirty-six &emechanical crafters&r in a 6-wide square, linked to one rotation. &e5.&r One click, and the Mill comes out."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 2}
+
+  - id: roulements
+    dependencies: [plan]
+    title: {fr: "Douze paliers de moulin", en: "Twelve windmill bearings"}
+    subtitle: {fr: "Une dalle, une pierre, un arbre", en: "A slab, a stone, a shaft"}
+    icon: create:windmill_bearing
+    description:
+      fr:
+        - "Un &epalier de moulin&r : une dalle de bois, une pierre, un arbre mécanique. Douze exemplaires. Vous connaissez déjà le premier, celui de votre moulin d'essai."
+      en:
+        - "A &ewindmill bearing&r: a wooden slab, a stone, a shaft. Twelve of them. You already know the first, the one on your test mill."
+    tasks:
+      - {type: "item", item: "create:windmill_bearing", count: 12}
+    rewards:
+      - {credits: 1}
+      - {type: "item", item: "create:shaft", count: 16}
+
+  - id: voiles
+    dependencies: [plan]
+    title: {fr: "Vingt-quatre voiles", en: "Twenty-four sails"}
+    subtitle: {fr: "Des cadres, pas de laine", en: "Frames, no wool"}
+    icon: create:white_sail
+    description:
+      fr:
+        - "Il n'y a pas de moutons sur Ysora : fabriquez des &ecadres de voile&r et convertissez-les en &evoiles blanches&r (une recette sans forme, un cadre contre une voile)."
+      en:
+        - "There are no sheep on Ysora: make &esail frames&r and convert them to &ewhite sails&r (a shapeless recipe, one frame for one sail)."
+    tasks:
+      - {type: "item", item: "create:white_sail", count: 24}
+    rewards:
+      - {credits: 1}
+      - {type: "item", item: "create:andesite_alloy", count: 16}
+
+  - id: laiton
+    dependencies: [plan]
+    title: {fr: "Vingt-quatre plaques de laiton", en: "Twenty-four brass sheets"}
+    subtitle: {fr: "Le laiton de l'ère 1", en: "Era 1 brass"}
+    icon: create:brass_sheet
+    description:
+      fr:
+        - "Des lingots de laiton passés à la &epresse mécanique&r. Le laiton vient du cuivre et du zinc (mélangeur, ou le mélange non chauffé). Il vous en faut aussi pour les carters."
+      en:
+        - "Brass ingots run through the &emechanical press&r. Brass comes from copper and zinc (mixer, or the unheated mix). You also need some for the casings."
+    tasks:
+      - {type: "item", item: "create:brass_sheet", count: 24}
+    rewards:
+      - {credits: 2}
+      - {type: "item", item: "create:zinc_ingot", count: 6}
+
+  - id: machines
+    dependencies: [plan]
+    title: {fr: "Le déployeur et la presse", en: "The deployer and the press"}
+    subtitle: {fr: "Deux machines pour l'assemblage", en: "Two machines for the assembly"}
+    icon: create:deployer
+    description:
+      fr:
+        - "Le rotor se fabrique en &eassemblage séquencé&r : un palier, une voile au déployeur, une plaque de laiton au déployeur, un coup de presse. Deux tours par rotor."
+        - ""
+        - "Placez un &edéployeur&r et une &epresse mécanique&r le long d'un tapis, comme pour le mécanisme atmosphérique."
+      en:
+        - "The rotor is made by &esequenced assembly&r: a bearing, a sail by deployer, a brass sheet by deployer, a stroke of the press. Two loops per rotor."
+        - ""
+        - "Place a &edeployer&r and a &emechanical press&r along a belt, as for the atmospheric mechanism."
+    tasks:
+      - {type: "item", item: "create:deployer"}
+      - {type: "item", item: "create:mechanical_press"}
+    rewards:
+      - {credits: 2}
+      - {type: "item", item: "create:belt_connector", count: 8}
+
+  - id: rotors
+    dependencies: [roulements, voiles, laiton, machines]
+    title: {fr: "Douze rotors éoliens", en: "Twelve wind rotors"}
+    subtitle: {fr: "La chaîne tourne", en: "The line is running"}
+    icon: gscore:wind_rotor
+    description:
+      fr:
+        - "Lancez douze fois la séquence. Les rotors sortent du tapis un à un ; gardez-les dans un coffre."
+        - ""
+        - "&6Astuce&r : mettez plusieurs paliers sur le tapis en même temps, la séquence les traite à la suite."
+      en:
+        - "Run the sequence twelve times. The rotors come off the belt one by one; keep them in a chest."
+        - ""
+        - "&6Tip&r: put several bearings on the belt at once, the sequence handles them one after the other."
+    tasks:
+      - {type: "item", item: "gscore:wind_rotor", count: 12}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: carters
+    dependencies: [plan]
+    title: {fr: "Vingt-quatre carters", en: "Twenty-four casings"}
+    subtitle: {fr: "Laiton et andésite", en: "Brass and andesite"}
+    icon: createcasing:brass_gearbox
+    description:
+      fr:
+        - "&eDouze carters de laiton&r (&eCreate Encased&r) : une boîte de vitesses de Create et une plaque de laiton, sans forme. &eDouze carters d'andésite&r : une bûche écorcée et un alliage d'andésite, appliqués à la main."
+        - ""
+        - "Ce sont les parois du Moulin."
+      en:
+        - "&eTwelve brass gearboxes&r (&eCreate Encased&r): a Create gearbox and a brass sheet, shapeless. &eTwelve andesite casings&r: a stripped log and an andesite alloy, applied by hand."
+        - ""
+        - "These are the Mill's walls."
+    tasks:
+      - {type: "item", item: "createcasing:brass_gearbox", count: 12}
+      - {type: "item", item: "create:andesite_casing", count: 12}
+    rewards:
+      - {credits: 3}
+      - {type: "item", item: "create:cogwheel", count: 8}
+
+  - id: assembleurs
+    dependencies: [carters]
+    title: {fr: "Le réseau de 6 x 6", en: "The 6 x 6 grid"}
+    subtitle: {fr: "Trente-six assembleurs mécaniques", en: "Thirty-six mechanical crafters"}
+    icon: create:mechanical_crafter
+    description:
+      fr:
+        - "Un &eassembleur mécanique&r : un tube électronique, un carter de laiton et un établi. Chaque recette en donne &etrois&r : faites-en douze fois, pour trente-six."
+        - ""
+        - "Posez-les en un carré de 6 sur 6, tous tournés du même côté, des flèches dans le même sens, puis reliez-les à une rotation avec des arbres et des engrenages. Le Moulin se fera sous vos yeux."
+      en:
+        - "A &emechanical crafter&r: an electron tube, a brass casing and a crafting table. Each recipe makes &ethree&r: craft it twelve times for thirty-six."
+        - ""
+        - "Place them in a 6 by 6 square, all facing the same way, arrows pointing the same direction, then link them to a rotation with shafts and cogwheels. The Mill will build itself before your eyes."
+    tasks:
+      - {type: "item", item: "create:mechanical_crafter", count: 36}
+    rewards:
+      - {credits: 4}
+      - {type: "item", item: "create:shaft", count: 16}
+      - {type: "item", item: "create:large_cogwheel", count: 4}
+
+  - id: oeuvre
+    dependencies: [rotors, assembleurs]
+    title: {fr: "Assembler le Moulin", en: "Assemble the Mill"}
+    subtitle: {fr: "Un clic sur le réseau", en: "One click on the grid"}
+    icon: gscore:atmosphere_mill
+    description:
+      fr:
+        - "Chargez les trente-six assembleurs : rotors (R), carters de laiton (B) et carters d'andésite (A), en suivant la grille :"
+        - "&eRBARBA / BARBAR / RBARBA / BARBAR / RBARBA / BARBAR&r"
+        - ""
+        - "Faites tourner le réseau. Le &eMoulin de l'atmosphère&r sort par la dernière case. &aVotre ciel s'éclaircit déjà.&r"
+      en:
+        - "Load the thirty-six crafters: rotors (R), brass gearboxes (B) and andesite casings (A), following the grid:"
+        - "&eRBARBA / BARBAR / RBARBA / BARBAR / RBARBA / BARBAR&r"
+        - ""
+        - "Run the grid. The &eAtmosphere Mill&r comes out of the last cell. &aYour sky is already clearing.&r"
+    tasks:
+      - {type: "item", item: "gscore:atmosphere_mill"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere1}
+      - {credits: 6}
+      - {type: "item", item: "gscore:atmospheric_mechanism", count: 2}
+      - {type: xp_levels, amount: 6}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir le Moulin au Cœur", en: "Offer the Mill to the Core"}
+    subtitle: {fr: "Palier 2 : Hydrosphère", en: "Stage 2: Hydrosphere"}
+    icon: gscore:genesis_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "Le Moulin de l'atmosphère est l'un des ingrédients du palier Hydrosphère. Déposez-le dans le &eCœur de Genèse&r avec le reste (chapitre Hydrosphère)."
+        - ""
+        - "&7Cette quête se termine quand le palier 2 est atteint.&r"
+      en:
+        - "The Atmosphere Mill is one of the ingredients of the Hydrosphere stage. Put it in the &eGenesis Core&r with the rest (Hydrosphere chapter)."
+        - ""
+        - "&7This quest completes when stage 2 is reached.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:genesis/stage_2"}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : le vent", en: "VESTA log: the wind"}
+    subtitle: {fr: "Ce que le ciel a répondu", en: "What the sky answered"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 1.&r"
+        - "Le ciel a changé de couleur à la troisième heure. Pas de nuages, pas encore. Mais le brun s'est creusé d'un bleu, très pâle, très loin."
+        - ""
+        - "Je n'ai pas de mot pour cela dans mes bases. J'ai écrit : &eespoir&r, avec un point d'interrogation."
+      en:
+        - "&7VESTA log, archive 1.&r"
+        - "The sky changed colour at the third hour. No clouds, not yet. But the brown opened onto a blue, very pale, very far."
+        - ""
+        - "I have no word for this in my databases. I wrote: &ehope&r, with a question mark."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 4}

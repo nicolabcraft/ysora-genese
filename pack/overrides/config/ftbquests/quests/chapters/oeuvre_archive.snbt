@@ -1,0 +1,381 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "oeuvre_archive"
+	group: "70770711C8921F65"
+	icon: {
+		id: "gscore:open_archive"
+	}
+	id: "5A0317C47E3201E1"
+	images: [
+		{
+			height: 10.75d
+			id: "38EB8803B98E1298"
+			image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+			order: -100
+			rotation: 0.0d
+			width: 19.0625d
+			x: -0.71875d
+			y: -5.3125d
+		}
+		{
+			height: 10.75d
+			id: "5F3A90B6ECEB6932"
+			image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+			order: -100
+			rotation: 0.0d
+			width: 19.0d
+			x: 18.25d
+			y: -5.3125d
+		}
+		{
+			height: 10.6875d
+			id: "18694B5571296333"
+			image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+			order: -100
+			rotation: 0.0d
+			width: 19.0625d
+			x: -0.71875d
+			y: 5.34375d
+		}
+		{
+			height: 10.6875d
+			id: "416F6C8878205ECF"
+			image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+			order: -100
+			rotation: 0.0d
+			width: 19.0d
+			x: 18.25d
+			y: 5.34375d
+		}
+	]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["298A70962B02986D"]
+			icon: {
+				id: "gscore:open_archive"
+			}
+			id: "4DA8A7825AD46ACC"
+			rewards: [
+				{
+					id: "092F65006CD3874D"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "38511136961A990C"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "7C82E258595CC481"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4DA8A7825AD46ACC"]
+			icon: {
+				id: "minecraft:map"
+			}
+			id: "53CD8D4A0E4D3A16"
+			rewards: [{
+				id: "3BD04B847EB7AD4F"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "11F6B5495AF9A548"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["53CD8D4A0E4D3A16"]
+			icon: {
+				id: "gscore:decoded_fragment"
+			}
+			id: "1400D641F51A1C99"
+			rewards: [
+				{
+					count: 6
+					id: "46FCD545DCEBDFA2"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "3AB4941A189BB125"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [{
+				count: 4L
+				id: "12F4E5386362ACED"
+				item: { count: 1, id: "gscore:decoded_fragment" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["53CD8D4A0E4D3A16"]
+			icon: {
+				id: "ae2:printed_logic_processor"
+			}
+			id: "0AE2509327A2963D"
+			rewards: [
+				{
+					count: 4
+					id: "5F1F5B87450A13DC"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "06F4BFB2F22D7596"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "0212052FE5CA5D18"
+					item: { count: 1, id: "ae2:printed_logic_processor" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3939A5587F195C05"
+					item: { count: 1, id: "ae2:printed_silicon" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["53CD8D4A0E4D3A16"]
+			icon: {
+				id: "ae2:inscriber"
+			}
+			id: "1AAF21C9D27A8BE2"
+			rewards: [
+				{
+					count: 3
+					id: "1A37268B45DAEB6A"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "24BBF7B8FC7CB45A"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			tasks: [{
+				id: "19D7812DBDD5477B"
+				item: { count: 1, id: "ae2:inscriber" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1400D641F51A1C99"
+				"0AE2509327A2963D"
+				"1AAF21C9D27A8BE2"
+			]
+			icon: {
+				id: "gscore:archive_plate"
+			}
+			id: "5A9CCC368813F0A7"
+			rewards: [
+				{
+					count: 6
+					id: "00C751A1AF9364F5"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "01F2285F61B7231F"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [{
+				count: 4L
+				id: "46D01C704BBAC4E8"
+				item: { count: 1, id: "gscore:archive_plate" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["53CD8D4A0E4D3A16"]
+			icon: {
+				id: "computercraft:computer_advanced"
+			}
+			id: "5C27E01D170C7618"
+			rewards: [
+				{
+					count: 4
+					id: "2CC41203B4F6D9B2"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "6A747B4D4E4E9A6A"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				count: 2L
+				id: "25A1C115F5493E4D"
+				item: { count: 1, id: "computercraft:computer_advanced" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["53CD8D4A0E4D3A16"]
+			icon: {
+				id: "advancedperipherals:peripheral_casing"
+			}
+			id: "50E12D54D3879ED3"
+			rewards: [
+				{
+					count: 5
+					id: "0F48890C13BEB8DF"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "51A9E48A5413D82C"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "400D00961B95DE39"
+					item: { count: 1, id: "advancedperipherals:peripheral_casing" }
+					type: "item"
+				}
+				{
+					id: "3E9F317F586F7D1A"
+					item: { count: 1, id: "advanced_ae:quantum_alloy" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"5A9CCC368813F0A7"
+				"5C27E01D170C7618"
+				"50E12D54D3879ED3"
+			]
+			icon: {
+				id: "gscore:open_archive"
+			}
+			id: "3DBA9869B6B6156A"
+			rewards: [
+				{
+					exclude_from_claim_all: true
+					id: "7196AD635A1857DE"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+				{
+					count: 15
+					id: "06B2F489608E25FE"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5C8FCDC28B6F471F"
+					item: { count: 1, id: "gscore:decoded_fragment" }
+					type: "item"
+				}
+				{
+					id: "061CC8BB0CB16E89"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [{
+				id: "70135457F52D1073"
+				item: { count: 1, id: "gscore:open_archive" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["3DBA9869B6B6156A"]
+			icon: {
+				id: "gscore:genesis_core"
+			}
+			id: "5808A24C987706CC"
+			rewards: [
+				{
+					count: 10
+					id: "5D39E0C8EAC87FD5"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "58364FE5F9DF6D31"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "ysora_console_hex"
+			tasks: [{
+				advancement: "gscore:genesis/stage_6"
+				criterion: ""
+				id: "701616FCEC8E0887"
+				type: "advancement"
+			}]
+			x: 15.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["5808A24C987706CC"]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "5E3B183CF105A1C1"
+			optional: true
+			rewards: [{
+				id: "7C83796C83CBA98E"
+				type: "xp_levels"
+				xp_levels: 10
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7F56CFCE5BB68C02"
+				type: "checkmark"
+			}]
+			x: 18.0d
+			y: -5.0d
+		}
+	]
+}

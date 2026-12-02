@@ -1,0 +1,254 @@
+id: oeuvre_arche
+group: oeuvres
+icon: gscore:green_ark
+order: 3
+title: {fr: "Grande œuvre 3 : L'Arche verte", en: "Great work 3: The Green Ark"}
+subtitle: {fr: "Huit clés de voûte, une graine, un arc de vie", en: "Eight keystones, one seed, an arch of life"}
+quests:
+  - id: annonce
+    dependencies: [biosphere:appareil]
+    title: {fr: "L'Arche verte", en: "The Green Ark"}
+    subtitle: {fr: "Grande œuvre de l'ère 3", en: "Great work of era 3"}
+    icon: gscore:green_ark
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 61.&r"
+        - "Une zone vivante naît autour de chaque pylône de terraformation. Mais elle ne s'étend pas d'elle-même : il lui faut un &eguide&r. Un arc de pierre vivante, nourri d'&eaura&r, que la vie traverse comme une porte."
+        - ""
+        - "Huit &eclés de voûte d'aura&r, chacune née d'un pylône, de &eNature's Aura&r et de &epots de culture&r, puis réunies autour d'une &egraine de biosphère&r à l'&eappareil d'enchantement&r d'Ars Nouveau. C'est l'&eArche verte&r."
+        - ""
+        - "&7Le Cœur de Genèse la réclamera pour le palier Magnétosphère.&r"
+      en:
+        - "&7VESTA log, day 61.&r"
+        - "A living zone is born around each terraforming pylon. But it does not spread by itself: it needs a &eguide&r. An arch of living stone, fed with &eaura&r, which life walks through like a door."
+        - ""
+        - "Eight &eaura keystones&r, each born from a pylon, &eNature's Aura&r and &egrowing pots&r, then gathered around a &ebiosphere seed&r at the &eenchanting apparatus&r of Ars Nouveau. This is the &eGreen Ark&r."
+        - ""
+        - "&7The Genesis Core will ask for it for the Magnetosphere stage.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}
+      - {credits: 1}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan de l'Arche", en: "The Ark's plan"}
+    subtitle: {fr: "Huit clés, une graine", en: "Eight keystones, one seed"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_arche_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Huit &epylônes&r de terraformation. &e2.&r L'&eautel de la nature&r : fer infusé et feuilles d'or (seize de chaque). &e3.&r Seize &egemmes de source&r et seize &epots&r de terre cuite. &e4.&r Huit &eclés de voûte&r à l'appareil d'enchantement (un pylône au centre, huit offrandes sur les piédestaux). &e5.&r Les huit clés autour d'une &egraine de biosphère&r : l'Arche."
+      en:
+        - {image: "gscore:textures/quests/oeuvre_arche_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Eight terraforming &epylons&r. &e2.&r The &enature altar&r: infused iron and gold leaves (sixteen of each). &e3.&r Sixteen &esource gems&r and sixteen terracotta &epots&r. &e4.&r Eight &ekeystones&r at the enchanting apparatus (a pylon in the centre, eight offerings on the pedestals). &e5.&r The eight keystones around a &ebiosphere seed&r: the Ark."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: pylones
+    dependencies: [plan]
+    title: {fr: "Huit pylônes", en: "Eight pylons"}
+    subtitle: {fr: "Le même pylône qu'à l'ère 1", en: "The same pylon as in era 1"}
+    icon: gscore:terraforming_pylon
+    description:
+      fr:
+        - "Le &epylône de terraformation&r (verre de régolithe, plaques de coque, mécanisme atmosphérique, carter de laiton) étend déjà votre zone vivante. Il vous en faut &ehuit de plus&r, un par clé : la clé le garde comme cœur et lui donne de l'aura."
+      en:
+        - "The &eterraforming pylon&r (regolith glass, hull plates, atmospheric mechanism, brass casing) already spreads your living zone. You need &eeight more&r, one per keystone: the keystone keeps it as its core and gives it aura."
+    tasks:
+      - {type: "item", item: "gscore:terraforming_pylon", count: 8}
+    rewards:
+      - {credits: 3}
+      - {type: "item", item: "gscore:carbon_filter", count: 4}
+
+  - id: autel
+    dependencies: [plan]
+    title: {fr: "L'autel de la nature", en: "The nature altar"}
+    subtitle: {fr: "Pour infuser le fer", en: "To infuse iron"}
+    icon: naturesaura:nature_altar
+    description:
+      fr:
+        - "L'&eautel de la nature&r (&eNature's Aura&r) transforme les objets avec l'aura du monde. Posez-le dans une zone riche en aura (la zone vivante de vos pylônes en regorge), puis lancez-y du fer et de l'or."
+        - ""
+        - "&6Astuce&r : l'aura se mesure avec un détecteur d'aura. Là où elle est pâle, un arbre ou un pylône suffit à la nourrir."
+      en:
+        - "The &enature altar&r (&eNature's Aura&r) transforms items with the world's aura. Place it in an aura-rich zone (the living zone around your pylons overflows with it), then throw iron and gold in."
+        - ""
+        - "&6Tip&r: aura is measured with an aura detector. Where it is faint, a tree or a pylon is enough to feed it."
+    tasks:
+      - {type: "item", item: "naturesaura:nature_altar"}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 4}
+
+  - id: aura
+    dependencies: [autel]
+    title: {fr: "Fer infusé et feuilles d'or", en: "Infused iron and gold leaves"}
+    subtitle: {fr: "Seize et seize", en: "Sixteen and sixteen"}
+    icon: naturesaura:infused_iron
+    description:
+      fr:
+        - "Huit clés demandent chacune &edeux fers infusés&r et &edeux feuilles d'or&r : donc &eseize&r de chaque. Le fer se transforme sur l'autel. Les feuilles d'or se récoltent sur des &efeuilles dorées&r : la &efibre d'or&r (pépites d'or, herbe et feuillage à l'établi) les fait pousser, le guide de Nature's Aura explique comment."
+      en:
+        - "Each of the eight keystones takes &etwo infused iron&r and &etwo gold leaves&r: &esixteen&r of each in all. Iron is transformed at the altar. Gold leaves are harvested from &egolden leaves&r: &egold fiber&r (gold nuggets, grass and leaves at the crafting table) makes them grow, the Nature's Aura guide explains how."
+    tasks:
+      - {type: "item", item: "naturesaura:infused_iron", count: 16}
+      - {type: "item", item: "naturesaura:gold_leaf", count: 16}
+    rewards:
+      - {credits: 3}
+      - {type: "item", item: "minecraft:gold_ingot", count: 4}
+
+  - id: source
+    dependencies: [plan]
+    title: {fr: "Seize gemmes de source", en: "Sixteen source gems"}
+    subtitle: {fr: "L'énergie de l'Arche", en: "The Ark's energy"}
+    icon: ars_nouveau:source_gem
+    description:
+      fr:
+        - "Deux &egemmes de source&r par clé, soit &eseize&r. Vous en avez déjà ramassé pour le circuit organique ; une ferme à source (jarre, bassin) vous évitera d'en chercher à la main."
+      en:
+        - "Two &esource gems&r per keystone, &esixteen&r in all. You already gathered some for the organic circuit; a source farm (jar, basin) saves you from searching by hand."
+    tasks:
+      - {type: "item", item: "ars_nouveau:source_gem", count: 16}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 3}
+
+  - id: pots
+    dependencies: [plan]
+    title: {fr: "Seize pots de culture", en: "Sixteen growing pots"}
+    subtitle: {fr: "Botany Pots, en terre cuite", en: "Botany Pots, in terracotta"}
+    icon: botanypots:terracotta_botany_pot
+    description:
+      fr:
+        - "Un &epot de culture&r en terre cuite (&eBotany Pots&r) garde une plante vivante dans la clé de voûte. Deux par clé : &eseize&r. Ils servent ensuite à cultiver à petite échelle, une fois l'Arche posée."
+      en:
+        - "A terracotta &egrowing pot&r (&eBotany Pots&r) keeps a living plant in the keystone. Two per keystone: &esixteen&r. They are later used to grow crops at small scale, once the Ark is done."
+    tasks:
+      - {type: "item", item: "botanypots:terracotta_botany_pot", count: 16}
+    rewards:
+      - {credits: 2}
+      - {type: "item", item: "minecraft:clay_ball", count: 16}
+
+  - id: piedestaux
+    dependencies: [plan]
+    title: {fr: "L'appareil et ses piédestaux", en: "The apparatus and its pedestals"}
+    subtitle: {fr: "Huit offrandes à la fois", en: "Eight offerings at once"}
+    icon: ars_nouveau:enchanting_apparatus
+    description:
+      fr:
+        - "Une clé de voûte se compose sur l'&eappareil d'enchantement&r entouré de &ehuit piédestaux arcaniques&r : le pylône au centre, huit offrandes (2 fers infusés, 2 feuilles d'or, 2 gemmes de source, 2 pots) autour. L'Arche utilise le même dispositif avec huit clés."
+      en:
+        - "A keystone is composed at the &eenchanting apparatus&r surrounded by &eeight arcane pedestals&r: the pylon in the centre, eight offerings (2 infused iron, 2 gold leaves, 2 source gems, 2 pots) around it. The Ark uses the same setup with eight keystones."
+    tasks:
+      - {type: "item", item: "ars_nouveau:enchanting_apparatus"}
+      - {type: "item", item: "ars_nouveau:arcane_pedestal", count: 8}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: cles
+    dependencies: [pylones, aura, source, pots, piedestaux]
+    title: {fr: "Huit clés de voûte", en: "Eight keystones"}
+    subtitle: {fr: "Huit compositions", en: "Eight compositions"}
+    icon: gscore:aura_keystone
+    description:
+      fr:
+        - "Composez la clé huit fois : un &epylône&r au centre, tout le reste sur les piédestaux. Chaque composition coûte 2000 de source. Prévoyez 16 000 de source en réserve, et du temps : l'appareil travaille lentement."
+      en:
+        - "Compose the keystone eight times: a &epylon&r in the centre, everything else on the pedestals. Each composition costs 2000 source. Keep 16,000 source in reserve, and time: the apparatus works slowly."
+    tasks:
+      - {type: "item", item: "gscore:aura_keystone", count: 8}
+    rewards:
+      - {credits: 5}
+      - {type: xp_levels, amount: 6}
+
+  - id: graine
+    dependencies: [plan]
+    title: {fr: "Une graine de biosphère", en: "One biosphere seed"}
+    subtitle: {fr: "Le cœur vivant de l'Arche", en: "The Ark's living heart"}
+    icon: gscore:biosphere_seed
+    description:
+      fr:
+        - "Une &egraine de biosphère&r de plus (celles du Cœur sont déjà prises). Même recette que précédemment : un circuit organique, un sol riche, du biocarburant, à la chambre d'imprégnation."
+      en:
+        - "One more &ebiosphere seed&r (the Core's are already spent). Same recipe as before: an organic circuit, rich soil, bio fuel, at the imbuement chamber."
+    tasks:
+      - {type: "item", item: "gscore:biosphere_seed"}
+    rewards:
+      - {credits: 3}
+      - {type: "item", item: "farmersdelight:rich_soil", count: 4}
+
+  - id: oeuvre
+    dependencies: [cles, graine]
+    title: {fr: "Assembler l'Arche", en: "Assemble the Ark"}
+    subtitle: {fr: "Huit clés autour d'une graine", en: "Eight keystones around a seed"}
+    icon: gscore:green_ark
+    description:
+      fr:
+        - "Sur l'&eappareil d'enchantement&r : la &egraine de biosphère&r au centre, les &ehuit clés de voûte&r sur les piédestaux. 8000 de source."
+        - ""
+        - "&aVous tenez l'Arche verte.&r Elle est tiède. Elle bouge un peu, comme si elle respirait."
+      en:
+        - "On the &eenchanting apparatus&r: the &ebiosphere seed&r in the centre, the &eeight keystones&r on the pedestals. 8000 source."
+        - ""
+        - "&aYou hold the Green Ark.&r It is warm. It moves a little, as if it were breathing."
+    tasks:
+      - {type: "item", item: "gscore:green_ark"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere3}
+      - {credits: 10}
+      - {type: "item", item: "gscore:organic_circuit", count: 2}
+      - {type: "item", item: "gscore:biosphere_seed", count: 2}
+      - {type: xp_levels, amount: 10}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir l'Arche au Cœur", en: "Offer the Ark to the Core"}
+    subtitle: {fr: "Palier 4 : Magnétosphère", en: "Stage 4: Magnetosphere"}
+    icon: gscore:genesis_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "L'Arche verte est l'un des ingrédients du palier Magnétosphère. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Magnétosphère)."
+        - ""
+        - "&7Cette quête se termine quand le palier 4 est atteint.&r"
+      en:
+        - "The Green Ark is one of the ingredients of the Magnetosphere stage. Put it in the &eGenesis Core&r with the rest (Magnetosphere chapter)."
+        - ""
+        - "&7This quest completes when stage 4 is reached.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:genesis/stage_4"}
+    rewards:
+      - {credits: 6}
+      - {type: xp_levels, amount: 8}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : le vert", en: "VESTA log: the green"}
+    subtitle: {fr: "Ce que la vie a répondu", en: "What life answered"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 3.&r"
+        - "Une fougère a poussé sous l'Arche. Je l'ai mesurée trois fois, par habitude : elle n'était pas dans mes bases. Elle ne ressemble à rien de ce que nous avons emporté."
+        - ""
+        - "Les Architectes ont-ils laissé des graines ? Ou est-ce Ysora qui se souvient ?"
+      en:
+        - "&7VESTA log, archive 3.&r"
+        - "A fern grew under the Ark. I measured it three times, out of habit: it was not in my databases. It looks like nothing we brought along."
+        - ""
+        - "Did the Architects leave seeds? Or is it Ysora remembering?"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 6}

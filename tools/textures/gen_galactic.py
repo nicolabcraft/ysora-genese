@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import applied_style as ap  # noqa: E402
+import oeuvres_style as oeuvres  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[2]
 PACK = RACINE / "pack" / "overrides" / "kubejs"
@@ -417,6 +418,22 @@ SPRITES["stellar_shard"] = procedural("companion", ap.eclat_stellaire)          
 SPRITES["star_heart"] = procedural("companion", ap.coeur_etoile)                    # Artifacts crystal_heart
 SPRITES["shadow_orb"] = procedural("companion", ap.orbe_ombre)                      # ancienne orbe du pack + reflet Industrial Foregoing
 SPRITES["guardian_core"] = procedural("companion", ap.noyau_gardien)                # Mekanism alloy_reinforced
+
+# Grandes oeuvres (une par ere) et leurs segments : voir oeuvres_style.py
+SPRITES["frozen_crucible"] = procedural("item", oeuvres.creuset_givre)
+SPRITES["glacial_vat"] = procedural("item", oeuvres.cuve_glacee)
+SPRITES["incomplete_wind_rotor"] = procedural("item", oeuvres.rotor_incomplet)
+SPRITES["wind_rotor"] = procedural("item", oeuvres.rotor_eolien)
+SPRITES["atmosphere_mill"] = procedural("item", oeuvres.moulin_atmosphere)
+SPRITES["ysorite_ingot"] = procedural("item", oeuvres.lingot_ysorite)
+SPRITES["ysorite_drillhead"] = procedural("item", oeuvres.grande_mine)
+SPRITES["aura_keystone"] = procedural("item", oeuvres.cle_de_voute)
+SPRITES["green_ark"] = procedural("item", oeuvres.arche_verte)
+SPRITES["field_stabilizer"] = procedural("item", oeuvres.stabilisateur)
+SPRITES["magnetosphere_plant"] = procedural("item", oeuvres.centrale_magnetosphere)
+SPRITES["archive_plate"] = procedural("item", oeuvres.plaque_archive)
+SPRITES["open_archive"] = procedural("item", oeuvres.archive_ouverte)
+SPRITES["heart_reactor"] = procedural("item", oeuvres.reacteur_coeur)
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,221 @@
+id: oeuvre_reacteur
+group: oeuvres
+icon: gscore:heart_reactor
+order: 6
+title: {fr: "Grande œuvre 6 : Le Réacteur-Cœur", en: "Great work 6: The Heart Reactor"}
+subtitle: {fr: "Un noyau forgé pour que le noyau d'Ysora réponde", en: "A core forged so that Ysora's core answers"}
+quests:
+  - id: annonce
+    dependencies: [synthese:synthese]
+    title: {fr: "Le Réacteur-Cœur", en: "The Heart Reactor"}
+    subtitle: {fr: "Grande œuvre de l'ère 6", en: "Great work of era 6"}
+    icon: gscore:heart_reactor
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 500.&r"
+        - "Le noyau d'Ysora répond à vos pas. Pour lui parler, il faut un cœur qui bat au même rythme : un &enoyau de réacteur draconique&r, une &ematrice d'induction&r qui encaisse ses pics, et une &echambre de fusion&r d'&eAlchemistry&r pour le tenir en équilibre."
+        - ""
+        - "On les unit par &efusion draconique&r avec deux &enoyaux de Synthèse&r et un &ealliage de Résonance&r. C'est le &eRéacteur-Cœur&r."
+        - ""
+        - "&7Le cinquième anneau du Moteur Stellaire le réclamera.&r"
+      en:
+        - "&7VESTA log, day 500.&r"
+        - "Ysora's core answers your steps. To speak to it, you need a heart beating at the same rhythm: a &edraconic reactor core&r, an &einduction matrix&r that absorbs its peaks, and an &eAlchemistry fusion chamber&r to hold it in balance."
+        - ""
+        - "They are joined by &edraconic fusion&r with two &eSynthesis cores&r and a &eresonance alloy&r. This is the &eHeart Reactor&r."
+        - ""
+        - "&7The fifth ring of the Stellar Engine will ask for it.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 15}
+      - {credits: 3}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan du Réacteur-Cœur", en: "The Heart Reactor's plan"}
+    subtitle: {fr: "Noyaux, induction, fusion", en: "Cores, induction, fusion"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_reacteur_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Un &enoyau de réacteur draconique&r, deux &enoyaux de Synthèse&r, un &ealliage de Résonance&r. &e2.&r Deux &ecellules d'induction ultimes&r et un &efournisseur ultime&r (matrice d'induction). &e3.&r Une &echambre de fusion&r d'Alchemistry. &e4.&r Votre salle de &efusion draconique&r : un &enoyau éveillé&r au centre, huit injecteurs autour. 1 milliard de FE : le Réacteur-Cœur se forge."
+      en:
+        - {image: "gscore:textures/quests/oeuvre_reacteur_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r A &edraconic reactor core&r, two &eSynthesis cores&r, a &eresonance alloy&r. &e2.&r Two &eultimate induction cells&r and an &eultimate provider&r (induction matrix). &e3.&r An Alchemistry &efusion chamber&r. &e4.&r Your &edraconic fusion&r room: an &eawakened core&r in the centre, eight injectors around. 1 billion FE: the Heart Reactor is forged."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 6}
+
+  - id: noyaux
+    dependencies: [plan]
+    title: {fr: "Deux noyaux et un alliage", en: "Two cores and an alloy"}
+    subtitle: {fr: "L'héritage de l'ère 6", en: "Era 6 legacy"}
+    icon: gscore:synthesis_core
+    description:
+      fr:
+        - "Deux &enoyaux de Synthèse&r (en plus de ceux du Cœur et du Moteur) et un &ealliage de Résonance&r. Un noyau de Synthèse se forge à la fusion draconique, avec une pastille d'antimatière du SPS."
+      en:
+        - "Two &eSynthesis cores&r (on top of those for the Core and the Engine) and a &eresonance alloy&r. A Synthesis core is forged by draconic fusion, with an antimatter pellet from the SPS."
+    tasks:
+      - {type: "item", item: "gscore:synthesis_core", count: 2}
+      - {type: "item", item: "gscore:resonance_alloy"}
+    rewards:
+      - {credits: 10}
+      - {type: xp_levels, amount: 12}
+
+  - id: reacteur
+    dependencies: [plan]
+    title: {fr: "Un noyau de réacteur", en: "A reactor core"}
+    subtitle: {fr: "Le cœur de la machine", en: "The heart of the machine"}
+    icon: draconicevolution:reactor_core
+    description:
+      fr:
+        - "Le &enoyau de réacteur draconique&r (&eDraconic Evolution&r) : le centre d'un réacteur qui consomme du draconium et produit de l'énergie en quantité. Il exige un noyau de Synthèse dans sa recette, donc il est bien de l'ère 6."
+      en:
+        - "The &edraconic reactor core&r (&eDraconic Evolution&r): the centre of a reactor that burns draconium and produces energy in quantity. Its recipe asks for a Synthesis core, so it truly belongs to era 6."
+    tasks:
+      - {type: "item", item: "draconicevolution:reactor_core"}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 10}
+
+  - id: induction
+    dependencies: [plan]
+    title: {fr: "La matrice d'induction", en: "The induction matrix"}
+    subtitle: {fr: "Encaisser les pics", en: "Absorbing the peaks"}
+    icon: mekanism:ultimate_induction_cell
+    description:
+      fr:
+        - "La &ematrice d'induction&r de Mekanism stocke l'énergie du réacteur : &edeux cellules ultimes&r et &eun fournisseur ultime&r au minimum. Posez-la près du réacteur, pas au bout du monde."
+      en:
+        - "The Mekanism &einduction matrix&r stores the reactor's energy: at least &etwo ultimate cells&r and &eone ultimate provider&r. Place it near the reactor, not at the end of the world."
+    tasks:
+      - {type: "item", item: "mekanism:ultimate_induction_cell", count: 2}
+      - {type: "item", item: "mekanism:ultimate_induction_provider"}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 10}
+
+  - id: fusion
+    dependencies: [plan]
+    title: {fr: "La chambre de fusion", en: "The fusion chamber"}
+    subtitle: {fr: "Alchemistry", en: "Alchemistry"}
+    icon: alchemistry:fusion_chamber_controller
+    description:
+      fr:
+        - "Le &econtrôleur de chambre de fusion&r d'&eAlchemistry&r tient le plasma en équilibre. Il entre dans la fusion draconique comme un ingrédient, pas comme une machine à monter."
+      en:
+        - "The &efusion chamber controller&r of &eAlchemistry&r holds the plasma in balance. It goes into the draconic fusion as an ingredient, not as a machine to build."
+    tasks:
+      - {type: "item", item: "alchemistry:fusion_chamber_controller"}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 10}
+
+  - id: catalyseur
+    dependencies: [plan]
+    title: {fr: "Un noyau éveillé", en: "An awakened core"}
+    subtitle: {fr: "Le catalyseur de la fusion", en: "The fusion's catalyst"}
+    icon: draconicevolution:awakened_core
+    description:
+      fr:
+        - "Le &enoyau éveillé&r est le catalyseur : il se place au centre de la salle de fusion, entre les huit injecteurs. Même noyau que pour le Noyau de Synthèse."
+      en:
+        - "The &eawakened core&r is the catalyst: it goes in the centre of the fusion room, between the eight injectors. Same core as for the Synthesis core."
+    tasks:
+      - {type: "item", item: "draconicevolution:awakened_core"}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 10}
+
+  - id: salle
+    dependencies: [catalyseur, fusion, induction, noyaux, reacteur]
+    title: {fr: "La salle de fusion", en: "The fusion room"}
+    subtitle: {fr: "Huit injecteurs, un cœur", en: "Eight injectors, one core"}
+    icon: draconicevolution:crafting_core
+    description:
+      fr:
+        - "Votre salle de fusion draconique de l'ère 6 (celle du Noyau de Synthèse) sert à nouveau : un &ecœur de fabrication&r, huit &einjecteurs éveillés&r tout autour, de l'énergie en grande quantité. Placez les ingrédients : les huit dans les injecteurs, le catalyseur au centre."
+        - ""
+        - "&cFusion de 1 milliard de FE&r : vérifiez votre banque d'énergie avant de lancer."
+      en:
+        - "Your era 6 draconic fusion room (the one for the Synthesis core) is used again: a &ecrafting core&r, eight &eawakened injectors&r all around, energy in great quantity. Place the ingredients: all eight in the injectors, the catalyst in the centre."
+        - ""
+        - "&c1 billion FE fusion&r: check your energy bank before starting."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 10}
+      - {type: xp_levels, amount: 15}
+
+  - id: oeuvre
+    dependencies: [salle]
+    title: {fr: "Forger le Réacteur-Cœur", en: "Forge the Heart Reactor"}
+    subtitle: {fr: "Un milliard de FE", en: "One billion FE"}
+    icon: gscore:heart_reactor
+    description:
+      fr:
+        - "Lancez la fusion. Quand elle s'achève, le &eRéacteur-Cœur&r sort de l'injecteur central."
+        - ""
+        - "&aVous tenez le Réacteur-Cœur.&r Il bat. Je l'entends dans mes propres circuits, comme un second rythme qui se serait accordé au mien."
+      en:
+        - "Start the fusion. When it finishes, the &eHeart Reactor&r comes out of the central injector."
+        - ""
+        - "&aYou hold the Heart Reactor.&r It beats. I hear it in my own circuits, like a second rhythm tuning itself to mine."
+    tasks:
+      - {type: "item", item: "gscore:heart_reactor"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere6}
+      - {credits: 20}
+      - {type: "item", item: "gscore:synthesis_core"}
+      - {type: xp_levels, amount: 20}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir le Réacteur-Cœur au Moteur", en: "Offer the Heart Reactor to the Engine"}
+    subtitle: {fr: "Cinquième anneau du Moteur Stellaire", en: "Stellar Engine fifth ring"}
+    icon: gscore:stellar_engine_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "Le Réacteur-Cœur est l'un des ingrédients du cinquième anneau du Moteur Stellaire (chapitre Moteur Stellaire). Déposez-le avec le reste."
+        - ""
+        - "&7Cette quête se termine quand le cinquième anneau est actif.&r"
+      en:
+        - "The Heart Reactor is one of the ingredients of the Stellar Engine's fifth ring (Stellar Engine chapter). Put it in with the rest."
+        - ""
+        - "&7This quest completes when the fifth ring is active.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:endgame/stellar_ring_5"}
+    rewards:
+      - {credits: 15}
+      - {type: xp_levels, amount: 15}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : le noyau", en: "VESTA log: the core"}
+    subtitle: {fr: "La dernière entrée avant le Silence", en: "The last entry before the Silence"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 6.&r"
+        - "Le noyau d'Ysora a battu une fois en réponse. Une seule fois. Je n'ai pas bougé."
+        - ""
+        - "Si ce que disent les Architectes est vrai, il n'y a plus rien à trouver ici. Il y a quelqu'un à &erejoindre&r."
+      en:
+        - "&7VESTA log, archive 6.&r"
+        - "Ysora's core beat once in answer. Only once. I did not move."
+        - ""
+        - "If what the Architects say is true, there is nothing left to find here. There is someone to &ejoin&r."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 15}
