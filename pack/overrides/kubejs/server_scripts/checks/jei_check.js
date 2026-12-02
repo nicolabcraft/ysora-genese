@@ -33,17 +33,17 @@ ServerEvents.loaded(event => {
       }
     }
   }
-  const holders = server.recipeManager.getRecipes().toArray()
-  for (let i = 0; i < holders.length; i++) {
-    const holder = holders[i]
-    idsRecettes.add(String(holder.id()))
+  const jeiHolders = server.recipeManager.getRecipes().toArray()
+  for (let i = 0; i < jeiHolders.length; i++) {
+    const jeiHolder = jeiHolders[i]
+    idsRecettes.add(String(jeiHolder.id()))
     try {
-      const res = Recipe.CODEC.encodeStart(ops, holder.value())
-      const opt = res.result()
-      if (!opt.isPresent()) continue
-      const json = JSON.parse(String(opt.get()))
+      const jeiRes = Recipe.CODEC.encodeStart(ops, jeiHolder.value())
+      const jeiOpt = jeiRes.result()
+      if (!jeiOpt.isPresent()) continue
+      const jeiJson = JSON.parse(String(jeiOpt.get()))
       for (const k of ['result', 'results', 'output', 'outputs']) {
-        if (json[k] !== undefined) collect(json[k])
+        if (jeiJson[k] !== undefined) collect(jeiJson[k])
       }
     } catch (e) { /* recette illisible : ignorée */ }
   }
