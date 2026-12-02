@@ -41,9 +41,9 @@ public final class WreckLifecycle {
             WreckBuilder.Result result = WreckBuilder.build(overworld, site, overworld.getSeed());
             overworld.setDefaultSpawnPos(result.spawn(), 0.0F);
             server.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);
-            LOGGER.info("Meridian wreck built at {} (default spawn was {}): {} blocks, {} barrels {}, capsule {}, world spawn {}",
+            LOGGER.info("Meridian wreck built at {} (default spawn was {}): {} blocks, {} barrels {}, capsule {}, world spawn {}, bay {}",
                     site, vanillaSpawn, result.changed(), result.barrels().size(), result.barrels(), result.capsule(),
-                    result.spawn());
+                    result.spawn(), result.bay());
         } catch (RuntimeException e) {
             LOGGER.error("The Meridian wreck could not be built, the world keeps its default spawn", e);
         }

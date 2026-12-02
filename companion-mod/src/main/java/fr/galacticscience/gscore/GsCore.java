@@ -4,6 +4,10 @@ import fr.galacticscience.gscore.archive.ArchiveConfig;
 import fr.galacticscience.gscore.boss.GuardianConfig;
 import fr.galacticscience.gscore.engine.EngineConfig;
 import fr.galacticscience.gscore.gate.GateConfig;
+import fr.galacticscience.gscore.oxygen.OxygenConfig;
+import fr.galacticscience.gscore.oxygen.OxygenRegistry;
+import fr.galacticscience.gscore.oxygen.OxygenRules;
+import fr.galacticscience.gscore.oxygen.StageCondition;
 import fr.galacticscience.gscore.registry.ModBlockEntities;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModCreativeTabs;
@@ -15,6 +19,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod(GsCore.MOD_ID)
 public final class GsCore {
@@ -28,11 +33,15 @@ public final class GsCore {
         ModStructures.TYPES.register(modBus);
         ModStructures.PIECES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
+        OxygenRegistry.register(modBus);
+        StageCondition.register(modBus);
+        modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(OxygenRules::register));
         container.registerConfig(ModConfig.Type.SERVER, GsConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, GateConfig.SPEC, "gscore-gate-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, GuardianConfig.SPEC, "gscore-boss-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, EngineConfig.SPEC, "gscore-engine-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, SilenceConfig.SPEC, "gscore-silence-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, ArchiveConfig.SPEC, "gscore-archives-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, OxygenConfig.SPEC, "gscore-oxygen-server.toml");
     }
 }

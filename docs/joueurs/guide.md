@@ -16,7 +16,7 @@ Votre but : rendre Ysora habitable, palier par palier, en nourrissant le Cœur. 
 
 Le livre de quêtes suit ce chemin. Ouvrez-le dès le réveil. Le chapitre « Ère 0 : Naufrage » compte 26 quêtes.
 
-1. **Réveil dans l'épave.** À la création d'un monde neuf, vous apparaissez près de la capsule cryogénique, dans le cratère de la *Méridienne*. Fouillez les barils : rations, ferraille, silex, ficelle. Chaque joueur a son propre butin (Lootr). La première quête donne aussi une caisse d'amorçage : 8 ferrailles de la Méridienne, 4 silex, 4 ficelles, 16 planches de chêne, 4 bûches de chêne, 8 bâtons et 3 rations de survie.
+1. **Réveil dans le module de secours.** À la création d'un monde neuf, vous apparaissez dans le cratère de la *Méridienne*, à l'abri dans une serre scellée : l'air d'Ysora est irrespirable (voir « L'oxygène d'Ysora »). Prenez la combinaison du coffre, puis le chapitre « Respirer sur Ysora » du livre. Fouillez les barils : rations, ferraille, silex, ficelle. Chaque joueur a son propre butin (Lootr). La première quête donne aussi une caisse d'amorçage : 8 ferrailles de la Méridienne, 4 silex, 4 ficelles, 16 planches de chêne, 4 bûches de chêne, 8 bâtons et 3 rations de survie.
 2. **Le régolithe.** Ramassez 16 blocs de régolithe (`gscore:regolith`). C'est la base de tout. Faites une pioche en bois, cassez de la pierre de régolithe pour obtenir de la pierre pavée de régolithe, puis un marteau (Ex Deorum).
 3. **La plaque de coque et le tamis.** La plaque de coque est le premier composant du pack. Elle sert à faire le tamis en chêne. Il faut ensuite une maille de ficelle pour tamiser.
 4. **Tamiser le régolithe.** Le tamis donne de la ferraille de la Méridienne, du silex, de la glace de régolithe, des spores de spiruline, des cailloux et, plus rarement, des morceaux de minerai de fer et de cuivre. La maille de silex, plus tard, donne de meilleurs résultats.
@@ -88,6 +88,19 @@ Le livre compte 24 chapitres, 541 quêtes et 7 groupes. Les chapitres d'Histoire
 Le livre existe en français et en anglais. La Haute technologie sert la fin de partie. Elle mène à Draconic Evolution, dont les noyaux sont exigés au palier 6 et pour les anneaux du Moteur Stellaire.
 
 ## 5. Les systèmes propres au pack
+
+### L'oxygène d'Ysora
+
+L'air du monde est **irrespirable** jusqu'à ce que la planète le rende à la vie. Hors d'une bulle d'air et sans combinaison pleine, vous perdez **1 cœur par seconde**. Le module de secours où vous vous réveillez est une serre scellée : deux chênes, un **collecteur d'oxygène** (il aspire l'air des feuilles de l'arbre voisin), un distributeur d'oxygène d'Ad Astra et un **récolteur stellaire** qui brûle un **éclat d'étoile**. Le coffre du module contient une combinaison complète (casque, combinaison, pantalon, bottes) déjà pleine d'oxygène.
+
+- **Ne coupez pas le premier chêne** : sans feuilles, la bulle tient environ six minutes sur ses réserves, puis s'éteint.
+- **Fermez la porte coulissante** derrière vous : ouverte, elle laisse fuir l'air. Un espace n'est étanche qu'avec des blocs pleins et une porte coulissante d'Ad Astra.
+- **L'éclat d'étoile s'épuise** : environ trois jours de jeu (une heure réelle). Construisez avant une énergie durable : générateur à charbon ou panneau solaire d'Ad Astra, fabricables tôt avec des matériaux d'Ysora. Vous recevez un second éclat par quête, pas de recette pour en faire.
+- **La combinaison** (quatre pièces) garde 10 minutes d'oxygène hors de la bulle. Un second distributeur se fabrique (ère 1).
+- **Les créatures** : les villageois, les animaux apprivoisés, tenus en laisse ou élevés chez vous respirent comme vous. La faune sauvage d'Ysora est adaptée et respire partout.
+- **L'air revient** avec la planète : palier 1 (Atmosphère), il est respirable dans les biomes terraformés par vos pylônes ; palier 2 (Hydrosphère), partout. La recette « eau vers oxygène » s'ouvre alors aussi.
+
+Le chapitre « Respirer sur Ysora » du livre de quêtes vous guide pas à pas.
 
 ### Le Cœur de Genèse
 

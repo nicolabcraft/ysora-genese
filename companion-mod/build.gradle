@@ -26,10 +26,20 @@ repositories {
             includeGroup 'software.bernie.geckolib'
         }
     }
+    // Ad Astra: compile only. The pack ships the real jar, the mod never bundles it.
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
 }
 
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    // Oxygen events and API (EntityOxygenEvent, OxygenApi). CurseForge project 635042, file 8874894 = 1.16.26 for NeoForge 1.21.1.
+    compileOnly "curse.maven:ad-astra-635042:${adastra_file_id}"
 }
 
 neoForge {
@@ -59,6 +69,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             minecraft_version: minecraft_version,
             neo_version      : neo_version,
             geckolib_version : geckolib_version,
+            adastra_version  : adastra_version,
             mod_id           : mod_id,
             mod_name         : mod_name,
             mod_license      : mod_license,

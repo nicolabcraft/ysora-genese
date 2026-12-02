@@ -1,0 +1,96 @@
+package fr.galacticscience.gscore.oxygen;
+
+import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.registry.ModCreativeTabs;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Blocks, items and block entities of the oxygen system. */
+@EventBusSubscriber(modid = GsCore.MOD_ID)
+public final class OxygenRegistry {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GsCore.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GsCore.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GsCore.MOD_ID);
+
+    public static final DeferredBlock<OxygenCollectorBlock> OXYGEN_COLLECTOR = BLOCKS.registerBlock("oxygen_collector",
+            OxygenCollectorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 8.0F)
+                    .sound(SoundType.METAL));
+
+    public static final DeferredBlock<StellarHarvesterBlock> STELLAR_HARVESTER = BLOCKS.registerBlock("stellar_harvester",
+            StellarHarvesterBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 10.0F)
+                    .lightLevel(state -> state.getValue(StellarHarvesterBlock.LIT) ? 10 : 0)
+                    .sound(SoundType.METAL));
+
+    public static final DeferredItem<BlockItem> OXYGEN_COLLECTOR_ITEM = ITEMS.registerItem("oxygen_collector",
+            properties -> new TooltipBlockItem(OXYGEN_COLLECTOR.get(), properties, "tooltip.gscore.oxygen_collector", 3));
+    public static final DeferredItem<BlockItem> STELLAR_HARVESTER_ITEM = ITEMS.registerItem("stellar_harvester",
+            properties -> new TooltipBlockItem(STELLAR_HARVESTER.get(), properties, "tooltip.gscore.stellar_harvester", 3));
+
+    /** Number of durability steps of the bar of a Star Shard. */
+    public static final int SHARD_STEPS = 1000;
+    public static final DeferredItem<StellarShardItem> STELLAR_SHARD = ITEMS.registerItem("stellar_shard",
+            properties -> new StellarShardItem(properties.durability(SHARD_STEPS).rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<Item> DEAD_STAR_SHARD = ITEMS.registerSimpleItem("dead_star_shard", new Item.Properties());
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenCollectorBlockEntity>> OXYGEN_COLLECTOR_BE =
+            BLOCK_ENTITIES.register("oxygen_collector", () ->
+                    BlockEntityType.Builder.of(OxygenCollectorBlockEntity::new, OXYGEN_COLLECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StellarHarvesterBlockEntity>> STELLAR_HARVESTER_BE =
+            BLOCK_ENTITIES.register("stellar_harvester", () ->
+                    BlockEntityType.Builder.of(StellarHarvesterBlockEntity::new, STELLAR_HARVESTER.get()).build(null));
+
+    public static void register(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        OxygenAttachments.ATTACHMENTS.register(modBus);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, OXYGEN_COLLECTOR_BE.get(),
+                (collector, side) -> collector.getTank());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, OXYGEN_COLLECTOR_BE.get(),
+                (collector, side) -> collector.getEnergy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, STELLAR_HARVESTER_BE.get(),
+                (harvester, side) -> harvester.getEnergyView());
+    }
+
+    @SubscribeEvent
+    public static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().equals(ModCreativeTabs.MAIN.getKey())) {
+            event.accept(OXYGEN_COLLECTOR_ITEM.get());
+            event.accept(STELLAR_HARVESTER_ITEM.get());
+            event.accept(STELLAR_SHARD.get());
+            event.accept(DEAD_STAR_SHARD.get());
+        }
+    }
+
+    private OxygenRegistry() {
+    }
+}

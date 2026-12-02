@@ -24,8 +24,18 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "ad_astra"
+type = "required"
+versionRange = "[${adastra_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
 modId = "geckolib"
 type = "required"
 versionRange = "[${geckolib_version},)"
 ordering = "NONE"
 side = "BOTH"
+
+[[mixins]]
+config = "${mod_id}.mixins.json"

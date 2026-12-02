@@ -1,0 +1,73 @@
+package fr.galacticscience.gscore.oxygen;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/** Server config of the oxygen system (file {@code gscore-oxygen-server.toml}). */
+public final class OxygenConfig {
+    public static final ModConfigSpec SPEC;
+
+    public static final ModConfigSpec.IntValue AIR_STAGE_EVERYWHERE;
+    public static final ModConfigSpec.IntValue AIR_STAGE_TERRAFORMED;
+    public static final ModConfigSpec.BooleanValue WILDLIFE_ADAPTED;
+
+    public static final ModConfigSpec.IntValue COLLECTOR_RADIUS;
+    public static final ModConfigSpec.DoubleValue COLLECTOR_OXYGEN_PER_LEAF_PER_TICK;
+    public static final ModConfigSpec.IntValue COLLECTOR_ENERGY_PER_TICK;
+    public static final ModConfigSpec.IntValue COLLECTOR_TANK;
+
+    public static final ModConfigSpec.IntValue HARVESTER_RADIUS;
+    public static final ModConfigSpec.IntValue HARVESTER_MAX_OUTPUT_PER_TICK;
+    public static final ModConfigSpec.IntValue SHARD_TOTAL_ENERGY;
+
+    static {
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+
+        builder.comment("Breathable air in the overworld. Ad Astra decides first (distributor bubbles, space suits).").push("air");
+        AIR_STAGE_EVERYWHERE = builder
+                .comment("From this planet stage the air is breathable everywhere in the overworld. 7 turns it off.")
+                .defineInRange("stageEverywhere", 2, 1, 7);
+        AIR_STAGE_TERRAFORMED = builder
+                .comment("From this planet stage the air is breathable in the terraformed biomes (gscore:terraformed_*).",
+                        "7 turns it off.")
+                .defineInRange("stageTerraformed", 1, 1, 7);
+        WILDLIFE_ADAPTED = builder
+                .comment("Animals that spawned on their own (and every other creature that is not a villager, a pet, a leashed",
+                        "animal or a farm animal) breathe everywhere in the overworld. False: they follow the player rule.")
+                .define("wildlifeAdapted", true);
+        builder.pop();
+
+        builder.comment("Oxygen Collector: counts the leaves around it and makes oxygen from them.").push("collector");
+        COLLECTOR_RADIUS = builder
+                .comment("Half side, in blocks, of the cube of leaves the collector sees around itself.")
+                .defineInRange("radius", 5, 1, 16);
+        COLLECTOR_OXYGEN_PER_LEAF_PER_TICK = builder
+                .comment("mB of oxygen made per leaf and per tick. A distributor bubble under 1500 blocks drinks 1 mB per tick,",
+                        "so 0.025 means 40 leaves keep a small bubble alive.")
+                .defineInRange("oxygenPerLeafPerTick", 0.025, 0.0, 10.0);
+        COLLECTOR_ENERGY_PER_TICK = builder
+                .comment("FE used per tick while the collector makes oxygen.")
+                .defineInRange("energyPerTick", 2, 0, 10_000);
+        COLLECTOR_TANK = builder
+                .comment("Size of the internal oxygen tank, in mB.")
+                .defineInRange("tank", 2000, 100, 1_000_000);
+        builder.pop();
+
+        builder.comment("Stellar Harvester and Star Shard.").push("harvester");
+        HARVESTER_RADIUS = builder
+                .comment("Machines (anything that takes FE) within this many blocks of the harvester are powered without cables.")
+                .defineInRange("radius", 4, 0, 16);
+        HARVESTER_MAX_OUTPUT_PER_TICK = builder
+                .comment("Most FE the harvester gives per tick, all machines together.")
+                .defineInRange("maxOutputPerTick", 200, 1, 1_000_000);
+        SHARD_TOTAL_ENERGY = builder
+                .comment("Total FE a new Star Shard gives before it dies. The harvester only burns what machines take.",
+                        "Default: about 3 game days of the collector and the distributor of the wreck bay running without a break.")
+                .defineInRange("shardTotalEnergy", 1_720_000, 1000, 2_000_000_000);
+        builder.pop();
+
+        SPEC = builder.build();
+    }
+
+    private OxygenConfig() {
+    }
+}

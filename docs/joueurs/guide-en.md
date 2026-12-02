@@ -16,7 +16,7 @@ Your goal: make Ysora livable, stage by stage, by feeding the Core. Then find ou
 
 The quest book follows this path. Open it as soon as you wake up. The chapter "Era 0: Shipwreck" has 26 quests.
 
-1. **Waking up in the wreck.** When a new world is created, you appear next to the cryo pod, inside the *Meridienne* crater. Search the barrels: rations, scrap, flint, string. Each player gets their own loot (Lootr). The first quest also gives you a starter crate: 8 Meridienne scrap, 4 flint, 4 string, 16 oak planks, 4 oak logs, 8 sticks and 3 survival rations.
+1. **Waking up in the emergency module.** When a new world is created, you appear inside the *Meridienne* crater, sheltered in a sealed greenhouse: Ysora's air is not breathable (see "Ysora's oxygen"). Take the suit from the locker, then follow the chapter "Breathing on Ysora" of the book. Search the barrels: rations, scrap, flint, string. Each player gets their own loot (Lootr). The first quest also gives you a starter crate: 8 Meridienne scrap, 4 flint, 4 string, 16 oak planks, 4 oak logs, 8 sticks and 3 survival rations.
 2. **Regolith.** Gather 16 regolith blocks (`gscore:regolith`). Everything starts here. Make a wooden pickaxe, break regolith stone to get cobbled regolith stone, then craft a hammer (Ex Deorum).
 3. **The hull plate and the sieve.** The hull plate is the first component of the pack. It is needed for the oak sieve. You also need a string mesh to sieve.
 4. **Sieving regolith.** The sieve gives Meridienne scrap, flint, regolith ice, spirulina spores, pebbles and, more rarely, iron and copper ore chunks. The flint mesh gives better results later.
@@ -88,6 +88,19 @@ The book has 24 chapters, 541 quests and 7 groups. Story chapters follow the era
 The book is available in French and English. High technology serves the late game. It leads to Draconic Evolution, whose cores are required at stage 6 and for the Stellar Engine rings.
 
 ## 5. Systems unique to this pack
+
+### Ysora's oxygen
+
+The world's air is **not breathable** until the planet brings it back to life. Outside an air bubble and without a full suit, you lose **1 heart per second**. The emergency module where you wake up is a sealed greenhouse: two oaks, an **oxygen collector** (it draws air from the leaves of the tree next to it), an Ad Astra oxygen distributor and a **stellar harvester** that burns a **star shard**. The module's locker holds a full suit (helmet, suit, pants, boots) already full of oxygen.
+
+- **Do not cut the first oak**: without leaves, the bubble lasts about six minutes on its reserves, then goes out.
+- **Close the sliding door** behind you: left open it lets the air leak. A space is only airtight with full blocks and an Ad Astra sliding door.
+- **The star shard runs out**: about three game days (one real hour). Build lasting power first: Ad Astra's coal generator or solar panel, craftable early from Ysora materials. A quest gives you a second shard, there is no recipe for new ones.
+- **The suit** (four pieces) keeps 10 minutes of oxygen outside the bubble. A second distributor can be crafted (era 1).
+- **Creatures**: villagers and animals that are tamed, leashed or bred at your place breathe like you. Ysora's wild fauna is adapted and breathes everywhere.
+- **The air returns** with the planet: at stage 1 (Atmosphere) it is breathable in the biomes your pylons terraform; at stage 2 (Hydrosphere), everywhere. The "water to oxygen" recipe opens then too.
+
+The quest chapter "Breathing on Ysora" guides you step by step.
 
 ### The Genesis Core
 

@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Galactic Science : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.8.1 (jalons 1 à 8). Il demande GeckoLib (même version que le pack, 4.9.3).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.0 (jalons 1 à 9). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -18,6 +18,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Le Silence** (`gscore:silence`) : dimension finale que le dernier anneau ouvre par la Faille, avec son arène construite en code (voir plus bas).
 - **Cœur du Silence** (`gscore:silence_heart`) : boss final d'équipe, invoqué à l'autel de l'arène du Silence avec une offrande. Le vaincre rallume l'étoile d'Ysora : c'est la vraie fin de l'histoire (voir plus bas).
 - **Archives des Architectes** : ruines générées sur Ysora (`gscore:architect_ruin`) avec une épreuve de quatre glyphes, des Échos de pierre et une chambre au butin, **Décodeur** (`gscore:decoder`) qui transforme les fragments en recherches, et **recherches** (datapack) qui verrouillent réellement l'artisanat tant qu'on ne les connaît pas (voir plus bas).
+- **Oxygène d'Ysora** : l'air du monde principal est irrespirable (Ad Astra). Le module de secours de l'épave est une serre scellée avec deux chênes, un **Collecteur d'oxygène** (`gscore:oxygen_collector`, il fait de l'oxygène avec les feuilles), un distributeur d'Ad Astra et un **Récolteur stellaire** (`gscore:stellar_harvester`) qui brûle un **Éclat d'étoile** (`gscore:stellar_shard`). L'air redevient respirable par palier (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
 ## Le Cœur de Genèse
@@ -99,19 +100,56 @@ Les blocs du cadre, le contrôleur et le portail sont à l'épreuve du dragon et
 4. **Intérieur.** Sol en plaques de pierre lisse. Dans la baie ouverte de l'avant : la capsule cryogénique (socle de fer, lit de glace bleue, parois de verre bleuté, voyant lumineux, couvercle arraché appuyé sur le côté) et le poste de VESTA (lutrin face à la capsule, écran noir et cyan).
 5. **Fondations.** Sous chaque bloc de coque et de sol, le vide est comblé de régolithe jusqu'au sol (au plus 14 blocs : un tronçon au bord d'une falaise reste en surplomb). Rien ne flotte sur une pente.
 6. **Alentours.** Plaques de blindage, fragments orange, barres de fer tordues, éclats de verre teinté, taches de roche brûlée, et deux cheminées de béton avec un feu de camp allumé sur une botte de paille (colonne de fumée visible de loin, pas de bloc de feu, murs de deux blocs pour qu'on n'y marche pas par erreur).
-7. **Point d'apparition.** `setDefaultSpawnPos` sur la case devant le pied de la capsule, sous le ciel ouvert, et gamerule `spawnRadius` à 0 : tous les joueurs se réveillent exactement là.
+7. **Module de secours.** Une serre scellée de 15 x 9 x 8 blocs (plaques de coque et verre, toit à poutres et lanternes marines) posée sur le terrain libre le plus plat à 15 à 24 blocs du centre, alignée sur les axes du monde, terrain nivelé. À l'intérieur : deux chênes adultes sur des lits de terre (le premier à côté des machines, le second pour le bois), le Collecteur d'oxygène près du premier, un Oxygen Distributor d'Ad Astra à côté, le Récolteur stellaire chargé d'un Éclat d'étoile, et un baril de butin garanti. Les chênes sont poussés avec la fonctionnalité vanilla `oak` après l'écriture des blocs, et le premier est refait (autre forme) jusqu'à voir au moins 50 feuilles depuis le collecteur. Les machines sont amorcées (oxygène, énergie) pour que la bulle tienne dès la première seconde. Sortie : une porte coulissante d'Ad Astra de 3 x 3. Si Ad Astra manque, il n'y a ni distributeur ni porte.
+8. **Point d'apparition.** `setDefaultSpawnPos` à l'intérieur du module de secours, devant la porte (la capsule du fuselage reste, brisée, avec le poste de VESTA), et gamerule `spawnRadius` à 0 : tous les joueurs se réveillent exactement là, dans une bulle d'air. Sans module (aucun emplacement), c'est la case devant le pied de la capsule, sous le ciel ouvert.
 
 Si le pack n'a pas `gscore:hull_plating`, la coque et les débris passent en béton blanc.
 
 **Une seule fois.** Le monde est marqué (`PlanetState`) dès le premier démarrage, que l'épave ait été construite ou non. Elle n'est jamais reconstruite, et n'est jamais ajoutée à un monde déjà joué (le temps de jeu doit être à 0).
 
-**Butin.** Cinq barils, chacun avec une table de butin : cuisine `gscore:chests/meridian_galley` (deux barils : rations, algues séchées, pain, pommes de terre cuites, biscuits), soute `gscore:chests/meridian_cargo` (deux barils : ferraille, ficelle, silex, charbon, verre, parfois du blindage), laboratoire `gscore:chests/meridian_lab` (un baril : spores de spiruline, pousses de chêne, os, flacons, et toujours un seau). Aucun lingot de fer, aucun outil. Ces quantités complètent la caisse d'amorçage de la première quête sans la doubler.
+**Butin.** Six barils, chacun avec une table de butin : cuisine `gscore:chests/meridian_galley` (deux barils : rations, algues séchées, pain, pommes de terre cuites, biscuits), soute `gscore:chests/meridian_cargo` (deux barils : ferraille, ficelle, silex, charbon, verre, parfois du blindage), laboratoire `gscore:chests/meridian_lab` (un baril : spores de spiruline, pousses de chêne, os, flacons, et toujours un seau), et le coffre du module `gscore:chests/meridian_locker` (garanti, toujours le même : casque, combinaison (pleine, 1000 unités d'oxygène), pantalon et bottes spatiaux d'Ad Astra, et 2 pousses de chêne). Aucun lingot de fer, aucun outil. Ces quantités complètent la caisse d'amorçage de la première quête sans la doubler.
 
 Les tables nomment les objets du pack (espace `gscore`, comme le mod) seulement dans de petites tables `gscore:chests/parts/*`, chargées sous la condition NeoForge `neoforge:item_exists`. Sans le pack, ces tables n'existent pas et les tables principales les tirent à vide, sans erreur ni message. Un `minecraft:item` dont l'id n'existe pas ferait au contraire rejeter toute la table avec une erreur : c'est pourquoi le mod ne le fait jamais. Quand le pack n'a pas `gscore:hull_plating` pour les blocs, le mod le détecte au chargement et se replie sur le béton blanc.
 
 Dans le pack, Lootr transforme ces barils en barils Lootr au chargement du chunk (butin séparé par joueur). Les tables restent celles du mod.
 
 Sur un serveur dédié, le réglage `spawn-protection` de `server.properties` (16 par défaut) empêche les joueurs qui ne sont pas opérateurs de casser et de poser des blocs autour du point d'apparition, donc dans l'épave. Le mettre à 0.
+
+## L'oxygène d'Ysora
+
+Le jalon 9 appuie la survie sur le système d'oxygène d'**Ad Astra** (dépendance requise, `compileOnly` à la compilation depuis CurseMaven). Le mod ne code ni jauge, ni générateur, ni combinaison : il se branche sur ceux d'Ad Astra.
+
+**Air irrespirable.** Le pack surcharge `data/ad_astra/planets/earth.json` (datapack KubeJS) avec `"oxygen": false` : le monde principal est sans air, gravité et température inchangées. Hors d'une bulle de distributeur et sans combinaison complète pleine d'oxygène, toute créature qui doit respirer perd **2 points de vie (1 cœur) toutes les 20 ticks (1 s)**. Mesuré : une vache (10 PV) tombe de 10 à 0 en 5 s, un villageois (20 PV) tient 10 s. Le HUD d'oxygène et les dégâts sont ceux d'Ad Astra.
+
+**Respirabilité par palier** (`OxygenRules`, dans le monde principal seulement, réglable dans `gscore-oxygen-server.toml`) :
+
+| Cas | Respire ? |
+|---|---|
+| Dans la bulle d'un distributeur, ou combinaison complète avec de l'oxygène | oui (Ad Astra décide d'abord) |
+| Palier 1 (Atmosphère) ou plus, dans un biome `gscore:terraformed_*` | oui |
+| Palier 2 (Hydrosphère) ou plus | oui, partout |
+| Faune sauvage (animaux apparus d'eux-mêmes, et toute créature qui n'est ni joueur, ni villageois, ni apprivoisée, ni tenue en laisse, ni d'élevage) | oui, partout |
+| Joueurs, villageois (`AbstractVillager`), animaux apprivoisés (`TamableAnimal.isTame`, `AbstractHorse.isTamed`), créatures en laisse, animaux nés d'un élevage, poulets de l'espace de noms `chickens` ou de l'étiquette `gscore:livestock` | suivent la règle du joueur |
+
+Les animaux sont marqués par une pièce jointe de données `gscore:origin` : sauvage (apparition naturelle, génération de chunk, structure, générateur) ou élevé (`BabyEntitySpawnEvent`, reproduction). Un animal sans marque (œuf d'apparition, commande, œuf de poule) est traité comme un animal d'élevage. La règle est branchée sur `AdAstraEvents.EntityOxygenEvent`.
+
+**Mixin.** Une fois l'air respirable, Ad Astra continuerait de détruire feuilles, herbe et cultures à l'air libre, de bloquer l'apparition des animaux et de refuser torches et pousses. `AdAstraOxygenApiMixin` fait suivre au palier les réponses `OxygenApi.hasOxygen(Level)` et `hasOxygen(Level, BlockPos)` (même règle que ci-dessus). Sans effet hors du monde principal.
+
+**Collecteur d'oxygène** (`gscore:oxygen_collector`). Compte les blocs de l'étiquette `#minecraft:leaves` (persistants ou non) dans un cube de 5 blocs de rayon (11 x 11 x 11), toutes les secondes. Il consomme 2 FE par tick quand il produit, et fait `0,025 mB x feuilles` de `ad_astra:oxygen` par tick : 0 feuille, 0 oxygène ; 40 feuilles, 1 mB par tick, ce que boit un distributeur dont la bulle fait moins de 1500 blocs. Réservoir interne de 2000 mB, tampon d'énergie de 2000 FE, il pousse jusqu'à 200 mB par tick dans tout voisin qui accepte l'oxygène (distributeur, chargeur, réservoir, tuyau). Clic droit à main nue : feuilles vues, débit, réservoir, énergie. Sortie comparateur : remplissage du réservoir. Un chêne adulte bien feuillu donne 50 à 55 feuilles dans le cube.
+
+**Récolteur stellaire** (`gscore:stellar_harvester`) et **Éclat d'étoile** (`gscore:stellar_shard`). Le récolteur contient un éclat (clic droit avec lui pour le charger, accroupi et clic droit à main nue pour le retirer, ou casser le bloc). Il alimente en FE, sans câble, toute machine qui accepte de l'énergie dans un cube de 4 blocs de rayon, jusqu'à 200 FE par tick en tout, et un câble d'un autre mod peut aussi en tirer. Il ne brûle que ce que les machines prennent. La barre de durabilité de l'éclat est l'énergie restante (1 720 000 FE au départ). À zéro, l'éclat devient un `gscore:dead_star_shard` (sans explosion). Pas de recette pour un éclat neuf au palier 0 : un dans l'épave, un en récompense de quête. Sortie comparateur : charge restante.
+
+**Recette eau vers oxygène.** Ad Astra fait de l'oxygène avec de l'eau (`oxygen_loading`). Le pack la surcharge (`data/ad_astra/recipe/oxygen_loading/oxygen_from_oxygen_loading_water.json`) avec la condition `{"type": "gscore:stage_at_least", "stage": 2}` : elle n'existe qu'à partir de l'Hydrosphère, et l'arbre est la vraie source avant. La recette oxygène vers oxygène reste. Les données sont lues au chargement : quand le palier franchit un seuil demandé par une condition chargée (de 1 à 2, ou de 2 à 1, par exemple), le serveur recharge ses données tout seul (comme `/reload`, une ligne dans le journal), et une fois au démarrage d'un monde déjà au dessus d'un seuil.
+
+**Module de secours** (voir « L'épave de la Méridienne »). Serre scellée de 15 x 9 x 8 blocs (1080 cases, 1078 comptées par le distributeur pour une limite de 6000). Le distributeur d'Ad Astra exige un espace clos (`FloodFill3D.TEST_FULL_SEAL`) : une porte ordinaire, une barre de fer ou une clôture fuit, seule une porte coulissante d'Ad Astra ferme. La sortie est donc une `ad_astra:iron_sliding_door` de 3 x 3.
+
+**Chiffres mesurés** (serveur de test, 20 ticks par seconde, chunks chargés de force) :
+
+- Le distributeur de l'épave (bulle de 1078 cases) tire 21 FE par tick, le chargeur intégré environ 1,2 et le collecteur 2 quand il produit : le récolteur brûle **23 FE par tick** en régime établi (deux fenêtres de 2420 ticks : 55 660 et 55 900 FE).
+- Un éclat neuf de 1 720 000 FE (réglable, `shardTotalEnergy`) est mort après environ 73 000 ticks, soit **3,04 jours de jeu** (une heure réelle), en comptant le remplissage des tampons des machines (environ 50 000 FE, une fois). La bulle tient pendant tout ce temps, nuits comprises (rien ne dépend de l'heure), et s'éteint avec l'éclat.
+- Arbre coupé (toutes les feuilles retirées d'un coup) : le collecteur voit 0 feuille et la bulle tient encore entre 6 700 et 9 000 ticks (5,6 à 7,5 minutes) sur les réserves (deux réservoirs de 3000 mB dans le distributeur, 2000 mB dans le collecteur), puis s'éteint. Si le joueur ne coupe que les troncs, les feuilles disparaissent à leur rythme vanilla. Sur le serveur de test sans joueur, les feuilles de distance 7 ne sont pas tombées en 23 000 ticks : à vérifier avec un vrai joueur.
+
+Ce qui exige un vrai joueur : le HUD d'oxygène, la sensation des dégâts, la combinaison portée (seuls `/gscore oxygen entity` et les points de vie observés ont été vérifiés) et l'ouverture de la porte coulissante.
 
 ## Le Gardien du Cratère
 
@@ -347,8 +385,10 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | `data/<ns>/gscore/genesis_stage/<nom>.json` | exigence d'un palier : `stage` (1 à 6), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de séquence). Les paliers du mod sont dans `data/gscore/gscore/genesis_stage/` et un pack les remplace en réutilisant le même chemin |
 | `data/gscore/tags/block/terraformable.json` | blocs de surface que les pylônes convertissent |
 | `data/gscore/tags/entity_type/needs_biosphere.json` | animaux absents avant le palier 3 |
+| `data/gscore/tags/entity_type/livestock.json` | types d'entités toujours traités comme des animaux d'élevage pour l'oxygène (vide par défaut ; l'espace de noms `chickens` l'est déjà) |
+| condition `gscore:stage_at_least` | `{"type": "gscore:stage_at_least", "stage": 2}` dans `neoforge:conditions` de toute donnée rechargeable : vraie à partir de ce palier (le serveur recharge ses données au franchissement) |
 | `data/gscore/tags/item/gate_attunement/<destination>.json` | objets d'accord d'une Porte : `the_end`, `twilight_forest`, `the_nether` |
-| `data/gscore/loot_table/chests/meridian_*.json` | tables de butin de l'épave, et `chests/parts/*.json` pour les objets du pack (conditionnées par `neoforge:item_exists`) |
+| `data/gscore/loot_table/chests/meridian_*.json` | tables de butin de l'épave (dont `meridian_locker`, le coffre du module de secours), et `chests/parts/*.json` pour les objets du pack (conditionnées par `neoforge:item_exists`) |
 | `data/gscore/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
 | `data/gscore/advancement/genesis/` | progrès des paliers |
 | `data/gscore/advancement/boss/crater_guardian.json` | progrès accordé à la mort du Gardien du Cratère |
@@ -485,6 +525,23 @@ Section `[research]` : `shareInTeam` (`true`) : avec FTB Teams, la recherche est
 
 La structure elle-même (espacement, biomes) se règle par datapack, pas par cette config.
 
+### Oxygène
+
+Fichier serveur `gscore-oxygen-server.toml` (au même endroit que les autres fichiers `gscore-*-server.toml`).
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `[air] stageEverywhere` | `2` | palier à partir duquel l'air est respirable partout dans le monde principal (7 coupe la règle) |
+| `[air] stageTerraformed` | `1` | palier à partir duquel il l'est dans les biomes `gscore:terraformed_*` (7 coupe la règle) |
+| `[air] wildlifeAdapted` | `true` | la faune sauvage respire partout ; `false` : elle suit la règle du joueur |
+| `[collector] radius` | `5` | demi-côté du cube de feuilles vu par le collecteur |
+| `[collector] oxygenPerLeafPerTick` | `0.025` | mB d'oxygène par feuille et par tick |
+| `[collector] energyPerTick` | `2` | FE par tick en production |
+| `[collector] tank` | `2000` | mB du réservoir interne |
+| `[harvester] radius` | `4` | portée sans câble du récolteur stellaire |
+| `[harvester] maxOutputPerTick` | `200` | FE par tick au plus, toutes machines ensemble |
+| `[harvester] shardTotalEnergy` | `1720000` | FE d'un éclat neuf (environ 3 jours de jeu pour la baie de l'épave) |
+
 ## Commandes
 
 Permission de niveau 2.
@@ -504,6 +561,7 @@ Permission de niveau 2.
 - `/gscore silence lanterns <light|dark>` : allume toutes les lanternes, ou les éteint, comme si les joueurs l'avaient fait.
 - `/gscore silence attack <orbs|pull|beams|fragments>` : lance une attaque du Cœur tout de suite, même sans joueur dans l'arène. Pour tester.
 - `/gscore silence abort` : termine le combat sans victoire (ni butin, ni progrès) et répare l'arène.
+- `/gscore oxygen at <x y z>` : si l'air est respirable à cet endroit selon Ad Astra (bulle, palier, biome), avec le palier et le biome. `/gscore oxygen entity <cibles>` : si chaque créature respire, si elle suit la règle du joueur et son marquage `gscore:origin` (0 inconnu, 1 sauvage, 2 élevé). `/gscore oxygen recipe <id>` : si une recette est chargée (vérifie la recette eau vers oxygène). Pour tester.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
 - `/gscore ruin place <x y z> [rotation 0 à 3]` : construit une ruine des Architectes dont `x y z` est le centre du sol de la salle (première case d'air au dessus du sol), tournée de 0, 90, 180 ou 270 degrés. Pour tester et pour les cartes.
 - `/gscore ruin info <x y z>` : retrouve la dalle de la ruine à moins de 12 blocs (sur toute la hauteur) et affiche l'ordre des symboles, l'avancée, si elle est résolue, la position des glyphes (et leur symbole) et de la porte.
@@ -515,7 +573,7 @@ Permission de niveau 2.
 
 ## Construire le mod
 
-Java 21, Gradle fourni (`gradlew`). GeckoLib est récupéré dans le dépôt Maven de GeckoLib (version `geckolib_version` de `gradle.properties`, la même que celle du pack) et déclaré dépendance requise dans `neoforge.mods.toml`.
+Java 21, Gradle fourni (`gradlew`). GeckoLib est récupéré dans le dépôt Maven de GeckoLib (version `geckolib_version` de `gradle.properties`, la même que celle du pack) et déclaré dépendance requise dans `neoforge.mods.toml`. Ad Astra l'est de même (`adastra_version`), mais seulement en `compileOnly` depuis CurseMaven (`adastra_file_id` : le jar du pack, projet 635042). Le lancement `gradlew runServer` demande donc Ad Astra et ses bibliothèques dans le dossier `mods` du dossier d'exécution.
 
 ```
 gradlew build
@@ -530,6 +588,8 @@ gradlew build -PbuildDirOverride=G:/dev-tmp/galactic/mod-build
 puis copier le jar dans `companion-mod/build/libs/` : `python tools/packtool.py server` y prend les jars `gscore-*.jar` pour les mettre dans le serveur de test.
 
 Les textures sont générées par `python tools/gen_textures.py` (Pillow requis), de façon déterministe. Celles des Portes (cadre, contrôleur, portail animé) le sont par `python tools/gen_gate_textures.py`.
+
+Les textures, modèles et états de blocs de l'oxygène (collecteur, récolteur, éclats) sont écrits par `python tools/gen_oxygen_textures.py` (Pillow requis).
 
 Les textures du Moteur Stellaire et du Silence (dont la Faille animée) le sont par `python tools/gen_engine_textures.py`.
 
