@@ -12,6 +12,7 @@ global.GS_OBTENTION = {
   helion_credit: "récompense de quête",
   incomplete_atmospheric_mechanism: "étape Create",
   incomplete_servo_actuator: "étape Create",
+  incomplete_wind_rotor: "étape Create",
   guardian_core: "butin de boss",
   star_heart: "butin de boss",
   shadow_orb: "projectile de boss",

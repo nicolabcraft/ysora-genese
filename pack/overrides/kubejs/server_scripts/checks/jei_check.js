@@ -27,7 +27,7 @@ ServerEvents.loaded(event => {
     if (typeof node === 'object') {
       if (typeof node.id === 'string') sorties.add(node.id)
       if (typeof node.item === 'string') sorties.add(node.item)
-      for (const k of Object.keys(node)) {
+      for (let k of Object.keys(node)) {
         if (k === 'id' || k === 'item' || k === 'count' || k === 'chance') continue
         collect(node[k])
       }
@@ -35,14 +35,14 @@ ServerEvents.loaded(event => {
   }
   const jeiHolders = server.recipeManager.getRecipes().toArray()
   for (let i = 0; i < jeiHolders.length; i++) {
-    const jeiHolder = jeiHolders[i]
+    let jeiHolder = jeiHolders[i]
     idsRecettes.add(String(jeiHolder.id()))
     try {
-      const jeiRes = Recipe.CODEC.encodeStart(ops, jeiHolder.value())
-      const jeiOpt = jeiRes.result()
+      let jeiRes = Recipe.CODEC.encodeStart(ops, jeiHolder.value())
+      let jeiOpt = jeiRes.result()
       if (!jeiOpt.isPresent()) continue
-      const jeiJson = JSON.parse(String(jeiOpt.get()))
-      for (const k of ['result', 'results', 'output', 'outputs']) {
+      let jeiJson = JSON.parse(String(jeiOpt.get()))
+      for (let k of ['result', 'results', 'output', 'outputs']) {
         if (jeiJson[k] !== undefined) collect(jeiJson[k])
       }
     } catch (e) { /* recette illisible : ignorée */ }
@@ -52,7 +52,7 @@ ServerEvents.loaded(event => {
   const cles = BuiltInRegistries.ITEM.keySet().toArray()
   const ids = []
   for (let i = 0; i < cles.length; i++) {
-    const id = String(cles[i])
+    let id = String(cles[i])
     if (id.startsWith('gscore:')) ids.push(id)
   }
   ids.sort()

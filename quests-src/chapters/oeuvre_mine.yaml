@@ -1,0 +1,240 @@
+id: oeuvre_mine
+group: oeuvres
+icon: gscore:ysorite_drillhead
+order: 2
+title: {fr: "Grande œuvre 2 : La grande mine d'ysorite", en: "Great work 2: The Great Ysorite Mine"}
+subtitle: {fr: "L'alliage d'Ysora, fondu au four à arc", en: "Ysora's alloy, melted in the arc furnace"}
+quests:
+  - id: annonce
+    dependencies: [hydrosphere:circuit]
+    title: {fr: "La grande mine d'ysorite", en: "The Great Ysorite Mine"}
+    subtitle: {fr: "Grande œuvre de l'ère 2", en: "Great work of era 2"}
+    icon: gscore:ysorite_drillhead
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 24.&r"
+        - "Les Architectes ont laissé en profondeur un alliage que je n'ai pas su nommer : l'&eysorite&r. Il ne se trouve pas, il se &eforge&r : de l'acier, du nickel des veines, du coke, et un four à arc qui ne s'éteint pas."
+        - ""
+        - "Il faut &equatre fours à arc&r, de l'&eacier&r en quantité, et de l'&eingénierie lourde&r : pompes, composants d'acier, circuits à lampes. Assemblés à l'établi d'ingénieur, ils donnent la &etête de la grande mine&r."
+        - ""
+        - "&7Le Cœur de Genèse la réclamera pour le palier Biosphère.&r"
+      en:
+        - "&7VESTA log, day 24.&r"
+        - "The Architects left a deep alloy I could not name: &eysorite&r. It is not found, it is &eforged&r: steel, nickel from the veins, coke, and an arc furnace that never goes out."
+        - ""
+        - "It takes &efour arc furnaces&r, &esteel&r in quantity, and &eheavy engineering&r: pumps, steel components, valve circuits. Assembled at the engineer's workbench, they make the &ehead of the great mine&r."
+        - ""
+        - "&7The Genesis Core will ask for it for the Biosphere stage.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 4}
+      - {credits: 1}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan de la mine", en: "The mine's plan"}
+    subtitle: {fr: "Acier, fours, ysorite, ingénierie", en: "Steel, furnaces, ysorite, engineering"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_mine_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r &e24 lingots d'acier&r, &e12 poudres de nickel&r et &e12 poudres de coke&r. &e2.&r &eQuatre fours à arc&r (multibloc IE) et leurs électrodes. &e3.&r &eDouze lingots d'ysorite&r : deux aciers, un nickel, un coke par lingot. &e4.&r Pompes, composants d'acier, blocs d'ingénierie, circuits à lampes. &e5.&r L'établi d'ingénieur assemble la tête."
+        - ""
+        - "&7L'excavatrice est facultative : elle donne du nickel, mais le tamis et le broyeur en donnent aussi.&r"
+      en:
+        - {image: "gscore:textures/quests/oeuvre_mine_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r &e24 steel ingots&r, &e12 nickel dusts&r and &e12 coke dusts&r. &e2.&r &eFour arc furnaces&r (IE multiblock) and their electrodes. &e3.&r &eTwelve ysorite ingots&r: two steel, one nickel, one coke per ingot. &e4.&r Pumps, steel components, engineering blocks, valve circuits. &e5.&r The engineer's workbench assembles the head."
+        - ""
+        - "&7The excavator is optional: it gives nickel, but the sieve and the crusher give some too.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: acier
+    dependencies: [plan]
+    title: {fr: "Vingt-quatre lingots d'acier", en: "Twenty-four steel ingots"}
+    subtitle: {fr: "Du fer, du coke, un haut-fourneau", en: "Iron, coke, a blast furnace"}
+    icon: immersiveengineering:ingot_steel
+    description:
+      fr:
+        - "Deux lingots d'acier par lingot d'ysorite : &e24&r pour les douze. Vous avez déjà fait de l'acier pour le Cœur ; faites-en en plus, le haut-fourneau ne demande qu'un peu de temps."
+      en:
+        - "Two steel ingots per ysorite ingot: &e24&r for the twelve. You already made steel for the Core; make more, the blast furnace only asks for a little time."
+    tasks:
+      - {type: "item", item: "immersiveengineering:ingot_steel", count: 24}
+    rewards:
+      - {credits: 2}
+      - {type: "item", item: "immersiveengineering:coal_coke", count: 8}
+
+  - id: poudres
+    dependencies: [plan]
+    title: {fr: "Nickel et coke en poudre", en: "Nickel and coke dust"}
+    subtitle: {fr: "Douze et douze", en: "Twelve and twelve"}
+    icon: immersiveengineering:dust_nickel
+    description:
+      fr:
+        - "&e12 poudres de nickel&r : le tamis à maille de fer donne des morceaux de nickel, que le broyeur d'Immersive Engineering réduit en poudre. &e12 poudres de coke&r : le coke passe lui aussi au broyeur."
+        - ""
+        - "L'excavatrice, si vous l'avez, apporte du nickel par veines entières."
+      en:
+        - "&e12 nickel dusts&r: the iron-mesh sieve gives nickel chunks, which the Immersive Engineering crusher turns to dust. &e12 coke dusts&r: coke also goes through the crusher."
+        - ""
+        - "The excavator, if you have one, brings nickel by whole veins."
+    tasks:
+      - {type: "item", item: "immersiveengineering:dust_nickel", count: 12}
+      - {type: "item", item: "immersiveengineering:dust_coke", count: 12}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 3}
+
+  - id: fours
+    dependencies: [plan]
+    title: {fr: "Quatre fours à arc", en: "Four arc furnaces"}
+    subtitle: {fr: "Un multibloc, quatre fois", en: "One multiblock, four times"}
+    icon: immersiveengineering:arc_furnace
+    description:
+      fr:
+        - "Le &efour à arc&r est un multibloc d'Immersive Engineering, assemblé au marteau. Chacun demande &etrois électrodes de graphite&r et beaucoup de courant : prévoyez une ligne haute tension."
+        - ""
+        - "Quatre fours travaillent quatre fois plus vite : douze lingots, c'est 12 fusions de 20 secondes chacune."
+      en:
+        - "The &earc furnace&r is an Immersive Engineering multiblock, assembled with the hammer. Each needs &ethree graphite electrodes&r and a lot of power: plan a high-voltage line."
+        - ""
+        - "Four furnaces work four times as fast: twelve ingots is 12 melts of 20 seconds each."
+    tasks:
+      - {type: "advancement", advancement: "immersiveengineering:multiblocks/mb_arcfurnace"}
+      - {type: "item", item: "immersiveengineering:graphite_electrode", count: 12}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: ysorite
+    dependencies: [acier, poudres, fours]
+    title: {fr: "Douze lingots d'ysorite", en: "Twelve ysorite ingots"}
+    subtitle: {fr: "L'alliage d'Ysora", en: "Ysora's alloy"}
+    icon: gscore:ysorite_ingot
+    description:
+      fr:
+        - "Dans le four à arc : &edeux lingots d'acier&r en entrée, &eune poudre de nickel&r et &eune poudre de coke&r en additifs. Il en sort un &elingot d'ysorite&r, orange sombre, veiné de nickel."
+        - ""
+        - "Douze fois. Les scories (&escories&r) se jettent ou se recyclent."
+      en:
+        - "In the arc furnace: &etwo steel ingots&r as input, &eone nickel dust&r and &eone coke dust&r as additives. Out comes an &eysorite ingot&r, dark orange, veined with nickel."
+        - ""
+        - "Twelve times. The slag can be thrown away or recycled."
+    tasks:
+      - {type: "item", item: "gscore:ysorite_ingot", count: 12}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: ingenierie
+    dependencies: [plan]
+    title: {fr: "L'ingénierie lourde", en: "Heavy engineering"}
+    subtitle: {fr: "Pompes, composants, blocs, circuits", en: "Pumps, components, blocks, circuits"}
+    icon: immersiveengineering:heavy_engineering
+    description:
+      fr:
+        - "La tête de la mine demande &edeux circuits à lampes&r, &edeux pompes à fluide&r, &equatre composants d'acier&r, &edeux blocs d'ingénierie lourde&r et &edeux d'ingénierie légère&r. Tout se fabrique à l'établi d'ingénieur ou à l'établi normal."
+      en:
+        - "The mine's head needs &etwo valve circuits&r, &etwo fluid pumps&r, &efour steel components&r, &etwo heavy engineering blocks&r and &etwo light engineering blocks&r. All made at the engineer's workbench or a normal one."
+    tasks:
+      - {type: "item", item: "gscore:valve_circuit", count: 2}
+      - {type: "item", item: "immersiveengineering:fluid_pump", count: 2}
+      - {type: "item", item: "immersiveengineering:component_steel", count: 4}
+      - {type: "item", item: "immersiveengineering:heavy_engineering", count: 2}
+      - {type: "item", item: "immersiveengineering:light_engineering", count: 2}
+    rewards:
+      - {credits: 4}
+      - {type: "item", item: "immersiveengineering:steel_scaffolding_standard", count: 8}
+
+  - id: excavatrice
+    dependencies: [plan]
+    title: {fr: "L'excavatrice", en: "The excavator"}
+    subtitle: {fr: "Facultatif : creuser pour de vrai", en: "Optional: dig for real"}
+    icon: immersiveengineering:bucket_wheel
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "Si vous voulez de vrais gisements de nickel, montez l'&eexcavatrice&r (voir le chapitre Industrie). Une veine de &epentlandite&r vous donne du nickel et du fer par milliers."
+      en:
+        - "If you want real nickel deposits, build the &eexcavator&r (see the Industry chapter). A &epentlandite&r vein gives nickel and iron by the thousand."
+    tasks:
+      - {type: "advancement", advancement: "immersiveengineering:multiblocks/mb_excavator"}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: oeuvre
+    dependencies: [ysorite, ingenierie]
+    title: {fr: "Assembler la tête de la mine", en: "Assemble the mine's head"}
+    subtitle: {fr: "L'établi d'ingénieur", en: "The engineer's workbench"}
+    icon: gscore:ysorite_drillhead
+    description:
+      fr:
+        - "À l'établi d'ingénieur, avec le plan &eComposants&r : &edouze lingots d'ysorite&r, &edeux circuits à lampes&r, &edeux pompes&r, &equatre composants d'acier&r, &edeux blocs lourds&r et &edeux légers&r."
+        - ""
+        - "&aVous tenez la tête de la grande mine.&r Elle brille d'un orange que je n'ai vu qu'une fois, sur le métal de la Méridienne."
+      en:
+        - "At the engineer's workbench, with the &eComponents&r blueprint: &etwelve ysorite ingots&r, &etwo valve circuits&r, &etwo pumps&r, &efour steel components&r, &etwo heavy blocks&r and &etwo light ones&r."
+        - ""
+        - "&aYou hold the head of the great mine.&r It shines with an orange I have seen only once, on the Meridian's metal."
+    tasks:
+      - {type: "item", item: "gscore:ysorite_drillhead"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere2}
+      - {credits: 8}
+      - {type: "item", item: "gscore:valve_circuit", count: 4}
+      - {type: "item", item: "gscore:pressure_cell", count: 2}
+      - {type: xp_levels, amount: 8}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir la mine au Cœur", en: "Offer the mine to the Core"}
+    subtitle: {fr: "Palier 3 : Biosphère", en: "Stage 3: Biosphere"}
+    icon: gscore:genesis_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "La tête de la grande mine est l'un des ingrédients du palier Biosphère. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Biosphère)."
+        - ""
+        - "&7Cette quête se termine quand le palier 3 est atteint.&r"
+      en:
+        - "The mine's head is one of the ingredients of the Biosphere stage. Put it in the &eGenesis Core&r with the rest (Biosphere chapter)."
+        - ""
+        - "&7This quest completes when stage 3 is reached.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:genesis/stage_3"}
+    rewards:
+      - {credits: 5}
+      - {type: xp_levels, amount: 6}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : la profondeur", en: "VESTA log: the deep"}
+    subtitle: {fr: "Sous la poussière", en: "Under the dust"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 2.&r"
+        - "L'ysorite est plus lourde que l'acier et plus froide qu'elle devrait l'être. Quand je la mesure, elle répond un peu en retard, comme si elle écoutait avant de parler."
+        - ""
+        - "Je ne crois pas qu'elle soit morte. Je crois qu'elle &eattendait&r."
+      en:
+        - "&7VESTA log, archive 2.&r"
+        - "Ysorite is heavier than steel and colder than it should be. When I measure it, it answers a little late, as if it listened before speaking."
+        - ""
+        - "I do not think it is dead. I think it was &ewaiting&r."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}

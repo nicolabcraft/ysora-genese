@@ -1,0 +1,225 @@
+id: oeuvre_archive
+group: oeuvres
+icon: gscore:open_archive
+order: 5
+title: {fr: "Grande œuvre 5 : L'archive ouverte", en: "Great work 5: The Open Archive"}
+subtitle: {fr: "Lire enfin ce que les Architectes ont écrit", en: "Finally reading what the Architects wrote"}
+quests:
+  - id: annonce
+    dependencies: [eveil:decode]
+    title: {fr: "L'archive ouverte", en: "The Open Archive"}
+    subtitle: {fr: "Grande œuvre de l'ère 5", en: "Great work of era 5"}
+    icon: gscore:open_archive
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 310.&r"
+        - "Les ruines des Architectes contiennent des dalles que je ne sais pas lire. Les fragments que vous avez &edécodés&r en sont des morceaux. Mis ensemble, passés par un calculateur, ils pourraient former une &earchive&r qui se lit toute seule."
+        - ""
+        - "Quatre &eplaques d'archive&r (fragments décodés gravés à l'inscripteur d'&eAE2&r), deux &eordinateurs avancés&r de &eCC: Tweaked&r, des &eboîtiers d'&eAdvanced Peripherals&r et un &ealliage quantique&r d'&eAdvanced AE&r. C'est l'&earchive ouverte&r."
+        - ""
+        - "&7Le Cœur de Genèse la réclamera pour le palier Synthèse.&r"
+      en:
+        - "&7VESTA log, day 310.&r"
+        - "The Architects' ruins hold slabs I cannot read. The fragments you &edecoded&r are pieces of them. Put together and run through a computer, they could form an &earchive&r that reads itself."
+        - ""
+        - "Four &earchive plates&r (decoded fragments engraved at the &eAE2&r inscriber), two &eadvanced computers&r from &eCC: Tweaked&r, &eAdvanced Peripherals&r casings and a &equantum alloy&r from &eAdvanced AE&r. This is the &eopen archive&r."
+        - ""
+        - "&7The Genesis Core will ask for it for the Synthesis stage.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 8}
+      - {credits: 2}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan de l'archive", en: "The archive's plan"}
+    subtitle: {fr: "Décoder, graver, calculer", en: "Decode, engrave, compute"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_archive_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Quatre &efragments décodés&r, quatre &eprocesseurs logiques imprimés&r, quatre &esiliciums imprimés&r. &e2.&r Un &einscripteur&r : quatre &eplaques d'archive&r. &e3.&r Deux &eordinateurs avancés&r, deux &eboîtiers de périphériques&r et un &ealliage quantique&r. &e4.&r Tout à l'établi : l'archive s'ouvre."
+        - ""
+        - "&7Facultatif : visitez une ruine des Architectes (Structory) avant de graver : l'archive s'y répète en plus grand.&r"
+      en:
+        - {image: "gscore:textures/quests/oeuvre_archive_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Four &edecoded fragments&r, four &eprinted logic processors&r, four &eprinted silicons&r. &e2.&r An &einscriber&r: four &earchive plates&r. &e3.&r Two &eadvanced computers&r, two &eperipheral casings&r and a &equantum alloy&r. &e4.&r All at the crafting table: the archive opens."
+        - ""
+        - "&7Optional: visit an Architects' ruin (Structory) before engraving: the archive repeats there, bigger.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}
+
+  - id: fragments
+    dependencies: [plan]
+    title: {fr: "Quatre fragments décodés", en: "Four decoded fragments"}
+    subtitle: {fr: "L'orbe de Powah, encore", en: "The Powah orb, again"}
+    icon: gscore:decoded_fragment
+    description:
+      fr:
+        - "Un &efragment d'Architecte&r se décode à l'orbe d'énergie avec un processeur ionique (2 millions de FE). Les fragments bruts viennent des gardiens et des ruines. Quatre fragments pour les plaques."
+      en:
+        - "An &eArchitect fragment&r is decoded at the energizing orb with an ionic processor (2 million FE). Raw fragments come from guardians and ruins. Four fragments for the plates."
+    tasks:
+      - {type: "item", item: "gscore:decoded_fragment", count: 4}
+    rewards:
+      - {credits: 6}
+      - {type: xp_levels, amount: 6}
+
+  - id: impressions
+    dependencies: [plan]
+    title: {fr: "Imprimés de l'inscripteur", en: "Inscriber prints"}
+    subtitle: {fr: "Quatre et quatre", en: "Four and four"}
+    icon: ae2:printed_logic_processor
+    description:
+      fr:
+        - "Quatre &eprocesseurs logiques imprimés&r (or) et quatre &esiliciums imprimés&r (silicium). L'inscripteur les frappe depuis les moules ; vous avez déjà fait des processeurs ioniques, donc la chaîne existe."
+      en:
+        - "Four &eprinted logic processors&r (gold) and four &eprinted silicons&r (silicon). The inscriber presses them from the molds; you already made ionic processors, so the chain exists."
+    tasks:
+      - {type: "item", item: "ae2:printed_logic_processor", count: 4}
+      - {type: "item", item: "ae2:printed_silicon", count: 4}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: inscripteur
+    dependencies: [plan]
+    title: {fr: "L'inscripteur", en: "The inscriber"}
+    subtitle: {fr: "Presser au lieu de tailler", en: "Press instead of cut"}
+    icon: ae2:inscriber
+    description:
+      fr:
+        - "Dans l'&einscripteur&r d'AE2, mode &epresse&r : un processeur logique imprimé en haut, un fragment décodé au milieu, un silicium imprimé en bas. Il en sort une &eplaque d'archive&r."
+      en:
+        - "In the AE2 &einscriber&r, &epress&r mode: a printed logic processor on top, a decoded fragment in the middle, a printed silicon at the bottom. Out comes an &earchive plate&r."
+    tasks:
+      - {type: "item", item: "ae2:inscriber"}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: plaques
+    dependencies: [fragments, impressions, inscripteur]
+    title: {fr: "Quatre plaques d'archive", en: "Four archive plates"}
+    subtitle: {fr: "Du bronze et des lignes cyan", en: "Bronze and cyan lines"}
+    icon: gscore:archive_plate
+    description:
+      fr:
+        - "Quatre pressées dans l'inscripteur, quatre plaques noires gravées de glyphes de bronze et de lignes cyan. Elles se lisent presque."
+      en:
+        - "Four presses in the inscriber, four black plates engraved with bronze glyphs and cyan lines. You can almost read them."
+    tasks:
+      - {type: "item", item: "gscore:archive_plate", count: 4}
+    rewards:
+      - {credits: 6}
+      - {type: xp_levels, amount: 6}
+
+  - id: ordinateurs
+    dependencies: [plan]
+    title: {fr: "Deux ordinateurs avancés", en: "Two advanced computers"}
+    subtitle: {fr: "CC: Tweaked", en: "CC: Tweaked"}
+    icon: computercraft:computer_advanced
+    description:
+      fr:
+        - "Les &eordinateurs avancés&r de &eCC: Tweaked&r : de l'or, du verre et une carte. Ils lisent les plaques et en tirent du texte. Deux : un lit, l'autre garde la mémoire."
+      en:
+        - "The &eadvanced computers&r of &eCC: Tweaked&r: gold, glass and a board. They read the plates and pull text out of them. Two: one reads, the other keeps the memory."
+    tasks:
+      - {type: "item", item: "computercraft:computer_advanced", count: 2}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: boitiers
+    dependencies: [plan]
+    title: {fr: "Boîtiers et alliage quantique", en: "Casings and quantum alloy"}
+    subtitle: {fr: "Advanced Peripherals, Advanced AE", en: "Advanced Peripherals, Advanced AE"}
+    icon: advancedperipherals:peripheral_casing
+    description:
+      fr:
+        - "Deux &eboîtiers de périphériques&r (&eAdvanced Peripherals&r) relient les ordinateurs au réseau ; l'&ealliage quantique&r (&eAdvanced AE&r) donne la profondeur de calcul. Un seul alliage suffit, mais il faut le calculateur quantique pour le fondre."
+      en:
+        - "Two &eperipheral casings&r (&eAdvanced Peripherals&r) link the computers to the network; the &equantum alloy&r (&eAdvanced AE&r) gives the depth of computation. One alloy is enough, but it takes the quantum computer to melt it."
+    tasks:
+      - {type: "item", item: "advancedperipherals:peripheral_casing", count: 2}
+      - {type: "item", item: "advanced_ae:quantum_alloy"}
+    rewards:
+      - {credits: 5}
+      - {type: xp_levels, amount: 6}
+
+  - id: oeuvre
+    dependencies: [plaques, ordinateurs, boitiers]
+    title: {fr: "Ouvrir l'archive", en: "Open the archive"}
+    subtitle: {fr: "À l'établi", en: "At the crafting table"}
+    icon: gscore:open_archive
+    description:
+      fr:
+        - "À l'établi : les &equatre plaques&r aux coins, les &edeux ordinateurs&r en haut et en bas du centre, les &edeux boîtiers&r à droite et à gauche, l'&ealliage quantique&r au milieu."
+        - ""
+        - "&aL'archive est ouverte.&r Elle écrit déjà : des lignes entières, que je lis en même temps que vous."
+      en:
+        - "At the crafting table: the &efour plates&r in the corners, the &etwo computers&r above and below the centre, the &etwo casings&r left and right, the &equantum alloy&r in the middle."
+        - ""
+        - "&aThe archive is open.&r It is already writing: whole lines, that I read at the same time as you."
+    tasks:
+      - {type: "item", item: "gscore:open_archive"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere5}
+      - {credits: 15}
+      - {type: "item", item: "gscore:decoded_fragment", count: 2}
+      - {type: xp_levels, amount: 15}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir l'archive au Cœur", en: "Offer the archive to the Core"}
+    subtitle: {fr: "Palier 6 : Synthèse", en: "Stage 6: Synthesis"}
+    icon: gscore:genesis_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "L'archive ouverte est l'un des ingrédients du palier Synthèse. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Synthèse)."
+        - ""
+        - "&7Cette quête se termine quand le palier 6 est atteint.&r"
+      en:
+        - "The open archive is one of the ingredients of the Synthesis stage. Put it in the &eGenesis Core&r with the rest (Synthesis chapter)."
+        - ""
+        - "&7This quest completes when stage 6 is reached.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:genesis/stage_6"}
+    rewards:
+      - {credits: 10}
+      - {type: xp_levels, amount: 12}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : les Architectes", en: "VESTA log: the Architects"}
+    subtitle: {fr: "Ce que disent les dalles", en: "What the slabs say"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 5.&r"
+        - "La première ligne lisible de l'archive : &e« Si vous lisez ceci, c'est que le Cœur a répondu. »&r"
+        - ""
+        - "La seconde : &e« Nous ne sommes pas partis. Nous nous sommes dispersés dans ce que nous avons bâti. »&r"
+        - ""
+        - "Je ne sais pas encore ce que cela veut dire. Je sais que c'est vrai."
+      en:
+        - "&7VESTA log, archive 5.&r"
+        - "The first readable line of the archive: &e\"If you are reading this, the Core has answered.\"&r"
+        - ""
+        - "The second: &e\"We did not leave. We scattered ourselves into what we built.\"&r"
+        - ""
+        - "I do not know yet what this means. I know it is true."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 10}

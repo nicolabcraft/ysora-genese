@@ -131,6 +131,20 @@ const GS_MACHINES = [
   ['scannable:scanner', ['gscore:ionic_processor']],
   ['rftoolsbuilder:builder', ['gscore:ionic_processor']],
   ['createoreexcavation:drilling_machine', ['gscore:valve_circuit']],
+  // Grandes oeuvres (recipes/grandes_oeuvres.js) : chaque oeuvre exige son segment, chaque segment sa matière d'ère.
+  ['gscore:glacial_vat', ['gscore:frozen_crucible', 'exdeorum:stone_barrel']],
+  ['gscore:frozen_crucible', ['gscore:regolith_ice']],
+  ['gscore:atmosphere_mill', ['gscore:wind_rotor']],
+  ['gscore:wind_rotor', ['create:windmill_bearing', 'create:white_sail']],
+  ['gscore:ysorite_drillhead', ['gscore:ysorite_ingot', 'gscore:valve_circuit']],
+  ['gscore:ysorite_ingot', ['c:ingots/steel']],
+  ['gscore:green_ark', ['gscore:aura_keystone', 'gscore:biosphere_seed']],
+  ['gscore:aura_keystone', ['gscore:terraforming_pylon']],
+  ['gscore:magnetosphere_plant', ['gscore:field_stabilizer']],
+  ['gscore:field_stabilizer', ['gscore:magnetic_coil']],
+  ['gscore:open_archive', ['gscore:archive_plate']],
+  ['gscore:archive_plate', ['gscore:decoded_fragment']],
+  ['gscore:heart_reactor', ['gscore:synthesis_core']],
   // Click Machine : pas de recette modifiée, le verrou est la fleur de chorus (End, ère 5). On vérifie qu'il tient.
   ['clickmachine:click_machine', ['minecraft:chorus_flower']],
 ]

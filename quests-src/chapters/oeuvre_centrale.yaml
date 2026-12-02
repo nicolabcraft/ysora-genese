@@ -1,0 +1,227 @@
+id: oeuvre_centrale
+group: oeuvres
+icon: gscore:magnetosphere_plant
+order: 4
+title: {fr: "Grande œuvre 4 : La centrale de la Magnétosphère", en: "Great work 4: The Magnetosphere Plant"}
+subtitle: {fr: "Quatre stabilisateurs pour retenir les tempêtes", en: "Four stabilizers to hold back the storms"}
+quests:
+  - id: annonce
+    dependencies: [magnetosphere:bobine]
+    title: {fr: "La centrale de la Magnétosphère", en: "The Magnetosphere Plant"}
+    subtitle: {fr: "Grande œuvre de l'ère 4", en: "Great work of era 4"}
+    icon: gscore:magnetosphere_plant
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&7Journal de VESTA, jour 140.&r"
+        - "Les tempêtes solaires reviennent par vagues. Un champ magnétique tiendrait, mais il faut une &ecentrale&r qui ne vacille pas : un réacteur de fission pour la chaleur, une turbine pour le courant, et des &estabilisateurs de champ&r pour que l'ensemble ne s'emballe jamais."
+        - ""
+        - "Quatre &estabilisateurs&r (bobines magnétiques saturées de diamant), un &eassemblage de combustible&r et un &erotor de turbine&r, chargés à l'&eorbe d'énergie&r de &ePowah&r. C'est la &ecentrale de la Magnétosphère&r."
+        - ""
+        - "&7Le Cœur de Genèse la réclamera pour le palier Éveil.&r"
+      en:
+        - "&7VESTA log, day 140.&r"
+        - "Solar storms come back in waves. A magnetic field would hold, but it takes a &eplant&r that never wavers: a fission reactor for heat, a turbine for current, and &efield stabilizers&r so the whole never runs away."
+        - ""
+        - "Four &estabilizers&r (magnetic coils saturated with diamond), a &efuel assembly&r and a &eturbine rotor&r, charged at the &eenergizing orb&r of &ePowah&r. This is the &eMagnetosphere Plant&r."
+        - ""
+        - "&7The Genesis Core will ask for it for the Awakening stage.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 6}
+      - {credits: 1}
+
+  - id: plan
+    dependencies: [annonce]
+    title: {fr: "Le plan de la centrale", en: "The plant's plan"}
+    subtitle: {fr: "Stabiliser, alimenter, charger", en: "Stabilize, fuel, charge"}
+    icon: minecraft:map
+    description:
+      fr:
+        - {image: "gscore:textures/quests/oeuvre_centrale_fr.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Quatre &ebobines magnétiques&r (celles du Cœur sont déjà prises). &e2.&r De l'&eenrichi de diamant&r et un &einfuseur métallurgique&r : quatre &estabilisateurs&r. &e3.&r Un &emultibloc de fission&r (ports, assemblage de combustible) et &edeux turbines&r. &e4.&r Un &eorbe d'énergie&r de Powah, chargé de 20 millions de FE : la centrale se forge."
+      en:
+        - {image: "gscore:textures/quests/oeuvre_centrale_en.png", width: 250, height: 120, align: "center"}
+        - ""
+        - "&e1.&r Four &emagnetic coils&r (the Core's are already spent). &e2.&r &eEnriched diamond&r and a &emetallurgic infuser&r: four &estabilizers&r. &e3.&r A &efission multiblock&r (ports, fuel assembly) and &etwo turbines&r. &e4.&r A Powah &eenergizing orb&r, charged with 20 million FE: the plant is forged."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 4}
+
+  - id: bobines
+    dependencies: [plan]
+    title: {fr: "Quatre bobines de plus", en: "Four more coils"}
+    subtitle: {fr: "Électro-aimants et résonance", en: "Electromagnets and resonance"}
+    icon: gscore:magnetic_coil
+    description:
+      fr:
+        - "Une &ebobine magnétique&r demande deux électro-aimants (NuclearCraft), un alliage de Résonance, un processeur ionique et du fil de cuivre. Quatre de plus que celles du Cœur."
+      en:
+        - "A &emagnetic coil&r takes two electromagnets (NuclearCraft), a resonance alloy, an ionic processor and copper wire. Four more than the Core's."
+    tasks:
+      - {type: "item", item: "gscore:magnetic_coil", count: 4}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: diamant
+    dependencies: [plan]
+    title: {fr: "Du diamant enrichi", en: "Enriched diamond"}
+    subtitle: {fr: "L'infusion qui sature", en: "The infusion that saturates"}
+    icon: mekanism:metallurgic_infuser
+    description:
+      fr:
+        - "Le &einfuseur métallurgique&r sature chaque bobine de &ediamant&r (40 unités d'infusion par stabilisateur, 160 en tout). Le diamant se broie en poudre, puis passe à la chambre d'enrichissement : l'&ediamant enrichi&r est ce qu'on met dans l'infuseur."
+        - ""
+        - "Ysora a des diamants profonds ; une foreuse ou un mineur numérique les trouvent à votre place."
+      en:
+        - "The &emetallurgic infuser&r saturates each coil with &ediamond&r (40 infusion units per stabilizer, 160 in all). Diamond is crushed to dust, then goes through the enrichment chamber: &eenriched diamond&r is what you put in the infuser."
+        - ""
+        - "Ysora has deep diamonds; a drill or a digital miner will find them for you."
+    tasks:
+      - {type: "advancement", advancement: "mekanism:metallurgic_infuser"}
+      - {type: "item", item: "mekanism:enriched_diamond", count: 4}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: stabilisateurs
+    dependencies: [bobines, diamant]
+    title: {fr: "Quatre stabilisateurs de champ", en: "Four field stabilizers"}
+    subtitle: {fr: "Une bobine, une infusion", en: "One coil, one infusion"}
+    icon: gscore:field_stabilizer
+    description:
+      fr:
+        - "Dans l'infuseur : une &ebobine magnétique&r, 40 d'infusion de diamant. Il en sort un &estabilisateur de champ&r violet et doré. Quatre fois."
+      en:
+        - "In the infuser: one &emagnetic coil&r, 40 diamond infusion. Out comes a purple and gold &efield stabilizer&r. Four times."
+    tasks:
+      - {type: "item", item: "gscore:field_stabilizer", count: 4}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: reacteur
+    dependencies: [plan]
+    title: {fr: "Le multibloc de fission", en: "The fission multiblock"}
+    subtitle: {fr: "De la chaleur sans fin", en: "Heat without end"}
+    icon: mekanismgenerators:fission_fuel_assembly
+    description:
+      fr:
+        - "Le &ereacteur de fission&r de Mekanism Generators (voir le chapitre Énergie et le guide du nucléaire) : coque, deux &eports&r, un &eassemblage de combustible&r, de l'eau. Il fournit la chaleur de la centrale."
+        - ""
+        - "&cRappel&r : tenue de protection et réservoir d'eau en tampon avant de lancer."
+      en:
+        - "The Mekanism Generators &efission reactor&r (see the Energy chapter and the nuclear guide): casing, two &eports&r, a &efuel assembly&r, water. It provides the plant's heat."
+        - ""
+        - "&cReminder&r: protective suit and a water tank as buffer before starting."
+    tasks:
+      - {type: "item", item: "mekanismgenerators:fission_reactor_port", count: 2}
+      - {type: "item", item: "mekanismgenerators:fission_fuel_assembly"}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: turbines
+    dependencies: [reacteur]
+    title: {fr: "Deux turbines", en: "Two turbines"}
+    subtitle: {fr: "La vapeur devient courant", en: "Steam becomes current"}
+    icon: mekanismgenerators:turbine_rotor
+    description:
+      fr:
+        - "Une &eturbine à vapeur&r (coque, rotor, lames, évents, condenseur) transforme la vapeur du réacteur en courant. Il en faut deux : l'une en service, l'autre en réserve. Un &erotor de turbine&r entre dans la centrale."
+      en:
+        - "A &esteam turbine&r (casing, rotor, blades, vents, condenser) turns the reactor's steam into current. You need two: one in service, one in reserve. One &eturbine rotor&r goes into the plant."
+    tasks:
+      - {type: "item", item: "mekanismgenerators:turbine_rotor", count: 2}
+      - {type: "item", item: "mekanismgenerators:turbine_vent", count: 2}
+    rewards:
+      - {credits: 4}
+      - {type: xp_levels, amount: 5}
+
+  - id: orbe
+    dependencies: [plan]
+    title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
+    subtitle: {fr: "Vingt millions de FE", en: "Twenty million FE"}
+    icon: powah:energizing_orb
+    description:
+      fr:
+        - "L'&eorbe d'énergie&r de Powah (le même que celui qui décode vos fragments) charge la centrale : 20 millions de FE. Entourez-le de &etiges d'énergie&r reliées à un gros réseau : un seul tir de câble ne suffit pas."
+      en:
+        - "The Powah &eenergizing orb&r (the same one that decodes your fragments) charges the plant: 20 million FE. Surround it with &eenergizing rods&r linked to a big network: a single cable run is not enough."
+    tasks:
+      - {type: "item", item: "powah:energizing_orb"}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 4}
+
+  - id: oeuvre
+    dependencies: [stabilisateurs, turbines, orbe]
+    title: {fr: "Forger la centrale", en: "Forge the plant"}
+    subtitle: {fr: "L'orbe fait tout", en: "The orb does the rest"}
+    icon: gscore:magnetosphere_plant
+    description:
+      fr:
+        - "Sur l'orbe : &equatre stabilisateurs&r, un &eassemblage de combustible&r et un &erotor de turbine&r. Laissez l'énergie arriver, puis récupérez la &ecentrale de la Magnétosphère&r."
+        - ""
+        - "&aVous tenez la centrale.&r Le ciel gronde, plus loin, mais plus rien ne tombe sur la base."
+      en:
+        - "On the orb: &efour stabilizers&r, a &efuel assembly&r and a &eturbine rotor&r. Let the energy arrive, then collect the &eMagnetosphere Plant&r."
+        - ""
+        - "&aYou hold the plant.&r The sky rumbles, farther off, but nothing falls on the base any more."
+    tasks:
+      - {type: "item", item: "gscore:magnetosphere_plant"}
+    rewards:
+      - {type: loot, reward_table: caisse_ere4}
+      - {credits: 12}
+      - {type: "item", item: "gscore:ionic_processor", count: 2}
+      - {type: "item", item: "gscore:magnetic_coil"}
+      - {type: xp_levels, amount: 12}
+
+  - id: offrande
+    dependencies: [oeuvre]
+    title: {fr: "Offrir la centrale au Cœur", en: "Offer the plant to the Core"}
+    subtitle: {fr: "Palier 5 : Éveil", en: "Stage 5: Awakening"}
+    icon: gscore:genesis_core
+    shape: ysora_console_hex
+    description:
+      fr:
+        - "La centrale de la Magnétosphère est l'un des ingrédients du palier Éveil. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Éveil)."
+        - ""
+        - "&7Cette quête se termine quand le palier 5 est atteint.&r"
+      en:
+        - "The Magnetosphere Plant is one of the ingredients of the Awakening stage. Put it in the &eGenesis Core&r with the rest (Awakening chapter)."
+        - ""
+        - "&7This quest completes when stage 5 is reached.&r"
+    tasks:
+      - {type: "advancement", advancement: "gscore:genesis/stage_5"}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 10}
+
+  - id: journal
+    dependencies: [offrande]
+    title: {fr: "Journal de VESTA : le champ", en: "VESTA log: the field"}
+    subtitle: {fr: "Un silence nouveau", en: "A new silence"}
+    icon: minecraft:writable_book
+    optional: true
+    shape: diamond
+    description:
+      fr:
+        - "&7Journal de VESTA, archive 4.&r"
+        - "Pour la première fois depuis le Naufrage, mes capteurs n'ont pas saturé. J'ai entendu la planète : un bourdonnement très bas, régulier, comme un cœur lointain qui aurait eu le temps de se calmer."
+        - ""
+        - "Je n'ai pas voulu l'éteindre. J'ai enregistré."
+      en:
+        - "&7VESTA log, archive 4.&r"
+        - "For the first time since the Wreck, my sensors did not saturate. I heard the planet: a very low, steady hum, like a distant heart that had had time to calm down."
+        - ""
+        - "I did not want to turn it off. I recorded it."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 8}

@@ -1,0 +1,276 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "oeuvre_cuve"
+	group: "70770711C8921F65"
+	icon: {
+		id: "gscore:glacial_vat"
+	}
+	id: "6A4172011AB94EDF"
+	images: [{
+		height: 16.5d
+		id: "41D52AFF10AFFE6D"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 29.5d
+		x: 8.75d
+		y: 0.0d
+	}]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6CCC66B0C52C69F3"]
+			icon: {
+				id: "gscore:glacial_vat"
+			}
+			id: "11E5E14875305D80"
+			rewards: [
+				{
+					id: "2F05539070AFCD63"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+				{
+					id: "5DA1A3993477E3A6"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "7FA0827BDCC26768"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["11E5E14875305D80"]
+			icon: {
+				id: "minecraft:map"
+			}
+			id: "28799F0B886F5AFC"
+			rewards: [{
+				id: "131B8C756B9E4CC4"
+				type: "xp_levels"
+				xp_levels: 2
+			}]
+			tasks: [{
+				id: "6CB688AE772B7161"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28799F0B886F5AFC"]
+			icon: {
+				id: "exdeorum:oak_crucible"
+			}
+			id: "25077BED2A5DB947"
+			rewards: [
+				{
+					id: "6A99CAF1A716803C"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					count: 16
+					id: "2CEC5BFF21A62B9D"
+					item: { count: 1, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				count: 8L
+				id: "1F882FF9376F6E02"
+				item: { count: 1, id: "exdeorum:oak_crucible" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["28799F0B886F5AFC"]
+			icon: {
+				id: "gscore:regolith_ice"
+			}
+			id: "7DB577963D951A8F"
+			rewards: [
+				{
+					count: 2
+					id: "22FB1C0EE7C7FA7F"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					count: 4
+					id: "581340BD92C01FC5"
+					item: { count: 1, id: "gscore:nutrient_bar" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				count: 64L
+				id: "7930F8EB0DCFC1B5"
+				item: { count: 1, id: "gscore:regolith_ice" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"25077BED2A5DB947"
+				"7DB577963D951A8F"
+			]
+			icon: {
+				id: "gscore:frozen_crucible"
+			}
+			id: "6E4359664A21F2DA"
+			rewards: [
+				{
+					count: 2
+					id: "4AB9D096D12E6BF6"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "0A44F162C8AF4C87"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [{
+				count: 8L
+				id: "20EA7FCD5E8E2BB5"
+				item: { count: 1, id: "gscore:frozen_crucible" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["28799F0B886F5AFC"]
+			icon: {
+				id: "exdeorum:stone_barrel"
+			}
+			id: "3B5E2DA7AB347C72"
+			rewards: [
+				{
+					id: "32B3DD3F5C2F9A8A"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "3FDEC75A579386C5"
+					item: { count: 1, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "73C20FE3A34800B4"
+				item: { count: 1, id: "exdeorum:stone_barrel" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"6E4359664A21F2DA"
+				"3B5E2DA7AB347C72"
+			]
+			icon: {
+				id: "gscore:glacial_vat"
+			}
+			id: "0B13D77DC04CF3E6"
+			rewards: [
+				{
+					exclude_from_claim_all: true
+					id: "64D6C2EC44D230E6"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+				{
+					count: 5
+					id: "5874D328F8317F8D"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					count: 6
+					id: "55A5EDE510F5E14F"
+					item: { count: 1, id: "gscore:survival_ration" }
+					type: "item"
+				}
+				{
+					id: "7F74812CCE453123"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [{
+				id: "7F5240818DC9620F"
+				item: { count: 1, id: "gscore:glacial_vat" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["0B13D77DC04CF3E6"]
+			icon: {
+				id: "gscore:genesis_core"
+			}
+			id: "4A75B4C3B67A3DAC"
+			rewards: [
+				{
+					count: 3
+					id: "46449838D7AFBAD7"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "1BC33BA3E3BF6592"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "ysora_console_hex"
+			tasks: [{
+				advancement: "gscore:genesis/stage_1"
+				criterion: ""
+				id: "6ECCD57F96465312"
+				type: "advancement"
+			}]
+			x: 15.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["4A75B4C3B67A3DAC"]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "198B0FF444E73C55"
+			optional: true
+			rewards: [{
+				id: "40A908D6AE011425"
+				type: "xp_levels"
+				xp_levels: 3
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "4F205C53190D7066"
+				type: "checkmark"
+			}]
+			x: 18.0d
+			y: -2.5d
+		}
+	]
+}

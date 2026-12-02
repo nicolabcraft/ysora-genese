@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 import sys
@@ -61,6 +62,7 @@ SHAPES = {"circle", "square", "rsquare", "diamond", "hexagon", "octagon", "penta
 BACKGROUND_MARGIN = 5.0   # marge (en cases de quête) autour de la carte
 BACKGROUND_ORDER = -100   # ordre d'empilement : derrière tout le reste
 BACKGROUND_RATIO = 16 / 9
+BACKGROUND_MAX_TILE = 36.0   # largeur max (en cases) d'une image de fond : l'image source (480 x 270) est agrandie d'au plus 2 fois
 PROGRESSION_MODES = {"default", "flexible", "linear"}
 TEXT_COLORS = {"black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray",
                "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white", "rainbow"}
@@ -978,24 +980,49 @@ def _check_layout(book: Book, errs: Errors) -> None:
                          "(move quests or hide a secondary line with 'hidden_lines')")
 
 
-def background_image(c: dict, image: str) -> dict:
-    """Chapter background: a 16:9 image centred on the quest map, covering it with a margin.
-
-    Image coordinates are quest cells and x, y is the centre (FTB Quests default). Positions are snapped to
-    quarter cells so that the output does not depend on float noise.
-    """
+def _map_box(c: dict) -> tuple[float, float, float, float]:
+    """Bounding box (x0, y0, x1, y1) of the quest map of a chapter, in quest cells."""
     pos = c["layout"]["pos"]
     sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in c["quests"]}
-    xs0 = [pos[i][0] - sizes[i] / 2 for i in pos]
-    xs1 = [pos[i][0] + sizes[i] / 2 for i in pos]
-    ys0 = [pos[i][1] - sizes[i] / 2 for i in pos]
-    ys1 = [pos[i][1] + sizes[i] / 2 for i in pos]
-    w = max(xs1) - min(xs0) + 2 * BACKGROUND_MARGIN
-    h = max(ys1) - min(ys0) + 2 * BACKGROUND_MARGIN
+    return (min(pos[i][0] - sizes[i] / 2 for i in pos), min(pos[i][1] - sizes[i] / 2 for i in pos),
+            max(pos[i][0] + sizes[i] / 2 for i in pos), max(pos[i][1] + sizes[i] / 2 for i in pos))
+
+
+def background_images(c: dict, image: str) -> list[dict]:
+    """Chapter background: 16:9 image(s) covering the quest map with a margin.
+
+    Image coordinates are quest cells and x, y is the centre (FTB Quests default). A map that fits in one image
+    of at most BACKGROUND_MAX_TILE cells (about 2x magnification of the source picture) gets a single image,
+    positions snapped to quarter cells so that the output does not depend on float noise. A wider map is
+    covered by a grid of equal tiles centred on the map, so the picture is never stretched beyond that limit
+    (Poulets, Contrats). Tile edges are snapped to 1/16 cell and each tile overlaps its right and bottom
+    neighbours by 1/16 cell, so that no hairline gap shows between two tiles.
+    """
+    x0, y0, x1, y1 = _map_box(c)
+    w = x1 - x0 + 2 * BACKGROUND_MARGIN
+    h = y1 - y0 + 2 * BACKGROUND_MARGIN
     w = max(w, h * BACKGROUND_RATIO)
-    q4 = lambda v: round(v * 4) / 4
-    return {"image": image, "x": q4((min(xs0) + max(xs1)) / 2), "y": q4((min(ys0) + max(ys1)) / 2),
-            "width": q4(w), "height": q4(w / BACKGROUND_RATIO), "order": BACKGROUND_ORDER, "generated": True}
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    if w <= BACKGROUND_MAX_TILE:
+        q4 = lambda v: round(v * 4) / 4
+        return [{"image": image, "x": q4(cx), "y": q4(cy), "width": q4(w), "height": q4(w / BACKGROUND_RATIO),
+                 "order": BACKGROUND_ORDER, "generated": True}]
+    cols = math.ceil(w / BACKGROUND_MAX_TILE)
+    tw = math.ceil(w / cols * 2) / 2                      # tile width, a multiple of half a cell
+    th = tw / BACKGROUND_RATIO
+    rows = max(1, math.ceil((h - 1e-9) / th))
+    q16 = lambda v: round(v * 16) / 16
+    xs = [q16(cx - cols * tw / 2 + i * tw) for i in range(cols + 1)]
+    ys = [q16(cy - rows * th / 2 + j * th) for j in range(rows + 1)]
+    tiles = []
+    for j in range(rows):
+        for i in range(cols):
+            ex = 0.0625 if i < cols - 1 else 0.0
+            ey = 0.0625 if j < rows - 1 else 0.0
+            wd, ht = xs[i + 1] - xs[i] + ex, ys[j + 1] - ys[j] + ey
+            tiles.append({"image": image, "x": xs[i] + wd / 2, "y": ys[j] + ht / 2, "width": wd, "height": ht,
+                          "order": BACKGROUND_ORDER, "generated": True})
+    return tiles
 
 
 def _add_backgrounds(book: Book) -> None:
@@ -1004,7 +1031,7 @@ def _add_backgrounds(book: Book) -> None:
         return
     for c in book.chapters:
         if c["background"] and not any(im.get("generated") for im in c["images"]):
-            c["images"].append(background_image(c, book.background))
+            c["images"].extend(background_images(c, book.background))
 
 
 def layout_summary(book: Book) -> list[dict]:

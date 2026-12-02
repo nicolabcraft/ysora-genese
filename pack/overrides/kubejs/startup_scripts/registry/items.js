@@ -42,6 +42,23 @@ StartupEvents.registry('item', event => {
   // Consortium Hélion : monnaie des contrats (chapitre helion/contrats)
   event.create('gscore:helion_credit').maxStackSize(64)
 
+  // Grandes œuvres : un grand projet par ère, qui combine plusieurs mods. Chaque œuvre est un ingrédient du palier suivant du Cœur
+  // (le Moteur Stellaire pour la dernière). Détail : docs/grandes-oeuvres.md, recettes : recipes/grandes_oeuvres.js.
+  event.create('gscore:frozen_crucible')                                    // ère 0 : segment de la Cuve glacée
+  event.create('gscore:glacial_vat').rarity('uncommon').maxStackSize(16)    // ère 0 : La Cuve glacée
+  event.create('gscore:incomplete_wind_rotor').maxStackSize(1)              // ère 1 : étape Create du rotor
+  event.create('gscore:wind_rotor')                                         // ère 1 : segment du Moulin de l'atmosphère
+  event.create('gscore:atmosphere_mill').rarity('uncommon').maxStackSize(16) // ère 1 : Le Moulin de l'atmosphère
+  event.create('gscore:ysorite_ingot')                                      // ère 2 : segment de la grande mine
+  event.create('gscore:ysorite_drillhead').rarity('rare').maxStackSize(16)  // ère 2 : La grande mine d'ysorite
+  event.create('gscore:aura_keystone')                                      // ère 3 : segment de l'Arche verte
+  event.create('gscore:green_ark').rarity('rare').maxStackSize(16)          // ère 3 : L'Arche verte
+  event.create('gscore:field_stabilizer')                                   // ère 4 : segment de la centrale
+  event.create('gscore:magnetosphere_plant').rarity('rare').maxStackSize(16) // ère 4 : La centrale de la Magnétosphère
+  event.create('gscore:archive_plate')                                      // ère 5 : segment de l'archive
+  event.create('gscore:open_archive').rarity('epic').maxStackSize(16)       // ère 5 : L'archive ouverte
+  event.create('gscore:heart_reactor').rarity('epic').maxStackSize(16)      // ère 6 : Le Réacteur-Cœur
+
   // Composants mécaniques (Create + IE), utilisés par les machines de manutention et la robotique
   event.create('gscore:precision_bearing')
   event.create('gscore:incomplete_servo_actuator').maxStackSize(1)

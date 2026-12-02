@@ -387,6 +387,42 @@ class ExtensionTests(Helpers):
         self.assertError([chapter(background="no")], "'background' must be true or false", book=book)
         self.assertError([chapter()], "resource id", book=dict(BOOK, background="Bad Id"))
 
+    def test_wide_background_is_tiled_without_gap_or_stretch(self):
+        """A map wider than BACKGROUND_MAX_TILE gets a grid of tiles: none wider than the limit, no gap, map covered."""
+        for width, height in ((40, 4), (100, 6), (121, 30)):
+            pos = {"a": (0.0, 0.0), "b": (float(width), float(height))}
+            chap = {"layout": {"pos": pos}, "quests": [{"id": "a", "raw": {}}, {"id": "b", "raw": {}}]}
+            tiles = quests.background_images(chap, "gscore:textures/gui/quetes/fond.png")
+            self.assertGreater(len(tiles), 1, width)
+            x0, y0, x1, y1 = quests._map_box(chap)
+            eps = 1e-9
+            self.assertLessEqual(min(t["x"] - t["width"] / 2 for t in tiles), x0 - quests.BACKGROUND_MARGIN + eps)
+            self.assertGreaterEqual(max(t["x"] + t["width"] / 2 for t in tiles), x1 + quests.BACKGROUND_MARGIN - eps)
+            self.assertLessEqual(min(t["y"] - t["height"] / 2 for t in tiles), y0 - eps)
+            self.assertGreaterEqual(max(t["y"] + t["height"] / 2 for t in tiles), y1 + eps)
+            for t in tiles:
+                self.assertLessEqual(t["width"], quests.BACKGROUND_MAX_TILE + 0.1)
+                self.assertAlmostEqual(t["width"] / t["height"], 16 / 9, delta=0.05)
+                self.assertTrue(t["generated"])
+            # no gap : sorted by position, each tile starts before the previous one ends
+            xs = sorted({round(t["x"] - t["width"] / 2, 6): round(t["x"] + t["width"] / 2, 6) for t in tiles}.items())
+            for (_, end), (start, _) in zip(xs, xs[1:]):
+                self.assertLessEqual(start, end + eps)
+            ys = sorted({round(t["y"] - t["height"] / 2, 6): round(t["y"] + t["height"] / 2, 6) for t in tiles}.items())
+            for (_, end), (start, _) in zip(ys, ys[1:]):
+                self.assertLessEqual(start, end + eps)
+
+    def test_narrow_background_stays_a_single_image(self):
+        chap = {"layout": {"pos": {"a": (0.0, 0.0), "b": (10.0, 3.0)}}, "quests": [{"id": "a", "raw": {}}, {"id": "b", "raw": {}}]}
+        self.assertEqual(len(quests.background_images(chap, "gscore:textures/gui/quetes/fond.png")), 1)
+
+    def test_book_backgrounds_never_exceed_the_magnification_limit(self):
+        book, errs = quests.load(quests.DEFAULT_SRC)
+        self.assertFalse(errs, errs.items)
+        for c in book.chapters:
+            for im in (i for i in c["images"] if i.get("generated")):
+                self.assertLessEqual(im["width"], quests.BACKGROUND_MAX_TILE + 0.1, c["id"])
+
     def test_book_background_file_exists(self):
         book, errs = quests.load(quests.DEFAULT_SRC)
         self.assertFalse(errs, errs.items)

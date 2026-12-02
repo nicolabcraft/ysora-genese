@@ -27,6 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ae2_style as ae2  # noqa: E402
+import oeuvres_style as oeuvres  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[2]
 PACK = RACINE / "pack" / "overrides" / "kubejs"
@@ -405,6 +406,22 @@ SPRITES["incomplete_servo_actuator"] = procedural("item", lambda: ae2.servomoteu
 SPRITES["architect_fragment"] = procedural("item", ae2.fragment_architecte)
 SPRITES["decoded_fragment"] = procedural("item", ae2.fragment_decode)
 SPRITES["resonance_alloy"] = procedural("item", ae2.lingot_resonance)
+
+# Grandes oeuvres (une par ere) et leurs segments : voir oeuvres_style.py
+SPRITES["frozen_crucible"] = procedural("item", oeuvres.creuset_givre)
+SPRITES["glacial_vat"] = procedural("item", oeuvres.cuve_glacee)
+SPRITES["incomplete_wind_rotor"] = procedural("item", oeuvres.rotor_incomplet)
+SPRITES["wind_rotor"] = procedural("item", oeuvres.rotor_eolien)
+SPRITES["atmosphere_mill"] = procedural("item", oeuvres.moulin_atmosphere)
+SPRITES["ysorite_ingot"] = procedural("item", oeuvres.lingot_ysorite)
+SPRITES["ysorite_drillhead"] = procedural("item", oeuvres.grande_mine)
+SPRITES["aura_keystone"] = procedural("item", oeuvres.cle_de_voute)
+SPRITES["green_ark"] = procedural("item", oeuvres.arche_verte)
+SPRITES["field_stabilizer"] = procedural("item", oeuvres.stabilisateur)
+SPRITES["magnetosphere_plant"] = procedural("item", oeuvres.centrale_magnetosphere)
+SPRITES["archive_plate"] = procedural("item", oeuvres.plaque_archive)
+SPRITES["open_archive"] = procedural("item", oeuvres.archive_ouverte)
+SPRITES["heart_reactor"] = procedural("item", oeuvres.reacteur_coeur)
 
 
 # ---------------------------------------------------------------------------
