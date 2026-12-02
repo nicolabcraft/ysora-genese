@@ -217,3 +217,20 @@ Les paliers cuivre et fer restent au fer (ère 1 et 2). À partir du palier or, 
 | `waystones:warp_stone` | `gscore:decoded_fragment` | Pierre de distorsion : un fragment décodé remplace un éclat d'améthyste. Toutes les pierres de passage et pierres de partage la consomment. |
 
 Écart au tableau : Les parchemins de téléportation et les plaques de distorsion passent par la poussière de distorsion, pas par la pierre : ils ne sont pas verrouillés par ce lot.
+
+## Ajouts du 2026-12-02 (Botania, Undergarden, Scannable, RFTools Builder, Create Ore Excavation, Click Machine)
+
+Fichiers : `recipes/mods/botania.js`, `undergarden.js`, `scannable.js`, `rftoolsbuilder.js`, `createoreexcavation.js`. Raisons et liste des mods refusés : `docs/etudes/ajout-mods-2026-12-02.md`.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `botania:orechid`, `botania:orechid_ignem` | `gscore:ionic_processor` | Un processeur ionique s'ajoute aux ingrédients de l'apothicaire (10 ingrédients). |
+| `botania:bubbell` | `gscore:valve_circuit` | Un circuit à lampes s'ajoute aux ingrédients de l'apothicaire. |
+| `botania:mana_fluxfield` | `gscore:ionic_processor` | Un processeur ionique remplace un livingrock d'angle. |
+| `undergarden:catalyst` | `gscore:valve_circuit` | Un circuit à lampes remplace la pierre du bas. |
+| `scannable:scanner` | `gscore:ionic_processor` | Un processeur ionique remplit la case vide entre les deux lingots de fer. |
+| `rftoolsbuilder:builder` | `gscore:ionic_processor` | Un processeur ionique remplace la redstone du bas. |
+| `createoreexcavation:drilling_machine` | `gscore:valve_circuit` | Un circuit à lampes remplace le déversoir au centre (fabrication mécanique, recette refaite en entier). |
+| `clickmachine:click_machine` | `minecraft:chorus_flower` | Aucun changement : la fleur de chorus (End, ère 5) est le verrou ; `[GS-CHECK]` vérifie qu'elle reste dans la recette. |
+
+Create Ore Excavation : les veines de diamant, diamant durci, émeraude, netherite et d'eau (et leurs recettes de forage et d'extraction) sont retirées par KubeJS ; les veines restantes sont finies (`config/createoreexcavation-server.toml`). `[GS-CHECK]` interdit désormais ces sorties par forage et l'eau par extraction.

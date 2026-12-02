@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 218 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -10,6 +10,15 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [Mystical Agriculture](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture) | `MysticalAgriculture-1.21.1-8.0.29.jar` | both | Ressources renouvelables, paliers verrouillés par la progression |
 | [Hostile Neural Networks](https://www.curseforge.com/minecraft/mc-mods/hostile-neural-networks) | `HostileNeuralNetworks-1.21.1-6.5.1.jar` | both | Butin de créatures par simulation, fin de milieu de partie |
 | [Modern Chickens](https://modrinth.com/mod/modern-chickens) | `ModernChickens-1.21.1-2.6.1-NeoForge.jar` | both | Poulets à ressources : arbre d'élevage, ponte automatisée en milieu et fin de partie |
+| [Botany Pots](https://www.curseforge.com/minecraft/mc-mods/botany-pots) | `botanypots-neoforge-1.21.1-21.1.44.jar` | both | Pots de culture automatisables pour les serres |
+| [Botany Pots Tiers](https://www.curseforge.com/minecraft/mc-mods/botany-pots-tiers) | `botanypotstiers-neoforge-1.21.1-7.0.11.jar` | both | Paliers de pots Botany |
+| [Botany Trees](https://www.curseforge.com/minecraft/mc-mods/botany-trees) | `botanytrees-neoforge-1.21.1-21.1.7.jar` | both | Arbres en petits pots |
+| [Farming for Blockheads](https://www.curseforge.com/minecraft/mc-mods/farming-for-blockheads) | `farmingforblockheads-neoforge-1.21.1-21.1.14.jar` | both | Marché, caisse d'expédition, arroseurs : automatisation agricole |
+| [Cooking for Blockheads](https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads) | `cookingforblockheads-neoforge-1.21.1-21.1.24.jar` | both | Cuisine en réseau (exigé par Applied Cooking) |
+| [Applied Cooking](https://www.curseforge.com/minecraft/mc-mods/applied-cooking) | `appliedcooking-6.2.1.jar` | both | Cuisine par réseau ME (AE2 et Cooking for Blockheads) |
+| [Cultural Delights](https://www.curseforge.com/minecraft/mc-mods/cultural-delights) | `culturaldelights-1.21.1-0.19.8.jar` | both | Cultures et plats du monde, complète Farmer's Delight |
+| [Croptopia](https://www.curseforge.com/minecraft/mc-mods/croptopia) | `croptopia-neoforge-1.21.1-4.2.4.jar` | both | Dizaines de cultures et plats : variété pour Spice of Life |
+| [Spice of Life: Carrot Edition](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition) | `solcarrot-1.21.1-1.16.6.jar` | both | Variété de nourriture récompensée en cœurs |
 
 ## combat
 
@@ -20,6 +29,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [L_Ender 's Cataclysm](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm) | `L_Ender's Cataclysm 1.21.1-3.33.jar` | both | Boss à mécaniques multiples |
 | [Apotheosis](https://www.curseforge.com/minecraft/mc-mods/apotheosis) | `Apotheosis-1.21.1-8.9.0.jar` | both | Équipement à raretés, gemmes, enchantement avancé |
 | [Gateways to Eternity](https://www.curseforge.com/minecraft/mc-mods/gateways-to-eternity) | `GatewaysToEternity-1.21.1-5.1.0.jar` | both | Vagues d'ennemis : assauts des Dériveurs |
+| [Baubley Heart Canisters](https://www.curseforge.com/minecraft/mc-mods/baubley-heart-canisters) | `baubley-heart-canisters-1.21.1-1.5.0.jar` | both | Conteneurs de cœurs (points de vie en plus) |
 
 ## confort
 
@@ -36,6 +46,28 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [TrashSlot](https://www.curseforge.com/minecraft/mc-mods/trashslot) | `trashslot-neoforge-1.21.1-21.1.11.jar` | both | Case poubelle |
 | [Advancement Plaques [Neo/Forge]](https://www.curseforge.com/minecraft/mc-mods/advancement-plaques) | `AdvancementPlaques-1.21.1-neoforge-1.6.8.jar` | client | Notifications de progrès lisibles |
 | [Better Advancements](https://www.curseforge.com/minecraft/mc-mods/better-advancements) | `BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar` | client | Écran de progrès lisible |
+| [Just Enough Resources (JER)](https://www.curseforge.com/minecraft/mc-mods/just-enough-resources-jer) | `JustEnoughResources-NeoForge-1.21.1-1.6.0.57.jar` | both | Ressources et tables de butin dans JEI (minerais cachés) |
+| [Enchantment Descriptions](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions) | `enchdesc-neoforge-1.21.1-21.1.11.jar` | client | Descriptions des enchantements dans les infobulles |
+| [FastWorkbench](https://www.curseforge.com/minecraft/mc-mods/fastworkbench) | `FastWorkbench-1.21.1-9.1.3.jar` | both | Établi plus rapide |
+| [FastFurnace](https://www.curseforge.com/minecraft/mc-mods/fastfurnace) | `FastFurnace-1.21.1-9.0.1.jar` | both | Fours plus rapides |
+| [Legendary Tooltips [Neo/Forge]](https://www.curseforge.com/minecraft/mc-mods/legendary-tooltips) | `LegendaryTooltips-1.21.1-neoforge-1.5.5.jar` | client | Infobulles décorées |
+| [Quark](https://www.curseforge.com/minecraft/mc-mods/quark) | `Quark-4.1-489.jar` | both | Grand lot de petites améliorations (modules réglés par config) |
+| [Akashic Tome](https://www.curseforge.com/minecraft/mc-mods/akashic-tome) | `AkashicTome-1.8-30.jar` | both | Un seul tome pour tous les livres de départ |
+| [Faster Ladder Climbing](https://www.curseforge.com/minecraft/mc-mods/faster-ladder-climbing) | `fasterladderclimbing-0.2.14.jar` | both | Échelles plus rapides |
+| [Configured](https://www.curseforge.com/minecraft/mc-mods/configured) | `configured-neoforge-1.21.1-2.6.3.jar` | both | Interface de configuration des mods en jeu |
+| [Connectivity](https://www.curseforge.com/minecraft/mc-mods/connectivity) | `connectivity-1.21.1-7.7.jar` | both | Corrige les limites de paquets réseau (gros packs) |
+| [Crash Utilities](https://www.curseforge.com/minecraft/mc-mods/crash-utilities) | `crashutilities-9.0.4.jar` | both | Évite les plantages de boucle de rendu et de tic |
+| [Ding (Forge)](https://www.curseforge.com/minecraft/mc-mods/ding) | `Ding-1.21-NeoForge-1.5.0.jar` | client | Son quand le jeu a fini de démarrer |
+| [Extreme sound muffler - (Neo)Forge](https://www.curseforge.com/minecraft/mc-mods/extreme-sound-muffler) | `ExtremeSoundMuffler-3.57_NeoForge-1.21.jar` | client | Réglage du volume de chaque son |
+| [Just Enough Professions (JEP)](https://www.curseforge.com/minecraft/mc-mods/just-enough-professions-jep) | `JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar` | client | Métiers de villageois dans JEI |
+| [Just Zoom](https://www.curseforge.com/minecraft/mc-mods/just-zoom) | `justzoom_neoforge_3.1.0_MC_1.21.1.jar` | client | Zoom |
+| [More Overlays Updated](https://www.curseforge.com/minecraft/mc-mods/more-overlays-updated) | `moreoverlays-1.24.2-mc1.21.1-neoforge.jar` | client | Superpositions : zones d'apparition, chunks, lumière |
+| [Morph-o-Tool](https://www.curseforge.com/minecraft/mc-mods/morph-o-tool) | `Morph-o-Tool-1.8-40.jar` | both | Outil de transformation de blocs (rotation, variantes) |
+| [AuthAgain](https://www.curseforge.com/minecraft/mc-mods/authagain) | `authagain-neoforge-1.21.1-1.1.0.jar` | client | Reconnexion au compte quand la session expire (remplace ReAuth, absent en 1.21.1) |
+| [Scannable](https://www.curseforge.com/minecraft/mc-mods/scannable) | `scannable-MC1.21.1-neoforge-1.8.1+a7f6831.jar` | both | Scanneur de ressources |
+| [Simple Discord Rich Presence (Forge /  Fabric)](https://www.curseforge.com/minecraft/mc-mods/simple-discord-rich-presence) | `SimpleDiscordRichPresence-neoforge-88.0.1-build.54+mc1.21.1.jar` | client | Présence Discord |
+| [Torchmaster](https://www.curseforge.com/minecraft/mc-mods/torchmaster) | `torchmaster-neoforge-1.21.1-21.1.13.jar` | both | Torches qui empêchent les apparitions de monstres |
+| [Snad](https://www.curseforge.com/minecraft/mc-mods/snad) | `Snad-21.1.1.jar` | both | Sables à pousse de cactus et canne |
 
 ## construction
 
@@ -46,6 +78,11 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [FramedBlocks](https://www.curseforge.com/minecraft/mc-mods/framedblocks) | `FramedBlocks-10.6.3.jar` | both | Formes de blocs décoratives |
 | [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) | `chipped-neoforge-1.21.1-4.0.2.jar` | both | Variantes décoratives |
 | [Supplementaries](https://www.curseforge.com/minecraft/mc-mods/supplementaries) | `supplementaries-1.21.1-4.0.2-neoforge.jar` | both | Décoration et petits mécanismes |
+| [RFTools Builder](https://www.curseforge.com/minecraft/mc-mods/rftools-builder) | `rftoolsbuilder-1.21-7.0.8.jar` | both | Constructeur RFTools (cartes de forme, grosses constructions) |
+| [Architect's Palette](https://www.curseforge.com/minecraft/mc-mods/architects-palette) | `architects_palette-neoforge-1.21.1-1.4.0-beta.5.jar` | both | Palette de blocs architecturaux |
+| [Immersive Posts](https://www.curseforge.com/minecraft/mc-mods/immersiveposts) | `ImmersivePosts-1.21.1-4.3.1-16.jar` | both | Poteaux décoratifs Immersive Engineering |
+| [Simply Light](https://www.curseforge.com/minecraft/mc-mods/simply-light) | `simplylight-1.5.3+1.21.1-b4.jar` | both | Luminaires et lampes décoratives |
+| [Cosmetic Armor Reworked](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked) | `cosmeticarmorreworked-1.21.1-v1-neoforge.jar` | both | Armures cosmétiques : emplacements d'apparence |
 
 ## espace
 
@@ -60,6 +97,12 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [Waystones](https://www.curseforge.com/minecraft/mc-mods/waystones) | `waystones-neoforge-1.21.1-21.1.47.jar` | both | Balises de voyage, débloquées à l'Éveil |
 | [The Twilight Forest](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) | `twilightforest-1.21.1-4.8.3345-universal.jar` | both | Planète-dimension Sylve, ouverte par une Porte des Architectes |
 | [Lootr (Forge & NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lootr) | `lootr-neoforge-1.21.1-1.11.38.127.jar` | both | Butin par joueur dans les structures |
+| [The Undergarden](https://www.curseforge.com/minecraft/mc-mods/the-undergarden) | `The_Undergarden-1.21.1-0.9.7.jar` | both | Dimension souterraine : minerais relégués, ruines profondes (ère 2 à 3, portail verrouillé) |
+| [Infernal Expansion Redux](https://www.curseforge.com/minecraft/mc-mods/infernal-expansion-redux) | `infernalexp-neoforge-1.21.1-0.3.22.jar` | both | Le Nether devient le Manteau d'Ysora : biomes et créatures en plus |
+| [Structory](https://www.curseforge.com/minecraft/mc-mods/structory) | `Structory_26.2_v1.3.7.jar` | both | Structures d'ambiance : ruines et épaves du monde |
+| [Enhanced Celestials - Blood, Blue, & Harvest (Super) Moons](https://www.curseforge.com/minecraft/mc-mods/enhanced-celestials) | `Enhanced-Celestials-NeoForge-1.21.1-6.0.2.6.jar` | both | Lunes de sang, bleues et des récoltes : les lunes d'Ysora |
+| [Corail Tombstone](https://www.curseforge.com/minecraft/mc-mods/corail-tombstone) | `tombstone-neoforge-1.21.1-9.5.6.jar` | both | Tombe à la mort : les objets restent sauvés après une suffocation |
+| [JourneyMap](https://www.curseforge.com/minecraft/mc-mods/journeymap) | `journeymap-neoforge-1.21.1-6.0.10.jar` | client | Carte en temps réel (FTB Chunks garde les revendications de chunks) |
 
 ## logistique
 
@@ -79,6 +122,11 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [Occultism](https://www.curseforge.com/minecraft/mc-mods/occultism) | `occultism-1.21.1-neoforge-1.225.0.jar` | both | Invocations, esprits travailleurs, rituels |
 | [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) | `irons_spellbooks-1.21.1-3.16.3.jar` | both | Magie de combat, livres de sorts, boss mages |
 | [Malum](https://www.curseforge.com/minecraft/mc-mods/malum) | `malum-1.21.1-1.8.2.jar` | both | Magie des âmes, artefacts |
+| [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) | `Botania-Revived-1.21.1-2.0.4-NeoForge.jar` | both | Botania (port non officiel NeoForge) : fleurs magiques, mana, générateurs |
+| [Nature's Aura](https://www.curseforge.com/minecraft/mc-mods/natures-aura) | `NaturesAura-41.10.jar` | both | Aura de la nature : rituels et appareils alimentés par la vie du monde |
+| [Forbidden and Arcanus](https://www.curseforge.com/minecraft/mc-mods/forbidden-arcanus) | `forbidden_arcanus-1.21.1-2.6.2.jar` | both | Forge d'Héphaïstos, blocs et armures à thème magique |
+| [Psi](https://www.curseforge.com/minecraft/mc-mods/psi) | `Psi-neoforge-1.21.1-110.jar` | both | Programmation de sorts psioniques, lien avec la Résonance |
+| [Apothic Enchanting](https://www.curseforge.com/minecraft/mc-mods/apothic-enchanting) | `ApothicEnchanting-1.21.1-1.6.4.jar` | both | Enchantement d'Apotheosis : table, étagères, bibliothèque |
 
 ## multijoueur
 
@@ -109,6 +157,11 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [ServerCore](https://www.curseforge.com/minecraft/mc-mods/servercore) | `servercore-neoforge-1.5.19+1.21.1.jar` | server | Serveur dédié : entités, chunks et ticks plus légers |
 | [Dynamic FPS](https://www.curseforge.com/minecraft/mc-mods/dynamic-fps) | `dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar` | client | Réduit les FPS quand la fenêtre est en arrière-plan |
 | [LightSpeedRe](https://modrinth.com/mod/lightspeedre) | `lightspeed-1.21.1-2.0.14.jar` | client | Cache des ressources : écran titre environ 8 % plus vite sur nos mesures |
+| [AI Improvements: Performance Tuning](https://www.curseforge.com/minecraft/mc-mods/ai-improvements) | `AI-Improvements-1.21-0.5.3.jar` | both | IA des créatures allégée |
+| [Fast Leaf Decay](https://www.curseforge.com/minecraft/mc-mods/fast-leaf-decay) | `fastleafdecay-35.jar` | both | Disparition rapide des feuilles |
+| [Long NBT Killer](https://www.curseforge.com/minecraft/mc-mods/long-nbt-killer) | `LongNBTKiller-NeoForge-1.21.3-1.0.0.jar` | both | Protège le serveur contre les NBT géants |
+| [AttributeFix](https://www.curseforge.com/minecraft/mc-mods/attributefix) | `attributefix-neoforge-1.21.1-21.1.3.jar` | both | Supprime les limites des attributs (cœurs, armure) |
+| [Max Health Fix](https://www.curseforge.com/minecraft/mc-mods/max-health-fix) | `maxhealthfix-neoforge-1.21.1-21.1.4.jar` | both | Corrige le bug des points de vie maximum |
 
 ## socle
 
@@ -163,6 +216,24 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [Searchables](https://www.curseforge.com/minecraft/mc-mods/searchables) | `Searchables-neoforge-1.21.1-1.0.2.jar` | both | Bibliothèque requise par Bibliothèque de recherche |
 | [Common Storage Lib](https://modrinth.com/mod/common-storage-lib) | `common-storage-lib-neoforge-1.21.1-0.0.10.jar` | both | Bibliothèque requise par Ad Astra |
 | [FTB Filter System](https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system) | `ftb-filter-system-neoforge-21.1.5.jar` | both | Filtres d'objets des quêtes (tâches « n'importe quel objet du tag ») |
+| [CorgiLib](https://www.curseforge.com/minecraft/mc-mods/corgilib) | `Corgilib-NeoForge-1.21.1-5.0.0.10.jar` | both | Bibliothèque requise par Enhanced Celestials |
+| [Data Anchor](https://www.curseforge.com/minecraft/mc-mods/data-anchor) | `Data_Anchor-neoforge-1.21.1-2.0.0.18.jar` | both | Bibliothèque requise par Enhanced Celestials |
+| [Lithostitched](https://www.curseforge.com/minecraft/mc-mods/lithostitched) | `lithostitched-1.8.1-neoforge-21.1.jar` | both | Bibliothèque requise par Infernal Expansion Redux |
+| [Bookshelf](https://www.curseforge.com/minecraft/mc-mods/bookshelf) | `bookshelf-neoforge-1.21.1-21.1.81.jar` | both | Bibliothèque requise par Botany Pots, AttributeFix et Enchantment Descriptions |
+| [Prickle](https://www.curseforge.com/minecraft/mc-mods/prickle) | `prickle-neoforge-1.21.1-21.1.11.jar` | both | Bibliothèque requise par Botany Pots, AttributeFix et Enchantment Descriptions |
+| [Zeta](https://www.curseforge.com/minecraft/mc-mods/zeta) | `Zeta-1.1-41.jar` | both | Bibliothèque requise par Quark |
+| [Valhelsia Core](https://www.curseforge.com/minecraft/mc-mods/valhelsia-core) | `valhelsia_core-neoforge-1.21.1-1.1.6.jar` | both | Bibliothèque requise par Forbidden and Arcanus |
+| [EpheroLib](https://www.curseforge.com/minecraft/mc-mods/epherolib) | `EpheroLib-1.21.1-NEO-FORGE-1.2.0.jar` | both | Bibliothèque requise par Croptopia |
+| [Cyclops Core](https://www.curseforge.com/minecraft/mc-mods/cyclops-core) | `cyclopscore-1.21.1-neoforge-1.30.2.jar` | both | Bibliothèque requise par Integrated Dynamics |
+| [Common Capabilities](https://www.curseforge.com/minecraft/mc-mods/common-capabilities) | `commoncapabilities-1.21.1-neoforge-2.11.6.jar` | both | Bibliothèque requise par Integrated Dynamics |
+| [Cupboard](https://www.curseforge.com/minecraft/mc-mods/cupboard) | `cupboard-1.21.1-4.2.jar` | both | Bibliothèque requise par Connectivity |
+| [Prism [Neo/Forge]](https://www.curseforge.com/minecraft/mc-mods/prism-lib) | `Prism-1.21.1-neoforge-1.0.11.jar` | both | Bibliothèque requise par Legendary Tooltips |
+| [Konkrete](https://www.curseforge.com/minecraft/mc-mods/konkrete) | `konkrete_neoforge_1.9.9_MC_1.21.jar` | both | Bibliothèque requise par Just Zoom |
+| [Kotlin for Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) | `kotlinforforge-5.12.0-all.jar` | both | Bibliothèque requise par Create Slice and Dice et AE Additions |
+| [Create: Dragons Plus](https://www.curseforge.com/minecraft/mc-mods/create-dragons-plus) | `CreateDragonsPlus-1.11.9.jar` | both | Bibliothèque requise par Create Enchantment Industry |
+| [McJtyLib](https://www.curseforge.com/minecraft/mc-mods/mcjtylib) | `mcjtylib-1.21-9.0.22.jar` | both | Bibliothèque requise par RFTools Builder |
+| [RFTools Base](https://www.curseforge.com/minecraft/mc-mods/rftools-base) | `rftoolsbase-1.21-6.0.11.jar` | both | Bibliothèque requise par RFTools Builder |
+| [iChunUtil](https://www.curseforge.com/minecraft/mc-mods/ichunutil) | `iChunUtil-1.21-NeoForge-1.0.3.jar` | client | Bibliothèque requise par Ding |
 
 ## stockage
 
@@ -177,6 +248,8 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [MEGA Cells](https://www.curseforge.com/minecraft/mc-mods/mega-cells) | `megacells-4.11.0.jar` | both | Cellules de grande capacité |
 | [Applied Mekanistics](https://www.curseforge.com/minecraft/mc-mods/applied-mekanistics) | `Applied-Mekanistics-1.6.3.jar` | both | Gaz Mekanism dans AE2 |
 | [ExtendedAE](https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider) | `ExtendedAE-1.21-2.2.42-neoforge.jar` | both | Fournisseurs de motifs étendus |
+| [AE Additions - ExtraCells2 Fork](https://www.curseforge.com/minecraft/mc-mods/ae-additions-extra-cells-2-fork) | `AEAdditions-1.21.1-6.0.2.jar` | both | Cellules de stockage étendues pour AE2 (équivalent d'Extra Cells) |
+| [ME Requester](https://www.curseforge.com/minecraft/mc-mods/merequester) | `merequester-neoforge-1.21.1-1.5.0.jar` | both | Requêteur ME : demandes automatiques de ressources |
 
 ## survie
 
@@ -201,3 +274,18 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 130 
 | [Draconic Evolution](https://www.curseforge.com/minecraft/mc-mods/draconic-evolution) | `Draconic-Evolution-1.21.1-3.1.4.633.jar` | both | Fin de partie : réacteur, noyaux d'énergie |
 | [Oritech](https://www.curseforge.com/minecraft/mc-mods/oritech) | `oritech-neoforge-1.21.1-1.2.13.jar` | both | Machines extensibles par modules, esthétique science-fiction |
 | [Modular Force Field Systems (MFFS)](https://www.curseforge.com/minecraft/mc-mods/mffs) | `mffs-5.4.44.jar` | both | Champs de force : protéger la base des tempêtes |
+| [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) | `cc-tweaked-1.21.1-forge-1.122.0.jar` | both | Ordinateurs programmables : décodeur des archives des Architectes |
+| [Advanced Peripherals](https://www.curseforge.com/minecraft/mc-mods/advanced-peripherals) | `AdvancedPeripherals-1.21.1-0.8.2a.jar` | both | Périphériques avancés pour CC: Tweaked |
+| [CC:C Bridge](https://www.curseforge.com/minecraft/mc-mods/cccbridge) | `cccbridge-mc1.21.1-v1.7.3-neoforge.jar` | both | Pont CC: Tweaked et Create |
+| [Create Ore Excavation](https://www.curseforge.com/minecraft/mc-mods/create-ore-excavation) | `createoreexcavation-1.21-1.6.8.jar` | both | Extraction de minerai par Create : grosse machine (forage de zone) |
+| [Create: Enchantment Industry](https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry) | `create-enchantment-industry-2.5.4b.jar` | both | Enchantement automatique par Create : lien avec la Résonance |
+| [Create Encased](https://www.curseforge.com/minecraft/mc-mods/create-encased) | `Create-Encased-1.21.1-1.10.1-fix1.jar` | both | Carters et tuyaux Create (Moulin de l'atmosphère) |
+| [Create Slice & Dice](https://www.curseforge.com/minecraft/mc-mods/slice-and-dice) | `sliceanddice-4.3.4-neoforge.jar` | both | Trancheuse Create et arroseurs Create |
+| [Just Enough Immersive Multiblocks](https://www.curseforge.com/minecraft/mc-mods/just-enough-immersive-multiblocks) | `jeimultiblocks-1.21.1-1.0.6.jar` | client | Aide JEI pour les multiblocs Immersive Engineering |
+| [Just Enough Mekanism Multiblocks](https://www.curseforge.com/minecraft/mc-mods/just-enough-mekanism-multiblocks) | `JustEnoughMekanismMultiblocks-1.21.1-7.23.jar` | client | Aide JEI pour les multiblocs Mekanism |
+| [Mekanism Additions](https://www.curseforge.com/minecraft/mc-mods/mekanism-additions) | `MekanismAdditions-1.21.1-10.7.19.85.jar` | both | Ajouts Mekanism : décor, mobs, bâtiments |
+| [Integrated Dynamics](https://www.curseforge.com/minecraft/mc-mods/integrated-dynamics) | `integrateddynamics-1.21.1-neoforge-1.39.1.jar` | both | Réseau logique et automatisation avancée (fin de partie) |
+| [Integrated Tunnels](https://www.curseforge.com/minecraft/mc-mods/integrated-tunnels) | `integratedtunnels-1.21.1-neoforge-1.13.1.jar` | both | Tunnels de transport pour Integrated Dynamics |
+| [Click Machine](https://www.curseforge.com/minecraft/mc-mods/click-machine) | `ClickMachine-1.21.1-9.0.1.jar` | both | Machine de clic automatique |
+| [Energy Meter](https://www.curseforge.com/minecraft/mc-mods/energymeter) | `energymeter-neoforge-1.21.1-0.5.3.jar` | both | Mesure du débit d'énergie (quêtes de débit) |
+| [Compact Machines](https://www.curseforge.com/minecraft/mc-mods/compact-machines) | `compactmachines-neoforge-7.0.81.jar` | both | Machines compactes : base de poche pour les grosses machines |
