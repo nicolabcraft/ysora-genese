@@ -42,6 +42,15 @@ RES_RE = re.compile(r"^#?[a-z0-9_.-]+:[a-z0-9_./-]+$")
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 URL_RE = re.compile(r"^https?://\S+$")
 
+# Liens de la communauté, écrits à un seul endroit. Un segment de texte peut écrire `url: "@discord"`.
+# TODO(Nicolas) : remplacer DISCORD par le vrai lien d'invitation (il n'a pas encore été donné).
+LINKS = {
+    "site": "https://nicolabcraft.xyz",
+    "discord": "https://discord.gg/TODO-LIEN-DISCORD",
+    "bugs": "https://github.com/nicolabcraft/ysora-genese/issues",
+}
+LINK_RE = re.compile(r"^@(" + "|".join(LINKS) + r")$")
+
 CREDIT_ITEM = "gscore:helion_credit"   # item given by the short form "credits: N"
 FILTER_ITEM = "ftbfiltersystem:smart_filter"
 SHAPES = {"circle", "square", "rsquare", "diamond", "hexagon", "octagon", "pentagon", "heart", "gear", "none"}
@@ -296,8 +305,9 @@ def _check_rich_line(where: str, field: str, x, errs: Errors) -> bool:
         if len(acts) > 1:
             errs.add(where, f"'{field}': use only one of url, quest, command in a segment")
             ok = False
-        if "url" in sg and not (isinstance(sg["url"], str) and URL_RE.match(sg["url"])):
-            errs.add(where, f"'{field}': 'url' must start with http:// or https://")
+        if "url" in sg and not (isinstance(sg["url"], str) and (URL_RE.match(sg["url"]) or LINK_RE.match(sg["url"]))):
+            errs.add(where, f"'{field}': 'url' must start with http:// or https://, or be one of "
+                     + ", ".join("@" + k for k in LINKS))
             ok = False
         if "command" in sg and not (isinstance(sg["command"], str) and sg["command"].startswith("/")):
             errs.add(where, f"'{field}': 'command' must start with /")
@@ -1420,7 +1430,7 @@ def render_line(x, ids: dict, chapters: dict, cid: str) -> str:
             if sg.get(k):
                 d[k] = True
         if "url" in sg:
-            d["clickEvent"] = {"action": "open_url", "value": sg["url"]}
+            d["clickEvent"] = {"action": "open_url", "value": LINKS.get(sg["url"][1:], sg["url"]) if LINK_RE.match(sg["url"]) else sg["url"]}
         elif "command" in sg:
             d["clickEvent"] = {"action": "run_command", "value": sg["command"]}
         elif "quest" in sg:

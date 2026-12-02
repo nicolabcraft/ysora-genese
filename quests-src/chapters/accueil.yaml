@@ -1,0 +1,275 @@
+id: accueil
+group: depart
+icon: gscore:genesis_core
+order: 0
+title: {fr: "Commencer ici", en: "Start here"}
+subtitle: {fr: "À lire d'abord : l'histoire, les commandes, la combinaison de secours, vos liens", en: "Read this first: the story, the commands, the emergency suit, your links"}
+default_quest_shape: rsquare
+quests:
+  - id: bienvenue
+    title: {fr: "Bienvenue sur Ysora", en: "Welcome to Ysora"}
+    subtitle: {fr: "Lisez cette page, puis suivez les flèches", en: "Read this page, then follow the arrows"}
+    icon: gscore:genesis_core
+    shape: hexagon
+    size: 2
+    description:
+      fr:
+        - "&6Ysora : Genèse&r est un modpack de progression. Vous n'avez pas un monde vierge : vous avez une &eplanète morte&r, un module de secours et une mission, la rendre vivante."
+        - ""
+        - "Le jeu est découpé en &e7 ères&r (0 à 6). Chaque ère demande de construire un petit morceau d'usine, puis de livrer le résultat au &eCœur de Genèse&r, qui rend un peu de vie à la planète : de l'air, de l'eau, des plantes, un champ magnétique..."
+        - ""
+        - "Ce livre est votre guide. Les chapitres de l'&eHistoire&r vous disent quoi faire dans l'ordre, les &eguides&r et les chapitres de mods vous expliquent comment."
+        - "{@pagebreak}"
+        - {image: "gscore:textures/quests/parcours_fr.png", width: 220, height: 90, align: center}
+        - ""
+        - "&7Le schéma ci-dessus résume le parcours. Une quête en forme d'hexagone est un jalon : elle ouvre la suite."
+      en:
+        - "&6Ysora: Genesis&r is a progression modpack. You do not get a fresh world: you get a &edead planet&r, an emergency module and a mission, to bring it back to life."
+        - ""
+        - "The game is split into &e7 eras&r (0 to 6). Each era asks you to build a small piece of factory, then to deliver the result to the &eGenesis Core&r, which gives a little life back to the planet: air, water, plants, a magnetic field..."
+        - ""
+        - "This book is your guide. The &eStory&r chapters tell you what to do in order, the &eguides&r and the mod chapters tell you how."
+        - "{@pagebreak}"
+        - {image: "gscore:textures/quests/parcours_en.png", width: 220, height: 90, align: center}
+        - ""
+        - "&7The diagram above sums up the journey. A hexagon-shaped quest is a milestone: it opens what comes next."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: gscore:survival_ration, count: 4}
+      - {credits: 2}
+      - {type: xp_levels, amount: 2}
+
+  - id: histoire
+    dependencies: [bienvenue]
+    title: {fr: "Pourquoi vous êtes là", en: "Why you are here"}
+    subtitle: {fr: "La Méridienne, VESTA et les Architectes", en: "The Meridian, VESTA and the Architects"}
+    icon: gscore:meridian_scrap
+    description:
+      fr:
+        - "Le vaisseau de colonisation &eMéridienne&r s'est brisé en orbite. Vous êtes le seul réveillé, dans un module de secours posé sur &eYsora&r, un monde sans air, sans eau et sans animaux."
+        - ""
+        - "&eVESTA&r, l'intelligence du bord, vous parle à travers ce livre. Elle n'a presque plus d'énergie, mais elle a une bonne nouvelle : au fond d'un cratère dort le &eCœur de Genèse&r, une machine des &eArchitectes&r, une civilisation disparue qui savait faire vivre les planètes."
+        - ""
+        - "Le Cœur ne se réveille que si vous lui apportez des preuves de progrès : un moulin, de l'acier, un réseau. À vous de bâtir."
+      en:
+        - "The colony ship &eMeridian&r broke apart in orbit. You are the only one awake, in an emergency module on &eYsora&r, a world with no air, no water and no animals."
+        - ""
+        - "&eVESTA&r, the ship's intelligence, talks to you through this book. She is almost out of power, but she has good news: at the bottom of a crater sleeps the &eGenesis Core&r, a machine from the &eArchitects&r, a vanished civilization that knew how to bring planets to life."
+        - ""
+        - "The Core only wakes up if you bring it proofs of progress: a windmill, steel, a network. It is up to you to build."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: gscore:nutrient_bar, count: 3}
+      - {type: xp_levels, amount: 2}
+
+  - id: progression
+    dependencies: [histoire]
+    title: {fr: "Comment ce livre est rangé", en: "How this book is organised"}
+    subtitle: {fr: "Histoire, guides, branches : par où commencer", en: "Story, guides, branches: where to start"}
+    icon: minecraft:book
+    description:
+      fr:
+        - "Dans la colonne de gauche, les chapitres sont rangés par groupes :"
+        - ""
+        - "&6Commencer ici&r : cette page. &6Histoire&r : les ères 0 à 6, le fil conducteur. &bGuides pas à pas&r : multiplier les minerais, l'énergie nucléaire, les grosses machines. Puis les branches libres (Technologie, Résonance, Vie, Exploration, Combat, Hélion) qui s'ouvrent au fil des ères."
+        - ""
+        - "&eRègle d'or&r : suivez l'Histoire, et ouvrez une branche quand l'Histoire vous y renvoie. Les lignes entre les quêtes montrent ce qui s'ouvre après quoi ; une quête dont la ligne n'est pas tracée le dit en bas de sa description."
+        - "{@pagebreak}"
+        - ["Votre première vraie quête est ici : ", {text: "Ère 0, Réveil", color: yellow, underlined: true, quest: "naufrage:reveil", hover: "Aller à la première quête de l'ère 0"}, "."]
+      en:
+        - "In the left column, chapters are sorted into groups:"
+        - ""
+        - "&6Start here&r: this page. &6Story&r: eras 0 to 6, the main thread. &bStep-by-step guides&r: multiplying ores, nuclear power, big machines. Then the free branches (Technology, Resonance, Life, Exploration, Combat, Helion) that open as the eras go by."
+        - ""
+        - "&eGolden rule&r: follow the Story, and open a branch when the Story sends you there. The lines between quests show what opens after what; a quest whose line is not drawn says so at the bottom of its description."
+        - "{@pagebreak}"
+        - ["Your first real quest is here: ", {text: "Era 0, Awakening", color: yellow, underlined: true, quest: "naufrage:reveil", hover: "Go to the first quest of era 0"}, "."]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:experience_bottle, count: 4}
+      - {credits: 1}
+
+  - id: depart
+    dependencies: [progression]
+    title: {fr: "Premier pas : l'ère 0", en: "First step: era 0"}
+    subtitle: {fr: "Ouvrez « Ère 0 : Naufrage », pas « Respirer sur Ysora »", en: "Open \"Era 0: Shipwreck\", not \"Breathing on Ysora\""}
+    icon: gscore:meridian_scrap
+    shape: hexagon
+    size: 2
+    description:
+      fr:
+        - "Dans le groupe &6Histoire&r, le premier chapitre à ouvrir est &e« Ère 0 : Naufrage »&r. Son premier jalon s'appelle &eRéveil&r."
+        - ""
+        - "&e« Ère 0 : Respirer sur Ysora »&r est le deuxième chapitre de l'ère 0 : il explique l'air, l'arbre et la combinaison. Il s'ouvre pendant que vous avancez dans Naufrage, vous n'avez pas besoin de commencer par lui."
+        - ""
+        - ["Cliquez ici pour aller droit au but : ", {text: "Réveil", color: yellow, underlined: true, quest: "naufrage:reveil", hover: "Ouvrir la première quête de l'ère 0"}, "."]
+      en:
+        - "In the &6Story&r group, the first chapter to open is &e\"Era 0: Shipwreck\"&r. Its first milestone is called &eAwakening&r."
+        - ""
+        - "&e\"Era 0: Breathing on Ysora\"&r is the second chapter of era 0: it explains the air, the tree and the suit. It opens as you move through Shipwreck, you do not need to start with it."
+        - ""
+        - ["Click here to go straight to it: ", {text: "Awakening", color: yellow, underlined: true, quest: "naufrage:reveil", hover: "Open the first quest of era 0"}, "."]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: loot, reward_table: caisse_ere0}
+      - {credits: 3}
+
+  - id: commandes
+    dependencies: [bienvenue]
+    title: {fr: "Les commandes de base", en: "Basic commands"}
+    subtitle: {fr: "/sethome, /home, /back, /spawn, /tpa, /rtp", en: "/sethome, /home, /back, /spawn, /tpa, /rtp"}
+    icon: minecraft:command_block
+    description:
+      fr:
+        - "Tapez ces commandes dans le chat (touche &eT&r ou &e/&r) :"
+        - ""
+        - "&e/sethome&r : enregistre votre base (un seul point de maison). &e/home&r : vous y ramène. &e/back&r : retour au dernier endroit quitté, mort comprise (10 retours gardés, 30 s d'attente)."
+        - ""
+        - "&e/spawn&r : retour au point d'apparition du monde. &e/tpa <joueur>&r : demander à vous téléporter chez un ami ; il répond par &e/tpaccept&r ou &e/tpdeny&r."
+        - "{@pagebreak}"
+        - "&e/rtp&r : téléportation aléatoire loin de la base, utile pour trouver des ruines (une fois toutes les 10 minutes, entre 500 et 25 000 blocs)."
+        - ""
+        - "Confort : &e/trashcan&r ouvre une poubelle, &e/enderchest&r votre coffre de l'Ender partout, &e/hat&r met l'objet en main sur la tête, &e/near&r liste les joueurs proches."
+        - ""
+        - "&7Les commandes d'administration (/fly, /heal, /kit...) demandent d'être opérateur."
+      en:
+        - "Type these commands in the chat (&eT&r or &e/&r key):"
+        - ""
+        - "&e/sethome&r: saves your base (a single home point). &e/home&r: takes you back. &e/back&r: returns to the last place you left, death included (10 returns kept, 30 s cooldown)."
+        - ""
+        - "&e/spawn&r: back to the world spawn. &e/tpa <player>&r: ask to teleport to a friend; they answer with &e/tpaccept&r or &e/tpdeny&r."
+        - "{@pagebreak}"
+        - "&e/rtp&r: random teleport far from your base, handy to find ruins (once every 10 minutes, between 500 and 25,000 blocks)."
+        - ""
+        - "Comfort: &e/trashcan&r opens a trash can, &e/enderchest&r your Ender chest anywhere, &e/hat&r puts the held item on your head, &e/near&r lists nearby players."
+        - ""
+        - "&7Admin commands (/fly, /heal, /kit...) need operator rights."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:torch, count: 32}
+      - {type: xp_levels, amount: 1}
+
+  - id: claims
+    dependencies: [commandes]
+    title: {fr: "Protéger sa base", en: "Protect your base"}
+    subtitle: {fr: "Carte, claims, équipe", en: "Map, claims, team"}
+    icon: minecraft:filled_map
+    description:
+      fr:
+        - "&eFTB Chunks&r protège votre base. Ouvrez la carte avec &eM&r : clic gauche sur un chunk pour le réclamer, clic droit pour le libérer. Vous pouvez réclamer &e500 chunks&r et en garder &e25 chargés&r même quand vous êtes loin : ce sont ceux de vos usines."
+        - ""
+        - "Un chunk réclamé est protégé des autres joueurs (casse, coffres, machines). Réglez qui peut entrer depuis la carte."
+        - "{@pagebreak}"
+        - "Pour jouer à plusieurs, créez une &eéquipe&r : &e/ftbteams party create <nom>&r puis invitez vos amis. L'équipe partage les quêtes, les claims et les récompenses d'équipe."
+        - ""
+        - "&6Conseil&r : réclamez vos chunks &edès que la base est posée&r, avant d'inviter quelqu'un."
+      en:
+        - "&eFTB Chunks&r protects your base. Open the map with &eM&r: left-click a chunk to claim it, right-click to release it. You can claim &e500 chunks&r and keep &e25 loaded&r even when you are far away: those are your factories."
+        - ""
+        - "A claimed chunk is protected from other players (breaking, chests, machines). Set who may enter from the map."
+        - "{@pagebreak}"
+        - "To play with friends, create a &eteam&r: &e/ftbteams party create <name>&r then invite your friends. The team shares quests, claims and team rewards."
+        - ""
+        - "&6Tip&r: claim your chunks &eas soon as the base is placed&r, before inviting anyone."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:experience_bottle, count: 4}
+      - {credits: 1}
+
+  - id: raccourcis
+    dependencies: [bienvenue]
+    title: {fr: "Raccourcis utiles", en: "Useful shortcuts"}
+    subtitle: {fr: "Livre, recettes, carte, minage en chaîne", en: "Book, recipes, map, vein mining"}
+    icon: minecraft:comparator
+    description:
+      fr:
+        - "Touches par défaut (changez-les dans Options, Contrôles) :"
+        - ""
+        - "&eO&r : ouvrir ce livre. &eM&r : carte et claims. &eR&r sur un objet : sa recette (JEI). &eU&r sur un objet : à quoi il sert. &eA&r : ajouter l'objet aux favoris."
+        - ""
+        - "&eFTB Ultimine&r : maintenez la touche d'ultimine (par défaut &e`&r) en cassant un bloc pour casser tout le filon ou l'arbre d'un coup."
+        - ""
+        - "Survolez une machine avec la mire : &eJade&r affiche son nom, son énergie et ce qu'elle contient."
+      en:
+        - "Default keys (change them in Options, Controls):"
+        - ""
+        - "&eO&r: open this book. &eM&r: map and claims. &eR&r on an item: its recipe (JEI). &eU&r on an item: what it is used for. &eA&r: add the item to bookmarks."
+        - ""
+        - "&eFTB Ultimine&r: hold the ultimine key (default &e`&r) while breaking a block to break the whole vein or tree at once."
+        - ""
+        - "Point at a machine: &eJade&r shows its name, its energy and its contents."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:experience_bottle, count: 4}
+      - {type: xp_levels, amount: 1}
+
+  - id: secours
+    dependencies: [bienvenue]
+    title: {fr: "Combinaison de secours", en: "Emergency suit"}
+    subtitle: {fr: "Perdue ou détruite : VESTA vous en redonne une, toutes les 30 minutes", en: "Lost or destroyed: VESTA gives you another, every 30 minutes"}
+    icon: ad_astra:space_helmet
+    shape: gear
+    size: 1.5
+    repeatable: true
+    repeat_cooldown: 1800
+    description:
+      fr:
+        - "Sans combinaison, vous ne tenez pas dehors : l'air d'Ysora est mort. Si vous perdez la vôtre, ou si elle vide son oxygène loin de la base, &eVESTA&r imprime une combinaison de secours."
+        - ""
+        - "Cochez, récupérez : &eAd Astra&r complète (casque, combinaison, pantalon, bottes), &edéjà remplie d'oxygène&r. La quête se rouvre &e30 minutes&r après."
+        - ""
+        - "Il existe aussi un bouton &e« Objets de secours »&r dans le livre (colonne de droite) : il donne la même combinaison, avec un délai de 15 minutes entre deux retraits."
+        - ""
+        - "&7Ces pièces ne remplacent pas un bon équipement. Elles servent à ne jamais être bloqué."
+      en:
+        - "Without a suit you cannot survive outside: Ysora's air is dead. If you lose yours, or if it runs out of oxygen far from the base, &eVESTA&r prints an emergency suit."
+        - ""
+        - "Tick it, claim it: a full &eAd Astra&r suit (helmet, suit, pants, boots), &ealready filled with oxygen&r. The quest reopens &e30 minutes&r later."
+        - ""
+        - "There is also an &e\"Emergency Items\"&r button in the book (right column): it gives the same suit, with a 15 minute delay between two withdrawals."
+        - ""
+        - "&7These pieces are no replacement for good gear. They are there so you are never stuck."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: ad_astra:space_helmet, title: {fr: "Casque spatial", en: "Space helmet"}}
+      - type: item
+        item: ad_astra:space_suit
+        components: {"ad_astra:fluids": [{id: "ad_astra:oxygen", amount: 1000}]}
+      - {type: item, item: ad_astra:space_pants}
+      - {type: item, item: ad_astra:space_boots}
+
+  - id: liens
+    dependencies: [bienvenue]
+    title: {fr: "Communauté, site et bugs", en: "Community, website and bugs"}
+    subtitle: {fr: "Discord, nicolabcraft.xyz, signaler un problème", en: "Discord, nicolabcraft.xyz, report a problem"}
+    icon: minecraft:writable_book
+    description:
+      fr:
+        - ["Le site du projet : ", {text: "nicolabcraft.xyz", color: aqua, underlined: true, url: "@site", hover: "Ouvrir le site"}, "."]
+        - ""
+        - ["Le serveur Discord : ", {text: "rejoindre le Discord", color: aqua, underlined: true, url: "@discord", hover: "Ouvrir l'invitation Discord"}, "."]
+        - ""
+        - "&6Un bug, une faute, une quête impossible ?&r Dites-le : le nom de la quête (en haut de sa fenêtre), ce que vous attendiez et ce qui s'est passé. Une capture d'écran aide beaucoup."
+        - ""
+        - ["Signaler sur ", {text: "la page des problèmes (GitHub)", color: aqua, underlined: true, url: "@bugs", hover: "Ouvrir la liste des problèmes"}, " ou sur le Discord."]
+      en:
+        - ["The project website: ", {text: "nicolabcraft.xyz", color: aqua, underlined: true, url: "@site", hover: "Open the website"}, "."]
+        - ""
+        - ["The Discord server: ", {text: "join the Discord", color: aqua, underlined: true, url: "@discord", hover: "Open the Discord invite"}, "."]
+        - ""
+        - "&6A bug, a typo, an impossible quest?&r Tell us: the quest name (top of its window), what you expected and what happened. A screenshot helps a lot."
+        - ""
+        - ["Report it on ", {text: "the issue tracker (GitHub)", color: aqua, underlined: true, url: "@bugs", hover: "Open the issue list"}, " or on Discord."]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
