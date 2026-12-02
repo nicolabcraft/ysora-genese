@@ -216,8 +216,8 @@ def main():
         harvester_side(lit).save(BLOCK / f"stellar_harvester_side{suffix}.png")
         harvester_top(lit).save(BLOCK / f"stellar_harvester_top{suffix}.png")
     harvester_bottom().save(BLOCK / "stellar_harvester_bottom.png")
-    shard(True).save(ITEM / "stellar_shard.png")
-    shard(False).save(ITEM / "dead_star_shard.png")
+    # (texture dérivée d'un mod du pack : écrite par tools/textures/gen_galactic.py à la racine du dépôt)
+    # shard(True).save(ITEM / "stellar_shard.png"); shard(False).save(ITEM / "dead_star_shard.png")
 
     models = ASSETS / "models"
     write_json(models / "block/oxygen_collector.json", {

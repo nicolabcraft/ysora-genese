@@ -3,7 +3,7 @@
 
   python tools/textures/planche_applied.py AVANT_DIR SORTIE.png
 
-AVANT_DIR contient item/<id>.png d'avant (par exemple extraits de git : `git show REV:chemin`). La source est relue
+AVANT_DIR contient <id>.png d'avant (composants KubeJS et objets du mod compagnon) (par exemple extraits de git : `git show REV:chemin`). La source est relue
 dans le jar du mod par applied_style.py (lancer d'abord gen_galactic.py : il enregistre les sources utilisées).
 """
 from __future__ import annotations
@@ -46,7 +46,8 @@ def main() -> int:
         y0 = 34 + (k // cols) * ch
         src = ap.source(ref)
         av = Image.open(avant / f"{nom}.png").convert("RGBA")
-        ap_ = Image.open(apres_dir / f"{nom}.png").convert("RGBA")
+        dossier = gg.COMPANION if gg.SPRITES[nom]["kind"] == "companion" else apres_dir
+        ap_ = Image.open(dossier / f"{nom}.png").convert("RGBA")
         for i, img in enumerate((src, av, ap_)):
             toile.alpha_composite(img.resize((16 * E, 16 * E), Image.NEAREST), (x0 + i * (16 * E + 14), y0 + 16))
             toile.alpha_composite(img, (x0 + 3 * (16 * E + 14) + 4 + i * 20, y0 + 16))

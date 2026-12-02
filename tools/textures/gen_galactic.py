@@ -11,8 +11,9 @@ Commandes :
   python tools/textures/gen_galactic.py --sans-planche   écrit seulement les PNG
   python tools/textures/gen_galactic.py --planche CHEMIN écrit la planche ailleurs
 
-Les composants électroniques et noyaux sont dérivés des textures d'Applied Energistics 2 (CC BY-NC-SA 3.0) et de
-Mekanism (MIT) : applied_style.py lit la texture dans le jar du mod (cache de `python tools/packtool.py fetch`) et la
+Les composants sont dérivés de textures de mods du pack (circuits : Applied Energistics 2, CC BY-NC-SA 3.0 ; le reste
+Mekanism, Oritech, Industrial Foregoing, etc. : MIT ou CC0) : applied_style.py lit la texture dans le jar du mod (cache de
+`python tools/packtool.py fetch`) et la
 recolore. Crédits et licences : docs/credits-textures.md. Les noms doivent correspondre à startup_scripts/registry/items.js et blocks.js :
 le script refuse de tourner si un objet n'a pas de texture, ou si une texture
 ne correspond à aucun objet. Dépendance : Pillow. Doc : docs/outils/textures.md.
@@ -34,6 +35,7 @@ RACINE = Path(__file__).resolve().parents[2]
 PACK = RACINE / "pack" / "overrides" / "kubejs"
 TEXTURES = PACK / "assets" / "gscore" / "textures"
 REGISTRE = PACK / "startup_scripts" / "registry"
+COMPANION = RACINE / "companion-mod" / "src" / "main" / "resources" / "assets" / "gscore" / "textures" / "item"
 PLANCHE_PAR_DEFAUT = Path("F:/dev-tmp/galactic/textures/planche.png")
 
 TAILLE = 16
@@ -392,22 +394,29 @@ def procedural(kind: str, fabrique) -> dict:
 SPRITES["valve_circuit"] = procedural("item", ap.circuit_valve)                    # AE2 logic_processor, cuivre et lampes ambre
 SPRITES["organic_circuit"] = procedural("item", ap.circuit_organique)              # AE2 calculation_processor, vert vivant
 SPRITES["ionic_processor"] = procedural("item", ap.processeur_ionique)             # AE2 engineering_processor, bleu électrique
-SPRITES["precision_bearing"] = procedural("item", ap.roulement)                    # AE2 annihilation_core, acier
-SPRITES["magnetic_coil"] = procedural("item", ap.bobine)                           # AE2 spatial_cell_component_16, cuivre et pôles
+SPRITES["precision_bearing"] = procedural("item", ap.roulement)                    # Industrial Foregoing laser_lens0_inverted, acier
+SPRITES["magnetic_coil"] = procedural("item", ap.bobine)                           # Oritech magnetic_coil (CC0)
 SPRITES["atmospheric_mechanism"] = procedural("item", lambda: ap.noyau_atmosphere(True))
 SPRITES["incomplete_atmospheric_mechanism"] = procedural("item", lambda: ap.noyau_atmosphere(False))
-SPRITES["synthesis_core"] = procedural("item", ap.noyau_synthese)                  # AE2 singularity, or
-SPRITES["biosphere_seed"] = procedural("item", ap.graine_biosphere)                # AE2 fluix_pearl, vert
-SPRITES["gate_key"] = procedural("item", ap.cle_portail)                           # AE2 advanced_card, violet
-SPRITES["helion_credit"] = procedural("item", ap.credit_helion)                    # AE2 basic_card, crème
-SPRITES["hull_plate"] = procedural("item", ap.plaque_coque)                        # AE2 engineering_processor_press
+SPRITES["synthesis_core"] = procedural("item", ap.noyau_synthese)                  # Mekanism teleportation_core, or
+SPRITES["biosphere_seed"] = procedural("item", ap.graine_biosphere)                # Mystical Agriculture inferium_seeds, vert
+SPRITES["gate_key"] = procedural("item", ap.cle_portail)                           # Mekanism configuration_card_encoded, violet
+SPRITES["helion_credit"] = procedural("item", ap.credit_helion)                    # Oritech gold_gem (CC0)
+SPRITES["hull_plate"] = procedural("item", ap.plaque_coque)                        # Oritech plastic_sheet (CC0)
 SPRITES["carbon_filter"] = procedural("item", ap.filtre_carbone)                   # AE2 printed_silicon + fentes
-SPRITES["pressure_cell"] = procedural("item", ap.cellule_pression)                 # AE2 item_storage_cell_1k, ambre
+SPRITES["pressure_cell"] = procedural("item", ap.cellule_pression)                 # Baubley canister, bandes ambre
 SPRITES["servo_actuator"] = procedural("item", lambda: ap.servomoteur(True))       # Mekanism module_motorized_servo_unit
 SPRITES["incomplete_servo_actuator"] = procedural("item", lambda: ap.servomoteur(False))
-SPRITES["architect_fragment"] = procedural("item", ap.fragment_architecte)         # AE2 fluix_crystal, pierre
-SPRITES["decoded_fragment"] = procedural("item", ap.fragment_decode)               # AE2 fluix_crystal, or et cyan
+SPRITES["architect_fragment"] = procedural("item", ap.fragment_architecte)         # Mekanism crystal_osmium, pierre
+SPRITES["decoded_fragment"] = procedural("item", ap.fragment_decode)               # Mekanism crystal_osmium, cyan et or
 SPRITES["resonance_alloy"] = procedural("item", ap.lingot_resonance)               # Mekanism ingot_refined_obsidian, indigo
+
+# Objets du mod compagnon : écrits dans companion-mod (kind "companion").
+SPRITES["dead_star_shard"] = procedural("companion", ap.eclat_etoile_morte)         # Mekanism shard_osmium, noirci
+SPRITES["stellar_shard"] = procedural("companion", ap.eclat_stellaire)              # Mekanism crystal_gold
+SPRITES["star_heart"] = procedural("companion", ap.coeur_etoile)                    # Baubley blue_heart
+SPRITES["shadow_orb"] = procedural("companion", ap.orbe_ombre)                      # Industrial Foregoing laser_lens15
+SPRITES["guardian_core"] = procedural("companion", ap.noyau_gardien)                # Oritech enderic_lens (CC0)
 
 
 # ---------------------------------------------------------------------------
@@ -513,7 +522,7 @@ def main(argv: list[str] | None = None) -> int:
     rendus: list[tuple[str, Image.Image]] = []
     for nom, s in SPRITES.items():
         img = dessiner(nom, s)
-        cible = TEXTURES / s["kind"] / f"{nom}.png"
+        cible = COMPANION / f"{nom}.png" if s["kind"] == "companion" else TEXTURES / s["kind"] / f"{nom}.png"
         cible.parent.mkdir(parents=True, exist_ok=True)
         img.save(cible, optimize=True)
         rendus.append((nom, img))

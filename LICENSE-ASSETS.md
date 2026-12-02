@@ -8,7 +8,7 @@ Sont concernés : les textures, modèles, sons et musiques, le livre de quêtes 
 
 Vous pouvez les utiliser pour jouer au modpack, héberger un serveur, faire des vidéos ou des streams. Toute autre réutilisation (republier, intégrer dans un autre pack ou un autre mod) demande l'accord de l'auteur.
 
-**Exception** : 19 textures d'objets sont dérivées de textures d'Applied Energistics 2 (CC BY-NC-SA 3.0, Ridanisaurus Rid, AlgorithmX2 et al.) ou de Mekanism (MIT). Les dérivées d'AE2 sont elles-mêmes sous CC BY-NC-SA 3.0 (attribution, usage non commercial, partage à l'identique). Liste, auteurs et modifications : `docs/credits-textures.md`.
+**Exception** : 24 textures d'objets sont dérivées de textures d'autres mods : 4 d'Applied Energistics 2 (CC BY-NC-SA 3.0, Ridanisaurus Rid, AlgorithmX2 et al.), le reste de Mekanism, Industrial Foregoing, Baubley Heart Canisters, Mystical Agriculture (MIT) et Oritech (CC0). Les 4 dérivées d'AE2 sont elles-mêmes sous CC BY-NC-SA 3.0 (attribution, usage non commercial, partage à l'identique). Liste, auteurs et modifications : `docs/credits-textures.md`.
 
 Le code source est sous licence MIT : voir `LICENSE`.
 
@@ -22,7 +22,7 @@ This covers textures, models, sounds and music, the quest book (`quests-src/` an
 
 You may use them to play the modpack, host a server, and make videos or streams. Any other reuse (republishing, including them in another pack or mod) requires the author's permission.
 
-**Exception**: 19 item textures are derived from Applied Energistics 2 textures (CC BY-NC-SA 3.0, Ridanisaurus Rid, AlgorithmX2 et al.) or Mekanism textures (MIT). The AE2-derived ones are themselves licensed CC BY-NC-SA 3.0 (attribution, non-commercial use, share-alike). List, authors and changes: `docs/credits-textures.md`.
+**Exception**: 24 item textures are derived from textures of other mods: 4 from Applied Energistics 2 (CC BY-NC-SA 3.0, Ridanisaurus Rid, AlgorithmX2 et al.), the rest from Mekanism, Industrial Foregoing, Baubley Heart Canisters, Mystical Agriculture (MIT) and Oritech (CC0). The 4 AE2-derived ones are themselves licensed CC BY-NC-SA 3.0 (attribution, non-commercial use, share-alike). List, authors and changes: `docs/credits-textures.md`.
 
 The source code is under the MIT license: see `LICENSE`.
 

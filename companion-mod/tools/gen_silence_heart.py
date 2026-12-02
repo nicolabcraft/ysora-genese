@@ -392,8 +392,8 @@ def main():
     save(lantern_glass(True), blocks / "stellar_lantern_glass_on.png")
     save(trophy(True), blocks / "silence_trophy_top.png")
     save(trophy(False), blocks / "silence_trophy_side.png")
-    save(star_heart(), ASSETS / "textures/item/star_heart.png")
-    save(shadow_orb(), ASSETS / "textures/item/shadow_orb.png")
+    # (texture dérivée d'un mod du pack : écrite par tools/textures/gen_galactic.py à la racine du dépôt)
+    # save(star_heart(), ASSETS / "textures/item/star_heart.png"); save(shadow_orb(), ASSETS / "textures/item/shadow_orb.png")
 
     write_json(ASSETS / "blockstates/stellar_lantern.json", {"variants": {
         "lit=false": {"model": "gscore:block/stellar_lantern"},

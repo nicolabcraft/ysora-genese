@@ -513,7 +513,8 @@ def main():
         save(side, blocks / f"crater_beacon{suffix}_side.png")
         if not active:
             save(bottom, blocks / "crater_beacon_bottom.png")
-    save(guardian_core(), ROOT / "textures/item/guardian_core.png")
+    # (texture dérivée d'un mod du pack : écrite par tools/textures/gen_galactic.py à la racine du dépôt)
+    # save(guardian_core(), ROOT / "textures/item/guardian_core.png")
     print("Crater Guardian assets written")
 
 
