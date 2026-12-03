@@ -1,0 +1,215 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "integrated"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "integrateddynamics:logic_programmer"
+	}
+	id: "7F2EE01F1AE2CFB0"
+	images: [{
+		height: 15.0d
+		id: "49C702C807301704"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 26.5d
+		x: 7.25d
+		y: 0.0d
+	}]
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["632E3E9333EBA6E7"]
+			icon: {
+				id: "integrateddynamics:logic_programmer"
+			}
+			id: "57D83D0B929338BF"
+			rewards: [
+				{
+					id: "57E66230CFE1D5C4"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "78CF503F7CD6AE50"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "6CBC0CD178348351"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57D83D0B929338BF"]
+			icon: {
+				id: "integrateddynamics:cable"
+			}
+			id: "6E3901107D350569"
+			rewards: [{
+				id: "2D1CCDA6778D7E10"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					count: 8L
+					id: "243F5F17DDE406C2"
+					item: { count: 1, id: "integrateddynamics:cable" }
+					type: "item"
+				}
+				{
+					id: "04D1076E407172E0"
+					item: { count: 1, id: "integrateddynamics:logic_programmer" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E3901107D350569"]
+			icon: {
+				id: "integrateddynamics:part_inventory_reader"
+			}
+			id: "5AFF39850075E997"
+			rewards: [{
+				id: "48BA4630940E48B6"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					id: "6C5582B08400882D"
+					item: { count: 1, id: "integrateddynamics:part_inventory_reader" }
+					type: "item"
+				}
+				{
+					id: "7A25DC6BA6844930"
+					item: { count: 1, id: "integrateddynamics:part_block_reader" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5AFF39850075E997"]
+			icon: {
+				id: "integrateddynamics:variable"
+			}
+			id: "6CCA230A1CF050E0"
+			rewards: [{
+				id: "2DF1FD814453A74D"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					id: "6213664271311815"
+					item: { count: 1, id: "integrateddynamics:variable" }
+					type: "item"
+				}
+				{
+					id: "75EC147C900862FF"
+					item: { count: 1, id: "integrateddynamics:variablestore" }
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6CCA230A1CF050E0"]
+			icon: {
+				id: "integratedtunnels:part_exporter_item"
+			}
+			id: "0AB4418EB7A58705"
+			rewards: [
+				{
+					id: "2F6FFDC38598649E"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6E1F026C25268766"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3AD739DE019607C6"
+					item: { count: 1, id: "integratedtunnels:part_importer_item" }
+					type: "item"
+				}
+				{
+					id: "52D611B9D80847DB"
+					item: { count: 1, id: "integratedtunnels:part_exporter_item" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["0AB4418EB7A58705"]
+			icon: {
+				id: "integratedcrafting:part_interface_crafting"
+			}
+			id: "320D494DBC41208A"
+			optional: true
+			rewards: [{
+				id: "5EE87DC9EC4A3049"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "4491617CADB08BEC"
+				item: { count: 1, id: "integratedcrafting:part_interface_crafting" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["6CCA230A1CF050E0"]
+			icon: {
+				id: "integratedscripting:scripting_disk"
+			}
+			id: "6A311875EAB12A6D"
+			optional: true
+			rewards: [{
+				id: "113B1F36A9ECB647"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "0A3AB4CB579AC488"
+					item: { count: 1, id: "integratedscripting:scripting_disk" }
+					type: "item"
+				}
+				{
+					id: "78636C024C9652A9"
+					item: { count: 1, id: "integratedscripting:part_terminal_scripting" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 1.25d
+		}
+	]
+}

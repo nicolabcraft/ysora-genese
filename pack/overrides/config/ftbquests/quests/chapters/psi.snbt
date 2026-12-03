@@ -1,0 +1,161 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "psi"
+	group: "4F5ADAE20CBBE581"
+	icon: {
+		id: "psi:cad_assembler"
+	}
+	id: "7BEAAAFC0BB70230"
+	images: [{
+		height: 13.25d
+		id: "3A0104FECD9A01E3"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 23.5d
+		x: 5.75d
+		y: 0.0d
+	}]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["30F61419E7FADA31"]
+			icon: {
+				id: "psi:cad_assembler"
+			}
+			id: "3C0A7FC880005912"
+			rewards: [
+				{
+					id: "101B10D888F8340A"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "13C2C79E9EB1C6CE"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "16F41B033B83FEEF"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C0A7FC880005912"]
+			icon: {
+				id: "psi:psidust"
+			}
+			id: "501C87D64ADC172B"
+			rewards: [{
+				id: "4F2F35E08D360056"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					count: 8L
+					id: "7064D49EE5B1B3E8"
+					item: { count: 1, id: "psi:psidust" }
+					type: "item"
+				}
+				{
+					id: "21E16401FFAC8367"
+					item: { count: 1, id: "psi:psigem" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["501C87D64ADC172B"]
+			icon: {
+				id: "psi:cad_assembler"
+			}
+			id: "17F56809B6A5E9B7"
+			rewards: [{
+				id: "22C335C9892A9E74"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "74CECA69D0122F24"
+					item: { count: 1, id: "psi:cad_assembler" }
+					type: "item"
+				}
+				{
+					id: "35682022D40F68B0"
+					item: { count: 1, id: "psi:cad_core_basic" }
+					type: "item"
+				}
+				{
+					id: "7ACF3018E27CE01B"
+					item: { count: 1, id: "psi:cad_socket_basic" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["17F56809B6A5E9B7"]
+			icon: {
+				id: "psi:programmer"
+			}
+			id: "0D8A04504663C644"
+			rewards: [
+				{
+					id: "5AE19DD8EA688BCF"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "14850046937D573D"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "5C5874FDDA86ABBB"
+				item: { count: 1, id: "psi:programmer" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D8A04504663C644"]
+			icon: {
+				id: "psi:spell_bullet"
+			}
+			id: "278491AC3E6A2E9F"
+			optional: true
+			rewards: [{
+				id: "4D24A05850BFA4C2"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				count: 4L
+				id: "158ACC38B2748F59"
+				item: { count: 1, id: "psi:spell_bullet" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+}

@@ -62,3 +62,33 @@ Fil narratif : les Échos des Architectes parlent dans ces chapitres. Chaque cha
 | `contrats` | le Consortium Hélion reprend contact (balise radio). Contrats répétables : livrer une production (lingots, plastique, circuits, nourriture) contre des Crédits Hélion. Paliers de réputation par nombre de contrats remplis. Boutique : quêtes à récompense « choix » qui échangent des crédits contre des objets de confort (jamais de composant d'ère). | `hydrosphere:courant` | ~25 |
 
 Personnages qui donnent des objectifs : VESTA (Histoire), les Échos (Résonance), Hélion (contrats). Chacun a sa voix.
+
+## Chapitres facultatifs des mods ajoutés (2026-12-03)
+
+Chapitres de branches pour les mods ajoutés les 2 et 3 décembre. Tous sont facultatifs : chacun s'ouvre sur une quête facultative `ext_*` placée dans le chapitre d'ère où le mod se débloque (elle porte un lien vers l'introduction du chapitre). Pas de recette décrite : les textes disent le rôle de l'objet.
+
+| Chapitre | Groupe | Contenu | Ouvert par | Quêtes |
+|---|---|---|---|---|
+| `create_extra` | technologie | Create Ore Excavation, Create Encased, Copycats+, Slice & Dice, Enchantment Industry | `atmosphere:deployeur` | 8 |
+| `logistique` | technologie | XNet, Modular Routers, Entangled | `hydrosphere:circuit` | 7 |
+| `enderio` | technologie | Ender IO : alliages, conduits, condensateurs, âmes | `biosphere:circuit_meka` | 9 |
+| `fermes` | technologie | Mob Grinding Utils, Item Collectors | `biosphere:bio` | 6 |
+| `stockage_plus` | technologie | Applied Flux, Expanded AE, AE Additions, ME Requester, Ender Storage | `magnetosphere:reseau` | 6 |
+| `integrated` | technologie | Integrated Dynamics, Tunnels, Crafting, Scripting | `magnetosphere:circuits_av` | 7 |
+| `ordinateurs` | technologie | CC: Tweaked, Advanced Peripherals, CC:C Bridge | `eveil:decode` | 7 |
+| `reacteurs` | technologie | Extreme Reactors, Energy Meter | `eveil:orbe` | 6 |
+| `botania` | resonance | Botania Revived : mana, manasteel, terrasteel | `biosphere:bio` | 8 |
+| `arcanus` | resonance | Forbidden and Arcanus, Apothic Enchanting | `magnetosphere:arcane` | 6 |
+| `psi` | resonance | Psi | `magnetosphere:alliage` | 5 |
+| `sang` | resonance | EvilCraft, Reliquary Reincarnations | `magnetosphere:nether` | 6 |
+| `ars_ext` | resonance | Ars Elemancy, Ars Additions, Ars Controle, glyphes en plus | `source:maitrise` | 5 |
+| `cuisine` | vie | Cooking et Farming for Blockheads, Croptopia, Cultural Delights, Spice of Life | `agriculture:cuisine` | 7 |
+| `botany` | vie | Botany Pots, paliers, Mystical Agradditions | `agriculture:serre` | 5 |
+| `confort` | vie | Comforts, Trash Cans, Time in a Bottle, Iron Jetpacks, Compact Machines, Baubley Heart Canisters | `naufrage:four` | 7 |
+| `undergarden` | exploration | The Undergarden | `hydrosphere:circuit` | 5 |
+| `manteau` | exploration | Infernal Expansion | `magnetosphere:nether` | 4 |
+| `explorateur` | exploration | Explorer's Compass, Nature's Compass, Scannable, Corail Tombstone, Tempad | `magnetosphere:tempetes` | 6 |
+
+Quêtes de liaison (facultatives, une par chapitre ci-dessus) : `atmosphere:ext_create`, `hydrosphere:ext_logistique` et `ext_undergarden`, `biosphere:ext_enderio`, `ext_botania` et `ext_fermes`, `magnetosphere:ext_stockage`, `ext_integrated`, `ext_arcanus`, `ext_psi`, `ext_sang`, `ext_manteau` et `ext_explorateur`, `eveil:ext_ordinateurs` et `ext_reacteurs`, `agriculture:ext_cuisine` et `ext_botany`, `source:ext_extensions`.
+
+Pas de chapitre propre : les mods de décoration (Macaw's, Rechiseled, Architect's Palette, Factory Blocks, XyCraft...), de performance et de client.

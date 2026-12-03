@@ -1,0 +1,90 @@
+id: ars_ext
+group: resonance
+icon: ars_elemancy:elemancer_focus
+order: 7
+title: {fr: "Source, les extensions", en: "Source, the extensions"}
+subtitle: {fr: "Ars Elemancy, Ars Additions, Ars Controle, glyphes en plus", en: "Ars Elemancy, Ars Additions, Ars Controle, extra glyphs"}
+quests:
+  - id: intro
+    dependencies: [source:maitrise]
+    title: {fr: "Des glyphes en plus", en: "More glyphs"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: ars_elemancy:elemancer_focus
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho, amusé : &e« Vous croyiez avoir tout lu. Le grimoire a des annexes. »&r Ce chapitre réunit des extensions d'Ars Nouveau : les spécialisations élémentaires, des objets pratiques, des glyphes de contrôle."
+        - ""
+        - "Aucune n'est obligatoire."
+      en:
+        - "An Echo, amused: &e\"You thought you had read everything. The grimoire has appendices.\"&r This chapter gathers Ars Nouveau extensions: elemental specialisations, handy items, control glyphs."
+        - ""
+        - "None is mandatory."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: elemancie
+    dependencies: [intro]
+    title: {fr: "L'élémancie", en: "Elemancy"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: ars_elemancy:elemancer_focus
+    description:
+      fr:
+        - "&eArs Elemancy&r ajoute des écoles élémentaires : focus, tenues et sorts de feu, de lave, d'eau, d'air. Le &efocus&r change la façon dont vos glyphes frappent."
+      en:
+        - "&eArs Elemancy&r adds elemental schools: foci, outfits and spells of fire, lava, water, air. A &efocus&r changes how your glyphs hit."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_focus}
+      - {type: item, item: ars_elemancy:lava_focus}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: pratique
+    dependencies: [intro]
+    title: {fr: "Outils de voyage", en: "Travel tools"}
+    icon: ars_additions:handy_haversack
+    description:
+      fr:
+        - "&eArs Additions&r apporte des objets utiles : un &esac à dos&r qui garde ses affaires, des charmes qui protègent des chutes et du feu."
+      en:
+        - "&eArs Additions&r brings useful items: a &ehaversack&r that keeps its contents, charms that protect from falls and fire."
+    tasks:
+      - {type: item, item: ars_additions:handy_haversack}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: controle
+    dependencies: [intro]
+    title: {fr: "Contrôler ses sorts", en: "Controlling spells"}
+    icon: ars_controle:glyph_filter_not
+    description:
+      fr:
+        - "&eArs Controle&r ajoute des glyphes de filtre et de délai : un sort qui choisit sa cible, qui attend, qui hésite. Le &eparchemin&r garde un sort prêt."
+      en:
+        - "&eArs Controle&r adds filter and delay glyphs: a spell that chooses its target, waits, hesitates. The &escroll holder&r keeps a spell ready."
+    tasks:
+      - {type: item, item: ars_controle:glyph_filter_not}
+      - {type: item, item: ars_controle:scroll_holder}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: glyphes
+    dependencies: [controle]
+    optional: true
+    title: {fr: "D'autres glyphes", en: "Other glyphs"}
+    icon: toomanyglyphs:glyph_ray
+    description:
+      fr:
+        - "Not Enough Glyphs et Too Many Glyphs complètent la collection : glyphes de rayon, de propagation, de contingence. Chacun ouvre un sort de plus."
+      en:
+        - "Not Enough Glyphs and Too Many Glyphs complete the collection: ray, propagation and contingency glyphs. Each opens another spell."
+    tasks:
+      - {type: item, item: toomanyglyphs:glyph_ray}
+      - {type: item, item: not_enough_glyphs:glyph_plow}
+    rewards:
+      - {type: xp, amount: 50}

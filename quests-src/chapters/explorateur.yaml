@@ -1,0 +1,103 @@
+id: explorateur
+group: exploration
+icon: explorerscompass:explorerscompass
+order: 6
+title: {fr: "Outils d'explorateur", en: "Explorer's tools"}
+subtitle: {fr: "Boussoles, balise de retour, scanneur, tombes", en: "Compasses, return beacon, scanner, graves"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:tempetes]
+    title: {fr: "Savoir où aller", en: "Knowing where to go"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: explorerscompass:explorerscompass
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Explorer Ysora à l'aveugle use le sac et les nerfs. Quelques outils changent ça : des boussoles qui cherchent, un scanneur qui voit à travers la roche, une carte qui se souvient."
+        - ""
+        - "Aucun ne remplace les ruines et les Portes : ils indiquent, vous marchez."
+      en:
+        - "&eVESTA&r. Exploring Ysora blind wears the pack and the nerves. A few tools change that: compasses that search, a scanner that sees through rock, a map that remembers."
+        - ""
+        - "None replaces the ruins and the Gates: they point, you walk."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: boussole
+    dependencies: [intro]
+    title: {fr: "La boussole des structures", en: "The structure compass"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: explorerscompass:explorerscompass
+    description:
+      fr:
+        - "Le &ecompas d'explorateur&r cherche une structure précise : choisissez-la, il indique la direction et la distance."
+      en:
+        - "The &eexplorer's compass&r searches a specific structure: pick it, it shows direction and distance."
+    tasks:
+      - {type: item, item: explorerscompass:explorerscompass}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: nature
+    dependencies: [intro]
+    title: {fr: "La boussole des biomes", en: "The biome compass"}
+    icon: naturescompass:naturescompass
+    description:
+      fr:
+        - "Le &ecompas de la nature&r fait la même chose pour les biomes. Sur Ysora, il retrouve les zones terraformées."
+      en:
+        - "The &enature's compass&r does the same for biomes. On Ysora, it finds terraformed zones."
+    tasks:
+      - {type: item, item: naturescompass:naturescompass}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: scanneur
+    dependencies: [boussole]
+    title: {fr: "Le scanneur", en: "The scanner"}
+    icon: scannable:scanner
+    description:
+      fr:
+        - "Le &escanneur&r voit minerais, coffres et créatures à travers la roche. Il demande des modules, un par type de cible."
+      en:
+        - "The &escanner&r sees ores, chests and creatures through rock. It takes modules, one per target type."
+    tasks:
+      - {type: item, item: scannable:scanner}
+      - {type: item, item: scannable:common_ores_module}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: tombe
+    dependencies: [intro]
+    title: {fr: "Les tombes", en: "Graves"}
+    icon: tombstone:grave_key
+    description:
+      fr:
+        - "À votre mort, une &etombe&r garde vos affaires. La &eclé de tombe&r permet de la rouvrir : récupérez-la avant qu'elle ne disparaisse."
+      en:
+        - "When you die, a &egrave&r keeps your belongings. The &egrave key&r lets you reopen it: retrieve it before it vanishes."
+    tasks:
+      - {type: item, item: tombstone:grave_key}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: tempad
+    dependencies: [boussole]
+    optional: true
+    title: {fr: "Le Tempad", en: "The Tempad"}
+    icon: tempad:tempad
+    description:
+      fr:
+        - "Le &eTempad&r ouvre une porte vers un lieu déjà visité. Il ne remplace ni les Portes ni les pierres de passage : il dépend du temps accumulé."
+      en:
+        - "The &eTempad&r opens a door to a place already visited. It replaces neither the Gates nor waystones: it depends on accumulated time."
+    tasks:
+      - {type: item, item: tempad:tempad}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}

@@ -1,0 +1,160 @@
+id: enderio
+group: technologie
+icon: enderio:alloy_smelter
+order: 8
+title: {fr: "Ender IO", en: "Ender IO"}
+subtitle: {fr: "Alliages, conduits, condensateurs, âmes", en: "Alloys, conduits, capacitors, souls"}
+quests:
+  - id: intro
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Une autre industrie", en: "Another industry"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: enderio:alloy_smelter
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Mekanism a sa logique, Ender IO a la sienne : des &ealliages&r, des &econduits&r compacts, des condensateurs, des machines qui se branchent sans fil."
+        - ""
+        - "Ce chapitre suit le palier industriel, de l'alliage au stockage d'âmes."
+      en:
+        - "&eVESTA&r. Mekanism has its logic, Ender IO has its own: &ealloys&r, compact &econduits&r, capacitors, machines that plug in without wires."
+        - ""
+        - "This chapter follows the industrial path, from alloy to soul storage."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: alliages
+    dependencies: [intro]
+    title: {fr: "Le four à alliages", en: "The alloy smelter"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: enderio:alloy_smelter
+    description:
+      fr:
+        - "Le &efour à alliages&r fond deux métaux en un seul. L'&ealliage énergétique&r est la base des conduits et des condensateurs."
+      en:
+        - "The &ealloy smelter&r fuses two metals into one. The &eenergetic alloy&r is the base of conduits and capacitors."
+    tasks:
+      - {type: item, item: enderio:alloy_smelter}
+      - {type: item, item: enderio:energetic_alloy_ingot}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: broyeur
+    dependencies: [alliages]
+    title: {fr: "Le broyeur SAG", en: "The SAG mill"}
+    icon: enderio:sag_mill
+    description:
+      fr:
+        - "Le &ebroyeur SAG&r réduit les minerais en poudre et en tire un petit surplus. Branchez-le dans la chaîne de minerais."
+      en:
+        - "The &eSAG mill&r grinds ores to dust with a small surplus. Plug it into the ore chain."
+    tasks:
+      - {type: item, item: enderio:sag_mill}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: conduits
+    dependencies: [alliages]
+    title: {fr: "Les conduits", en: "Conduits"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: enderio:conduit
+    description:
+      fr:
+        - "Un seul &econduit&r transporte énergie, objets et fluides, chacun sur sa voie. Le &eliant&r les tient ensemble."
+        - ""
+        - "On les règle avec la &esonde de conduit&r."
+      en:
+        - "A single &econduit&r carries energy, items and fluids, each in its own lane. The &ebinder&r holds them together."
+        - ""
+        - "You tune them with the &econduit probe&r."
+    tasks:
+      - {type: item, item: enderio:conduit, count: 8}
+      - {type: item, item: enderio:conduit_binder}
+      - {type: item, item: enderio:conduit_probe}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: condensateurs
+    dependencies: [conduits]
+    title: {fr: "Condensateurs", en: "Capacitor banks"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: enderio:basic_capacitor_bank
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Le &ebanc de condensateurs&r stocke l'énergie du réseau. Les paliers montent avec l'alliage employé."
+      en:
+        - "The &ecapacitor bank&r stores the network's energy. Tiers rise with the alloy used."
+    tasks:
+      - {type: item, item: enderio:basic_capacitor_bank}
+      - {type: item, item: enderio:basic_capacitor}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: soleil
+    dependencies: [condensateurs]
+    optional: true
+    title: {fr: "Du soleil et du feu", en: "Sun and fire"}
+    icon: enderio:energetic_photovoltaic_module
+    description:
+      fr:
+        - "Le &epanneau photovoltaïque&r et le &egénérateur Stirling&r produisent sans carburant fossile. Les tempêtes solaires d'Ysora jouent contre le premier."
+      en:
+        - "The &ephotovoltaic panel&r and the &eStirling generator&r produce without fossil fuel. Ysora's solar storms work against the first."
+    tasks:
+      - {type: item, item: enderio:energetic_photovoltaic_module}
+      - {type: item, item: enderio:stirling_generator}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: cuve
+    dependencies: [conduits]
+    title: {fr: "Les réservoirs et la cuve", en: "Tanks and the vat"}
+    icon: enderio:vat
+    description:
+      fr:
+        - "Le &eréservoir&r garde un fluide, la &ecuve&r fermente et mélange des liquides. Pour la bière comme pour les recettes d'Ender IO."
+      en:
+        - "The &etank&r holds a fluid, the &evat&r ferments and mixes liquids. For brewing as for Ender IO recipes."
+    tasks:
+      - {type: item, item: enderio:fluid_tank}
+      - {type: item, item: enderio:vat}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: ames
+    dependencies: [alliages]
+    title: {fr: "Âmes et soularium", en: "Souls and soularium"}
+    icon: enderio:soul_binder
+    description:
+      fr:
+        - "Le &esoularium&r se forge avec des âmes. Le &eliant d'âmes&r les emprisonne ; une créature capturée peut ensuite être invoquée dans un générateur."
+      en:
+        - "&eSoularium&r is forged with souls. The &esoul binder&r traps them; a captured creature can then be summoned in a spawner."
+    tasks:
+      - {type: item, item: enderio:soularium_ingot}
+      - {type: item, item: enderio:soul_binder}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: xp
+    dependencies: [ames]
+    optional: true
+    title: {fr: "L'obélisque d'expérience", en: "The experience obelisk"}
+    icon: enderio:xp_obelisk
+    description:
+      fr:
+        - "L'&eobélisque d'expérience&r garde vos niveaux sous forme liquide. Il se nourrit des usines de monstres et rend l'XP à la demande."
+      en:
+        - "The &eexperience obelisk&r keeps your levels as liquid. It feeds on mob farms and gives XP back on demand."
+    tasks:
+      - {type: item, item: enderio:xp_obelisk}
+    rewards:
+      - {type: xp, amount: 50}

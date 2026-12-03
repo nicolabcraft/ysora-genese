@@ -1,0 +1,125 @@
+id: cuisine
+group: vie
+icon: cookingforblockheads:cooking_table
+order: 1
+title: {fr: "Cuisine et marché", en: "Cooking and market"}
+subtitle: {fr: "Cooking for Blockheads, Croptopia, Cultural Delights, Farming for Blockheads", en: "Cooking for Blockheads, Croptopia, Cultural Delights, Farming for Blockheads"}
+quests:
+  - id: intro
+    dependencies: [agriculture:cuisine]
+    title: {fr: "Manger autrement", en: "Eating differently"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: cookingforblockheads:cooking_table
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Des rations, des barres, de la spiruline : vous tenez. Mais l'équipage mange mieux quand la cuisine est belle. Ce chapitre réunit les mods de cuisine du pack."
+        - ""
+        - "Un conseil : le &eSpice of Life&r récompense la variété. Mangez différent."
+      en:
+        - "&eVESTA&r. Rations, bars, spirulina: you hold on. But a crew eats better when the kitchen is good. This chapter gathers the pack's cooking mods."
+        - ""
+        - "A tip: &eSpice of Life&r rewards variety. Eat differently."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: table
+    dependencies: [intro]
+    title: {fr: "La table de cuisine", en: "The cooking table"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: cookingforblockheads:cooking_table
+    description:
+      fr:
+        - "La &etable de cuisine&r voit tous les coffres voisins et prépare un plat avec leur contenu. Le &efrigo&r garde les ingrédients, l'&eévier&r l'eau."
+      en:
+        - "The &ecooking table&r sees every nearby chest and prepares a dish from their content. The &efridge&r keeps ingredients, the &esink&r the water."
+    tasks:
+      - {type: item, item: cookingforblockheads:cooking_table}
+      - {type: item, item: cookingforblockheads:black_fridge}
+      - {type: item, item: cookingforblockheads:sink}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: four
+    dependencies: [table]
+    title: {fr: "Le four et le comptoir", en: "The oven and the counter"}
+    icon: cookingforblockheads:black_oven
+    description:
+      fr:
+        - "Le &efour&r cuit en parallèle et le &ecomptoir&r étend la table. Une cuisine entière devient un seul inventaire."
+      en:
+        - "The &eoven&r cooks in parallel and the &ecounter&r extends the table. A whole kitchen becomes a single inventory."
+    tasks:
+      - {type: item, item: cookingforblockheads:black_oven}
+      - {type: item, item: cookingforblockheads:counter}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: marche
+    dependencies: [intro]
+    title: {fr: "Le marché", en: "The market"}
+    icon: farmingforblockheads:market
+    description:
+      fr:
+        - "Le &emarché&r de Farming for Blockheads échange des graines et des récoltes contre de l'émeraude. Vendez le trop-plein, achetez ce qui manque."
+      en:
+        - "The Farming for Blockheads &emarket&r trades seeds and crops for emeralds. Sell the surplus, buy what is missing."
+    tasks:
+      - {type: item, item: farmingforblockheads:market}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: croptopia
+    dependencies: [table]
+    title: {fr: "Les plats de Croptopia", en: "Croptopia dishes"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: croptopia:frying_pan
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "&eCroptopia&r ajoute des dizaines de cultures et de plats. La &epoêle&r, la &emarmite&r et la &epresse&r sont les trois ustensiles de base."
+      en:
+        - "&eCroptopia&r adds dozens of crops and dishes. The &efrying pan&r, the &ecooking pot&r and the &epress&r are the three basic utensils."
+    tasks:
+      - {type: item, item: croptopia:frying_pan}
+      - {type: item, item: croptopia:cooking_pot}
+      - {type: item, item: croptopia:food_press}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: livre
+    dependencies: [croptopia]
+    optional: true
+    title: {fr: "Le livre de variété", en: "The variety book"}
+    icon: solcarrot:food_book
+    description:
+      fr:
+        - "Le &elivre de nourriture&r de Spice of Life affiche ce que vous avez mangé. Variez vos plats : les cœurs viennent avec la variété."
+      en:
+        - "The Spice of Life &efood book&r shows what you have eaten. Vary your dishes: hearts come with variety."
+    tasks:
+      - {type: item, item: solcarrot:food_book}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: culturel
+    dependencies: [croptopia]
+    optional: true
+    title: {fr: "Cultural Delights", en: "Cultural Delights"}
+    icon: culturaldelights:eggplant
+    description:
+      fr:
+        - "&eCultural Delights&r apporte des cuisines du monde : maïs, aubergines, avocats. Plus de plats, plus de variété pour le livre."
+      en:
+        - "&eCultural Delights&r brings world cuisines: corn, eggplant, avocado. More dishes, more variety for the book."
+    tasks:
+      - {type: item, item: culturaldelights:corn_kernels}
+      - {type: item, item: culturaldelights:eggplant}
+    rewards:
+      - {type: xp, amount: 40}

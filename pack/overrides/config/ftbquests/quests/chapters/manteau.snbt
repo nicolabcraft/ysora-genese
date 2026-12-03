@@ -1,0 +1,133 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "manteau"
+	group: "47081FBD6D6F522F"
+	icon: {
+		id: "infernalexp:glowlight_lantern"
+	}
+	id: "37868A6C4F3177E3"
+	images: [{
+		height: 13.5d
+		id: "72DDF86DEC2A22B4"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 24.0d
+		x: 2.75d
+		y: 0.0d
+	}]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1D69A767D69F9A14"]
+			icon: {
+				id: "infernalexp:glowlight_lantern"
+			}
+			id: "458E0D8D8DFAD8B1"
+			rewards: [
+				{
+					id: "22A6D36FC8442130"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5F9BC2A0657285AD"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "3EA07049EFE8B7EC"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["458E0D8D8DFAD8B1"]
+			icon: {
+				id: "infernalexp:glowlight_lantern"
+			}
+			id: "6A2464C18E01F186"
+			rewards: [{
+				id: "409B99F9E4880904"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					id: "7AE63747FE322B91"
+					item: { count: 1, id: "infernalexp:luminous_fungus" }
+					type: "item"
+				}
+				{
+					id: "7BB6F2A9AB3ED3BE"
+					item: { count: 1, id: "infernalexp:glowlight_lantern" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A2464C18E01F186"]
+			icon: {
+				id: "infernalexp:glowsilk_bow"
+			}
+			id: "14B82453E79FA229"
+			rewards: [{
+				id: "604A5AC22A4D469B"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "2F6883C203B44B62"
+					item: { count: 1, id: "infernalexp:glowsilk_string" }
+					type: "item"
+				}
+				{
+					id: "41934334DF73EB8B"
+					item: { count: 1, id: "infernalexp:glowsilk_bow" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["6A2464C18E01F186"]
+			icon: {
+				id: "infernalexp:blindsight_tongue_whip"
+			}
+			id: "43483B604A09E8A1"
+			optional: true
+			rewards: [
+				{
+					id: "7673FD545FACBB73"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5480069F64E3DF2E"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				id: "5CEB1908956A217F"
+				item: { count: 1, id: "infernalexp:blindsight_tongue_whip" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.25d
+		}
+	]
+}

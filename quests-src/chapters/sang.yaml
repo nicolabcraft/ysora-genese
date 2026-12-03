@@ -1,0 +1,108 @@
+id: sang
+group: resonance
+icon: evilcraft:blood_infuser
+order: 6
+title: {fr: "Sang et reliques", en: "Blood and relics"}
+subtitle: {fr: "EvilCraft, Reliquary Reincarnations", en: "EvilCraft, Reliquary Reincarnations"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:nether]
+    title: {fr: "Le prix du pouvoir", en: "The price of power"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: evilcraft:blood_infuser
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho, bas : &e« Certaines puissances se paient. EvilCraft prend du sang. Reliquary prend du temps. »&r Deux mods sombres, à n'aborder qu'une fois le Manteau d'Ysora visité."
+        - ""
+        - "EvilCraft pour les machines de sang, Reliquary pour les reliques à rapporter d'expédition."
+      en:
+        - "An Echo, low: &e\"Some powers are paid for. EvilCraft takes blood. Reliquary takes time.\"&r Two dark mods, to approach once the Mantle of Ysora has been visited."
+        - ""
+        - "EvilCraft for blood machines, Reliquary for relics brought back from expeditions."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: gemme
+    dependencies: [intro]
+    title: {fr: "La gemme sombre", en: "The dark gem"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: evilcraft:dark_gem
+    description:
+      fr:
+        - "La &egemme sombre&r se tire d'un minerai du Manteau. Son éclat est la monnaie de toutes les machines d'EvilCraft."
+      en:
+        - "The &edark gem&r is drawn from an ore of the Mantle. Its shard is the currency of every EvilCraft machine."
+    tasks:
+      - {type: item, item: evilcraft:dark_gem, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: extracteur
+    dependencies: [gemme]
+    title: {fr: "L'extracteur de sang", en: "The blood extractor"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: evilcraft:blood_infuser
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "L'&eextracteur&r recueille le sang des créatures proches. Le &einfuseur&r le transforme en objets utiles."
+      en:
+        - "The &eextractor&r gathers blood from nearby creatures. The &einfuser&r turns it into useful items."
+    tasks:
+      - {type: item, item: evilcraft:blood_extractor}
+      - {type: item, item: evilcraft:blood_infuser}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: bouteille
+    dependencies: [extracteur]
+    optional: true
+    title: {fr: "Le coffre d'éternité", en: "The eternal box"}
+    icon: evilcraft:box_of_eternal_closure
+    description:
+      fr:
+        - "Le Une &eorbe de sang&r stocke du sang pour la route. Le &ecoffreecoffre d'éternité&r garde un objet à l'abri de la mort."
+      en:
+        - "The A &eblood orb&r stores blood for the road. The &eboxebox of eternal closure&r keeps an item safe from death."
+    tasks:
+      - {type: item, item: evilcraft:box_of_eternal_closure}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: tome
+    dependencies: [intro]
+    title: {fr: "Le tome d'alkahestrie", en: "The alkahestry tome"}
+    icon: reliquary:alkahestry_tome
+    description:
+      fr:
+        - "Le &etome d'alkahestrie&r transmute la redstone et la poudre en quantités qui ne devraient pas exister. Reliquary commence par lui."
+      en:
+        - "The &ealkahestry tome&r transmutes redstone and powder in quantities that should not exist. Reliquary starts with it."
+    tasks:
+      - {type: item, item: reliquary:alkahestry_tome}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: reliques
+    dependencies: [tome]
+    optional: true
+    title: {fr: "Reliques d'expédition", en: "Expedition relics"}
+    icon: reliquary:mercy_cross
+    description:
+      fr:
+        - "La &ecroix de miséricorde&r, la &eplume angélique&r, le &emédaillon du héros&r : des reliques qui valent une sortie. Une à la fois."
+      en:
+        - "The &emercy cross&r, the &eangelic feather&r, the &ehero medallion&r: relics worth a trip. One at a time."
+    tasks:
+      - {type: item, item: reliquary:mercy_cross}
+      - {type: item, item: reliquary:angelic_feather}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}

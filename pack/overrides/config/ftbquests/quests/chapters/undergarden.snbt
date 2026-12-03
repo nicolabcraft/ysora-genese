@@ -1,0 +1,158 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "undergarden"
+	group: "47081FBD6D6F522F"
+	icon: {
+		id: "undergarden:catalyst"
+	}
+	id: "236BC34D9CE6C40E"
+	images: [{
+		height: 13.5d
+		id: "467AC5CEB58E3E19"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 24.0d
+		x: 4.25d
+		y: 0.0d
+	}]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1393C471A02B8AEA"]
+			icon: {
+				id: "undergarden:catalyst"
+			}
+			id: "7D519A3E98745BDB"
+			rewards: [
+				{
+					id: "579DA0302196FB86"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6D8B2025309D120C"
+					table_id: 3452163033729579398L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "3D3EC02157D3DA49"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D519A3E98745BDB"]
+			icon: {
+				id: "undergarden:catalyst"
+			}
+			id: "2DDB63659240129F"
+			rewards: [{
+				id: "700A0BA599434FEC"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "09DED644BE7651E4"
+				item: { count: 1, id: "undergarden:catalyst" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2DDB63659240129F"]
+			icon: {
+				id: "undergarden:cloggrum_ingot"
+			}
+			id: "3B0E7CF3126834F3"
+			rewards: [
+				{
+					id: "1A7AB5BF73993C93"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "72D7A2ACC591B7D4"
+					table_id: 3452163033729579398L
+					type: "loot"
+				}
+			]
+			tasks: [
+				{
+					id: "62A0E235A621FB15"
+					item: { count: 1, id: "undergarden:cloggrum_ingot" }
+					type: "item"
+				}
+				{
+					id: "3D773ECCDDB799E7"
+					item: { count: 1, id: "undergarden:froststeel_ingot" }
+					type: "item"
+				}
+				{
+					id: "0A0214D0E9600984"
+					item: { count: 1, id: "undergarden:regalium_crystal" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B0E7CF3126834F3"]
+			icon: {
+				id: "undergarden:utherium_crystal"
+			}
+			id: "7836C45663D9039D"
+			rewards: [{
+				id: "701DFBDB8D0BC3BC"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "5A51B8228EDC5BC6"
+				item: { count: 1, id: "undergarden:utherium_crystal" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["3B0E7CF3126834F3"]
+			icon: {
+				id: "undergarden:forgotten_ingot"
+			}
+			id: "55D1C72E9930B13B"
+			optional: true
+			rewards: [
+				{
+					id: "33A49F00F4D87608"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4E9A0FCE4016DB44"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				id: "1CFA52B0614D3A79"
+				item: { count: 1, id: "undergarden:forgotten_ingot" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 1.25d
+		}
+	]
+}

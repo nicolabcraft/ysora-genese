@@ -1,0 +1,183 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "sang"
+	group: "4F5ADAE20CBBE581"
+	icon: {
+		id: "evilcraft:blood_infuser"
+	}
+	id: "7208A813C9BAA510"
+	images: [{
+		height: 13.75d
+		id: "664B8B0BFB35B3F3"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 24.5d
+		x: 4.25d
+		y: 0.0d
+	}]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1D69A767D69F9A14"]
+			icon: {
+				id: "evilcraft:blood_infuser"
+			}
+			id: "512E85FB29825FA8"
+			rewards: [
+				{
+					id: "5CF7ADC0C395D415"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5CB67844361C94F3"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "2D895CE6B4EC36BE"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["512E85FB29825FA8"]
+			icon: {
+				id: "evilcraft:dark_gem"
+			}
+			id: "60F3930355E061D5"
+			rewards: [{
+				id: "6D0BCAE439AACC1D"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				count: 4L
+				id: "0EC6A2C142402B5F"
+				item: { count: 1, id: "evilcraft:dark_gem" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["60F3930355E061D5"]
+			icon: {
+				id: "evilcraft:blood_infuser"
+			}
+			id: "5F27F230530205F6"
+			rewards: [
+				{
+					id: "420DE2866325D4CE"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6823981633056DC0"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4E147B7F35112901"
+					item: { count: 1, id: "evilcraft:blood_extractor" }
+					type: "item"
+				}
+				{
+					id: "649A9A22BE5CBC08"
+					item: { count: 1, id: "evilcraft:blood_infuser" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["5F27F230530205F6"]
+			icon: {
+				id: "evilcraft:box_of_eternal_closure"
+			}
+			id: "063C31AA35DA36D6"
+			optional: true
+			rewards: [{
+				id: "4C03864862B07657"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "3DF187FF29070FB6"
+				item: { count: 1, id: "evilcraft:box_of_eternal_closure" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["512E85FB29825FA8"]
+			icon: {
+				id: "reliquary:alkahestry_tome"
+			}
+			id: "605A702BEA9FF73A"
+			rewards: [{
+				id: "0414E986C02E9E62"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "56C639C575F9C1B6"
+				item: { count: 1, id: "reliquary:alkahestry_tome" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["605A702BEA9FF73A"]
+			icon: {
+				id: "reliquary:mercy_cross"
+			}
+			id: "1C6C26102574AB38"
+			optional: true
+			rewards: [
+				{
+					id: "7B551106F7755345"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6ADED5EE04829358"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			tasks: [
+				{
+					id: "3ADB9D5EECEB72DE"
+					item: { count: 1, id: "reliquary:mercy_cross" }
+					type: "item"
+				}
+				{
+					id: "4578C9CD3CBEC3E0"
+					item: { count: 1, id: "reliquary:angelic_feather" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.25d
+		}
+	]
+}

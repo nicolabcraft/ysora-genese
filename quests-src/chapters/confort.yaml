@@ -1,0 +1,118 @@
+id: confort
+group: vie
+icon: comforts:sleeping_bag_white
+order: 3
+title: {fr: "Confort et décoration", en: "Comfort and decoration"}
+subtitle: {fr: "Petits mods du quotidien", en: "Everyday small mods"}
+quests:
+  - id: intro
+    dependencies: [naufrage:four]
+    title: {fr: "Ce qui rend la vie douce", en: "What makes life gentle"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: comforts:sleeping_bag_white
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Rien d'indispensable ici. Mais une base où l'on dort bien, où l'on jette sans y penser, où l'on porte ses outils sur le dos, se garde plus longtemps."
+        - ""
+        - "Aucune quête de ce chapitre n'est obligatoire."
+      en:
+        - "&eVESTA&r. Nothing essential here. But a base where you sleep well, throw things away without thinking, carry your tools on your back, lasts longer."
+        - ""
+        - "No quest in this chapter is mandatory."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}
+      - {type: loot, reward_table: caisse_ere0}
+
+  - id: sac
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Un sac de couchage", en: "A sleeping bag"}
+    icon: comforts:sleeping_bag_white
+    description:
+      fr:
+        - "Le &esac de couchage&r et le &ehamac&r permettent de dormir en route sans déplacer le point de réapparition."
+      en:
+        - "The &esleeping bag&r and the &ehammock&r let you sleep on the road without moving your spawn point."
+    tasks:
+      - {type: item, item: comforts:sleeping_bag_white}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: poubelle
+    dependencies: [intro]
+    optional: true
+    title: {fr: "La poubelle", en: "The trash can"}
+    icon: trashcans:item_trash_can
+    description:
+      fr:
+        - "La &epoubelle&r détruit objets, fluides ou énergie en trop. Mieux qu'un coffre qui déborde."
+      en:
+        - "The &etrash can&r destroys surplus items, fluids or energy. Better than an overflowing chest."
+    tasks:
+      - {type: item, item: trashcans:item_trash_can}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: bouteille
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Du temps en bouteille", en: "Time in a bottle"}
+    icon: tiab:time_in_a_bottle
+    description:
+      fr:
+        - "La &ebouteille de temps&r stocke les secondes d'attente et les rend pour accélérer une machine ou une culture."
+      en:
+        - "The &etime bottle&r stores idle seconds and gives them back to speed up a machine or a crop."
+    tasks:
+      - {type: item, item: tiab:time_in_a_bottle}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: jetpack
+    dependencies: [sac]
+    optional: true
+    title: {fr: "Le jetpack", en: "The jetpack"}
+    icon: ironjetpacks:jetpack
+    description:
+      fr:
+        - "Un &ejetpack&r de fer permet de monter sans échafaudage. Les paliers montent avec la bobine employée."
+      en:
+        - "An iron &ejetpack&r lets you climb without scaffolding. Tiers rise with the coil used."
+    tasks:
+      - {type: item, item: ironjetpacks:jetpack}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: poche
+    dependencies: [bouteille]
+    optional: true
+    title: {fr: "La machine de poche", en: "The pocket machine"}
+    icon: compactmachines:machine
+    description:
+      fr:
+        - "&eCompact Machines&r range une usine dans un bloc : l'intérieur est un petit monde où l'on construit à l'échelle."
+      en:
+        - "&eCompact Machines&r stores a factory in a block: the inside is a small world where you build to scale."
+    tasks:
+      - {type: item, item: compactmachines:machine}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: coeurs
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Des cœurs en plus", en: "More hearts"}
+    icon: bhc:red_heart_canister
+    description:
+      fr:
+        - "Un &ebocal de cœur&r augmente la santé maximale de façon permanente. Il se gagne en variant la nourriture ou en battant des boss."
+      en:
+        - "A &eheart canister&r raises maximum health permanently. It is earned by varying food or beating bosses."
+    tasks:
+      - {type: item, item: bhc:red_heart_canister}
+    rewards:
+      - {type: xp, amount: 40}

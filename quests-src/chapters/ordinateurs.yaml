@@ -1,0 +1,121 @@
+id: ordinateurs
+group: technologie
+icon: computercraft:computer_normal
+order: 11
+title: {fr: "Ordinateurs", en: "Computers"}
+subtitle: {fr: "CC: Tweaked, Advanced Peripherals, pont avec Create", en: "CC: Tweaked, Advanced Peripherals, Create bridge"}
+quests:
+  - id: intro
+    dependencies: [eveil:decode]
+    title: {fr: "Parler à la machine", en: "Talking to the machine"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: computercraft:computer_normal
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Les archives des Architectes se lisent avec un décodeur, mais un ordinateur programmable fait mieux : il lit, il trie, il commande."
+        - ""
+        - "CC: Tweaked et ses extensions forment un chapitre à part, pour ceux qui aiment écrire du Lua."
+      en:
+        - "&eVESTA&r. The Architects' archives are read with a decoder, but a programmable computer does better: it reads, sorts, commands."
+        - ""
+        - "CC: Tweaked and its extensions form a chapter of their own, for those who like writing Lua."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: ordinateur
+    dependencies: [intro]
+    title: {fr: "Un ordinateur", en: "A computer"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: computercraft:computer_normal
+    description:
+      fr:
+        - "Posez un &eordinateur&r et un &emoniteur&r. Un clic droit ouvre un terminal : on y tape du Lua."
+      en:
+        - "Place a &ecomputer&r and a &emonitor&r. Right click opens a terminal: you type Lua there."
+    tasks:
+      - {type: item, item: computercraft:computer_normal}
+      - {type: item, item: computercraft:monitor_normal}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: tortue
+    dependencies: [ordinateur]
+    title: {fr: "La tortue", en: "The turtle"}
+    icon: computercraft:turtle_normal
+    description:
+      fr:
+        - "La &etortue&r est un ordinateur qui marche, creuse et pose des blocs. Un programme, et elle bâtit seule."
+      en:
+        - "The &eturtle&r is a computer that walks, digs and places blocks. One program and it builds alone."
+    tasks:
+      - {type: item, item: computercraft:turtle_normal}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: modem
+    dependencies: [ordinateur]
+    title: {fr: "Un réseau d'ordinateurs", en: "A computer network"}
+    icon: computercraft:wired_modem
+    description:
+      fr:
+        - "Un &emodem filaire&r relie ordinateurs et périphériques par câble. Un disque et son lecteur transportent un programme d'une machine à l'autre."
+      en:
+        - "A &ewired modem&r links computers and peripherals by cable. A disk and drive carry a program from one machine to another."
+    tasks:
+      - {type: item, item: computercraft:wired_modem, count: 2}
+      - {type: item, item: computercraft:disk_drive}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: peripheriques
+    dependencies: [modem]
+    title: {fr: "Les périphériques", en: "Peripherals"}
+    icon: advancedperipherals:environment_detector
+    description:
+      fr:
+        - "&eAdvanced Peripherals&r ajoute le &edétecteur d'environnement&r, le &egestionnaire d'inventaire&r, la &eboîte de discussion&r. Chacun donne au programme un nouveau sens."
+      en:
+        - "&eAdvanced Peripherals&r adds the &eenvironment detector&r, the &einventory manager&r and the &echat box&r. Each gives a program a new sense."
+    tasks:
+      - {type: item, item: advancedperipherals:environment_detector}
+      - {type: item, item: advancedperipherals:inventory_manager}
+      - {type: item, item: advancedperipherals:chat_box}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: pont
+    dependencies: [peripheriques]
+    optional: true
+    title: {fr: "Le pont avec le réseau ME", en: "The ME bridge"}
+    icon: advancedperipherals:me_bridge
+    description:
+      fr:
+        - "Le &epont ME&r expose votre réseau AE2 à un ordinateur : inventaire, fabrications en cours, énergie. Un tableau de bord pour votre entrepôt."
+      en:
+        - "The &eME bridge&r exposes your AE2 network to a computer: inventory, running crafts, energy. A dashboard for your warehouse."
+    tasks:
+      - {type: item, item: advancedperipherals:me_bridge}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: create
+    dependencies: [ordinateur]
+    optional: true
+    title: {fr: "Create et ordinateurs", en: "Create and computers"}
+    icon: cccbridge:redrouter_block
+    description:
+      fr:
+        - "&eCC:C Bridge&r relie les ordinateurs à Create : le &erouteur de redstone&r commande des engins, le &ebloc source&r affiche du texte sur un panneau d'affichage."
+      en:
+        - "&eCC:C Bridge&r links computers to Create: the &eredstone router&r commands machines, the &esource block&r shows text on a display board."
+    tasks:
+      - {type: item, item: cccbridge:redrouter_block}
+      - {type: item, item: cccbridge:source_block}
+    rewards:
+      - {type: xp, amount: 50}

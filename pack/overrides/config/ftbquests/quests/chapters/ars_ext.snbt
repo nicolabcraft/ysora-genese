@@ -1,0 +1,159 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "ars_ext"
+	group: "4F5ADAE20CBBE581"
+	icon: {
+		id: "ars_elemancy:elemancer_focus"
+	}
+	id: "111284C49FC5569B"
+	images: [{
+		height: 16.0d
+		id: "214BDBD0EA6126B0"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 28.5d
+		x: 2.75d
+		y: 0.0d
+	}]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6182C7D2316C1660"]
+			icon: {
+				id: "ars_elemancy:elemancer_focus"
+			}
+			id: "0B7AAFE1A074F411"
+			rewards: [
+				{
+					id: "36590C973BDB237F"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4B108FA6A7A43475"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "5DC4EF3BD33C9178"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0B7AAFE1A074F411"]
+			icon: {
+				id: "ars_elemancy:elemancer_focus"
+			}
+			id: "78B9502FFD50DAA6"
+			rewards: [{
+				id: "39D30C2645C9B574"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "66910F8B85AC091D"
+					item: { count: 1, id: "ars_elemancy:elemancer_focus" }
+					type: "item"
+				}
+				{
+					id: "566080FC728327F9"
+					item: { count: 1, id: "ars_elemancy:lava_focus" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["0B7AAFE1A074F411"]
+			icon: {
+				id: "ars_additions:handy_haversack"
+			}
+			id: "42251F35B9E0FF75"
+			rewards: [{
+				id: "69FBE8F2BB5EDB69"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "1AADB2ED2EA79CBA"
+				item: { count: 1, id: "ars_additions:handy_haversack" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0B7AAFE1A074F411"]
+			icon: {
+				id: "ars_controle:glyph_filter_not"
+			}
+			id: "7EC1BF79D29FB8BA"
+			rewards: [
+				{
+					id: "1247AF8EAB71EED5"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6CEC86610036D50F"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			tasks: [
+				{
+					id: "30362B804DFAD5A3"
+					item: { count: 1, id: "ars_controle:glyph_filter_not" }
+					type: "item"
+				}
+				{
+					id: "157E5652DC9CE3DE"
+					item: { count: 1, id: "ars_controle:scroll_holder" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7EC1BF79D29FB8BA"]
+			icon: {
+				id: "toomanyglyphs:glyph_ray"
+			}
+			id: "322DAC2BF0E757E6"
+			optional: true
+			rewards: [{
+				id: "4AF3665DA510ED7A"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "4AE1FF6EDE4C4E4C"
+					item: { count: 1, id: "toomanyglyphs:glyph_ray" }
+					type: "item"
+				}
+				{
+					id: "6BD3D0B2B62C7CC7"
+					item: { count: 1, id: "not_enough_glyphs:glyph_plow" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.5d
+		}
+	]
+}

@@ -1,0 +1,172 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "explorateur"
+	group: "47081FBD6D6F522F"
+	icon: {
+		id: "explorerscompass:explorerscompass"
+	}
+	id: "4BEB1EFB181C0793"
+	images: [{
+		height: 18.5d
+		id: "1943BDF68BAF76D9"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 33.0d
+		x: 2.75d
+		y: 0.0d
+	}]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6EEC212CB6EB8421"]
+			icon: {
+				id: "explorerscompass:explorerscompass"
+			}
+			id: "55D345B790F43449"
+			rewards: [
+				{
+					id: "05F902C9B4B028D6"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "57C260E19EDC2DBC"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "2C488A6A8FF2749C"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.62d
+		}
+		{
+			dependencies: ["55D345B790F43449"]
+			icon: {
+				id: "explorerscompass:explorerscompass"
+			}
+			id: "411036F1E1E7662D"
+			rewards: [{
+				id: "55D3372195C0B54A"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "2F8DE05BA59003BE"
+				item: { count: 1, id: "explorerscompass:explorerscompass" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["55D345B790F43449"]
+			icon: {
+				id: "naturescompass:naturescompass"
+			}
+			id: "506711D462114B30"
+			rewards: [{
+				id: "17AE45DB390D7F4D"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "12EDB32D08CBAD3C"
+				item: { count: 1, id: "naturescompass:naturescompass" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["411036F1E1E7662D"]
+			icon: {
+				id: "scannable:scanner"
+			}
+			id: "3850C5C348642952"
+			rewards: [
+				{
+					id: "49C88CDD98228F14"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6B5CEFC27BB561EE"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			tasks: [
+				{
+					id: "0B7286ECD73EEC25"
+					item: { count: 1, id: "scannable:scanner" }
+					type: "item"
+				}
+				{
+					id: "11DC232EC846CA6A"
+					item: { count: 1, id: "scannable:common_ores_module" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["55D345B790F43449"]
+			icon: {
+				id: "tombstone:grave_key"
+			}
+			id: "34506C239565C637"
+			rewards: [{
+				id: "7A065AE9258695A7"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "242E4A8C173A4626"
+				item: { count: 1, id: "tombstone:grave_key" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["411036F1E1E7662D"]
+			icon: {
+				id: "tempad:tempad"
+			}
+			id: "72CFB7BBC0B81280"
+			optional: true
+			rewards: [
+				{
+					id: "66A11E169F328B4F"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "30862EBEF52AC1FA"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				id: "6912EF5335BBAD3E"
+				item: { count: 1, id: "tempad:tempad" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.25d
+		}
+	]
+}

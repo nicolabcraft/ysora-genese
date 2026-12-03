@@ -1,0 +1,235 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "logistique"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "xnet:controller"
+	}
+	id: "2BFD888B31DF1BA0"
+	images: [{
+		height: 16.0d
+		id: "1A31CE506F35213F"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 28.5d
+		x: 4.25d
+		y: 0.0d
+	}]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1393C471A02B8AEA"]
+			icon: {
+				id: "xnet:controller"
+			}
+			id: "13CBA7BD60F0E77D"
+			rewards: [
+				{
+					id: "0D376E67948D5343"
+					type: "xp"
+					xp: 20
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5AF4A6030A58228F"
+					table_id: 3452163033729579398L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "26F828A7154B364D"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.62d
+		}
+		{
+			dependencies: ["13CBA7BD60F0E77D"]
+			icon: {
+				id: "xnet:controller"
+			}
+			id: "086DBD5F44F77F35"
+			rewards: [{
+				id: "5E7EF7736F9A6256"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [
+				{
+					id: "289C2582B94A441B"
+					item: { count: 1, id: "xnet:controller" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "675D13A5F99B5286"
+					item: { count: 1, id: "xnet:netcable_blue" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "6E58C48F00F42497"
+					item: { count: 1, id: "xnet:connector_blue" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["086DBD5F44F77F35"]
+			icon: {
+				id: "xnet:advanced_connector_blue"
+			}
+			id: "70024241494FAD3D"
+			rewards: [{
+				id: "345CDF5C0B7615B9"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					count: 2L
+					id: "68D7F06BD24EA914"
+					item: { count: 1, id: "xnet:advanced_connector_blue" }
+					type: "item"
+				}
+				{
+					id: "69931779FA603043"
+					item: { count: 1, id: "xnet:router" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["13CBA7BD60F0E77D"]
+			icon: {
+				id: "modularrouters:modular_router"
+			}
+			id: "04769DE0D8DC0405"
+			rewards: [{
+				id: "163DC34252661A97"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [
+				{
+					id: "72BC457B67CEFEE9"
+					item: { count: 1, id: "modularrouters:modular_router" }
+					type: "item"
+				}
+				{
+					id: "7749BBE29D09B524"
+					item: { count: 1, id: "modularrouters:puller_module_1" }
+					type: "item"
+				}
+				{
+					id: "1A94CA653B7DE10D"
+					item: { count: 1, id: "modularrouters:sender_module_1" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["04769DE0D8DC0405"]
+			icon: {
+				id: "modularrouters:speed_upgrade"
+			}
+			id: "53AE452D4D0DBB9F"
+			optional: true
+			rewards: [{
+				id: "6060A422218AFD6E"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [
+				{
+					id: "550F35A949BC864E"
+					item: { count: 1, id: "modularrouters:speed_upgrade" }
+					type: "item"
+				}
+				{
+					id: "70C7A04085F3D133"
+					item: { count: 1, id: "modularrouters:stack_upgrade" }
+					type: "item"
+				}
+				{
+					id: "354D64C2D4EC8C06"
+					item: { count: 1, id: "modularrouters:void_module" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"086DBD5F44F77F35"
+				"04769DE0D8DC0405"
+			]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "modularrouters:modular_router"
+			}
+			id: "19860B3DB890A78D"
+			rewards: [
+				{
+					id: "01A9CC0B741A9A40"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "25705310D875E252"
+					table_id: 3452163033729579398L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 1.5d
+			tasks: [{
+				id: "6AF660FD05FD5AC0"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["19860B3DB890A78D"]
+			icon: {
+				id: "entangled:block"
+			}
+			id: "035A11E004192265"
+			rewards: [
+				{
+					id: "7DE02910531601B1"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "550F2219FEC87CEE"
+					table_id: 3452163033729579398L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				id: "6F1A779E950B5156"
+				item: { count: 1, id: "entangled:block" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+	]
+}
