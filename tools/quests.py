@@ -988,7 +988,7 @@ def _map_box(c: dict) -> tuple[float, float, float, float]:
     boxes = [(pos[i][0] - sizes[i] / 2, pos[i][1] - sizes[i] / 2, pos[i][0] + sizes[i] / 2, pos[i][1] + sizes[i] / 2)
              for i in pos]
     boxes += [(im["x"] - im["width"] / 2, im["y"] - im["height"] / 2, im["x"] + im["width"] / 2, im["y"] + im["height"] / 2)
-              for im in c["images"] if not im.get("generated")]
+              for im in c.get("images", []) if not im.get("generated")]
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
