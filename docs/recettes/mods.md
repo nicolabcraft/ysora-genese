@@ -235,6 +235,20 @@ Fichiers : `recipes/mods/botania.js`, `undergarden.js`, `scannable.js`, `rftools
 
 Create Ore Excavation : les veines de diamant, diamant durci, émeraude, netherite et d'eau (et leurs recettes de forage et d'extraction) sont retirées par KubeJS ; les veines restantes sont finies (`config/createoreexcavation-server.toml`). `[GS-CHECK]` interdit désormais ces sorties par forage et l'eau par extraction.
 
+## Ajouts de la seconde passe : Ender IO et Extreme Reactors
+
+Les recettes ont été extraites des jars verrouillés avant leur réécriture. Les deux mods apportent des machines à fort impact ; leurs câbles, conduits et blocs décoratifs restent accessibles pour ne pas compliquer la logistique de base.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `enderio:sag_mill` | `gscore:valve_circuit` | Le broyeur Ender IO arrive avec l'industrie électrique de l'ère 2. |
+| `enderio:alloy_smelter` | `gscore:organic_circuit` | Le four à alliages demande la Biosphère, avec la machine et le four d'origine conservés. |
+| `enderio:soul_binder`, `enderio:powered_spawner` | `gscore:decoded_fragment` | Les machines qui manipulent les âmes et les fermes de créatures attendent l'Éveil. |
+| `bigreactors:basic_reactorcontroller`, `bigreactors:basic_reactorfuelrod` | `gscore:magnetic_coil` | Le réacteur modulaire de base arrive à la Magnétosphère, quelle que soit sa filière uranium ou yellorium. |
+| `bigreactors:reinforced_reactorcontroller` | `gscore:decoded_fragment` | Le réacteur renforcé reste après l'ouverture des Archives. |
+
+`[GS-CHECK]` vérifie les sept sorties. Il couvre toutes les recettes alternatives uranium et yellorium, pas seulement la première recette chargée.
+
 ## Iron Furnaces : fours d'Ysora (ères 2, 4, 6)
 
 Les fours de base du mod (cuivre, fer, or, diamant, émeraude, cristal, obsidienne, netherite) ne changent pas. Les trois paliers « modded » prévus pour All The Mods deviennent les fours d'Ysora (`recipes/mods/ironfurnaces.js`), avec leurs noms (`kubejs/assets/ironfurnaces/lang`) et leurs textures dans la couleur de leur matériau (`kubejs/assets/ironfurnaces/textures`, maquette A « Métal pur » choisie le 2026-12-03). Les recettes d'origine sont retirées.

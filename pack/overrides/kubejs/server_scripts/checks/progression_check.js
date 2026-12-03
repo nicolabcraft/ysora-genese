@@ -131,6 +131,15 @@ const GS_MACHINES = [
   ['scannable:scanner', ['gscore:ionic_processor']],
   ['rftoolsbuilder:builder', ['gscore:ionic_processor']],
   ['createoreexcavation:drilling_machine', ['gscore:valve_circuit']],
+  // Deux mods de la seconde passe : industrie et réacteurs, sans verrou sur les conduits ni le bâti décoratif.
+  ['enderio:sag_mill', ['gscore:valve_circuit'], '^enderio:erase_'],
+  ['enderio:alloy_smelter', ['gscore:organic_circuit'], '^enderio:erase_'],
+  ['enderio:soul_binder', ['gscore:decoded_fragment'], '^enderio:erase_'],
+  // La liaison d'âme conserve le NBT d'un générateur déjà créé : elle ne le fabrique pas.
+  ['enderio:powered_spawner', ['gscore:decoded_fragment'], '^enderio:(erase_|soulbinding/)'],
+  ['bigreactors:basic_reactorcontroller', ['gscore:magnetic_coil']],
+  ['bigreactors:basic_reactorfuelrod', ['gscore:magnetic_coil']],
+  ['bigreactors:reinforced_reactorcontroller', ['gscore:decoded_fragment']],
   // Grandes oeuvres (recipes/grandes_oeuvres.js) : chaque oeuvre exige son segment, chaque segment sa matière d'ère.
   ['gscore:glacial_vat', ['gscore:frozen_crucible', 'exdeorum:stone_barrel']],
   ['gscore:frozen_crucible', ['gscore:regolith_ice']],

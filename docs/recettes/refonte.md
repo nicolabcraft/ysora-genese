@@ -29,6 +29,8 @@ Principe : chaque machine « clé » d'un mod exige le composant de l'ère où l
 | Apotheosis | 4-5 | table d'enchantement avancée | alliage de Résonance | |
 | Sophisticated, Functional Storage | 1-3 | paliers d'amélioration | fer ou acier selon le palier | |
 | Waystones | 5 | pierre de passage | fragment décodé | voyage rapide avant l'Éveil |
+| Ender IO | 2-5 | SAG Mill, four à alliages, lieur d'âmes, générateur de créatures | circuit à lampes, circuit organique, fragment décodé | aucune machine à âmes ni ferme de créatures avant l'Éveil ; conduits libres |
+| Extreme Reactors | 4-5 | contrôleur, barre de combustible et contrôleur renforcé | bobine magnétique, fragment décodé | les deux recettes uranium et yellorium gardent le même verrou |
 
 Chaque recette rebranchée garde l'esprit de la recette d'origine (forme, ingrédients phares) et ajoute le composant d'ère à la place d'un ingrédient secondaire.
 
