@@ -21,6 +21,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 307 
 | [Spice of Life: Carrot Edition](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition) | `solcarrot-1.21.1-1.16.6.jar` | both | Variété de nourriture récompensée en cœurs |
 | [Mystical Agradditions](https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions) | `MysticalAgradditions-1.21.1-8.0.15.jar` | both | Ressources et paliers avancés pour Mystical Agriculture |
 | [Mystical Customization](https://www.curseforge.com/minecraft/mc-mods/mystical-customization) | `MysticalCustomization-1.21.1-6.0.2.jar` | both | Personnalise les essences et recettes de Mystical Agriculture |
+| [Twerk Crop Growth](https://modrinth.com/mod/twerk-crop-growth) | `TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar` | both | Se baisser et se relever à côté d'une pousse ou d'une culture la fait grandir plus vite (GPL-3.0) |
 
 ## combat
 
@@ -87,7 +88,6 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 307 
 | [Iris Shaders](https://modrinth.com/mod/iris) | `iris-neoforge-1.8.14-beta.1+mc1.21.1.jar` | client | Support des shaders pour le client |
 | [MmmMmmMmmMmm (Target Dummy)](https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm) | `dummmmmmy-1.21-2.1.2-neoforge.jar` | both | Mannequin cible pour tester les armes et les sorts |
 | [I'm Fast](https://www.curseforge.com/minecraft/mc-mods/im-fast) | `imfast-NEOFORGE-1.21.1-1.0.3.jar` | both | Optimisations de performances du client et du serveur |
-| [GuidedMod](https://modrinth.com/mod/guidedmod) | `guidedmod-2.0.0.jar` | client | Guidage visuel des objets et des interactions |
 | [Just Enough Immersive Multiblocks](https://modrinth.com/mod/jei-multiblocks) | `jeimultiblocks-1.21.1-1.0.6.jar` | client | Recherche JEI des structures multiblocs |
 | [Just Enough Breeding (JEBr)](https://modrinth.com/mod/justenoughbreeding) | `justenoughbreeding-neoforge-1.21.1-3.3.1.jar` | client | Informations JEI sur la reproduction des animaux |
 
