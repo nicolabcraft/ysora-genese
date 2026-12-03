@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 287 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 301 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -82,6 +82,12 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 287 
 | [Time in a Bottle](https://www.curseforge.com/minecraft/mc-mods/time-in-a-bottle) | `tiab-neoforge-6.5.4.jar` | both | Stocke du temps pour accélérer ponctuellement les machines |
 | [Toast Control](https://www.curseforge.com/minecraft/mc-mods/toast-control) | `ToastControl-1.21.1-9.0.1.jar` | client | Contrôle les notifications qui encombrent l'écran |
 | [Trash Cans](https://www.curseforge.com/minecraft/mc-mods/trash-cans) | `trashcans-1.1.2-neoforge-mc1.21.jar` | both | Poubelles pour détruire proprement objets, fluides et énergie |
+| [Iris Shaders](https://modrinth.com/mod/iris) | `iris-neoforge-1.8.14-beta.1+mc1.21.1.jar` | client | Support des shaders pour le client |
+| [MmmMmmMmmMmm (Target Dummy)](https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm) | `dummmmmmy-1.21-2.1.2-neoforge.jar` | both | Mannequin cible pour tester les armes et les sorts |
+| [I'm Fast](https://www.curseforge.com/minecraft/mc-mods/im-fast) | `imfast-NEOFORGE-1.21.1-1.0.3.jar` | both | Optimisations de performances du client et du serveur |
+| [GuidedMod](https://modrinth.com/mod/guidedmod) | `guidedmod-2.0.0.jar` | client | Guidage visuel des objets et des interactions |
+| [Just Enough Immersive Multiblocks](https://modrinth.com/mod/jei-multiblocks) | `jeimultiblocks-1.21.1-1.0.6.jar` | client | Recherche JEI des structures multiblocs |
+| [Just Enough Breeding (JEBr)](https://modrinth.com/mod/justenoughbreeding) | `justenoughbreeding-neoforge-1.21.1-3.3.1.jar` | client | Informations JEI sur la reproduction des animaux |
 
 ## construction
 
@@ -204,6 +210,18 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 287 
 | [Max Health Fix](https://www.curseforge.com/minecraft/mc-mods/max-health-fix) | `maxhealthfix-neoforge-1.21.1-21.1.4.jar` | both | Corrige le bug des points de vie maximum |
 | [FastSuite](https://www.curseforge.com/minecraft/mc-mods/fastsuite) | `FastSuite-1.21.1-6.0.7.jar` | both | Accélère les recettes et interfaces de fabrication |
 
+## progression
+
+| Mod | Fichier | Côté | Rôle dans le pack |
+|---|---|---|---|
+| [Ars Énergistique](https://www.curseforge.com/minecraft/mc-mods/ars-energistique) | `arseng-2.1.1-beta.jar` | both | Integration d'Ars Nouveau avec Applied Energistics 2 |
+| [Ars Controle](https://www.curseforge.com/minecraft/mc-mods/ars-controle) | `ars_controle-1.21.1-1.6.16.jar` | both | Controle des sorts et des effets d'Ars Nouveau |
+| [Not Enough Glyphs](https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs) | `not_enough_glyphs-1.21.1-4.6.4.jar` | both | Affichage des glyphes d'Ars Nouveau dans JEI |
+| [Simple Uncrafting Table](https://modrinth.com/mod/simple-uncrafting-table) | `UncraftingTable-neoforge-1.5.6-fix.1.jar` | both | Table de decraft pour recuperer des composants |
+| [More Industrial Foregoing Addons (MIFA)](https://www.curseforge.com/minecraft/mc-mods/mifa) | `mifa-neoforge-1.21.x-2.1.0.jar` | both | Add-on Industrial Foregoing pour les machines manquantes |
+| [Sophisticated Storage Create Integration](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-create-integration) | `sophisticatedstoragecreateintegration-1.21.1-0.1.23.246.jar` | both | Compatibilite Create pour Sophisticated Storage |
+| [Sophisticated Backpacks Create Integration](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks-create-integration) | `sophisticatedbackpackscreateintegration-1.21.1-0.2.3.194.jar` | both | Compatibilite Create pour Sophisticated Backpacks |
+
 ## socle
 
 | Mod | Fichier | Côté | Rôle dans le pack |
@@ -280,7 +298,8 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 287 
 | [Create: Dragons Plus](https://www.curseforge.com/minecraft/mc-mods/create-dragons-plus) | `CreateDragonsPlus-1.11.9.jar` | both | Bibliothèque requise par Create Enchantment Industry |
 | [McJtyLib](https://www.curseforge.com/minecraft/mc-mods/mcjtylib) | `mcjtylib-1.21-9.0.22.jar` | both | Bibliothèque requise par RFTools Builder |
 | [RFTools Base](https://www.curseforge.com/minecraft/mc-mods/rftools-base) | `rftoolsbase-1.21-6.0.11.jar` | both | Bibliothèque requise par RFTools Builder |
-| [iChunUtil](https://www.curseforge.com/minecraft/mc-mods/ichunutil) | `iChunUtil-1.21-NeoForge-1.0.3.jar` | client | Bibliothèque requise par Ding |
+| [iChunUtil](https://www.curseforge.com/minecraft/mc-mods/ichunutil) | `iChunUtil-1.21-NeoForge-1.0.3.jar` | client | Bibliotheque requise par Ding |
+| [MCPitanLib](https://www.curseforge.com/minecraft/mc-mods/mcpitanlibarch) | `mcpitanlib-4.0.9-1.21.1-neoforge.jar` | both | Bibliotheque requise par Simple Uncrafting Table |
 
 ## stockage
 
