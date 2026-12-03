@@ -16,6 +16,7 @@ import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.state.PlanetState;
 import fr.galacticscience.gscore.vesta.VestaAttachments;
 import fr.galacticscience.gscore.vesta.VestaVoice;
+import fr.galacticscience.gscore.wreck.WreckBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
@@ -79,6 +80,14 @@ public final class IntroSequence {
         }
         equipSuit(player);
         ServerLevel level = player.server.overworld();
+        // the cell is checked on the real blocks at the moment of the arrival: a world built by an older version, or terrain that
+        // closed over the wreck, never puts the player inside blocks
+        BlockPos safe = WreckBuilder.standableFeet(level, wake);
+        if (!safe.equals(wake)) {
+            LOGGER.warn("Wake cell {} is not standable, moved to {}", wake, safe);
+            state.setWreckSites(safe, state.getWakeYaw(), state.getCrashPos(), state.getCrashHeading(), state.getDomePos());
+            wake = safe;
+        }
         if (player instanceof FakePlayer) {
             player.moveTo(wake.getX() + 0.5, wake.getY(), wake.getZ() + 0.5, state.getWakeYaw(), 0.0F);
         } else {
@@ -170,6 +179,7 @@ public final class IntroSequence {
         if (Math.abs(pos.x - (spawn.getX() + 0.5)) > 1.5 || Math.abs(pos.z - (spawn.getZ() + 0.5)) > 1.5) {
             return;
         }
+        dome = WreckBuilder.standableFeet(overworld, dome);
         event.setDimensionTransition(new DimensionTransition(overworld, new Vec3(dome.getX() + 0.5, dome.getY(), dome.getZ() + 0.5),
                 Vec3.ZERO, state.getWakeYaw(), 0.0F, DimensionTransition.DO_NOTHING));
     }

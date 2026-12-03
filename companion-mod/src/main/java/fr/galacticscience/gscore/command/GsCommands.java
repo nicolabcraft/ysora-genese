@@ -38,7 +38,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * {@code /gscore stage get|set}, {@code /gscore wreck place [pos]}, {@code /gscore guardian summon <pos>},
+ * {@code /gscore stage get|set}, {@code /gscore wreck place [pos]}, {@code /gscore wreck probe <start> [raw]}, {@code /gscore guardian summon <pos>},
  * {@code /gscore vesta <id> [players]} (VESTA says a line, ignoring the anti-repetition rules) and
  * {@code /gscore intro [players]} (plays the crash cinematic again; {@code intro test} checks the first arrival with a fake player).
  */
@@ -59,7 +59,12 @@ public final class GsCommands {
                         .then(Commands.literal("place")
                                 .executes(context -> placeWreck(context, BlockPos.containing(context.getSource().getPosition())))
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                        .executes(context -> placeWreck(context, BlockPosArgument.getBlockPos(context, "pos"))))))
+                                        .executes(context -> placeWreck(context, BlockPosArgument.getBlockPos(context, "pos")))))
+                        .then(Commands.literal("probe")
+                                .then(Commands.argument("start", BlockPosArgument.blockPos())
+                                        .executes(context -> probeWreck(context, BlockPosArgument.getBlockPos(context, "start"), false))
+                                        .then(Commands.literal("raw")
+                                                .executes(context -> probeWreck(context, BlockPosArgument.getBlockPos(context, "start"), true))))))
                 .then(Commands.literal("vesta")
                         .then(Commands.argument("id", StringArgumentType.word())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggest(VestaLines.ids(), builder))
@@ -105,6 +110,24 @@ public final class GsCommands {
         source.sendSuccess(() -> Component.translatable("commands.gscore.wreck.placed", result.changed(),
                 result.capsule().getX(), result.capsule().getY(), result.capsule().getZ(), result.barrels().size()), true);
         return result.changed();
+    }
+
+    /**
+     * Test of the start of a world on any terrain: the same steps as the first start (the site near {@code start}, then the build and
+     * the check of the wake cell), then one line with where the player would wake and the blocks around. {@code raw} builds at the
+     * start itself, without choosing a site. Builds for real and records nothing in the planet state.
+     */
+    private static int probeWreck(CommandContext<CommandSourceStack> context, BlockPos start, boolean raw) {
+        CommandSourceStack source = context.getSource();
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        BlockPos site = raw ? start : WreckBuilder.findSite(level, start);
+        WreckBuilder.Result result = WreckBuilder.build(level, site, level.getSeed());
+        String line = "[GS-PROBE] start " + start.toShortString() + " (" + level.getBiome(start).unwrapKey().map(k -> k.location().toString()).orElse("?") + ") site " + site.toShortString() + " (" + (raw ? "raw" : "chosen")
+                + ") planned_wake_standable=" + WreckBuilder.plannedWakeStandable + " wake: " + WreckBuilder.describe(level, result.spawn())
+                + (result.domeSpawn() != null ? " | dome: " + WreckBuilder.describe(level, result.domeSpawn()) : " | no dome");
+        com.mojang.logging.LogUtils.getLogger().info(line);
+        source.sendSuccess(() -> Component.literal(line), false);
+        return 1;
     }
 
     private static int vesta(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> players) {

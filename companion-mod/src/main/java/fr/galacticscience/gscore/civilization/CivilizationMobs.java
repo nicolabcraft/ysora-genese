@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import fr.galacticscience.gscore.registry.ModEntities;
+import fr.galacticscience.gscore.registry.ModProfessions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -151,8 +152,7 @@ public final class CivilizationMobs {
         boolean watcher = kind.equals("watcher");
         villager.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
         villager.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
-        villager.setVillagerData(villager.getVillagerData()
-                .setProfession(watcher ? VillagerProfession.LIBRARIAN : VillagerProfession.TOOLSMITH).setLevel(5));
+        villager.setVillagerData(villager.getVillagerData().setProfession(profession(watcher)).setLevel(5));
         villager.setVillagerXp(250);
         villager.overrideOffers(offers(kind));
         villager.setCustomName(Component.translatable("entity.gscore.civ." + (watcher ? "watcher" : "survivor")));
@@ -160,6 +160,11 @@ public final class CivilizationMobs {
         villager.setPersistenceRequired();
         villager.setInvulnerable(true);
         level.addFreshEntityWithPassengers(villager);
+    }
+
+    /** The gscore jobs, with their own skin on the client: a worn space suit for a survivor, the dark suit of the Watchers. */
+    public static VillagerProfession profession(boolean watcher) {
+        return (watcher ? ModProfessions.WATCHER : ModProfessions.SURVIVOR).get();
     }
 
     /** The trades are useful and finite (a few uses each, no restock): they help, they never replace a production line. */
