@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 305 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 307 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -29,6 +29,8 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 305 
 | [Artifacts](https://www.curseforge.com/minecraft/mc-mods/artifacts) | `artifacts-neoforge-13.2.5.jar` | both | Artefacts trouvés en exploration |
 | [Relics](https://www.curseforge.com/minecraft/mc-mods/relics-mod) | `relics-1.21.1-0.10.7.6.jar` | both | Reliques à niveaux, récompenses de boss |
 | [L_Ender 's Cataclysm](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm) | `L_Ender's Cataclysm 1.21.1-3.33.jar` | both | Boss à mécaniques multiples |
+| [Mowzie's Mobs](https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs) | `mowziesmobs-1.21.1-1.8.2.jar` | both | Boss souterrain Wroughtnaut et créatures anciennes pour les ruines d'Ysora |
+| [Bosses'Rise - Epic Souls like boss fights](https://www.curseforge.com/minecraft/mc-mods/bossesrise) | `block_factorys_bosses-2.1.2-neo-1.21.1.jar` | both | Donjons à boss en plusieurs phases, placés hors de l'ère de survie |
 | [Apotheosis](https://www.curseforge.com/minecraft/mc-mods/apotheosis) | `Apotheosis-1.21.1-8.9.0.jar` | both | Équipement à raretés, gemmes, enchantement avancé |
 | [Gateways to Eternity](https://www.curseforge.com/minecraft/mc-mods/gateways-to-eternity) | `GatewaysToEternity-1.21.1-5.1.0.jar` | both | Vagues d'ennemis : assauts des Dériveurs |
 | [Baubley Heart Canisters](https://www.curseforge.com/minecraft/mc-mods/baubley-heart-canisters) | `baubley-heart-canisters-1.21.1-1.5.0.jar` | both | Conteneurs de cœurs (points de vie en plus) |
