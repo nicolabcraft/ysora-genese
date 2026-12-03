@@ -23,6 +23,7 @@ import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
 
 /**
  * Who breathes in the overworld of Ysora. Ad Astra declares the overworld airless (datapack override of its planet
@@ -46,6 +47,12 @@ public final class OxygenRules {
      * Collector that had just what it needed.
      */
     public static final int LEAF_SHELTER = 3;
+
+    /** Structures whose inside is breathable air, whatever the stage of the planet. */
+    public static final TagKey<Structure> BREATHABLE_STRUCTURES = TagKey.create(Registries.STRUCTURE,
+            ResourceLocation.fromNamespaceAndPath("gscore", "breathable"));
+    /** Highest block where the air of a structure is breathable (the shaft of a civilization goes up to the surface). */
+    public static final int BREATHABLE_MAX_Y = 16;
 
     /** Hooks the entity rule and the leaf rule into Ad Astra. Called once at setup. */
     public static void register() {
@@ -85,16 +92,30 @@ public final class OxygenRules {
                 && GenesisApi.getStageUnsafe() >= OxygenConfig.AIR_STAGE_EVERYWHERE.get();
     }
 
-    /** True when the stage makes the air breathable at this block (everywhere, or in a terraformed biome). */
+    /** True when the stage makes the air breathable at this block (everywhere, in a terraformed biome, or in a safe civilization). */
     public static boolean airAt(@Nullable Level level, BlockPos pos) {
         if (level == null || level.dimension() != Level.OVERWORLD) {
             return false;
+        }
+        if (inBreathableStructure(level, pos)) {
+            return true;
         }
         int stage = GenesisApi.getStageUnsafe();
         if (stage >= OxygenConfig.AIR_STAGE_EVERYWHERE.get()) {
             return true;
         }
         return stage >= OxygenConfig.AIR_STAGE_TERRAFORMED.get() && isTerraformed(level, pos);
+    }
+
+    /**
+     * True inside a structure of the tag {@code gscore:breathable} (the underground civilizations with air, see
+     * {@code docs/monde/civilizations.md}). The air belongs to the structure itself, not to a machine: it never runs out and it does
+     * not depend on chunks being loaded together. Server side only (the client has no structure data), and only under
+     * {@link #BREATHABLE_MAX_Y}: the surface mark of a shaft stays airless like the rest of the planet.
+     */
+    public static boolean inBreathableStructure(Level level, BlockPos pos) {
+        return pos.getY() <= BREATHABLE_MAX_Y && level instanceof ServerLevel server
+                && server.structureManager().getStructureWithPieceAt(pos, BREATHABLE_STRUCTURES).isValid();
     }
 
     public static boolean isTerraformed(Level level, BlockPos pos) {

@@ -3,6 +3,7 @@ package fr.galacticscience.gscore.registry;
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.boss.CraterGuardian;
 import fr.galacticscience.gscore.boss.RegolithBoulder;
+import fr.galacticscience.gscore.civilization.VaultWarden;
 import fr.galacticscience.gscore.silence.ShadowOrb;
 import fr.galacticscience.gscore.silence.SilenceHeart;
 import fr.galacticscience.gscore.silence.SilenceShadow;
@@ -50,6 +51,15 @@ public final class ModEntities {
                     .sized(0.6F, 1.8F)
                     .clientTrackingRange(8)
                     .build("silence_shadow"));
+
+    /** Boss of the sealed vaults of the Architects: a giant husk in armor. */
+    public static final DeferredHolder<EntityType<?>, EntityType<VaultWarden>> VAULT_WARDEN =
+            ENTITIES.register("vault_warden", () -> EntityType.Builder.of(VaultWarden::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .eyeHeight(1.74F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build("vault_warden"));
 
     private ModEntities() {
     }
