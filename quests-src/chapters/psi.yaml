@@ -1,0 +1,93 @@
+id: psi
+group: resonance
+icon: psi:cad_assembler
+order: 5
+title: {fr: "Sorts programmés", en: "Programmed spells"}
+subtitle: {fr: "Psi : un appareil de lancement qu'on construit et programme", en: "Psi: a casting device you build and program"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:alliage]
+    title: {fr: "Un sort est un programme", en: "A spell is a program"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: psi:cad_assembler
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho, plus sec que les autres : &e« Ici, la magie est une logique. Vous dessinez, elle exécute. »&r Psi donne un &eCAD&r (appareil de lancement) et un éditeur où l'on assemble des sorts avec des pièces."
+        - ""
+        - "Le chapitre suit la construction du CAD, puis le premier sort."
+      en:
+        - "An Echo, drier than the others: &e\"Here, magic is logic. You draw, it executes.\"&r Psi gives a &eCAD&r (casting device) and an editor where spells are assembled from pieces."
+        - ""
+        - "The chapter follows building the CAD, then the first spell."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: poussiere
+    dependencies: [intro]
+    title: {fr: "La poussière psionique", en: "Psionic dust"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: psi:psidust
+    description:
+      fr:
+        - "La &epsidust&r et la &epsigemme&r sont la matière de tout le reste. Elles se forgent ; on ne les trouve pas."
+      en:
+        - "&ePsidust&r and the &epsigem&r are the matter of everything else. They are forged; they are not found."
+    tasks:
+      - {type: item, item: psi:psidust, count: 8}
+      - {type: item, item: psi:psigem}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: assembleur
+    dependencies: [poussiere]
+    title: {fr: "L'assembleur de CAD", en: "The CAD assembler"}
+    icon: psi:cad_assembler
+    description:
+      fr:
+        - "L'&eassembleur&r monte un CAD à partir d'un cœur, d'une prise et d'une batterie. Chaque pièce change la puissance et le nombre de sorts."
+      en:
+        - "The &eassembler&r builds a CAD from a core, a socket and a battery. Each part changes power and spell count."
+    tasks:
+      - {type: item, item: psi:cad_assembler}
+      - {type: item, item: psi:cad_core_basic}
+      - {type: item, item: psi:cad_socket_basic}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: programmeur
+    dependencies: [assembleur]
+    title: {fr: "Le programmeur", en: "The programmer"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: psi:programmer
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Le &eprogrammeur&r est l'éditeur où l'on place les pièces d'un sort. Un premier sort : un projectile qui frappe où l'on regarde."
+      en:
+        - "The &eprogrammer&r is the editor where spell pieces are placed. A first spell: a projectile that hits where you look."
+    tasks:
+      - {type: item, item: psi:programmer}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: balles
+    dependencies: [programmeur]
+    optional: true
+    title: {fr: "Les balles de sort", en: "Spell bullets"}
+    icon: psi:spell_bullet
+    description:
+      fr:
+        - "Une &eballe de sort&r contient un sort pour un usage précis : projectile, cercle, charge. Fabriquez-en pour chaque besoin."
+      en:
+        - "A &espell bullet&r holds a spell for a specific use: projectile, circle, charge. Make one for each need."
+    tasks:
+      - {type: item, item: psi:spell_bullet, count: 4}
+    rewards:
+      - {type: xp, amount: 40}

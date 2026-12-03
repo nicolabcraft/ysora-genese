@@ -1,0 +1,105 @@
+id: fermes
+group: technologie
+icon: mob_grinding_utils:spikes
+order: 13
+title: {fr: "Fermes de créatures", en: "Creature farms"}
+subtitle: {fr: "Mob Grinding Utils, collecteurs d'objets", en: "Mob Grinding Utils, item collectors"}
+quests:
+  - id: intro
+    dependencies: [biosphere:bio]
+    title: {fr: "Une ferme sans effort", en: "An effortless farm"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: mob_grinding_utils:spikes
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Quand les animaux reviennent, ils ne servent à rien si on court derrière. Mob Grinding Utils ramasse, tue et récolte à votre place."
+        - ""
+        - "Le chapitre suit le chemin d'une ferme : le piège, l'aspirateur, le tueur, l'expérience."
+      en:
+        - "&eVESTA&r. When animals return, they are no use if you run after them. Mob Grinding Utils gathers, kills and harvests for you."
+        - ""
+        - "The chapter follows a farm: the trap, the vacuum, the killer, the experience."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: pointes
+    dependencies: [intro]
+    title: {fr: "Les pointes", en: "Spikes"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: mob_grinding_utils:spikes
+    description:
+      fr:
+        - "Les &epointes&r blessent sans tuer : le butin arrive comme si un joueur avait frappé. Posez-les sous un tapis roulant."
+      en:
+        - "&eSpikes&r wound without killing: loot drops as if a player had struck. Lay them under a conveyor."
+    tasks:
+      - {type: item, item: mob_grinding_utils:spikes, count: 4}
+      - {type: item, item: mob_grinding_utils:entity_conveyor, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: aspirateur
+    dependencies: [pointes]
+    title: {fr: "L'aspirateur", en: "The vacuum"}
+    icon: mob_grinding_utils:absorption_hopper
+    description:
+      fr:
+        - "La &etrémie d'absorption&r ramasse les objets autour d'elle et les pousse dans un inventaire. Une ferme sans elle déborde."
+      en:
+        - "The &eabsorption hopper&r collects items around it and pushes them into an inventory. A farm without it overflows."
+    tasks:
+      - {type: item, item: mob_grinding_utils:absorption_hopper}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: experience
+    dependencies: [pointes]
+    title: {fr: "L'expérience en robinet", en: "Experience on tap"}
+    icon: mob_grinding_utils:xp_tap
+    description:
+      fr:
+        - "Le &erobinet d'XP&r fait couler l'expérience sur le joueur ; le &esolidificateur&r la presse en blocs. Liez-le à vos enchanteurs."
+      en:
+        - "The &eXP tap&r pours experience onto the player; the &esolidifier&r presses it into blocks. Link it to your enchanters."
+    tasks:
+      - {type: item, item: mob_grinding_utils:xp_tap}
+      - {type: item, item: mob_grinding_utils:xpsolidifier}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: scie
+    dependencies: [pointes]
+    optional: true
+    title: {fr: "La scie", en: "The saw"}
+    icon: mob_grinding_utils:saw
+    description:
+      fr:
+        - "La &escie&r tue proprement et accepte des améliorations : butin, tête, feu. À choisir selon ce qu'on veut en tirer."
+      en:
+        - "The &esaw&r kills cleanly and accepts upgrades: looting, beheading, fire. Choose by what you want from it."
+    tasks:
+      - {type: item, item: mob_grinding_utils:saw}
+      - {type: item, item: mob_grinding_utils:saw_upgrade_looting}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: collecteur
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Collecteurs d'objets", en: "Item collectors"}
+    icon: itemcollectors:basic_collector
+    description:
+      fr:
+        - "Un &ecollecteur&r ramasse tout ce qui tombe dans sa zone, sans entonnoir ni tuyau. Utile partout : fermes d'arbres, de cultures, de monstres."
+      en:
+        - "A &ecollector&r picks up everything that falls in its area, without hopper or pipe. Useful everywhere: tree, crop and mob farms."
+    tasks:
+      - {type: item, item: itemcollectors:basic_collector}
+    rewards:
+      - {type: xp, amount: 30}

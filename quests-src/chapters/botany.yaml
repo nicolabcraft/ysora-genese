@@ -1,0 +1,91 @@
+id: botany
+group: vie
+icon: botanypots:terracotta_botany_pot
+order: 2
+title: {fr: "Pots botaniques", en: "Botany pots"}
+subtitle: {fr: "Botany Pots, paliers, Mystical Agradditions", en: "Botany Pots, tiers, Mystical Agradditions"}
+quests:
+  - id: intro
+    dependencies: [agriculture:serre]
+    title: {fr: "Un champ dans un pot", en: "A field in a pot"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: botanypots:terracotta_botany_pot
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Un &epot botanique&r cultive une plante sur un bloc de terre, et la récolte tombe toute seule. Sur Ysora, où le sol est rare, c'est la serre la plus économe."
+        - ""
+        - "Le chapitre suit le pot, ses paliers, puis la fin de la voie avec Mystical Agradditions."
+      en:
+        - "&eVESTA&r. A &ebotany pot&r grows a plant on one block of soil, and the harvest drops by itself. On Ysora, where soil is rare, it is the thriftiest greenhouse."
+        - ""
+        - "The chapter follows the pot, its tiers, then the end of the path with Mystical Agradditions."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: pot
+    dependencies: [intro]
+    title: {fr: "Un premier pot", en: "A first pot"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: botanypots:terracotta_botany_pot
+    description:
+      fr:
+        - "Posez un &epot&r, mettez-y de la terre et une graine. Le pot récolte à un rythme fixe et vide dans l'inventaire dessous."
+      en:
+        - "Place a &epot&r, add soil and a seed. The pot harvests at a fixed rate and empties into the inventory below."
+    tasks:
+      - {type: item, item: botanypots:terracotta_botany_pot, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: entonnoir
+    dependencies: [pot]
+    title: {fr: "Le pot à entonnoir", en: "The hopper pot"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: botanypots:terracotta_hopper_botany_pot
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Le &epot à entonnoir&r pousse sa récolte vers un coffre. Une rangée de pots devient une usine."
+      en:
+        - "The &ehopper pot&r pushes its harvest into a chest. A row of pots becomes a factory."
+    tasks:
+      - {type: item, item: botanypots:terracotta_hopper_botany_pot, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: paliers
+    dependencies: [pot]
+    title: {fr: "Les paliers", en: "Tiers"}
+    icon: botanypotstiers:elite_terracotta_botany_pot
+    description:
+      fr:
+        - "&eBotany Pots Tiers&r ajoute des pots plus rapides. Le palier se joue sur le temps de pousse, pas sur le rendement."
+      en:
+        - "&eBotany Pots Tiers&r adds faster pots. The tier acts on growth time, not on yield."
+    tasks:
+      - {type: item, item: botanypotstiers:elite_terracotta_botany_pot}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: insanium
+    dependencies: [paliers]
+    optional: true
+    title: {fr: "Au-delà du supremium", en: "Beyond supremium"}
+    icon: mysticalagradditions:insanium_essence
+    description:
+      fr:
+        - "&eMystical Agradditions&r prolonge l'agriculture mystique : essence d'&einsanium&r, charbon et lingots. Le dernier palier avant le sommet."
+      en:
+        - "&eMystical Agradditions&r extends mystical agriculture: &einsanium&r essence, coal and ingots. The last tier before the top."
+    tasks:
+      - {type: item, item: mysticalagradditions:insanium_essence, count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}

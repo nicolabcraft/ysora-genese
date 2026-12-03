@@ -593,3 +593,35 @@ quests:
     rewards:
       - {type: xp_levels, amount: 8}
       - {type: loot, reward_table: caisse_ere6}
+
+  - id: ext_cuisine
+    dependencies: [cuisine]
+    optional: true
+    title: {fr: "Pour aller plus loin : Cuisine et marché", en: "Going further: Cooking and market"}
+    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
+    icon: cookingforblockheads:cooking_table
+    description:
+      fr:
+        - ["Tables de cuisine, marché, Croptopia et variété de nourriture. ", {text: "Ouvrir le chapitre", quest: "cuisine:intro", color: "aqua", underlined: true}]
+      en:
+        - ["Cooking tables, market, Croptopia and food variety. ", {text: "Open the chapter", quest: "cuisine:intro", color: "aqua", underlined: true}]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: ext_botany
+    dependencies: [serre]
+    optional: true
+    title: {fr: "Pour aller plus loin : Pots botaniques", en: "Going further: Botany pots"}
+    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
+    icon: botanypots:terracotta_botany_pot
+    description:
+      fr:
+        - ["Un champ dans un pot, ses paliers, et la fin de la voie mystique. ", {text: "Ouvrir le chapitre", quest: "botany:intro", color: "aqua", underlined: true}]
+      en:
+        - ["A field in a pot, its tiers, and the end of the mystical path. ", {text: "Open the chapter", quest: "botany:intro", color: "aqua", underlined: true}]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}

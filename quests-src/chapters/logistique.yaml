@@ -1,0 +1,137 @@
+id: logistique
+group: technologie
+icon: xnet:controller
+order: 7
+title: {fr: "Réseaux et routeurs", en: "Networks and routers"}
+subtitle: {fr: "XNet, Modular Routers, Entangled", en: "XNet, Modular Routers, Entangled"}
+quests:
+  - id: intro
+    dependencies: [hydrosphere:circuit]
+    title: {fr: "Faire circuler", en: "Keep it moving"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: xnet:controller
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Un entrepôt plein ne sert à rien si rien n'en sort. Ici deux familles : le &ecâble contrôlé&r de XNet et le &erouteur modulaire&r."
+        - ""
+        - "Choisissez celle qui vous parle ; beaucoup de bases utilisent les deux."
+      en:
+        - "&eVESTA&r. A full warehouse is useless if nothing leaves it. Two families here: XNet's &econtrolled cable&r and the &emodular router&r."
+        - ""
+        - "Pick the one that speaks to you; many bases use both."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: xnet
+    dependencies: [intro]
+    title: {fr: "Le contrôleur XNet", en: "The XNet controller"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: xnet:controller
+    description:
+      fr:
+        - "Un &econtrôleur&r relie des &econnecteurs&r par des &ecâbles colorés&r. Chaque couleur est un canal que le contrôleur règle : objets, fluides, énergie, signaux."
+      en:
+        - "A &econtroller&r links &econnectors&r by &ecoloured cables&r. Each colour is a channel the controller configures: items, fluids, energy, signals."
+    tasks:
+      - {type: item, item: xnet:controller}
+      - {type: item, item: xnet:netcable_blue, count: 8}
+      - {type: item, item: xnet:connector_blue, count: 2}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: xnet_adv
+    dependencies: [xnet]
+    title: {fr: "Connecteurs avancés", en: "Advanced connectors"}
+    icon: xnet:advanced_connector_blue
+    description:
+      fr:
+        - "Le &econnecteur avancé&r ajoute filtres, priorités et limites de débit. Le &erouteur&r XNet envoie des objets d'un canal à l'autre sur de longues distances."
+      en:
+        - "The &eadvanced connector&r adds filters, priorities and rate limits. The XNet &erouter&r sends items between channels over long distances."
+    tasks:
+      - {type: item, item: xnet:advanced_connector_blue, count: 2}
+      - {type: item, item: xnet:router}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: routeur
+    dependencies: [intro]
+    title: {fr: "Le routeur modulaire", en: "The modular router"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: modularrouters:modular_router
+    description:
+      fr:
+        - "Le &erouteur&r reçoit des &emodules&r : un qui tire, un qui envoie. Il agit sur ses voisins directs, sans câbles."
+        - ""
+        - "Un routeur et deux modules suffisent : tirer d'un coffre, pousser dans un autre."
+      en:
+        - "The &erouter&r takes &emodules&r: one pulls, one sends. It acts on direct neighbours, no cables."
+        - ""
+        - "One router and two modules are enough: pull from one chest, push into another."
+    tasks:
+      - {type: item, item: modularrouters:modular_router}
+      - {type: item, item: modularrouters:puller_module_1}
+      - {type: item, item: modularrouters:sender_module_1}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: ameliorations
+    dependencies: [routeur]
+    optional: true
+    title: {fr: "Régler un routeur", en: "Tuning a router"}
+    icon: modularrouters:speed_upgrade
+    description:
+      fr:
+        - "Les améliorations de &evitesse&r et de &epile&r font passer un routeur du goutte-à-goutte au robinet. Le &emodule de vide&r détruit le trop-plein : il ne rend rien."
+      en:
+        - "&eSpeed&r and &estack&r upgrades turn a router from a trickle into a tap. The &evoid module&r destroys overflow: it returns nothing."
+    tasks:
+      - {type: item, item: modularrouters:speed_upgrade}
+      - {type: item, item: modularrouters:stack_upgrade}
+      - {type: item, item: modularrouters:void_module}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: choix
+    dependencies: [xnet, routeur]
+    dependency_requirement: one
+    title: {fr: "XNet ou routeur", en: "XNet or router"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: modularrouters:modular_router
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Les câbles XNet portent loin et trient bien ; les routeurs s'installent en deux gestes. Un seul chemin suffit pour continuer."
+      en:
+        - "XNet cables carry far and sort well; routers go in with two clicks. One path is enough to continue."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: lien
+    dependencies: [choix]
+    title: {fr: "Deux blocs, un inventaire", en: "Two blocks, one inventory"}
+    subtitle: {fr: "Liaison à distance", en: "Remote linking"}
+    icon: entangled:block
+    description:
+      fr:
+        - "&eEntangled&r relie deux blocs éloignés comme s'ils se touchaient : ce qu'on fait sur l'un se retrouve sur l'autre, d'une dimension à l'autre."
+        - ""
+        - "Une usine qui dépend d'un lien rompu est une usine arrêtée."
+      en:
+        - "&eEntangled&r links two distant blocks as if they touched: what you do on one appears on the other, across dimensions."
+        - ""
+        - "A factory that depends on a broken link is a stopped factory."
+    tasks:
+      - {type: item, item: entangled:block}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere2}

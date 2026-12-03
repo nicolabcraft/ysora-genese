@@ -1,0 +1,181 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "fermes"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "mob_grinding_utils:spikes"
+	}
+	id: "7ABB988DA8E7E3C8"
+	images: [{
+		height: 18.5d
+		id: "307AF6654C29AAD0"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 33.0d
+		x: 2.75d
+		y: 0.0d
+	}]
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0E4F85B876AAB494"]
+			icon: {
+				id: "mob_grinding_utils:spikes"
+			}
+			id: "56A3E269F48EA258"
+			rewards: [
+				{
+					id: "1E08D34D8DE96464"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4EA88FCF425B26BA"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "4BB78EF597E2AF19"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["56A3E269F48EA258"]
+			icon: {
+				id: "mob_grinding_utils:spikes"
+			}
+			id: "612DCCB3E7FC2BDB"
+			rewards: [{
+				id: "23ECE4B58FF01200"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					count: 4L
+					id: "6D5F5567FBD7C6A0"
+					item: { count: 1, id: "mob_grinding_utils:spikes" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "26B8056D2F18357C"
+					item: { count: 1, id: "mob_grinding_utils:entity_conveyor" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["612DCCB3E7FC2BDB"]
+			icon: {
+				id: "mob_grinding_utils:absorption_hopper"
+			}
+			id: "40028F650392A27A"
+			rewards: [{
+				id: "177FD48C10C72B7A"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "7816261095714D51"
+				item: { count: 1, id: "mob_grinding_utils:absorption_hopper" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["612DCCB3E7FC2BDB"]
+			icon: {
+				id: "mob_grinding_utils:xp_tap"
+			}
+			id: "0CB0A6FCF84FEB20"
+			rewards: [
+				{
+					id: "3D95F1A2D17971D6"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2498D1B627B1C7E7"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			tasks: [
+				{
+					id: "6FF67BF40F7E9ABB"
+					item: { count: 1, id: "mob_grinding_utils:xp_tap" }
+					type: "item"
+				}
+				{
+					id: "624C04C724EA2411"
+					item: { count: 1, id: "mob_grinding_utils:xpsolidifier" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["612DCCB3E7FC2BDB"]
+			icon: {
+				id: "mob_grinding_utils:saw"
+			}
+			id: "6119B4EC6C38E1A7"
+			optional: true
+			rewards: [{
+				id: "2956AEF89EDC5048"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [
+				{
+					id: "41F3EB3B35AFD9B5"
+					item: { count: 1, id: "mob_grinding_utils:saw" }
+					type: "item"
+				}
+				{
+					id: "01422D2FE4F544FA"
+					item: { count: 1, id: "mob_grinding_utils:saw_upgrade_looting" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["56A3E269F48EA258"]
+			icon: {
+				id: "itemcollectors:basic_collector"
+			}
+			id: "12DFDD3630BDACB2"
+			optional: true
+			rewards: [{
+				id: "2CA7EAE8FDFB4AAE"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "2CEC5D4DB72C2970"
+				item: { count: 1, id: "itemcollectors:basic_collector" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 3.75d
+		}
+	]
+}

@@ -1,0 +1,90 @@
+id: undergarden
+group: exploration
+icon: undergarden:catalyst
+order: 4
+title: {fr: "Le Sous-Jardin", en: "The Undergarden"}
+subtitle: {fr: "Une dimension souterraine : minerais relégués et boss", en: "An underground dimension: relegated ores and bosses"}
+quests:
+  - id: intro
+    dependencies: [hydrosphere:circuit]
+    title: {fr: "Sous la croûte", en: "Beneath the crust"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: undergarden:catalyst
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Mes sondes captent une cavité qui n'a rien à faire sous Ysora : un &emonde enterré&r, accessible par un catalyseur. Des minerais inconnus, des créatures qui n'ont jamais vu le ciel."
+        - ""
+        - "Descendez équipé : la lumière y est rare."
+      en:
+        - "&eVESTA&r. My probes detect a cavity that has no business under Ysora: a &eburied world&r, reached by a catalyst. Unknown ores, creatures that never saw the sky."
+        - ""
+        - "Go down equipped: light is rare there."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: catalyseur
+    dependencies: [intro]
+    title: {fr: "Le catalyseur", en: "The catalyst"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: undergarden:catalyst
+    description:
+      fr:
+        - "Le &ecatalyseur&r ouvre un portail dans la roche. Il demande un circuit d'ère : l'ouverture n'est pas pour les débutants."
+      en:
+        - "The &ecatalyst&r opens a portal in the rock. It needs an era circuit: the opening is not for beginners."
+    tasks:
+      - {type: item, item: undergarden:catalyst}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: minerais
+    dependencies: [catalyseur]
+    title: {fr: "Les minerais d'en bas", en: "The ores below"}
+    icon: undergarden:cloggrum_ingot
+    description:
+      fr:
+        - "Le &ecloggrum&r, la &efroststeel&r et la &eregalium&r sont des métaux qu'on ne trouve pas ailleurs. Chacun donne outils et armures."
+      en:
+        - "&eCloggrum&r, &efroststeel&r and &eregalium&r are metals found nowhere else. Each gives tools and armour."
+    tasks:
+      - {type: item, item: undergarden:cloggrum_ingot}
+      - {type: item, item: undergarden:froststeel_ingot}
+      - {type: item, item: undergarden:regalium_crystal}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: utherium
+    dependencies: [minerais]
+    title: {fr: "L'utherium", en: "Utherium"}
+    icon: undergarden:utherium_crystal
+    description:
+      fr:
+        - "L'&eutherium&r est le métal rare. Les éclats d'utherium se craftent en armure et en outil au-dessus du fer."
+      en:
+        - "&eUtherium&r is the rare metal. Utherium crystals craft into armour and tools above iron."
+    tasks:
+      - {type: item, item: undergarden:utherium_crystal}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: oublie
+    dependencies: [minerais]
+    optional: true
+    title: {fr: "Le Oublié", en: "The Forgotten"}
+    icon: undergarden:forgotten_ingot
+    description:
+      fr:
+        - "Le &eGardien oublié&r garde une forteresse. Son métal, l'&eingot oublié&r, forge une arme plus lourde que tout le reste."
+      en:
+        - "The &eForgotten Guardian&r keeps a fortress. Its metal, the &eforgotten ingot&r, forges a weapon heavier than all else."
+    tasks:
+      - {type: item, item: undergarden:forgotten_ingot}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}

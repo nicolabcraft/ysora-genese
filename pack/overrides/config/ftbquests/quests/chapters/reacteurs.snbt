@@ -1,0 +1,205 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "reacteurs"
+	group: "0CB2673F3987E4F9"
+	icon: {
+		id: "bigreactors:basic_reactorcontroller"
+	}
+	id: "17A35C0858AA8813"
+	images: [{
+		height: 13.5d
+		id: "00CAE92E5754EB3D"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 24.0d
+		x: 5.75d
+		y: 0.0d
+	}]
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4F4260A7DF3A240E"]
+			icon: {
+				id: "bigreactors:basic_reactorcontroller"
+			}
+			id: "574DB23255C9C021"
+			rewards: [
+				{
+					id: "73EFFC1171301E04"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "488A322B30D30101"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "63D275A3A21B0F3C"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["574DB23255C9C021"]
+			icon: {
+				id: "bigreactors:yellorite_ore"
+			}
+			id: "0578197653B61F8A"
+			rewards: [{
+				id: "69805846FBAE5A33"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "10787C101F22641A"
+					item: { count: 1, id: "bigreactors:yellorite_ore" }
+					type: "item"
+				}
+				{
+					id: "6FCDA629409193FF"
+					item: { count: 1, id: "bigreactors:cyanite_ingot" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0578197653B61F8A"]
+			icon: {
+				id: "bigreactors:basic_reactorcontroller"
+			}
+			id: "28500068B7038B8A"
+			rewards: [{
+				id: "1A4222403F116370"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "7B4923CAA33D425E"
+					item: { count: 1, id: "bigreactors:basic_reactorcontroller" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "4C314AE12C11FBA2"
+					item: { count: 1, id: "bigreactors:basic_reactorcasing" }
+					type: "item"
+				}
+				{
+					id: "0A1C651F87790D92"
+					item: { count: 1, id: "bigreactors:basic_reactorfuelrod" }
+					type: "item"
+				}
+				{
+					id: "5E06A914120C7129"
+					item: { count: 1, id: "bigreactors:basic_reactorcontrolrod" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28500068B7038B8A"]
+			icon: {
+				id: "bigreactors:basic_turbinecontroller"
+			}
+			id: "3A3946A66E481C63"
+			rewards: [
+				{
+					id: "6A0068075082D169"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6D949421B08BD4A3"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0A9DB7C8EF10FFC8"
+					item: { count: 1, id: "bigreactors:basic_turbinecontroller" }
+					type: "item"
+				}
+				{
+					id: "462BE61F7CC610B3"
+					item: { count: 1, id: "bigreactors:basic_turbinerotorshaft" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0EB2C6FC729AD3CC"
+					item: { count: 1, id: "bigreactors:basic_turbinerotorblade" }
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3A3946A66E481C63"]
+			icon: {
+				id: "bigreactors:reinforced_reactorcontroller"
+			}
+			id: "72A9DEF4F32B3280"
+			optional: true
+			rewards: [{
+				id: "19AC3C2201D26DEB"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "3D4C5437E4263854"
+				item: { count: 1, id: "bigreactors:reinforced_reactorcontroller" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["3A3946A66E481C63"]
+			icon: {
+				id: "bigreactors:energizercontroller"
+			}
+			id: "70EBEDBC43BBC0D4"
+			optional: true
+			rewards: [{
+				id: "597F0A3521206EFD"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [
+				{
+					id: "52C4BBABC2E7C870"
+					item: { count: 1, id: "bigreactors:energizercontroller" }
+					type: "item"
+				}
+				{
+					id: "3196559D9A75332E"
+					item: { count: 1, id: "energymeter:meter" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 1.25d
+		}
+	]
+}

@@ -1,0 +1,75 @@
+id: manteau
+group: exploration
+icon: infernalexp:glowlight_lantern
+order: 5
+title: {fr: "Le Manteau, enrichi", en: "The enriched Mantle"}
+subtitle: {fr: "Infernal Expansion : nouveaux biomes du Manteau d'Ysora", en: "Infernal Expansion: new biomes in the Mantle of Ysora"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:nether]
+    title: {fr: "Plus de feu à explorer", en: "More fire to explore"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: infernalexp:glowlight_lantern
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Le Manteau d'Ysora ne se résume plus à de la lave et de la roche rouge. Infernal Expansion y ajoute des &ebiomes&r : champignons luminescents, caverne de basalte, forêt de cendre."
+        - ""
+        - "Ce chapitre suit les trouvailles d'une exploration lente."
+      en:
+        - "&eVESTA&r. The Mantle of Ysora is no longer just lava and red rock. Infernal Expansion adds &ebiomes&r: luminous fungi, basalt cavern, ash forest."
+        - ""
+        - "This chapter follows the finds of a slow exploration."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: lumiere
+    dependencies: [intro]
+    title: {fr: "La lumière du Manteau", en: "Mantle light"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: infernalexp:glowlight_lantern
+    description:
+      fr:
+        - "Le &echamp lumineux&r pousse en grappes dans le noir. Sa &elanterne&r éclaire sans consommer."
+      en:
+        - "The &eluminous fungus&r grows in clusters in the dark. Its &elantern&r lights without fuel."
+    tasks:
+      - {type: item, item: infernalexp:luminous_fungus}
+      - {type: item, item: infernalexp:glowlight_lantern}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: soie
+    dependencies: [lumiere]
+    title: {fr: "La soie lumineuse", en: "Glowsilk"}
+    icon: infernalexp:glowsilk_bow
+    description:
+      fr:
+        - "La &esoie lumineuse&r, filée par les papillons du Manteau, sert à fabriquer un arc plus précis."
+      en:
+        - "&eGlowsilk&r, spun by Mantle moths, makes a more accurate bow."
+    tasks:
+      - {type: item, item: infernalexp:glowsilk_string}
+      - {type: item, item: infernalexp:glowsilk_bow}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: fouet
+    dependencies: [lumiere]
+    optional: true
+    title: {fr: "Le fouet", en: "The whip"}
+    icon: infernalexp:blindsight_tongue_whip
+    description:
+      fr:
+        - "Le &efouet de langue&r attire à soi des objets et des créatures. Utile pour ramasser du butin au-dessus de la lave."
+      en:
+        - "The &etongue whip&r pulls objects and creatures toward you. Handy for loot above lava."
+    tasks:
+      - {type: item, item: infernalexp:blindsight_tongue_whip}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}

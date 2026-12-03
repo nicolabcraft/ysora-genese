@@ -1,0 +1,125 @@
+id: integrated
+group: technologie
+icon: integrateddynamics:logic_programmer
+order: 9
+title: {fr: "Réseau logique", en: "Logic network"}
+subtitle: {fr: "Integrated Dynamics, tunnels, terminaux, scripts", en: "Integrated Dynamics, tunnels, terminals, scripts"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:circuits_av]
+    title: {fr: "Automatiser avec des variables", en: "Automating with variables"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: integrateddynamics:logic_programmer
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Integrated Dynamics ne déplace pas des objets : il les &elit&r, les compare, et décide. Un câble relie des lecteurs, des écrivains et des programmeurs."
+        - ""
+        - "C'est la voie la plus longue et la plus précise pour automatiser."
+      en:
+        - "&eVESTA&r. Integrated Dynamics does not move items: it &ereads&r them, compares, and decides. A cable links readers, writers and programmers."
+        - ""
+        - "It is the longest and most precise way to automate."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: cable
+    dependencies: [intro]
+    title: {fr: "Le câble logique", en: "The logic cable"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: integrateddynamics:cable
+    description:
+      fr:
+        - "Posez des &ecâbles logiques&r, puis un &eprogrammeur logique&r : l'écran où l'on compose les variables."
+      en:
+        - "Lay &elogic cables&r, then a &elogic programmer&r: the screen where variables are composed."
+    tasks:
+      - {type: item, item: integrateddynamics:cable, count: 8}
+      - {type: item, item: integrateddynamics:logic_programmer}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: lecteur
+    dependencies: [cable]
+    title: {fr: "Lire le monde", en: "Reading the world"}
+    icon: integrateddynamics:part_inventory_reader
+    description:
+      fr:
+        - "Un &electeur d'inventaire&r et un &electeur de bloc&r exposent ce qu'ils voient : nombre d'objets, état d'une machine, bloc devant eux."
+      en:
+        - "An &einventory reader&r and a &eblock reader&r expose what they see: item count, machine state, the block in front."
+    tasks:
+      - {type: item, item: integrateddynamics:part_inventory_reader}
+      - {type: item, item: integrateddynamics:part_block_reader}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: variable
+    dependencies: [lecteur]
+    title: {fr: "Une variable", en: "A variable"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: integrateddynamics:variable
+    description:
+      fr:
+        - "Une &ecarte de variable&r stocke le résultat d'un lecteur ou d'un calcul. On la range dans un &eregistre de variables&r pour la réutiliser."
+      en:
+        - "A &evariable card&r stores the result of a reader or a calculation. File it in a &evariable store&r for reuse."
+    tasks:
+      - {type: item, item: integrateddynamics:variable}
+      - {type: item, item: integrateddynamics:variablestore}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: tunnels
+    dependencies: [variable]
+    title: {fr: "Les tunnels", en: "Tunnels"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: integratedtunnels:part_exporter_item
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "&eIntegrated Tunnels&r ajoute l'importateur et l'exportateur : ils déplacent les objets quand la variable dit oui. C'est là que la logique devient du transport."
+      en:
+        - "&eIntegrated Tunnels&r adds the importer and exporter: they move items when the variable says yes. That is where logic becomes transport."
+    tasks:
+      - {type: item, item: integratedtunnels:part_importer_item}
+      - {type: item, item: integratedtunnels:part_exporter_item}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: craft
+    dependencies: [tunnels]
+    optional: true
+    title: {fr: "Fabriquer sur ordre", en: "Crafting on order"}
+    icon: integratedcrafting:part_interface_crafting
+    description:
+      fr:
+        - "&eIntegrated Crafting&r confie des recettes à vos machines : l'interface de fabrication envoie les ingrédients et attend le résultat."
+      en:
+        - "&eIntegrated Crafting&r hands recipes to your machines: the crafting interface sends the ingredients and waits for the result."
+    tasks:
+      - {type: item, item: integratedcrafting:part_interface_crafting}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: scripts
+    dependencies: [variable]
+    optional: true
+    title: {fr: "Des scripts", en: "Scripts"}
+    icon: integratedscripting:scripting_disk
+    description:
+      fr:
+        - "Un &edisque de script&r stocke du code qu'un terminal de script édite et exécute. Réservé à ceux qui aiment programmer."
+      en:
+        - "A &escripting disk&r stores code a scripting terminal edits and runs. For those who like programming."
+    tasks:
+      - {type: item, item: integratedscripting:scripting_disk}
+      - {type: item, item: integratedscripting:part_terminal_scripting}
+    rewards:
+      - {type: xp, amount: 50}

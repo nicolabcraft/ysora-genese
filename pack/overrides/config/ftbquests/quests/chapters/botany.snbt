@@ -1,0 +1,151 @@
+{
+	default_hide_dependency_lines: false
+	default_min_width: 250
+	default_quest_shape: ""
+	filename: "botany"
+	group: "243B847DDBEF4709"
+	icon: {
+		id: "botanypots:terracotta_botany_pot"
+	}
+	id: "0254961261B32C0A"
+	images: [{
+		height: 13.75d
+		id: "617E53B5F1D00390"
+		image: "gscore:textures/gui/quetes/fond_nebuleuse.png"
+		order: -100
+		rotation: 0.0d
+		width: 24.5d
+		x: 4.25d
+		y: 0.0d
+	}]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1CF4F7CE434CEBF5"]
+			icon: {
+				id: "botanypots:terracotta_botany_pot"
+			}
+			id: "3E7AF31B580B6C2B"
+			rewards: [
+				{
+					id: "27DB65DE9FD9DF73"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "320C690DD2EC207C"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "23B52DEC1567FC5F"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E7AF31B580B6C2B"]
+			icon: {
+				id: "botanypots:terracotta_botany_pot"
+			}
+			id: "25989FB618B4AA40"
+			rewards: [{
+				id: "15FBFA346E95ED45"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				count: 4L
+				id: "1135C9277A18C163"
+				item: { count: 1, id: "botanypots:terracotta_botany_pot" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25989FB618B4AA40"]
+			icon: {
+				id: "botanypots:terracotta_hopper_botany_pot"
+			}
+			id: "243C91E3C916AAD1"
+			rewards: [
+				{
+					id: "79EB064C3EFDFBD4"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1FC0230906C46E58"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				count: 4L
+				id: "1CD772A327E3C2EC"
+				item: { count: 1, id: "botanypots:terracotta_hopper_botany_pot" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["25989FB618B4AA40"]
+			icon: {
+				id: "botanypotstiers:elite_terracotta_botany_pot"
+			}
+			id: "6652A5B4ABCAF8F9"
+			rewards: [{
+				id: "275A8172A2B741AB"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "5FB1EC6C825B25EF"
+				item: { count: 1, id: "botanypotstiers:elite_terracotta_botany_pot" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["6652A5B4ABCAF8F9"]
+			icon: {
+				id: "mysticalagradditions:insanium_essence"
+			}
+			id: "41FD255C322B336C"
+			optional: true
+			rewards: [
+				{
+					id: "6A98F9C41A4D0857"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1321916259186201"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				count: 4L
+				id: "2B293246DD2868BD"
+				item: { count: 1, id: "mysticalagradditions:insanium_essence" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 1.25d
+		}
+	]
+}

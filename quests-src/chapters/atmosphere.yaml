@@ -280,3 +280,19 @@ quests:
       - {type: item, item: minecraft:bucket, count: 2}
       - {type: xp_levels, amount: 5}
       - {type: loot, reward_table: caisse_ere1}
+
+  - id: ext_create
+    dependencies: [deployeur]
+    optional: true
+    title: {fr: "Pour aller plus loin : Create, les extensions", en: "Going further: Create, the extensions"}
+    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
+    icon: createoreexcavation:drilling_machine
+    description:
+      fr:
+        - ["Veines, carters, trancheuse, enchantement : le chapitre facultatif des extensions de Create. ", {text: "Ouvrir le chapitre", quest: "create_extra:intro", color: "aqua", underlined: true}]
+      en:
+        - ["Veins, casings, slicer, enchanting: the optional chapter on Create extensions. ", {text: "Open the chapter", quest: "create_extra:intro", color: "aqua", underlined: true}]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}

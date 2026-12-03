@@ -351,3 +351,35 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 2}
       - {type: xp_levels, amount: 15}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: ext_ordinateurs
+    dependencies: [decode]
+    optional: true
+    title: {fr: "Pour aller plus loin : Ordinateurs", en: "Going further: Computers"}
+    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
+    icon: computercraft:computer_normal
+    description:
+      fr:
+        - ["CC: Tweaked et ses extensions, pour ceux qui aiment programmer. ", {text: "Ouvrir le chapitre", quest: "ordinateurs:intro", color: "aqua", underlined: true}]
+      en:
+        - ["CC: Tweaked and its extensions, for those who like programming. ", {text: "Open the chapter", quest: "ordinateurs:intro", color: "aqua", underlined: true}]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: ext_reacteurs
+    dependencies: [orbe]
+    optional: true
+    title: {fr: "Pour aller plus loin : Réacteurs d'Extreme", en: "Going further: Extreme reactors"}
+    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
+    icon: bigreactors:basic_reactorcontroller
+    description:
+      fr:
+        - ["Un réacteur modulaire et sa turbine, une voie de plus vers l'énergie de fin de partie. ", {text: "Ouvrir le chapitre", quest: "reacteurs:intro", color: "aqua", underlined: true}]
+      en:
+        - ["A modular reactor and its turbine, one more path to end-game energy. ", {text: "Open the chapter", quest: "reacteurs:intro", color: "aqua", underlined: true}]
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}

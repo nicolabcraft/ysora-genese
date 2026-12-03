@@ -1,0 +1,147 @@
+id: create_extra
+group: technologie
+icon: createoreexcavation:drilling_machine
+order: 6
+title: {fr: "Create, les extensions", en: "Create, the extensions"}
+subtitle: {fr: "Veines à forer, carters, trancheuse, enchantement", en: "Veins to drill, casings, slicer, enchanting"}
+quests:
+  - id: intro
+    dependencies: [atmosphere:deployeur]
+    title: {fr: "Les outils en plus", en: "The extra tools"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: createoreexcavation:drilling_machine
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Create tourne, et vous voyez ce qui manque : trouver du minerai, loger la machinerie dans de beaux carters, charger un livre d'enchantements sans table."
+        - ""
+        - "Ce chapitre réunit des extensions de Create. Aucune n'est obligatoire. Toutes rendent l'usine plus propre."
+      en:
+        - "&eVESTA&r. Create is running, and you see what is missing: finding ore, housing the machinery in tidy casings, charging an enchanted book without a table."
+        - ""
+        - "This chapter gathers Create extensions. None is mandatory. All make the factory tidier."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}
+      - {type: loot, reward_table: caisse_ere1}
+
+  - id: detecteur
+    dependencies: [intro]
+    title: {fr: "Lire le sous-sol", en: "Reading the underground"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: createoreexcavation:vein_finder
+    description:
+      fr:
+        - "Le &edétecteur de veines&r affiche les gisements sous vos pieds, chunk par chunk. Les veines sont &efinies&r : vidées, elles ne reviennent pas."
+        - ""
+        - "Notez où vous forez."
+      en:
+        - "The &evein finder&r shows the deposits under your feet, chunk by chunk. Veins are &efinite&r: once emptied, they do not return."
+        - ""
+        - "Note where you drill."
+    tasks:
+      - {type: item, item: createoreexcavation:vein_finder}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: atlas
+    dependencies: [detecteur]
+    optional: true
+    title: {fr: "L'atlas des veines", en: "The vein atlas"}
+    icon: createoreexcavation:vein_atlas
+    description:
+      fr:
+        - "L'&eatlas&r garde en mémoire ce que le détecteur a trouvé, pour le consulter loin de la zone."
+      en:
+        - "The &eatlas&r remembers what the finder has found, to consult far from the area."
+    tasks:
+      - {type: item, item: createoreexcavation:vein_atlas}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: foreuse
+    dependencies: [detecteur]
+    title: {fr: "La foreuse", en: "The drilling machine"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: createoreexcavation:drilling_machine
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "La &eforeuse&r s'installe sur une veine repérée et tire le minerai sans que vous descendiez. Elle réclame de la rotation."
+        - ""
+        - "Les &eextracteurs&r vident le gisement en continu vers vos tapis : le premier maillon d'une chaîne de minerai automatique."
+      en:
+        - "The &edrilling machine&r sets up on a located vein and pulls ore without you going down. It needs rotation."
+        - ""
+        - "&eExtractors&r drain the deposit continuously onto your belts: the first link of an automatic ore chain."
+    tasks:
+      - {type: item, item: createoreexcavation:drilling_machine}
+      - {type: item, item: createoreexcavation:extractor}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere1}
+
+  - id: carters
+    dependencies: [intro]
+    title: {fr: "Les carters", en: "Casings"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: createcasing:andesite_configurable_gearbox
+    description:
+      fr:
+        - "&eCreate Encased&r habille engrenages et arbres dans d'autres matières que l'andésite et le laiton. Un atelier propre se lit plus vite quand une panne arrive."
+      en:
+        - "&eCreate Encased&r dresses shafts and cogwheels in materials other than andesite and brass. A tidy workshop is easier to read when something breaks."
+    tasks:
+      - {type: item, item: createcasing:andesite_configurable_gearbox}
+      - {type: item, item: createcasing:andesite_automatic_clutch}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: copycat
+    dependencies: [carters]
+    optional: true
+    title: {fr: "Faux-semblants", en: "Copycats"}
+    icon: copycats:copycat_block
+    description:
+      fr:
+        - "Un &ebloc copycat&r prend l'apparence de n'importe quel bloc qu'on lui donne, tout en gardant sa fonction : la mécanique se cache dans le décor."
+      en:
+        - "A &ecopycat block&r takes the look of any block you give it, keeping its function: the machinery hides in the scenery."
+    tasks:
+      - {type: item, item: copycats:copycat_block, count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: trancheuse
+    dependencies: [intro]
+    title: {fr: "La trancheuse", en: "The slicer"}
+    icon: sliceanddice:slicer
+    description:
+      fr:
+        - "&eSlice & Dice&r ajoute la &etrancheuse&r : un couteau sur moteur qui coupe pain et légumes sur un tapis. L'&earroseur&r arrose les cultures voisines."
+      en:
+        - "&eSlice & Dice&r adds the &eslicer&r: a motor-driven knife that cuts bread and vegetables on a belt. The &esprinkler&r waters nearby crops."
+    tasks:
+      - {type: item, item: sliceanddice:slicer}
+      - {type: item, item: sliceanddice:sprinkler}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: enchanteur
+    dependencies: [carters]
+    title: {fr: "L'enchanteur à blaze", en: "The blaze enchanter"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: create_enchantment_industry:blaze_enchanter
+    description:
+      fr:
+        - "L'&eenchanteur à blaze&r charge un livre avec de l'expérience liquide, sans table ni lapis. Une usine d'XP donne une usine de livres."
+      en:
+        - "The &eblaze enchanter&r charges a book from liquid experience, without a table or lapis. An XP factory makes a book factory."
+    tasks:
+      - {type: item, item: create_enchantment_industry:blaze_enchanter}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere2}

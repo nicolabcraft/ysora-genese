@@ -1,0 +1,106 @@
+id: arcanus
+group: resonance
+icon: forbidden_arcanus:rune_block
+order: 4
+title: {fr: "Arcanes interdites", en: "Forbidden arcana"}
+subtitle: {fr: "Forbidden and Arcanus, Apothic Enchanting", en: "Forbidden and Arcanus, Apothic Enchanting"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:arcane]
+    title: {fr: "Ce qu'on ne devrait pas savoir", en: "What we should not know"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: forbidden_arcanus:rune_block
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho murmure : &e« Il y a des savoirs qu'on a cachés pour de bonnes raisons. »&r Forbidden and Arcanus ouvre la &eforge d'Héphaïstos&r, les cristaux arcaniques et le bois d'edelwood."
+        - ""
+        - "Les livres d'enchantement d'Apothic Enchanting complètent le tout."
+      en:
+        - "An Echo whispers: &e\"Some knowledge was hidden for good reasons.\"&r Forbidden and Arcanus opens the &eHephaestus forge&r, arcane crystals and edelwood."
+        - ""
+        - "Apothic Enchanting's enchanting tomes complete it."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: cristaux
+    dependencies: [intro]
+    title: {fr: "Les cristaux arcaniques", en: "Arcane crystals"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: forbidden_arcanus:arcane_crystal_ore
+    description:
+      fr:
+        - "Le &eminerai de cristal arcanique&r se trouve en profondeur. Sa poudre alimente la forge et les rituels."
+      en:
+        - "&eArcane crystal ore&r is found deep. Its dust feeds the forge and rituals."
+    tasks:
+      - {type: item, item: forbidden_arcanus:arcane_crystal_ore}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: edelwood
+    dependencies: [cristaux]
+    title: {fr: "Le bois d'edelwood", en: "Edelwood"}
+    icon: forbidden_arcanus:edelwood_log
+    description:
+      fr:
+        - "L'&eedelwood&r pousse dans des forêts spéciales et ne se coupe pas comme un chêne. Son bois sert aux rituels et aux établis."
+      en:
+        - "&eEdelwood&r grows in special forests and is not cut like oak. Its wood serves rituals and workbenches."
+    tasks:
+      - {type: item, item: forbidden_arcanus:edelwood_log, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: forge
+    dependencies: [cristaux]
+    title: {fr: "La forge d'Héphaïstos", en: "The Hephaestus forge"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: forbidden_arcanus:rune_block
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "La &eforge&r se construit par paliers, en plaçant des runes autour de l'enclume. Chaque palier débloque de nouvelles recettes."
+      en:
+        - "The &eforge&r is built in tiers, placing runes around the anvil. Each tier unlocks new recipes."
+    tasks:
+      - {type: item, item: forbidden_arcanus:rune_block, count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: deorum
+    dependencies: [forge]
+    title: {fr: "Le deorum", en: "Deorum"}
+    icon: forbidden_arcanus:deorum_ingot
+    description:
+      fr:
+        - "Le &elingot de deorum&r s'obtient à la forge. Il donne armures et outils qui dépassent le fer et résistent aux sorts."
+      en:
+        - "The &edeorum ingot&r comes from the forge. It gives armour and tools beyond iron that resist spells."
+    tasks:
+      - {type: item, item: forbidden_arcanus:deorum_ingot}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: bibliotheque
+    dependencies: [intro]
+    optional: true
+    title: {fr: "La bibliothèque", en: "The library"}
+    icon: apothic_enchanting:library
+    description:
+      fr:
+        - "La &ebibliothèque&r d'Apothic Enchanting range les enchantements et les monte au-delà du niveau 5. Les &etomes&r transmettent un enchantement précis à une pièce."
+      en:
+        - "The &elibrary&r of Apothic Enchanting stores enchantments and raises them past level 5. &eTomes&r transfer a specific enchantment to a piece."
+    tasks:
+      - {type: item, item: apothic_enchanting:library}
+      - {type: item, item: apothic_enchanting:weapon_tome}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}

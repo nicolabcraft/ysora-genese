@@ -1,0 +1,136 @@
+id: botania
+group: resonance
+icon: botania:lexicon
+order: 3
+title: {fr: "Fleurs et mana", en: "Flowers and mana"}
+subtitle: {fr: "Botania : fleurs magiques, mana, manasteel et terrasteel", en: "Botania: magic flowers, mana, manasteel and terrasteel"}
+quests:
+  - id: intro
+    dependencies: [biosphere:bio]
+    title: {fr: "Une magie de jardinier", en: "A gardener's magic"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: botania:lexicon
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho vous parle depuis la mousse : &e« Ici, on ne lance pas de sorts. On fait pousser. »&r La magie de Botania vient de fleurs qui produisent du &emana&r, que des &episcines&r et des &epropagateurs&r portent jusqu'aux machines."
+        - ""
+        - "C'est la voie la plus lente de la Résonance, et la plus paisible."
+      en:
+        - "An Echo speaks to you from the moss: &e\"Here, we do not cast spells. We grow.\"&r Botania's magic comes from flowers producing &emana&r, carried by &epools&r and &espreaders&r to machines."
+        - ""
+        - "It is the slowest path of Resonance, and the most peaceful."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: lexicon
+    dependencies: [intro]
+    title: {fr: "Le Lexica Botania", en: "The Lexica Botania"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: botania:lexicon
+    description:
+      fr:
+        - "Le &elivre&r explique chaque fleur et chaque machine, avec des schémas. Il se lit avant de construire, pas après."
+      en:
+        - "The &ebook&r explains each flower and machine, with diagrams. Read it before building, not after."
+    tasks:
+      - {type: item, item: botania:lexicon}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: fleurs
+    dependencies: [lexicon]
+    title: {fr: "Les premières fleurs", en: "First flowers"}
+    icon: botania:pure_daisy
+    description:
+      fr:
+        - "La &emarguerite pure&r transforme de la pierre en roche vivante. La &eendoflamme&r brûle du combustible et donne du mana. Posez-les là où le sol est vivant."
+      en:
+        - "The &epure daisy&r turns stone into living rock. The &eendoflame&r burns fuel and gives mana. Place them where the soil is living."
+    tasks:
+      - {type: item, item: botania:pure_daisy}
+      - {type: item, item: botania:endoflame}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: mana
+    dependencies: [fleurs]
+    title: {fr: "Mana en circulation", en: "Mana in circulation"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: botania:mana_pool
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Une &episcine de mana&r stocke le mana ; un &epropagateur&r l'envoie en rayon. Orientez-le avec soin : un rayon perdu est du mana perdu."
+      en:
+        - "A &emana pool&r stores mana; a &espreader&r sends it as a beam. Aim carefully: a lost beam is lost mana."
+    tasks:
+      - {type: item, item: botania:mana_pool}
+      - {type: item, item: botania:mana_spreader}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: apothicaire
+    dependencies: [lexicon]
+    title: {fr: "L'apothicaire", en: "The apothecary"}
+    icon: botania:apothecary_default
+    description:
+      fr:
+        - "L'&eapothicaire&r reçoit de l'eau et des pétales : il en tire les fleurs plus complexes. Compter les pétales avant d'y jeter quoi que ce soit."
+      en:
+        - "The &eapothecary&r takes water and petals: it makes the more complex flowers. Count petals before dropping anything in."
+    tasks:
+      - {type: item, item: botania:apothecary_default}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: manasteel
+    dependencies: [mana]
+    title: {fr: "Le manasteel", en: "Manasteel"}
+    icon: botania:manasteel_ingot
+    description:
+      fr:
+        - "Le &emanasteel&r s'obtient en laissant du fer tremper dans une piscine de mana. Il sert aux outils, aux armures et à tout ce qui suit."
+      en:
+        - "&eManasteel&r is made by letting iron soak in a mana pool. It serves tools, armour and everything that follows."
+    tasks:
+      - {type: item, item: botania:manasteel_ingot, count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: terrasteel
+    dependencies: [manasteel]
+    title: {fr: "Le terrasteel", en: "Terrasteel"}
+    icon: botania:terra_plate
+    description:
+      fr:
+        - "La &eplaque terrestre&r fond manasteel, perle et diamant de mana en &eterrasteel&r. C'est le palier qui ouvre le Gaia et la fin de la voie."
+      en:
+        - "The &eterrestrial plate&r fuses manasteel, pearl and mana diamond into &eterrasteel&r. It is the tier that opens Gaia and the end of the path."
+    tasks:
+      - {type: item, item: botania:terra_plate}
+      - {type: item, item: botania:terrasteel_ingot}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: etincelle
+    dependencies: [mana]
+    optional: true
+    title: {fr: "Les étincelles", en: "Sparks"}
+    icon: botania:spark
+    description:
+      fr:
+        - "Une &eétincelle&r posée au-dessus d'une piscine relie les piscines voisines : le mana circule sans propagateurs en chaîne."
+      en:
+        - "A &espark&r placed above a pool links neighbouring pools: mana flows without a chain of spreaders."
+    tasks:
+      - {type: item, item: botania:spark, count: 2}
+    rewards:
+      - {type: xp, amount: 40}

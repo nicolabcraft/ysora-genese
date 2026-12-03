@@ -1,0 +1,110 @@
+id: stockage_plus
+group: technologie
+icon: expandedae:exp_pattern_provider
+order: 12
+title: {fr: "Stockage, les extensions", en: "Storage, the extensions"}
+subtitle: {fr: "Applied Flux, Expanded AE, AE Additions, ME Requester, Ender Storage", en: "Applied Flux, Expanded AE, AE Additions, ME Requester, Ender Storage"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:reseau]
+    title: {fr: "Un réseau plus grand", en: "A bigger network"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: expandedae:exp_pattern_provider
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Votre réseau ME tient, mais il a des limites. Ce chapitre réunit les extensions : énergie en cellule, fabrication à grande échelle, grandes disques de fluides, demandes automatiques."
+        - ""
+        - "Aucune n'est obligatoire. Elles servent quand l'entrepôt grossit."
+      en:
+        - "&eVESTA&r. Your ME network holds, but it has limits. This chapter gathers the extensions: energy cells, large-scale crafting, large fluid disks, automatic requests."
+        - ""
+        - "None is mandatory. They help when the warehouse grows."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: flux
+    dependencies: [intro]
+    title: {fr: "L'énergie en cellule", en: "Energy cells"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: appflux:fe_1k_cell
+    description:
+      fr:
+        - "&eApplied Flux&r range de l'énergie dans une cellule ME et la distribue par un &eaccesseur de flux&r. Un réseau qui sait où est son courant."
+      en:
+        - "&eApplied Flux&r stores energy in an ME cell and distributes it through a &eflux accessor&r. A network that knows where its power is."
+    tasks:
+      - {type: item, item: appflux:fe_1k_cell}
+      - {type: item, item: appflux:flux_accessor}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: etendu
+    dependencies: [intro]
+    title: {fr: "Fabrication étendue", en: "Extended crafting"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: expandedae:exp_crafting_unit
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "&eExpanded AE&r ajoute le &efournisseur de motifs étendu&r et des unités d'accélération en grand nombre : de quoi construire de grosses usines à motifs."
+      en:
+        - "&eExpanded AE&r adds the &eextended pattern provider&r and many acceleration units: enough to build big pattern factories."
+    tasks:
+      - {type: item, item: expandedae:exp_pattern_provider}
+      - {type: item, item: expandedae:exp_crafting_unit}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: fluides
+    dependencies: [intro]
+    title: {fr: "Fluides et chimie", en: "Fluids and chemicals"}
+    icon: ae2additions:disk_fluid_1k
+    description:
+      fr:
+        - "&eAE Additions&r ajoute des disques pour fluides et pour gaz chimiques : le réseau range enfin autre chose que des objets."
+      en:
+        - "&eAE Additions&r adds disks for fluids and chemicals: the network finally stores more than items."
+    tasks:
+      - {type: item, item: ae2additions:disk_fluid_1k}
+      - {type: item, item: ae2additions:disk_fluid_housing}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: demande
+    dependencies: [etendu]
+    optional: true
+    title: {fr: "Le demandeur", en: "The requester"}
+    icon: merequester:requester
+    description:
+      fr:
+        - "Le &edemandeur ME&r commande une fabrication dès qu'un stock tombe sous un seuil. Votre entrepôt se réapprovisionne seul."
+      en:
+        - "The &eME requester&r orders a craft whenever a stock drops below a threshold. Your warehouse restocks itself."
+    tasks:
+      - {type: item, item: merequester:requester}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: ender
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Coffre d'Ender", en: "Ender chest"}
+    icon: enderstorage:ender_chest
+    description:
+      fr:
+        - "Le &ecoffre d'Ender&r d'Ender Storage se règle sur trois couleurs : tous les coffres de mêmes couleurs partagent le même contenu, où qu'ils soient."
+      en:
+        - "The Ender Storage &eEnder chest&r is set to three colours: every chest of the same colours shares the same content, wherever it is."
+    tasks:
+      - {type: item, item: enderstorage:ender_chest}
+      - {type: item, item: enderstorage:ender_tank}
+    rewards:
+      - {type: xp, amount: 40}
