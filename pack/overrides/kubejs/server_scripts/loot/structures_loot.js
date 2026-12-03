@@ -33,7 +33,8 @@ LootJS.modifiers(event => {
     /^dungeons_arise:chests\/.*/,
     /^mvs:chests\/.*/,
     /^repurposed_structures:chests\/.*/,
-    /^betterdungeons:chests\/.*/
+    /^betterdungeons:chests\/.*/,
+    /^block_factorys_bosses:chests\/.*/
   ]
 
   for (const table of tables) {

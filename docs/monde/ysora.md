@@ -112,7 +112,7 @@ Analyse des 66 structures déclarées dans les jars de mods : seules deux atteig
 
 Les autres structures de mods (Twilight Forest, Cataclysm, Iron's Spells, Ars Elemental, etc.) utilisent des étiquettes de biomes propres qui ne contiennent pas `is_overworld` : elles n'apparaissent pas. PneumaticCraft pose aussi ses lacs de pétrole (surface et profondeur) par `is_overworld`, ce qui est voulu.
 
-Les ruines retenues pour Ysora utilisent des étiquettes de biome dédiées, jamais une étiquette générique de l'overworld. Les structures habitées, les mines avec bois et les avant-postes restent exclues. La liste, les ères, la densité et le butin sont documentés dans `docs/monde/structures.md`.
+Les ruines retenues pour Ysora utilisent des étiquettes de biome dédiées, jamais une étiquette générique de l'overworld. Les structures habitées, les mines avec bois et les avant-postes restent exclues. Les chambres Wrought et trois arènes de Bosses'Rise sont les exceptions de combat des ères 3 et 4. La liste, les ères, la densité et le butin sont documentés dans `docs/monde/structures.md`.
 
 ## Réglages modifiables
 
