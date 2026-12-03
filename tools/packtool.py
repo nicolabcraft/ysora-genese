@@ -301,10 +301,15 @@ def scan_jar(data: bytes, provided: dict, required: list, owner: str, depth=0):
                 mid = m.get("modId")
                 if mid:
                     provided.setdefault(mid, owner)
-            for dep_owner, deps in (t.get("dependencies") or {}).items():
+            raw = t.get("dependencies") or {}
+            # Usual form: [[dependencies.<modId>]] (a table of lists). Some mods write a bare [[dependencies]] list.
+            groups = raw.values() if isinstance(raw, dict) else [raw]
+            for deps in groups:
                 if not isinstance(deps, list):
                     continue
                 for d in deps:
+                    if not isinstance(d, dict):
+                        continue
                     typ = str(d.get("type", "required" if d.get("mandatory", True) else "optional")).lower()
                     side = str(d.get("side", "BOTH")).upper()
                     if typ == "required" and depth == 0:
