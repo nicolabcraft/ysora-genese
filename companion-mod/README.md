@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Ysora : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.10.0 (civilisations souterraines, jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines en option A, faces configurables, intro du crash, voix de VESTA et annonceuse de bord). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.10.1 (apparition garantie hors de la pierre, tenues des PNJ survivants, civilisations souterraines, jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines en option A, faces configurables, intro du crash, voix de VESTA et annonceuse de bord). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -96,7 +96,7 @@ Les blocs du cadre, le contrôleur et le portail sont à l'épreuve du dragon et
 
 À la première création d'un monde, le mod construit l'épave du vaisseau-colonie près du point d'apparition. Tout est calculé en code à partir de la graine du monde, aucun fichier de structure n'est lu : le même monde donne toujours la même épave.
 
-1. **Emplacement.** Le mod cherche, dans 24 blocs autour du point d'apparition de Minecraft, l'endroit le plus plat (écart de hauteur sous une empreinte de 22 blocs de rayon). Un canyon ou un bord de plateau perd.
+1. **Emplacement.** Le mod cherche l'endroit le plus plat (écart de hauteur sous une empreinte de 22 blocs de rayon) sur des anneaux de plus en plus larges autour du point d'apparition de Minecraft (72, puis 176, puis 384 blocs). Il lit d'abord les biomes, qui ne coûtent rien : une empreinte qui touche les Hauts plateaux de basalte ou les Canyons morts ne gagne que si aucun anneau n'offre autre chose (plaines de régolithe, champs de cratères, plaines de glace). Dans un monde où tout est plateau, la plus plate des moins pentues l'emporte. Le module de secours évite les mêmes biomes (60 points de pénalité par point d'échantillon).
 2. **Cratère.** Cuvette de 2 à 3 blocs de profondeur et de 11 à 13 blocs de rayon, bord légèrement relevé, qui suit le relief au lieu de l'aplatir. Régolithe compacté, pierre pavée de régolithe, et près du centre du verre teinté et de l'obsidienne (vitrification).
 3. **Fuselage.** Deux tronçons cylindriques de 5 à 7 blocs de diamètre, inclinés selon la pente : l'avant (19 à 21 blocs, nez scellé et à moitié enterré, extrémité arrachée) et la poupe (9 à 11 blocs, lancée sur le côté, tournée et roulée, tuyère noircie). Peau en béton blanc avec bandes orange, nervure et débris en `gscore:hull_plating`, hublots en verre, brèches, suie, barres de fer arrachées sur les bords déchirés. L'extrémité arrachée de l'avant a le toit ouvert.
 4. **Intérieur.** Sol en plaques de pierre lisse. Dans la baie ouverte de l'avant : la capsule cryogénique (socle de fer, lit de glace bleue, parois de verre bleuté, voyant lumineux, couvercle arraché appuyé sur le côté) et le poste de VESTA (lutrin face à la capsule, écran noir et cyan).
@@ -106,6 +106,8 @@ Les blocs du cadre, le contrôleur et le portail sont à l'épreuve du dragon et
 8. **Point d'apparition.** `setDefaultSpawnPos` à l'intérieur du dôme, devant le sas (la capsule du fuselage reste, brisée, avec le poste de VESTA), et gamerule `spawnRadius` à 0 : tous les joueurs se réveillent exactement là, dans une bulle d'air. Sans module (aucun emplacement), c'est la case devant le pied de la capsule, sous le ciel ouvert.
 
 Si le pack n'a pas `gscore:hull_plating`, la coque et les débris passent en béton blanc.
+
+**Apparition garantie.** Après la construction, la case de réveil et celle du dôme sont relues sur les vrais blocs (`WreckBuilder.standableFeet`) : deux cases d'air (rien qui collisionne, ni fluide, ni feu ni cactus) sur un sol plein qui n'est pas du magma. Sinon le mod prend la case la plus proche qui convient (8 blocs autour, 5 en hauteur, dans la coque ou à l'air libre), puis la surface de la colonne, et en dernier recours creuse une poche avec un sol en blindage. La même vérification a lieu à l'arrivée du joueur (`IntroSequence.arrive`) et à sa réapparition dans le dôme : un monde bâti par une ancienne version, ou un relief qui recouvre l'épave, ne met jamais le joueur dans la pierre.
 
 **Une seule fois.** Le monde est marqué (`PlanetState`) dès le premier démarrage, que l'épave ait été construite ou non. Elle n'est jamais reconstruite, et n'est jamais ajoutée à un monde déjà joué (le temps de jeu doit être à 0).
 
@@ -616,6 +618,7 @@ Permission de niveau 2.
 - `/gscore silence abort` : termine le combat sans victoire (ni butin, ni progrès) et répare l'arène.
 - `/gscore oxygen at <x y z>` : si l'air est respirable à cet endroit selon Ad Astra (bulle, palier, biome), avec le palier et le biome. `/gscore oxygen entity <cibles>` : si chaque créature respire, si elle suit la règle du joueur et son marquage `gscore:origin` (0 inconnu, 1 sauvage, 2 élevé). `/gscore oxygen recipe <id>` : si une recette est chargée (vérifie la recette eau vers oxygène). `/gscore oxygen breath <cibles>` : réserve de souffle, étouffement, prochain dégât et points de vie. Pour tester.
 - `/gscore wreck place [x y z]` : construit l'épave autour de la position du joueur ou donnée (la console doit donner une position), pour tester ou pour les cartes. Elle ne touche pas au point d'apparition du monde. À lancer sur un terrain nu : arbres et structures comptent comme sol.
+- `/gscore wreck probe <x y z> [raw]` : test du départ d'un monde sur n'importe quel relief. Cherche le site près de `x y z` (sauf avec `raw`, qui bâtit à cet endroit), construit l'épave, vérifie la case de réveil, puis écrit une ligne `[GS-PROBE]` (site, biome, blocs sous les pieds, aux pieds et à la tête, ciel). Bâtit pour de vrai et n'enregistre rien dans l'état de la planète.
 - `/gscore ruin place <x y z> [rotation 0 à 3]` : construit une ruine des Architectes dont `x y z` est le centre du sol de la salle (première case d'air au dessus du sol), tournée de 0, 90, 180 ou 270 degrés. Pour tester et pour les cartes.
 - `/gscore ruin info <x y z>` : retrouve la dalle de la ruine à moins de 12 blocs (sur toute la hauteur) et affiche l'ordre des symboles, l'avancée, si elle est résolue, la position des glyphes (et leur symbole) et de la porte.
 - `/gscore ruin press <x y z>` : active le glyphe à cette position comme un clic droit (la console n'est pas un joueur : pas de message à l'écran).

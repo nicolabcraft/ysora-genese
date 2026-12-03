@@ -1,6 +1,6 @@
 # Civilisations souterraines d'Ysora
 
-Sous le régolithe d'Ysora vivent, ou ont vécu, des gens. Cinq structures enterrées, dans le mod compagnon `gscore` (version 0.10.0), prolongent le récit des Architectes (`docs/01-concepts.md`) : des survivants et des Veilleurs qui gardent de l'air, des Dériveurs qui s'abritent dans la roche, et un caveau scellé des Architectes avec un boss. Le joueur les découvre en creusant ou en suivant la marque d'un puits d'accès à la surface.
+Sous le régolithe d'Ysora vivent, ou ont vécu, des gens. Cinq structures enterrées, dans le mod compagnon `gscore` (version 0.10.1), prolongent le récit des Architectes (`docs/01-concepts.md`) : des survivants et des Veilleurs qui gardent de l'air, des Dériveurs qui s'abritent dans la roche, et un caveau scellé des Architectes avec un boss. Le joueur les découvre en creusant ou en suivant la marque d'un puits d'accès à la surface.
 
 Le monde est mort et sans air (`docs/monde/ysora.md`) : l'air respirable n'existe que dans les zones équipées. Ces structures sont les seuls endroits sans équipement où on peut respirer, et seulement pour les deux « bonnes ».
 
@@ -117,6 +117,8 @@ Butin du boss (`loot_table/entities/vault_warden.json`) : 2 à 3 **fragments d'A
 ## Marchands
 
 Les deux marchands sont invulnérables, ne disparaissent pas et ont un nombre fini d'échanges (pas de restockage) : ils aident, ils ne remplacent pas une production. Un échange dont l'objet manque est ignoré (message `[GS-CIV]` dans le journal).
+
+**Tenue.** Les marchands ne sont plus des villageois ordinaires. Deux métiers de villageois du mod, `gscore:survivor` et `gscore:watcher` (`ModProfessions`), n'ont aucun poste de travail et ne sont donnés que par les structures. Le client cherche leur peau par le nom du métier : `textures/entity/villager/profession/survivor.png` et `watcher.png` (64 x 64, au gabarit du villageois de Minecraft, avec un mcmeta `hat: full` qui cache la tête de base). Le survivant porte la combinaison usée de la Méridienne (blanc cassé, bande orange du fuselage, visière fêlée, bloc d'oxygène dans le dos, palette de la combinaison Ad Astra du joueur) ; le Veilleur porte une combinaison sombre gris-bleu avec un liseré bleu pâle lumineux et une capuche à fente. Noms affichés : « Survivant de la Méridienne » / « Meridian Survivor », « Veilleur » / « Watcher ». Les peaux sont dessinées par `tools/textures/gen_survivants.py` (aucune texture copiée). Un marchand déjà généré avant la 0.10.1 (toolsmith ou bibliothécaire au nom du mod) change de métier au chargement : pas besoin de nouveau monde. Les échanges ne changent pas.
 
 | Marchand | Donne | Contre | Utilisations |
 |---|---|---|---|

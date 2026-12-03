@@ -16,6 +16,7 @@ import fr.galacticscience.gscore.registry.ModCreativeTabs;
 import fr.galacticscience.gscore.registry.ModEntities;
 import fr.galacticscience.gscore.registry.ModItems;
 import fr.galacticscience.gscore.registry.ModMenus;
+import fr.galacticscience.gscore.registry.ModProfessions;
 import fr.galacticscience.gscore.registry.ModStructures;
 import fr.galacticscience.gscore.silence.SilenceConfig;
 import fr.galacticscience.gscore.vesta.VestaAttachments;
@@ -36,6 +37,7 @@ public final class GsCore {
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModMenus.MENUS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
+        ModProfessions.PROFESSIONS.register(modBus);
         ModStructures.TYPES.register(modBus);
         ModStructures.PIECES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

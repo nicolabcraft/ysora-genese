@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
@@ -19,14 +20,17 @@ import fr.galacticscience.gscore.oxygen.StellarHarvesterBlockEntity;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
@@ -120,42 +124,98 @@ public final class WreckBuilder {
      * Builds the wreck around the given column. The terrain is read once before anything changes, so build it on bare
      * ground: trees and old structures count as ground.
      */
+    /** Diagnostic: whether the wake cell the last build planned was already standable before {@link #standableFeet} looked at it. */
+    public static volatile boolean plannedWakeStandable = true;
+
     public static Result build(ServerLevel level, BlockPos center, long worldSeed) {
-        return new WreckBuilder(level, center, worldSeed).run();
+        Result built = new WreckBuilder(level, center, worldSeed).run();
+        plannedWakeStandable = isStanding(level, built.spawn());
+        // whatever the terrain did, the cells where players appear are checked on the real blocks and moved when they are walled in
+        BlockPos wake = standableFeet(level, built.spawn());
+        BlockPos dome = built.domeSpawn() != null ? standableFeet(level, built.domeSpawn()) : null;
+        if (wake.equals(built.spawn()) && Objects.equals(dome, built.domeSpawn())) {
+            return built;
+        }
+        return new Result(wake, built.spawnYaw(), built.capsule(), built.barrels(), built.changed(), built.bay(), built.crash(),
+                built.crashHeading(), dome);
+    }
+
+    /** Biomes where the wreck and the module are never wanted when another place is possible: steep plateaus and canyons. */
+    private static final List<ResourceKey<Biome>> STEEP_BIOMES = List.of(
+            ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "basalt_highlands")),
+            ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "dead_canyons")));
+    /** Rings of candidate sites around the spawn point as {step, reach}, widest last. */
+    private static final int[][] SITE_RINGS = {{12, 72}, {16, 176}, {32, 384}};
+
+    /** True when the biome of the column is one of {@link #STEEP_BIOMES}. Reads the biome source: it generates nothing. */
+    private static boolean steepBiome(ServerLevel level, int x, int z) {
+        Holder<Biome> biome = level.getBiome(new BlockPos(x, level.getSeaLevel() + 64, z));
+        for (ResourceKey<Biome> key : STEEP_BIOMES) {
+            if (biome.is(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** How many of nine points (the centre and a ring of 22 blocks) lie in a steep biome: 0 for a footprint on plains or craters. */
+    private static int steepPoints(ServerLevel level, int x, int z) {
+        int count = steepBiome(level, x, z) ? 1 : 0;
+        for (int k = 0; k < 8; k++) {
+            double angle = k * Math.PI / 4;
+            count += steepBiome(level, x + (int) Math.round(Math.cos(angle) * 22), z + (int) Math.round(Math.sin(angle) * 22)) ? 1 : 0;
+        }
+        return count;
     }
 
     /**
-     * The flattest place near the spawn point for the wreck: candidates on a coarse grid around it, scored by how much
-     * the ground varies under the footprint, with a small price for distance. Canyons and plateau edges lose.
+     * The flattest place near the spawn point for the wreck. Candidates sit on rings of growing reach around it; a candidate
+     * whose footprint touches the basalt highlands or the canyons only wins when no ring has any other place (the biomes are
+     * read first, they cost nothing). Among the others the ground is scored by how much it varies under the footprint, with a
+     * small price for distance: cliffs and plateau edges lose.
      */
     public static BlockPos findSite(ServerLevel level, BlockPos spawn) {
-        BlockPos best = spawn;
+        BlockPos leastSteep = spawn;
+        int leastSteepPoints = Integer.MAX_VALUE;
+        for (int[] ring : SITE_RINGS) {
+            BlockPos best = null;
+            double bestScore = Double.MAX_VALUE;
+            for (int dx = -ring[1]; dx <= ring[1]; dx += ring[0]) {
+                for (int dz = -ring[1]; dz <= ring[1]; dz += ring[0]) {
+                    int x = spawn.getX() + dx;
+                    int z = spawn.getZ() + dz;
+                    int steep = steepPoints(level, x, z);
+                    if (steep > 0) {
+                        if (steep < leastSteepPoints) {
+                            leastSteepPoints = steep;
+                            leastSteep = new BlockPos(x, spawn.getY(), z);
+                        }
+                        continue;
+                    }
+                    double score = footprintScore(level, x, z) + 0.05 * Math.sqrt(dx * dx + dz * dz);
+                    if (score < bestScore) {
+                        bestScore = score;
+                        best = new BlockPos(x, spawn.getY(), z);
+                    }
+                }
+            }
+            if (best != null) {
+                return best;
+            }
+        }
+        // steep everywhere around: the flattest place near the least steep one
+        return leastSteepPoints == Integer.MAX_VALUE ? spawn : flattest(level, spawn, leastSteep);
+    }
+
+    /** The steep world: the flattest candidate on a small grid around the least steep place found. */
+    private static BlockPos flattest(ServerLevel level, BlockPos spawn, BlockPos around) {
+        BlockPos best = around;
         double bestScore = Double.MAX_VALUE;
         for (int dx = -24; dx <= 24; dx += 6) {
             for (int dz = -24; dz <= 24; dz += 6) {
-                int x = spawn.getX() + dx;
-                int z = spawn.getZ() + dz;
-                double sum = 0;
-                double sumSquares = 0;
-                int min = Integer.MAX_VALUE;
-                int max = Integer.MIN_VALUE;
-                int count = 0;
-                for (int sx = -22; sx <= 22; sx += 4) {
-                    for (int sz = -22; sz <= 22; sz += 4) {
-                        if (sx * sx + sz * sz > 22 * 22) {
-                            continue;
-                        }
-                        int h = topSolidY(level, x + sx, z + sz);
-                        sum += h;
-                        sumSquares += (double) h * h;
-                        min = Math.min(min, h);
-                        max = Math.max(max, h);
-                        count++;
-                    }
-                }
-                double mean = sum / count;
-                double deviation = Math.sqrt(Math.max(0, sumSquares / count - mean * mean));
-                double score = (max - min) + 2 * deviation + 0.05 * Math.sqrt(dx * dx + dz * dz);
+                int x = around.getX() + dx;
+                int z = around.getZ() + dz;
+                double score = footprintScore(level, x, z) + 8 * steepPoints(level, x, z) + 0.05 * Math.hypot(x - spawn.getX(), z - spawn.getZ());
                 if (score < bestScore) {
                     bestScore = score;
                     best = new BlockPos(x, spawn.getY(), z);
@@ -163,6 +223,114 @@ public final class WreckBuilder {
             }
         }
         return best;
+    }
+
+    /** Spread of the ground under a footprint of radius 22 around the column: range plus twice the deviation. */
+    private static double footprintScore(ServerLevel level, int x, int z) {
+        double sum = 0;
+        double sumSquares = 0;
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        int count = 0;
+        for (int sx = -22; sx <= 22; sx += 4) {
+            for (int sz = -22; sz <= 22; sz += 4) {
+                if (sx * sx + sz * sz > 22 * 22) {
+                    continue;
+                }
+                int h = topSolidY(level, x + sx, z + sz);
+                sum += h;
+                sumSquares += (double) h * h;
+                min = Math.min(min, h);
+                max = Math.max(max, h);
+                count++;
+            }
+        }
+        double mean = sum / count;
+        double deviation = Math.sqrt(Math.max(0, sumSquares / count - mean * mean));
+        return (max - min) + 2 * deviation;
+    }
+
+    // ------------------------------------------------------------------ a safe place to appear
+
+    /**
+     * A feet cell where a player can stand, as close as possible to the wanted one, checked on the real blocks of the world: two
+     * cells of air (nothing that collides, no fluid, no fire or cactus) over a solid floor that is not magma. The wanted cell
+     * when it qualifies; else the nearest cell that does within 8 blocks sideways and 5 up or down (inside the hull or on open
+     * ground); else the surface of the column (or of a neighbour); and as the very last resort a pocket carved at the wanted cell
+     * with a hull plating floor. Never returns a cell inside the terrain. Loads or generates the chunks it reads.
+     */
+    public static BlockPos standableFeet(ServerLevel level, BlockPos wanted) {
+        if (isStanding(level, wanted)) {
+            return wanted;
+        }
+        for (int reach = 0; reach <= 8; reach++) {
+            for (int dx = -reach; dx <= reach; dx++) {
+                for (int dz = -reach; dz <= reach; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != reach) {
+                        continue;
+                    }
+                    for (int dy : new int[] {0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5}) {
+                        BlockPos candidate = wanted.offset(dx, dy, dz);
+                        if (isStanding(level, candidate)) {
+                            return candidate;
+                        }
+                    }
+                }
+            }
+        }
+        for (int reach = 0; reach <= 6; reach++) {
+            for (int dx = -reach; dx <= reach; dx++) {
+                for (int dz = -reach; dz <= reach; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != reach) {
+                        continue;
+                    }
+                    int x = wanted.getX() + dx;
+                    int z = wanted.getZ() + dz;
+                    BlockPos surface = new BlockPos(x, level.getChunk(x >> 4, z >> 4)
+                            .getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15), z);
+                    if (isStanding(level, surface)) {
+                        return surface;
+                    }
+                }
+            }
+        }
+        BlockState floor = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("gscore:hull_plating")).map(Block::defaultBlockState)
+                .orElse(Blocks.SMOOTH_STONE.defaultBlockState());
+        level.setBlock(wanted.below(), floor, Block.UPDATE_CLIENTS);
+        level.setBlock(wanted, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(wanted.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        return wanted;
+    }
+
+    /** One line for the logs and the tests: the blocks under, at and over a feet cell, the biome and the sky. */
+    public static String describe(ServerLevel level, BlockPos feet) {
+        return "feet " + feet.toShortString() + " floor=" + blockId(level, feet.below()) + " feet=" + blockId(level, feet) + " head="
+                + blockId(level, feet.above()) + " above2=" + blockId(level, feet.above(2)) + " standing=" + isStanding(level, feet)
+                + " sky=" + level.canSeeSky(feet.above()) + " biome=" + level.getBiome(feet).unwrapKey().map(k -> k.location().toString()).orElse("?");
+    }
+
+    private static String blockId(ServerLevel level, BlockPos pos) {
+        return BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
+    }
+
+    /** Two cells of harmless air over a solid, harmless floor. */
+    public static boolean isStanding(ServerLevel level, BlockPos feet) {
+        if (feet.getY() <= level.getMinBuildHeight() + 1 || feet.getY() >= level.getMaxBuildHeight() - 3) {
+            return false;
+        }
+        BlockState floor = level.getBlockState(feet.below());
+        if (floor.getCollisionShape(level, feet.below()).isEmpty() || !floor.getFluidState().isEmpty() || floor.is(Blocks.MAGMA_BLOCK)
+                || floor.is(Blocks.CACTUS) || floor.is(BlockTags.FIRE) || floor.is(Blocks.POWDER_SNOW)) {
+            return false;
+        }
+        return freeForBody(level, feet) && freeForBody(level, feet.above());
+    }
+
+    private static boolean freeForBody(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty() && !state.is(Blocks.CACTUS)
+                && !state.is(BlockTags.FIRE) && !state.is(Blocks.SWEET_BERRY_BUSH) && !state.is(Blocks.COBWEB) && !state.is(Blocks.CAMPFIRE)
+                && !state.is(Blocks.POWDER_SNOW);
     }
 
     private static ResourceKey<LootTable> lootTable(String path) {
@@ -1330,7 +1498,9 @@ public final class WreckBuilder {
             deviation += Math.abs(h - median);
         }
         int range = heights.get(heights.size() - 1) - heights.get(0);
-        return range * 6 + deviation / heights.size() * 3 + penalty + distance * 0.2;
+        // a module on the basalt highlands or in a canyon is the last resort (the way from the wreck is steep there)
+        int steep = steepPoints(level, f.ox(), f.oz());
+        return range * 6 + deviation / heights.size() * 3 + penalty + distance * 0.2 + steep * 60;
     }
 
     private int bayFloor(Frame f) {
