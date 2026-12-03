@@ -234,3 +234,15 @@ Fichiers : `recipes/mods/botania.js`, `undergarden.js`, `scannable.js`, `rftools
 | `clickmachine:click_machine` | `minecraft:chorus_flower` | Aucun changement : la fleur de chorus (End, ère 5) est le verrou ; `[GS-CHECK]` vérifie qu'elle reste dans la recette. |
 
 Create Ore Excavation : les veines de diamant, diamant durci, émeraude, netherite et d'eau (et leurs recettes de forage et d'extraction) sont retirées par KubeJS ; les veines restantes sont finies (`config/createoreexcavation-server.toml`). `[GS-CHECK]` interdit désormais ces sorties par forage et l'eau par extraction.
+
+## Iron Furnaces : fours d'Ysora (ères 2, 4, 6)
+
+Les fours de base du mod (cuivre, fer, or, diamant, émeraude, cristal, obsidienne, netherite) ne changent pas. Les trois paliers « modded » prévus pour All The Mods deviennent les fours d'Ysora (`recipes/mods/ironfurnaces.js`), avec leurs noms (`kubejs/assets/ironfurnaces/lang`) et leurs textures dans la couleur de leur matériau (`kubejs/assets/ironfurnaces/textures`, maquette A « Métal pur » choisie le 2026-12-03). Les recettes d'origine sont retirées.
+
+| Four | Identifiant | Recette | Amélioration (au lieu du four) | Vitesse |
+|---|---|---|---|---|
+| Four en ysorite | `ironfurnaces:allthemodium_furnace` | 4 lingots d'ysorite, 4 circuits à valves, four en netherite | `#ironfurnaces:netherite_upgrade_crafting` | 5 ticks, 16 objets |
+| Four de résonance | `ironfurnaces:vibranium_furnace` | 4 alliages de résonance, 4 bobines magnétiques, four en ysorite | lingot d'ysorite | 3 ticks, 32 objets |
+| Four stellaire | `ironfurnaces:unobtainium_furnace` | 4 carters stellaires, 1 noyau de Synthèse, 3 fragments décodés, four de résonance | alliage de résonance | 1 tick, 64 objets |
+
+GS-CHECK vérifie que chaque four et chaque amélioration exige la matière de son ère.

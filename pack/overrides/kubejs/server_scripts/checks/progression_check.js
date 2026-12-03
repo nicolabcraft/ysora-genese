@@ -138,6 +138,13 @@ const GS_MACHINES = [
   ['gscore:wind_rotor', ['create:windmill_bearing', 'create:white_sail']],
   ['gscore:ysorite_drillhead', ['gscore:ysorite_ingot', 'gscore:valve_circuit']],
   ['gscore:ysorite_ingot', ['c:ingots/steel']],
+  // Fours d'Ysora (recipes/mods/ironfurnaces.js) : chaque palier exige la matière de son ère.
+  ['ironfurnaces:allthemodium_furnace', ['gscore:ysorite_ingot']],
+  ['ironfurnaces:vibranium_furnace', ['gscore:resonance_alloy']],
+  ['ironfurnaces:unobtainium_furnace', ['gscore:synthesis_core']],
+  ['ironfurnaces:upgrade_allthemodium', ['gscore:ysorite_ingot']],
+  ['ironfurnaces:upgrade_vibranium', ['gscore:resonance_alloy']],
+  ['ironfurnaces:upgrade_unobtainium', ['gscore:synthesis_core']],
   ['gscore:green_ark', ['gscore:aura_keystone', 'gscore:biosphere_seed']],
   ['gscore:aura_keystone', ['gscore:terraforming_pylon']],
   ['gscore:magnetosphere_plant', ['gscore:field_stabilizer']],
