@@ -6,7 +6,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import fr.galacticscience.gscore.GsCore;
-import fr.galacticscience.gscore.client.ClientConfig;
+import fr.galacticscience.gscore.client.SoundSettings;
 import fr.galacticscience.gscore.client.intro.IntroCinematic;
 import fr.galacticscience.gscore.vesta.VestaLines;
 import fr.galacticscience.gscore.vesta.VestaSounds;
@@ -81,7 +81,7 @@ public final class VestaClient {
 
     /** Language of the voice: fr or en. */
     public static String language() {
-        String configured = ClientConfig.VESTA_LANGUAGE.get();
+        String configured = SoundSettings.language();
         if (configured.equals("fr") || configured.equals("en")) {
             return configured;
         }
@@ -116,7 +116,7 @@ public final class VestaClient {
     private static void start(Minecraft minecraft, Queued next, long now) {
         long duration = next.line.duration(next.language);
         playing = new Playing(next.line, next.language, now, now + duration);
-        if (!ClientConfig.VESTA_VOICE.get()) {
+        if (!SoundSettings.voice()) {
             return;
         }
         SoundEvent sound = VestaSounds.get(next.language, next.line.id());
@@ -141,7 +141,7 @@ public final class VestaClient {
     /** The subtitle of VESTA: a small line above the health and food bars, only when the voice subtitles are on. */
     public static void renderSubtitle(GuiGraphics graphics) {
         Playing current = playing;
-        if (current == null || !ClientConfig.VESTA_SUBTITLES.get()) {
+        if (current == null || !SoundSettings.subtitles()) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();

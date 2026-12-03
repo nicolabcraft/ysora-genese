@@ -9,6 +9,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.client.ClientConfig;
+import fr.galacticscience.gscore.client.SoundSettings;
 import fr.galacticscience.gscore.client.vesta.VestaClient;
 import fr.galacticscience.gscore.intro.IntroCues;
 import fr.galacticscience.gscore.intro.IntroNetwork;
@@ -375,7 +376,7 @@ public final class IntroCinematic {
                 continue;
             }
             String language = VestaClient.language();
-            if (cue.voice() && !ClientConfig.VESTA_VOICE.get()) {
+            if (cue.voice() && !SoundSettings.voice()) {
                 showLine(cue, language);
                 continue;
             }
@@ -692,7 +693,7 @@ public final class IntroCinematic {
     /** The subtitle box of the ship announcer or the radio, same paper as VESTA's. */
     private static void renderSpokenLine(GuiGraphics graphics, DeltaTracker delta) {
         SpokenLine line = spoken;
-        if (line == null || phase != Phase.PLAYING || !ClientConfig.VESTA_SUBTITLES.get()) {
+        if (line == null || phase != Phase.PLAYING || !SoundSettings.subtitles()) {
             return;
         }
         if (ticks >= line.until) {

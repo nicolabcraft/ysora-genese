@@ -2,6 +2,7 @@ package fr.galacticscience.gscore.client.hud;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.client.ClientConfig;
+import fr.galacticscience.gscore.client.SoundSettings;
 import fr.galacticscience.gscore.client.intro.IntroCinematic;
 import fr.galacticscience.gscore.oxygen.OxygenSounds;
 import net.minecraft.Util;
@@ -62,7 +63,7 @@ public final class OxygenAlarmHud {
         }
         if (level == 0 || time - lastPulse >= INTERVAL[now]) {
             lastPulse = time;
-            if (ClientConfig.ALARM_SOUND.get()) {
+            if (SoundSettings.alarmSound()) {
                 minecraft.getSoundManager().play(new SimpleSoundInstance(OxygenSounds.ALARM.get().getLocation(), SoundSource.VOICE,
                         0.8F, 1.0F, RandomSource.create(), false, 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true));
             }
