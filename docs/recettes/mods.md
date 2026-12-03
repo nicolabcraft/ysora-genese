@@ -260,3 +260,484 @@ Les fours de base du mod (cuivre, fer, or, diamant, émeraude, cristal, obsidien
 | Four stellaire | `ironfurnaces:unobtainium_furnace` | 4 carters stellaires, 1 noyau de Synthèse, 3 fragments décodés, four de résonance | alliage de résonance | 1 tick, 64 objets |
 
 GS-CHECK vérifie que chaque four et chaque amélioration exige la matière de son ère.
+
+
+# Deuxième passage : couverture des mods (lot C2)
+
+Un fichier par mod dans `server_scripts/recipes/mods/<mod>.js`, généré à partir des recettes lues dans les jars verrouillés (`build/cache/mods`). Chaque recette d'origine est retirée par identifiant puis recréée à l'identique avec un composant d'ère ; les identifiants deviennent `gscore:mods/<mod>/<ancien chemin>`. Les câbles, tuyaux, coffres, outils simples et la décoration ne changent pas.
+
+## Mekanism Generators (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mekanismgenerators:solar_generator` | `gscore:organic_circuit` | Un circuit organique remplace un lingot de fer. Le solaire demande la biosphère. |
+| `mekanismgenerators:advanced_solar_generator` | `gscore:ionic_processor` | Un processeur ionique remplace un lingot de fer (Magnétosphère). |
+| `mekanismgenerators:bio_generator` | `gscore:organic_circuit` | Un circuit organique remplace un lingot de fer. |
+| `mekanismgenerators:wind_generator` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `mekanismgenerators:heat_generator` | `gscore:valve_circuit` | Un circuit à lampes remplace un lingot de fer. |
+| `mekanismgenerators:gas_burning_generator` | `gscore:ionic_processor` | Un processeur ionique remplace un lingot d'osmium. |
+| `mekanismgenerators:turbine_valve` | `gscore:magnetic_coil` | Une bobine magnétique dans un coin vide : pas de turbine avant l'ère 4. |
+| `mekanismgenerators:rotational_complex` | `gscore:magnetic_coil` | Une bobine magnétique remplace un lingot d'acier. |
+| `mekanismgenerators:control_rod_assembly` | `gscore:magnetic_coil` | Une bobine magnétique remplace un lingot d'acier. |
+| `mekanismgenerators:fission_fuel_assembly` | `gscore:magnetic_coil` | Une bobine magnétique remplace un lingot de plomb. |
+| `mekanismgenerators:fusion_reactor_controller` | `gscore:decoded_fragment` | Un fragment décodé remplace un verre (Éveil). |
+| `mekanismgenerators:fusion_reactor_port` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+| `mekanismgenerators:laser_focus_matrix` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+
+## MFFS (champs de force) (ère 4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mffs:projector` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `mffs:coercion_deriver` | `gscore:magnetic_coil` | Une bobine magnétique dans un coin vide. |
+| `mffs:fortron_capacitor` | `gscore:magnetic_coil` | Une bobine magnétique remplace un lingot d'acier. |
+| `mffs:biometric_identifier` | `gscore:ionic_processor` | Un processeur ionique remplace une matrice de focalisation. |
+| `mffs:interdiction_matrix` | `gscore:ionic_processor` | Un processeur ionique remplace une matrice de focalisation. |
+| `mffs:remote_controller` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+Unification : mffs devient `minecraft:diamond`; mffs devient `minecraft:ender_pearl`.
+
+## CC: Tweaked (ordinateurs) (ère 2-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `computercraft:computer_normal` | `gscore:valve_circuit` | Un circuit à lampes remplace une pierre (ère 2). |
+| `computercraft:computer_advanced` | `gscore:organic_circuit` | Un circuit organique remplace un lingot d'or (ère 3). |
+| `computercraft:wireless_modem_normal` | `gscore:organic_circuit` | Un circuit organique remplace une pierre. |
+| `computercraft:wireless_modem_advanced` | `gscore:ionic_processor` | Un processeur ionique remplace un lingot d'or (ère 4). |
+
+Unification : computercraft devient `minecraft:stone`.
+
+## Advanced Peripherals (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `advancedperipherals:me_bridge` | `gscore:ionic_processor` | Un processeur ionique remplace un bloc de Fluix : le réseau AE2 se pilote après la Magnétosphère. |
+| `advancedperipherals:chunk_controller` | `gscore:magnetic_coil` | Une bobine magnétique remplace un lingot de fer (chargement de chunks). |
+| `advancedperipherals:geo_scanner` | `gscore:ionic_processor` | Un processeur ionique remplace un bloc de redstone. |
+| `advancedperipherals:inventory_manager` | `gscore:organic_circuit` | Un circuit organique remplace un lingot de fer. |
+| `advancedperipherals:nbt_storage` | `gscore:organic_circuit` | Un circuit organique remplace un bloc de redstone. |
+| `advancedperipherals:weak_automata_core` | `gscore:organic_circuit` | Un circuit organique remplace un bloc de redstone. |
+| `advancedperipherals:ae_disk_cell_256m` | `gscore:decoded_fragment` | Un fragment décodé remplace de la poussière du ciel (Éveil). |
+
+## Create Enchantment Industry (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `create_enchantment_industry:infuser` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `create_enchantment_industry:printer` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `create_enchantment_industry:gem_cutter` | `gscore:ionic_processor` | Un processeur ionique remplace un lingot de laiton. |
+| `create_enchantment_industry:ender_woven_bag` | `gscore:ionic_processor` | Un processeur ionique remplace le cadre de laiton. |
+
+## Compact Machines (ère 4-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `compactmachines:shrinking_module` | `gscore:ionic_processor` | Un processeur ionique remplace un bouton de pierre. |
+| `compactmachines:enlarging_module` | `gscore:ionic_processor` | Un processeur ionique remplace un bouton de pierre. |
+| `compactmachines:personal_shrinking_device` | `gscore:decoded_fragment` | Un fragment décodé remplace une pépite de fer (Éveil). |
+
+## Integrated Dynamics, Tunnels, Crafting, Terminals, Scripting (ère 2-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `integrateddynamics:logic_programmer` | `gscore:valve_circuit` | Un circuit à lampes ajouté (ère 2). |
+| `integrateddynamics:materializer` | `gscore:valve_circuit` | Un circuit à lampes remplace de la redstone. |
+| `integrateddynamics:energy_battery` | `gscore:valve_circuit` | Un circuit à lampes remplace le bloc de redstone. |
+| `integrateddynamics:mechanical_squeezer` | `gscore:valve_circuit` | Un circuit à lampes dans un coin vide. |
+| `integrateddynamics:mechanical_drying_basin` | `gscore:valve_circuit` | Un circuit à lampes dans un coin vide. |
+| `integrateddynamics:coal_generator` | `gscore:valve_circuit` | Un circuit à lampes ajouté. |
+| `integrateddynamics:logic_director` | `gscore:organic_circuit` | Un circuit organique remplace un morceau de cristal (ère 3). |
+| `integratedtunnels:part_interface_energy` | `gscore:valve_circuit` | Un circuit à lampes remplace un morceau de menril. |
+| `integratedtunnels:part_exporter_world_block` | `gscore:organic_circuit` | Un circuit organique ajouté. |
+| `integratedtunnels:part_importer_world_block` | `gscore:organic_circuit` | Un circuit organique ajouté. |
+| `integratedtunnels:part_player_simulator` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `integratedcrafting:part_interface_crafting` | `gscore:valve_circuit` | Un circuit à lampes remplace un lingot de fer. |
+| `integratedterminals:part_terminal_storage` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `integratedterminals:part_terminal_crafting_job` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `integratedterminals:terminal_storage_portable` | `gscore:ionic_processor` | Un processeur ionique ajouté sous le terminal. |
+| `integratedscripting:part_terminal_scripting` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `integratedscripting:scripting_drive` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+## Iron Jetpacks (ère 3-5)
+
+Les jetpacks sont des recettes dynamiques construites avec une bobine : on verrouille les bobines, donc le vol.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `ironjetpacks:basic_coil` | `gscore:organic_circuit` | Un circuit organique : pas de vol avant l'ère 3. |
+| `ironjetpacks:advanced_coil` | `gscore:magnetic_coil` | Une bobine magnétique : jetpacks avancés à l'ère 4. |
+| `ironjetpacks:elite_coil` | `gscore:resonance_alloy` | Un alliage de Résonance (ère 4). |
+| `ironjetpacks:ultimate_coil` | `gscore:decoded_fragment` | Un fragment décodé (ère 5). |
+
+## Mob Grinding Utils (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mob_grinding_utils:entity_spawner` | `gscore:ionic_processor` | Un processeur ionique remplace un bloc de redstone. |
+| `mob_grinding_utils:saw` | `gscore:valve_circuit` | Un circuit à lampes remplace un bloc de redstone. |
+| `mob_grinding_utils:absorption_hopper` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `mob_grinding_utils:ender_inhibitor_on` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+## Modular Routers (ère 2-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `modularrouters:modular_router` | `gscore:valve_circuit` | Un circuit à lampes remplace un lingot de fer. |
+| `modularrouters:sender_module_2` | `gscore:organic_circuit` | Un circuit organique ajouté (téléportation d'objets). |
+| `modularrouters:sender_module_3` | `gscore:ionic_processor` | Un processeur ionique ajouté (entre dimensions). |
+| `modularrouters:puller_module_2` | `gscore:organic_circuit` | Un circuit organique ajouté. |
+| `modularrouters:vacuum_module` | `gscore:valve_circuit` | Un circuit à lampes ajouté. |
+| `modularrouters:player_module` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+
+## XNet (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `xnet:controller` | `gscore:valve_circuit` | Un circuit à lampes remplace un lingot d'or. |
+| `xnet:router` | `gscore:organic_circuit` | Un circuit organique remplace un lingot de fer. |
+| `xnet:wireless_router` | `gscore:ionic_processor` | Un processeur ionique remplace une perle d'Ender. |
+| `xnet:advanced_connector_blue` | `gscore:organic_circuit` | Un circuit organique ajouté à chaque connecteur avancé. |
+| `xnet:connector_upgrade` | `gscore:organic_circuit` | Un circuit organique ajouté. |
+
+## Wireless Chargers (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `wirelesschargers:basic_wireless_player_charger` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `wirelesschargers:basic_wireless_block_charger` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `wirelesschargers:advanced_wireless_player_charger` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `wirelesschargers:advanced_wireless_block_charger` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+
+## Entangled (ère 4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `entangled:block` | `gscore:magnetic_coil` | Une bobine magnétique remplace une perle d'Ender. |
+| `entangled:item` | `gscore:magnetic_coil` | Une bobine magnétique dans un coin vide. |
+
+## Utilitarian (ère 3)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `utilitarian:angel_block` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+Le reste du mod (lampes, tampons, bois, sable) reste inchangé : objets de base ou décoration.
+
+## Item Collectors (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `itemcollectors:basic_collector` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `itemcollectors:advanced_collector` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+
+## Mekanistic Routers (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mekanisticrouters:chemical_module_mk1` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `mekanisticrouters:chemical_upgrade` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `mekanisticrouters:chemical_module_mk2` | `gscore:ionic_processor` | Un processeur ionique ajouté. |
+| `mekanisticrouters:chemical_refill_module` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+
+## Mekanism More Machines (ère 4-6)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mekmm:replicator` | `gscore:synthesis_core` | un noyau de Synthèse. Ère 6. |
+| `mekmm:chemical_replicator` | `gscore:synthesis_core` | un noyau de Synthèse. |
+| `mekmm:fluid_replicator` | `gscore:synthesis_core` | un noyau de Synthèse. |
+| `mekmm:large_antiprotonic_nucleosynthesizer` | `gscore:synthesis_core` | un noyau de Synthèse. |
+| `mekmm:large_wind_generator` | `gscore:ionic_processor` | un processeur ionique. |
+| `mekmm:large_solar_neutron_activator` | `gscore:ionic_processor` | un processeur ionique. |
+| `mekmm:large_heat_generator` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `mekmm:large_gas_burning_generator` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `mekmm:advanced_electrolysis_core` | `gscore:ionic_processor` | un processeur ionique. |
+| `mekmm:wireless_transmission_station` | `gscore:ionic_processor` | un processeur ionique. |
+| `mekmm:wireless_charging_station` | `gscore:organic_circuit` | un circuit organique. |
+| `mekmm:planting_station` | `gscore:organic_circuit` | un circuit organique. |
+| `mekmm:recycler` | `gscore:organic_circuit` | un circuit organique. |
+
+## Mekanism Additions (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mekanismadditions:walkie_talkie` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+Plastique, panneaux lumineux, ballons : décoration et matériaux de base, inchangés.
+
+## Ars Elemental (ère 4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `ars_elemental:fire_focus` | `gscore:magnetic_coil` | Une bobine magnétique sur un piédestal (un focus par élément). |
+| `ars_elemental:fire_relay` | `gscore:organic_circuit` | Un circuit organique sur un piédestal (un relais par élément). |
+
+## Ars Additions (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `ars_additions:warp_index` | `gscore:decoded_fragment` | Un fragment décodé sur un piédestal (téléportation). |
+| `ars_additions:source_spawner` | `gscore:ionic_processor` | Un processeur ionique sur un piédestal. |
+| `ars_additions:undying_charm` | `gscore:resonance_alloy` | Un alliage de Résonance sur un piédestal. |
+| `ars_additions:wayfinder` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+## Nature's Aura (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `naturesaura:chunk_loader` | `gscore:magnetic_coil` | Une bobine magnétique remplace un bloc d'obsidienne. |
+| `naturesaura:rf_converter` | `gscore:ionic_processor` | Un processeur ionique remplace un bloc de redstone. |
+| `naturesaura:time_changer` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `naturesaura:weather_changer` | `gscore:ionic_processor` | Un processeur ionique remplace une brique infusée. |
+| `naturesaura:animal_spawner` | `gscore:organic_circuit` | Un circuit organique remplace un lingot du ciel. |
+| `naturesaura:ender_access` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `naturesaura:generator_limit_remover` | `gscore:ionic_processor` | Un processeur ionique remplace une pierre infusée. |
+| `naturesaura:fortress_finder` | `gscore:magnetic_coil` | Une bobine magnétique dans un coin vide. |
+| `naturesaura:outpost_finder` | `gscore:magnetic_coil` | Une bobine magnétique dans un coin vide. |
+| `naturesaura:loot_finder` | `gscore:ionic_processor` | Un processeur ionique dans un coin vide. |
+| `naturesaura:end_city_finder` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+| `naturesaura:netherite_finder` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+| `naturesaura:dimension_rail_nether` | `gscore:magnetic_coil` | Une bobine magnétique remplace de l'or corrompu. |
+| `naturesaura:dimension_rail_end` | `gscore:decoded_fragment` | Un fragment décodé remplace un lingot du ciel. |
+
+## Forbidden Arcanus (ère 4-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `forbidden_arcanus:dark_nether_star` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+| `forbidden_arcanus:soul_extractor` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+| `forbidden_arcanus:clibano_core` | `gscore:magnetic_coil` | Une bobine magnétique remplace une pierre sombre. |
+| `forbidden_arcanus:arcane_dragon_egg` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+| `forbidden_arcanus:magic_wand` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+## Psi (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `psi:programmer` | `gscore:organic_circuit` | un circuit organique dans un coin vide. |
+| `psi:cad_assembler` | `gscore:organic_circuit` | un circuit organique dans un coin vide. |
+| `psi:spell_drive` | `gscore:organic_circuit` | un circuit organique ajouté. |
+| `psi:cad_assembly_psimetal` | `gscore:ionic_processor` | un processeur ionique. |
+| `psi:cad_core_overclocked` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `psi:cad_core_hyperclocked` | `gscore:resonance_alloy` | un alliage de Résonance. |
+| `psi:exosuit_controller` | `gscore:ionic_processor` | un processeur ionique. |
+| `psi:psimetal_exosuit_chestplate` | `gscore:magnetic_coil` | une bobine magnétique. |
+
+## EvilCraft (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `evilcraft:blood_infuser` | `gscore:organic_circuit` | Un circuit organique remplace un pavé. |
+| `evilcraft:exalted_crafter` | `gscore:ionic_processor` | Un processeur ionique remplace un lingot de fer. |
+| `evilcraft:blood_pearl_of_teleportation` | `gscore:decoded_fragment` | Un fragment décodé remplace une perle d'Ender (téléportation). |
+| `evilcraft:kineticator` | `gscore:organic_circuit` | Un circuit organique dans un coin vide. |
+
+## Reliquary (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `reliquary:handgun` | `gscore:ionic_processor` | un processeur ionique. |
+| `reliquary:ender_staff` | `gscore:decoded_fragment` | un fragment décodé. |
+| `reliquary:ice_magus_rod` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `reliquary:harvest_rod` | `gscore:organic_circuit` | un circuit organique. |
+| `reliquary:lantern_of_paranoia` | `gscore:organic_circuit` | un circuit organique. |
+| `reliquary:glacial_staff` | `gscore:magnetic_coil` | Une bobine magnétique ajoutée. |
+| `reliquary:alkahestry_altar` | `gscore:valve_circuit` | Un circuit à lampes ajouté. |
+
+## Apothic Enchanting (ère 3-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `apothic_enchanting:apothic_enchanting_table` | `gscore:organic_circuit` | un circuit organique. |
+| `apothic_enchanting:library` | `gscore:ionic_processor` | un processeur ionique. |
+| `apothic_enchanting:draconic_endshelf` | `gscore:decoded_fragment` | un fragment décodé. |
+| `apothic_enchanting:echoing_deepshelf` | `gscore:ionic_processor` | un processeur ionique. |
+| `apothic_enchanting:blazing_hellshelf` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `apothic_enchanting:pearl_endshelf` | `gscore:organic_circuit` | un circuit organique. |
+
+## Sophisticated Backpacks (ère 3-5)
+
+Les paliers or et diamant sont dans storage.js ; ici les améliorations de pile (stockage de masse) et d'inception.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `sophisticatedbackpacks:stack_upgrade_tier_2` | `gscore:organic_circuit` | un circuit organique. |
+| `sophisticatedbackpacks:stack_upgrade_tier_3` | `gscore:ionic_processor` | un processeur ionique. |
+| `sophisticatedbackpacks:stack_upgrade_tier_4` | `gscore:resonance_alloy` | un alliage de Résonance. |
+| `sophisticatedbackpacks:stack_upgrade_omega_tier` | `gscore:decoded_fragment` | un fragment décodé. |
+| `sophisticatedbackpacks:inception_upgrade` | `gscore:ionic_processor` | un processeur ionique. |
+| `sophisticatedbackpacks:everlasting_upgrade` | `gscore:organic_circuit` | un circuit organique. |
+
+## Sophisticated Storage (ère 3-5)
+
+Les paliers or et diamant sont dans storage.js ; ici le contrôleur et les améliorations de masse.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `sophisticatedstorage:controller` | `gscore:organic_circuit` | un circuit organique. |
+| `sophisticatedstorage:storage_io` | `gscore:organic_circuit` | un circuit organique. |
+| `sophisticatedstorage:stack_upgrade_tier_2` | `gscore:organic_circuit` | un circuit organique. |
+| `sophisticatedstorage:stack_upgrade_tier_3` | `gscore:ionic_processor` | un processeur ionique. |
+| `sophisticatedstorage:stack_upgrade_tier_4` | `gscore:resonance_alloy` | un alliage de Résonance. |
+| `sophisticatedstorage:stack_upgrade_omega_tier` | `gscore:decoded_fragment` | un fragment décodé. |
+
+## Functional Storage (ère 3-4)
+
+Les paliers or et diamant sont dans storage.js ; ici le contrôleur, l'Ender et les compacteurs.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `functionalstorage:ender_drawer` | `gscore:ionic_processor` | un processeur ionique. |
+| `functionalstorage:storage_controller` | `gscore:organic_circuit` | un circuit organique. |
+| `functionalstorage:compacting_drawer` | `gscore:organic_circuit` | un circuit organique. |
+| `functionalstorage:controller_extension` | `gscore:organic_circuit` | un circuit organique. |
+| `functionalstorage:void_upgrade` | `gscore:valve_circuit` | un circuit à lampes. |
+| `functionalstorage:water_generator_upgrade` | `gscore:pressure_cell` | une cellule de pression (l'eau reste rare à Ysora). |
+
+## MEGA Cells (ère 4-6)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `megacells:cell_component_1m` | `gscore:ionic_processor` | un processeur ionique. |
+| `megacells:cell_component_4m` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `megacells:cell_component_16m` | `gscore:resonance_alloy` | un alliage de Résonance. |
+| `megacells:cell_component_64m` | `gscore:decoded_fragment` | un fragment décodé. |
+| `megacells:cell_component_256m` | `gscore:synthesis_core` | un noyau de Synthèse. |
+
+## Applied Mekanistics (ère 4-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `appmek:chemical_cell_housing` | `gscore:ionic_processor` | un processeur ionique. |
+| `appmek:chemical_storage_cell_256k` | `gscore:decoded_fragment` | Un fragment décodé ajouté. |
+
+## Advanced AE (ère 4-5)
+
+L'alliage quantique est déjà verrouillé dans ae2_addons.js ; ici les cartes de vol et de confort.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `advanced_ae:flight_card` | `gscore:decoded_fragment` | un fragment décodé. |
+| `advanced_ae:flight_drift_card` | `gscore:decoded_fragment` | un fragment décodé. |
+| `advanced_ae:magnet_card` | `gscore:ionic_processor` | un processeur ionique. |
+| `advanced_ae:regeneration_card` | `gscore:ionic_processor` | un processeur ionique. |
+| `advanced_ae:recharging_card` | `gscore:ionic_processor` | un processeur ionique. |
+| `advanced_ae:portable_workbench_card` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `advanced_ae:reaction_chamber` | `gscore:decoded_fragment` | un fragment décodé. |
+
+## AE2 Additions (ère 4-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `ae2additions:me_wireless_transceiver` | `gscore:ionic_processor` | un processeur ionique. |
+
+## ExtendedAE (ère 4-5)
+
+Le cadre de machine est déjà verrouillé dans ae2_addons.js ; ici les machines et terminaux avancés.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `extendedae:crystal_assembler` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `extendedae:assembler_matrix_frame` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `extendedae:wireless_ex_pat` | `gscore:decoded_fragment` | un fragment décodé. |
+| `extendedae:ingredient_buffer` | `gscore:ionic_processor` | un processeur ionique. |
+
+## Applied Flux (ère 4-6)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `appflux:flux_accessor` | `gscore:ionic_processor` | un processeur ionique. |
+| `appflux:core_16m` | `gscore:resonance_alloy` | un alliage de Résonance. |
+| `appflux:core_256m` | `gscore:decoded_fragment` | un fragment décodé. |
+| `appflux:induction_card` | `gscore:ionic_processor` | Un processeur ionique ajouté. |
+
+## Ender Storage (ère 4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `enderstorage:ender_chest` | `gscore:magnetic_coil` | une bobine magnétique (stockage partagé à distance). |
+| `enderstorage:ender_tank` | `gscore:magnetic_coil` | une bobine magnétique. |
+| `enderstorage:ender_pouch` | `gscore:magnetic_coil` | une bobine magnétique. |
+
+## LaserIO (ère 3-4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `laserio:laser_connector` | `gscore:organic_circuit` | un circuit organique. |
+| `laserio:laser_connector_advanced` | `gscore:ionic_processor` | un processeur ionique. |
+| `laserio:overclocker_card` | `gscore:ionic_processor` | un processeur ionique. |
+| `laserio:overclocker_node` | `gscore:ionic_processor` | un processeur ionique. |
+| `laserio:card_energy` | `gscore:valve_circuit` | un circuit à lampes. |
+
+## Pipez (ère 3-5)
+
+Les tuyaux restent libres ; seules les améliorations de débit sont verrouillées.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `pipez:improved_upgrade` | `gscore:organic_circuit` | un circuit organique. |
+| `pipez:advanced_upgrade` | `gscore:ionic_processor` | un processeur ionique. |
+| `pipez:ultimate_upgrade` | `gscore:resonance_alloy` | un alliage de Résonance. |
+
+## Botany Pots Tiers (ère 4-5)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `botanypotstiers:elite_upgrade` | `gscore:ionic_processor` | un processeur ionique. |
+| `botanypotstiers:mega_upgrade` | `gscore:decoded_fragment` | un fragment décodé. |
+
+## Mystical Agradditions (ère 6)
+
+Les graines de ressource de base ne changent pas (mysticalagriculture.js) ; ici les cruxes du palier insanium.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `mysticalagradditions:awakened_draconium_crux` | `gscore:synthesis_core` | un noyau de Synthèse. |
+| `mysticalagradditions:dragon_egg_crux` | `gscore:synthesis_core` | un noyau de Synthèse. |
+| `mysticalagradditions:gaia_spirit_crux` | `gscore:synthesis_core` | un noyau de Synthèse. |
+| `mysticalagradditions:insanium_farmland` | `gscore:synthesis_core` | Un noyau de Synthèse ajouté. |
+
+## Applied Cooking (ère 4)
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `appliedcooking:kitchen_station` | `gscore:ionic_processor` | Un processeur ionique remplace un câble de verre Fluix. |
+
+## Tempad (ère 5)
+
+La téléportation vient après l'Éveil, comme les Waystones.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `tempad:tempad` | `gscore:decoded_fragment` | Un fragment décodé remplace un verre teinté (Éveil). |
+| `tempad:time_twister` | `gscore:decoded_fragment` | Un fragment décodé dans un coin vide. |
+| `tempad:player_teleport_upgrade` | `gscore:decoded_fragment` | Un fragment décodé remplace du varech séché. |
+| `tempad:new_location_upgrade` | `gscore:decoded_fragment` | Un fragment décodé remplace du varech séché. |
+| `tempad:chronon_battery` | `gscore:magnetic_coil` | Une bobine magnétique remplace un lingot de fer. |
+
+## Gateways to Eternity (ère 3-5)
+
+Les perles de portail ouvrent des assauts : les plus durs viennent plus tard.
+
+## Explorer's Compass et Nature's Compass (ère 4-5)
+
+Les deux boussoles trouvent des structures et des biomes : pas avant la Magnétosphère.
+
+| Machine | Composant | Ce qui change |
+|---|---|---|
+| `explorerscompass:explorerscompass` | `gscore:decoded_fragment` | Un fragment décodé remplace une toile (structures repérées après l'Éveil). |
+| `naturescompass:naturescompass` | `gscore:ionic_processor` | Un processeur ionique remplace un sapin (biomes repérés après la Magnétosphère). |
+
+## Mods inchangés
+
+| Mod | Pourquoi |
+|---|---|
+| Apothic Spawners | ses modificateurs sont des données (datapack), aucune recette d'objet utile ; le verrou vient de la fabrication des cages (Ender IO et Apotheosis). |
+| Malum | ère 4 naturelle : ses objets exigent déjà des esprits du Manteau d'Ysora ; refaire les recettes d'infusion doublerait le verrou. |
+| Click Machine | la fleur de chorus (le Vide, ère 5) reste le verrou ; contrôlé dans `progression_check.js`. |
+| Farming for Blockheads | marché, engrais et nid de poule sont des objets de base de l'agriculture. |
+| Relics | aucune recette : les reliques viennent du butin des structures (filtré ailleurs). |
+| Artifacts | trois recettes de cuisson seulement ; les artefacts viennent du butin. |
+| Cooking for Blockheads | décoration de cuisine : objets de base. |
+
