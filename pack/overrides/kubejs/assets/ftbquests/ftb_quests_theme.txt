@@ -10,10 +10,11 @@
 // Fond de la carte : tuile bleu nuit, qui prolonge la nébuleuse autour de l'image de chapitre.
 background:                       ftbquests:textures/gui/ysora/bg_tile.png; tile_size=64
 key_reference_background:         ftbquests:textures/gui/ysora/bg_tile.png; tile_size=64
-// Liste des chapitres, à gauche.
-chapter_panel_background:         part:ftbquests:textures/gui/ysora/panel.png; pos=0,0,32,32; corner=8
-selected_chapter_highlight_1:     #3A43D9FF
-selected_chapter_highlight_2:     #1A43D9FF
+// Liste des chapitres, à gauche : écran de console translucide (choix de Nicolas, 2026-12-03, maquette C).
+// texture_w et texture_h sont obligatoires : sans eux FTB Library suppose une image de 256 et n'étire que 4 pixels.
+chapter_panel_background:         part:ftbquests:textures/gui/ysora/panel.png; pos=0,0,32,32; corner=8; texture_w=32; texture_h=32 + ftbquests:textures/gui/ysora/panel_scan.png; tile_size=16
+selected_chapter_highlight_1:     #4035D8F0
+selected_chapter_highlight_2:     #1035D8F0
 // La fenêtre de quête dessine son fond avec context_menu, qui reprend la clé background ci-dessus : on la fige
 // à sa valeur d'origine (background_squares de FTB Library) pour qu'elle reste identique à FTB Quests.
 quest_view_background:            hollow_rectangle:{{widget_border}}; round_edges + ftblibrary:textures/gui/background_squares.png; color=#DCFFFFFF; tile_size=64; color=#B4B4B4; padding=1
