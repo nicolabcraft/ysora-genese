@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 300 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 299 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -217,7 +217,6 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 300 
 | [Ars Énergistique](https://www.curseforge.com/minecraft/mc-mods/ars-energistique) | `arseng-2.1.1-beta.jar` | both | Integration d'Ars Nouveau avec Applied Energistics 2 |
 | [Ars Controle](https://www.curseforge.com/minecraft/mc-mods/ars-controle) | `ars_controle-1.21.1-1.6.16.jar` | both | Controle des sorts et des effets d'Ars Nouveau |
 | [Not Enough Glyphs](https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs) | `not_enough_glyphs-1.21.1-4.6.4.jar` | both | Affichage des glyphes d'Ars Nouveau dans JEI |
-| [Three In One Uncrafting Table](https://modrinth.com/mod/three-in-one-uncrafting-table) | `three_in_one_uncrafting_table-1.21.1-neoforge-1.0.5.jar` | both | Table de décraft façon Twilight Forest : décraft, recettes de forge et de tailleur de pierre, transfert d'enchantements (GPL-3.0) |
 | [More Industrial Foregoing Addons (MIFA)](https://www.curseforge.com/minecraft/mc-mods/mifa) | `mifa-neoforge-1.21.x-2.1.0.jar` | both | Add-on Industrial Foregoing pour les machines manquantes |
 | [Sophisticated Storage Create Integration](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-create-integration) | `sophisticatedstoragecreateintegration-1.21.1-0.1.23.246.jar` | both | Compatibilite Create pour Sophisticated Storage |
 | [Sophisticated Backpacks Create Integration](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks-create-integration) | `sophisticatedbackpackscreateintegration-1.21.1-0.2.3.194.jar` | both | Compatibilite Create pour Sophisticated Backpacks |
