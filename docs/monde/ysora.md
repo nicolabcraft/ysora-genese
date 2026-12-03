@@ -96,7 +96,7 @@ Les minerais des mods arrivent par leurs propres biome modifiers : environ 45 ci
 
 ## Structures vanilla
 
-Aucun biome d'Ysora n'est dans une étiquette `has_structure/*`. Vérifié par `locate structure` (rien trouvé).
+Les structures vanilla restent exclues d'Ysora. Les ruines et donjons ajoutés sont réglés séparément dans `docs/monde/structures.md`.
 
 | Structure | Choix | Justification |
 |---|---|---|
@@ -111,6 +111,8 @@ Analyse des 66 structures déclarées dans les jars de mods : seules deux atteig
 - Malum : puits des pleurs (`malum:has_weeping_well`).
 
 Les autres structures de mods (Twilight Forest, Cataclysm, Iron's Spells, Ars Elemental, etc.) utilisent des étiquettes de biomes propres qui ne contiennent pas `is_overworld` : elles n'apparaissent pas. PneumaticCraft pose aussi ses lacs de pétrole (surface et profondeur) par `is_overworld`, ce qui est voulu.
+
+Les ruines retenues pour Ysora utilisent des étiquettes de biome dédiées, jamais une étiquette générique de l'overworld. Les structures habitées, les mines avec bois et les avant-postes restent exclues. La liste, les ères, la densité et le butin sont documentés dans `docs/monde/structures.md`.
 
 ## Réglages modifiables
 

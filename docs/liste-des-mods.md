@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 299 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 305 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -135,6 +135,10 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 299 
 | [Waystones](https://www.curseforge.com/minecraft/mc-mods/waystones) | `waystones-neoforge-1.21.1-21.1.47.jar` | both | Balises de voyage, débloquées à l'Éveil |
 | [The Twilight Forest](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) | `twilightforest-1.21.1-4.8.3345-universal.jar` | both | Planète-dimension Sylve, ouverte par une Porte des Architectes |
 | [Lootr (Forge & NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lootr) | `lootr-neoforge-1.21.1-1.11.38.127.jar` | both | Butin par joueur dans les structures |
+| [When Dungeons Arise - Forge!](https://www.curseforge.com/minecraft/mc-mods/when-dungeons-arise) | `DungeonsArise-1.21.1-2.1.68-release.jar` | both | Ruines et donjons des Architectes : exploration de l'ère 2 à 5 |
+| [MVS - Moog's Voyager Structures](https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures) | `MoogsVoyagerStructures-universal-1.21-5.1.3.jar` | both | Ruines, tours effondrées et postes abandonnés pour Ysora |
+| [Repurposed Structures (Neoforge/Forge)](https://www.curseforge.com/minecraft/mc-mods/repurposed-structures) | `repurposed_structures-7.5.22+1.21.1-neoforge.jar` | both | Variantes de ruines et de donjons pour les dimensions non terraformées |
+| [YUNG's Better Dungeons (NeoForge) [1.20.4 - 1.21.1 ONLY]](https://www.curseforge.com/minecraft/mc-mods/yungs-better-dungeons-neoforge) | `YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar` | both | Donjons souterrains dangereux, réservés aux ères avancées |
 | [The Undergarden](https://www.curseforge.com/minecraft/mc-mods/the-undergarden) | `The_Undergarden-1.21.1-0.9.7.jar` | both | Dimension souterraine : minerais relégués, ruines profondes (ère 2 à 3, portail verrouillé) |
 | [Infernal Expansion Redux](https://www.curseforge.com/minecraft/mc-mods/infernal-expansion-redux) | `infernalexp-neoforge-1.21.1-0.3.22.jar` | both | Le Nether devient le Manteau d'Ysora : biomes et créatures en plus |
 | [Structory](https://www.curseforge.com/minecraft/mc-mods/structory) | `Structory_26.2_v1.3.7.jar` | both | Structures d'ambiance : ruines et épaves du monde |
@@ -247,6 +251,8 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 299 
 | [Titanium](https://www.curseforge.com/minecraft/mc-mods/titanium) | `titanium-1.21-4.0.51.jar` | both | Bibliothèque d'Industrial Foregoing |
 | [Brandon's Core](https://www.curseforge.com/minecraft/mc-mods/brandons-core) | `BrandonsCore-1.21.1-3.2.1.309.jar` | both | Bibliothèque de Draconic Evolution |
 | [CodeChicken Lib 1.8.+](https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8) | `CodeChickenLib-1.21.1-4.6.1.529.jar` | both | Bibliothèque de Draconic Evolution |
+| [Moog's Structure Lib (moogs_structures)](https://modrinth.com/mod/moogs-structure-lib) | `MoogsStructureLib-neoforge-1.21.1-3.4.2.jar` | both | Bibliothèque requise par Moog's Voyager Structures |
+| [YUNG's API (NeoForge) [1.20.4-1.21.1 ONLY]](https://www.curseforge.com/minecraft/mc-mods/yungs-api-neoforge) | `YungsApi-1.21.1-NeoForge-5.1.9.jar` | both | Bibliothèque requise par YUNG's Better Dungeons |
 | [Fusion (Connected Textures)](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures) | `fusion-1.3.16-neoforge-mc1.21.1.jar` | both | Bibliothèque requise par Connected Glass et Rechiseled |
 | [SuperMartijn642's Core Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib) | `supermartijn642corelib-1.1.26-neoforge-mc1.21.jar` | both | Bibliothèque requise par plusieurs mods utilitaires SuperMartijn642 |
 | [SuperMartijn642's Config Lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib) | `supermartijn642configlib-1.1.8-neoforge-mc1.21.jar` | both | Bibliothèque de configuration requise par les mods SuperMartijn642 |
