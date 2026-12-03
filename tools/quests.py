@@ -979,11 +979,17 @@ def _check_layout(book: Book, errs: Errors) -> None:
 
 
 def _map_box(c: dict) -> tuple[float, float, float, float]:
-    """Bounding box (x0, y0, x1, y1) of the quest map of a chapter, in quest cells."""
+    """Bounding box (x0, y0, x1, y1) of the quest map of a chapter, in quest cells.
+
+    The chapter's own images (a logo, a panel) count too, so that the background also covers them.
+    """
     pos = c["layout"]["pos"]
     sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in c["quests"]}
-    return (min(pos[i][0] - sizes[i] / 2 for i in pos), min(pos[i][1] - sizes[i] / 2 for i in pos),
-            max(pos[i][0] + sizes[i] / 2 for i in pos), max(pos[i][1] + sizes[i] / 2 for i in pos))
+    boxes = [(pos[i][0] - sizes[i] / 2, pos[i][1] - sizes[i] / 2, pos[i][0] + sizes[i] / 2, pos[i][1] + sizes[i] / 2)
+             for i in pos]
+    boxes += [(im["x"] - im["width"] / 2, im["y"] - im["height"] / 2, im["x"] + im["width"] / 2, im["y"] + im["height"] / 2)
+              for im in c["images"] if not im.get("generated")]
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
 def background_images(c: dict, image: str) -> list[dict]:
