@@ -1,6 +1,6 @@
 # gscore, mod compagnon de Ysora : Genèse
 
-Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.9.8 (jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines en option A, faces configurables, intro du crash, voix de VESTA et annonceuse de bord). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
+Mod NeoForge 1.21.1 qui porte la mécanique centrale du pack : la terraformation d'Ysora en six paliers. Version 0.10.0 (civilisations souterraines, jalons 1 à 9, identité visuelle, nom Ysora : Genèse, écrans des machines en option A, faces configurables, intro du crash, voix de VESTA et annonceuse de bord). Il demande GeckoLib (même version que le pack, 4.9.3) et Ad Astra (1.16.26 ou plus, pour l'oxygène).
 
 Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de chaque palier sont en datapack.
 
@@ -19,6 +19,7 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Cœur du Silence** (`gscore:silence_heart`) : boss final d'équipe, invoqué à l'autel de l'arène du Silence avec une offrande. Le vaincre rallume l'étoile d'Ysora : c'est la vraie fin de l'histoire (voir plus bas).
 - **Archives des Architectes** : ruines générées sur Ysora (`gscore:architect_ruin`) avec une épreuve de quatre glyphes, des Échos de pierre et une chambre au butin, **Décodeur** (`gscore:decoder`) qui transforme les fragments en recherches, et **recherches** (datapack) qui verrouillent réellement l'artisanat tant qu'on ne les connaît pas (voir plus bas).
 - **Oxygène d'Ysora** : l'air du monde principal est irrespirable (Ad Astra). Le module de secours de l'épave est un **dôme de verre** sur un cadre blanc et orange, avec un petit sas à deux portes, deux petits chênes, un **Collecteur d'oxygène** (`gscore:oxygen_collector`, il fait de l'oxygène avec les feuilles), un distributeur d'Ad Astra et un **Récolteur stellaire** (`gscore:stellar_harvester`) qui brûle un **Éclat d'étoile** (`gscore:stellar_shard`). Sans air, une **réserve de souffle** de 20 s, l'alerte de VESTA et des sons remplacent les dégâts immédiats d'Ad Astra. L'air redevient respirable par palier (voir plus bas).
+- **Civilisations souterraines** : cinq structures enterrées (`gscore:survivor_shelter`, `watchers_hold`, `drifter_den`, `collapsed_works`, `sealed_vault`), deux avec de l'air respirable, trois sans, la dernière gardée par le **Gardien du Caveau** (`gscore:vault_warden`). Détail et chiffres : `docs/monde/civilisations.md`.
 - **Identité visuelle** : logo « Relief de régolithe », plaque Genèse, panorama de crépuscule, boutons de pierre, phrases jaunes du menu, et un écran titre à boutons d'aventure (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
@@ -372,6 +373,15 @@ Pour verrouiller ailleurs, le pack garde ses scripts KubeJS : il peut lire le m�
 - `ResearchApi` (thread serveur, par identifiant de joueur : fonctionne pour un joueur hors ligne) : `known`, `isKnown`, `grant`, `revoke`, `canLearn`, `learnable`, `missingFor(serveur, joueur, objet)`.
 - Les textures, modèles et états de blocs sont écrits par `python tools/gen_archive_textures.py` (Pillow requis). Les six recherches d'exemple, leurs progrès et leurs étiquettes par `python tools/gen_research.py`.
 - Un glyphe ou un terminal posé à la main fonctionne sans ruine : le glyphe dort (« Ce glyphe est éteint »), le terminal parle.
+
+## Civilisations souterraines
+
+Type de structure `gscore:civilization` (`fr.galacticscience.gscore.civilization`) : un gabarit NBT (`data/gscore/structure/civilisations/*.nbt`, généré par `tools/worldgen/gen_civilisations.py`) enterré entre `min_y` et `max_y`, plus un puits d'accès à échelle jusqu'à la surface (`ShaftPiece`). Les marqueurs DATA des gabarits créent les monstres, les marchands, le boss et les pupitres (`CivilizationMobs`).
+
+- Air : les structures de l'étiquette `gscore:breathable` sont respirables jusqu'à y 16 (`OxygenRules.inBreathableStructure`), sans machine ni énergie. Les autres suivent la règle de la planète.
+- Boss : `gscore:vault_warden`, un husk géant en armure avec barre de boss, pulsation de pierre, réveil des Échos à 66 % et 33 %, fureur sous 33 %. Il lâche 2 à 3 fragments d'Architecte.
+- Espacement et biomes : `worldgen/structure_set/civ_*.json` et l'étiquette de biomes `gscore:has_civilization`.
+- Pour tester : `place structure gscore:<id> <x y z>` (après un `forceload add`), `locate structure gscore:<id>`, `gscore oxygen at <x y z>`.
 
 ## L'écran titre
 
