@@ -432,6 +432,24 @@ def tex_lens(hi, mid, lo, seed):
     return img
 
 
+def tex_screen_glass(seed):
+    """The dark glass of the oxygen screen: deep teal with faint scanlines and a glint in the upper left corner. The figures are drawn on it by the game."""
+    img = plate((6, 22, 28), seed, 1)
+    for y in range(0, S, 2):
+        hline(img, 0, 15, y, (4, 17, 22))
+    rect(img, 1, 1, 3, 1, (30, 70, 80))
+    rect(img, 1, 2, 1, 3, (30, 70, 80))
+    return img
+
+
+def tex_flat(color):
+    img = Image.new("RGBA", (S, S))
+    for y in range(S):
+        for x in range(S):
+            img.putpixel((x, y), tuple(color) + (255,))
+    return img
+
+
 def tex_deck(on_keys, seed):
     img = plate(STONE_DEEP, seed, 2)
     outline(img, 0, 0, 15, 15, (12, 14, 18))
@@ -592,6 +610,10 @@ TEXTURES = {
     "alarm_lens_red_dim": lambda: tex_lens((190, 60, 52), (136, 20, 22), (72, 8, 10), 112),
     "alarm_lens_amber_bright": lambda: tex_lens((255, 226, 110), (255, 164, 20), (170, 96, 6), 113),
     "alarm_lens_amber_dim": lambda: tex_lens((200, 140, 50), (148, 92, 14), (84, 48, 6), 114),
+    # oxygen screen: its glass, the cyan edge of its opening, and the white square that the game tints for the figures
+    "screen_glass": lambda: tex_screen_glass(115),
+    "screen_edge": lambda: plate(CYAN_MID, 116, 2),
+    "screen_cell": lambda: tex_flat((255, 255, 255)),
     # animated strips (frametime and interpolation in ANIMATIONS)
     "cyan_crystal_pulse": lambda: pulse_frames(lambda: tex_facets((190, 255, 255), CYAN, (20, 120, 150), 31)),
     "star_pulse": lambda: pulse_frames(lambda: tex_star(True, 35), lo=0.8, hi=1.1),
@@ -906,6 +928,33 @@ def alarm_lamp(kind):
     return m
 
 
+def oxygen_screen():
+    """The oxygen screen hanging on a wall, glass toward north: a dark case on the wall, a brass bezel with a cyan edge around a dark
+    glass of 14 x 10 pixels. The figures and the gauge are drawn on the glass by the game (client/hud/OxygenScreenRenderer), 2.65 px
+    in front of the wall at the plane z = 13.35 of this model; the blockstate turns the model to the four walls."""
+    m = Model("oxygen_screen", particle="brass_dark")
+    m.box((0, 2, 13.5), (16, 14, 16), {"side": "plate_dark", "north": "screen_glass", "south": "plate_dark"},
+          uv={"north": [0, 2, 16, 14]}, label="case")
+    m.box((0, 2, 12.5), (1, 14, 13.5), {"side": "brass_dark", "north": "brass", "up": "brass", "down": "brass_dark"}, label="bezel w")
+    m.box((15, 2, 12.5), (16, 14, 13.5), {"side": "brass_dark", "north": "brass", "up": "brass", "down": "brass_dark"}, label="bezel e")
+    m.box((1, 13, 12.5), (15, 14, 13.5), {"side": "brass_dark", "north": "brass", "up": "brass", "down": "brass_dark"}, label="bezel top")
+    m.box((1, 2, 12.5), (15, 3, 13.5), {"side": "brass_dark", "north": "brass", "up": "brass", "down": "brass_dark"}, label="bezel bottom")
+    # the cyan edge inside the opening: four thin bars, a hair proud of the glass
+    m.box((1, 12.5, 13.0), (15, 13, 13.5), {"north": "screen_edge", "down": "screen_edge"}, label="edge top")
+    m.box((1, 3, 13.0), (15, 3.5, 13.5), {"north": "screen_edge", "up": "screen_edge"}, label="edge bottom")
+    m.box((1, 3.5, 13.0), (1.5, 12.5, 13.5), {"north": "screen_edge", "east": "screen_edge"}, label="edge w")
+    m.box((14.5, 3.5, 13.0), (15, 12.5, 13.5), {"north": "screen_edge", "west": "screen_edge"}, label="edge e")
+    return m
+
+
+def oxygen_screen_blockstate():
+    """Facing: the model looks north, turned clockwise to the other walls."""
+    return {"variants": {"facing=north": {"model": "gscore:block/oxygen_screen"},
+                         "facing=east": {"model": "gscore:block/oxygen_screen", "y": 90},
+                         "facing=south": {"model": "gscore:block/oxygen_screen", "y": 180},
+                         "facing=west": {"model": "gscore:block/oxygen_screen", "y": 270}}}
+
+
 def alarm_blockstate():
     """Facing, mode (idle, low, alert), lit (the bright half of the pulse): the model of each state, turned to the face the lamp stands on."""
     rotation = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
@@ -1056,7 +1105,7 @@ MODELS = [genesis_core("world"), genesis_core("crystal"), genesis_core("item"), 
           silence_altar(), stellar_lantern(False), stellar_lantern(True), decoder(False), decoder(True), archive_terminal(),
           oxygen_collector("world"), oxygen_collector("rotor"), oxygen_collector("item"), stellar_harvester(False),
           stellar_harvester(True), silence_trophy(), alarm_lamp("off"), alarm_lamp("red_bright"), alarm_lamp("red_dim"),
-          alarm_lamp("amber_bright"), alarm_lamp("amber_dim")]
+          alarm_lamp("amber_bright"), alarm_lamp("amber_dim"), oxygen_screen()]
 
 # what the contact sheet draws: the parts the client turns are shown in place (the *_item models hold everything)
 PARTIAL = {"genesis_core", "genesis_core_crystal", "oxygen_collector", "oxygen_collector_rotor"}
@@ -1085,6 +1134,13 @@ def generate():
         write_json(ASSETS / f"models/block/{m.name}.json", m.json())
     write_json(ASSETS / "blockstates/alarm_lamp.json", alarm_blockstate())
     write_json(ASSETS / "models/item/alarm_lamp.json", {"parent": "gscore:block/alarm_lamp"})
+    write_json(ASSETS / "blockstates/oxygen_screen.json", oxygen_screen_blockstate())
+    # the icon looks at the glass head on (the model looks north, the default view of an item looks at the south face)
+    write_json(ASSETS / "models/item/oxygen_screen.json", {
+        "parent": "gscore:block/oxygen_screen",
+        "display": {"gui": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.95, 0.95, 0.95]},
+                    "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+                    "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.45, 0.45, 0.45]}}})
     # inventory and hand: the full model, with the part that the world renderer turns
     for block, full in ITEM_MODELS.items():
         write_json(ASSETS / f"models/item/{block}.json", {"parent": f"gscore:block/{full}"})

@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
  * The air zone alarm, on the screen of a player who stands in the room of an Oxygen Distributor that raised an alert (the server
- * decides, see {@code AirZones}, and sends the level): a klaxon for an air leak or no oxygen left, soft beeps for low oxygen, and a
+ * decides, see {@code AirZones}, and sends the level): a sci-fi ship siren (one 1.1 s loop unit, played again for each pulse) for an air leak or no oxygen left, soft beeps for low oxygen, and a
  * small steady line of text under the VESTA banner. The light is the base's own: the alarm lamps flash on the server
  * and the light of the room pulses red or amber (see {@link AlarmLight}, which reads {@link #level()}). The old glow on the edges of
  * the screen only shows when "Alarm outline" is on (Options, Music and Sounds, off by default). The sound repeats with each pulse
@@ -41,7 +41,7 @@ public final class AirAlarmHud {
     private static final ResourceLocation TEXT_LAYER = ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "air_alarm_text");
 
     /** Alert levels, as sent by the server: 1 oxygen low, 2 air leak, 3 oxygen out. Milliseconds between two pulses, by level. */
-    private static final long[] PERIOD_MS = {1000, 2400, 1100, 900};
+    private static final long[] PERIOD_MS = {1000, 2400, 1100, 1100};
     /** Strength of the light at the peak of a pulse, by level. */
     private static final float[] PEAK = {0.0F, 0.42F, 0.55F, 0.62F};
     private static final int[][] COLOR = {{205, 20, 18}, {255, 168, 20}, {205, 20, 18}, {205, 20, 18}};
@@ -66,6 +66,11 @@ public final class AirAlarmHud {
     /** True when the zone alarm may light up the world and the screen: the player is in an alert and it is not his own breath alarm that speaks. */
     public static boolean lightsUp(Minecraft minecraft) {
         return level > 0 && !quiet(minecraft) && OxygenAlarmHud.level() == 0;
+    }
+
+    /** True when the light of the room may turn red: the player is in an alert, whatever his own breath alarm does (the room is red all the same). */
+    public static boolean roomAlarm(Minecraft minecraft) {
+        return level > 0 && !quiet(minecraft);
     }
 
     /** The server says which alert the player is in now (0 none). Called on the main thread. */

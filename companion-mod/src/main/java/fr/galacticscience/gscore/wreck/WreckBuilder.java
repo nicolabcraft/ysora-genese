@@ -18,6 +18,7 @@ import fr.galacticscience.gscore.oxygen.AlarmLampBlock;
 import fr.galacticscience.gscore.oxygen.OxygenCollectorBlockEntity;
 import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
+import fr.galacticscience.gscore.oxygen.OxygenScreenBlock;
 import fr.galacticscience.gscore.oxygen.StellarHarvesterBlockEntity;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.ship.ShipModel;
@@ -1541,6 +1542,7 @@ public final class WreckBuilder {
         plan.put(foot.getX(), foot.getY(), foot.getZ(), Blocks.ORANGE_BED.defaultBlockState()
                 .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.FOOT));
         alarmLamps(f, floorY);
+        oxygenScreen(f, floorY);
         Block sconce = simplyLightBlock("wall_lamp_light_blue");
         if (sconce != null) {
             sconces(f, floorY, sconce);
@@ -1607,6 +1609,15 @@ public final class WreckBuilder {
                 }
             }
         }
+    }
+
+    /**
+     * The oxygen screen of the dome: on the white plating of the wall behind the machines, one block above the floor (at eye height),
+     * looking towards the middle of the dome. It shows the air of the room and flashes with the alarm (see {@code OxygenScreenBlock}).
+     */
+    private void oxygenScreen(Frame f, int floorY) {
+        putIfAir(cell(f, floorY, WALL_U - 1, 1, 0), OxygenRegistry.OXYGEN_SCREEN.get().defaultBlockState()
+                .setValue(OxygenScreenBlock.FACING, f.towardsU()));
     }
 
     private void putIfAir(BlockPos p, BlockState state) {

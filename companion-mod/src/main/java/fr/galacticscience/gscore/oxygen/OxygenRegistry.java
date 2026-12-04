@@ -59,6 +59,16 @@ public final class OxygenRegistry {
                     .lightLevel(AlarmLampBlock::light)
                     .sound(SoundType.METAL));
 
+    /** The oxygen screen of a base: the air of its room in percent and a gauge, amber when low, red and flashing in a leak (see {@link AirZones}). */
+    public static final DeferredBlock<OxygenScreenBlock> OXYGEN_SCREEN = BLOCKS.registerBlock("oxygen_screen",
+            OxygenScreenBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .noOcclusion()
+                    .strength(1.5F, 6.0F)
+                    .lightLevel(state -> 5)
+                    .sound(SoundType.METAL));
+
     public static final DeferredItem<BlockItem> OXYGEN_COLLECTOR_ITEM = ITEMS.registerItem("oxygen_collector",
             properties -> new TooltipBlockItem(OXYGEN_COLLECTOR.get(), properties, "tooltip.gscore.oxygen_collector", 3));
     public static final DeferredItem<BlockItem> STELLAR_HARVESTER_ITEM = ITEMS.registerItem("stellar_harvester",
@@ -66,6 +76,9 @@ public final class OxygenRegistry {
 
     public static final DeferredItem<BlockItem> ALARM_LAMP_ITEM = ITEMS.registerItem("alarm_lamp",
             properties -> new TooltipBlockItem(ALARM_LAMP.get(), properties, "tooltip.gscore.alarm_lamp", 2));
+
+    public static final DeferredItem<BlockItem> OXYGEN_SCREEN_ITEM = ITEMS.registerItem("oxygen_screen",
+            properties -> new TooltipBlockItem(OXYGEN_SCREEN.get(), properties, "tooltip.gscore.oxygen_screen", 2));
 
     /** Number of durability steps of the bar of a Star Shard. */
     public static final int SHARD_STEPS = 1000;
@@ -83,6 +96,10 @@ public final class OxygenRegistry {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlarmLampBlockEntity>> ALARM_LAMP_BE =
             BLOCK_ENTITIES.register("alarm_lamp", () ->
                     BlockEntityType.Builder.of(AlarmLampBlockEntity::new, ALARM_LAMP.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenScreenBlockEntity>> OXYGEN_SCREEN_BE =
+            BLOCK_ENTITIES.register("oxygen_screen", () ->
+                    BlockEntityType.Builder.of(OxygenScreenBlockEntity::new, OXYGEN_SCREEN.get()).build(null));
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
@@ -110,6 +127,7 @@ public final class OxygenRegistry {
             event.accept(OXYGEN_COLLECTOR_ITEM.get());
             event.accept(STELLAR_HARVESTER_ITEM.get());
             event.accept(ALARM_LAMP_ITEM.get());
+            event.accept(OXYGEN_SCREEN_ITEM.get());
             event.accept(STELLAR_SHARD.get());
             event.accept(DEAD_STAR_SHARD.get());
         }
