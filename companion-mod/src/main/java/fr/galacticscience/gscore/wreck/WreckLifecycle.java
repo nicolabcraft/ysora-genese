@@ -23,10 +23,11 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
  * wake up, inside the fuselage. The wake cell, the crash site and the dome are kept in {@link PlanetState} for the intro.
  * The world is marked as dealt with whatever happens, so the wreck never comes back and never lands on an old world.
  *
- * <p>With the intro on, the wreck itself is not written into the world yet (see {@link WreckBuilder#buildDeferred}): the crash
- * cinematic would show it standing there before the ship falls. It is written by {@link #completePending} when the ship hits the
- * ground in the cinematic, or at the latest when the cinematic ends, its player leaves, another player arrives or the server stops.
- * The emergency module is built at once, it is far away. If the server dies before the wreck is written, the world keeps no wreck.
+ * <p>With the intro on, nothing is written into the world yet (see {@link WreckBuilder#buildDeferred}): the crash cinematic would show
+ * the wreck standing there before the ship falls, and the dome of the emergency module under the module that comes down on its
+ * parachutes. The dome is written by {@link #completeDome} when the module touches the ground in the cinematic; the wreck by
+ * {@link #completePending} (the dome first, if it was not yet) when the ship hits the ground, or at the latest when the cinematic ends,
+ * its player leaves, another player arrives or the server stops. If the server dies before, the world keeps neither.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class WreckLifecycle {
@@ -73,6 +74,32 @@ public final class WreckLifecycle {
         }
     }
 
+    /** True while the dome is planned and not written. */
+    public static boolean isDomePending() {
+        WreckBuilder.Pending waiting = pending;
+        return waiting != null && waiting.isDomePending();
+    }
+
+    /**
+     * Writes the emergency module (dome, airlock, way out) when it is still waiting: the module of the cinematic has touched the
+     * ground. The wreck stays planned. Returns true when it wrote the dome.
+     */
+    public static boolean completeDome(MinecraftServer server) {
+        WreckBuilder.Pending waiting = pending;
+        if (waiting == null || !waiting.isDomePending()) {
+            return false;
+        }
+        try {
+            WreckBuilder.Result result = waiting.completeDome();
+            PlanetState.get(server).setWreckSites(result.spawn(), result.spawnYaw(), result.crash(), result.crashHeading(), result.domeSpawn());
+            LOGGER.info("Meridian dome written: dome spawn {}, bay {}", result.domeSpawn(), result.bay());
+            return true;
+        } catch (RuntimeException e) {
+            LOGGER.error("The Meridian dome could not be written", e);
+            return false;
+        }
+    }
+
     /** True while the wreck is planned and not written. */
     public static boolean isPending() {
         return pending != null;
@@ -87,6 +114,7 @@ public final class WreckLifecycle {
         if (waiting == null) {
             return false;
         }
+        completeDome(server);
         pending = null;
         try {
             WreckBuilder.Result result = waiting.complete();
