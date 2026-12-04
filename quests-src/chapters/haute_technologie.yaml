@@ -625,3 +625,86 @@ quests:
       - {type: item, item: gscore:ionic_processor, count: 4}
       - {type: xp_levels, amount: 20}
       - {type: loot, reward_table: caisse_ere6}
+
+  - id: hnn_matrice
+    dependencies: [hnn_chambre]
+    title: {fr: "La matrice de prédiction", en: "The prediction matrix"}
+    icon: hostilenetworks:prediction_matrix
+    description:
+      fr:
+        - "La &ematrice de prédiction&r est le carburant de la chambre de simulation : chaque cycle en consomme une. Le &ecadre de machine&r en donne plusieurs avec de la poussière, de l'obsidienne et des cristaux."
+        - ""
+        - "Produisez-en une pile avant de lancer un long entraînement."
+      en:
+        - "The &eprediction matrix&r is the simulation chamber's fuel: each cycle uses one. A &emachine frame&r gives several with dust, obsidian and crystals."
+        - ""
+        - "Produce a stack before starting a long training run."
+    tasks:
+      - {type: item, item: "hostilenetworks:prediction_matrix", count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_modeles
+    dependencies: [hnn_chambre]
+    title: {fr: "Les modèles de données", en: "Data models"}
+    icon: hostilenetworks:data_model
+    description:
+      fr:
+        - "Un &emodèle de données&r s'entraîne sur une créature : 4 niveaux, de « faible » à « pleine précision ». Chaque niveau améliore le butin du fabricateur de loot."
+        - ""
+        - "Choisissez d'abord les créatures qui lâchent des perles ou des os : ce sont les plus rentables."
+      en:
+        - "A &edata model&r trains on a creature: 4 tiers, from \"faint\" to \"self-aware\". Each tier improves the loot fabricator's output."
+        - ""
+        - "Pick creatures that drop pearls or bones first: they pay off best."
+    tasks:
+      - {type: item, item: "hostilenetworks:data_model"}
+      - {type: item, item: "hostilenetworks:blank_data_model", count: 2}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_centre
+    dependencies: [hnn_fabricateur]
+    optional: true
+    title: {fr: "Le centre de données", en: "The data center"}
+    icon: hostilenetworks:data_center
+    description:
+      fr:
+        - "Le &ecentre de données&r range vos modèles et les entraîne en arrière-plan avec de l'énergie. Pas besoin de rester devant la chambre."
+        - ""
+        - "Un port d'entrée/sortie permet de l'alimenter avec un réseau."
+      en:
+        - "The &edata center&r stores your models and trains them in the background using energy. No need to stay at the chamber."
+        - ""
+        - "An I/O port lets you feed it from a network."
+    tasks:
+      - {type: item, item: "hostilenetworks:data_center"}
+      - {type: item, item: "hostilenetworks:data_center_io_port"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_predictions
+    dependencies: [hnn_fabricateur]
+    optional: true
+    title: {fr: "Prédictions de dimension", en: "Dimension predictions"}
+    icon: hostilenetworks:nether_prediction
+    description:
+      fr:
+        - "Une &eprédiction&r (surface, Nether, End, Sylve) active le butin de sa dimension dans le fabricateur. Les modèles de créatures du Nether demandent la prédiction du Nether."
+        - ""
+        - "Choisissez la prédiction selon les ressources que vous voulez."
+      en:
+        - "A &eprediction&r (overworld, Nether, End, Sylve) unlocks that dimension's loot in the fabricator. Nether creature models need the Nether prediction."
+        - ""
+        - "Pick the prediction by the resources you want."
+    tasks:
+      - {type: item, item: "hostilenetworks:overworld_prediction"}
+      - {type: item, item: "hostilenetworks:nether_prediction"}
+      - {type: item, item: "hostilenetworks:end_prediction"}
+      - {type: item, item: "hostilenetworks:twilight_prediction"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}

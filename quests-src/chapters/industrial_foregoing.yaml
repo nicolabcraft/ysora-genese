@@ -1,0 +1,481 @@
+id: industrial_foregoing
+group: technologie
+icon: industrialforegoing:machine_frame_simple
+order: 14
+title: {fr: "Usine végétale", en: "The living factory"}
+subtitle: {fr: "Industrial Foregoing : cadres, champs, élevages, et foreuse laser", en: "Industrial Foregoing: frames, fields, ranches and laser drill"}
+quests:
+  - id: intro
+    dependencies: [biosphere:plastique]
+    title: {fr: "Une usine qui se débrouille", en: "A factory that manages itself"}
+    icon: industrialforegoing:machine_frame_simple
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Industrial Foregoing est l'usine de la biosphère : des machines qui coupent, plantent, élèvent et trient à votre place. VESTA les appelle « le potager mécanique »."
+        - ""
+        - "&eLes cadres de machine&r et les &eaméliorations&r forment l'ossature : ce chapitre vous guide du premier cadre à la foreuse laser."
+        - ""
+        - "Chaque machine consomme de l'énergie ou un fluide (latex, sang, biocarburant) : prévoyez un câblage avant de poser."
+      en:
+        - "Industrial Foregoing is the biosphere's factory: machines that cut, plant, breed and sort for you. VESTA calls them \"the mechanical vegetable patch\"."
+        - ""
+        - "&eMachine frames&r and &eupgrades&r form the backbone: this chapter guides you from the first frame to the laser drill."
+        - ""
+        - "Every machine uses energy or a fluid (latex, blood, biofuel): plan the wiring before you place."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: cadres
+    dependencies: [intro]
+    title: {fr: "Cadres de machine", en: "Machine frames"}
+    icon: industrialforegoing:machine_frame_simple
+    description:
+      fr:
+        - "Le cadre &esimple&r s'assemble à partir du cadre modeste de la biosphère. Plus haut viennent les cadres &eavancé&r et &esuprême&r, qui ouvrent les machines puissantes."
+        - ""
+        - "Fabriquez-en deux d'avance : presque chaque machine en réclame un."
+      en:
+        - "The &esimple&r frame is built from the biosphere's pity frame. Higher up come the &eadvanced&r and &esupreme&r frames, which open the powerful machines."
+        - ""
+        - "Make two in advance: almost every machine needs one."
+    tasks:
+      - {type: item, item: "industrialforegoing:machine_frame_simple", count: 2}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "industrialforegoing:plastic", count: 8}
+
+  - id: cadres_hauts
+    dependencies: [cadres, magnetosphere:processeur]
+    title: {fr: "Cadres avancé et suprême", en: "Advanced and supreme frames"}
+    icon: industrialforegoing:machine_frame_advanced
+    description:
+      fr:
+        - "Le cadre &eavancé&r demande un processeur ionique et le &esuprême&r un alliage plus fort : ce sont les cadres de la foreuse laser et de l'usine d'enchantement."
+        - ""
+        - "Gardez-en un de chaque pour les grosses machines."
+      en:
+        - "The &eadvanced&r frame asks for an ionic processor and the &esupreme&r one for a stronger alloy: these are the frames of the laser drill and the enchantment factory."
+        - ""
+        - "Keep one of each for the big machines."
+    tasks:
+      - {type: item, item: "industrialforegoing:machine_frame_advanced"}
+      - {type: item, item: "industrialforegoing:machine_frame_supreme"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: ameliorations
+    dependencies: [cadres]
+    title: {fr: "Les améliorations", en: "Upgrades"}
+    icon: industrialforegoing:speed_addon_tier_1
+    description:
+      fr:
+        - "Quatre familles : &evitesse&r, &eefficacité&r, &etraitement&r et &eportée&r. La vitesse fait tourner la machine plus vite mais consomme plus ; l'efficacité baisse la consommation."
+        - ""
+        - "Mettez deux améliorations de vitesse sur le broyeur et une d'efficacité sur le reste : la facture reste raisonnable."
+      en:
+        - "Four families: &espeed&r, &eefficiency&r, &eprocessing&r and &erange&r. Speed makes a machine run faster but costs more; efficiency lowers consumption."
+        - ""
+        - "Put two speed upgrades on the crusher and one efficiency on the rest: the bill stays reasonable."
+    tasks:
+      - {type: item, item: "industrialforegoing:speed_addon_tier_1"}
+      - {type: item, item: "industrialforegoing:efficiency_addon_tier_1"}
+      - {type: item, item: "industrialforegoing:range_addon_tier_0"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "industrialforegoing:speed_addon_tier_1"}
+
+  - id: generateurs
+    dependencies: [cadres]
+    title: {fr: "Générateurs de départ", en: "Starter generators"}
+    icon: industrialforegoing:pitiful_generator
+    description:
+      fr:
+        - "Le &egénérateur pitoyable&r brûle n'importe quel combustible pour un petit débit. Le &egénérateur de biocarburant&r, alimenté par la bioréaction, donne beaucoup plus."
+        - ""
+        - "L'un et l'autre alimentent les câbles RF habituels : ne gaspillez pas de place avec un câblage spécial."
+      en:
+        - "The &epitiful generator&r burns any fuel for a small output. The &ebiofuel generator&r, fed by bioreaction, gives much more."
+        - ""
+        - "Both feed the usual RF cables: do not waste space on special wiring."
+    tasks:
+      - {type: item, item: "industrialforegoing:pitiful_generator"}
+      - {type: item, item: "industrialforegoing:biofuel_generator"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "minecraft:coal", count: 8}
+
+  - id: plantes
+    dependencies: [cadres]
+    title: {fr: "Semer et récolter", en: "Sow and harvest"}
+    icon: industrialforegoing:plant_sower
+    description:
+      fr:
+        - "Trois machines font un champ complet : le &esemeur&r plante, le &erécolteur&r coupe, le &efertilisant&r pousse. Un champ 5x5 les couvre toutes avec une amélioration de portée."
+        - ""
+        - "La terre doit être labourée : une bêche automatique vous épargne le travail."
+      en:
+        - "Three machines make a full field: the &esower&r plants, the &egatherer&r cuts, the &efertilizer&r speeds growth. A 5x5 field covers them all with one range upgrade."
+        - ""
+        - "The soil must be tilled: an automatic hoe spares you the work."
+    tasks:
+      - {type: item, item: "industrialforegoing:plant_sower"}
+      - {type: item, item: "industrialforegoing:plant_gatherer"}
+      - {type: item, item: "industrialforegoing:plant_fertilizer"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "industrialforegoing:fertilizer", count: 8}
+
+  - id: hydroponie
+    dependencies: [plantes]
+    optional: true
+    title: {fr: "Lits hydroponiques", en: "Hydroponic beds"}
+    icon: industrialforegoing:hydroponic_bed
+    description:
+      fr:
+        - "Le &elit hydroponique&r fait pousser une plante dans l'eau et l'engrais, sans terre ni soleil. Compact, il convient à la salle technique."
+        - ""
+        - "Le lit &esimulé&r remplace l'eau par une simulation et demande un processeur."
+      en:
+        - "The &ehydroponic bed&r grows a plant in water and fertilizer, with no soil or sun. Compact, it suits the technical room."
+        - ""
+        - "The &esimulated&r bed replaces water with a simulation and needs a processor."
+    tasks:
+      - {type: item, item: "industrialforegoing:hydroponic_bed"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "industrialforegoing:fertilizer", count: 8}
+
+  - id: eleveur
+    dependencies: [cadres]
+    title: {fr: "L'éleveur", en: "The rancher"}
+    icon: industrialforegoing:animal_rancher
+    description:
+      fr:
+        - "L'&eéleveur&r tond les moutons, trait les vaches et prend les œufs sans abîmer les bêtes. L'&enourrisseur&r garde l'enclos plein, le &eséparateur de bébés&r les écarte des adultes."
+        - ""
+        - "Une seule vache bien traitée vaut un seau de lait toutes les quelques secondes."
+      en:
+        - "The &erancher&r shears sheep, milks cows and takes eggs without hurting the animals. The &efeeder&r keeps the pen full, the &ebaby separator&r keeps young ones away from adults."
+        - ""
+        - "A single well-treated cow is worth a bucket of milk every few seconds."
+    tasks:
+      - {type: item, item: "industrialforegoing:animal_rancher"}
+      - {type: item, item: "industrialforegoing:animal_feeder"}
+      - {type: item, item: "industrialforegoing:animal_baby_separator"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:wheat", count: 16}
+
+  - id: latex_chaine
+    dependencies: [intro]
+    title: {fr: "La chaîne du latex", en: "The latex chain"}
+    icon: industrialforegoing:latex_processing_unit
+    description:
+      fr:
+        - "Le &eextracteur de fluide&r tire du latex d'un arbre à caoutchouc, l'&eunité de traitement&r le transforme en caoutchouc puis en plastique. Cette chaîne alimente toutes les recettes de plastique du pack."
+        - ""
+        - "Plantez un bosquet de trois arbres : un seul s'épuise vite."
+      en:
+        - "The &efluid extractor&r draws latex from a rubber tree, the &eprocessing unit&r turns it into rubber then plastic. This chain feeds every plastic recipe in the pack."
+        - ""
+        - "Plant a grove of three trees: a single one runs dry quickly."
+    tasks:
+      - {type: item, item: "industrialforegoing:latex_processing_unit"}
+      - {type: item, item: "industrialforegoing:latex_bucket"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "industrialforegoing:plastic", count: 8}
+
+  - id: tueur
+    dependencies: [cadres]
+    title: {fr: "L'usine à tuer", en: "The slaughter factory"}
+    icon: industrialforegoing:mob_slaughter_factory
+    description:
+      fr:
+        - "L'&eusine d'abattage&r récupère le butin, l'&eécraseur&r en tire de la viande liquide et du limon rose. Combinez-la avec une zone d'apparition de monstres pour une ferme à expérience."
+        - ""
+        - "Posez un détecteur de créatures pour arrêter la machine quand la zone est vide."
+      en:
+        - "The &eslaughter factory&r collects loot, the &ecrusher&r draws liquid meat and pink slime from it. Combine it with a mob spawning area for an experience farm."
+        - ""
+        - "Place a mob detector to stop the machine when the area is empty."
+    tasks:
+      - {type: item, item: "industrialforegoing:mob_slaughter_factory"}
+      - {type: item, item: "industrialforegoing:mob_crusher"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: viande_rose
+    dependencies: [tueur]
+    title: {fr: "Viande liquide et limon rose", en: "Liquid meat and pink slime"}
+    icon: industrialforegoing:pink_slime_bucket
+    description:
+      fr:
+        - "La &eviande liquide&r nourrit le nourrisseur de viande et la &echambre de stase&r ; le &elimon rose&r devient un lingot de limon rose, matériau d'ingénierie de la machine."
+        - ""
+        - "Stockez les deux dans des réservoirs séparés pour ne rien mélanger."
+      en:
+        - "&eLiquid meat&r feeds the meat feeder and the &estasis chamber&r; &epink slime&r becomes a pink slime ingot, an engineering material for the machine."
+        - ""
+        - "Store the two in separate tanks to avoid mixing."
+    tasks:
+      - {type: item, item: "industrialforegoing:meat_bucket"}
+      - {type: item, item: "industrialforegoing:pink_slime_bucket"}
+      - {type: item, item: "industrialforegoing:pink_slime_ingot"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "industrialforegoing:pink_slime_ingot", count: 2}
+
+  - id: bioreaction
+    dependencies: [generateurs]
+    title: {fr: "La bioréaction", en: "Bioreaction"}
+    icon: industrialforegoing:bioreactor
+    description:
+      fr:
+        - "Le &ebioréacteur&r transforme des déchets organiques en biocarburant. La &efermentation&r des aliments et le compostage d'eaux usées alimentent la même file."
+        - ""
+        - "Alimentez-le de graines, de légumes ou de fleurs : il accepte presque tout ce qui est végétal."
+      en:
+        - "The &ebioreactor&r turns organic waste into biofuel. &eFermentation&r of food and sewage composting feed the same line."
+        - ""
+        - "Feed it seeds, vegetables or flowers: it accepts nearly everything plant-based."
+    tasks:
+      - {type: item, item: "industrialforegoing:bioreactor"}
+      - {type: item, item: "industrialforegoing:biofuel_bucket"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: egouts
+    dependencies: [bioreaction]
+    optional: true
+    title: {fr: "Égouts et compost", en: "Sewers and compost"}
+    icon: industrialforegoing:sewage_composter
+    description:
+      fr:
+        - "Le &eégout&r récolte les eaux usées de vos animaux et le &ecomposteur d'eaux usées&r en fait un engrais. Un cycle complet transforme les déchets d'une ferme en nourriture pour la suivante."
+        - ""
+        - "Posez l'égout en dessous de la ferme, par gravité."
+      en:
+        - "The &esewer&r collects your animals' sewage and the &esewage composter&r turns it into fertilizer. A full cycle turns one farm's waste into the next farm's food."
+        - ""
+        - "Place the sewer below the farm, by gravity."
+    tasks:
+      - {type: item, item: "industrialforegoing:sewer"}
+      - {type: item, item: "industrialforegoing:sewage_composter"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "industrialforegoing:fertilizer", count: 8}
+
+  - id: pierre
+    dependencies: [cadres]
+    title: {fr: "L'usine de pierre", en: "The stonework factory"}
+    icon: industrialforegoing:material_stonework_factory
+    description:
+      fr:
+        - "L'&eusine de pierre&r produit pierre, andésite, granite, diorite et plus, avec seulement de l'eau et de la lave. Placez-la dans la salle technique : plus besoin d'aller creuser pour le béton et la construction."
+        - ""
+        - "Le mode se règle avec un objet de la pierre voulue dans la machine."
+      en:
+        - "The &estonework factory&r produces stone, andesite, granite, diorite and more with just water and lava. Place it in the technical room: no more digging for concrete and building."
+        - ""
+        - "The mode is set with an item of the wanted stone in the machine."
+    tasks:
+      - {type: item, item: "industrialforegoing:material_stonework_factory"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:cobblestone", count: 32}
+
+  - id: fluides
+    dependencies: [cadres]
+    title: {fr: "Gestion des fluides", en: "Fluid management"}
+    icon: industrialforegoing:fluid_collector
+    description:
+      fr:
+        - "Le &ecollecteur de fluides&r aspire une source en dessous, le &eplaceur&r en dépose une. Il suffit de deux machines pour déplacer de l'eau ou de la lave sans seau."
+        - ""
+        - "Un tuyau Pipez entre les deux transforme le tout en pompe."
+      en:
+        - "The &efluid collector&r sucks up a source below, the &eplacer&r drops one. Two machines are enough to move water or lava without a bucket."
+        - ""
+        - "A Pipez pipe between the two turns it into a pump."
+    tasks:
+      - {type: item, item: "industrialforegoing:fluid_collector"}
+      - {type: item, item: "industrialforegoing:fluid_placer"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:bucket", count: 2}
+
+  - id: blocs
+    dependencies: [cadres]
+    optional: true
+    title: {fr: "Placer et casser", en: "Place and break"}
+    icon: industrialforegoing:block_placer
+    description:
+      fr:
+        - "Le &eplaceur de blocs&r pose ce qu'on lui donne, le &ecasseur&r détruit ce qui est devant. Les deux ensemble donnent une mine à pierre sans bruit, ou un mur qui se construit tout seul."
+        - ""
+        - "Une amélioration de portée augmente la distance."
+      en:
+        - "The &eblock placer&r places what it is given, the &ebreaker&r destroys what is in front. Together they make a silent stone quarry, or a wall that builds itself."
+        - ""
+        - "A range upgrade increases the distance."
+    tasks:
+      - {type: item, item: "industrialforegoing:block_placer"}
+      - {type: item, item: "industrialforegoing:block_breaker"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:iron_ingot", count: 8}
+
+  - id: enchantement
+    dependencies: [cadres_hauts]
+    title: {fr: "L'enchantement industriel", en: "Industrial enchantment"}
+    icon: industrialforegoing:enchantment_applicator
+    description:
+      fr:
+        - "L'&eapplicateur&r colle un livre à un objet, l'&eextracteur&r retire les enchantements d'un objet pour refaire un livre, le &etrieur&r range les livres. La &efactory&r fait le tout automatiquement."
+        - ""
+        - "Pratique pour recycler les enchantements d'équipement abîmé."
+      en:
+        - "The &eapplicator&r fuses a book onto an item, the &eextractor&r removes enchantments from an item to remake a book, the &esorter&r stores books. The &efactory&r does the whole thing automatically."
+        - ""
+        - "Handy for recycling enchantments of worn gear."
+    tasks:
+      - {type: item, item: "industrialforegoing:enchantment_applicator"}
+      - {type: item, item: "industrialforegoing:enchantment_extractor"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: dissolution
+    dependencies: [cadres_hauts]
+    title: {fr: "La chambre de dissolution", en: "The dissolution chamber"}
+    icon: industrialforegoing:dissolution_chamber
+    description:
+      fr:
+        - "La &echambre de dissolution&r fabrique les lentilles laser, les cadres suprêmes et d'autres objets depuis des objets et un fluide (éther, essence). Elle dépend de la chaîne du latex."
+        - ""
+        - "Les recettes se voient dans JEI sous « Dissolution »."
+      en:
+        - "The &edissolution chamber&r makes laser lenses, supreme frames and other items from items and a fluid (ether, essence). It depends on the latex chain."
+        - ""
+        - "Recipes appear in JEI under \"Dissolution\"."
+    tasks:
+      - {type: item, item: "industrialforegoing:dissolution_chamber"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: foreuse_laser
+    dependencies: [dissolution, magnetosphere:processeur]
+    title: {fr: "La foreuse laser", en: "The laser drill"}
+    icon: industrialforegoing:laser_drill
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "La &eforeuse laser&r est le grand projet d'Industrial Foregoing : elle perce un minerai précis, avec une &ebase laser&r (minerai ou fluide) et une &elentille&r colorée qui choisit le type de minerai. Sa recette exige un processeur ionique dans ce pack."
+        - ""
+        - "Sa base à minerais exige l'alliage de Résonance."
+      en:
+        - "The &elaser drill&r is Industrial Foregoing's big project: it bores a specific ore, with a &elaser base&r (ore or fluid) and a coloured &elens&r that picks the ore type. Its recipe demands an ionic processor in this pack."
+        - ""
+        - "Its ore base demands Resonance alloy."
+    tasks:
+      - {type: item, item: "industrialforegoing:laser_drill"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: laser_base
+    dependencies: [foreuse_laser, magnetosphere:alliage]
+    title: {fr: "La base laser", en: "The laser base"}
+    icon: industrialforegoing:ore_laser_base
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "La &ebase à minerais&r et la &ebase à fluides&r se posent autour de la foreuse, une lentille entre elles. Compter 3 bases par foreuse pour un bon débit."
+        - ""
+        - "La lentille choisit le minerai : changez-la pour changer de ressource."
+      en:
+        - "The &eore base&r and the &efluid base&r are placed around the drill, a lens between them. Count 3 bases per drill for good throughput."
+        - ""
+        - "The lens picks the ore: swap it to change resource."
+    tasks:
+      - {type: item, item: "industrialforegoing:ore_laser_base"}
+      - {type: item, item: "industrialforegoing:fluid_laser_base"}
+      - {type: item, item: "industrialforegoing:blue_laser_lens"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: mycelial
+    dependencies: [bioreaction, magnetosphere:processeur]
+    optional: true
+    title: {fr: "Les générateurs mycéliens", en: "Mycelial generators"}
+    icon: industrialforegoing:mycelial_reactor
+    description:
+      fr:
+        - "Le &eréacteur mycélien&r est une famille de générateurs : chaque type brûle une matière différente (nourriture, magma, potions, explosifs, essence de nether...) pour du RF. Branchez-les sur un même câble et laissez-les se partager la charge."
+        - ""
+        - "La nourriture culinaire est le plus simple à automatiser."
+      en:
+        - "The &emycelial reactor&r is a family of generators: each type burns a different matter (food, magma, potions, explosives, nether essence...) for RF. Wire them onto one cable and let them share the load."
+        - ""
+        - "The culinary one is the easiest to automate."
+    tasks:
+      - {type: item, item: "industrialforegoing:mycelial_reactor"}
+      - {type: item, item: "industrialforegoing:mycelial_culinary"}
+      - {type: item, item: "industrialforegoing:mycelial_furnace"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: marin
+    dependencies: [fluides]
+    optional: true
+    title: {fr: "Le pêcheur marin", en: "The marine fisher"}
+    icon: industrialforegoing:marine_fisher
+    description:
+      fr:
+        - "Le &epêcheur marin&r pêche sans canne dans l'eau en dessous de lui. Combiné à l'éleveur, il fait une ferme de nourriture complète et silencieuse."
+        - ""
+        - "Il a besoin d'au moins 9 cases d'eau."
+      en:
+        - "The &emarine fisher&r fishes without a rod in the water below it. Combined with the rancher, it makes a complete, silent food farm."
+        - ""
+        - "It needs at least 9 water blocks."
+    tasks:
+      - {type: item, item: "industrialforegoing:marine_fisher"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:cooked_cod", count: 8}
+
+  - id: duplicateur
+    dependencies: [tueur, cadres_hauts]
+    optional: true
+    title: {fr: "Le duplicateur de créatures", en: "The mob duplicator"}
+    icon: industrialforegoing:mob_duplicator
+    description:
+      fr:
+        - "Le &eduplicateur&r clone une créature capturée avec l'outil d'emprisonnement. Pas de monstre-boss, mais tous les animaux et les monstres communs."
+        - ""
+        - "Idéal pour un élevage de créatures rares dont vous avez un seul exemplaire."
+      en:
+        - "The &eduplicator&r clones a creature captured with the imprisonment tool. No boss mobs, but all animals and common monsters."
+        - ""
+        - "Ideal for breeding rare creatures of which you only have one specimen."
+    tasks:
+      - {type: item, item: "industrialforegoing:mob_duplicator"}
+      - {type: item, item: "industrialforegoing:mob_imprisonment_tool"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}

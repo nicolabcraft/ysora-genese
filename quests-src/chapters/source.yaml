@@ -538,3 +538,230 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: charmes
+    dependencies: [familier]
+    title: {fr: "Charmes de familiers", en: "Familiar charms"}
+    icon: ars_nouveau:starbuncle_charm
+    description:
+      fr:
+        - "Un &echarme&r invoque un familier avec un clic droit : &eStarbuncle&r (transporte), &eWixie&r (fabrique), &eWhirlisprig&r (cultive), &eDrygmy&r (produit des gemmes), &eGolem&r (garde). Un charme se pose, se règle et se range."
+        - ""
+        - "Une bête bien nommée se retrouve plus facilement."
+      en:
+        - "A &echarm&r summons a familiar on right click: &eStarbuncle&r (carries), &eWixie&r (crafts), &eWhirlisprig&r (grows), &eDrygmy&r (produces gems), &eGolem&r (guards). A charm is placed, set and stored."
+        - ""
+        - "A well-named creature is easier to find."
+    tasks:
+      - {type: item, item: "ars_nouveau:starbuncle_charm"}
+      - {type: item, item: "ars_nouveau:wixie_charm"}
+      - {type: item, item: "ars_nouveau:whirlisprig_charm"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "ars_nouveau:source_gem", count: 4}
+
+  - id: drygmy
+    dependencies: [charmes]
+    optional: true
+    title: {fr: "Drygmy et golem", en: "Drygmy and golem"}
+    icon: ars_nouveau:drygmy_charm
+    description:
+      fr:
+        - "Le &eDrygmy&r produit des gemmes de source à partir de la source ambiante, le &egolem d'améthyste&r protège votre base et récolte les amas d'améthyste."
+        - ""
+        - "Le Drygmy est trop lent seul : prévoyez-en trois."
+      en:
+        - "The &eDrygmy&r produces source gems from ambient source, the &eamethyst golem&r protects your base and harvests amethyst clusters."
+        - ""
+        - "A lone Drygmy is too slow: plan on three."
+    tasks:
+      - {type: item, item: "ars_nouveau:drygmy_charm"}
+      - {type: item, item: "ars_nouveau:amethyst_golem_charm"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: sourcelinks
+    dependencies: [reseau_source]
+    title: {fr: "Plus de prises de source", en: "More sourcelinks"}
+    icon: ars_nouveau:vitalic_sourcelink
+    description:
+      fr:
+        - "Chaque &eprise de source&r récolte la source d'un événement : la &evitalique&r quand une créature meurt, l'&ealchimique&r pour les potions, la &emycélienne&r avec la nourriture, la &evolcanique&r avec la lave."
+        - ""
+        - "Une ferme à monstres près de la vitalique produit de la source sans aide."
+      en:
+        - "Each &esourcelink&r harvests source from an event: the &evitalic&r when a creature dies, the &ealchemical&r for potions, the &emycelial&r with food, the &evolcanic&r with lava."
+        - ""
+        - "A mob farm near the vitalic one produces source on its own."
+    tasks:
+      - {type: item, item: "ars_nouveau:vitalic_sourcelink"}
+      - {type: item, item: "ars_nouveau:alchemical_sourcelink"}
+      - {type: item, item: "ars_nouveau:mycelial_sourcelink"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: apparatus_coeur
+    dependencies: [biosphere:appareil]
+    title: {fr: "Le cœur arcanique", en: "The arcane core"}
+    icon: ars_nouveau:arcane_core
+    description:
+      fr:
+        - "Le &ecœur arcanique&r est un composant de l'appareil d'enchantement et de la chambre d'imprégnation. Il vous en faut un par machine."
+        - ""
+        - "Un bloc de gemme de source à côté donne un bonus de vitesse."
+      en:
+        - "The &earcane core&r is a component of the enchanting apparatus and imbuement chamber. You need one per machine."
+        - ""
+        - "A source gem block next to it gives a speed bonus."
+    tasks:
+      - {type: item, item: "ars_nouveau:arcane_core"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: essences
+    dependencies: [biosphere:appareil]
+    title: {fr: "Les essences élémentaires", en: "Elemental essences"}
+    icon: ars_nouveau:fire_essence
+    description:
+      fr:
+        - "Les &eessences&r (feu, eau, air, terre, manipulation, conjuration, abjuration) se fabriquent à la chambre d'imprégnation. Elles servent aux focus et aux armes."
+        - ""
+        - "Une essence de chaque pour monter un grimoire de maître."
+      en:
+        - "The &eessences&r (fire, water, air, earth, manipulation, conjuration, abjuration) are made at the imbuement chamber. They serve focuses and weapons."
+        - ""
+        - "One of each is needed to build a master spellbook."
+    tasks:
+      - {type: item, item: "ars_nouveau:fire_essence"}
+      - {type: item, item: "ars_nouveau:water_essence"}
+      - {type: item, item: "ars_nouveau:air_essence"}
+      - {type: item, item: "ars_nouveau:earth_essence"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: essences_hautes
+    dependencies: [essences]
+    optional: true
+    title: {fr: "Essences supérieures", en: "Higher essences"}
+    icon: ars_nouveau:manipulation_essence
+    description:
+      fr:
+        - "Les &eessences de manipulation, de conjuration et d'abjuration&r servent aux glyphes puissants et aux charmes avancés."
+        - ""
+        - "Les grimoires de l'archimage n'en veulent pas moins de dix."
+      en:
+        - "The &emanipulation, conjuration and abjuration essences&r serve powerful glyphs and advanced charms."
+        - ""
+        - "Archmage spellbooks want no fewer than ten."
+    tasks:
+      - {type: item, item: "ars_nouveau:manipulation_essence"}
+      - {type: item, item: "ars_nouveau:conjuration_essence"}
+      - {type: item, item: "ars_nouveau:abjuration_essence"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: anneaux
+    dependencies: [maitrise]
+    title: {fr: "Anneaux et amulettes", en: "Rings and amulets"}
+    icon: ars_nouveau:ring_of_lesser_discount
+    description:
+      fr:
+        - "Les &eanneaux de réduction&r baissent le coût en mana des sorts, les &eamulettes&r augmentent ou régénèrent votre mana. Porter deux anneaux et une amulette change la manière dont on lance les sorts longs."
+        - ""
+        - "Les anneaux se cumulent, pas les amulettes."
+      en:
+        - "&eDiscount rings&r lower the mana cost of spells, &eamulets&r raise or regenerate your mana. Wearing two rings and an amulet changes how you cast long spells."
+        - ""
+        - "Rings stack, amulets do not."
+    tasks:
+      - {type: item, item: "ars_nouveau:ring_of_lesser_discount"}
+      - {type: item, item: "ars_nouveau:amulet_of_mana_boost"}
+      - {type: item, item: "ars_nouveau:amulet_of_mana_regen"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: anneaux_sup
+    dependencies: [anneaux]
+    optional: true
+    title: {fr: "Anneaux supérieurs", en: "Greater rings"}
+    icon: ars_nouveau:ring_of_greater_discount
+    description:
+      fr:
+        - "Les &eanneaux supérieurs&r demandent des essences et un anneau de base. Ils font baisser le coût d'un sort de moitié, ce qui compte pour les rituels de longue durée."
+        - ""
+        - "La ceinture de cadeaux instables est une curiosité à garder en poche."
+      en:
+        - "&eGreater rings&r need essences and a base ring. They halve a spell's cost, which matters for long-running rituals."
+        - ""
+        - "The belt of unstable gifts is a curiosity to keep in your pocket."
+    tasks:
+      - {type: item, item: "ars_nouveau:ring_of_greater_discount"}
+      - {type: item, item: "ars_nouveau:belt_of_unstable_gifts"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: sourcier
+    dependencies: [livre_sorts]
+    optional: true
+    title: {fr: "La baguette du sourcier", en: "The dowsing rod"}
+    icon: ars_nouveau:dowsing_rod
+    description:
+      fr:
+        - "La &ebaguette du sourcier&r repère des blocs sous terre selon le glyphe gravé. Aucun détecteur n'est aussi discret."
+        - ""
+        - "Gravez-y le minerai à chercher."
+      en:
+        - "The &edowsing rod&r spots blocks underground according to the glyph engraved. No detector is as discreet."
+        - ""
+        - "Engrave the ore you want to find."
+    tasks:
+      - {type: item, item: "ars_nouveau:dowsing_rod"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "ars_nouveau:source_gem", count: 4}
+
+  - id: gemme_xp
+    dependencies: [usine_source]
+    optional: true
+    title: {fr: "Les gemmes d'expérience", en: "Experience gems"}
+    icon: ars_nouveau:experience_gem
+    description:
+      fr:
+        - "La &egemme d'expérience&r stocke des niveaux sous forme d'objet : elle se plie en poche et se rend à la demande. Pratique pour déplacer ses niveaux entre deux mondes."
+        - ""
+        - "Elle s'obtient à l'imprégnation avec de l'expérience en bouteille."
+      en:
+        - "The &eexperience gem&r stores levels as an item: it folds into your pocket and gives back on demand. Handy to move your levels between two worlds."
+        - ""
+        - "It is made at imbuement with bottled experience."
+    tasks:
+      - {type: item, item: "ars_nouveau:experience_gem"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: xp_levels, amount: 2}
+
+  - id: bookwyrm
+    dependencies: [charmes]
+    optional: true
+    title: {fr: "Le ver de bibliothèque", en: "The bookwyrm"}
+    icon: ars_nouveau:bookwyrm_charm
+    description:
+      fr:
+        - "Le &ever de bibliothèque&r organise un entrepôt de source : il trie les coffres liés au dépôt. Sa gemme se trouve dans la bibliothèque arcanique."
+        - ""
+        - "Un bookwyrm par dépôt est un maximum."
+      en:
+        - "The &ebookwyrm&r organises a source repository: it sorts the chests linked to the depot. Its gem is found in the arcane library."
+        - ""
+        - "One bookwyrm per depot is the maximum."
+    tasks:
+      - {type: item, item: "ars_nouveau:bookwyrm_charm"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}

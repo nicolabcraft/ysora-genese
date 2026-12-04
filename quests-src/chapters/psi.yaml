@@ -91,3 +91,233 @@ quests:
       - {type: item, item: psi:spell_bullet, count: 4}
     rewards:
       - {type: xp, amount: 40}
+
+  - id: metaux
+    dependencies: [poussiere]
+    title: {fr: "Psimétal et ses variantes", en: "Psimetal and its variants"}
+    icon: psi:psimetal
+    description:
+      fr:
+        - "Le &epsimétal&r se fond avec de la poussière psionique dans un cadre de fer. Les lingots d'&eivoire&r et d'&eébène&r en sont deux variantes teintées, qui servent aux cadres de CAD avancés."
+        - ""
+        - "Fondez par lots de huit : le cadre ne coûte presque rien."
+      en:
+        - "&ePsimetal&r is smelted from psionic dust in an iron frame. The &eivory&r and &eebony&r ingots are two tinted variants, used by advanced CAD frames."
+        - ""
+        - "Smelt in batches of eight: the frame costs almost nothing."
+    tasks:
+      - {type: item, item: "psi:psimetal", count: 4}
+      - {type: item, item: "psi:ivory_psimetal"}
+      - {type: item, item: "psi:ebony_psimetal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "psi:psidust", count: 8}
+
+  - id: cadres
+    dependencies: [metaux]
+    title: {fr: "Les cadres de CAD", en: "CAD frames"}
+    icon: psi:cad_assembly_psimetal
+    description:
+      fr:
+        - "Le &ecadre&r est l'ossature du CAD : fer, or, psimétal, ivoire ou ébène. Il fixe la puissance maximale que le cœur peut délivrer, donc la taille des sorts."
+        - ""
+        - "Un cadre d'ébène ou d'ivoire change la couleur de votre CAD, sans effet de puissance."
+      en:
+        - "The &eframe&r is the CAD's skeleton: iron, gold, psimetal, ivory or ebony. It sets the maximum power the core can deliver, hence spell size."
+        - ""
+        - "An ebony or ivory frame changes your CAD's colour, with no power effect."
+    tasks:
+      - {type: item, item: "psi:cad_assembly_iron"}
+      - {type: item, item: "psi:cad_assembly_gold"}
+      - {type: item, item: "psi:cad_assembly_psimetal"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: coeurs
+    dependencies: [cadres, magnetosphere:bobine]
+    title: {fr: "Les cœurs de CAD", en: "CAD cores"}
+    icon: psi:cad_core_overclocked
+    description:
+      fr:
+        - "Le &ecœur&r fixe la vitesse de calcul du CAD. Le cœur de base suffit pour vos premiers sorts, le &esuralimenté&r double la puissance, le &econducteur&r aide les sorts de détection."
+        - ""
+        - "Choisissez le cœur selon vos sorts : un sort lourd sur un petit cœur échoue."
+      en:
+        - "The &ecore&r sets the CAD's processing speed. The basic core is enough for your first spells, the &eoverclocked&r doubles power, the &econductive&r helps detection spells."
+        - ""
+        - "Pick the core to suit your spells: a heavy spell on a small core fails."
+    tasks:
+      - {type: item, item: "psi:cad_core_overclocked"}
+      - {type: item, item: "psi:cad_core_conductive"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: coeurs_hyper
+    dependencies: [coeurs]
+    optional: true
+    title: {fr: "Cœurs hyperfréquence et radiatif", en: "Hyperclocked and radiative cores"}
+    icon: psi:cad_core_hyperclocked
+    description:
+      fr:
+        - "Le &ecœur hyperfréquence&r et le &ecœur radiatif&r sont les plus puissants. Ils demandent une gemme psionique et l'alliage de Résonance : c'est le CAD du joueur qui lance des boules de feu à la chaîne."
+        - ""
+        - "Le radiatif s'échauffe vite : vérifiez votre jauge de mana."
+      en:
+        - "The &ehyperclocked core&r and &eradiative core&r are the most powerful. They need a psigem and Resonance alloy: the CAD of a player who chain-casts fireballs."
+        - ""
+        - "The radiative one heats up fast: watch your mana gauge."
+    tasks:
+      - {type: item, item: "psi:cad_core_hyperclocked"}
+      - {type: item, item: "psi:cad_core_radiative"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: sockets
+    dependencies: [cadres]
+    title: {fr: "Les prises de CAD", en: "CAD sockets"}
+    icon: psi:cad_socket_basic
+    description:
+      fr:
+        - "La &eprise&r fixe le nombre de bits que le sort peut contenir. La prise basique en a peu ; &esignaling&r, &elarge&r, &etransmissive&r et &ehuge&r en ajoutent, à chaque fois en échange de matière plus rare."
+        - ""
+        - "Choisissez d'abord le sort, ensuite la prise."
+      en:
+        - "The &esocket&r sets how many bits a spell can hold. The basic socket has few; &esignaling&r, &elarge&r, &etransmissive&r and &ehuge&r add more, each for rarer material."
+        - ""
+        - "Pick the spell first, then the socket."
+    tasks:
+      - {type: item, item: "psi:cad_socket_basic"}
+      - {type: item, item: "psi:cad_socket_signaling"}
+      - {type: item, item: "psi:cad_socket_large"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "psi:psigem", count: 2}
+
+  - id: sockets_hauts
+    dependencies: [sockets]
+    optional: true
+    title: {fr: "Prises haut de gamme", en: "High-end sockets"}
+    icon: psi:cad_socket_huge
+    description:
+      fr:
+        - "Les prises &etransmissive&r et &ehuge&r demandent une gemme psionique. Elles contiennent les plus grands sorts : une prise &ehuge&r permet d'écrire de vraies boucles et des conditions."
+        - ""
+        - "Au lieu de faire un sort énorme, séparez-le sur deux balles."
+      en:
+        - "The &etransmissive&r and &ehuge&r sockets need a psigem. They hold the biggest spells: a &ehuge&r socket lets you write real loops and conditions."
+        - ""
+        - "Instead of one huge spell, split it across two bullets."
+    tasks:
+      - {type: item, item: "psi:cad_socket_transmissive"}
+      - {type: item, item: "psi:cad_socket_huge"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: batteries
+    dependencies: [cadres]
+    title: {fr: "Les batteries de CAD", en: "CAD batteries"}
+    icon: psi:cad_battery_basic
+    description:
+      fr:
+        - "La &ebatterie&r stocke du psi pour les sorts qui dépassent votre réserve naturelle. Basique, &eétendue&r puis &eultradense&r : chacune multiplie la réserve par une grande valeur."
+        - ""
+        - "Un sort lancé à vide épuise votre santé : n'oubliez pas la batterie."
+      en:
+        - "The &ebattery&r stores psi for spells that exceed your natural pool. Basic, &eextended&r then &eultradense&r: each multiplies the pool significantly."
+        - ""
+        - "A spell cast on empty drains your health: do not forget the battery."
+    tasks:
+      - {type: item, item: "psi:cad_battery_basic"}
+      - {type: item, item: "psi:cad_battery_extended"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "psi:psigem", count: 2}
+
+  - id: disque
+    dependencies: [programmeur]
+    title: {fr: "Le disque de sort", en: "The spell drive"}
+    icon: psi:spell_drive
+    description:
+      fr:
+        - "Le &edisque de sort&r contient une copie de votre sort. Il se glisse dans le CAD ou se prête à un ami : le sort part chez lui sans que vous ayez à le refaire."
+        - ""
+        - "Pour vérifier la copie, ouvrez le programmeur avec le disque en main."
+      en:
+        - "The &espell drive&r holds a copy of your spell. Slide it into the CAD or lend it to a friend: the spell goes to them without any rebuilding."
+        - ""
+        - "To check the copy, open the programmer with the drive in hand."
+    tasks:
+      - {type: item, item: "psi:spell_drive"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: balles_projectile
+    dependencies: [balles]
+    optional: true
+    title: {fr: "Balle, mine et grenade", en: "Bullet, mine and grenade"}
+    icon: psi:spell_bullet_projectile
+    description:
+      fr:
+        - "La balle simple lance le sort sur la cible visée. La &eballe projectile&r le fait voyager, la &emine&r le dépose au sol, la &egrenade&r l'explose d'un coup."
+        - ""
+        - "La mine est parfaite pour un piège à monstres."
+      en:
+        - "The plain bullet casts the spell on the aimed target. The &eprojectile bullet&r makes it travel, the &emine&r drops it on the ground, the &egrenade&r bursts it at once."
+        - ""
+        - "The mine is perfect for a mob trap."
+    tasks:
+      - {type: item, item: "psi:spell_bullet_projectile"}
+      - {type: item, item: "psi:spell_bullet_mine"}
+      - {type: item, item: "psi:spell_bullet_grenade"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "psi:spell_bullet", count: 4}
+
+  - id: balles_boucle
+    dependencies: [balles]
+    optional: true
+    title: {fr: "Boucle, cercle et charge", en: "Loop, circle and charge"}
+    icon: psi:spell_bullet_loop
+    description:
+      fr:
+        - "La &eballe boucle&r répète le sort plusieurs fois, la &eballe cercle&r le pose en cercle autour de vous, la &eballe charge&r le charge puis le lance. Trois formes qui changent complètement un petit sort."
+        - ""
+        - "Un sort de soin en boucle est le meilleur des premiers sorts."
+      en:
+        - "The &eloop bullet&r repeats the spell several times, the &ecircle bullet&r lays it in a ring around you, the &echarge bullet&r charges it then casts it. Three shapes that change a small spell entirely."
+        - ""
+        - "A healing spell on a loop is the best first spell."
+    tasks:
+      - {type: item, item: "psi:spell_bullet_loop"}
+      - {type: item, item: "psi:spell_bullet_circle"}
+      - {type: item, item: "psi:spell_bullet_charge"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: "psi:spell_bullet", count: 4}
+
+  - id: exosquelette
+    dependencies: [metaux, coeurs]
+    title: {fr: "L'exosquelette", en: "The exosuit"}
+    icon: psi:psimetal_exosuit_chestplate
+    description:
+      fr:
+        - "L'&eexosquelette en psimétal&r est une armure qui stocke un sort pour chaque pièce. Un sort de vol sur les bottes, un bouclier sur le plastron : tout s'active quand vous le portez."
+        - ""
+        - "Pas besoin de CAD pour le lancer, mais il en faut un pour programmer les pièces."
+      en:
+        - "The &epsimetal exosuit&r is armour that stores a spell for each piece. A flight spell on the boots, a shield on the chestplate: everything fires while you wear it."
+        - ""
+        - "No CAD needed to cast, but you need one to program the pieces."
+    tasks:
+      - {type: item, item: "psi:psimetal_exosuit_helmet"}
+      - {type: item, item: "psi:psimetal_exosuit_chestplate"}
+      - {type: item, item: "psi:psimetal_exosuit_leggings"}
+      - {type: item, item: "psi:psimetal_exosuit_boots"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere5}

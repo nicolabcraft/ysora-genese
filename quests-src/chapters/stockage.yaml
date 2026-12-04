@@ -698,3 +698,179 @@ quests:
       - {type: xp_levels, amount: 15}
       - {type: loot, reward_table: caisse_ere5}
       - {type: choice, reward_table: choix_lingots}
+
+  - id: terminal_craft
+    dependencies: [ae2_drive]
+    title: {fr: "Terminal de fabrication", en: "Crafting terminal"}
+    icon: ae2:crafting_terminal
+    description:
+      fr:
+        - "Le &eterminal de fabrication&r ajoute une grille de craft à votre terminal et puise directement dans le réseau. Fini les allers-retours entre coffre et établi."
+        - ""
+        - "Il existe aussi en version sans fil."
+      en:
+        - "The &ecrafting terminal&r adds a crafting grid to your terminal and draws straight from the network. No more trips between chest and workbench."
+        - ""
+        - "It also exists as a wireless version."
+    tasks:
+      - {type: item, item: "ae2:crafting_terminal"}
+      - {type: item, item: "ae2:wireless_crafting_terminal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: interface_ae
+    dependencies: [ae2_bus]
+    title: {fr: "L'interface ME", en: "The ME interface"}
+    icon: ae2:interface
+    description:
+      fr:
+        - "L'&einterface&r relie une machine ou un coffre au réseau : elle fournit les ingrédients d'un motif et reprend les sorties. C'est le pont entre le réseau et une usine."
+        - ""
+        - "Configurez-la avec les objets désirés, elle les maintient en stock."
+      en:
+        - "The &einterface&r links a machine or chest to the network: it supplies a pattern's ingredients and takes the outputs. It is the bridge between the network and a factory."
+        - ""
+        - "Configure it with desired items, it keeps them in stock."
+    tasks:
+      - {type: item, item: "ae2:interface"}
+      - {type: item, item: "ae2:fluix_smart_cable", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: cables_ae
+    dependencies: [ae2_drive]
+    title: {fr: "Câbles intelligents", en: "Smart cables"}
+    icon: ae2:fluix_smart_cable
+    description:
+      fr:
+        - "Les &ecâbles intelligents&r transportent le canal de données et affichent leur charge ; les &ecâbles denses&r portent 32 canaux. Un contrôleur ne peut pas alimenter plus de canaux que ses faces."
+        - ""
+        - "Un câble coloré aide à s'y retrouver."
+      en:
+        - "&eSmart cables&r carry the data channel and show their load; &edense cables&r carry 32 channels. A controller cannot power more channels than its faces."
+        - ""
+        - "Coloured cable helps you find your way."
+    tasks:
+      - {type: item, item: "ae2:fluix_smart_cable", count: 8}
+      - {type: item, item: "ae2:fluix_smart_dense_cable", count: 2}
+      - {type: item, item: "ae2:fluix_glass_cable", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: chargeur_ae
+    dependencies: [magnetosphere:quartz]
+    title: {fr: "Le chargeur", en: "The charger"}
+    icon: ae2:charger
+    description:
+      fr:
+        - "Le &echargeur&r transforme le quartz certus en quartz chargé, ingrédient des circuits et du fluix. Il consomme de l'énergie par cycle."
+        - ""
+        - "Un chargeur automatique avec une interface fournit du quartz chargé en continu."
+      en:
+        - "The &echarger&r turns certus quartz into charged quartz, an ingredient of circuits and fluix. It uses energy per cycle."
+        - ""
+        - "An automatic charger with an interface supplies charged quartz continuously."
+    tasks:
+      - {type: item, item: "ae2:charger"}
+      - {type: item, item: "ae2:charged_certus_quartz_crystal", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: p2p
+    dependencies: [ae2_bus]
+    optional: true
+    title: {fr: "Tunnels P2P", en: "P2P tunnels"}
+    icon: ae2:me_p2p_tunnel
+    description:
+      fr:
+        - "Le &etunnel P2P&r relie deux endroits : le réseau, l'énergie, la redstone, des objets ou des fluides. La &ecarte mémoire&r copie la fréquence d'un tunnel vers un autre."
+        - ""
+        - "Souvent le plus simple pour passer un canal à travers une paroi."
+      en:
+        - "The &eP2P tunnel&r links two places: network, energy, redstone, items or fluids. The &ememory card&r copies a tunnel's frequency to another."
+        - ""
+        - "Often the simplest way to run a channel through a wall."
+    tasks:
+      - {type: item, item: "ae2:me_p2p_tunnel", count: 2}
+      - {type: item, item: "ae2:memory_card"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: atelier_cellules
+    dependencies: [ae2_cellule]
+    title: {fr: "Atelier de cellules", en: "Cell workbench"}
+    icon: ae2:cell_workbench
+    description:
+      fr:
+        - "L'&eatelier de cellules&r règle la liste des objets acceptés par une cellule : mieux vaut une cellule dédiée qu'un fourre-tout. Une cellule filtrée gère mieux ses types."
+        - ""
+        - "Filtrez la cellule des minerais, elle devient un entrepôt précis."
+      en:
+        - "The &ecell workbench&r sets the list of items a cell accepts: a dedicated cell beats a catch-all. A filtered cell handles its types better."
+        - ""
+        - "Filter the ore cell and it becomes a precise warehouse."
+    tasks:
+      - {type: item, item: "ae2:cell_workbench"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: applicateur
+    dependencies: [ae2_usine]
+    optional: true
+    title: {fr: "Applicateur de couleur", en: "Color applicator"}
+    icon: ae2:color_applicator
+    description:
+      fr:
+        - "L'&eapplicateur de couleur&r teint les câbles et les appareils d'un réseau pour leur donner un code. Il faut des cellules de couleurs pour remplir son réservoir."
+        - ""
+        - "Un code couleur par fonction vous sauvera plus d'une fois."
+      en:
+        - "The &ecolor applicator&r dyes cables and devices of a network to give them a code. It takes colour cells to fill its reservoir."
+        - ""
+        - "One colour per function will save you more than once."
+    tasks:
+      - {type: item, item: "ae2:color_applicator"}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: singularite
+    dependencies: [spatial]
+    optional: true
+    title: {fr: "La singularité", en: "The singularity"}
+    icon: ae2:singularity
+    description:
+      fr:
+        - "La &esingularité&r se fait à la presse de fusion de l'énergie et de la matière noire. Elle sert à l'anneau quantique et aux cellules d'espace de grande taille."
+        - ""
+        - "Gardez-en deux avant de construire la première paire."
+      en:
+        - "The &esingularity&r is made at the fusion press from energy and dark matter. It serves the quantum ring and big spatial cells."
+        - ""
+        - "Keep two before building the first pair."
+    tasks:
+      - {type: item, item: "ae2:singularity"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: sommet_p2p
+    dependencies: [ae2_motifs]
+    title: {fr: "Terminal d'accès aux motifs", en: "Pattern access terminal"}
+    icon: ae2:pattern_access_terminal
+    description:
+      fr:
+        - "Le &eterminal d'accès aux motifs&r liste tous les fournisseurs de motifs du réseau et les range par machine. Quand vous avez trente motifs, il devient indispensable."
+        - ""
+        - "Un nom par machine rend la liste lisible."
+      en:
+        - "The &epattern access terminal&r lists every pattern provider on the network and sorts them by machine. Once you have thirty patterns, it becomes essential."
+        - ""
+        - "One name per machine keeps the list readable."
+    tasks:
+      - {type: item, item: "ae2:pattern_access_terminal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}

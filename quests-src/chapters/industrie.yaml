@@ -577,3 +577,288 @@ quests:
       - {type: item, item: pneumaticcraft:programming_puzzle, count: 8}
       - {type: xp_levels, amount: 8}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: cables_ie
+    dependencies: [fils]
+    title: {fr: "Câbles et relais", en: "Cables and relays"}
+    icon: immersiveengineering:connector_lv_relay
+    description:
+      fr:
+        - "Les &ebobines de câbles&r (cuivre, électrum, acier) relient les connecteurs. Les relais ajoutent des points de passage, les câbles &eisolés&r protègent des chocs. Trois paliers : basse, moyenne et haute tension."
+        - ""
+        - "Mettez toujours un transformateur entre deux paliers."
+      en:
+        - "&eWire coils&r (copper, electrum, steel) link connectors. Relays add pass-through points, &einsulated&r wires protect against shocks. Three tiers: low, medium and high voltage."
+        - ""
+        - "Always put a transformer between two tiers."
+    tasks:
+      - {type: item, item: "immersiveengineering:connector_lv_relay"}
+      - {type: item, item: "immersiveengineering:wirecoil_copper"}
+      - {type: item, item: "immersiveengineering:wirecoil_electrum"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "immersiveengineering:wirecoil_copper", count: 4}
+
+  - id: cables_hv
+    dependencies: [cables_ie]
+    optional: true
+    title: {fr: "Haute tension", en: "High voltage"}
+    icon: immersiveengineering:connector_hv
+    description:
+      fr:
+        - "Le &econnecteur HV&r et la &ebobine d'acier&r supportent les machines les plus gourmandes. Un &econdensateur HV&r tamponne les pics de consommation."
+        - ""
+        - "Une ligne haute tension est dangereuse sans clôture isolante."
+      en:
+        - "The &eHV connector&r and &esteel coil&r support the hungriest machines. An &eHV capacitor&r buffers consumption spikes."
+        - ""
+        - "A high-voltage line is dangerous without an insulating fence."
+    tasks:
+      - {type: item, item: "immersiveengineering:connector_hv"}
+      - {type: item, item: "immersiveengineering:wirecoil_steel"}
+      - {type: item, item: "immersiveengineering:capacitor_hv"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: moules
+    dependencies: [presse]
+    title: {fr: "Les moules", en: "Molds"}
+    icon: immersiveengineering:mold_plate
+    description:
+      fr:
+        - "Les &emoules&r se placent dans la presse à métal pour changer de forme : plaque, engrenage, tige, fil. Un moule par forme utile suffit."
+        - ""
+        - "La tige sert aux armures et aux échelles métalliques."
+      en:
+        - "&eMolds&r go into the metal press to change shape: plate, gear, rod, wire. One mold per useful shape is enough."
+        - ""
+        - "The rod serves armour and metal ladders."
+    tasks:
+      - {type: item, item: "immersiveengineering:mold_plate"}
+      - {type: item, item: "immersiveengineering:mold_gear"}
+      - {type: item, item: "immersiveengineering:mold_rod"}
+      - {type: item, item: "immersiveengineering:mold_wire"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "immersiveengineering:plate_steel", count: 4}
+
+  - id: cloche
+    dependencies: [centrale]
+    title: {fr: "La cloche à culture", en: "The cloche"}
+    icon: immersiveengineering:cloche
+    description:
+      fr:
+        - "La &ecloche&r fait pousser une plante sur un sol enrichi, avec de la lumière artificielle (projecteur) et un peu d'énergie. Elle est compacte et automatisable."
+        - ""
+        - "Choisissez bien l'engrais : il double la vitesse."
+      en:
+        - "The &ecloche&r grows a plant on enriched soil, with artificial light (floodlight) and a little energy. It is compact and automatable."
+        - ""
+        - "Pick the fertilizer well: it doubles the speed."
+    tasks:
+      - {type: item, item: "immersiveengineering:cloche"}
+      - {type: item, item: "immersiveengineering:floodlight"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "immersiveengineering:cloche"}
+
+  - id: chargeur_ie
+    dependencies: [centrale]
+    optional: true
+    title: {fr: "Poste de recharge", en: "Charging station"}
+    icon: immersiveengineering:charging_station
+    description:
+      fr:
+        - "Le &eposte de recharge&r remplit les outils à énergie (foreuse, fusil, électrovanne). Posez-le dans l'atelier."
+        - ""
+        - "Un fusil sans énergie n'est qu'une grosse canne."
+      en:
+        - "The &echarging station&r tops up powered tools (drill, railgun, solenoid). Place it in the workshop."
+        - ""
+        - "A railgun without energy is just a big stick."
+    tasks:
+      - {type: item, item: "immersiveengineering:charging_station"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: bois_traite
+    dependencies: [manuel]
+    title: {fr: "Le bois traité", en: "Treated wood"}
+    icon: immersiveengineering:treated_wood_horizontal
+    description:
+      fr:
+        - "Le &ebois traité&r, imprégné de créosote, sert aux poteaux, aux établis et aux clôtures de ligne. Il est la base des structures IE."
+        - ""
+        - "La créosote s'obtient à la cokerie."
+      en:
+        - "&eTreated wood&r, soaked in creosote, serves posts, workbenches and line fences. It is the base of IE structures."
+        - ""
+        - "Creosote comes from the coke oven."
+    tasks:
+      - {type: item, item: "immersiveengineering:treated_wood_horizontal", count: 8}
+      - {type: item, item: "immersiveengineering:treated_post"}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: marteau_tournevis
+    dependencies: [manuel]
+    title: {fr: "Tournevis et outils", en: "Screwdriver and tools"}
+    icon: immersiveengineering:screwdriver
+    description:
+      fr:
+        - "Le &etournevis&r tourne les blocs, le &emarteau&r façonne les plaques et le &ecoupe-fil&r coupe les câbles. À chaque machine, vérifiez le sens avec le tournevis."
+        - ""
+        - "Un bon réflexe : tourne d'abord, branche ensuite."
+      en:
+        - "The &escrewdriver&r rotates blocks, the &ehammer&r shapes plates and the &ewire cutter&r cuts cables. For every machine, check the direction with the screwdriver."
+        - ""
+        - "A good habit: rotate first, plug in second."
+    tasks:
+      - {type: item, item: "immersiveengineering:screwdriver"}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: graphite
+    dependencies: [alliages]
+    optional: true
+    title: {fr: "Graphite et lingots chauds", en: "Graphite and hot ingots"}
+    icon: immersiveengineering:ingot_hop_graphite
+    description:
+      fr:
+        - "Le &egraphite HOP&r se cuit au haut-fourneau avec du charbon et sert aux électrodes de l'arc. Il demande une température élevée."
+        - ""
+        - "Gardez toujours quelques électrodes d'avance pour le four à arc."
+      en:
+        - "&eHOP graphite&r is cooked in the blast furnace with coal and serves arc furnace electrodes. It demands high temperature."
+        - ""
+        - "Always keep a few spare electrodes for the arc furnace."
+    tasks:
+      - {type: item, item: "immersiveengineering:ingot_hop_graphite"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "immersiveengineering:ingot_steel", count: 4}
+
+  - id: chargeur_pneu
+    dependencies: [dynamo_pneu]
+    title: {fr: "Station de recharge", en: "Charging station"}
+    icon: pneumaticcraft:charging_station
+    description:
+      fr:
+        - "La &estation de recharge&r remplit d'air les outils et l'armure pneumatiques. Elle se branche sur un tuyau de pression comme une machine ordinaire."
+        - ""
+        - "Posez-la près de la porte de la base."
+      en:
+        - "The &echarging station&r tops up pneumatic tools and armour with air. It plugs into a pressure pipe like an ordinary machine."
+        - ""
+        - "Place it near the base door."
+    tasks:
+      - {type: item, item: "pneumaticcraft:charging_station"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: armure_pneu
+    dependencies: [chargeur_pneu]
+    optional: true
+    title: {fr: "L'armure pneumatique", en: "Pneumatic armour"}
+    icon: pneumaticcraft:pneumatic_chestplate
+    description:
+      fr:
+        - "L'&earmure pneumatique&r se remplit d'air et accueille des améliorations : vision nocturne, détecteurs, saut, jetpack. Chaque pièce peut recevoir un module."
+        - ""
+        - "Le casque affiche les menaces et les blocs intéressants : utile pour explorer."
+      en:
+        - "&ePneumatic armour&r is filled with air and takes upgrades: night vision, detectors, jump, jetpack. Each piece can hold a module."
+        - ""
+        - "The helmet displays threats and interesting blocks: useful for exploring."
+    tasks:
+      - {type: item, item: "pneumaticcraft:pneumatic_helmet"}
+      - {type: item, item: "pneumaticcraft:pneumatic_chestplate"}
+      - {type: item, item: "pneumaticcraft:pneumatic_leggings"}
+      - {type: item, item: "pneumaticcraft:pneumatic_boots"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: dissipateur
+    dependencies: [chaleur]
+    title: {fr: "Dissipateurs de chaleur", en: "Heat sinks"}
+    icon: pneumaticcraft:heat_sink
+    description:
+      fr:
+        - "Le &edissipateur&r évacue la chaleur d'un tuyau vers l'air ambiant, ce qui évite qu'un processus surchauffe. Un dissipateur par processus fait déjà du bien."
+        - ""
+        - "Un climat froid dissipe plus vite."
+      en:
+        - "The &eheat sink&r vents the heat of a pipe into the ambient air, which prevents a process from overheating. One sink per process already helps."
+        - ""
+        - "A cold climate dissipates faster."
+    tasks:
+      - {type: item, item: "pneumaticcraft:heat_sink"}
+      - {type: item, item: "pneumaticcraft:liquid_hopper"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: melangeur_pneu
+    dependencies: [raffinerie]
+    optional: true
+    title: {fr: "Le mélangeur de fluides", en: "The fluid mixer"}
+    icon: pneumaticcraft:fluid_mixer
+    description:
+      fr:
+        - "Le &emélangeur de fluides&r combine deux fluides (huile, lubrifiant, etc.) en un nouveau. Il alimente la fabrication de plastique avancé."
+        - ""
+        - "Vérifiez les proportions dans JEI."
+      en:
+        - "The &efluid mixer&r combines two fluids (oil, lubricant, etc.) into a new one. It feeds advanced plastic production."
+        - ""
+        - "Check the proportions in JEI."
+    tasks:
+      - {type: item, item: "pneumaticcraft:fluid_mixer"}
+      - {type: item, item: "pneumaticcraft:vortex_tube"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: briques_plastique
+    dependencies: [plastique]
+    optional: true
+    title: {fr: "Briques de plastique", en: "Plastic bricks"}
+    icon: pneumaticcraft:plastic_brick_red
+    description:
+      fr:
+        - "Les &ebriques de plastique&r existent en seize couleurs, pour la décoration et pour des constructions vives. Elles se fabriquent avec du plastique et un colorant."
+        - ""
+        - "Le plastique se moule dans la presse de la raffinerie."
+      en:
+        - "&ePlastic bricks&r come in sixteen colours, for decoration and bright builds. They are made from plastic and a dye."
+        - ""
+        - "Plastic is moulded in the refinery press."
+    tasks:
+      - {type: item, item: "pneumaticcraft:plastic_brick_red"}
+      - {type: item, item: "pneumaticcraft:plastic_brick_orange"}
+      - {type: item, item: "pneumaticcraft:plastic_brick_lime"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "pneumaticcraft:plastic", count: 8}
+
+  - id: amadron
+    dependencies: [drones]
+    optional: true
+    title: {fr: "La tablette d'Amadron", en: "The Amadron tablet"}
+    icon: pneumaticcraft:amadron_tablet
+    description:
+      fr:
+        - "La &etablette d'Amadron&r commande des objets à distance, livrés par drone. Elle ouvre un commerce avec les autres joueurs et le marché du pack."
+        - ""
+        - "Commandez ce qui coûte trop cher à fabriquer."
+      en:
+        - "The &eAmadron tablet&r orders items remotely, delivered by drone. It opens trade with other players and the pack's market."
+        - ""
+        - "Order what is too costly to craft."
+    tasks:
+      - {type: item, item: "pneumaticcraft:amadron_tablet"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}

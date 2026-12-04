@@ -110,3 +110,46 @@ quests:
       - {type: item, item: energymeter:meter}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: refroidissement_p
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Combustible et refroidissement", en: "Fuel and cooling"}
+    icon: bigreactors:basic_reactorfuelrod
+    description:
+      fr:
+        - "Un réacteur actif demande des &etiges de combustible&r (yellorium) et un &erefroidissant&r. Plus il y a de barres, plus la production monte, et plus il chauffe. Les barres de contrôle freinent la réaction."
+        - ""
+        - "Commencez petit : un réacteur 3x3 avec une barre de contrôle."
+      en:
+        - "An active reactor needs &efuel rods&r (yellorium) and a &ecoolant&r. The more rods, the higher the output and the heat. Control rods slow the reaction."
+        - ""
+        - "Start small: a 3x3 reactor with one control rod."
+    tasks:
+      - {type: item, item: "bigreactors:basic_reactorfuelrod", count: 4}
+      - {type: item, item: "bigreactors:basic_reactorcontrolrod"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: turbine_er_p
+    dependencies: [intro]
+    optional: true
+    title: {fr: "La turbine", en: "The turbine"}
+    icon: bigreactors:basic_turbinecontroller
+    description:
+      fr:
+        - "La &eturbine&r transforme la vapeur du réacteur en énergie. Un rotor central, des pales sur l'axe, des boîtiers autour : plus il y a de pales, plus elle rend."
+        - ""
+        - "Le fluide qui sort de la turbine redevient de l'eau : bouclez-la sur le réacteur."
+      en:
+        - "The &eturbine&r turns the reactor's steam into energy. A central rotor, blades on the shaft, casings around: the more blades, the greater the output."
+        - ""
+        - "The fluid leaving the turbine returns as water: loop it back into the reactor."
+    tasks:
+      - {type: item, item: "bigreactors:basic_turbinecontroller"}
+      - {type: item, item: "bigreactors:basic_turbinerotorblade", count: 4}
+      - {type: item, item: "bigreactors:basic_turbinerotorshaft", count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
