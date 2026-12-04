@@ -21,6 +21,7 @@ public final class OxygenConfig {
     public static final ModConfigSpec.BooleanValue ALARM_ENABLED;
     public static final ModConfigSpec.IntValue ALARM_LOW_SECONDS;
     public static final ModConfigSpec.IntValue ALARM_REMINDER_SECONDS;
+    public static final ModConfigSpec.BooleanValue ALARM_LAMPS_BLINK;
 
     public static final ModConfigSpec.IntValue COLLECTOR_RADIUS;
     public static final ModConfigSpec.DoubleValue COLLECTOR_OXYGEN_PER_LEAF_PER_TICK;
@@ -87,6 +88,11 @@ public final class OxygenConfig {
         ALARM_REMINDER_SECONDS = builder
                 .comment("VESTA speaks once when an alert starts, then repeats it after this many seconds while it lasts (never in a loop).")
                 .defineInRange("reminderSeconds", 90, 20, 3600);
+        ALARM_LAMPS_BLINK = builder
+                .comment("The alarm lamps of the base (block gscore:alarm_lamp) alternate between bright and dim while an alert lasts.",
+                        "False: they stay steadily lit instead (for servers that want no flashing light at all). A player can also switch",
+                        "the red tint of the light of the room off for himself in Options, Music and Sounds, Alarm flashes.")
+                .define("lampsBlink", true);
         builder.pop();
 
         builder.comment("Oxygen Collector: counts the leaves around it and makes oxygen from them.").push("collector");

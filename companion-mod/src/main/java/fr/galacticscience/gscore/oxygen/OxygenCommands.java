@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * Test commands: {@code /gscore oxygen at <pos>}, {@code /gscore oxygen entity <targets>}, {@code /gscore oxygen breath <targets>},
- * {@code /gscore oxygen dome [watch <seconds> | doors [close]]}, {@code /gscore oxygen zones [at <pos> | leave <mB>]} and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same
+ * {@code /gscore oxygen dome [watch <seconds> | doors [close]]}, {@code /gscore oxygen zones [at <pos> | leave <mB>]}, {@code /gscore oxygen lamps [radius]} (the alarm lamps around the caller and their state) and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same
  * questions the game asks.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
@@ -53,6 +53,10 @@ public final class OxygenCommands {
                                 .then(Commands.literal("leave")
                                         .then(Commands.argument("mB", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0))
                                                 .executes(OxygenCommands::zonesLeave))))
+                        .then(Commands.literal("lamps")
+                                .executes(context -> lamps(context, 32))
+                                .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 64))
+                                        .executes(context -> lamps(context, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "radius")))))
                         .then(Commands.literal("recipe")
                                 .then(Commands.argument("id", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                                         .executes(OxygenCommands::recipe)))));
@@ -122,6 +126,29 @@ public final class OxygenCommands {
         AirZones.Alert alert = AirZones.alertAt(context.getSource().getLevel(), pos.above(), pos);
         context.getSource().sendSuccess(() -> Component.literal("[GS-ZONES] alert at " + pos.toShortString() + ": " + alert), false);
         return alert.ordinal();
+    }
+
+    /** The alarm lamps within {@code radius} blocks of the caller (loaded chunks only): state, light and the alert each one hears. */
+    private static int lamps(CommandContext<CommandSourceStack> context, int radius) {
+        ServerLevel level = context.getSource().getLevel();
+        BlockPos center = BlockPos.containing(context.getSource().getPosition());
+        int found = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
+            if (!level.isLoaded(pos)) {
+                continue;
+            }
+            net.minecraft.world.level.block.state.BlockState state = level.getBlockState(pos);
+            if (state.is(OxygenRegistry.ALARM_LAMP.get())) {
+                found++;
+                String line = "[GS-LAMPS] " + pos.toShortString() + " facing=" + state.getValue(AlarmLampBlock.FACING).getSerializedName()
+                        + " mode=" + state.getValue(AlarmLampBlock.MODE).getSerializedName() + " lit=" + state.getValue(AlarmLampBlock.LIT)
+                        + " light=" + state.getLightEmission() + " zone=" + AirZones.alertAround(level, pos);
+                context.getSource().sendSuccess(() -> Component.literal(line), false);
+            }
+        }
+        int total = found;
+        context.getSource().sendSuccess(() -> Component.literal("[GS-LAMPS] " + total + " alarm lamps within " + radius + " blocks"), false);
+        return found;
     }
 
     /** Takes oxygen out of the tank of every watched distributor until it holds only that many mB, to test the low and out alerts. */

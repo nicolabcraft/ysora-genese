@@ -30,6 +30,7 @@ public final class SoundSettings {
     private static String language = "auto";
     private static boolean alarmSound = true;
     private static boolean alarmFlashes = true;
+    private static boolean alarmEdge = false;
 
     private SoundSettings() {
     }
@@ -58,10 +59,22 @@ public final class SoundSettings {
         return alarmSound;
     }
 
-    /** The red and orange flashes on the edges of the screen (air alarms). False: no flashing at all, the sound and the text stay. */
+    /** Every flashing light of the air alarms: the red or amber tint of the light of the room and the outline of the screen. False: no flashing at all, the sound and the text stay. */
     public static boolean alarmFlashes() {
         load();
         return alarmFlashes;
+    }
+
+    /** The glow on the edges of the screen during a base alarm, as before the lamps. Off by default: the base's lights flash instead. */
+    public static boolean alarmEdge() {
+        load();
+        return alarmEdge;
+    }
+
+    public static void setAlarmEdge(boolean value) {
+        load();
+        alarmEdge = value;
+        save();
     }
 
     public static void setVoice(boolean value) {
@@ -120,6 +133,7 @@ public final class SoundSettings {
         language = LANGUAGES.contains(read) ? read : "auto";
         alarmSound = Boolean.parseBoolean(properties.getProperty("alarmSound", "true"));
         alarmFlashes = Boolean.parseBoolean(properties.getProperty("alarmFlashes", "true"));
+        alarmEdge = Boolean.parseBoolean(properties.getProperty("alarmEdge", "false"));
     }
 
     private static synchronized void save() {
@@ -129,6 +143,7 @@ public final class SoundSettings {
         properties.setProperty("language", language);
         properties.setProperty("alarmSound", Boolean.toString(alarmSound));
         properties.setProperty("alarmFlashes", Boolean.toString(alarmFlashes));
+        properties.setProperty("alarmEdge", Boolean.toString(alarmEdge));
         Path file = file();
         try {
             Files.createDirectories(file.getParent());

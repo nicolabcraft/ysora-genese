@@ -49,10 +49,23 @@ public final class OxygenRegistry {
                     .lightLevel(state -> state.getValue(StellarHarvesterBlock.LIT) ? 10 : 0)
                     .sound(SoundType.METAL));
 
+    /** The alarm lamp of a base: flashes while the air zone of its room is in alert (see {@link AirZones}). */
+    public static final DeferredBlock<AlarmLampBlock> ALARM_LAMP = BLOCKS.registerBlock("alarm_lamp",
+            AlarmLampBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .noOcclusion()
+                    .strength(1.5F, 6.0F)
+                    .lightLevel(AlarmLampBlock::light)
+                    .sound(SoundType.METAL));
+
     public static final DeferredItem<BlockItem> OXYGEN_COLLECTOR_ITEM = ITEMS.registerItem("oxygen_collector",
             properties -> new TooltipBlockItem(OXYGEN_COLLECTOR.get(), properties, "tooltip.gscore.oxygen_collector", 3));
     public static final DeferredItem<BlockItem> STELLAR_HARVESTER_ITEM = ITEMS.registerItem("stellar_harvester",
             properties -> new TooltipBlockItem(STELLAR_HARVESTER.get(), properties, "tooltip.gscore.stellar_harvester", 3));
+
+    public static final DeferredItem<BlockItem> ALARM_LAMP_ITEM = ITEMS.registerItem("alarm_lamp",
+            properties -> new TooltipBlockItem(ALARM_LAMP.get(), properties, "tooltip.gscore.alarm_lamp", 2));
 
     /** Number of durability steps of the bar of a Star Shard. */
     public static final int SHARD_STEPS = 1000;
@@ -66,6 +79,10 @@ public final class OxygenRegistry {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StellarHarvesterBlockEntity>> STELLAR_HARVESTER_BE =
             BLOCK_ENTITIES.register("stellar_harvester", () ->
                     BlockEntityType.Builder.of(StellarHarvesterBlockEntity::new, STELLAR_HARVESTER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlarmLampBlockEntity>> ALARM_LAMP_BE =
+            BLOCK_ENTITIES.register("alarm_lamp", () ->
+                    BlockEntityType.Builder.of(AlarmLampBlockEntity::new, ALARM_LAMP.get()).build(null));
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
@@ -92,6 +109,7 @@ public final class OxygenRegistry {
         if (event.getTabKey().equals(ModCreativeTabs.MAIN.getKey())) {
             event.accept(OXYGEN_COLLECTOR_ITEM.get());
             event.accept(STELLAR_HARVESTER_ITEM.get());
+            event.accept(ALARM_LAMP_ITEM.get());
             event.accept(STELLAR_SHARD.get());
             event.accept(DEAD_STAR_SHARD.get());
         }

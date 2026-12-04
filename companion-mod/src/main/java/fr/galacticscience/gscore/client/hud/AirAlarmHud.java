@@ -27,12 +27,13 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
  * The air zone alarm, on the screen of a player who stands in the room of an Oxygen Distributor that raised an alert (the server
- * decides, see {@code AirZones}, and sends the level): a red light pulsing on the edges of the screen with a klaxon for an air leak
- * or no oxygen left, a slower orange one with soft beeps for low oxygen, and a small steady line of text under the VESTA banner. The
- * sound repeats with each pulse while the alert lasts and stops the moment it ends. The pulse is a smooth swell, about one per
- * second at the fastest, never a hard flash. "Alarm flashes" off (Options, Music and Sounds) removes the light only; "Air alarm" off
- * removes the sound only. While the personal alarm of {@link OxygenAlarmHud} is up (the player is out of air himself), it speaks
- * alone: this one keeps only its line of text. Client only.
+ * decides, see {@code AirZones}, and sends the level): a klaxon for an air leak or no oxygen left, soft beeps for low oxygen, and a
+ * small steady line of text under the VESTA banner. The light is the base's own: the alarm lamps flash on the server
+ * and the light of the room pulses red or amber (see {@link AlarmLight}, which reads {@link #level()}). The old glow on the edges of
+ * the screen only shows when "Alarm outline" is on (Options, Music and Sounds, off by default). The sound repeats with each pulse
+ * while the alert lasts and stops the moment it ends. "Alarm flashes" off removes every flashing light (the tint of the room and the
+ * outline); "Air alarm" off removes the sound only. While the personal alarm of {@link OxygenAlarmHud} is up (the player is out of
+ * air himself), it speaks alone: this one keeps only its line of text. Client only.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID, value = Dist.CLIENT)
 public final class AirAlarmHud {
@@ -56,6 +57,16 @@ public final class AirAlarmHud {
     private static long lastPulse;
     private static float glow;
     private static SoundInstance playing;
+
+    /** The alert the player stands in: 0 none, 1 oxygen low, 2 air leak, 3 oxygen out. */
+    public static int level() {
+        return level;
+    }
+
+    /** True when the zone alarm may light up the world and the screen: the player is in an alert and it is not his own breath alarm that speaks. */
+    public static boolean lightsUp(Minecraft minecraft) {
+        return level > 0 && !quiet(minecraft) && OxygenAlarmHud.level() == 0;
+    }
 
     /** The server says which alert the player is in now (0 none). Called on the main thread. */
     public static void set(int value) {
@@ -115,11 +126,11 @@ public final class AirAlarmHud {
         }
     }
 
-    /** The light: a smooth swell once per period, from a low glow to the peak and back. Nothing while the personal alarm shows its own. */
+    /** The old outline: a smooth swell once per period, from a low glow to the peak and back. Only with "Alarm outline" on. */
     private static void renderGlow(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
         float target = 0.0F;
-        if (level > 0 && SoundSettings.alarmFlashes() && !quiet(minecraft) && OxygenAlarmHud.level() == 0) {
+        if (SoundSettings.alarmEdge() && SoundSettings.alarmFlashes() && lightsUp(minecraft)) {
             float phase = ((Util.getMillis() - since) % PERIOD_MS[level]) / (float) PERIOD_MS[level];
             float swell = 0.5F + 0.5F * Mth.cos(phase * Mth.TWO_PI);
             target = PEAK[level] * (0.25F + 0.75F * swell);
