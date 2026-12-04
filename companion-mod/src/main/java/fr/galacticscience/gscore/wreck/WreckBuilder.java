@@ -1323,10 +1323,17 @@ public final class WreckBuilder {
         // the dome skin that stands in the way of the tunnel at v = 7 only touches it at the door: nothing else to do
         slidingDoor(f, floorY, LOCK_INNER);
         slidingDoor(f, floorY, LOCK_OUTER);
-        BlockPos lamp = cell(f, floorY, 1, 0, (LOCK_INNER + LOCK_OUTER) / 2);
-        Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
-        if (lampBlock != null) {
-            plan.put(lamp.getX(), lamp.getY(), lamp.getZ(), with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north"));
+        // a red bulb under the roof between the two doors (Nicolas, 2026-12-04); the old orange floor lamp without Simply Light
+        Block bulb = simplyLightBlock("lightbulb_red");
+        if (bulb != null) {
+            BlockPos p = cell(f, floorY, 0, LOCK_HEIGHT - 1, (LOCK_INNER + LOCK_OUTER) / 2);
+            plan.put(p.getX(), p.getY(), p.getZ(), with(bulb.defaultBlockState(), "facing", "down"));
+        } else {
+            BlockPos lamp = cell(f, floorY, 1, 0, (LOCK_INNER + LOCK_OUTER) / 2);
+            Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
+            if (lampBlock != null) {
+                plan.put(lamp.getX(), lamp.getY(), lamp.getZ(), with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north"));
+            }
         }
     }
 
@@ -1456,7 +1463,7 @@ public final class WreckBuilder {
 
     // ------------------------------------------------------------------ furniture
 
-    /** The bed, the lamps and the lanterns under the ribs. */
+    /** The bed and the light: the wall lamps of Simply Light, or the first lamps and lanterns without it. */
     private void furnishDome(Frame f, int floorY) {
         Direction towardsU = f.towardsU();
         BlockPos head = cell(f, floorY, BED_U, 0, 1);
@@ -1465,6 +1472,12 @@ public final class WreckBuilder {
                 .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.HEAD));
         plan.put(foot.getX(), foot.getY(), foot.getZ(), Blocks.ORANGE_BED.defaultBlockState()
                 .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.FOOT));
+        Block sconce = simplyLightBlock("wall_lamp_light_blue");
+        if (sconce != null) {
+            sconces(f, floorY, sconce);
+            return;
+        }
+        // without Simply Light: the first lighting, orange lamps on the floor and lanterns under the ribs
         Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
         if (lampBlock != null) {
             BlockState lamp = with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north");
@@ -1487,6 +1500,38 @@ public final class WreckBuilder {
                 }
             }
         }
+    }
+
+    /**
+     * The light of the dome as Nicolas set it in his world (2026-12-04, "c'est mieux comme ça"): twelve light blue wall lamps of
+     * Simply Light, four on the diagonals under the shell pointing down, four on the axes at radius 8 and four on the axes at radius 4
+     * high up, both rings turned towards the centre. A cell already taken (a leaf of the first oak) keeps what it has.
+     */
+    private void sconces(Frame f, int floorY, Block sconce) {
+        BlockState down = with(sconce.defaultBlockState(), "facing", "down");
+        for (int[] spot : new int[][] {{-6, -6}, {6, -6}, {-6, 6}, {6, 6}}) {
+            putIfAir(cell(f, floorY, spot[0], 3, spot[1]), down);
+        }
+        Direction u = f.towardsU();
+        Direction v = f.towardsV();
+        for (int r : new int[] {8, 4}) {
+            int dy = r == 8 ? 4 : 8;
+            putIfAir(cell(f, floorY, r, dy, 0), with(sconce.defaultBlockState(), "facing", u.getOpposite().getSerializedName()));
+            putIfAir(cell(f, floorY, -r, dy, 0), with(sconce.defaultBlockState(), "facing", u.getSerializedName()));
+            putIfAir(cell(f, floorY, 0, dy, r), with(sconce.defaultBlockState(), "facing", v.getOpposite().getSerializedName()));
+            putIfAir(cell(f, floorY, 0, dy, -r), with(sconce.defaultBlockState(), "facing", v.getSerializedName()));
+        }
+    }
+
+    private void putIfAir(BlockPos p, BlockState state) {
+        if (plan.get(p.getX(), p.getY(), p.getZ()).isAir()) {
+            plan.put(p.getX(), p.getY(), p.getZ(), state);
+        }
+    }
+
+    @Nullable
+    private static Block simplyLightBlock(String path) {
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("simplylight", path)).orElse(null);
     }
 
     // ------------------------------------------------------------------ the way out and the slope
