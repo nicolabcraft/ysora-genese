@@ -1,0 +1,369 @@
+id: aura
+group: resonance
+icon: naturesaura:nature_altar
+order: 8
+title: {fr: "L'aura des choses vivantes", en: "The aura of living things"}
+subtitle: {fr: "Nature's Aura : autel, bouteilles, arbre ancien, caches et générateurs", en: "Nature's Aura: altar, bottles, ancient tree, caches and generators"}
+quests:
+  - id: intro
+    dependencies: [biosphere:circuit_org]
+    title: {fr: "L'aura des choses vivantes", en: "The aura of living things"}
+    icon: naturesaura:nature_altar
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Nature's Aura puise la force latente de la nature : l'&eaura&r de la terre, des plantes, de l'eau. Elle se capte avec des générateurs, se stocke dans des bouteilles, des caches et des troves, et alimente des machines douces."
+        - ""
+        - "VESTA mesure l'aura d'Ysora : elle remonte à mesure que le terraformage avance. Plus la zone est vivante, plus elle est riche."
+      en:
+        - "Nature's Aura draws on nature's latent force: the &eaura&r of earth, plants, water. It is captured with generators, stored in bottles, caches and troves, and powers gentle machines."
+        - ""
+        - "VESTA measures Ysora's aura: it rises as terraforming advances. The more alive the area, the richer it is."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: livre
+    dependencies: [intro]
+    title: {fr: "Le livre de l'aura", en: "The aura book"}
+    icon: naturesaura:book
+    description:
+      fr:
+        - "Le &elivre&r de Nature's Aura décrit les rituels et les machines. Le &eoutil de mesure&r (la fibre d'or sur un détecteur) vous indique l'aura d'un lieu."
+        - ""
+        - "Gardez-le ouvert quand vous construisez l'autel."
+      en:
+        - "The Nature's Aura &ebook&r describes rituals and machines. The &emeasuring tool&r (gold fiber on a detector) tells you a place's aura."
+        - ""
+        - "Keep it open while you build the altar."
+    tasks:
+      - {type: item, item: "naturesaura:book"}
+      - {type: item, item: "naturesaura:gold_fiber", count: 4}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: feuille
+    dependencies: [livre]
+    title: {fr: "Feuilles et poudre d'or", en: "Gold leaf and powder"}
+    icon: naturesaura:gold_leaf
+    description:
+      fr:
+        - "La &efeuille d'or&r est une feuille d'arbre dorée par la foudre ou un rituel. Broyée, elle donne de la &epoudre d'or&r, ingrédient de tous les rituels."
+        - ""
+        - "Il vous faut un stock : un petit verger doré en fournit en continu."
+      en:
+        - "&eGold leaf&r is a tree leaf gilded by lightning or a ritual. Crushed, it gives &egold powder&r, an ingredient in all rituals."
+        - ""
+        - "You need a stock: a small golden orchard supplies it continuously."
+    tasks:
+      - {type: item, item: "naturesaura:gold_leaf", count: 4}
+      - {type: item, item: "naturesaura:gold_powder", count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "naturesaura:gold_powder", count: 4}
+
+  - id: autel
+    dependencies: [feuille]
+    title: {fr: "L'autel de la nature", en: "The nature altar"}
+    icon: naturesaura:nature_altar
+    description:
+      fr:
+        - "L'&eautel&r est la machine centrale : il transforme des objets avec l'aura environnante. Posez les briques d'or en cercle, une pierre taillée au centre, et alimentez-le d'aura avec des bouteilles."
+        - ""
+        - "Les recettes du chapitre se font toutes là."
+      en:
+        - "The &ealtar&r is the central machine: it transforms items with the surrounding aura. Place gold bricks in a circle, a chiselled stone at the centre, and feed it aura with bottles."
+        - ""
+        - "All of this chapter's recipes are made there."
+    tasks:
+      - {type: item, item: "naturesaura:nature_altar"}
+      - {type: item, item: "naturesaura:gold_brick", count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: bouteille
+    dependencies: [autel]
+    title: {fr: "L'aura en bouteille", en: "Aura in a bottle"}
+    icon: naturesaura:aura_bottle
+    description:
+      fr:
+        - "La &ebouteille d'aura&r se remplit au contact d'une zone riche, avec un clic droit sur de l'herbe vivante. Elle se vide dans l'autel. La &ebouteille 2&r contient plus."
+        - ""
+        - "La bouteille se remplit mieux autour d'un arbre ancien."
+      en:
+        - "The &eaura bottle&r fills near a rich zone, with a right click on living grass. It empties into the altar. The &ebottle 2&r holds more."
+        - ""
+        - "The bottle fills best around an ancient tree."
+    tasks:
+      - {type: item, item: "naturesaura:aura_bottle", count: 2}
+      - {type: item, item: "naturesaura:bottle_two_the_rebottling"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: fer_infuse
+    dependencies: [autel]
+    title: {fr: "Fer infusé", en: "Infused iron"}
+    icon: naturesaura:infused_iron
+    description:
+      fr:
+        - "Le &efer infusé&r est le métal de Nature's Aura : outils, armure, coffres. Plus durable que le fer, il garde l'aura."
+        - ""
+        - "Les pioches en fer infusé sont une bonne amélioration avant le diamant."
+      en:
+        - "&eInfused iron&r is Nature's Aura's metal: tools, armour, chests. More durable than iron, it holds aura."
+        - ""
+        - "Infused iron pickaxes are a good upgrade before diamond."
+    tasks:
+      - {type: item, item: "naturesaura:infused_iron", count: 4}
+      - {type: item, item: "naturesaura:infused_iron_pickaxe"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "naturesaura:infused_iron", count: 4}
+
+  - id: or_corrompu
+    dependencies: [autel]
+    title: {fr: "Or corrompu", en: "Tainted gold"}
+    icon: naturesaura:tainted_gold
+    description:
+      fr:
+        - "L'&eor corrompu&r se fait à l'autel du Nether, un autel rouge à briques du Nether. Il est le métal des rails dimensionnels et des outils de récolte profonde."
+        - ""
+        - "L'autel rouge se pose en Nether, près d'une zone chaude."
+      en:
+        - "&eTainted gold&r is made at the Nether altar, a red altar with Nether bricks. It is the metal of dimensional rails and deep harvesting tools."
+        - ""
+        - "The red altar is placed in the Nether, near a hot zone."
+    tasks:
+      - {type: item, item: "naturesaura:tainted_gold", count: 2}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: lingot_ciel
+    dependencies: [autel]
+    title: {fr: "Lingot du ciel", en: "Sky ingot"}
+    icon: naturesaura:sky_ingot
+    description:
+      fr:
+        - "Le &elingot du ciel&r se fait à la table d'offrande : posez des fleurs sur la table, la nature accepte l'offrande et transforme l'or. Un outil de ciel casse les blocs rapidement."
+        - ""
+        - "Une variété de fleurs donne plus de chances."
+      en:
+        - "The &esky ingot&r is made at the offering table: place flowers on the table, nature accepts the offering and transforms the gold. A sky tool breaks blocks quickly."
+        - ""
+        - "A variety of flowers gives better odds."
+    tasks:
+      - {type: item, item: "naturesaura:offering_table"}
+      - {type: item, item: "naturesaura:sky_ingot", count: 2}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: arbre_ancien
+    dependencies: [bouteille]
+    title: {fr: "L'arbre ancien", en: "The ancient tree"}
+    icon: naturesaura:ancient_sapling
+    description:
+      fr:
+        - "Le rituel de la forêt transforme une pousse de chêne en &epousse ancienne&r. L'arbre ancien est la source d'aura la plus stable et fournit un bois spécial."
+        - ""
+        - "Plantez-en plusieurs : un arbre ancien nourrit les générateurs voisins."
+      en:
+        - "The forest ritual turns an oak sapling into an &eancient sapling&r. The ancient tree is the steadiest aura source and provides special wood."
+        - ""
+        - "Plant several: an ancient tree feeds neighbouring generators."
+    tasks:
+      - {type: item, item: "naturesaura:wood_stand", count: 2}
+      - {type: item, item: "naturesaura:ancient_sapling"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "naturesaura:ancient_log", count: 8}
+
+  - id: generateur_mousse
+    dependencies: [arbre_ancien]
+    title: {fr: "Générateurs de pierre et mousse", en: "Stone and moss generators"}
+    icon: naturesaura:moss_generator
+    description:
+      fr:
+        - "Le &egénérateur de mousse&r gagne de l'aura quand de la mousse pousse à côté, l'&egénérateur de chêne&r avec les arbres. Ils remplissent de l'aura autour d'eux."
+        - ""
+        - "Une petite zone saine suffit à alimenter l'autel."
+      en:
+        - "The &emoss generator&r gains aura when moss grows beside it, the &eoak generator&r from trees. They fill the surrounding area with aura."
+        - ""
+        - "A small healthy area is enough to power the altar."
+    tasks:
+      - {type: item, item: "naturesaura:moss_generator"}
+      - {type: item, item: "naturesaura:oak_generator"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: cache
+    dependencies: [bouteille]
+    title: {fr: "Caches d'aura", en: "Aura caches"}
+    icon: naturesaura:aura_cache
+    description:
+      fr:
+        - "Le &ecache d'aura&r stocke l'aura environnante et la restitue aux machines voisines ; le &etrove&r en stocke beaucoup plus."
+        - ""
+        - "Un cache entre deux générateurs lisse leur débit."
+      en:
+        - "The &eaura cache&r stores surrounding aura and gives it back to neighbouring machines; the &etrove&r stores far more."
+        - ""
+        - "A cache between two generators smooths their output."
+    tasks:
+      - {type: item, item: "naturesaura:aura_cache"}
+      - {type: item, item: "naturesaura:aura_trove"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: jetons
+    dependencies: [arbre_ancien]
+    optional: true
+    title: {fr: "Les jetons d'émotion", en: "Emotion tokens"}
+    icon: naturesaura:token_joy
+    description:
+      fr:
+        - "Le &ejeton de joie&r, de colère, de peur ou de tristesse se fait au rituel de la forêt : il donne à un objet une émotion précise utile dans d'autres recettes."
+        - ""
+        - "Commencez par la joie : elle aide le rituel du lingot du ciel."
+      en:
+        - "The &ejoy&r, anger, fear and sorrow &etokens&r are made at the forest ritual: they give an item a specific emotion useful in other recipes."
+        - ""
+        - "Start with joy: it helps the sky ingot ritual."
+    tasks:
+      - {type: item, item: "naturesaura:token_joy"}
+      - {type: item, item: "naturesaura:token_anger"}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: oeil
+    dependencies: [lingot_ciel]
+    optional: true
+    title: {fr: "L'œil de la nature", en: "The nature eye"}
+    icon: naturesaura:eye
+    description:
+      fr:
+        - "L'&eœil&r vous guide vers la structure demandée, l'&eœil amélioré&r repère des structures dans les autres dimensions. Pratique pour trouver des ruines, des forteresses ou des avant-postes."
+        - ""
+        - "Il se consomme lentement : faites-en deux."
+      en:
+        - "The &eeye&r guides you toward the requested structure, the &eimproved eye&r spots structures in other dimensions. Handy to find ruins, fortresses or outposts."
+        - ""
+        - "It wears out slowly: make two."
+    tasks:
+      - {type: item, item: "naturesaura:eye"}
+      - {type: item, item: "naturesaura:eye_improved"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: catalyseurs_a
+    dependencies: [autel]
+    optional: true
+    title: {fr: "Catalyseurs d'aura", en: "Aura catalysts"}
+    icon: naturesaura:conversion_catalyst
+    description:
+      fr:
+        - "Le &ecatalyseur de conversion&r change le sable en grès, la pierre en minerais... avec de l'aura. Le &ecatalyseur de broyage&r double certains minerais."
+        - ""
+        - "Ils se posent sous l'autel, sur l'aura environnante."
+      en:
+        - "The &econversion catalyst&r turns sand into sandstone, stone into ores... with aura. The &ecrushing catalyst&r doubles some ores."
+        - ""
+        - "They go under the altar, on the surrounding aura."
+    tasks:
+      - {type: item, item: "naturesaura:conversion_catalyst"}
+      - {type: item, item: "naturesaura:crushing_catalyst"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: poudres
+    dependencies: [autel]
+    optional: true
+    title: {fr: "Poudres d'effet", en: "Effect powders"}
+    icon: naturesaura:effect_powder
+    description:
+      fr:
+        - "La &epoudre d'effet&r s'étale sur le sol pour étendre un effet : protection des cultures, anti-feu, anti-mobs. Le &eposeur de poudre&r l'étale automatiquement."
+        - ""
+        - "Une ligne de poudre autour de la serre garde les monstres dehors."
+      en:
+        - "&eEffect powder&r is spread on the ground to extend an effect: crop protection, fireproofing, anti-mob. The &epowder placer&r spreads it automatically."
+        - ""
+        - "A line of powder around the greenhouse keeps monsters out."
+    tasks:
+      - {type: item, item: "naturesaura:effect_powder", count: 4}
+      - {type: item, item: "naturesaura:powder_placer"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "naturesaura:effect_powder", count: 4}
+
+  - id: chargeur
+    dependencies: [cache, magnetosphere:bobine]
+    optional: true
+    title: {fr: "Chargeur de chunks et convertisseur RF", en: "Chunk loader and RF converter"}
+    icon: naturesaura:chunk_loader
+    description:
+      fr:
+        - "Le &echargeur de chunks&r garde une zone chargée sans joueur, le &econvertisseur RF&r change l'aura en énergie. Les deux demandent un composant avancé dans notre pack."
+        - ""
+        - "Un chargeur sur la ferme garde la production en route."
+      en:
+        - "The &echunk loader&r keeps an area loaded without a player, the &eRF converter&r turns aura into energy. Both ask for an advanced component in our pack."
+        - ""
+        - "A loader on the farm keeps production running."
+    tasks:
+      - {type: item, item: "naturesaura:chunk_loader"}
+      - {type: item, item: "naturesaura:rf_converter"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: animaux
+    dependencies: [cache]
+    optional: true
+    title: {fr: "Le générateur d'animaux", en: "The animal spawner"}
+    icon: naturesaura:animal_spawner
+    description:
+      fr:
+        - "Le &egénérateur d'animaux&r fait apparaître des animaux dans un enclos de foin, contre de l'aura. Une alternative propre à l'élevage manuel."
+        - ""
+        - "Il demande un circuit organique dans ce pack."
+      en:
+        - "The &eanimal spawner&r spawns animals in a hay pen, for aura. A clean alternative to manual breeding."
+        - ""
+        - "It demands an organic circuit in this pack."
+    tasks:
+      - {type: item, item: "naturesaura:animal_spawner"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: meteo
+    dependencies: [cache, magnetosphere:processeur]
+    optional: true
+    title: {fr: "Maîtres du temps et de la météo", en: "Masters of time and weather"}
+    icon: naturesaura:weather_changer
+    description:
+      fr:
+        - "Le &emodificateur de météo&r fait pleuvoir ou clair, le &emodificateur de temps&r accélère ou ralentit le jour. Ils demandent un processeur ionique."
+        - ""
+        - "Sur Ysora ils aident à faire tomber la pluie quand la couverture nuageuse est faible."
+      en:
+        - "The &eweather changer&r makes rain or clear skies, the &etime changer&r speeds up or slows down the day. They require an ionic processor."
+        - ""
+        - "On Ysora they help bring rain when cloud cover is low."
+    tasks:
+      - {type: item, item: "naturesaura:weather_changer"}
+      - {type: item, item: "naturesaura:time_changer"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}

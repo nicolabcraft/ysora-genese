@@ -1,0 +1,345 @@
+id: powah
+group: technologie
+icon: powah:energizing_rod_nitro
+order: 15
+title: {fr: "Énergie en cristaux", en: "Crystal power"}
+subtitle: {fr: "Powah : panneaux, générateurs, cellules, câbles et réacteur", en: "Powah: panels, generators, cells, cables and reactor"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:processeur]
+    title: {fr: "L'énergie en cristaux", en: "Energy in crystals"}
+    icon: powah:energizing_rod_starter
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Powah produit de l'énergie sans fil ni mécanique : panneaux, générateurs, réacteur, cellules, câbles. Tout part d'une &eorbe d'énergie&r et de &ebâtons d'énergisation&r qui fabriquent les composants des paliers supérieurs."
+        - ""
+        - "Sept paliers : démarrage, basique, durci, flamboyant, niotique, spirituel, nitro. Chaque palier multiplie le précédent."
+      en:
+        - "Powah produces energy without wires or mechanics: panels, generators, reactor, cells, cables. It all starts with an &eenergizing orb&r and &eenergizing rods&r that craft the components of higher tiers."
+        - ""
+        - "Seven tiers: starter, basic, hardened, blazing, niotic, spirited, nitro. Each multiplies the previous one."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: pate
+    dependencies: [intro]
+    title: {fr: "Pâte diélectrique", en: "Dielectric paste"}
+    icon: powah:dielectric_paste
+    description:
+      fr:
+        - "La &epâte diélectrique&r est la colle de Powah : chaque bloc de l'énergie en contient. Elle se fabrique avec du charbon, de la poudre de redstone et de la boue."
+        - ""
+        - "Faites-en une pile de 16 d'avance."
+      en:
+        - "&eDielectric paste&r is Powah's glue: every energy block contains it. It is made from coal, redstone dust and mud."
+        - ""
+        - "Make a stack of 16 in advance."
+    tasks:
+      - {type: item, item: "powah:dielectric_paste", count: 8}
+      - {type: item, item: "powah:wrench"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "powah:dielectric_paste", count: 8}
+
+  - id: uraninite
+    dependencies: [intro]
+    title: {fr: "L'uraninite", en: "Uraninite"}
+    icon: powah:uraninite
+    description:
+      fr:
+        - "L'&euraninite&r se trouve en profondeur et alimente le réacteur Powah et les recettes du palier niotique. Elle brille légèrement dans l'obscurité."
+        - ""
+        - "La glace sèche, en échange, sert à refroidir."
+      en:
+        - "&eUraninite&r is found deep and feeds the Powah reactor and niotic-tier recipes. It glows faintly in the dark."
+        - ""
+        - "Dry ice, in turn, is used for cooling."
+    tasks:
+      - {type: item, item: "powah:uraninite", count: 4}
+      - {type: item, item: "powah:dry_ice"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: acier_energise
+    dependencies: [pate]
+    title: {fr: "L'acier énergisé", en: "Energized steel"}
+    icon: powah:steel_energized
+    description:
+      fr:
+        - "L'&eacier énergisé&r se fabrique dans l'&eorbe d'énergie&r avec un bâton d'énergisation proche. C'est le matériau de base du palier 2 et de tous les cristaux."
+        - ""
+        - "Posez le bâton au-dessus de l'orbe, dans le bon sens."
+      en:
+        - "&eEnergized steel&r is made in the &eenergizing orb&r with a nearby energizing rod. It is the base material of tier 2 and all crystals."
+        - ""
+        - "Place the rod above the orb, facing the right way."
+    tasks:
+      - {type: item, item: "powah:steel_energized", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: baton
+    dependencies: [pate]
+    title: {fr: "Le bâton d'énergisation", en: "The energizing rod"}
+    icon: powah:energizing_rod_starter
+    description:
+      fr:
+        - "Le &ebâton d'énergisation&r envoie de l'énergie à l'&eorbe&r pour fabriquer les composants. Plus le palier est haut, plus il est rapide. Reliez-le à un câble d'énergie."
+        - ""
+        - "Un bâton basique suffit pour tous les composants du palier 1."
+      en:
+        - "The &eenergizing rod&r sends energy to the &eorb&r to craft components. The higher the tier, the faster. Link it to an energy cable."
+        - ""
+        - "A basic rod is enough for all tier 1 components."
+    tasks:
+      - {type: item, item: "powah:energizing_rod_starter"}
+      - {type: item, item: "powah:energizing_orb"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "powah:dielectric_paste", count: 8}
+
+  - id: cristaux_p
+    dependencies: [acier_energise]
+    title: {fr: "Les quatre cristaux", en: "The four crystals"}
+    icon: powah:crystal_blazing
+    description:
+      fr:
+        - "Les cristaux &eflamboyant&r, &eniotique&r, &espirituel&r et &enitro&r ouvrent chacun un palier. Ils se fabriquent dans l'orbe avec un bâton de leur palier et des matériaux de leur thème."
+        - ""
+        - "Commencez par le flamboyant : il demande seulement des blazes."
+      en:
+        - "The &eblazing&r, &eniotic&r, &espirited&r and &enitro&r crystals each open a tier. They are made in the orb with a rod of their tier and materials of their theme."
+        - ""
+        - "Start with the blazing one: it only asks for blaze rods."
+    tasks:
+      - {type: item, item: "powah:crystal_blazing"}
+      - {type: item, item: "powah:crystal_niotic"}
+      - {type: item, item: "powah:crystal_spirited"}
+      - {type: item, item: "powah:crystal_nitro"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: solaire
+    dependencies: [pate]
+    title: {fr: "Panneaux solaires", en: "Solar panels"}
+    icon: powah:solar_panel_starter
+    description:
+      fr:
+        - "Les &epanneaux solaires&r produisent de jour comme de nuit sur une planète proche d'une étoile qui se rallume. Sur Ysora ils se couplent bien à la couverture orbitale."
+        - ""
+        - "Un panneau au-dessus d'une &elentille de l'Ender&r voit à travers les blocs."
+      en:
+        - "&eSolar panels&r produce in daylight on a planet near a star that is relighting. On Ysora they pair well with orbital coverage."
+        - ""
+        - "A panel above a &elens of Ender&r sees through blocks."
+    tasks:
+      - {type: item, item: "powah:solar_panel_starter"}
+      - {type: item, item: "powah:solar_panel_basic"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "powah:dielectric_paste", count: 8}
+
+  - id: thermo
+    dependencies: [pate]
+    title: {fr: "Le thermo-générateur", en: "The thermo generator"}
+    icon: powah:thermo_generator_starter
+    description:
+      fr:
+        - "Le &ethermo-générateur&r tire de l'énergie d'un écart de température : lave dessous, eau à côté. Une lave infinie à proximité le rend permanent."
+        - ""
+        - "Placez-le au-dessus d'un lac de lave du Manteau."
+      en:
+        - "The &ethermo generator&r draws energy from a temperature gap: lava below, water beside. A nearby infinite lava source makes it permanent."
+        - ""
+        - "Place it above a Mantle lava lake."
+    tasks:
+      - {type: item, item: "powah:thermo_generator_starter"}
+      - {type: item, item: "powah:thermoelectric_plate"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: magmator
+    dependencies: [pate]
+    title: {fr: "Magmator et fournateur", en: "Magmator and furnator"}
+    icon: powah:magmator_starter
+    description:
+      fr:
+        - "Le &emagmator&r brûle des seaux de lave, le &efournateur&r tout ce qui se cuit. Aucun ne dépend du soleil ni de l'eau."
+        - ""
+        - "Le fournateur accepte du charbon de bois et de la cokéfaction : un bon puits pour le surplus."
+      en:
+        - "The &emagmator&r burns lava buckets, the &efurnator&r anything smeltable. Neither depends on sun or water."
+        - ""
+        - "The furnator accepts charcoal and coke: a good sink for surplus."
+    tasks:
+      - {type: item, item: "powah:magmator_starter"}
+      - {type: item, item: "powah:furnator_starter"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:coal", count: 16}
+
+  - id: cellules
+    dependencies: [pate]
+    title: {fr: "Les cellules d'énergie", en: "Energy cells"}
+    icon: powah:energy_cell_starter
+    description:
+      fr:
+        - "La &ecellule d'énergie&r stocke l'énergie et la partage avec ses voisines en la poussant dans les blocs adjacents. Les paliers supérieurs stockent de plus en plus."
+        - ""
+        - "Posez-la au milieu de vos machines avec des câbles : elle fait aussi office de tampon."
+      en:
+        - "The &eenergy cell&r stores energy and shares it with its neighbours by pushing into adjacent blocks. Higher tiers store ever more."
+        - ""
+        - "Place it in the middle of your machines with cables: it also acts as a buffer."
+    tasks:
+      - {type: item, item: "powah:energy_cell_starter"}
+      - {type: item, item: "powah:energy_cell_basic"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "powah:dielectric_paste", count: 8}
+
+  - id: cables
+    dependencies: [pate]
+    title: {fr: "Les câbles d'énergie", en: "Energy cables"}
+    icon: powah:energy_cable_starter
+    description:
+      fr:
+        - "Les &ecâbles Powah&r transportent de plus en plus de FE par tick selon le palier. Placez-les en réseau et mettez une cellule au centre."
+        - ""
+        - "Pas de risque de fuite : l'énergie ne sort que par ce que vous avez branché."
+      en:
+        - "&ePowah cables&r carry more FE per tick with each tier. Lay them as a network and put a cell in the middle."
+        - ""
+        - "No leak risk: energy only exits through what you have plugged in."
+    tasks:
+      - {type: item, item: "powah:energy_cable_starter", count: 8}
+      - {type: item, item: "powah:energy_cable_basic", count: 8}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: ender_cell
+    dependencies: [cellules]
+    title: {fr: "La cellule de l'Ender", en: "The Ender cell"}
+    icon: powah:ender_cell_starter
+    description:
+      fr:
+        - "La &ecellule de l'Ender&r envoie ou reçoit de l'énergie sur un canal, à n'importe quelle distance, même d'une dimension à l'autre. La &eporte de l'Ender&r en est la sortie."
+        - ""
+        - "Utilisez un canal par usine pour ne pas mélanger."
+      en:
+        - "The &eEnder cell&r sends or receives energy on a channel, at any distance, even across dimensions. The &eEnder gate&r is its output."
+        - ""
+        - "Use one channel per factory to avoid mixing."
+    tasks:
+      - {type: item, item: "powah:ender_cell_starter"}
+      - {type: item, item: "powah:ender_gate_starter"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: emetteur
+    dependencies: [ender_cell]
+    optional: true
+    title: {fr: "Émetteur de joueur", en: "Player transmitter"}
+    icon: powah:player_transmitter_starter
+    description:
+      fr:
+        - "L'&eémetteur de joueur&r charge ce que vous portez à distance. Pour la combinaison de secours et le jetpack, il évite le retour à la base."
+        - ""
+        - "Placez-le dans le hangar de la base."
+      en:
+        - "The &eplayer transmitter&r charges what you carry from a distance. For the emergency suit and jetpack, it saves the trip back to base."
+    tasks:
+      - {type: item, item: "powah:player_transmitter_starter"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "powah:dielectric_paste", count: 8}
+
+  - id: reacteur
+    dependencies: [uraninite, cristaux_p]
+    title: {fr: "Le réacteur Powah", en: "The Powah reactor"}
+    icon: powah:reactor_starter
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Le &eréacteur&r est un multibloc de 36 blocs : posez-le d'un clic droit sur le sol avec les blocs en main. Il brûle de l'uraninite avec un refroidissant solide (glace sèche) et de l'eau."
+        - ""
+        - "Sa recette exige une bobine magnétique dans ce pack."
+      en:
+        - "The &ereactor&r is a 36-block multiblock: place it with a right click on the ground holding the blocks. It burns uraninite with a solid coolant (dry ice) and water."
+        - ""
+        - "Its recipe demands a magnetic coil in this pack."
+    tasks:
+      - {type: item, item: "powah:reactor_starter"}
+      - {type: item, item: "powah:reactor_basic"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: reacteur_haut
+    dependencies: [reacteur]
+    optional: true
+    title: {fr: "Réacteurs de haut palier", en: "High-tier reactors"}
+    icon: powah:reactor_blazing
+    description:
+      fr:
+        - "Les réacteurs &eflamboyant&r, &eniotique&r, &espirituel&r et &enitro&r produisent des milliers de fois plus. Chaque palier consomme moins d'uraninite pour la même puissance."
+        - ""
+        - "Le nitro est une machine de fin de partie."
+      en:
+        - "The &eblazing&r, &eniotic&r, &espirited&r and &enitro&r reactors produce thousands of times more. Each tier burns less uraninite for the same power."
+        - ""
+        - "The nitro is an endgame machine."
+    tasks:
+      - {type: item, item: "powah:reactor_blazing"}
+      - {type: item, item: "powah:reactor_niotic"}
+    rewards:
+      - {type: xp, amount: 120}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: batteries_p
+    dependencies: [cellules]
+    optional: true
+    title: {fr: "Batteries Powah", en: "Powah batteries"}
+    icon: powah:battery_starter
+    description:
+      fr:
+        - "Les &ebatteries&r sont des objets portables qui stockent l'énergie : vos outils et votre jetpack peuvent s'y recharger par l'établi."
+        - ""
+        - "Une batterie de plus se glisse dans un sac à dos."
+      en:
+        - "&eBatteries&r are portable items that store energy: your tools and jetpack can recharge from them at the workbench."
+        - ""
+        - "An extra battery slips into a backpack."
+    tasks:
+      - {type: item, item: "powah:battery_starter"}
+      - {type: item, item: "powah:battery_basic"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: condensateurs
+    dependencies: [cellules]
+    optional: true
+    title: {fr: "Condensateurs", en: "Capacitors"}
+    icon: powah:capacitor_basic
+    description:
+      fr:
+        - "Le &econdensateur&r est un composant à part : posé sur un panneau, il augmente son débit. Les versions &egrande&r et &epetite&r servent à régler la production au poil."
+        - ""
+        - "Un condensateur sur un panneau coûte moins qu'un panneau de plus."
+      en:
+        - "The &ecapacitor&r is a standalone component: placed on a panel, it increases its output. The &elarge&r and &etiny&r versions fine-tune production."
+        - ""
+        - "A capacitor on a panel costs less than an extra panel."
+    tasks:
+      - {type: item, item: "powah:capacitor_basic"}
+      - {type: item, item: "powah:capacitor_hardened"}
+    rewards:
+      - {type: xp, amount: 50}

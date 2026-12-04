@@ -1,0 +1,170 @@
+id: alchimie
+group: technologie
+icon: alchemistry:dissolver
+order: 16
+title: {fr: "L'atome en main", en: "The atom in hand"}
+subtitle: {fr: "Alchemistry : dissolveur, combineur, compacteur, fission et fusion", en: "Alchemistry: dissolver, combiner, compactor, fission and fusion"}
+quests:
+  - id: intro
+    dependencies: [magnetosphere:processeur]
+    title: {fr: "L'atome en main", en: "The atom in hand"}
+    icon: alchemistry:dissolver
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Alchemistry décompose la matière en éléments et la recompose. Un bloc passe au &edissolveur&r et en sort des éléments (carbone, fer, silicium...), qui se recombinent ensuite dans le &ecombineur&r."
+        - ""
+        - "Les Architectes appelaient ça « la table de lecture ». Les éléments se rangent dans des capsules et se manipulent avec les machines d'Alchemistry."
+      en:
+        - "Alchemistry breaks matter into elements and rebuilds it. A block goes through the &edissolver&r and yields elements (carbon, iron, silicon...), which recombine in the &ecombiner&r."
+        - ""
+        - "The Architects called it \"the reading table\". Elements are stored in capsules and handled by Alchemistry machines."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: dissolveur
+    dependencies: [intro]
+    title: {fr: "Le dissolveur", en: "The dissolver"}
+    icon: alchemistry:dissolver
+    description:
+      fr:
+        - "Le &edissolveur&r reçoit un objet et rend ses éléments, selon une table interne. Un bloc de pierre rend un mélange d'oxygène et de silicium."
+        - ""
+        - "Branchez-lui un câble d'énergie et une sortie vers un coffre."
+      en:
+        - "The &edissolver&r takes an item and returns its elements, from an internal table. A stone block yields a mix of oxygen and silicon."
+        - ""
+        - "Plug an energy cable into it and an output toward a chest."
+    tasks:
+      - {type: item, item: "alchemistry:dissolver"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: combineur
+    dependencies: [dissolveur]
+    title: {fr: "Le combineur", en: "The combiner"}
+    icon: alchemistry:combiner
+    description:
+      fr:
+        - "Le &ecombineur&r reconstruit un objet à partir de ses éléments. Il ne fabrique pas les matières de fin de partie dans ce pack, mais il reste idéal pour produire du fer, du verre et du soufre à la chaîne."
+        - ""
+        - "Une grille de 3x3 recette sert de recette : placez les éléments dans le bon motif."
+      en:
+        - "The &ecombiner&r rebuilds an item from its elements. It does not make endgame materials in this pack, but remains ideal for producing iron, glass and sulphur in bulk."
+        - ""
+        - "A 3x3 recipe grid serves as the recipe: place the elements in the right pattern."
+    tasks:
+      - {type: item, item: "alchemistry:combiner"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: compacteur
+    dependencies: [dissolveur]
+    title: {fr: "Le compacteur", en: "The compactor"}
+    icon: alchemistry:compactor
+    description:
+      fr:
+        - "Le &ecompacteur&r réduit un grand nombre d'objets en un seul, comme les capsules d'éléments en bloc. Utile pour ranger les éléments en grand volume."
+        - ""
+        - "Un réseau ME avec un compacteur en amont économise un tiroir par élément."
+      en:
+        - "The &ecompactor&r reduces many items into a single one, like element capsules into a block. Useful for storing elements in bulk."
+        - ""
+        - "An ME network with a compactor upstream saves a drawer per element."
+    tasks:
+      - {type: item, item: "alchemistry:compactor"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: atomiseur
+    dependencies: [dissolveur]
+    title: {fr: "L'atomiseur et le liquéfacteur", en: "The atomizer and liquifier"}
+    icon: alchemistry:atomizer
+    description:
+      fr:
+        - "L'&eatomiseur&r change un fluide en éléments et le &eliquéfacteur&r fait l'inverse. Utile pour passer d'un bidon d'eau à un stock d'hydrogène et d'oxygène."
+        - ""
+        - "Une seule machine par fluide suffit tant que vous n'avez pas besoin de grosses quantités."
+      en:
+        - "The &eatomizer&r turns a fluid into elements and the &eliquifier&r does the reverse. Useful to go from a drum of water to a stock of hydrogen and oxygen."
+        - ""
+        - "One machine per fluid is enough until you need big amounts."
+    tasks:
+      - {type: item, item: "alchemistry:atomizer"}
+      - {type: item, item: "alchemistry:liquifier"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: fission_alch
+    dependencies: [combineur, magnetosphere:bobine]
+    title: {fr: "Fission atomique", en: "Atomic fission"}
+    icon: alchemistry:fission_chamber_controller
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "La &echambre de fission&r est un multibloc : un contrôleur, un noyau, du verre de réacteur et des entrées/sorties. Elle sépare un noyau lourd en deux plus légers, avec de l'énergie à la clé."
+        - ""
+        - "Vous obtenez des éléments plus légers sans creuser."
+      en:
+        - "The &efission chamber&r is a multiblock: a controller, a core, reactor glass and inputs/outputs. It splits a heavy nucleus into two lighter ones, with energy as a bonus."
+        - ""
+        - "You obtain lighter elements without digging."
+    tasks:
+      - {type: item, item: "alchemistry:fission_chamber_controller"}
+      - {type: item, item: "alchemistry:fission_core"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: fusion_alch
+    dependencies: [fission_alch]
+    optional: true
+    title: {fr: "Fusion atomique", en: "Atomic fusion"}
+    icon: alchemistry:fusion_chamber_controller
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "La &echambre de fusion&r rejoint deux petits noyaux en un plus gros et rend de l'énergie. Plus chère à monter, elle crée les éléments lourds."
+        - ""
+        - "Les deux chambres se construisent avec les mêmes briques : commencez par la fission."
+      en:
+        - "The &efusion chamber&r joins two small nuclei into a larger one and returns energy. Pricier to build, it creates heavy elements."
+        - ""
+        - "Both chambers use the same bricks: start with fission."
+    tasks:
+      - {type: item, item: "alchemistry:fusion_chamber_controller"}
+      - {type: item, item: "alchemistry:fusion_core"}
+    rewards:
+      - {type: xp, amount: 120}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: boitier
+    dependencies: [fission_alch]
+    title: {fr: "Boîtiers et verre de réacteur", en: "Casings and reactor glass"}
+    icon: alchemistry:reactor_casing
+    description:
+      fr:
+        - "Les &eboîtiers&r, le &everre&r, les &eentrées&r, les &esorties&r et les &econnecteurs d'énergie&r composent la coque. Il vous en faut une grosse pile avant de commencer."
+        - ""
+        - "Un boîtier mal placé fait refuser la structure : lisez la fenêtre d'aide du contrôleur."
+      en:
+        - "The &ecasings&r, &eglass&r, &einputs&r, &eoutputs&r and &eenergy ports&r make up the shell. You need a big stack before starting."
+        - ""
+        - "A misplaced casing makes the structure refuse: read the controller's help window."
+    tasks:
+      - {type: item, item: "alchemistry:reactor_casing", count: 16}
+      - {type: item, item: "alchemistry:reactor_glass", count: 4}
+      - {type: item, item: "alchemistry:reactor_input"}
+      - {type: item, item: "alchemistry:reactor_output"}
+      - {type: item, item: "alchemistry:reactor_energy"}
+    rewards:
+      - {type: xp, amount: 60}
