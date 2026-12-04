@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -14,6 +16,7 @@ import fr.galacticscience.gscore.client.vesta.VestaClient;
 import fr.galacticscience.gscore.intro.IntroCues;
 import fr.galacticscience.gscore.intro.IntroNetwork;
 import fr.galacticscience.gscore.intro.IntroSounds;
+import fr.galacticscience.gscore.ship.ShipModel;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
@@ -56,6 +59,11 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * watches from a rise, 26 to 46 blocks beside the crash site: the Meridian comes out of the sky trailing fire and smoke, hits the
  * ground, the screen shakes and flashes, fades to black, and the player wakes up where they stand.
  *
+ * <p>The ship is the model of {@code assets/gscore/ship/meridienne.json} (72 blocks long), the very file the wreck is built from. At tick
+ * {@link #MODULE_RELEASE}, on the dull explosion of the sound track, the emergency module comes off its cradle under the belly and
+ * falls on its own: free fall, three parachutes at {@link #MODULE_CHUTES}, retro-rockets before it touches down on the real dome at
+ * {@link #MODULE_LAND}. The camera watches both while they part.
+ *
  * <p>Timeline in client ticks (20 per second): 0 to 20 fade in; 20 to 360 the ship falls (the descent sound starts 9 s before the
  * impact, VESTA warns at 4); 360 impact (sound, explosion, flash, shaking); 424 to 454 fade to black; 454 to 506 black (silence, then
  * two beeps); at 506 the camera goes back to the player, the server is told, and 60 more ticks of waking up (the eyes open, two
@@ -88,9 +96,28 @@ public final class IntroCinematic {
     /** Ticks to wait for the world to show up before giving up on the camera (the cinematic is then skipped). */
     private static final int WAIT_LIMIT = 8 * 20;
 
+    /** The dull explosion of the sound track (boom_b, 8.3 s): the bolts of the module. Must match tools/crash/sequence.json. */
+    static final int MODULE_RELEASE = 166;
+    /** The parachutes open, about 1.2 s after the release (the radio squelch at 9.2 s covers the snap). */
+    static final int MODULE_CHUTES = 190;
+    /** The module stands on the floor of the dome. */
+    static final int MODULE_LAND = 332;
+    /** The retro-rockets fire for this long before the landing. */
+    private static final int MODULE_RETRO = 30;
+    /** Ticks the canopies take to fill. */
+    private static final int CHUTE_OPEN = 14;
+    /** The module stays a moment on its floor, then the dome takes over. */
+    private static final int MODULE_STAY = 6;
+    private static final double MODULE_GRAVITY = 0.04;
+
     private static final double FLIGHT_REACH = 190.0;
     private static final double FLIGHT_SLOPE = 0.46;
-    private static final double[] DISTANCES = {46.0, 36.0, 26.0};
+    /** At the impact the middle of the ship is this far over the crash site (the axis of the fuselage of the wreck). */
+    private static final double ARRIVAL_HEIGHT = 0.5;
+    /** The roll swings between plus and minus this many degrees (0.55 degree per tick at most, 0.76 with the wobble), upright at the release and at the impact. */
+    private static final float ROLL_MAX = 34.0F;
+    /** Where the camera stands, as {sideways, back} from the crash site along the flight: far enough to see the whole ship and the parting module. */
+    private static final double[][] CAMERA_SPOTS = {{58.0, 75.0}, {46.0, 40.0}, {36.0, 12.0}, {26.0, -6.0}};
 
     /** Height of each black bar of the letterbox, as a part of the screen height. The subtitles sit in the bottom one. */
     private static final float BAR = 0.11F;
@@ -115,6 +142,12 @@ public final class IntroCinematic {
     private static SoundInstance descent;
     /** The server has been told that the ship hit the ground (it writes the wreck then); once per cinematic. */
     private static boolean impactSent;
+    /** Feet cell on the floor of the emergency module (dome), null when the world has none: then the ship keeps its module. */
+    @Nullable
+    private static BlockPos dome;
+    private static Vec3 podStart = Vec3.ZERO;
+    private static Vec3 podVelocity = Vec3.ZERO;
+    private static Vec3 podEnd = Vec3.ZERO;
     /** The sounds of the cues still playing, so that the impact, a skip or the end can cut them. */
     private static final List<LiveCue> LIVE = new ArrayList<>();
     @Nullable
@@ -149,7 +182,7 @@ public final class IntroCinematic {
     // ------------------------------------------------------------------ start and end
 
     /** The server asked for the cinematic. */
-    public static void start(BlockPos crashSite, float crashHeading, BlockPos wake, float yawOnWaking) {
+    public static void start(BlockPos crashSite, float crashHeading, BlockPos wake, float yawOnWaking, @Nullable BlockPos domeFloor) {
         Minecraft minecraft = Minecraft.getInstance();
         if (phase != Phase.OFF) {
             return;
@@ -161,6 +194,7 @@ public final class IntroCinematic {
         crash = crashSite;
         heading = crashHeading;
         wakeYaw = yawOnWaking;
+        dome = domeFloor;
         phase = Phase.WAITING;
         ticks = 0;
         waited = 0;
@@ -178,16 +212,23 @@ public final class IntroCinematic {
         }
     }
 
-    /** Picks the camera spot once the world is there. False when no spot has its chunk loaded. */
+    /**
+     * Picks the camera spot once the world is there. False when no spot has its chunk loaded. The camera stands on the side of the
+     * flight path opposite to the dome, so that the module drifting away to its dome crosses the picture behind the ship.
+     */
     private static boolean placeCamera(Minecraft minecraft) {
         double rad = Math.toRadians(heading);
         double dirX = -Math.sin(rad);
         double dirZ = Math.cos(rad);
         double sideX = Math.cos(rad);
         double sideZ = Math.sin(rad);
-        for (double distance : DISTANCES) {
-            double x = crash.getX() + 0.5 + sideX * distance - dirX * 6.0;
-            double z = crash.getZ() + 0.5 + sideZ * distance - dirZ * 6.0;
+        double sign = 1.0;
+        if (dome != null) {
+            sign = ((dome.getX() - crash.getX()) * sideX + (dome.getZ() - crash.getZ()) * sideZ) > 0 ? -1.0 : 1.0;
+        }
+        for (double[] spot : CAMERA_SPOTS) {
+            double x = crash.getX() + 0.5 + sideX * spot[0] * sign - dirX * spot[1];
+            double z = crash.getZ() + 0.5 + sideZ * spot[0] * sign - dirZ * spot[1];
             int blockX = Mth.floor(x);
             int blockZ = Mth.floor(z);
             if (!minecraft.level.getChunkSource().hasChunk(blockX >> 4, blockZ >> 4)
@@ -195,7 +236,8 @@ public final class IntroCinematic {
                 continue;
             }
             int ground = minecraft.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
-            eye = new Vec3(x, Math.max(ground, crash.getY()) + 7.0, z);
+            // the crash site is the axis of the fuselage, about 5 blocks over the ground
+            eye = new Vec3(x, Math.max(ground, crash.getY() - 6) + 6.0, z);
             return true;
         }
         return false;
@@ -204,6 +246,7 @@ public final class IntroCinematic {
     private static void begin(Minecraft minecraft) {
         Marker marker = new Marker(EntityType.MARKER, minecraft.level);
         marker.setPos(eye.x, eye.y, eye.z);
+        planModule();
         Vec3 target = shipPosition(0.0F);
         cameraYaw = yawTo(target);
         cameraPitch = pitchTo(target);
@@ -272,6 +315,7 @@ public final class IntroCinematic {
         shakeRoll = 0.0F;
         savedCameraType = null;
         impactSent = false;
+        dome = null;
     }
 
     @SubscribeEvent
@@ -294,8 +338,107 @@ public final class IntroCinematic {
         double wobble = Math.sin(time * 0.13) * 2.5 * remaining;
         return new Vec3(
                 crash.getX() + 0.5 - (-Math.sin(rad)) * back + Math.cos(rad) * wobble,
-                crash.getY() + 2.0 + FLIGHT_SLOPE * back,
+                crash.getY() + ARRIVAL_HEIGHT + FLIGHT_SLOPE * back,
                 crash.getZ() + 0.5 - Math.cos(rad) * back + Math.sin(rad) * wobble);
+    }
+
+    private static float smooth(float value) {
+        float v = Mth.clamp(value, 0.0F, 1.0F);
+        return v * v * (3.0F - 2.0F * v);
+    }
+
+    private static float rad(float degrees) {
+        return (float) Math.toRadians(degrees);
+    }
+
+    /**
+     * The roll of the ship: a slow swing, upright at the release of the module (the module leaves from the belly, so it falls clear) and
+     * upright again at the impact (the wreck lies on its belly), 34 degrees at most in between, the wobble included under 0.8 degree per tick.
+     */
+    private static float shipRoll(float time) {
+        return ROLL_MAX * Mth.sin((float) (Math.PI * (time - MODULE_RELEASE) / (IMPACT - MODULE_RELEASE))) + 1.0F * Mth.sin(time * 0.21F);
+    }
+
+    /** How the ship is turned: its flight heading, the nose down along the path (flattening for the last 3.5 s), the roll. */
+    private static Quaternionf shipOrientation(float time) {
+        Vec3 now = shipPosition(time);
+        Vec3 step = shipPosition(time + 1.0F).subtract(now);
+        double horizontal = Math.hypot(step.x, step.z);
+        float pitchDown = horizontal > 1.0E-6 ? (float) (Math.atan2(-step.y, horizontal) * 180.0 / Math.PI) : 25.0F;
+        pitchDown = Mth.lerp(smooth((time - (IMPACT - 70)) / 70.0F), pitchDown, 7.0F);
+        return new Quaternionf().rotateY(rad(-heading)).rotateX(rad(pitchDown)).rotateZ(rad(shipRoll(time)));
+    }
+
+    /** A point given in the model of the ship (the middle of the ship is the origin) as a world position. */
+    private static Vec3 shipPoint(float time, double x, double y, double z) {
+        Vector3f local = new Vector3f((float) x, (float) y, (float) z).rotate(shipOrientation(time));
+        return shipPosition(time).add(local.x, local.y, local.z);
+    }
+
+    // ------------------------------------------------------------------ the module
+
+    private static boolean hasModule() {
+        return dome != null;
+    }
+
+    /** Fixes the path of the module: from its cradle at the release to the floor of the real dome. */
+    private static void planModule() {
+        if (dome == null) {
+            return;
+        }
+        double[] mount = ShipModel.get().podMount;
+        double pivotY = mount[1] - CrashShipRenderer.POD_CENTER;
+        double pivotZ = mount[2] - ShipModel.CENTER_Z;
+        podStart = shipPoint(MODULE_RELEASE, mount[0], pivotY, pivotZ);
+        podVelocity = shipPoint(MODULE_RELEASE + 1, mount[0], pivotY, pivotZ).subtract(podStart);
+        podEnd = new Vec3(dome.getX() + 0.5, dome.getY() + CrashShipRenderer.POD_CENTER, dome.getZ() + 0.5);
+    }
+
+    /**
+     * Where the pivot of the module is. Free fall for the first {@code MODULE_CHUTES - MODULE_RELEASE} ticks with the speed of the ship,
+     * then the canopies brake it (a sudden slowing, then a soft arrival); sideways it follows a curve from the speed of the ship to a
+     * standstill over the floor of the dome, as a steered canopy would.
+     */
+    private static Vec3 modulePosition(float time) {
+        double duration = MODULE_LAND - MODULE_RELEASE;
+        double u = Mth.clamp((time - MODULE_RELEASE) / duration, 0.0F, 1.0F);
+        double h00 = 2 * u * u * u - 3 * u * u + 1;
+        double h10 = u * u * u - 2 * u * u + u;
+        double h01 = -2 * u * u * u + 3 * u * u;
+        double x = h00 * podStart.x + h10 * duration * podVelocity.x + h01 * podEnd.x;
+        double z = h00 * podStart.z + h10 * duration * podVelocity.z + h01 * podEnd.z;
+        double fall = Math.min(time, MODULE_CHUTES) - MODULE_RELEASE;
+        double freeY = podStart.y + podVelocity.y * fall - 0.5 * MODULE_GRAVITY * fall * fall;
+        double y = freeY;
+        if (time > MODULE_CHUTES) {
+            double w = Mth.clamp((time - MODULE_CHUTES) / (double) (MODULE_LAND - MODULE_CHUTES), 0.0F, 1.0F);
+            y = freeY + (podEnd.y - freeY) * (1 - (1 - w) * (1 - w));
+        }
+        return new Vec3(x, y, z);
+    }
+
+    /** The module is turned like the ship at the release, upside down under the belly, and rights itself while it falls and the canopies open. */
+    private static Quaternionf moduleBody(float time) {
+        Quaternionf released = shipOrientation(MODULE_RELEASE).rotateX((float) Math.PI);
+        Quaternionf upright = new Quaternionf().rotateY(rad(-heading));
+        Quaternionf body = released.slerp(upright, smooth((time - MODULE_RELEASE - 6) / 44.0F));
+        float calm = 1.0F - smooth((time - (MODULE_LAND - MODULE_RETRO)) / 20.0F);
+        float spin = time < MODULE_CHUTES ? 1.0F : 0.4F;
+        return body.rotateZ(rad(7.0F * Mth.sin(time * 0.11F) * calm * spin)).rotateX(rad(5.0F * Mth.sin(time * 0.083F + 1.0F) * calm * spin));
+    }
+
+    /** How open the canopies are, 0 to 1: they fill after {@link #MODULE_CHUTES} and are cut loose before the retro-rockets. */
+    private static float chuteOpen(float time) {
+        float filling = smooth((time - MODULE_CHUTES) / CHUTE_OPEN);
+        float cut = 1.0F - smooth((time - (MODULE_LAND - MODULE_RETRO)) / 8.0F);
+        return Math.min(filling, cut);
+    }
+
+    private static float moduleWeight(float time) {
+        if (!hasModule()) {
+            return 0.0F;
+        }
+        return 0.5F * smooth((time - (MODULE_RELEASE - 10)) / 30.0F) * (1.0F - smooth((time - (MODULE_RELEASE + 110)) / 40.0F));
     }
 
     private static float yawTo(Vec3 target) {
@@ -376,6 +519,9 @@ public final class IntroCinematic {
         if (ticks >= FLIGHT_START && ticks < IMPACT) {
             trail(minecraft, ticks);
         }
+        if (hasModule()) {
+            tickModule(minecraft);
+        }
         if (ticks > IMPACT && ticks < BLACK) {
             smokeColumn(minecraft);
         }
@@ -420,7 +566,12 @@ public final class IntroCinematic {
             return;
         }
         float time = ticks;
-        Vec3 target = time < IMPACT ? shipPosition(time) : new Vec3(crash.getX() + 0.5, crash.getY() + 7.0, crash.getZ() + 0.5);
+        Vec3 target = time < IMPACT ? shipPosition(time) : new Vec3(crash.getX() + 0.5, crash.getY() + 2.0, crash.getZ() + 0.5);
+        float together = moduleWeight(time);
+        if (together > 0.0F) {
+            // while the module parts from the ship the camera looks between the two
+            target = target.lerp(modulePosition(time), together);
+        }
         float wantedYaw = yawTo(target);
         float wantedPitch = pitchTo(target);
         float turn = Mth.wrapDegrees(wantedYaw - cameraYaw);
@@ -445,29 +596,121 @@ public final class IntroCinematic {
         minecraft.level.addAlwaysVisibleParticle(type, x, y, z, vx, vy, vz);
     }
 
-    /** Fire, smoke and embers behind and around the ship; a thick grey line that stays in the sky after it. */
+    /**
+     * Fire, smoke and embers: a jet of fire out of each of the five nozzles, a thick grey line that stays in the sky behind the ship,
+     * and the glow of the plasma at the nose, growing with the heat.
+     */
     private static void trail(Minecraft minecraft, int tick) {
         Vec3 now = shipPosition(tick);
         Vec3 before = shipPosition(tick - 1);
         Vec3 step = now.subtract(before);
         Vec3 along = step.lengthSqr() > 1.0E-6 ? step.normalize() : new Vec3(0.0, -0.4, 1.0).normalize();
-        Vec3 tail = now.subtract(along.scale(12.0));
         double heat = flight(tick);
-        for (int i = 0; i < 6; i++) {
-            particle(minecraft, ParticleTypes.FLAME, tail.x + gauss(1.4), tail.y + gauss(1.4), tail.z + gauss(1.4),
-                    -along.x * 0.3 + gauss(0.05), -along.y * 0.3 + gauss(0.05), -along.z * 0.3 + gauss(0.05));
+        for (double[] engine : ShipModel.get().engines) {
+            Vec3 nozzle = shipPoint(tick, engine[0], engine[1], engine[2] - ShipModel.CENTER_Z - 0.4);
+            for (int i = 0; i < 2; i++) {
+                particle(minecraft, ParticleTypes.FLAME, nozzle.x + gauss(0.5), nozzle.y + gauss(0.5), nozzle.z + gauss(0.5),
+                        -along.x * 0.35 + gauss(0.05), -along.y * 0.35 + gauss(0.05), -along.z * 0.35 + gauss(0.05));
+            }
+            particle(minecraft, ParticleTypes.LARGE_SMOKE, nozzle.x + gauss(0.8), nozzle.y + gauss(0.8), nozzle.z + gauss(0.8),
+                    gauss(0.05), 0.02 + gauss(0.03), gauss(0.05));
         }
+        Vec3 tail = now.subtract(along.scale(ShipModel.CENTER_Z - ShipModel.MIN_Z + 4.0));
         for (int i = 0; i < 4; i++) {
-            particle(minecraft, ParticleTypes.LARGE_SMOKE, tail.x + gauss(1.8), tail.y + gauss(1.8), tail.z + gauss(1.8),
+            particle(minecraft, ParticleTypes.LARGE_SMOKE, tail.x + gauss(2.4), tail.y + gauss(2.4), tail.z + gauss(2.4),
                     gauss(0.06), 0.02 + gauss(0.03), gauss(0.06));
         }
-        particle(minecraft, ParticleTypes.CAMPFIRE_COSY_SMOKE, tail.x + gauss(1.0), tail.y + gauss(1.0), tail.z + gauss(1.0),
+        particle(minecraft, ParticleTypes.CAMPFIRE_COSY_SMOKE, tail.x + gauss(1.4), tail.y + gauss(1.4), tail.z + gauss(1.4),
                 gauss(0.01), 0.03, gauss(0.01));
-        particle(minecraft, ParticleTypes.LAVA, tail.x + gauss(1.2), tail.y + gauss(1.2), tail.z + gauss(1.2), 0.0, 0.0, 0.0);
-        Vec3 nose = now.add(along.scale(14.0));
+        particle(minecraft, ParticleTypes.LAVA, tail.x + gauss(1.8), tail.y + gauss(1.8), tail.z + gauss(1.8), 0.0, 0.0, 0.0);
+        Vec3 nose = now.add(along.scale(ShipModel.MAX_Z - ShipModel.CENTER_Z - 6.0));
         for (int i = 0; i < 3 + (int) (6 * heat); i++) {
-            particle(minecraft, ParticleTypes.FLAME, nose.x + gauss(2.0), nose.y + gauss(2.0), nose.z + gauss(2.0),
+            particle(minecraft, ParticleTypes.FLAME, nose.x + gauss(2.5), nose.y + gauss(2.5), nose.z + gauss(2.5),
                     gauss(0.1), gauss(0.1), gauss(0.1));
+        }
+    }
+
+    // ------------------------------------------------------------------ the module (effects)
+
+    private static void tickModule(Minecraft minecraft) {
+        if (ticks == MODULE_RELEASE) {
+            releaseBurst(minecraft);
+        }
+        if (ticks > MODULE_RELEASE && ticks <= MODULE_LAND) {
+            moduleTrail(minecraft);
+        }
+        if (ticks >= MODULE_LAND - MODULE_RETRO && ticks < MODULE_LAND) {
+            retroRockets(minecraft);
+        }
+        if (ticks == MODULE_LAND) {
+            double x = podEnd.x;
+            double y = podEnd.y - CrashShipRenderer.POD_CENTER + 0.3;
+            double z = podEnd.z;
+            for (int i = 0; i < 40; i++) {
+                double angle = RANDOM.nextDouble() * Math.PI * 2;
+                double speed = 0.2 + RANDOM.nextDouble() * 0.5;
+                particle(minecraft, ParticleTypes.CLOUD, x, y, z, Math.cos(angle) * speed, 0.03 + RANDOM.nextDouble() * 0.05, Math.sin(angle) * speed);
+            }
+        }
+        if (ticks == MODULE_LAND + MODULE_STAY) {
+            // the module has stopped being a module: the dome is there
+            for (int i = 0; i < 60; i++) {
+                particle(minecraft, ParticleTypes.END_ROD, podEnd.x + gauss(3.5), podEnd.y + RANDOM.nextDouble() * 5.0, podEnd.z + gauss(3.5),
+                        gauss(0.05), 0.04 + RANDOM.nextDouble() * 0.08, gauss(0.05));
+            }
+        }
+    }
+
+    /** The bolts: a flash, a puff of fire and smoke under the belly of the ship, debris. */
+    private static void releaseBurst(Minecraft minecraft) {
+        Vec3 at = modulePosition(MODULE_RELEASE);
+        particle(minecraft, ParticleTypes.FLASH, at.x, at.y + 3.0, at.z, 0.0, 0.0, 0.0);
+        particle(minecraft, ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 3.0, at.z, 0.0, 0.0, 0.0);
+        for (int i = 0; i < 36; i++) {
+            particle(minecraft, ParticleTypes.LARGE_SMOKE, at.x + gauss(4.0), at.y + gauss(2.0) + 3.0, at.z + gauss(4.0),
+                    gauss(0.15), -0.05 - RANDOM.nextDouble() * 0.2, gauss(0.15));
+        }
+        for (int i = 0; i < 28; i++) {
+            particle(minecraft, ParticleTypes.FLAME, at.x + gauss(3.0), at.y + gauss(1.5) + 3.0, at.z + gauss(3.0), gauss(0.25), gauss(0.25), gauss(0.25));
+        }
+        for (int i = 0; i < 12; i++) {
+            particle(minecraft, ParticleTypes.LAVA, at.x + gauss(3.0), at.y + 3.0, at.z + gauss(3.0), 0.0, 0.0, 0.0);
+        }
+    }
+
+    /** The module's own small trail: fire and dark smoke while it falls, a thin white line under the canopies. */
+    private static void moduleTrail(Minecraft minecraft) {
+        Vec3 now = modulePosition(ticks);
+        Vec3 step = now.subtract(modulePosition(ticks - 1));
+        Vec3 back = step.lengthSqr() > 1.0E-6 ? step.normalize().scale(-1.0) : new Vec3(0.0, 1.0, 0.0);
+        if (ticks < MODULE_CHUTES + 10) {
+            for (int i = 0; i < 3; i++) {
+                particle(minecraft, ParticleTypes.FLAME, now.x + back.x * 4.0 + gauss(1.2), now.y + back.y * 4.0 + gauss(1.2),
+                        now.z + back.z * 4.0 + gauss(1.2), back.x * 0.15 + gauss(0.03), back.y * 0.15 + gauss(0.03), back.z * 0.15 + gauss(0.03));
+            }
+            particle(minecraft, ParticleTypes.LARGE_SMOKE, now.x + back.x * 5.0 + gauss(1.6), now.y + back.y * 5.0 + gauss(1.6),
+                    now.z + back.z * 5.0 + gauss(1.6), gauss(0.04), 0.02, gauss(0.04));
+        } else {
+            particle(minecraft, ParticleTypes.CAMPFIRE_COSY_SMOKE, now.x + gauss(1.2), now.y - 2.0, now.z + gauss(1.2), gauss(0.01), 0.02, gauss(0.01));
+        }
+    }
+
+    /** Four jets out of the base of the module, towards the ground. */
+    private static void retroRockets(Minecraft minecraft) {
+        Vec3 pivot = modulePosition(ticks);
+        Quaternionf toWorld = moduleBody(ticks).rotateX(rad(-90.0F));
+        for (int k = 0; k < 4; k++) {
+            double angle = Math.PI / 2 * k;
+            Vector3f nozzle = new Vector3f((float) Math.cos(angle) * 4.5F, (float) Math.sin(angle) * 4.5F,
+                    -1.2F - CrashShipRenderer.POD_CENTER).rotate(toWorld);
+            double x = pivot.x + nozzle.x;
+            double y = pivot.y + nozzle.y;
+            double z = pivot.z + nozzle.z;
+            for (int i = 0; i < 2; i++) {
+                particle(minecraft, ParticleTypes.FLAME, x + gauss(0.3), y + gauss(0.3), z + gauss(0.3), gauss(0.03),
+                        -0.45 - RANDOM.nextDouble() * 0.2, gauss(0.03));
+            }
+            particle(minecraft, ParticleTypes.LARGE_SMOKE, x + gauss(0.4), y - 1.0, z + gauss(0.4), gauss(0.05), -0.2, gauss(0.05));
         }
     }
 
@@ -522,13 +765,17 @@ public final class IntroCinematic {
         if (time >= IMPACT) {
             return;
         }
-        Vec3 now = shipPosition(time);
-        Vec3 ahead = shipPosition(time + 1.0F);
-        Vec3 step = ahead.subtract(now);
-        double horizontal = Math.hypot(step.x, step.z);
-        float pitchDown = horizontal > 1.0E-6 ? (float) (Math.atan2(-step.y, horizontal) * 180.0 / Math.PI) : 25.0F;
-        float roll = time * 1.8F + (float) Math.sin(time * 0.21) * 12.0F;
-        CrashShipRenderer.render(event.getPoseStack(), event.getCamera(), now, heading, pitchDown, roll, (float) flight(time));
+        float heat = (float) flight(time);
+        boolean onBoard = !hasModule() || time < MODULE_RELEASE;
+        CrashShipRenderer.renderShip(event.getPoseStack(), event.getCamera(), shipPosition(time), shipOrientation(time), heat, onBoard);
+        if (!onBoard && time < MODULE_LAND + MODULE_STAY) {
+            Vec3 pivot = modulePosition(time);
+            Quaternionf body = moduleBody(time);
+            // the heat of the re-entry leaves the module while it falls
+            float moduleHeat = heat * (1.0F - smooth((time - MODULE_RELEASE) / 40.0F));
+            CrashShipRenderer.renderPod(event.getPoseStack(), event.getCamera(), pivot, body, moduleHeat);
+            CrashShipRenderer.renderChutes(event.getPoseStack(), event.getCamera(), pivot, body, chuteOpen(time), time);
+        }
     }
 
     @SubscribeEvent

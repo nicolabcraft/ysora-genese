@@ -1,9 +1,19 @@
 package fr.galacticscience.gscore.client.intro;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
+import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.ship.ShipModel;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -15,86 +25,194 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Meridian as the cinematic draws it: a fuselage of eight flat sides (white plating, an orange band, an orange nose that heats
- * up, a dark tail), 28 blocks long, drawn at full brightness with vanilla concrete textures so that it needs no file of its own.
- * Client only. In model space the ship flies along +Z.
+ * The Meridian as the cinematic draws it: the volumes of {@code assets/gscore/ship/meridienne.json} (the same file the wreck on the
+ * ground is built from), as textured faces at full brightness, with the colour of the hull going from white to orange as the ship
+ * heats up. Also draws the emergency module the ship drops and the parachutes it opens. Client only.
+ *
+ * <p>In model space the ship flies along +Z, with its middle ({@link ShipModel#CENTER_Z}) at the position given to {@link #renderShip}.
+ * The module is drawn in its own space: +Z up, its base on z = 0, its pivot at {@link #POD_CENTER}.
  */
 final class CrashShipRenderer {
-    private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
-    private static final ResourceLocation ORANGE = ResourceLocation.withDefaultNamespace("textures/block/orange_concrete.png");
-    private static final ResourceLocation GRAY = ResourceLocation.withDefaultNamespace("textures/block/gray_concrete.png");
-    private static final int SIDES = 8;
+    /** Distance of the pivot of the module above its base, in blocks. */
+    static final float POD_CENTER = 2.4F;
+    /** Blocks of the world for one repeat of a 16 pixel texture: large, so that far away the pixels stay stable. */
+    private static final float TILE = 8.0F;
+    private static final String[] ORDER = {"white", "orange", "plate", "gray", "dark", "metal", "leaf", "glow", "glass"};
+
+    private static Map<String, List<ShipModel.Quad>> shipQuads;
+    private static Map<String, List<ShipModel.Quad>> podQuads;
+    private static Map<String, List<ShipModel.Quad>> chuteQuads;
+
+    private static Map<String, List<ShipModel.Quad>> grouped(List<ShipModel.Solid> solids) {
+        Map<String, List<ShipModel.Quad>> out = new LinkedHashMap<>();
+        for (ShipModel.Quad quad : ShipModel.quads(solids)) {
+            out.computeIfAbsent(quad.material(), key -> new ArrayList<>()).add(quad);
+        }
+        return out;
+    }
+
+    private static synchronized void load() {
+        if (shipQuads == null) {
+            ShipModel model = ShipModel.get();
+            shipQuads = grouped(model.ship);
+            podQuads = grouped(model.pod);
+            chuteQuads = grouped(model.chute);
+        }
+    }
+
+    private static ResourceLocation texture(String material) {
+        return ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "textures/entity/meridienne/" + material + ".png");
+    }
 
     /**
-     * @param pos       centre of the ship in the world
-     * @param yaw       Minecraft yaw of its flight, in degrees
-     * @param pitchDown how far the nose points below the horizon, in degrees
-     * @param roll      roll around its own axis, in degrees
-     * @param heat      0 cold, 1 white hot: the plating turns from white to orange
+     * Draws the ship, with the module under its belly when {@code podOnBoard}.
+     *
+     * @param pos         world position of the middle of the ship
+     * @param orientation the turn of the ship (yaw, nose down, roll)
+     * @param heat        0 cold, 1 white hot
      */
-    static void render(PoseStack stack, Camera camera, Vec3 pos, float yaw, float pitchDown, float roll, float heat) {
+    static void renderShip(PoseStack stack, Camera camera, Vec3 pos, Quaternionf orientation, float heat, boolean podOnBoard) {
+        load();
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         Vec3 eye = camera.getPosition();
         stack.pushPose();
         stack.translate(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z);
-        stack.mulPose(Axis.YP.rotationDegrees(-yaw));
-        stack.mulPose(Axis.XP.rotationDegrees(pitchDown));
-        stack.mulPose(Axis.ZP.rotationDegrees(roll));
-        PoseStack.Pose pose = stack.last();
-
-        int plating = argb(1.0F, 1.0F, 1.0F - 0.30F * heat, 1.0F - 0.62F * heat);
-        int nose = argb(1.0F, 1.0F, 1.0F - 0.25F * heat, 1.0F - 0.55F * heat);
-        RenderType white = RenderType.entityCutoutNoCull(WHITE);
-        RenderType orange = RenderType.entityCutoutNoCull(ORANGE);
-        RenderType gray = RenderType.entityCutoutNoCull(GRAY);
-
-        VertexConsumer consumer = buffers.getBuffer(white);
-        segment(consumer, pose, -10.0F, 3.5F, -3.0F, 3.5F, plating);
-        segment(consumer, pose, -1.0F, 3.5F, 10.0F, 3.5F, plating);
-        buffers.endBatch(white);
-
-        consumer = buffers.getBuffer(orange);
-        segment(consumer, pose, -3.0F, 3.62F, -1.0F, 3.62F, nose);
-        segment(consumer, pose, 10.0F, 3.5F, 15.0F, 0.7F, nose);
-        buffers.endBatch(orange);
-
-        consumer = buffers.getBuffer(gray);
-        segment(consumer, pose, -12.5F, 2.3F, -10.0F, 3.5F, argb(1.0F, 0.75F, 0.68F, 0.62F));
-        cap(consumer, pose, -12.5F, 2.3F, argb(1.0F, 0.45F, 0.40F, 0.38F));
-        buffers.endBatch(gray);
+        stack.mulPose(orientation);
+        stack.translate(0.0, 0.0, -ShipModel.CENTER_Z);
+        draw(buffers, stack.last(), shipQuads, heat);
+        if (podOnBoard) {
+            double[] mount = ShipModel.get().podMount;
+            stack.pushPose();
+            stack.translate(mount[0], mount[1], mount[2]);
+            stack.mulPose(Axis.XP.rotationDegrees(90.0F));
+            draw(buffers, stack.last(), podQuads, heat);
+            stack.popPose();
+        }
         stack.popPose();
+    }
+
+    /**
+     * Draws the module on its own.
+     *
+     * @param pos  world position of its pivot
+     * @param body turn of the module in a frame where +Y is its top
+     */
+    static void renderPod(PoseStack stack, Camera camera, Vec3 pos, Quaternionf body, float heat) {
+        load();
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        Vec3 eye = camera.getPosition();
+        stack.pushPose();
+        stack.translate(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z);
+        stack.mulPose(body);
+        stack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        stack.translate(0.0, 0.0, -POD_CENTER);
+        draw(buffers, stack.last(), podQuads, heat);
+        stack.popPose();
+    }
+
+    /**
+     * Three canopies over the module, each held by four lines to a point of the rim of its base.
+     *
+     * @param open 0 folded, 1 fully open
+     * @param time ticks, for the sway
+     */
+    static void renderChutes(PoseStack stack, Camera camera, Vec3 pos, Quaternionf body, float open, float time) {
+        if (open <= 0.01F) {
+            return;
+        }
+        load();
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        Vec3 eye = camera.getPosition();
+        float spread = 6.0F * open;
+        float height = 14.0F * open;
+        float scale = 0.25F + 0.75F * open;
+        Quaternionf toBody = new Quaternionf(body).rotateX((float) Math.toRadians(-90.0));
+        List<float[]> lines = new ArrayList<>();
+        stack.pushPose();
+        stack.translate(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z);
+        for (int i = 0; i < 3; i++) {
+            float angle = (float) Math.toRadians(120.0 * i + 20.0) + 0.05F * Mth.sin(time * 0.07F + i);
+            float cx = Mth.cos(angle) * spread;
+            float cz = Mth.sin(angle) * spread;
+            float sway = 0.8F * Mth.sin(time * 0.09F + i * 2.0F) * open;
+            stack.pushPose();
+            stack.translate(cx + sway, height, cz);
+            stack.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(angle) + 90.0F));
+            stack.mulPose(Axis.XP.rotationDegrees(-90.0F + 14.0F * open));
+            stack.scale(scale, scale, scale);
+            draw(buffers, stack.last(), chuteQuads, 0.0F);
+            stack.popPose();
+            // the lines: from four points of the rim of the canopy to one point of the rim of the base of the module
+            // (the module's own y is the body's -z: the minus sign puts the anchor on the same side as its canopy)
+            Vector3f anchor = new Vector3f(Mth.cos(angle) * 4.6F, -Mth.sin(angle) * 4.6F, 1.0F - POD_CENTER);
+            anchor.rotate(toBody);
+            for (int k = 0; k < 4; k++) {
+                float a = (float) (Math.PI / 2 * k + angle);
+                float rim = 4.6F * scale;
+                lines.add(new float[] {anchor.x, anchor.y, anchor.z, cx + sway + Mth.cos(a) * rim, height + 0.4F * scale, cz + Mth.sin(a) * rim});
+            }
+        }
+        for (float[] line : lines) {
+            ribbon(buffers, stack.last(), line);
+        }
+        buffers.endBatch(RenderType.entityCutoutNoCull(texture("metal")));
+        stack.popPose();
+    }
+
+    private static void ribbon(MultiBufferSource.BufferSource buffers, PoseStack.Pose pose, float[] line) {
+        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture("metal")));
+        Vector3f a = new Vector3f(line[0], line[1], line[2]);
+        Vector3f b = new Vector3f(line[3], line[4], line[5]);
+        Vector3f along = new Vector3f(b).sub(a);
+        Vector3f width = new Vector3f(along).cross(new Vector3f(0.0F, 1.0F, 0.0F));
+        if (width.lengthSquared() < 1.0E-6F) {
+            width.set(1.0F, 0.0F, 0.0F);
+        }
+        width.normalize(0.07F);
+        Vector3f normal = new Vector3f(along).cross(width).normalize();
+        int color = 0xFFFFFFFF;
+        vertex(consumer, pose, a.x - width.x, a.y - width.y, a.z - width.z, 0.0F, 0.0F, normal.x, normal.y, normal.z, color);
+        vertex(consumer, pose, a.x + width.x, a.y + width.y, a.z + width.z, 1.0F, 0.0F, normal.x, normal.y, normal.z, color);
+        vertex(consumer, pose, b.x + width.x, b.y + width.y, b.z + width.z, 1.0F, 1.0F, normal.x, normal.y, normal.z, color);
+        vertex(consumer, pose, b.x - width.x, b.y - width.y, b.z - width.z, 0.0F, 1.0F, normal.x, normal.y, normal.z, color);
+    }
+
+    private static void draw(MultiBufferSource.BufferSource buffers, PoseStack.Pose pose, Map<String, List<ShipModel.Quad>> quads, float heat) {
+        for (String material : ORDER) {
+            List<ShipModel.Quad> list = quads.get(material);
+            if (list == null) {
+                continue;
+            }
+            boolean glass = material.equals("glass");
+            RenderType type = glass ? RenderType.entityTranslucent(texture(material)) : RenderType.entityCutoutNoCull(texture(material));
+            VertexConsumer consumer = buffers.getBuffer(type);
+            int color = color(material, heat);
+            for (ShipModel.Quad quad : list) {
+                float[] p = quad.pos();
+                float[] t = quad.uv();
+                float[] n = quad.normal();
+                for (int i = 0; i < 4; i++) {
+                    vertex(consumer, pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2], t[i * 2] / TILE, t[i * 2 + 1] / TILE, n[0], n[1], n[2], color);
+                }
+            }
+            buffers.endBatch(type);
+        }
+    }
+
+    /** The plating turns from white to orange when hot, the dark parts glow a little warm; the lamps and the leaves stay as they are. */
+    private static int color(String material, float heat) {
+        return switch (material) {
+            case "white", "plate" -> argb(1.0F, 1.0F, 1.0F - 0.30F * heat, 1.0F - 0.62F * heat);
+            case "orange" -> argb(1.0F, 1.0F, 1.0F - 0.25F * heat, 1.0F - 0.55F * heat);
+            case "gray", "dark", "metal" -> argb(1.0F, 1.0F, 1.0F - 0.22F * heat, 1.0F - 0.40F * heat);
+            case "glass" -> argb(0.62F, 1.0F, 1.0F - 0.20F * heat, 1.0F - 0.40F * heat);
+            default -> 0xFFFFFFFF;
+        };
     }
 
     private static int argb(float a, float r, float g, float b) {
         return (Mth.clamp((int) (a * 255.0F), 0, 255) << 24) | (Mth.clamp((int) (r * 255.0F), 0, 255) << 16)
                 | (Mth.clamp((int) (g * 255.0F), 0, 255) << 8) | Mth.clamp((int) (b * 255.0F), 0, 255);
-    }
-
-    /** One ring of flat sides between two cross sections. */
-    private static void segment(VertexConsumer consumer, PoseStack.Pose pose, float z0, float r0, float z1, float r1, int color) {
-        for (int k = 0; k < SIDES; k++) {
-            float a0 = (float) (Math.PI * 2 * k / SIDES + Math.PI / SIDES);
-            float a1 = (float) (Math.PI * 2 * (k + 1) / SIDES + Math.PI / SIDES);
-            float mid = (a0 + a1) * 0.5F;
-            float nx = Mth.cos(mid);
-            float ny = Mth.sin(mid);
-            vertex(consumer, pose, r0 * Mth.cos(a0), r0 * Mth.sin(a0), z0, 0.0F, 0.0F, nx, ny, 0.0F, color);
-            vertex(consumer, pose, r0 * Mth.cos(a1), r0 * Mth.sin(a1), z0, 1.0F, 0.0F, nx, ny, 0.0F, color);
-            vertex(consumer, pose, r1 * Mth.cos(a1), r1 * Mth.sin(a1), z1, 1.0F, 1.0F, nx, ny, 0.0F, color);
-            vertex(consumer, pose, r1 * Mth.cos(a0), r1 * Mth.sin(a0), z1, 0.0F, 1.0F, nx, ny, 0.0F, color);
-        }
-    }
-
-    /** A flat end, as a fan of eight triangles (quads with one corner repeated). */
-    private static void cap(VertexConsumer consumer, PoseStack.Pose pose, float z, float radius, int color) {
-        for (int k = 0; k < SIDES; k++) {
-            float a0 = (float) (Math.PI * 2 * k / SIDES + Math.PI / SIDES);
-            float a1 = (float) (Math.PI * 2 * (k + 1) / SIDES + Math.PI / SIDES);
-            vertex(consumer, pose, 0.0F, 0.0F, z, 0.5F, 0.5F, 0.0F, 0.0F, -1.0F, color);
-            vertex(consumer, pose, radius * Mth.cos(a0), radius * Mth.sin(a0), z, 0.0F, 0.0F, 0.0F, 0.0F, -1.0F, color);
-            vertex(consumer, pose, radius * Mth.cos(a1), radius * Mth.sin(a1), z, 1.0F, 0.0F, 0.0F, 0.0F, -1.0F, color);
-            vertex(consumer, pose, 0.0F, 0.0F, z, 0.5F, 0.5F, 0.0F, 0.0F, -1.0F, color);
-        }
     }
 
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v,

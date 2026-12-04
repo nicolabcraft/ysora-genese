@@ -161,7 +161,9 @@ public final class IntroSequence {
             return false;
         }
         ACTIVE.put(player.getUUID(), player.level().getGameTime() + LIMIT_TICKS);
-        PacketDistributor.sendToPlayer(player, new IntroNetwork.Start(crash, state.getCrashHeading(), wake, state.getWakeYaw()));
+        BlockPos dome = state.getDomePos();
+        PacketDistributor.sendToPlayer(player, new IntroNetwork.Start(crash, state.getCrashHeading(), wake, state.getWakeYaw(),
+                dome != null, dome != null ? dome : BlockPos.ZERO));
         return true;
     }
 

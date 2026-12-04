@@ -60,18 +60,22 @@ final class WreckPlan {
         return apply(key -> true);
     }
 
-    /** Writes only what lies outside the square of the given half side around the column (cx, cz). */
-    int applyOutside(int cx, int cz, int half) {
-        return apply(key -> !inSquare(key, cx, cz, half));
+    /** Writes only what lies outside the circle of the given radius around the column (cx, cz). */
+    int applyOutside(int cx, int cz, int radius) {
+        return apply(key -> !inCircle(key, cx, cz, radius));
     }
 
-    /** Writes only what lies inside the square of the given half side around the column (cx, cz). */
-    int applyInside(int cx, int cz, int half) {
-        return apply(key -> inSquare(key, cx, cz, half));
+    /** Writes only what lies inside the circle of the given radius around the column (cx, cz). */
+    int applyInside(int cx, int cz, int radius) {
+        return apply(key -> inCircle(key, cx, cz, radius));
     }
 
-    private static boolean inSquare(long key, int cx, int cz, int half) {
-        return Math.abs(BlockPos.getX(key) - cx) <= half && Math.abs(BlockPos.getZ(key) - cz) <= half;
+    static boolean inCircle(long key, int cx, int cz, int radius) {
+        return inCircle(BlockPos.getX(key) - cx, BlockPos.getZ(key) - cz, radius);
+    }
+
+    static boolean inCircle(int dx, int dz, int radius) {
+        return (long) dx * dx + (long) dz * dz <= (long) radius * radius;
     }
 
     private int apply(LongPredicate filter) {

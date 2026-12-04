@@ -27,14 +27,18 @@ public final class IntroNetwork {
      * @param heading the way it flies, as a Minecraft yaw in degrees
      * @param wake    where the player wakes up (feet)
      * @param wakeYaw the way the player looks when waking up
+     * @param hasDome true when the world has an emergency module (dome): the ship then drops it during the fall
+     * @param dome    feet cell on the floor of the dome, where the module lands (ignored without a dome)
      */
-    public record Start(BlockPos crash, float heading, BlockPos wake, float wakeYaw) implements CustomPacketPayload {
+    public record Start(BlockPos crash, float heading, BlockPos wake, float wakeYaw, boolean hasDome, BlockPos dome) implements CustomPacketPayload {
         public static final Type<Start> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "intro_start"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Start> CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, Start::crash,
                 ByteBufCodecs.FLOAT, Start::heading,
                 BlockPos.STREAM_CODEC, Start::wake,
                 ByteBufCodecs.FLOAT, Start::wakeYaw,
+                ByteBufCodecs.BOOL, Start::hasDome,
+                BlockPos.STREAM_CODEC, Start::dome,
                 Start::new);
 
         @Override
@@ -69,7 +73,8 @@ public final class IntroNetwork {
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(Start.TYPE, Start.CODEC,
-                (payload, context) -> ClientBridge.introStart(payload.crash(), payload.heading(), payload.wake(), payload.wakeYaw()));
+                (payload, context) -> ClientBridge.introStart(payload.crash(), payload.heading(), payload.wake(), payload.wakeYaw(),
+                        payload.hasDome() ? payload.dome() : null));
         registrar.playToServer(Impact.TYPE, Impact.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) {
                 IntroSequence.onClientImpact(player);
