@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --bg:#101216; --panel:#171a1f; --line:#2a2e36; --text:#dde0e5; --muted:#9aa0aa; --orange:#df7526; --plate:#bca691; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:16px 16px 22px; }
+  h1 { margin:0 0 4px; font-size:21px; font-weight:600; letter-spacing:0; }
+  .pitch { margin:0 0 14px; max-width:70ch; color:var(--muted); }
+  figure { margin:0 0 14px; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .tabs { display:flex; gap:6px; margin:0 0 10px; }
+  .tabs button { font:inherit; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:4px; padding:5px 14px; cursor:pointer; }
+  .tabs button[aria-selected="true"] { color:var(--text); border-color:var(--orange); }
+  .tabs button:focus-visible { outline:2px solid var(--plate); outline-offset:2px; }
+  [hidden] { display:none !important; }
+  figure h2 { margin:0; padding:9px 12px 0; font-size:14px; font-weight:600; }
+  canvas { display:block; width:100%; height:auto; image-rendering:auto; background:#14161a; touch-action:pan-y; }
+  #c34 { cursor:grab; touch-action:none; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; padding:8px 12px; }
+  .bar button { font:inherit; color:var(--text); background:#22262d; border:1px solid var(--line); border-radius:4px; padding:4px 10px; cursor:pointer; }
+  .bar button:hover { border-color:#4a505c; }
+  .bar button[aria-pressed="true"] { background:var(--orange); border-color:var(--orange); color:#1a1209; }
+  .bar button:focus-visible, .bar input:focus-visible { outline:2px solid var(--plate); outline-offset:2px; }
+  .bar label { color:var(--muted); display:flex; gap:6px; align-items:center; }
+  .bar input[type=range] { flex:1 1 180px; accent-color:var(--orange); }
+  figcaption { padding:0 12px 10px; color:var(--muted); font-size:13px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cols section { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+  .cols h3 { margin:0 0 4px; font-size:13px; font-weight:600; }
+  .cols ul { margin:0; padding-left:18px; color:var(--muted); }
+  .cols li { margin:2px 0; }
+  .spec { margin:12px 0 0; color:var(--muted); font-size:13px; max-width:90ch; }
+  .spec b { color:var(--text); font-weight:600; }
+  @media (max-width:640px) { .cols { grid-template-columns:1fr; } main { padding:12px; } h1 { font-size:18px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>__TITLE__</h1>
+  <p class="pitch">__PITCH__</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="f1" aria-selected="true">Le vaisseau en entier</button>
+    <button type="button" role="tab" data-tab="f2" aria-selected="false">Vu du sol pendant la chute</button>
+  </div>
+
+  <figure id="f1">
+    <h2>Le vaisseau en entier</h2>
+    <canvas id="c34" width="760" height="430" aria-label="Le vaisseau en trois dimensions, tournable a la souris ou au doigt"></canvas>
+    <div class="bar">
+      <button type="button" data-preset="avant" aria-pressed="true">3/4 avant</button>
+      <button type="button" data-preset="arriere" aria-pressed="false">3/4 arriere</button>
+      <button type="button" data-preset="profil" aria-pressed="false">Profil</button>
+      <button type="button" data-preset="dessus" aria-pressed="false">Dessus</button>
+      <label><input type="checkbox" id="broken"> Epave en deux troncons</label>
+    </div>
+    <figcaption><span id="dims"></span>. Glisser pour tourner. Textures gscore hull_white, hull_orange et hull_plating.</figcaption>
+  </figure>
+
+  <figure id="f2" hidden>
+    <h2>Vu du sol pendant la chute</h2>
+    <canvas id="cg" width="760" height="427" aria-label="Le vaisseau qui tombe, vu depuis le sol, avec sa traine de feu"></canvas>
+    <div class="bar">
+      <button type="button" id="play" aria-pressed="false">Pause</button>
+      <input type="range" id="t" aria-label="Moment de la chute" step="1" value="20">
+      <label><input type="checkbox" id="compare"> Comparer avec la coque actuelle</label>
+    </div>
+    <figcaption id="readout"></figcaption>
+  </figure>
+
+  <div class="cols">
+    <section><h3>Ce que ca apporte</h3><ul>__PLUS__</ul></section>
+    <section><h3>Ce que ca coute</h3><ul>__MOINS__</ul></section>
+  </div>
+  <p class="spec">__NOTE__</p>
+</main>
+<script>__ENGINE__</script>
+<script>
+document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-tab]").forEach((o) => o.setAttribute("aria-selected", o === b ? "true" : "false"));
+  document.getElementById("f1").hidden = b.dataset.tab !== "f1";
+  document.getElementById("f2").hidden = b.dataset.tab !== "f2";
+}));
+ShipView.init({ tex: __TEX__, model: __MODEL__, old: __OLD__ });
+</script>
+</body>
+</html>
