@@ -42,6 +42,11 @@ public final class OxygenAlarmHud {
     private static long lastPulse;
     private static float glow;
 
+    /** Level of the personal alarm now (0 none): the air zone alarm stays quiet while it is up. */
+    static int level() {
+        return level;
+    }
+
     @SubscribeEvent
     public static void onRegisterLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, LAYER, OxygenAlarmHud::render);
@@ -80,7 +85,7 @@ public final class OxygenAlarmHud {
     /** Red light on the four edges: a low glow all the time, a flash with each pulse of the alarm that dies down before the next one. */
     private static void render(GuiGraphics graphics, DeltaTracker delta) {
         float target = 0.0F;
-        if (level > 0 && ClientConfig.ALARM_VIGNETTE.get()) {
+        if (level > 0 && ClientConfig.ALARM_VIGNETTE.get() && SoundSettings.alarmFlashes()) {
             float phase = Mth.clamp((Util.getMillis() - lastPulse) / (float) INTERVAL[level], 0.0F, 1.0F);
             float flash = (float) Math.exp(-5.0 * phase);
             target = PEAK[level] * (0.3F + 0.7F * flash);
@@ -89,26 +94,7 @@ public final class OxygenAlarmHud {
         if (glow < 0.015F) {
             return;
         }
-        int width = graphics.guiWidth();
-        int height = graphics.guiHeight();
-        int edge = Math.max(30, (int) (Math.min(width, height) * 0.30F));
-        int solid = argb(glow, 205, 20, 18);
-        int clear = argb(0.0F, 205, 20, 18);
-        graphics.fillGradient(0, 0, width, edge, solid, clear);
-        graphics.fillGradient(0, height - edge, width, height, clear, solid);
-        int strips = Math.max(14, edge / 2);
-        for (int i = 0; i < strips; i++) {
-            float fade = 1.0F - (float) i / strips;
-            int color = argb(glow * fade * fade, 205, 20, 18);
-            int x0 = i * edge / strips;
-            int x1 = (i + 1) * edge / strips;
-            graphics.fill(x0, 0, x1, height, color);
-            graphics.fill(width - x1, 0, width - x0, height, color);
-        }
-    }
-
-    private static int argb(float alpha, int r, int g, int b) {
-        return (Mth.clamp((int) (alpha * 255.0F), 0, 255) << 24) | (r << 16) | (g << 8) | b;
+        EdgeGlow.draw(graphics, glow, 205, 20, 18);
     }
 
     private OxygenAlarmHud() {

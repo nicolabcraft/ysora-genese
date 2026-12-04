@@ -18,7 +18,7 @@ Les sons issus de Freesound sont tous sous licence **Creative Commons 0** (domai
 
 ## Voix de VESTA (narration)
 
-Neuf répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/` et `vesta/en/`, événements `gscore:vesta.<langue>.<id>` (par exemple `vesta.fr.wake`, `vesta.en.wake`). Textes source dans `companion-mod/tools/vesta/lines.json`. Les durées utiles au jeu (`durationMs`) et les textes de sous-titres sont écrits par le script dans `assets/gscore/vesta/lines.json` et les fichiers de langue.
+Douze répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/` et `vesta/en/`, événements `gscore:vesta.<langue>.<id>` (par exemple `vesta.fr.wake`, `vesta.en.wake`). Textes source dans `companion-mod/tools/vesta/lines.json`. Les durées utiles au jeu (`durationMs`) et les textes de sous-titres sont écrits par le script dans `assets/gscore/vesta/lines.json` et les fichiers de langue.
 
 - Voix : **ElevenLabs**, voix « Voix Sci fi AI » de Nicolas (`xMloHcUQTRpj8okKm4wz`, voix conçue dans son compte ElevenLabs), modèle `eleven_multilingual_v2`, la même voix en français et en anglais (réglages : stabilité 0,62, similarité 0,8, vitesse 0,95), puis filtre robot **léger** avec ffmpeg (un peu de modulation en anneau à 62 Hz mélangée à la voix sèche, réducteur de bits très discret, chorus étroit, bande 110 Hz à 8,2 kHz, normalisation, limiteur) pour que la voix reste reconnaissable. Même niveau sonore qu'avant. Sortie Ogg Vorbis mono 44,1 kHz, qualité 4. La clé est lue dans la variable `ELEVENLABS_API_KEY` ou dans le fichier donné par `--env`, jamais écrite dans le dépôt. Ancienne voix (jusqu'à la 0.9.7) : Sarah (`EXAVITQu4vr4xnSDxMaL`), voix de bibliothèque ; `--voice EXAVITQu4vr4xnSDxMaL` la remet.
 - Régénération : `PYTHONIOENCODING=utf-8 python -P tools/gen_vesta_voice.py <dossier de travail> --env <fichier .env>` (option `--only id,id` pour quelques répliques, `--force` pour ignorer le cache).
@@ -36,6 +36,11 @@ Neuf répliques en français et en anglais, dans `assets/gscore/sounds/vesta/fr/
 | air_back | 3177 | -17,8 / -2,1 | 2647 | -18,7 / -1,2 |
 | first_machine | 3117 | -17,4 / -2,6 | 2878 | -17,7 / -1,8 |
 | core_stage1 | 4159 | -17,7 / -1,0 | 4522 | -17,5 / -0,5 |
+| zone_leak (alarme de zone, fuite d'air) | 4542 | -17,5 / -1,3 | 4251 | -18,5 / -1,2 |
+| zone_low (alarme de zone, oxygène bas) | 3959 | -17,7 / -0,7 | 2939 | -20,9 / -1,4 |
+| zone_out (alarme de zone, oxygène épuisé) | 5813 | -17,8 / -1,2 | 4197 | -17,6 / -1,0 |
+
+Les trois dernières répliques (alarme de zone d'air, voir `companion-mod/README.md`) sont générées avec la même voix et le même filtre que les autres (`--only zone_leak,zone_low,zone_out`) ; `zone_low` en anglais est un peu plus basse (-20,9 dB de moyenne).
 
 ## Sons de la cinématique et de l'alarme
 
@@ -44,6 +49,10 @@ Synthétisés par `companion-mod/tools/gen_intro_sounds.py` (numpy, aucun échan
 Les voix ne sont plus absentes du projet : la note précédente (« Aucune voix synthétique n'est utilisée ») ne vaut que pour les sons du manque d'air listés plus haut.
 
 Pas encore écoutés par un joueur (ni les voix, ni la cinématique) : les niveaux relatifs (volumes dans `sounds.json`) et les découpes ont été vérifiés par les durées et les crêtes, pas à l'oreille.
+
+## Sons de l'alarme de zone d'air
+
+Synthétisés par `companion-mod/tools/gen_zone_alarm_sounds.py` (numpy, aucun échantillon extérieur), propres au projet : `oxygen/zone_alarm.ogg` (1,0 s, klaxon à deux notes 740 Hz puis 555 Hz répété deux fois, moyenne -4,7 dB, crête -1,7 dB, volume 0,45 dans `sounds.json` puis 0,8 en jeu) pour la fuite d'air et l'oxygène épuisé, et `oxygen/zone_warning.ogg` (0,62 s, trois bips doux à 990 Hz, moyenne -11,3 dB, crête -3,8 dB, volume 0,55) pour l'oxygène bas. Sous-titres `subtitles.gscore.oxygen.zone_alarm` et `subtitles.gscore.oxygen.zone_warning`. Pas écoutés à l'oreille : niveaux vérifiés par volumedetect seulement.
 
 ## Ambiance sonore du crash de la Méridienne
 

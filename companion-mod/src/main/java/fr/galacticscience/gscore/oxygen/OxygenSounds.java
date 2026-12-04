@@ -33,6 +33,11 @@ public final class OxygenSounds {
     /** The soft two-pulse alarm the client loops slowly while the breath reserve is under half (client side, see OxygenAlarmHud). */
     public static final DeferredHolder<SoundEvent, SoundEvent> ALARM = register("oxygen.alarm");
 
+    /** The zone alarm in red (air leak, oxygen out): a two-note klaxon the client repeats while the alert lasts (see AirAlarmHud). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZONE_ALARM = register("oxygen.zone_alarm");
+    /** The zone alarm in orange (oxygen low): three soft beeps, repeated slowly while the alert lasts. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZONE_WARNING = register("oxygen.zone_warning");
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
                 ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, name)));

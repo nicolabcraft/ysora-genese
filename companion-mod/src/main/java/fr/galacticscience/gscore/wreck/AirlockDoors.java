@@ -51,6 +51,45 @@ public final class AirlockDoors {
         return opened;
     }
 
+    /** Closes both doors again (test command). Returns the doors closed. */
+    public static int closeAll(ServerLevel level, BlockPos dome) {
+        int closed = 0;
+        for (BlockPos door : find(level, dome)) {
+            BlockState state = level.getBlockState(door);
+            if (state.getValue(SlidingDoorBlock.OPEN)) {
+                setOpen(level, door, state, false);
+                closed++;
+            }
+        }
+        return closed;
+    }
+
+    /** Clears the ground in front of the outer door (7 wide, 6 high, 6 deep): the airlock then opens on the outside (test command). Returns the blocks removed. */
+    public static int clearFront(ServerLevel level, BlockPos dome) {
+        List<BlockPos> doors = find(level, dome);
+        if (doors.isEmpty()) {
+            return 0;
+        }
+        BlockPos outer = doors.get(doors.size() - 1);
+        Direction out = Direction.fromDelta(Integer.signum(outer.getX() - dome.getX()), 0, Integer.signum(outer.getZ() - dome.getZ()));
+        if (out == null) {
+            return 0;
+        }
+        int cleared = 0;
+        for (int depth = 1; depth <= 6; depth++) {
+            for (int across = -3; across <= 3; across++) {
+                for (int up = 0; up <= 5; up++) {
+                    BlockPos pos = outer.relative(out, depth).relative(out.getClockWise(), across).above(up);
+                    if (!level.getBlockState(pos).isAir()) {
+                        level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                        cleared++;
+                    }
+                }
+            }
+        }
+        return cleared;
+    }
+
     private static void setOpen(ServerLevel level, BlockPos door, BlockState state, boolean open) {
         Direction across = state.getValue(SlidingDoorBlock.FACING).getClockWise();
         for (SlidingDoorPartProperty part : SlidingDoorPartProperty.values()) {

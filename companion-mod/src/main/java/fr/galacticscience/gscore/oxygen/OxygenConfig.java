@@ -18,6 +18,10 @@ public final class OxygenConfig {
     public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_STEP;
     public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_MAX;
 
+    public static final ModConfigSpec.BooleanValue ALARM_ENABLED;
+    public static final ModConfigSpec.IntValue ALARM_LOW_SECONDS;
+    public static final ModConfigSpec.IntValue ALARM_REMINDER_SECONDS;
+
     public static final ModConfigSpec.IntValue COLLECTOR_RADIUS;
     public static final ModConfigSpec.DoubleValue COLLECTOR_OXYGEN_PER_LEAF_PER_TICK;
     public static final ModConfigSpec.IntValue COLLECTOR_ENERGY_PER_TICK;
@@ -68,6 +72,21 @@ public final class OxygenConfig {
         BREATH_DAMAGE_MAX = builder
                 .comment("Highest damage per second. With the defaults a player with 20 hit points and a full reserve dies in about 32 seconds.")
                 .defineInRange("damageMax", 4.0, 0.5, 1000.0);
+        builder.pop();
+
+        builder.comment("Alarm of an air zone (the room an Oxygen Distributor fills): flashes and a siren on the screen of the players",
+                "inside, and a line of VESTA. Three alerts: air leak (the bubble of the distributor reaches the block limit of Ad Astra,",
+                "so a door is open or the hull is breached), oxygen low, oxygen out (the distributor stopped for lack of oxygen or power).").push("alarm");
+        ALARM_ENABLED = builder
+                .comment("False: no zone alarm at all.")
+                .define("enabled", true);
+        ALARM_LOW_SECONDS = builder
+                .comment("Oxygen low: the tank of the distributor is losing oxygen (the production does not cover the consumption) and, at that",
+                        "rate, would be empty in less than this many seconds. A distributor whose tank holds steady never raises it.")
+                .defineInRange("lowSeconds", 120, 10, 3600);
+        ALARM_REMINDER_SECONDS = builder
+                .comment("VESTA speaks once when an alert starts, then repeats it after this many seconds while it lasts (never in a loop).")
+                .defineInRange("reminderSeconds", 90, 20, 3600);
         builder.pop();
 
         builder.comment("Oxygen Collector: counts the leaves around it and makes oxygen from them.").push("collector");

@@ -1,5 +1,6 @@
 package fr.galacticscience.gscore.client;
 
+import fr.galacticscience.gscore.client.hud.AirAlarmHud;
 import fr.galacticscience.gscore.client.intro.IntroCinematic;
 import fr.galacticscience.gscore.client.vesta.VestaClient;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,10 @@ import net.minecraft.core.BlockPos;
 public final class ClientBridge {
     public static void vestaSay(String id) {
         VestaClient.say(id);
+    }
+
+    public static void airAlarm(int level) {
+        AirAlarmHud.set(level);
     }
 
     public static void introStart(BlockPos crash, float heading, BlockPos wake, float wakeYaw) {
