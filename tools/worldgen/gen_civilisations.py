@@ -11,7 +11,7 @@ Option --preview : vues isometriques des gabarits dans .maquettes/structures/ (P
 Chaque salle est une boite pleine : un manteau de deepslate enferme les salles (aucune grotte ne les ouvre).
 Chaque entree est un gabarit a part (cases vides = on ne touche pas au terrain) pose a la surface, sol au niveau GROUND de la grille.
 Les marqueurs sont des blocs de structure en mode DATA (voir CivilizationMobs.java, EntrancePiece.java) :
-  boss, echo, drifter:<pillager|vindicator>, mob:<id>, villager:<survivor|watcher>, book:<id>:<facing>,
+  boss, echo, drifter:<pillager|vindicator>, mob:<id>, villager:<survivor|watcher|vanilla>, book:<id>:<facing>,
   shaft:<hauteur au-dessus du sol de la salle>:<cote du mur> (salle) / shaft (entree : sommet du puits en colimacon),
   door:<direction> (porte coulissante Ad Astra, case du bas au milieu), air (deux coins du volume d'air de l'entree).
 Docs : docs/monde/civilisations.md
@@ -31,6 +31,11 @@ NS = "gscore"      # objets, butins
 SNS = "ysora"      # structures, jeux de structures, etiquettes de structure, gabarits
 GROUND = 8         # couche de la grille d'une entree qui est au niveau du sol
 VOID = "minecraft:structure_void"
+
+
+def lamp(color, face="ceiling"):
+    """Lampe industrielle d'Ad Astra posee sur un bloc plein (plafond ou sol). La lanterne vanilla est detruite par Ad Astra quand l'air manque."""
+    return f"ad_astra:small_{color}_industrial_lamp[face={face},facing=north]"
 
 
 # ----------------------------------------------------------------------------- NBT
@@ -224,11 +229,15 @@ def survivor_shelter():
     g.set(11, 2, 5, "minecraft:water_cauldron[level=3]")
     g.set(11, 2, 6, "minecraft:water_cauldron[level=3]")
     for x, z in ((4, 4), (10, 4), (4, 10), (10, 10)):
-        g.set(x, 5, z, "minecraft:lantern[hanging=true,waterlogged=false]")
-    # un habitant par lit
+        g.set(x, 5, z, lamp("orange"))
+    # un habitant par lit, plus deux habitants sans metier a cote de leurs postes de travail (ils en prennent un vanilla)
     g.marker(5, 2, 5, "villager:survivor")
     g.marker(5, 2, 7, "villager:survivor")
     g.marker(5, 2, 9, "villager:survivor")
+    g.set(11, 2, 8, "minecraft:composter[level=0]")
+    g.set(11, 2, 10, "minecraft:cartography_table")
+    g.marker(10, 2, 8, "villager:vanilla")
+    g.marker(10, 2, 6, "villager:vanilla")
     # puits d'acces : escalier en colimacon de 3 x 3 contre le mur sud (voir ShaftPiece), au-dessus du plafond (y 6)
     g.marker(7, 7, 10, "shaft:5:south")
     return g
@@ -268,18 +277,24 @@ def watchers_hold():
     for z in (4, 6, 8, 10):
         g.bed(1, 2, z, "east", "light_blue")
     g.set(5, 2, 4, "minecraft:barrel[facing=up]", {"id": T.s("minecraft:barrel"), "LootTable": T.s(f"{NS}:chests/civilization/shelter_barrel")})
-    g.set(5, 2, 10, "minecraft:lantern[hanging=false,waterlogged=false]")
-    g.set(3, 5, 7, "minecraft:lantern[hanging=true,waterlogged=false]")
+    g.set(5, 2, 10, lamp("light_blue", "floor"))
+    g.set(3, 5, 7, lamp("light_blue"))
     # citerne : un bassin d'eau a fleur de sol et deux chaudrons
     g.fill(18, 1, 6, 20, 1, 8, "minecraft:water")
     g.fill(17, 1, 5, 21, 1, 9, "minecraft:smooth_quartz")
     g.fill(18, 1, 6, 20, 1, 8, "minecraft:water")
     g.set(21, 2, 4, "minecraft:water_cauldron[level=3]")
     g.set(21, 2, 10, "minecraft:water_cauldron[level=3]")
-    g.set(19, 5, 7, "minecraft:lantern[hanging=true,waterlogged=false]")
-    # un habitant par lit (le Veilleur de la grande salle en plus)
+    g.set(19, 5, 7, lamp("light_blue"))
+    # un habitant par lit (le Veilleur de la grande salle en plus), et trois habitants sans metier a cote de leurs postes de travail
     for z in (5, 7, 9):
         g.marker(4, 2, z, "villager:watcher")
+    g.set(8, 2, 10, "minecraft:cartography_table")
+    g.set(9, 2, 10, "minecraft:fletching_table")
+    g.set(14, 2, 10, "minecraft:smithing_table")
+    g.marker(9, 2, 8, "villager:vanilla")
+    g.marker(13, 2, 8, "villager:vanilla")
+    g.marker(13, 2, 5, "villager:vanilla")
     # puits d'acces : escalier en colimacon de 3 x 3 contre le mur sud de la grande salle (plafond y 7)
     g.marker(11, 8, 10, "shaft:6:south")
     return g
@@ -600,8 +615,8 @@ def entrance_kiosk():
     g.set(4, top, 4, "minecraft:sea_lantern")
     # tapis cyan de la porte au puits, lanternes sous le toit, parvis
     g.fill(3, GROUND + 1, 6, 5, GROUND + 1, 7, "minecraft:cyan_carpet")
-    for x, z in ((1, 1), (7, 1), (1, 7), (7, 7)):
-        g.set(x, top - 1, z, "minecraft:lantern[hanging=true,waterlogged=false]")
+    for x, z in ((4, 1), (1, 4), (7, 4), (4, 7)):  # sous le cadre de plaque du toit (pas sous le verre)
+        g.set(x, top - 1, z, lamp("light_blue"))
     g.fill(3, GROUND, 9, 5, GROUND, 10, "minecraft:polished_andesite")
     g.carve(3, GROUND + 1, 9, 5, GROUND + 4, 10)
     g.marker(4, GROUND, 4, "shaft")
@@ -739,13 +754,13 @@ ENTRANCES = {
     "gate": entrance_gate,
 }
 
-# nature, ere visee, etage de la base du gabarit (min, max), type de puits, apparitions naturelles dans la boite
+# nature, nombre de marches du puits en colimacon (min, max : la salle est a autant de blocs sous la chambre d'entree), style du puits
 INFO = {
-    "survivor_shelter": dict(nature="good", shaft="bunker", min_y=-34, max_y=-10),
-    "watchers_hold": dict(nature="good", shaft="kiosk", min_y=-36, max_y=-12),
-    "drifter_den": dict(nature="bad", shaft="mine", min_y=-32, max_y=-8),
-    "collapsed_works": dict(nature="bad", shaft="ruin", min_y=-38, max_y=-10),
-    "sealed_vault": dict(nature="worst", shaft="gate", min_y=-46, max_y=-26),
+    "survivor_shelter": dict(nature="good", shaft="bunker", steps_min=10, steps_max=13),
+    "watchers_hold": dict(nature="good", shaft="kiosk", steps_min=12, steps_max=15),
+    "drifter_den": dict(nature="bad", shaft="mine", steps_min=10, steps_max=13),
+    "collapsed_works": dict(nature="bad", shaft="ruin", steps_min=10, steps_max=13),
+    "sealed_vault": dict(nature="worst", shaft="gate", steps_min=13, steps_max=16),
 }
 
 SPAWNS = {
@@ -881,7 +896,7 @@ def datapack():
             "spawn_overrides": {"monster": spawns},
             "terrain_adaptation": "none",
             "template": f"{SNS}:civilisations/{name}",
-            "min_y": info["min_y"], "max_y": info["max_y"], "shaft": info["shaft"],
+            "steps_min": info["steps_min"], "steps_max": info["steps_max"], "shaft": info["shaft"],
             "entrance": f"{SNS}:civilisations/entrance_{info['shaft']}"})
     for set_name, (members, spacing, separation, salt) in SETS.items():
         dump(YDATA / f"worldgen/structure_set/{set_name}.json", {

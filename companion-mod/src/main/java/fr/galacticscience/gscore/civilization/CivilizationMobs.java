@@ -144,14 +144,26 @@ public final class CivilizationMobs {
 
     // ------------------------------------------------------------------ friendly people
 
+    /**
+     * {@code villager:survivor} and {@code villager:watcher}: the people of Ysora with their own merchant job (they trade the items of
+     * the pack: carbon filters, rations, spirulina spores, regolith ice; no work station, they never lose it).
+     * {@code villager:vanilla}: an unemployed villager that takes a vanilla job at one of the work stations the template puts in the room.
+     */
     private static void villager(ServerLevelAccessor level, BlockPos pos, String kind) {
         Villager villager = EntityType.VILLAGER.create(level.getLevel());
         if (villager == null) {
             return;
         }
-        boolean watcher = kind.equals("watcher");
         villager.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
         villager.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+        if (kind.equals("vanilla")) {
+            // a villager like any other, without a job: it takes the vanilla one of a work station of the room (composter, cartography
+            // table, lectern...) as soon as it finds a free one, and trades like the profession it chose
+            villager.setPersistenceRequired();
+            level.addFreshEntityWithPassengers(villager);
+            return;
+        }
+        boolean watcher = kind.equals("watcher");
         villager.setVillagerData(villager.getVillagerData().setProfession(profession(watcher)).setLevel(5));
         villager.setVillagerXp(250);
         villager.overrideOffers(offers(kind));

@@ -8,6 +8,10 @@ import org.jetbrains.annotations.Nullable;
 
 import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.civilization.CivilizationMobs;
+import fr.galacticscience.gscore.oxygen.OxygenCollectorBlockEntity;
+import fr.galacticscience.gscore.oxygen.OxygenRegistry;
+import fr.galacticscience.gscore.oxygen.StellarHarvesterBlock;
+import fr.galacticscience.gscore.oxygen.StellarHarvesterBlockEntity;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModStructures;
 import fr.galacticscience.gscore.worldgen.StructureBlocks;
@@ -21,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -31,7 +36,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarvedPumpkinBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
-import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,7 +52,9 @@ import net.minecraft.world.phys.AABB;
 /**
  * A colony of survivors under a glass dome, on the surface of Ysora: a hemisphere of white and orange ribs with glass between
  * them (the style of the emergency module of the Meridian), an airlock of two Ad Astra sliding doors, a small farm on soil
- * (wheat, carrots, potatoes, beetroot, a scarecrow), beds, lamps and survivors (profession {@code gscore:survivor}).
+ * (wheat, carrots, potatoes, beetroot, a scarecrow), beds, lamps, survivors (profession {@code gscore:survivor}), villagers without
+ * a job next to work stations (they take a vanilla one), and the air machines: a Stellar Harvester (power), an Oxygen Collector (fed by
+ * a small oak whose leaves never fall) and an Ad Astra Oxygen Distributor, in a row against the back of the dome, running.
  *
  * <p>The piece is a pure function of its position, its floor height, its front and the profile of its path: each cell of the
  * piece is computed from them, so every chunk draws its own part and the result does not depend on the order. The air under the
@@ -82,6 +89,12 @@ public class ColonyPiece extends StructurePiece {
             ResourceLocation.fromNamespaceAndPath("gscore", "chests/civilization/shelter_barrel"));
     /** Where the survivors appear (u, v), standing on the floor. */
     private static final int[][] VILLAGERS = {{0, -3}, {4, 2}, {-1, 4}};
+    /** Where the villagers without a job appear: they take the job of a work station of the dome. */
+    private static final int[][] NEIGHBOURS = {{3, -3}, {2, 3}, {5, 0}};
+    /** The air machines against the back of the dome (v -7): harvester, collector, distributor, side by side (the harvester powers both within 4 blocks). */
+    private static final int MACHINES_V = -7;
+    /** The oak that feeds the collector, and its trunk (u, v). */
+    private static final int[] OAK = {2, -4};
 
     private final int ox;
     private final int oz;
@@ -99,6 +112,9 @@ public class ColonyPiece extends StructurePiece {
     private final BlockState regolithStone = ModBlocks.REGOLITH_STONE.get().defaultBlockState();
     private final BlockState air = Blocks.AIR.defaultBlockState();
     private BlockPos barrel;
+    private BlockPos harvester;
+    private BlockPos collector;
+    private BlockPos distributor;
 
     public ColonyPiece(int ox, int oz, int floorY, int front, int[] path) {
         super(ModStructures.COLONY_PIECE.get(), 0, boxOf(ox, oz, floorY, front, path.length));
@@ -278,10 +294,12 @@ public class ColonyPiece extends StructurePiece {
         put(-5, 0, 0, Blocks.OAK_FENCE.defaultBlockState());
         put(-5, 1, 0, Blocks.HAY_BLOCK.defaultBlockState());
         put(-5, 2, 0, Blocks.CARVED_PUMPKIN.defaultBlockState().setValue(CarvedPumpkinBlock.FACING, towardsU()));
+        // lamp posts: two blocks of orange concrete and a lamp of Ad Astra on top (a lantern would not last: Ad Astra breaks it where
+        // there is no air, and a lamp needs a solid block under it)
         for (int v : new int[] {-6, 6}) {
-            put(-5, 0, v, Blocks.OAK_FENCE.defaultBlockState());
-            put(-5, 1, v, Blocks.OAK_FENCE.defaultBlockState());
-            put(-5, 2, v, Blocks.LANTERN.defaultBlockState());
+            put(-5, 0, v, Blocks.ORANGE_CONCRETE.defaultBlockState());
+            put(-5, 1, v, Blocks.ORANGE_CONCRETE.defaultBlockState());
+            put(-5, 2, v, lamp("floor"));
         }
 
         // the beds against the east wall, heads to the wall
@@ -294,21 +312,70 @@ public class ColonyPiece extends StructurePiece {
         barrel = cell(8, 0, 3);
         put(8, 0, 4, Blocks.COMPOSTER.defaultBlockState());
         put(7, 0, 4, Blocks.CRAFTING_TABLE.defaultBlockState());
-        Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
-        if (lampBlock != null) {
-            BlockState lamp = with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north");
-            for (int[] spot : new int[][] {{6, -4}, {6, 3}, {0, 0}}) {
-                put(spot[0], 0, spot[1], lamp);
-            }
+        // work stations of vanilla jobs: composter (farmer, above), cartography table, lectern, smithing table
+        put(8, 0, 5, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        put(8, 0, -5, Blocks.LECTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LecternBlock.FACING, towardsU.getOpposite()));
+        put(7, 0, -5, Blocks.SMITHING_TABLE.defaultBlockState());
+        furnishMachines();
+        for (int[] spot : new int[][] {{6, -4}, {6, 3}, {0, 0}}) {
+            put(spot[0], 0, spot[1], lamp("floor"));
         }
-        // lanterns hung under the ribs
-        BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
+        // lamps hung under the ribs (a rib is a solid block of white concrete: the lamp holds)
+        BlockState hung = lamp("ceiling");
         for (int[] spot : new int[][] {{0, -5}, {5, -4}, {-4, 6}, {3, 5}, {5, 4}}) {
             for (int dy = 7; dy >= 2; dy--) {
                 if (domeInside(spot[0], dy, spot[1]) && !domeInside(spot[0], dy + 1, spot[1])
                         && domeSkinBlock(spot[0], dy + 1, spot[1]).is(Blocks.WHITE_CONCRETE)) {
-                    put(spot[0], dy, spot[1], lantern);
+                    put(spot[0], dy, spot[1], hung);
                     break;
+                }
+            }
+        }
+    }
+
+    /** A small orange lamp of Ad Astra on the given face (the sea lantern, a full block, without Ad Astra). */
+    private static BlockState lamp(String face) {
+        Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
+        if (lampBlock == null) {
+            return Blocks.SEA_LANTERN.defaultBlockState();
+        }
+        return with(with(lampBlock.defaultBlockState(), "face", face), "facing", "north");
+    }
+
+    /**
+     * The air machines of the dome, as in the emergency module: the Stellar Harvester (lit, a Star Shard in it, see {@link #postProcess}),
+     * the Oxygen Collector against it and the Oxygen Distributor of Ad Astra, in a row at the back of the dome; and a small oak a few
+     * blocks away whose leaves (persistent) feed the collector. The air of the dome belongs to the structure whatever the machines do;
+     * they are the visible, working source, and the first thing a player can build on.
+     */
+    private void furnishMachines() {
+        harvester = cell(-1, 0, MACHINES_V);
+        collector = cell(0, 0, MACHINES_V);
+        distributor = cell(1, 0, MACHINES_V);
+        put(-1, 0, MACHINES_V, OxygenRegistry.STELLAR_HARVESTER.get().defaultBlockState().setValue(StellarHarvesterBlock.LIT, true));
+        put(0, 0, MACHINES_V, OxygenRegistry.OXYGEN_COLLECTOR.get().defaultBlockState());
+        Block distributorBlock = adAstraBlock("oxygen_distributor");
+        if (distributorBlock != null) {
+            put(1, 0, MACHINES_V, with(with(distributorBlock.defaultBlockState(), "face", "floor"), "facing", towardsV().getName()));
+        }
+        // the oak: a trunk of four logs, two thick layers of leaves, a cap (about 45 leaves in reach of the collector)
+        for (int dy = 0; dy <= 3; dy++) {
+            put(OAK[0], dy, OAK[1], Blocks.OAK_LOG.defaultBlockState());
+        }
+        BlockState leaf = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+        for (int dy = 2; dy <= 4; dy++) {
+            int reach = dy == 4 ? 1 : 2;
+            for (int du = -reach; du <= reach; du++) {
+                for (int dv = -reach; dv <= reach; dv++) {
+                    boolean corner = Math.abs(du) == reach && Math.abs(dv) == reach;
+                    if ((corner && reach == 2) || (dy == 4 && corner) || (du == 0 && dv == 0 && dy <= 3)) {
+                        continue;
+                    }
+                    int u = OAK[0] + du;
+                    int v = OAK[1] + dv;
+                    if (domeInside(u, dy, v) && !furniture.containsKey(key(u, dy, v))) {
+                        put(u, dy, v, leaf);
+                    }
                 }
             }
         }
@@ -450,7 +517,17 @@ public class ColonyPiece extends StructurePiece {
                 + " | air floor " + OxygenApi.API.hasOxygen(level, cell(0, 1, 0)) + " lock " + OxygenApi.API.hasOxygen(level, cell(0, 0, (LOCK_INNER + LOCK_OUTER) / 2))
                 + " outside_behind " + OxygenApi.API.hasOxygen(level, cell(0, 1, -DOME_R_INT - 4)) + " outside_front " + OxygenApi.API.hasOxygen(level, cell(0, 1, LOCK_OUTER + 4))
                 + " above " + OxygenApi.API.hasOxygen(level, cell(0, DOME_R_INT + 3, 0)) + " shell " + OxygenApi.API.hasOxygen(level, cell(-DOME_R_INT, 0, 0))
-                + " | villagers " + people.size() + " " + who + "| blocks " + counts;
+                + " | villagers " + people.size() + " " + who + "| machines " + machines(level) + " | blocks " + counts;
+    }
+
+    /** The state of the three machines on the real blocks: shard of the harvester, leaves and tank of the collector, the distributor. */
+    private String machines(ServerLevel level) {
+        String power = level.getBlockEntity(harvester) instanceof StellarHarvesterBlockEntity h ? "shard" + h.getShardState() + " rate" + h.getRate()
+                + " targets" + h.getTargetCount() + " lit" + level.getBlockState(harvester).getValue(StellarHarvesterBlock.LIT) : "none";
+        String oxygen = level.getBlockEntity(collector) instanceof OxygenCollectorBlockEntity c ? "leaves" + c.getLeaves() + " tank" + c.getTankAmount()
+                + " producing" + c.isProducing() : "none";
+        return "harvester(" + power + ") collector(" + oxygen + ") distributor(" + BuiltInRegistries.BLOCK.getKey(level.getBlockState(distributor).getBlock())
+                + " " + (level.getBlockEntity(distributor) != null) + ")";
     }
 
     // ------------------------------------------------------------------ drawing
@@ -493,6 +570,26 @@ public class ColonyPiece extends StructurePiece {
             if (clip.isInside(pos)) {
                 CivilizationMobs.handle("villager:survivor", pos, level, random, Rotation.NONE);
             }
+        }
+        for (int[] spot : NEIGHBOURS) {
+            BlockPos pos = cell(spot[0], 0, spot[1]);
+            if (clip.isInside(pos)) {
+                CivilizationMobs.handle("villager:vanilla", pos, level, random, Rotation.NONE);
+            }
+        }
+        prime(level, clip);
+    }
+
+    /**
+     * Starts the machines: a Star Shard in the harvester, some oxygen and energy in the collector. The distributor needs nothing: it drinks
+     * from the collector next to it and is powered by the harvester within a second of the chunk being loaded.
+     */
+    private void prime(WorldGenLevel level, BoundingBox clip) {
+        if (clip.isInside(harvester) && level.getBlockEntity(harvester) instanceof StellarHarvesterBlockEntity entity) {
+            entity.insert(new ItemStack(OxygenRegistry.STELLAR_SHARD.get()));
+        }
+        if (clip.isInside(collector) && level.getBlockEntity(collector) instanceof OxygenCollectorBlockEntity entity) {
+            entity.prime(600, 300);
         }
     }
 

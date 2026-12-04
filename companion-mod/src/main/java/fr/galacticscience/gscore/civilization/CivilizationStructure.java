@@ -1,9 +1,13 @@
 package fr.galacticscience.gscore.civilization;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.jetbrains.annotations.Nullable;
 
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -16,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Rotation;
@@ -30,8 +35,10 @@ import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /**
- * An underground civilization of Ysora: one NBT template buried between {@code min_y} and {@code max_y} (height of the floor
- * of the template), plus, when {@code entrance} is given, the way down from the surface: an entrance template on the ground
+ * An underground civilization of Ysora: one NBT template buried so that the stair of its well has between {@code steps_min} and
+ * {@code steps_max} steps (the room lies that many blocks under the entrance, whatever the height of the ground: the surface of
+ * Ysora is anywhere from 40 to 110). Without {@code steps_max} the old fixed window applies: the floor of the template at a height
+ * between {@code min_y} and {@code max_y}. When {@code entrance} is given the structure also has the way down from the surface: an entrance template on the ground
  * ({@link EntrancePiece}: bunker, kiosk, mine mouth...) and a spiral stair in a well ({@link ShaftPiece}) from the marker
  * {@code shaft:<height above the floor>:<side of the wall>} of the room to the marker {@code shaft} of the entrance. {@code shaft}
  * names the style of the well. Biomes, spacing and spawn overrides are datapack, like for any structure.
@@ -43,32 +50,47 @@ public class CivilizationStructure extends Structure {
     public static final MapCodec<CivilizationStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             settingsCodec(instance),
             ResourceLocation.CODEC.fieldOf("template").forGetter(s -> s.template),
-            Codec.INT.fieldOf("min_y").forGetter(s -> s.minY),
-            Codec.INT.fieldOf("max_y").forGetter(s -> s.maxY),
+            Codec.INT.optionalFieldOf("min_y", 0).forGetter(s -> s.minY),
+            Codec.INT.optionalFieldOf("max_y", 0).forGetter(s -> s.maxY),
+            Codec.INT.optionalFieldOf("steps_min", 0).forGetter(s -> s.stepsMin),
+            Codec.INT.optionalFieldOf("steps_max", 0).forGetter(s -> s.stepsMax),
             Codec.STRING.optionalFieldOf("shaft", "none").forGetter(s -> s.shaft),
             ResourceLocation.CODEC.optionalFieldOf("entrance").forGetter(s -> Optional.ofNullable(s.entrance)))
-            .apply(instance, (settings, template, minY, maxY, shaft, entrance) ->
-                    new CivilizationStructure(settings, template, minY, maxY, shaft, entrance.orElse(null))));
+            .apply(instance, (settings, template, minY, maxY, stepsMin, stepsMax, shaft, entrance) ->
+                    new CivilizationStructure(settings, template, minY, maxY, stepsMin, stepsMax, shaft, entrance.orElse(null))));
 
     /** Rock that must remain between the roof of the template and the surface. */
     private static final int MIN_COVER = 5;
-    private static final int[][] SAMPLES = {{0, 0}, {-12, -12}, {12, -12}, {-12, 12}, {12, 12}};
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     private final ResourceLocation template;
     private final int minY;
     private final int maxY;
+    private final int stepsMin;
+    private final int stepsMax;
     private final String shaft;
     @Nullable
     private final ResourceLocation entrance;
 
-    protected CivilizationStructure(StructureSettings settings, ResourceLocation template, int minY, int maxY, String shaft,
-            @Nullable ResourceLocation entrance) {
+    protected CivilizationStructure(StructureSettings settings, ResourceLocation template, int minY, int maxY, int stepsMin, int stepsMax,
+            String shaft, @Nullable ResourceLocation entrance) {
         super(settings);
         this.template = template;
         this.minY = minY;
         this.maxY = maxY;
+        this.stepsMin = stepsMin;
+        this.stepsMax = stepsMax;
         this.shaft = shaft;
         this.entrance = entrance;
+    }
+
+    /** Most steps over {@code steps_max} that a slope may add (the room keeps its roof under the ground) before the structure gives up. */
+    private static final int STEPS_SLACK = 8;
+    /** Fewest steps a well may have. */
+    private static final int STEPS_FLOOR = 6;
+
+    /** What the generation point settled on: where the room goes, how the entrance is turned and the layers the stair spans. */
+    private record Layout(int floor, Rotation facing, int baseY, int topY, int steps) {
     }
 
     @Override
@@ -78,23 +100,46 @@ public class CivilizationStructure extends Structure {
         Rotation rotation = Rotation.getRandom(context.random());
         ChunkPos chunk = context.chunkPos();
 
-        int surface = Integer.MAX_VALUE;
-        for (int[] sample : SAMPLES) {
-            surface = Math.min(surface, context.chunkGenerator().getFirstOccupiedHeight(chunk.getMiddleBlockX() + sample[0],
-                    chunk.getMiddleBlockZ() + sample[1], Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(),
-                    context.randomState()));
-        }
-        int floor = minY + context.random().nextInt(Math.max(1, maxY - minY + 1));
-        floor = Math.max(floor, context.heightAccessor().getMinBuildHeight() + 6);
-        if (floor + size.getY() + MIN_COVER > surface) {
-            return Optional.empty();
-        }
-
-        // centre the rotated footprint on the middle of the chunk
-        BlockPos probe = new BlockPos(0, floor, 0);
+        // the rotated footprint, centred on the middle of the chunk
+        BlockPos probe = new BlockPos(0, 0, 0);
         BoundingBox box = tpl.getBoundingBox(CivilizationPiece.settings(tpl, rotation), probe);
-        BlockPos pos = probe.offset(chunk.getMiddleBlockX() - box.getCenter().getX(), 0,
+        BlockPos centred = probe.offset(chunk.getMiddleBlockX() - box.getCenter().getX(), 0,
                 chunk.getMiddleBlockZ() - box.getCenter().getZ());
+        int lowest = context.heightAccessor().getMinBuildHeight() + 6;
+        // {@code /place structure} cannot try another chunk: by hand, the best site is taken whatever the length of the stair
+        boolean byHand = context.heightAccessor() instanceof Level;
+
+        Layout layout = null;
+        BlockPos origin = centred;
+        int floor;
+        if (stepsMax > 0 && entrance != null && !"none".equals(shaft)) {
+            // the ground of Ysora is rough: nine sites around the middle of the chunk, the one with the shortest stair wins
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos site = centred.offset(dx * SHIFT, 0, dz * SHIFT);
+                    Layout candidate = plan(context, tpl, rotation, box, site, lowest);
+                    if (candidate != null && (layout == null || candidate.steps < layout.steps)) {
+                        layout = candidate;
+                        origin = site;
+                    }
+                }
+            }
+            if (layout == null || layout.steps > stepsMax + STEPS_SLACK && !byHand) {
+                LOGGER.debug("[GS-CIV] {} given up in chunk {}: best stair {} steps (limit {})", template, chunk,
+                        layout == null ? -1 : layout.steps, stepsMax + STEPS_SLACK);
+                return Optional.empty();
+            }
+            floor = layout.floor;
+            LOGGER.debug("[GS-CIV] {} in chunk {}: {} steps, floor {}, entrance chamber {}", template, chunk, layout.steps, floor, layout.topY);
+        } else {
+            int surface = lowestGround(context, box, chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
+            floor = Math.max(minY + context.random().nextInt(Math.max(1, maxY - minY + 1)), lowest);
+            if (floor + size.getY() + MIN_COVER > surface) {
+                return Optional.empty();
+            }
+        }
+        BlockPos pos = new BlockPos(origin.getX(), floor, origin.getZ());
+        Layout fixed = layout;
         return Optional.of(new GenerationStub(pos, builder -> {
             CivilizationPiece piece = new CivilizationPiece(context.structureTemplateManager(), template, pos, rotation);
             builder.addPiece(piece);
@@ -113,7 +158,7 @@ public class CivilizationStructure extends Structure {
             int ground = context.chunkGenerator().getFirstOccupiedHeight(well.getX(), well.getZ(), Heightmap.Types.WORLD_SURFACE_WG,
                     context.heightAccessor(), context.randomState());
             // the entrance, turned any way, with its marker "shaft" over the well and its ground level on the surface
-            Rotation facing = Rotation.getRandom(context.random());
+            Rotation facing = fixed != null ? fixed.facing : Rotation.getRandom(context.random());
             BlockPos at = new BlockPos(0, ground - 1 - EntrancePiece.GROUND_LAYER, 0);
             EntrancePiece trial = new EntrancePiece(context.structureTemplateManager(), entrance, at, facing);
             BlockPos top = trial.findMarker("shaft");
@@ -124,13 +169,70 @@ public class CivilizationStructure extends Structure {
                     at.offset(well.getX() - top.getX(), 0, well.getZ() - top.getZ()), facing);
             BlockPos topMarker = door.findMarker("shaft");
             int baseY = well.getY() - dy;
-            if (topMarker.getY() - baseY < 6) {
+            if (topMarker.getY() - baseY < STEPS_FLOOR) {
                 return;
             }
             builder.addPiece(door);
             int plug = "gate".equals(shaft) ? well.getY() + 1 : -1;
             builder.addPiece(new ShaftPiece(well.getX(), well.getZ(), baseY, topMarker.getY(), well.getY(), wall.getOpposite(), shaft, plug));
         }));
+    }
+
+    /** How far the nine sites tried around the middle of the chunk are from one another. */
+    private static final int SHIFT = 6;
+    /** Rock over the roof of a room placed by its stair: the roof shell is buried, nothing more is asked (the ground is rough). */
+    private static final int PLAN_COVER = 2;
+
+    /** The lowest ground over the footprint of the template (nine points: corners, middles of the sides, centre). */
+    private static int lowestGround(GenerationContext context, BoundingBox box, int middleX, int middleZ) {
+        int halfX = (box.getXSpan() - 1) / 2;
+        int halfZ = (box.getZSpan() - 1) / 2;
+        int lowest = Integer.MAX_VALUE;
+        for (int gx = -1; gx <= 1; gx++) {
+            for (int gz = -1; gz <= 1; gz++) {
+                lowest = Math.min(lowest, context.chunkGenerator().getFirstOccupiedHeight(middleX + gx * halfX, middleZ + gz * halfZ,
+                        Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()));
+            }
+        }
+        return lowest;
+    }
+
+    /**
+     * Where the room goes on this site so that the stair has between {@code steps_min} and {@code steps_max} steps: the first layer of
+     * air of the room lies that many blocks under the layer of the entrance chamber, which follows the ground at the well. The roof of
+     * the room also stays {@link #PLAN_COVER} blocks under the lowest ground of its footprint: on a slope the stair gets longer.
+     */
+    @Nullable
+    private Layout plan(GenerationContext context, StructureTemplate tpl, Rotation rotation, BoundingBox box, BlockPos origin, int lowest) {
+        CivilizationPiece flat = new CivilizationPiece(context.structureTemplateManager(), template, origin, rotation);
+        List<CivilizationPiece.Marker> wells = flat.markers("shaft");
+        if (wells.isEmpty()) {
+            return null;
+        }
+        String[] parts = wells.get(0).text().split(":");
+        int dy = parts.length > 1 ? Integer.parseInt(parts[1]) : 5;
+        BlockPos well = wells.get(0).pos();
+        Rotation facing = Rotation.getRandom(context.random());
+        int ground = context.chunkGenerator().getFirstOccupiedHeight(well.getX(), well.getZ(), Heightmap.Types.WORLD_SURFACE_WG,
+                context.heightAccessor(), context.randomState());
+        EntrancePiece trial = new EntrancePiece(context.structureTemplateManager(), entrance,
+                new BlockPos(0, ground - 1 - EntrancePiece.GROUND_LAYER, 0), facing);
+        BlockPos top = trial.findMarker("shaft");
+        if (top == null) {
+            return null;
+        }
+        int surface = lowestGround(context, box, origin.getX() + box.getCenter().getX(), origin.getZ() + box.getCenter().getZ());
+        int steps = stepsMin + context.random().nextInt(Math.max(1, stepsMax - stepsMin + 1));
+        // the template placed at height 0 has its first layer of air at (marker height - dy)
+        int baseOffset = well.getY() - dy;
+        int floor = top.getY() - steps - baseOffset;
+        floor = Math.max(Math.min(floor, surface - tpl.getSize().getY() - PLAN_COVER), lowest);
+        int baseY = floor + baseOffset;
+        int real = top.getY() - baseY;
+        if (real < STEPS_FLOOR) {
+            return null;
+        }
+        return new Layout(floor, facing, baseY, top.getY(), real);
     }
 
     /**
