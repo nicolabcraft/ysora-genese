@@ -72,3 +72,13 @@ Chaque PNG fait 16x16 en RGBA. Un objet mal dessiné se voit sur la planche : il
 
 `python tools/jei_check.py [--log logs/kubejs/server.log]` : chaque objet `gscore:` a une recette ou une page d'information (`global.GS_OBTENTION` dans `startup_scripts/obtention.js`, textes `jei.gscore.info.<nom>` en FR et EN, affichés par `client_scripts/jei_info.js`). Le contrôle `[GS-JEI]` du démarrage serveur (`server_scripts/checks/jei_check.js`) liste ce qui manque.
 
+
+## Maquettes de textures (propositions avant application)
+
+`tools/textures/gscore_propositions.py` contient les dessins proposés (spores de spiruline en trois variantes, une proposition par texture faible : tapis, spiruline, barre, ration, verre, blindage, régolithe, pierre, verre de lanterne). Dessins originaux, aucune source de mod. `tools/textures/gscore_maquettes.py` écrit les PNG prêts à copier, la planche et les pages d'options (objet en main, en inventaire, dans JEI, simulés) dans `.maquettes/2026-12-04-textures/` :
+
+```
+python tools/textures/gscore_maquettes.py --vue
+```
+
+Rien n'est écrit dans le pack : une proposition validée se copie à la main vers `pack/overrides/kubejs/assets/gscore/textures/` (ou vers le mod compagnon pour le régolithe et la lanterne), ou se transpose dans `gen_galactic.py` pour garder la génération en code. Les blocs en cutout (verre) n'ont que des alphas 0 ou 255.
