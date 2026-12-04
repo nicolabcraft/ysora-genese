@@ -8,6 +8,7 @@ python tools/quests.py check   # contrôles seulement, n'écrit rien
 python tools/quests.py stats   # chapitres, quêtes, tâches et récompenses par type
 python tools/quests.py style   # tableau de style par chapitre (voir « Contrôle de style »)
 python tools/test_quests.py    # tests unitaires et contrôle de style du vrai livre
+python tools/quests_ids.py     # chaque objet visé par une quête existe dans les jars du pack (voir « Contrôle des ids »)
 ```
 
 Options : `--src <dossier>` et `--out <dossier>` (par défaut `quests-src` et la sortie du pack).
@@ -267,3 +268,11 @@ Clés d'un segment : `text`*, `color` (nom Minecraft, `rainbow` ou `#RRGGBB`), `
 ## Exemples vivants
 
 Les chapitres `accueil` (parcours, liens, récompense de secours répétable), `guide_minerais`, `guide_nucleaire` et `guide_machines` (guides pas à pas avec images, liens de quête, tâches facultatives) montrent les ajouts les plus récents. Les tables de récompenses sont dans `quests-src/reward_tables/butin.yaml` : une caisse par ère (`caisse_ere0` à `caisse_ere6`, tirage au sort), `trouvaille` (bonus rare), `choix_lingots` et `choix_confort` (au choix). Règle : une caisse ne contient jamais un objet de l'ère suivante.
+
+## Contrôle des ids
+
+`python tools/quests_ids.py` lit les tâches `item`, les récompenses `item` et les icônes de tous les chapitres et vérifie que chaque id existe : modèles d'objet des jars de `build/cache/mods` (ou du dossier `--mods`), ressources du mod compagnon, objets KubeJS, `minecraft:` toujours accepté, tags ignorés. Code de sortie 1 s'il manque un id. Au démarrage du serveur de test, `packtool boot` complète ce contrôle : `invalid_items` du rapport liste tout objet de quête que FTB Quests n'a pas pu charger (attendu : liste vide).
+
+## Chapitres écrits d'après Ragnamod VII
+
+La passe du 2026-12-04 (voir `docs/quetes/branches.md`) a repris la couverture des chapitres de Ragnamod VII pour les mods présents dans les deux packs, sans recopier ses textes. Règles suivies : tâche à l'échelle de l'ère du chapitre (le composant d'ère de l'objet n'est jamais d'une ère plus haute que la dépendance), pas de « fabriquer 64 fois X », descriptions réécrites avec un geste ou un conseil concret, récompenses en caisses d'ère ou matériaux modestes.
