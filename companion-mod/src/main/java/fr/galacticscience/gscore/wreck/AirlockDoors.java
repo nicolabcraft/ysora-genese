@@ -51,6 +51,19 @@ public final class AirlockDoors {
         return opened;
     }
 
+    /** Closes both doors again (test command). Returns the doors closed. */
+    public static int closeAll(ServerLevel level, BlockPos dome) {
+        int closed = 0;
+        for (BlockPos door : find(level, dome)) {
+            BlockState state = level.getBlockState(door);
+            if (state.getValue(SlidingDoorBlock.OPEN)) {
+                setOpen(level, door, state, false);
+                closed++;
+            }
+        }
+        return closed;
+    }
+
     private static void setOpen(ServerLevel level, BlockPos door, BlockState state, boolean open) {
         Direction across = state.getValue(SlidingDoorBlock.FACING).getClockWise();
         for (SlidingDoorPartProperty part : SlidingDoorPartProperty.values()) {

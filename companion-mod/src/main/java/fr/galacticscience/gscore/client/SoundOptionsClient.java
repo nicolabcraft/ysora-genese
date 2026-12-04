@@ -17,7 +17,8 @@ import java.util.function.Consumer;
 
 /**
  * Client only: the sound settings of the pack at the bottom of the vanilla Music and Sounds screen, and nowhere else: VESTA's voice
- * (on or off), the voice language (auto, fr, en, used by VESTA and the crash intro), the voice subtitles and the air alarm sound.
+ * (on or off), the voice language (auto, fr, en, used by VESTA and the crash intro), the voice subtitles, the air alarm sound and
+ * the alarm flashes.
  * They are kept by {@link SoundSettings}. The rows are added to the screen's option list after its init, so the vanilla rows keep
  * their place.
  */
@@ -35,6 +36,7 @@ public final class SoundOptionsClient {
             if (widget instanceof OptionsList list) {
                 list.addSmall(voice(), voiceLanguage());
                 list.addSmall(voiceSubtitles(), alarmSound());
+                list.addSmall(alarmFlashes(), null);
                 return;
             }
         }
@@ -55,6 +57,10 @@ public final class SoundOptionsClient {
 
     private static OptionInstance<Boolean> alarmSound() {
         return toggle("gscore.options.air_alarm", SoundSettings.alarmSound(), SoundSettings::setAlarmSound);
+    }
+
+    private static OptionInstance<Boolean> alarmFlashes() {
+        return toggle("gscore.options.alarm_flashes", SoundSettings.alarmFlashes(), SoundSettings::setAlarmFlashes);
     }
 
     private static OptionInstance<String> voiceLanguage() {

@@ -29,6 +29,7 @@ public final class SoundSettings {
     private static boolean subtitles = false;
     private static String language = "auto";
     private static boolean alarmSound = true;
+    private static boolean alarmFlashes = true;
 
     private SoundSettings() {
     }
@@ -57,6 +58,12 @@ public final class SoundSettings {
         return alarmSound;
     }
 
+    /** The red and orange flashes on the edges of the screen (air alarms). False: no flashing at all, the sound and the text stay. */
+    public static boolean alarmFlashes() {
+        load();
+        return alarmFlashes;
+    }
+
     public static void setVoice(boolean value) {
         load();
         voice = value;
@@ -78,6 +85,12 @@ public final class SoundSettings {
     public static void setAlarmSound(boolean value) {
         load();
         alarmSound = value;
+        save();
+    }
+
+    public static void setAlarmFlashes(boolean value) {
+        load();
+        alarmFlashes = value;
         save();
     }
 
@@ -106,6 +119,7 @@ public final class SoundSettings {
         String read = properties.getProperty("language", "auto");
         language = LANGUAGES.contains(read) ? read : "auto";
         alarmSound = Boolean.parseBoolean(properties.getProperty("alarmSound", "true"));
+        alarmFlashes = Boolean.parseBoolean(properties.getProperty("alarmFlashes", "true"));
     }
 
     private static synchronized void save() {
@@ -114,6 +128,7 @@ public final class SoundSettings {
         properties.setProperty("subtitles", Boolean.toString(subtitles));
         properties.setProperty("language", language);
         properties.setProperty("alarmSound", Boolean.toString(alarmSound));
+        properties.setProperty("alarmFlashes", Boolean.toString(alarmFlashes));
         Path file = file();
         try {
             Files.createDirectories(file.getParent());

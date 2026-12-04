@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * Test commands: {@code /gscore oxygen at <pos>}, {@code /gscore oxygen entity <targets>}, {@code /gscore oxygen breath <targets>},
- * {@code /gscore oxygen dome [watch <seconds> | doors]} and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same
+ * {@code /gscore oxygen dome [watch <seconds> | doors [close]]}, {@code /gscore oxygen zones [drain <pos> <mB>]} and {@code /gscore oxygen recipe <id>}. They ask Ad Astra the same
  * questions the game asks.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
@@ -43,7 +43,14 @@ public final class OxygenCommands {
                                 .then(Commands.literal("watch")
                                         .then(Commands.argument("seconds", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 7200))
                                                 .executes(OxygenCommands::domeWatch)))
-                                .then(Commands.literal("doors").executes(OxygenCommands::domeDoors)))
+                                .then(Commands.literal("doors").executes(OxygenCommands::domeDoors)
+                                        .then(Commands.literal("close").executes(OxygenCommands::domeDoorsClose))))
+                        .then(Commands.literal("zones")
+                                .executes(OxygenCommands::zones)
+                                .then(Commands.literal("drain")
+                                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
+                                                        .executes(OxygenCommands::zonesDrain)))))
                         .then(Commands.literal("recipe")
                                 .then(Commands.argument("id", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                                         .executes(OxygenCommands::recipe)))));
@@ -95,6 +102,28 @@ public final class OxygenCommands {
         return suffocating;
     }
 
+    /** The air zones the alarm watches: state, size of the flooded room against its limit, tank, drain; and the players inside an alert. */
+    private static int zones(CommandContext<CommandSourceStack> context) {
+        java.util.List<String> lines = AirZones.describe(context.getSource().getServer());
+        if (lines.isEmpty()) {
+            context.getSource().sendSuccess(() -> Component.literal("[GS-ZONES] no zone yet (no oxygen distributor has ticked)"), false);
+        }
+        for (String line : lines) {
+            context.getSource().sendSuccess(() -> Component.literal("[GS-ZONES] " + line), false);
+        }
+        return lines.size();
+    }
+
+    /** Takes oxygen out of the tank of the distributor at the position, to test the low and out alerts. */
+    private static int zonesDrain(CommandContext<CommandSourceStack> context) {
+        BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
+        int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
+        int taken = AirZones.drain(context.getSource().getLevel(), pos, amount);
+        context.getSource().sendSuccess(() -> Component.literal("[GS-ZONES] drained " + taken + " mB at " + pos.toShortString()
+                + (taken < 0 ? " (no fluid handler there)" : "")), false);
+        return Math.max(taken, 0);
+    }
+
     /** The emergency module now: air, leaves, machines, airlock (see {@link DomeProbe}). */
     private static int dome(CommandContext<CommandSourceStack> context) {
         String line = DomeProbe.describe(context.getSource().getServer());
@@ -117,6 +146,17 @@ public final class OxygenCommands {
         int opened = fr.galacticscience.gscore.wreck.AirlockDoors.openAll(context.getSource().getServer().overworld(), dome);
         context.getSource().sendSuccess(() -> Component.literal("[GS-DOME] airlock doors opened: " + opened), false);
         return opened;
+    }
+
+    /** Closes both doors of the airlock again. */
+    private static int domeDoorsClose(CommandContext<CommandSourceStack> context) {
+        BlockPos dome = fr.galacticscience.gscore.state.PlanetState.get(context.getSource().getServer()).getDomePos();
+        if (dome == null) {
+            return answer(context, null);
+        }
+        int closed = fr.galacticscience.gscore.wreck.AirlockDoors.closeAll(context.getSource().getServer().overworld(), dome);
+        context.getSource().sendSuccess(() -> Component.literal("[GS-DOME] airlock doors closed: " + closed), false);
+        return closed;
     }
 
     private static int answer(CommandContext<CommandSourceStack> context, @org.jetbrains.annotations.Nullable String line) {
