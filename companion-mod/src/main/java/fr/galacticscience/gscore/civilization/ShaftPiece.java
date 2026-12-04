@@ -25,8 +25,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * civilization (where the last step stands on its floor) up to the entrance chamber on the surface (see {@link EntrancePiece}).
  *
  * <p>One step per block of height, one step per cell of the ring around the pillar, turning clockwise on the way down: a step is
- * a stair whose back (its tall half) faces the next step up, so the way up is a flight of half blocks (no jump), and the way down
- * a flight you simply walk. Inside the room the well has no walls (the steps wind around the pillar in the open); above the
+ * a stair whose back (its tall half) lies on the side the climber walks to when he enters it, so the way up is a flight of half
+ * blocks (no jump, corners included), and the way down a flight you simply walk. Inside the room the well has no walls (the steps wind around the pillar in the open); above the
  * ceiling it is lined with a wall of 5 x 5. The last steps at the top leave an opening in the floor of the chamber; the rest of
  * the ring is capped with floor, so nobody falls down the well by walking around it.
  *
@@ -47,7 +47,7 @@ public class ShaftPiece extends StructurePiece {
     private static Style style(String kind) {
         return switch (kind) {
             case "bunker" -> new Style("ad_astra:iron_plating_stairs", "ad_astra:iron_plating", "ad_astra:iron_plating",
-                    "ad_astra:iron_pillar", "ad_astra:orange_industrial_lamp", 4, "ad_astra:iron_plating");
+                    "ad_astra:iron_pillar", "minecraft:sea_lantern", 4, "ad_astra:iron_plating");
             case "kiosk" -> new Style("minecraft:stone_brick_stairs", "minecraft:stone_bricks", "minecraft:mossy_stone_bricks",
                     "minecraft:chiseled_stone_bricks", "minecraft:sea_lantern", 4, "minecraft:polished_andesite");
             case "mine" -> new Style("minecraft:cobbled_deepslate_stairs", "minecraft:cobbled_deepslate", "minecraft:tuff",
@@ -198,8 +198,11 @@ public class ShaftPiece extends StructurePiece {
                     BlockState state = air;
                     int stepIndex = indexOf(stepCell, i, here);
                     if (stepIndex == i) {
-                        int[] next = i < top ? stepCell[i + 1] : null;
-                        Direction facing = next != null ? between(here, next) : outward(here);
+                        // the back of the step (its tall half) is on the side the climber walks towards ON ENTERING it: from the cell
+                        // below on the ring (the way out for the first step). Facing the next step instead would make every
+                        // corner a wall of one block high to a climber coming in sideways.
+                        int[] previous = i > 0 ? stepCell[i - 1] : RING[b];
+                        Direction facing = between(previous, here);
                         state = StructureBlocks.with(StructureBlocks.with(StructureBlocks.with(stairs.defaultBlockState(),
                                 "facing", facing.getName()), "half", "bottom"), "shape", "straight");
                     } else if (y == topY && !isOpen(stepCell, top, here)) {
@@ -260,13 +263,5 @@ public class ShaftPiece extends StructurePiece {
             }
         }
         return false;
-    }
-
-    /** Outward direction from the pillar of a cell of the ring (the first axis for a corner). */
-    private static Direction outward(int[] cell) {
-        if (cell[1] != 0) {
-            return cell[1] > 0 ? Direction.SOUTH : Direction.NORTH;
-        }
-        return cell[0] > 0 ? Direction.EAST : Direction.WEST;
     }
 }
