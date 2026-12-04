@@ -14,6 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.mixin.OxygenDistributorInvoker;
+import fr.galacticscience.gscore.oxygen.AlarmLampBlock;
 import fr.galacticscience.gscore.oxygen.OxygenCollectorBlockEntity;
 import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
@@ -1472,6 +1473,7 @@ public final class WreckBuilder {
                 .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.HEAD));
         plan.put(foot.getX(), foot.getY(), foot.getZ(), Blocks.ORANGE_BED.defaultBlockState()
                 .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.FOOT));
+        alarmLamps(f, floorY);
         Block sconce = simplyLightBlock("wall_lamp_light_blue");
         if (sconce != null) {
             sconces(f, floorY, sconce);
@@ -1520,6 +1522,23 @@ public final class WreckBuilder {
             putIfAir(cell(f, floorY, -r, dy, 0), with(sconce.defaultBlockState(), "facing", u.getSerializedName()));
             putIfAir(cell(f, floorY, 0, dy, r), with(sconce.defaultBlockState(), "facing", v.getOpposite().getSerializedName()));
             putIfAir(cell(f, floorY, 0, dy, -r), with(sconce.defaultBlockState(), "facing", v.getSerializedName()));
+        }
+    }
+
+    /**
+     * Four alarm lamps of gscore hung under the shell, one in each quarter of the dome. They stay dark while the air is fine and flash
+     * red or amber with the alarm of the distributor of the dome (see {@code AirZones}): the whole base flashes, not the edge of the screen.
+     * A cell already taken (a leaf of an oak) keeps what it has.
+     */
+    private void alarmLamps(Frame f, int floorY) {
+        BlockState lamp = OxygenRegistry.ALARM_LAMP.get().defaultBlockState().setValue(AlarmLampBlock.FACING, Direction.DOWN);
+        for (int[] spot : new int[][] {{-5, -5}, {5, -5}, {-5, 5}, {5, 5}}) {
+            for (int dy = DOME_R_INT; dy >= 1; dy--) {
+                if (domeInside(spot[0], dy, spot[1])) {
+                    putIfAir(cell(f, floorY, spot[0], dy, spot[1]), lamp);
+                    break;
+                }
+            }
         }
     }
 

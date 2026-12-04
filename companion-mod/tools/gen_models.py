@@ -415,6 +415,23 @@ def tex_lamp_off(seed):
     return img
 
 
+def tex_lens(hi, mid, lo, seed):
+    """The glass of an alarm lamp: ribs like a beacon lens, a lighter middle, darker edges."""
+    img = plate(mid, seed, 3)
+    for x in range(S):
+        rib = (0, 1, 1, 0)[x % 4]
+        for y in range(S):
+            if rib:
+                put(img, x, y, shade(img.getpixel((x, y))[:3], 14))
+    rect(img, 4, 3, 11, 12, mix(mid, hi, 0.45))
+    rect(img, 6, 5, 9, 10, mix(mid, hi, 0.9))
+    hline(img, 0, 15, 0, lo)
+    hline(img, 0, 15, 15, lo)
+    vline(img, 0, 0, 15, lo)
+    vline(img, 15, 0, 15, lo)
+    return img
+
+
 def tex_deck(on_keys, seed):
     img = plate(STONE_DEEP, seed, 2)
     outline(img, 0, 0, 15, 15, (12, 14, 18))
@@ -569,6 +586,12 @@ TEXTURES = {
     "lamp_green": lambda: tex_lamp(GREEN, GRAPHITE_DEEP, 106),
     "lamp_orange": lambda: tex_lamp(ORANGE, GRAPHITE_DEEP, 107),
     "lamp_white": lambda: tex_lamp(WHITE, GRAPHITE_DEEP, 108),
+    # lens of the alarm lamp: dark (idle), then red and amber, bright and dim
+    "alarm_lens_off": lambda: tex_lens((120, 30, 32), (64, 12, 14), (26, 5, 6), 110),
+    "alarm_lens_red_bright": lambda: tex_lens((255, 120, 90), (232, 22, 22), (140, 10, 12), 111),
+    "alarm_lens_red_dim": lambda: tex_lens((190, 60, 52), (136, 20, 22), (72, 8, 10), 112),
+    "alarm_lens_amber_bright": lambda: tex_lens((255, 226, 110), (255, 164, 20), (170, 96, 6), 113),
+    "alarm_lens_amber_dim": lambda: tex_lens((200, 140, 50), (148, 92, 14), (84, 48, 6), 114),
     # animated strips (frametime and interpolation in ANIMATIONS)
     "cyan_crystal_pulse": lambda: pulse_frames(lambda: tex_facets((190, 255, 255), CYAN, (20, 120, 150), 31)),
     "star_pulse": lambda: pulse_frames(lambda: tex_star(True, 35), lo=0.8, hi=1.1),
@@ -859,6 +882,44 @@ def stellar_lantern(lit):
     return m
 
 
+ALARM_LENS = {"off": 0, "red_bright": 15, "red_dim": 5, "amber_bright": 15, "amber_dim": 5}
+
+
+def alarm_lamp(kind):
+    """The alarm lamp standing on the floor (lens up): a plate with a brass rim, a caged glass lens, a cap. The block state turns it."""
+    name = "alarm_lamp" if kind == "off" else f"alarm_lamp_{kind}"
+    m = Model(name, particle="brass_dark")
+    lens = f"alarm_lens_{kind}"
+    m.box((3, 0, 3), (13, 2, 13), {"side": "brass_dark", "up": "plate_dark", "down": "plate_dark"}, label="plate")
+    m.box((4, 2, 4), (12, 3, 12), {"side": "plate_dark", "up": "brass", "down": "plate_dark"}, label="rim")
+    for sx, sz in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        m.box((sx, 2, sz), (sx + 1, 3, sz + 1), "brass", label="bolt")
+    m.box((5, 3, 5), (11, 4, 11), "brass_dark", label="neck")
+    el = m.box((5.5, 4, 5.5), (10.5, 9.5, 10.5), lens, label="lens")
+    for face in el["faces"].values():
+        if ALARM_LENS[kind]:
+            face["neoforge_data"] = {"block_light": ALARM_LENS[kind], "sky_light": ALARM_LENS[kind], "ambient_occlusion": False}
+    for sx, sz in ((4.5, 4.5), (10.5, 4.5), (4.5, 10.5), (10.5, 10.5)):
+        m.box((sx, 3.5, sz), (sx + 1, 9.5, sz + 1), "brass_dark", label="post")
+    m.box((4, 9.5, 4), (12, 10.5, 12), {"side": "brass", "up": "brass", "down": "brass_dark"}, label="cap")
+    m.box((7, 10.5, 7), (9, 11, 9), "brass_dark", label="finial")
+    return m
+
+
+def alarm_blockstate():
+    """Facing, mode (idle, low, alert), lit (the bright half of the pulse): the model of each state, turned to the face the lamp stands on."""
+    rotation = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
+                "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
+    kinds = {("idle", "false"): "off", ("idle", "true"): "off", ("low", "true"): "amber_bright", ("low", "false"): "amber_dim",
+             ("alert", "true"): "red_bright", ("alert", "false"): "red_dim"}
+    variants = {}
+    for facing, rot in rotation.items():
+        for (mode, lit), kind in kinds.items():
+            model = "alarm_lamp" if kind == "off" else f"alarm_lamp_{kind}"
+            variants[f"facing={facing},lit={lit},mode={mode}"] = dict({"model": f"gscore:block/{model}"}, **rot)
+    return {"variants": variants}
+
+
 def sides(tex, up=None, down=None, **faces):
     d = {"side": tex}
     if up:
@@ -994,7 +1055,8 @@ MODELS = [genesis_core("world"), genesis_core("crystal"), genesis_core("item"), 
           gate_controller(False), gate_controller(True), crater_beacon(False), crater_beacon(True), stellar_engine_core(),
           silence_altar(), stellar_lantern(False), stellar_lantern(True), decoder(False), decoder(True), archive_terminal(),
           oxygen_collector("world"), oxygen_collector("rotor"), oxygen_collector("item"), stellar_harvester(False),
-          stellar_harvester(True), silence_trophy()]
+          stellar_harvester(True), silence_trophy(), alarm_lamp("off"), alarm_lamp("red_bright"), alarm_lamp("red_dim"),
+          alarm_lamp("amber_bright"), alarm_lamp("amber_dim")]
 
 # what the contact sheet draws: the parts the client turns are shown in place (the *_item models hold everything)
 PARTIAL = {"genesis_core", "genesis_core_crystal", "oxygen_collector", "oxygen_collector_rotor"}
@@ -1021,6 +1083,8 @@ def generate():
             meta.unlink()
     for m in MODELS:
         write_json(ASSETS / f"models/block/{m.name}.json", m.json())
+    write_json(ASSETS / "blockstates/alarm_lamp.json", alarm_blockstate())
+    write_json(ASSETS / "models/item/alarm_lamp.json", {"parent": "gscore:block/alarm_lamp"})
     # inventory and hand: the full model, with the part that the world renderer turns
     for block, full in ITEM_MODELS.items():
         write_json(ASSETS / f"models/item/{block}.json", {"parent": f"gscore:block/{full}"})

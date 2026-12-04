@@ -8,6 +8,8 @@ import org.jetbrains.annotations.Nullable;
 
 import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.civilization.CivilizationMobs;
+import fr.galacticscience.gscore.oxygen.AlarmLampBlock;
+import fr.galacticscience.gscore.oxygen.OxygenRegistry;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModStructures;
 import fr.galacticscience.gscore.worldgen.StructureBlocks;
@@ -308,6 +310,16 @@ public class ColonyPiece extends StructurePiece {
                 if (domeInside(spot[0], dy, spot[1]) && !domeInside(spot[0], dy + 1, spot[1])
                         && domeSkinBlock(spot[0], dy + 1, spot[1]).is(Blocks.WHITE_CONCRETE)) {
                     put(spot[0], dy, spot[1], lantern);
+                    break;
+                }
+            }
+        }
+        // two alarm lamps hung under the shell (gscore:alarm_lamp)
+        BlockState alarm = OxygenRegistry.ALARM_LAMP.get().defaultBlockState().setValue(AlarmLampBlock.FACING, Direction.DOWN);
+        for (int[] spot : new int[][] {{-3, -3}, {4, 0}}) {
+            for (int dy = DOME_R_INT; dy >= 1; dy--) {
+                if (domeInside(spot[0], dy, spot[1])) {
+                    put(spot[0], dy, spot[1], alarm);
                     break;
                 }
             }

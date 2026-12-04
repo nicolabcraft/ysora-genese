@@ -63,3 +63,15 @@ ServerEvents.recipes(event => {
     C: 'create:brass_casing'
   }).id('gscore:era1/terraforming_pylon')
 })
+
+
+// Lampe d'alarme (mod gscore) : balise vitrée qui clignote en rouge ou en orange quand la pièce d'un distributeur d'oxygène
+// fuit, manque d'air ou en a trop peu. Ère 1, avec l'air : plaque de coque, verre de régolithe, redstone et fer.
+ServerEvents.recipes(event => {
+  event.shaped('gscore:alarm_lamp', ['PGP', 'IRI'], {
+    P: 'gscore:hull_plate',
+    G: 'gscore:regolith_glass',
+    I: 'minecraft:iron_ingot',
+    R: 'minecraft:redstone'
+  }).id('gscore:era1/alarm_lamp')
+})

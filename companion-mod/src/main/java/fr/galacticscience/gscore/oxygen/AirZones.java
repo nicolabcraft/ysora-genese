@@ -18,6 +18,7 @@ import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.vesta.VestaVoice;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -239,6 +240,40 @@ public final class AirZones {
             }
         }
         if (worst != Alert.NONE && (OxygenApi.API.hasOxygen(level) || OxygenRules.airAt(level, eye))) {
+            return Alert.NONE;
+        }
+        return worst;
+    }
+
+    /**
+     * The alert of an {@link AlarmLampBlock}: the worst alert of the zones whose room holds the lamp or one of the six cells around
+     * it (a lamp is a thin block on a wall or the ceiling, the air of the room is next to it). Nothing where the air is breathable
+     * anyway, as for a player. The lamp does not need a player to be near: it flashes for an empty room as well.
+     */
+    public static Alert alertAround(ServerLevel level, BlockPos pos) {
+        if (ZONES.isEmpty() || !OxygenConfig.ALARM_ENABLED.get()) {
+            return Alert.NONE;
+        }
+        long[] keys = new long[7];
+        keys[0] = pos.asLong();
+        int i = 1;
+        for (Direction side : Direction.values()) {
+            keys[i++] = pos.relative(side).asLong();
+        }
+        Alert worst = Alert.NONE;
+        for (Map.Entry<GlobalPos, Zone> entry : ZONES.entrySet()) {
+            Zone zone = entry.getValue();
+            if (zone.alert.ordinal() <= worst.ordinal() || entry.getKey().dimension() != level.dimension() || zone.room == null) {
+                continue;
+            }
+            for (long key : keys) {
+                if (zone.room.contains(key)) {
+                    worst = zone.alert;
+                    break;
+                }
+            }
+        }
+        if (worst != Alert.NONE && (OxygenApi.API.hasOxygen(level) || OxygenRules.airAt(level, pos))) {
             return Alert.NONE;
         }
         return worst;

@@ -36,7 +36,7 @@ public final class SoundOptionsClient {
             if (widget instanceof OptionsList list) {
                 list.addSmall(voice(), voiceLanguage());
                 list.addSmall(voiceSubtitles(), alarmSound());
-                list.addSmall(alarmFlashes(), null);
+                list.addSmall(alarmFlashes(), alarmEdge());
                 return;
             }
         }
@@ -57,6 +57,10 @@ public final class SoundOptionsClient {
 
     private static OptionInstance<Boolean> alarmSound() {
         return toggle("gscore.options.air_alarm", SoundSettings.alarmSound(), SoundSettings::setAlarmSound);
+    }
+
+    private static OptionInstance<Boolean> alarmEdge() {
+        return toggle("gscore.options.alarm_edge", SoundSettings.alarmEdge(), SoundSettings::setAlarmEdge);
     }
 
     private static OptionInstance<Boolean> alarmFlashes() {
