@@ -474,3 +474,224 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 5}
+
+  - id: craies
+    dependencies: [craie_bols]
+    title: {fr: "Les craies de rituel", en: "Ritual chalks"}
+    icon: occultism:chalk_red
+    description:
+      fr:
+        - "La craie blanche suffit au premier rituel ; les rituels plus forts demandent la &ecraie dorée&r, la &ecraie pourpre&r et la &ecraie rouge&r. Chaque couleur se trace dans le pentacle à l'endroit indiqué par le livre."
+        - ""
+        - "Une craie impure se fait avec du charbon ; la pure demande un cristal spirituel."
+      en:
+        - "White chalk is enough for the first ritual; stronger rituals ask for &egold chalk&r, &epurple chalk&r and &ered chalk&r. Each colour is drawn in the pentacle where the book shows."
+        - ""
+        - "Impure chalk is made from coal; pure chalk needs a spirit crystal."
+    tasks:
+      - {type: item, item: "occultism:chalk_gold"}
+      - {type: item, item: "occultism:chalk_purple"}
+      - {type: item, item: "occultism:chalk_red"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "occultism:chalk_white", count: 4}
+
+  - id: pentacles
+    dependencies: [craies]
+    title: {fr: "Lire un pentacle", en: "Reading a pentacle"}
+    icon: occultism:chalk_gold
+    description:
+      fr:
+        - "Un pentacle est un dessin de craie autour d'un autel doré, avec des bols de sacrifice aux quatre coins. Le dictionnaire des esprits en montre le plan : suivez-le au bloc près, une craie mal placée annule tout."
+        - ""
+        - "Un rituel raté consomme les ingrédients : vérifiez avant de verser le sacrifice."
+      en:
+        - "A pentacle is a chalk drawing around a golden altar, with sacrificial bowls at the four corners. The dictionary of spirits shows the plan: follow it to the block, one misplaced chalk voids everything."
+        - ""
+        - "A failed ritual uses up the ingredients: check before pouring the sacrifice."
+    tasks:
+      - {type: item, item: "occultism:golden_sacrificial_bowl", count: 4}
+      - {type: item, item: "occultism:sacrificial_bowl", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: autre_monde
+    dependencies: [dictionnaire]
+    title: {fr: "Le bois de l'autre monde", en: "Otherworld wood"}
+    icon: occultism:otherworld_log
+    description:
+      fr:
+        - "Le &ebois de l'autre monde&r pousse sur un arbre qu'on obtient d'un marchand de pousses d'esprit. Ses planches servent aux machines de stockage et aux dimensions miniatures."
+        - ""
+        - "Une pousse naturelle se trouve aussi dans quelques forêts rares."
+      en:
+        - "&eOtherworld wood&r grows on a tree obtained from a spirit sapling trader. Its planks serve storage machines and miniature dimensions."
+        - ""
+        - "A natural sapling can also be found in a few rare forests."
+    tasks:
+      - {type: item, item: "occultism:otherworld_sapling"}
+      - {type: item, item: "occultism:otherworld_log", count: 8}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "occultism:otherworld_ashes", count: 2}
+
+  - id: pierre_autre
+    dependencies: [autre_monde]
+    title: {fr: "La pierre de l'autre monde", en: "Otherworld stone"}
+    icon: occultism:otherstone
+    description:
+      fr:
+        - "L'&eautre-pierre&r se débloque à la lumière d'un esprit, avec la brosse ou un rituel. C'est le matériau des stabilisateurs et de l'ordinateur d'esprits."
+        - ""
+        - "Elle ne s'obtient que dans le monde proche d'un autel."
+      en:
+        - "&eOtherstone&r is revealed in a spirit's light, with the brush or a ritual. It is the material of stabilizers and the spirit computer."
+        - ""
+        - "It only comes from the area near an altar."
+    tasks:
+      - {type: item, item: "occultism:otherstone", count: 8}
+      - {type: item, item: "occultism:brush"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: stabilisateurs
+    dependencies: [controleur]
+    title: {fr: "Stabilisateurs de stockage", en: "Storage stabilizers"}
+    icon: occultism:storage_stabilizer_tier1
+    description:
+      fr:
+        - "Chaque &estabilisateur&r agrandit la capacité de la matrice de stockage : quatre paliers, du plus modeste au plus grand. Posez-les contre le contrôleur d'esprits."
+        - ""
+        - "Prenez le palier 2 avant le 3 : les paliers se cumulent."
+      en:
+        - "Each &estabilizer&r enlarges the storage matrix's capacity: four tiers, from modest to biggest. Place them against the spirit controller."
+        - ""
+        - "Take tier 2 before tier 3: tiers stack."
+    tasks:
+      - {type: item, item: "occultism:storage_stabilizer_tier1"}
+      - {type: item, item: "occultism:storage_stabilizer_tier2"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: trou_ver
+    dependencies: [stabilisateurs]
+    title: {fr: "Le trou de ver stable", en: "The stable wormhole"}
+    icon: occultism:stable_wormhole
+    description:
+      fr:
+        - "Le &etrou de ver stable&r relie un coffre de la base à la matrice d'esprits : tout ce qui y entre rejoint le stockage. La &etélécommande&r y ouvre un accès à distance."
+        - ""
+        - "Un seul trou de ver par pièce, collé à l'établi."
+      en:
+        - "The &estable wormhole&r links a chest in the base to the spirit matrix: everything entering joins the storage. The &eremote&r opens remote access to it."
+        - ""
+        - "One wormhole per room, next to the workbench."
+    tasks:
+      - {type: item, item: "occultism:stable_wormhole"}
+      - {type: item, item: "occultism:storage_remote"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: baguette_div
+    dependencies: [iesnium]
+    title: {fr: "La baguette de divination", en: "The divination rod"}
+    icon: occultism:divination_rod
+    description:
+      fr:
+        - "La &ebaguette de divination&r repère un minerai précis à la lueur d'un esprit : on la charge avec un objet du matériau cherché. Aucun creusage à l'aveugle."
+        - ""
+        - "Elle fonctionne dans un rayon assez court : marchez."
+      en:
+        - "The &edivination rod&r spots a specific ore by a spirit's glow: you charge it with an item of the sought material. No blind digging."
+        - ""
+        - "It works within a fairly short radius: keep walking."
+    tasks:
+      - {type: item, item: "occultism:divination_rod"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "occultism:iesnium_ingot", count: 2}
+
+  - id: pioche_iesnium
+    dependencies: [iesnium]
+    optional: true
+    title: {fr: "Pioche d'iesnium", en: "Iesnium pickaxe"}
+    icon: occultism:iesnium_pickaxe
+    description:
+      fr:
+        - "La &epioche d'iesnium&r creuse plus vite que le fer et récupère du minerai d'autre-pierre sans l'abîmer. Les pioches infusées de l'esprit sont les suivantes."
+        - ""
+        - "Prenez-en une avec la baguette de divination."
+      en:
+        - "The &eiesnium pickaxe&r digs faster than iron and recovers otherstone ore without damaging it. Spirit-infused pickaxes come next."
+        - ""
+        - "Take one along with the divination rod."
+    tasks:
+      - {type: item, item: "occultism:iesnium_pickaxe"}
+      - {type: item, item: "occultism:infused_pickaxe"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: afrit
+    dependencies: [djinn]
+    title: {fr: "L'afrit", en: "The afrit"}
+    icon: occultism:book_of_binding_bound_afrit
+    description:
+      fr:
+        - "L'&eafrit&r est un esprit plus fort que le djinn : il mine en profondeur et produit plus de minerais. Son rituel demande un sacrifice solide et la craie pourpre."
+        - ""
+        - "Choisissez un jour calme : un afrit mal lié est dangereux."
+      en:
+        - "The &eafrit&r is a spirit stronger than the djinni: it mines deep and produces more ore. Its ritual asks for a solid sacrifice and purple chalk."
+        - ""
+        - "Pick a calm day: a badly bound afrit is dangerous."
+    tasks:
+      - {type: item, item: "occultism:book_of_binding_bound_afrit"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: marid_minerais
+    dependencies: [marid]
+    optional: true
+    title: {fr: "Les mineurs avancés", en: "Advanced miners"}
+    icon: occultism:miner_marid_master
+    description:
+      fr:
+        - "Le &emineur marid&r est le plus puissant de la série : il extrait des minerais rares de la dimension miniature. Associez-le au puits dimensionnel et à un trou de ver pour un flux automatique."
+        - ""
+        - "Les mineurs djinn et afrit sont des étapes préalables."
+      en:
+        - "The &emarid miner&r is the most powerful of the line: it extracts rare ores from the miniature dimension. Pair it with the dimensional shaft and a wormhole for an automatic flow."
+        - ""
+        - "The djinni and afrit miners are prerequisite steps."
+    tasks:
+      - {type: item, item: "occultism:miner_djinni_ores"}
+      - {type: item, item: "occultism:miner_afrit_deeps"}
+      - {type: item, item: "occultism:miner_marid_master"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: sac
+    dependencies: [liaison]
+    optional: true
+    title: {fr: "Le sac de l'autre monde", en: "The otherworld satchel"}
+    icon: occultism:satchel
+    description:
+      fr:
+        - "Le &esac&r est un petit coffre porté, aux cases décuplées par l'autre monde. Il remplace un sac à dos pour les premiers outils."
+        - ""
+        - "Il se range dans un coffre de la matrice."
+      en:
+        - "The &esatchel&r is a small carried chest whose slots are enlarged by the otherworld. It replaces a backpack for the first tools."
+        - ""
+        - "It can be stored in a matrix chest."
+    tasks:
+      - {type: item, item: "occultism:satchel"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "occultism:tallow", count: 4}
