@@ -34,7 +34,7 @@ icon: gscore:regolith            # icône par défaut des chapitres sans icône
 groups:                          # l'ordre de la liste est l'ordre dans le livre
   - id: genese
     title: {fr: "&6Genèse", en: "&6Genesis"}
-background: "gscore:textures/gui/quetes/fond_nebuleuse.png"   # optionnel : fond 16:9 de tous les chapitres (voir « Fond des chapitres »)
+# background: "ns:chemin.png"   # optionnel, NON utilisé par le livre (voir « Fond des chapitres »)
 settings: {}                     # optionnel : surcharge de data.snbt (ex. emergency_items_cooldown: 900)
 emergency_items:                 # optionnel : objets du bouton « Objets de secours » natif de FTB Quests
   - {item: ad_astra:space_helmet}
@@ -82,7 +82,7 @@ Les textures du jeu (par exemple `ftbquests:textures/...`) sont acceptées. Pour
 
 ### Fond des chapitres et thème du livre
 
-`background` (dans `book.yaml`) est une image 16:9 que `tools/quests.py` ajoute à **chaque chapitre** : elle est centrée sur la carte des quêtes (quêtes et images déclarées du chapitre, comme le logo de l'accueil), couvre la carte avec une marge de 5 cases, et passe derrière tout (`order: -100`). C'est toujours **une seule image** par chapitre, même pour une carte très large (l'image est alors plus grande et plus douce) : une grille de tuiles avait été essayée, mais les raccords se voyaient en jeu (planète coupée, bandes sombres). Elle est ajoutée en dernier : les ids des images déclarées dans le chapitre ne changent pas. `background: false` dans un chapitre la retire. Fichier : `pack/overrides/kubejs/assets/gscore/textures/gui/quetes/`.
+**Le livre n'a plus de fond de chapitre** (retiré le 2026-12-04). FTB Quests 2101.1.39 n'a pas de propriété de fond fixe : toute image de chapitre fait partie de la carte, défile avec elle et montre ses bords au milieu du ciel étoilé du thème. La clé `background` de `book.yaml` reste prise en charge par `tools/quests.py` (une seule image 16:9 centrée sur la carte, marge de 5 cases, `order: -100`, `background: false` dans un chapitre pour l'exclure) mais ne doit pas être remise. La texture `gscore:textures/gui/quetes/fond_nebuleuse.png` est conservée dans `pack/overrides/kubejs/assets/gscore/textures/gui/quetes/`.
 
 Le thème visuel (console de vaisseau : cadres graphite, formes `ysora_console*`, états vert et cyan, lignes de dépendance) est dans `pack/overrides/kubejs/assets/ftbquests/` : `ftb_quests_theme.txt` (seules les clés changées, il se superpose à celui de FTB Quests) et `textures/` (`shapes/<forme>/{background,outline,shape}.png`, 128x128 blanc teinté par le jeu ; `gui/ysora/`). Toute nouvelle forme se déclare en ajoutant son dossier de textures **et** son nom à `SHAPES` de `tools/quests.py`. La fenêtre de détail d'une quête reste celle de FTB Quests : ne pas toucher aux clés `quest_view_*`, `button`, `panel`, `text_color`.
 
