@@ -48,7 +48,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *
  * <p>While the wreck is still waiting to be written (see {@link WreckLifecycle}) the player stands outside it, on the ground, and the
  * cinematic watches the ship fall on bare terrain. The client tells the server at the impact; the server writes the wreck and
- * puts the player in it. Every other way out of the cinematic (end, skip, time limit, logout, stop) does the same.
+ * puts the player in it. Every other way out of the cinematic (end, skip, time limit, logout, stop) does the same. The dome of the
+ * emergency module is written earlier, when the client says its module has touched down.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class IntroSequence {
@@ -165,6 +166,13 @@ public final class IntroSequence {
         PacketDistributor.sendToPlayer(player, new IntroNetwork.Start(crash, state.getCrashHeading(), wake, state.getWakeYaw(),
                 dome != null, dome != null ? dome : BlockPos.ZERO));
         return true;
+    }
+
+    /** The module touched the ground in the cinematic (or the cinematic was skipped past that moment): the dome appears under it. */
+    static void onClientModuleLanded(ServerPlayer player) {
+        if (ACTIVE.containsKey(player.getUUID())) {
+            WreckLifecycle.completeDome(player.server);
+        }
     }
 
     /** The ship hit the ground in the cinematic (or the cinematic was skipped past that moment): the wreck appears. */

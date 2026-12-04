@@ -15,8 +15,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
- * The three packets of the intro: the server starts the cinematic on one client, the client says when the ship hits the ground (the
- * wreck is written then) and when it is over (or skipped).
+ * The four packets of the intro: the server starts the cinematic on one client, the client says when the module of the ship touches
+ * down (the dome is written then), when the ship hits the ground (the wreck is written then) and when it is over (or skipped).
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class IntroNetwork {
@@ -40,6 +40,17 @@ public final class IntroNetwork {
                 ByteBufCodecs.BOOL, Start::hasDome,
                 BlockPos.STREAM_CODEC, Start::dome,
                 Start::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The module dropped by the ship touches the ground in the cinematic (or the cinematic was skipped past that moment): the server writes the dome. */
+    public record ModuleLanded() implements CustomPacketPayload {
+        public static final Type<ModuleLanded> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "intro_module_landed"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ModuleLanded> CODEC = StreamCodec.unit(new ModuleLanded());
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -75,6 +86,11 @@ public final class IntroNetwork {
         registrar.playToClient(Start.TYPE, Start.CODEC,
                 (payload, context) -> ClientBridge.introStart(payload.crash(), payload.heading(), payload.wake(), payload.wakeYaw(),
                         payload.hasDome() ? payload.dome() : null));
+        registrar.playToServer(ModuleLanded.TYPE, ModuleLanded.CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player) {
+                IntroSequence.onClientModuleLanded(player);
+            }
+        });
         registrar.playToServer(Impact.TYPE, Impact.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) {
                 IntroSequence.onClientImpact(player);

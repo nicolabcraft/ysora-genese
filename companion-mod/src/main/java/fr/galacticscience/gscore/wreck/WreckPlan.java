@@ -60,25 +60,8 @@ final class WreckPlan {
         return apply(key -> true);
     }
 
-    /** Writes only what lies outside the circle of the given radius around the column (cx, cz). */
-    int applyOutside(int cx, int cz, int radius) {
-        return apply(key -> !inCircle(key, cx, cz, radius));
-    }
-
-    /** Writes only what lies inside the circle of the given radius around the column (cx, cz). */
-    int applyInside(int cx, int cz, int radius) {
-        return apply(key -> inCircle(key, cx, cz, radius));
-    }
-
-    static boolean inCircle(long key, int cx, int cz, int radius) {
-        return inCircle(BlockPos.getX(key) - cx, BlockPos.getZ(key) - cz, radius);
-    }
-
-    static boolean inCircle(int dx, int dz, int radius) {
-        return (long) dx * dx + (long) dz * dz <= (long) radius * radius;
-    }
-
-    private int apply(LongPredicate filter) {
+    /** Writes only what the filter accepts (the key is a packed {@link BlockPos}). Writing the same thing twice changes nothing. */
+    int apply(LongPredicate filter) {
         int changed = 0;
         BlockState air = Blocks.AIR.defaultBlockState();
         for (long key : cuts) {

@@ -13,6 +13,7 @@ import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.client.ClientConfig;
 import fr.galacticscience.gscore.client.SoundSettings;
 import fr.galacticscience.gscore.client.vesta.VestaClient;
+import fr.galacticscience.gscore.intro.CameraSite;
 import fr.galacticscience.gscore.intro.IntroCues;
 import fr.galacticscience.gscore.intro.IntroNetwork;
 import fr.galacticscience.gscore.intro.IntroSounds;
@@ -38,6 +39,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Marker;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -62,7 +64,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * <p>The ship is the model of {@code assets/gscore/ship/meridienne.json} (72 blocks long), the very file the wreck is built from. At tick
  * {@link #MODULE_RELEASE}, on the dull explosion of the sound track, the emergency module comes off its cradle under the belly and
  * falls on its own: free fall, three parachutes at {@link #MODULE_CHUTES}, retro-rockets before it touches down on the real dome at
- * {@link #MODULE_LAND}. The camera watches both while they part.
+ * {@link #MODULE_LAND}. The camera watches both while they part. The dome does not exist before: the server writes it when it is told
+ * the module touches down, so the module comes down on bare ground and becomes the dome.
  *
  * <p>Timeline in client ticks (20 per second): 0 to 20 fade in; 20 to 360 the ship falls (the descent sound starts 9 s before the
  * impact, VESTA warns at 4); 360 impact (sound, explosion, flash, shaking); 424 to 454 fade to black; 454 to 506 black (silence, then
@@ -106,8 +109,10 @@ public final class IntroCinematic {
     private static final int MODULE_RETRO = 30;
     /** Ticks the canopies take to fill. */
     private static final int CHUTE_OPEN = 14;
-    /** The module stays a moment on its floor, then the dome takes over. */
-    private static final int MODULE_STAY = 6;
+    /** The server is told this many ticks before the touchdown: the blocks of the dome need a moment to come back, and the module must touch its dome, not a bare field. */
+    private static final int MODULE_TELL = 2;
+    /** The module stays a moment on its floor (the dome is there by then, the module becomes it), then it is gone. */
+    private static final int MODULE_STAY = 4;
     private static final double MODULE_GRAVITY = 0.04;
 
     private static final double FLIGHT_REACH = 190.0;
@@ -116,8 +121,6 @@ public final class IntroCinematic {
     private static final double ARRIVAL_HEIGHT = 0.5;
     /** The roll swings between plus and minus this many degrees (0.55 degree per tick at most, 0.76 with the wobble), upright at the release and at the impact. */
     private static final float ROLL_MAX = 34.0F;
-    /** Where the camera stands, as {sideways, back} from the crash site along the flight: far enough to see the whole ship and the parting module. */
-    private static final double[][] CAMERA_SPOTS = {{58.0, 75.0}, {46.0, 40.0}, {36.0, 12.0}, {26.0, -6.0}};
 
     /** Height of each black bar of the letterbox, as a part of the screen height. The subtitles sit in the bottom one. */
     private static final float BAR = 0.11F;
@@ -142,6 +145,8 @@ public final class IntroCinematic {
     private static SoundInstance descent;
     /** The server has been told that the ship hit the ground (it writes the wreck then); once per cinematic. */
     private static boolean impactSent;
+    /** The server has been told that the module touches down (it writes the dome then); once per cinematic. */
+    private static boolean landedSent;
     /** Feet cell on the floor of the emergency module (dome), null when the world has none: then the ship keeps its module. */
     @Nullable
     private static BlockPos dome;
@@ -204,6 +209,14 @@ public final class IntroCinematic {
         PacketDistributor.sendToServer(new IntroNetwork.Done());
     }
 
+    /** Tells the server the module is about to touch the ground: the dome does not exist before that. */
+    private static void sendModuleLanded() {
+        if (!landedSent) {
+            landedSent = true;
+            PacketDistributor.sendToServer(new IntroNetwork.ModuleLanded());
+        }
+    }
+
     /** Tells the server the ship has hit the ground: the wreck and the crater do not exist before that. */
     private static void sendImpact() {
         if (!impactSent) {
@@ -212,35 +225,50 @@ public final class IntroCinematic {
         }
     }
 
+    /** The terrain of the client level as the camera rule ({@link CameraSite}) reads it. */
+    private static final CameraSite.Terrain TERRAIN = new CameraSite.Terrain() {
+        @Override
+        public boolean loaded(int x, int z) {
+            Minecraft minecraft = Minecraft.getInstance();
+            return minecraft.level != null && minecraft.level.getChunkSource().hasChunk(x >> 4, z >> 4);
+        }
+
+        @Override
+        public int top(int x, int z) {
+            return Minecraft.getInstance().level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+        }
+
+        @Override
+        public boolean solid(int x, int y, int z) {
+            Minecraft minecraft = Minecraft.getInstance();
+            BlockPos pos = new BlockPos(x, y, z);
+            BlockState state = minecraft.level.getBlockState(pos);
+            return !state.isAir() && (!state.getCollisionShape(minecraft.level, pos).isEmpty() || state.canOcclude());
+        }
+
+        @Override
+        public int minY() {
+            return Minecraft.getInstance().level.getMinBuildHeight();
+        }
+
+        @Override
+        public int maxY() {
+            return Minecraft.getInstance().level.getMaxBuildHeight();
+        }
+    };
+
     /**
-     * Picks the camera spot once the world is there. False when no spot has its chunk loaded. The camera stands on the side of the
-     * flight path opposite to the dome, so that the module drifting away to its dome crosses the picture behind the ship.
+     * Picks the camera spot once the world is there (see {@link CameraSite}): False when no spot has its chunks loaded. The camera stands
+     * on the side of the flight path opposite to the dome, so that the module drifting away to its dome crosses the picture behind the ship.
      */
     private static boolean placeCamera(Minecraft minecraft) {
-        double rad = Math.toRadians(heading);
-        double dirX = -Math.sin(rad);
-        double dirZ = Math.cos(rad);
-        double sideX = Math.cos(rad);
-        double sideZ = Math.sin(rad);
-        double sign = 1.0;
-        if (dome != null) {
-            sign = ((dome.getX() - crash.getX()) * sideX + (dome.getZ() - crash.getZ()) * sideZ) > 0 ? -1.0 : 1.0;
+        CameraSite.Eye found = CameraSite.choose(TERRAIN, crash.getX(), crash.getY(), crash.getZ(), heading, dome != null,
+                dome != null ? dome.getX() : 0, dome != null ? dome.getZ() : 0);
+        if (found == null) {
+            return false;
         }
-        for (double[] spot : CAMERA_SPOTS) {
-            double x = crash.getX() + 0.5 + sideX * spot[0] * sign - dirX * spot[1];
-            double z = crash.getZ() + 0.5 + sideZ * spot[0] * sign - dirZ * spot[1];
-            int blockX = Mth.floor(x);
-            int blockZ = Mth.floor(z);
-            if (!minecraft.level.getChunkSource().hasChunk(blockX >> 4, blockZ >> 4)
-                    || !minecraft.level.getChunkSource().hasChunk(crash.getX() >> 4, crash.getZ() >> 4)) {
-                continue;
-            }
-            int ground = minecraft.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
-            // the crash site is the axis of the fuselage, about 5 blocks over the ground
-            eye = new Vec3(x, Math.max(ground, crash.getY() - 6) + 6.0, z);
-            return true;
-        }
-        return false;
+        eye = new Vec3(found.x(), found.y(), found.z());
+        return true;
     }
 
     private static void begin(Minecraft minecraft) {
@@ -260,6 +288,7 @@ public final class IntroCinematic {
         phase = Phase.PLAYING;
         ticks = 0;
         impactSent = false;
+        landedSent = false;
     }
 
     /** The camera goes back to the player, who looks where the wreck wants them to look; the server is told. */
@@ -315,6 +344,7 @@ public final class IntroCinematic {
         shakeRoll = 0.0F;
         savedCameraType = null;
         impactSent = false;
+        landedSent = false;
         dome = null;
     }
 
@@ -520,6 +550,10 @@ public final class IntroCinematic {
             trail(minecraft, ticks);
         }
         if (hasModule()) {
+            if (ticks >= MODULE_LAND - MODULE_TELL) {
+                // also reached after a skip, which jumps past the touchdown (and tells the server before the impact)
+                sendModuleLanded();
+            }
             tickModule(minecraft);
         }
         if (ticks > IMPACT && ticks < BLACK) {
@@ -564,6 +598,11 @@ public final class IntroCinematic {
         Marker marker = camera;
         if (marker == null) {
             return;
+        }
+        // whatever appears later (a chunk that arrives, the crater and the hulls written at the impact) never closes over the camera
+        double safe = CameraSite.lift(TERRAIN, eye.x, eye.y, eye.z);
+        if (safe > eye.y) {
+            eye = new Vec3(eye.x, safe, eye.z);
         }
         float time = ticks;
         Vec3 target = time < IMPACT ? shipPosition(time) : new Vec3(crash.getX() + 0.5, crash.getY() + 2.0, crash.getZ() + 0.5);
@@ -653,7 +692,7 @@ public final class IntroCinematic {
             }
         }
         if (ticks == MODULE_LAND + MODULE_STAY) {
-            // the module has stopped being a module: the dome is there
+            // the module has stopped being a module: the dome is there (it was written when the module touched down)
             for (int i = 0; i < 60; i++) {
                 particle(minecraft, ParticleTypes.END_ROD, podEnd.x + gauss(3.5), podEnd.y + RANDOM.nextDouble() * 5.0, podEnd.z + gauss(3.5),
                         gauss(0.05), 0.04 + RANDOM.nextDouble() * 0.08, gauss(0.05));

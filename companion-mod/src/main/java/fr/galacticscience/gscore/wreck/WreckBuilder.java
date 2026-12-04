@@ -11,6 +11,9 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
 
 import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.mixin.OxygenDistributorInvoker;
@@ -71,6 +74,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * with a torn, toothed edge where the fuselage split. The module under the belly is gone (it was dropped during the fall).
  */
 public final class WreckBuilder {
+    private static final Logger LOGGER = LogUtils.getLogger();
     public static final ResourceKey<LootTable> GALLEY = lootTable("chests/meridian_galley");
     public static final ResourceKey<LootTable> CARGO = lootTable("chests/meridian_cargo");
     public static final ResourceKey<LootTable> LAB = lootTable("chests/meridian_lab");
@@ -94,11 +98,6 @@ public final class WreckBuilder {
     /** Half side of the square of ground that is read before the wreck changes it: every block of the wreck lies in it. */
     private static final int HALF = 64;
     private static final int SIDE = 2 * HALF + 1;
-    /**
-     * The wreck is everything inside this circle around the crater: it is written at the impact. The emergency module (96 blocks and
-     * more away, 11 of radius) and the beacons lie outside and are written at once.
-     */
-    private static final int WRECK_RADIUS = 62;
     /** Radius of the circle of the fuselage, and the distance from its axis to the flat of its belly (octagon: apothem). */
     private static final double HULL_RADIUS = 6.0;
     private static final double BELLY = HULL_RADIUS * Math.cos(Math.PI / 8);
@@ -112,25 +111,30 @@ public final class WreckBuilder {
     /** A hull cell hanging further than this over the ground (a cliff edge) is left to overhang. */
     private static final int MAX_FILL = 14;
 
-    private final ServerLevel level;
-    private final WreckPlan plan;
+    final ServerLevel level;
+    final WreckPlan plan;
     private final long seed;
-    private final RandomSource random;
-    private final int cx;
-    private final int cz;
+    final RandomSource random;
+    final int cx;
+    final int cz;
     private final int[] ground = new int[SIDE * SIDE];
     /** The ground out of the square of the wreck (the emergency module and the way to it), read once per column, as it is needed. */
     private final Map<Long, Integer> farGround = new HashMap<>();
-    private final Set<Long> occupied = new HashSet<>();
+    final Set<Long> occupied = new HashSet<>();
     private final List<int[]> supports = new ArrayList<>();
     private final List<BlockPos> barrels = new ArrayList<>();
     private final List<ResourceKey<LootTable>> barrelTables = new ArrayList<>();
 
-    private final BlockState hullPlating;
+    final BlockState hullPlating;
     private final BlockState regolith = ModBlocks.REGOLITH.get().defaultBlockState();
     private final BlockState regolithStone = ModBlocks.REGOLITH_STONE.get().defaultBlockState();
     private final BlockState cobbled = ModBlocks.COBBLED_REGOLITH_STONE.get().defaultBlockState();
     private final BlockState air = Blocks.AIR.defaultBlockState();
+    /** The emergency module of this build, null when there is none (or before it is planned). */
+    @Nullable
+    private BayPlan bayPlan;
+    @Nullable
+    private Frame domeFrame;
 
     private WreckBuilder(ServerLevel level, BlockPos center, long worldSeed) {
         this.level = level;
@@ -156,25 +160,22 @@ public final class WreckBuilder {
     }
 
     /**
-     * Like {@link #build}, but the wreck itself (everything inside the circle of the wreck: crater, hulls, debris, barrels) is
-     * only computed. The emergency module and the beacons outside the circle are written at once; the wreck is written by
-     * {@link Pending#complete()}, at the moment of the impact of the intro, so that nobody sees it before the ship falls.
+     * Like {@link #build}, but nothing is written yet: the plan is only computed. The emergency module (dome, airlock, the way out of it)
+     * is written by {@link Pending#completeDome()}, at the moment the module of the intro touches the ground; everything else (crater,
+     * hulls, debris, barrels, beacons) by {@link Pending#complete()}, at the moment of the impact. So nobody sees the dome before the
+     * module lands on it, nor the wreck before the ship falls.
      */
     public static Pending buildDeferred(ServerLevel level, BlockPos center, long worldSeed) {
         WreckBuilder builder = new WreckBuilder(level, center, worldSeed);
-        Result planned = builder.run(true);
-        BlockPos dome = planned.domeSpawn() != null ? standableFeet(level, planned.domeSpawn()) : null;
-        if (!Objects.equals(dome, planned.domeSpawn())) {
-            planned = new Result(planned.spawn(), planned.spawnYaw(), planned.capsule(), planned.barrels(), planned.changed(),
-                    planned.bay(), planned.crash(), planned.crashHeading(), dome);
-        }
-        return new Pending(builder, planned);
+        return new Pending(builder, builder.run(true));
     }
 
     /** A wreck that is planned but not written yet (see {@link #buildDeferred}). */
     public static final class Pending {
         private final WreckBuilder builder;
-        private final Result planned;
+        private Result planned;
+        private boolean domeDone;
+        private int domeChanged;
         private Result done;
 
         private Pending(WreckBuilder builder, Result planned) {
@@ -187,10 +188,35 @@ public final class WreckBuilder {
             return planned;
         }
 
-        /** Writes the wreck and checks the wake cell on the real blocks. The same result again when already done. */
+        /** True while the dome is planned and not written. */
+        public boolean isDomePending() {
+            return !domeDone && builder.domeFrame != null;
+        }
+
+        /**
+         * Writes the emergency module: the dome with its trees, machines and lamps, the airlock, the pad and the way out, then primes the
+         * machines. The cell where players appear in it is checked on the real blocks. Nothing happens the second time, nor when the
+         * world has no module. Returns what the wreck is now (the dome cell may have moved).
+         */
+        public Result completeDome() {
+            if (domeDone || builder.domeFrame == null) {
+                return planned;
+            }
+            domeDone = true;
+            domeChanged = builder.plan.apply(builder::inDomeZone);
+            builder.fillLoot(builder::inDomeZone);
+            builder.primeBay(builder.bayPlan);
+            BlockPos dome = planned.domeSpawn() != null ? standableFeet(builder.level, planned.domeSpawn()) : null;
+            planned = new Result(planned.spawn(), planned.spawnYaw(), planned.capsule(), planned.barrels(), planned.changed() + domeChanged,
+                    planned.bay(), planned.crash(), planned.crashHeading(), dome);
+            return planned;
+        }
+
+        /** Writes the dome when it is still waiting, then the rest of the wreck, and checks the wake cell on the real blocks. The same result again when already done. */
         public Result complete() {
             if (done == null) {
-                int changed = builder.plan.applyInside(builder.cx, builder.cz, WRECK_RADIUS);
+                completeDome();
+                int changed = builder.plan.apply(key -> !builder.inDomeZone(key));
                 builder.fillLoot(pos -> true);
                 Result written = new Result(planned.spawn(), planned.spawnYaw(), planned.capsule(), planned.barrels(),
                         planned.changed() + changed, planned.bay(), planned.crash(), planned.crashHeading(), planned.domeSpawn());
@@ -431,6 +457,9 @@ public final class WreckBuilder {
         Capsule capsule = furnishMain(main);
         furnishRear(rear);
         BayPlan bayPlan = buildBay();
+        // the inside of the liner: cabins, lounge, cockpit, engine room, hold (after the capsule and the barrels, which keep their places)
+        WreckInterior interior = new WreckInterior(this);
+        interior.furnish(main, rear);
         scorch();
         outsideBarrel(main, flip);
         vent(main.at(0, 0, 0), main.axis, 8.0 * flip);
@@ -442,14 +471,20 @@ public final class WreckBuilder {
         if (bayPlan != null) {
             beacons(bayPlan, spawn);
         }
+        // the fires come last: they keep away from the wake cell, the way to the module and everything that burns
+        WreckFire fire = new WreckFire(this, interior, spawn, bayPlan != null ? cell(bayPlan.frame, bayPlan.floorY, 0, 0, PAD_LAST) : null);
+        fire.place(main, rear);
+        LOGGER.info("Meridian wreck dressed: {} fires {}, {} barrels", fire.fires().size(), fire.fires(), barrels.size());
         float spawnYaw = bayPlan != null ? yawTowards(spawn, bayPlan.spawn) : capsule.forward.getOpposite().toYRot();
         // the middle of the ship in the cinematic ends on the axis of the forward piece, at the same place along it
         BlockPos crash = BlockPos.containing(main.at(ShipModel.CENTER_Z - ShipModel.CUT_Z, 0, 0));
         float crashHeading = (float) (Math.atan2(-main.axis.x, main.axis.z) * 180.0 / Math.PI);
-        int changed = deferWreck ? plan.applyOutside(cx, cz, WRECK_RADIUS) : plan.apply();
-        // the barrels already written get their loot now (the locker of the module is one of them), the others when the wreck is
-        fillLoot(deferWreck ? pos -> !inWreckSquare(pos) : pos -> true);
-        Bay bay = bayPlan != null ? finishBay(bayPlan) : null;
+        this.bayPlan = bayPlan;
+        this.domeFrame = bayPlan != null ? bayPlan.frame : null;
+        // a deferred build writes nothing: the dome comes with the module of the intro, the rest with the impact
+        int changed = deferWreck ? 0 : plan.apply();
+        fillLoot(pos -> !deferWreck);
+        Bay bay = bayPlan != null ? (deferWreck ? bayOf(bayPlan) : finishBay(bayPlan)) : null;
         return new Result(spawn, spawnYaw, capsule.center, List.copyOf(barrels), changed, bay, crash, crashHeading, domeSpawn);
     }
 
@@ -472,7 +507,7 @@ public final class WreckBuilder {
         return level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.OCEAN_FLOOR, x & 15, z & 15);
     }
 
-    private int groundAt(int x, int z) {
+    int groundAt(int x, int z) {
         int dx = x - cx;
         int dz = z - cz;
         if (Math.abs(dx) > HALF || Math.abs(dz) > HALF) {
@@ -933,7 +968,7 @@ public final class WreckBuilder {
         placeBarrel(floorCell(rear, 16, 2.4), GALLEY);
     }
 
-    private void placeBarrel(@Nullable BlockPos pos, ResourceKey<LootTable> table) {
+    void placeBarrel(@Nullable BlockPos pos, ResourceKey<LootTable> table) {
         if (pos == null) {
             return;
         }
@@ -955,7 +990,7 @@ public final class WreckBuilder {
 
     // ------------------------------------------------------------------ surroundings
 
-    private boolean free(int x, int z) {
+    boolean free(int x, int z) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 if (occupied.contains(BlockPos.asLong(x + dx, 0, z + dz))) {
@@ -979,7 +1014,7 @@ public final class WreckBuilder {
 
     /** The closest column to the given one, ring after ring, that no part of the wreck uses. */
     @Nullable
-    private int[] findFree(int x0, int z0, int maxRing) {
+    int[] findFree(int x0, int z0, int maxRing) {
         for (int ring = 0; ring < maxRing; ring++) {
             for (int dx = -ring; dx <= ring; dx++) {
                 for (int dz = -ring; dz <= ring; dz++) {
@@ -992,7 +1027,7 @@ public final class WreckBuilder {
         return null;
     }
 
-    private void buildVent(int x, int z) {
+    void buildVent(int x, int z) {
         int g = groundAt(x, z);
         plan.put(x, g, z, Blocks.HAY_BLOCK.defaultBlockState());
         plan.put(x, g + 1, z,
@@ -1721,11 +1756,11 @@ public final class WreckBuilder {
     }
 
     @Nullable
-    private static Block adAstraBlock(String path) {
+    static Block adAstraBlock(String path) {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("ad_astra", path)).orElse(null);
     }
 
-    private static BlockState with(BlockState state, String property, String value) {
+    static BlockState with(BlockState state, String property, String value) {
         Property<?> found = state.getBlock().getStateDefinition().getProperty(property);
         return found == null ? state : withValue(state, found, value);
     }
@@ -1734,8 +1769,18 @@ public final class WreckBuilder {
         return property.getValue(value).map(parsed -> state.setValue(property, parsed)).orElse(state);
     }
 
-    /** After the blocks are written: loads the harvester and primes the machines so the bubble holds at once. */
+    /** After the blocks are written: primes the machines (see {@link #primeBay}) and tells where everything is. */
     private Bay finishBay(BayPlan p) {
+        primeBay(p);
+        return bayOf(p);
+    }
+
+    private static Bay bayOf(BayPlan p) {
+        return new Bay(p.floorY, p.distributor, p.collector, p.harvester, p.treeA, p.treeB, p.locker, p.leavesA, p.airCells);
+    }
+
+    /** Loads the harvester and fills the machines so the bubble holds at once. The blocks of the module must be written. */
+    private void primeBay(BayPlan p) {
         if (level.getBlockEntity(p.harvester) instanceof StellarHarvesterBlockEntity harvester) {
             harvester.insert(new ItemStack(OxygenRegistry.STELLAR_SHARD.get()));
         }
@@ -1756,7 +1801,6 @@ public final class WreckBuilder {
         if (level.getBlockEntity(p.distributor) instanceof OxygenDistributorInvoker distributor) {
             distributor.gscore$tickOxygen(level, p.distributor, level.getBlockState(p.distributor));
         }
-        return new Bay(p.floorY, p.distributor, p.collector, p.harvester, p.treeA, p.treeB, p.locker, p.leavesA, p.airCells);
     }
 
     // ------------------------------------------------------------------ spawn and loot
@@ -1918,11 +1962,30 @@ public final class WreckBuilder {
         }
     }
 
-    private boolean inWreckSquare(BlockPos pos) {
-        return WreckPlan.inCircle(pos.getX() - cx, pos.getZ() - cz, WRECK_RADIUS);
+    /** Radius of the disk around the dome that belongs to the module (the floor, the embankment, a margin). */
+    private static final int DOME_ZONE_R = (int) Math.ceil(DOME_FLOOR_R + 5);
+
+    /**
+     * True when the column belongs to the emergency module: a disk around the dome (its floor, shell and embankment) and the corridor
+     * of the airlock and of the way out, with the beacons that line it. Written when the module of the intro touches down.
+     */
+    private boolean inDomeZone(long key) {
+        Frame f = domeFrame;
+        if (f == null) {
+            return false;
+        }
+        int dx = BlockPos.getX(key) - f.ox();
+        int dz = BlockPos.getZ(key) - f.oz();
+        int u = dx * f.ux() + dz * f.uz();
+        int v = dx * f.vx() + dz * f.vz();
+        return u * u + v * v <= DOME_ZONE_R * DOME_ZONE_R || Math.abs(u) <= 4 && v > 0 && v <= PATH_LAST + 3;
     }
 
-    private double hash(int x, int y, int z, int salt) {
+    private boolean inDomeZone(BlockPos pos) {
+        return inDomeZone(pos.asLong());
+    }
+
+    double hash(int x, int y, int z, int salt) {
         long h = seed ^ ((long) x * 341873128712L) ^ ((long) y * 132897987541L) ^ ((long) z * 42317861L)
                 ^ (salt * 0x9E3779B97F4A7C15L);
         h = (h ^ (h >>> 30)) * 0xBF58476D1CE4E5B9L;
