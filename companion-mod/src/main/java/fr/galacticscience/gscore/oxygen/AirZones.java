@@ -95,8 +95,10 @@ public final class AirZones {
         int blocks;
         int limit;
         long tank = -1;
-        long tankTime;
-        /** Oxygen lost per second by the tank, smoothed (negative: it gains). */
+        /** The tank at the start of the current measuring window, -1 before the first one. */
+        long windowTank = -1;
+        long windowTime;
+        /** Oxygen lost per second by the tank over the last full window (negative: it gains). */
         double drain;
         boolean drainKnown;
         String why = "";
@@ -112,6 +114,8 @@ public final class AirZones {
     private static final int SAMPLE_EVERY = 20;
     /** Ticks without a sample after which a zone is forgotten. */
     private static final int STALE = 100;
+    /** The loss of the tank is measured over this many ticks: the collector pushes oxygen in bursts, a shorter window would flicker. */
+    private static final int DRAIN_WINDOW = 200;
     /** The room is copied again at most this often (Ad Astra refreshes it every 100 ticks). */
     private static final int ROOM_REFRESH = 100;
     /** Oxygen lost per second under which the tank counts as steady. */
@@ -120,13 +124,15 @@ public final class AirZones {
     private static final double LOW_EXIT = 1.5;
 
     /**
-     * Called every tick at the end of the distributor's own tick, with its set of flooded blocks (Ad Astra's own set, read only here)
-     * and its block limit. Does its work once per second per distributor.
+     * Called every tick at the end of the distributor's own tick, with the time Ad Astra gives it, its set of flooded blocks (Ad Astra's
+     * own set, read only here) and its block limit. Does its work once per second per distributor.
      */
     public static void sample(ServerLevel level, long time, BlockPos pos, Set<BlockPos> flooded, int limit) {
-        if (time % SAMPLE_EVERY != Math.floorMod(pos.hashCode(), SAMPLE_EVERY) || !OxygenConfig.ALARM_ENABLED.get()) {
+        // Ad Astra hands each machine its own time (game time minus the hash of its position): every machine has a different second
+        if (time % SAMPLE_EVERY != 0 || !OxygenConfig.ALARM_ENABLED.get()) {
             return;
         }
+        time = level.getGameTime();
         Zone zone = ZONES.computeIfAbsent(GlobalPos.of(level.dimension(), pos.immutable()), key -> new Zone());
         zone.seen = time;
         int size = flooded.size();
@@ -153,7 +159,7 @@ public final class AirZones {
                 zone.why = "the flood reached the block limit";
             } else if (isLow(zone)) {
                 next = Alert.LOW;
-                zone.why = String.format("tank %d mB, losing %.1f mB/s", zone.tank, zone.drain);
+                zone.why = String.format("tank %d mB, losing %.1f mB/s, empty in %.0f s", zone.tank, zone.drain, zone.tank / zone.drain);
             } else {
                 next = Alert.NONE;
                 zone.why = "";
@@ -161,31 +167,35 @@ public final class AirZones {
         } else if (zone.everRan) {
             next = Alert.OUT;
             zone.drainKnown = false;
+            zone.windowTank = -1;
             zone.tank = tank;
             zone.why = tank < 1 ? "no oxygen left in the tank" : "no power, or switched off (tank " + tank + " mB)";
         } else {
             next = Alert.NONE;
         }
         if (next != zone.alert) {
-            LOGGER.info("[GS-ALARM] zone {} {} -> {} ({} blocks of {}, {})", level.dimension().location(), pos.toShortString(),
-                    zone.alert, size, limit, zone.why.isEmpty() ? "all clear" : zone.why);
+            LOGGER.info("[GS-ALARM] zone {} {}: {} -> {} ({} blocks of {}, {})", level.dimension().location(), pos.toShortString(),
+                    zone.alert, next, size, limit, zone.why.isEmpty() ? "all clear" : zone.why);
             zone.alert = next;
         }
     }
 
     private static void trackDrain(Zone zone, long tank, long time) {
+        zone.tank = tank;
         if (tank < 0) {
             zone.drainKnown = false;
-            zone.tank = -1;
+            zone.windowTank = -1;
             return;
         }
-        if (zone.tank >= 0 && time > zone.tankTime) {
-            double rate = (zone.tank - tank) / ((time - zone.tankTime) / 20.0);
-            zone.drain = zone.drainKnown ? 0.5 * zone.drain + 0.5 * rate : rate;
+        if (zone.windowTank < 0) {
+            zone.windowTank = tank;
+            zone.windowTime = time;
+        } else if (time - zone.windowTime >= DRAIN_WINDOW) {
+            zone.drain = (zone.windowTank - tank) / ((time - zone.windowTime) / 20.0);
             zone.drainKnown = true;
+            zone.windowTank = tank;
+            zone.windowTime = time;
         }
-        zone.tank = tank;
-        zone.tankTime = time;
     }
 
     private static boolean isLow(Zone zone) {
@@ -213,10 +223,13 @@ public final class AirZones {
         if (ZONES.isEmpty() || player.isSpectator()) {
             return Alert.NONE;
         }
-        ServerLevel level = player.serverLevel();
-        BlockPos eye = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+        return alertAt(player.serverLevel(), BlockPos.containing(player.getX(), player.getEyeY(), player.getZ()), player.blockPosition());
+    }
+
+    /** The alert of someone whose eyes are at {@code eye} and feet at {@code feet} (what {@link #alertFor} asks, and {@code /gscore oxygen zones at}). */
+    public static Alert alertAt(ServerLevel level, BlockPos eye, BlockPos feet) {
         long eyeKey = eye.asLong();
-        long feetKey = player.blockPosition().asLong();
+        long feetKey = feet.asLong();
         Alert worst = Alert.NONE;
         for (Map.Entry<GlobalPos, Zone> entry : ZONES.entrySet()) {
             Zone zone = entry.getValue();
@@ -303,14 +316,22 @@ public final class AirZones {
         return lines;
     }
 
-    /** Takes oxygen out of the tank of the distributor at the position (test command). Returns the mB taken. */
-    public static int drain(ServerLevel level, BlockPos pos, int millibuckets) {
-        IFluidHandler fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
-        if (fluids == null) {
-            return -1;
+    /** Takes oxygen out of the tank of every watched distributor until it holds only {@code leave} mB (test command). Returns the mB taken. */
+    public static int leave(MinecraftServer server, int leave) {
+        int total = 0;
+        for (Map.Entry<GlobalPos, Zone> entry : ZONES.entrySet()) {
+            ServerLevel level = server.getLevel(entry.getKey().dimension());
+            IFluidHandler fluids = level == null ? null : level.getCapability(Capabilities.FluidHandler.BLOCK, entry.getKey().pos(), null);
+            if (fluids == null || fluids.getTanks() < 2) {
+                continue;
+            }
+            int excess = fluids.getFluidInTank(1).getAmount() - leave;
+            if (excess > 0) {
+                FluidStack taken = fluids.drain(new FluidStack(fluids.getFluidInTank(1).getFluid(), excess), IFluidHandler.FluidAction.EXECUTE);
+                total += taken.getAmount();
+            }
         }
-        FluidStack taken = fluids.drain(millibuckets, IFluidHandler.FluidAction.EXECUTE);
-        return taken.getAmount();
+        return total;
     }
 
     private AirZones() {
