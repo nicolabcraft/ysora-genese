@@ -103,7 +103,7 @@ Nouveaux chapitres facultatifs, chacun ouvert par une quête de liaison facultat
 
 | Chapitre | Groupe | Contenu | Ouvert par | Quêtes |
 |---|---|---|---|---|
-| `industrial_foregoing` | technologie | cadres, améliorations, trous noirs, champs, élevages, latex, bioréaction, usine d'enchantement, foreuse laser | `biosphere:plastique` (liaison `biosphere:ext_industrial`) | 24 |
+| `industrial_foregoing` | technologie | cadres, améliorations, champs, élevages, latex, bioréaction, usine d'enchantement, foreuse laser | `biosphere:plastique` (liaison `biosphere:ext_industrial`) | 23 |
 | `powah` | technologie | orbe, bâtons, cristaux, panneaux, générateurs, cellules, câbles, réacteur | `magnetosphere:processeur` (liaison `magnetosphere:ext_powah`) | 17 |
 | `alchimie` | technologie | dissolveur, combineur, compacteur, atomiseur, fission, fusion | `magnetosphere:processeur` (liaison `magnetosphere:ext_alchimie`) | 8 |
 | `aura` | résonance | Nature's Aura : autel, bouteilles, arbre ancien, caches, détecteurs | `biosphere:circuit_org` (liaison `biosphere:ext_aura`) | 17 |
@@ -122,7 +122,7 @@ Tableau avant/après :
 | `cuisine` | 7 | 8 | +1 |
 | `esprits` | 24 | 35 | +11 |
 | `haute_technologie` | 28 | 32 | +4 |
-| `industrial_foregoing` | nouveau | 24 | +24 |
+| `industrial_foregoing` | nouveau | 23 | +23 |
 | `industrie` | 27 | 41 | +14 |
 | `magnetosphere` | 25 | 27 | +2 |
 | `mecanique` | 28 | 40 | +12 |
@@ -134,4 +134,4 @@ Tableau avant/après :
 | `source` | 27 | 38 | +11 |
 | `stockage` | 31 | 40 | +9 |
 | `undergarden` | 5 | 6 | +1 |
-| **Total** | 868 | 1067 | +199 |
+| **Total** | 868 | 1066 | +198 |

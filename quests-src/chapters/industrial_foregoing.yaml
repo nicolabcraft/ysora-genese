@@ -3,7 +3,7 @@ group: technologie
 icon: industrialforegoing:machine_frame_simple
 order: 14
 title: {fr: "Usine végétale", en: "The living factory"}
-subtitle: {fr: "Industrial Foregoing : cadres, champs, élevages, trous noirs et foreuse laser", en: "Industrial Foregoing: frames, fields, ranches, black holes and laser drill"}
+subtitle: {fr: "Industrial Foregoing : cadres, champs, élevages, et foreuse laser", en: "Industrial Foregoing: frames, fields, ranches and laser drill"}
 quests:
   - id: intro
     dependencies: [biosphere:plastique]
@@ -15,13 +15,13 @@ quests:
       fr:
         - "Industrial Foregoing est l'usine de la biosphère : des machines qui coupent, plantent, élèvent et trient à votre place. VESTA les appelle « le potager mécanique »."
         - ""
-        - "&eLes cadres de machine&r, les &eaméliorations&r et les &etrous noirs&r forment l'ossature : ce chapitre vous guide du premier cadre à la foreuse laser."
+        - "&eLes cadres de machine&r, et les &eaméliorations&r forment l'ossature : ce chapitre vous guide du premier cadre à la foreuse laser."
         - ""
         - "Chaque machine consomme de l'énergie ou un fluide (latex, sang, biocarburant) : prévoyez un câblage avant de poser."
       en:
         - "Industrial Foregoing is the biosphere's factory: machines that cut, plant, breed and sort for you. VESTA calls them \"the mechanical vegetable patch\"."
         - ""
-        - "&eMachine frames&r, &eupgrades&r and &eblack holes&r form the backbone: this chapter guides you from the first frame to the laser drill."
+        - "&eMachine frames&r and &eupgrades&r form the backbone: this chapter guides you from the first frame to the laser drill."
         - ""
         - "Every machine uses energy or a fluid (latex, blood, biofuel): plan the wiring before you place."
     tasks:
@@ -109,25 +109,6 @@ quests:
     rewards:
       - {type: xp, amount: 30}
       - {type: item, item: "minecraft:coal", count: 8}
-
-  - id: trou_noir
-    dependencies: [cadres]
-    title: {fr: "Les trous noirs", en: "Black holes"}
-    icon: industrialforegoing:black_hole_controller
-    description:
-      fr:
-        - "Une unité de &etrou noir&r avale des millions d'objets d'un seul type. Posée à côté d'une machine, elle devient un stock presque sans fin. Associez-la à un &econtrôleur&r pour relier plusieurs unités."
-        - ""
-        - "Un réservoir de trou noir fait la même chose pour les liquides."
-      en:
-        - "A &eblack hole unit&r swallows millions of items of a single kind. Placed beside a machine, it becomes a near-endless stock. Pair it with a &econtroller&r to link several units."
-        - ""
-        - "A black hole tank does the same for liquids."
-    tasks:
-      - {type: item, item: "industrialforegoing:black_hole_controller"}
-    rewards:
-      - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
 
   - id: plantes
     dependencies: [cadres]
