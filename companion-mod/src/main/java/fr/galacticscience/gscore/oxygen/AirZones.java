@@ -96,6 +96,8 @@ public final class AirZones {
         int blocks;
         int limit;
         long tank = -1;
+        /** Capacity of the distribution tank, in mB (-1 when unknown). */
+        long capacity = -1;
         /** The tank at the start of the current measuring window, -1 before the first one. */
         long windowTank = -1;
         long windowTime;
@@ -138,6 +140,7 @@ public final class AirZones {
         zone.seen = time;
         int size = flooded.size();
         long tank = oxygenInTank(level, pos);
+        zone.capacity = oxygenCapacity(level, pos);
         zone.blocks = size;
         zone.limit = limit;
         Alert next;
@@ -217,6 +220,15 @@ public final class AirZones {
         return fluids.getFluidInTank(fluids.getTanks() > 1 ? 1 : 0).getAmount();
     }
 
+    /** Capacity of the distribution tank of the distributor (the second one), in mB, -1 when it cannot be read. */
+    private static long oxygenCapacity(ServerLevel level, BlockPos pos) {
+        IFluidHandler fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
+        if (fluids == null || fluids.getTanks() == 0) {
+            return -1;
+        }
+        return fluids.getTankCapacity(fluids.getTanks() > 1 ? 1 : 0);
+    }
+
     // ------------------------------------------------------------------ players
 
     /** The alert of a player: the worst of the zones whose room he stands in, nothing where the air is breathable anyway. */
@@ -279,6 +291,52 @@ public final class AirZones {
         return worst;
     }
 
+    /**
+     * What an {@link OxygenScreenBlock} shows: the alert of the zone whose room holds the screen or one of the six cells around it
+     * (as for {@link #alertAround}: none where the air is breathable anyway), the oxygen left in the distribution tank of that zone in
+     * percent of its capacity (-1 when unknown) and the seconds the tank would last at the present loss (-1 when it holds steady
+     * or unknown). Null when the screen stands in no zone: no distributor ever ran in its room.
+     */
+    @Nullable
+    public static Reading readingAround(ServerLevel level, BlockPos pos) {
+        if (ZONES.isEmpty() || !OxygenConfig.ALARM_ENABLED.get()) {
+            return null;
+        }
+        long[] keys = new long[7];
+        keys[0] = pos.asLong();
+        int i = 1;
+        for (Direction side : Direction.values()) {
+            keys[i++] = pos.relative(side).asLong();
+        }
+        Zone found = null;
+        for (Map.Entry<GlobalPos, Zone> entry : ZONES.entrySet()) {
+            Zone zone = entry.getValue();
+            if (entry.getKey().dimension() != level.dimension() || zone.room == null || found != null && zone.alert.ordinal() <= found.alert.ordinal()) {
+                continue;
+            }
+            for (long key : keys) {
+                if (zone.room.contains(key)) {
+                    found = zone;
+                    break;
+                }
+            }
+        }
+        if (found == null) {
+            return null;
+        }
+        Alert alert = found.alert;
+        if (alert != Alert.NONE && (OxygenApi.API.hasOxygen(level) || OxygenRules.airAt(level, pos))) {
+            alert = Alert.NONE;
+        }
+        int percent = found.tank < 0 || found.capacity <= 0 ? -1 : (int) Math.min(100, Math.round(found.tank * 100.0 / found.capacity));
+        int seconds = found.drainKnown && found.drain > STEADY && found.tank >= 0 ? (int) Math.min(99999, found.tank / found.drain) : -1;
+        return new Reading(alert, percent, seconds);
+    }
+
+    /** One reading of a zone for an oxygen screen, see {@link #readingAround}. */
+    public record Reading(Alert alert, int percent, int seconds) {
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
@@ -339,7 +397,7 @@ public final class AirZones {
             Zone zone = entry.getValue();
             lines.add(entry.getKey().dimension().location() + " " + entry.getKey().pos().toShortString() + ": " + zone.alert
                     + " blocks=" + zone.blocks + "/" + zone.limit + " room=" + (zone.room == null ? "-" : zone.room.size() + (zone.roomIsLeak ? "(leak)" : ""))
-                    + " tank=" + zone.tank + "mB drain=" + String.format("%.1f", zone.drain) + "/s ran=" + zone.everRan
+                    + " tank=" + zone.tank + "/" + zone.capacity + "mB drain=" + String.format("%.1f", zone.drain) + "/s ran=" + zone.everRan
                     + (zone.why.isEmpty() ? "" : " why=" + zone.why));
         }
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {

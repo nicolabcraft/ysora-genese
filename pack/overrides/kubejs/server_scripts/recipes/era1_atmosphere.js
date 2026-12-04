@@ -75,3 +75,17 @@ ServerEvents.recipes(event => {
     R: 'minecraft:redstone'
   }).id('gscore:era1/alarm_lamp')
 })
+
+
+// Écran d'oxygène (mod gscore) : écran mural qui affiche le niveau d'air de la pièce d'un distributeur d'oxygène (vert, orange
+// quand il baisse, rouge clignotant en cas de fuite ou de réserve vide). Ère 1, avec l'air : plaques de coque, verre de régolithe,
+// fer, redstone et cuivre.
+ServerEvents.recipes(event => {
+  event.shaped('gscore:oxygen_screen', ['PPP', 'IGI', 'RCR'], {
+    P: 'gscore:hull_plate',
+    G: 'gscore:regolith_glass',
+    I: 'minecraft:iron_ingot',
+    R: 'minecraft:redstone',
+    C: 'minecraft:copper_ingot'
+  }).id('gscore:era1/oxygen_screen')
+})

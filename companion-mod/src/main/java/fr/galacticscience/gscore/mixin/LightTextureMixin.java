@@ -13,8 +13,9 @@ import fr.galacticscience.gscore.client.hud.AlarmLight;
 import net.minecraft.client.renderer.LightTexture;
 
 /**
- * Client only. Just before the light map is sent to the graphics card, {@link AlarmLight} tints it red while the player stands in an
- * air alarm: the light of the whole room goes red and pulses, not only the lamps. Does nothing the rest of the time (one test).
+ * Client only. Just before the light map is sent to the graphics card, {@link AlarmLight} tints it red and adds a red light to it while
+ * the player stands in an air alarm: the whole room goes red and pulses, dark corners included, not only the lamps. Does nothing the rest
+ * of the time (one test).
  */
 @Mixin(value = LightTexture.class, remap = false)
 public abstract class LightTextureMixin {
