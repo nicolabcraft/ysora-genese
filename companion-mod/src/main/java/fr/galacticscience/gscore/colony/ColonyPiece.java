@@ -10,6 +10,7 @@ import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.civilization.CivilizationMobs;
 import fr.galacticscience.gscore.registry.ModBlocks;
 import fr.galacticscience.gscore.registry.ModStructures;
+import fr.galacticscience.gscore.worldgen.StructureBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -339,7 +340,7 @@ public class ColonyPiece extends StructurePiece {
         if (dy == 1 || phi >= 84 || rib) {
             return Blocks.WHITE_CONCRETE.defaultBlockState();
         }
-        return Blocks.GLASS.defaultBlockState();
+        return StructureBlocks.glass();
     }
 
     private static boolean inLockFootprint(int u, int v) {

@@ -1,16 +1,19 @@
 """Genere les civilisations souterraines d'Ysora (mod compagnon gscore).
 
 Sorties (a relancer apres un changement) :
-  companion-mod/src/main/resources/data/gscore/structure/civilisations/*.nbt        les gabarits (NBT gzip, DataVersion 3955)
-  companion-mod/src/main/resources/data/gscore/worldgen/structure/*.json            une entree par structure
-  companion-mod/src/main/resources/data/gscore/worldgen/structure_set/civ_*.json    espacement par nature
-  companion-mod/src/main/resources/data/gscore/tags/worldgen/structure/breathable.json  les structures a l'air respirable
+  companion-mod/src/main/resources/data/ysora/structure/civilisations/*.nbt         les gabarits des salles et des entrees (NBT gzip, DataVersion 3955)
+  companion-mod/src/main/resources/data/ysora/worldgen/structure/*.json             une entree par structure (espace de noms ysora)
+  companion-mod/src/main/resources/data/ysora/worldgen/structure_set/civ_*.json     espacement par nature
+  companion-mod/src/main/resources/data/ysora/tags/worldgen/structure/breathable.json  les structures a l'air respirable
   companion-mod/src/main/resources/data/gscore/loot_table/chests/civilization/*.json, parts/*.json, entities/vault_warden.json
 Option --preview : vues isometriques des gabarits dans .maquettes/structures/ (PIL).
 
-Chaque gabarit est une boite pleine : un manteau de deepslate enferme les salles (aucune grotte ne les ouvre),
-les marqueurs sont des blocs de structure en mode DATA (voir CivilizationMobs.java) :
-  boss, echo, drifter:<pillager|vindicator>, mob:<id>, villager:<survivor|watcher>, book:<id>:<facing>, shaft.
+Chaque salle est une boite pleine : un manteau de deepslate enferme les salles (aucune grotte ne les ouvre).
+Chaque entree est un gabarit a part (cases vides = on ne touche pas au terrain) pose a la surface, sol au niveau GROUND de la grille.
+Les marqueurs sont des blocs de structure en mode DATA (voir CivilizationMobs.java, EntrancePiece.java) :
+  boss, echo, drifter:<pillager|vindicator>, mob:<id>, villager:<survivor|watcher>, book:<id>:<facing>,
+  shaft:<hauteur au-dessus du sol de la salle>:<cote du mur> (salle) / shaft (entree : sommet du puits en colimacon),
+  door:<direction> (porte coulissante Ad Astra, case du bas au milieu), air (deux coins du volume d'air de l'entree).
 Docs : docs/monde/civilisations.md
 """
 import gzip
@@ -22,8 +25,12 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 DATA = REPO / "companion-mod/src/main/resources/data/gscore"
+YDATA = REPO / "companion-mod/src/main/resources/data/ysora"
 DATA_VERSION = 3955
-NS = "gscore"
+NS = "gscore"      # objets, butins
+SNS = "ysora"      # structures, jeux de structures, etiquettes de structure, gabarits
+GROUND = 8         # couche de la grille d'une entree qui est au niveau du sol
+VOID = "minecraft:structure_void"
 
 
 # ----------------------------------------------------------------------------- NBT
@@ -92,16 +99,22 @@ AIR = "minecraft:air"
 
 class Grid:
     def __init__(self, sx, sy, sz, shell="minecraft:deepslate"):
+        """shell=None : grille vide (une entree) ; les cases non posees ne sont pas ecrites dans le gabarit."""
         self.size = (sx, sy, sz)
         self.cells = {}
         self.nbt = {}
-        for x in range(sx):
-            for y in range(sy):
-                for z in range(sz):
-                    self.cells[(x, y, z)] = shell
+        if shell is not None:
+            for x in range(sx):
+                for y in range(sy):
+                    for z in range(sz):
+                        self.cells[(x, y, z)] = shell
+
+    def inside(self, x, y, z):
+        sx, sy, sz = self.size
+        return 0 <= x < sx and 0 <= y < sy and 0 <= z < sz
 
     def set(self, x, y, z, state, nbt=None):
-        assert (x, y, z) in self.cells, ("hors gabarit", x, y, z, self.size)
+        assert self.inside(x, y, z), ("hors gabarit", x, y, z, self.size)
         self.cells[(x, y, z)] = state
         if nbt is not None:
             self.nbt[(x, y, z)] = nbt
@@ -110,6 +123,10 @@ class Grid:
 
     def get(self, x, y, z):
         return self.cells.get((x, y, z))
+
+    def carve(self, x0, y0, z0, x1, y1, z1):
+        """Vide un volume : de l'air, donc le terrain est creuse."""
+        self.fill(x0, y0, z0, x1, y1, z1, AIR)
 
     def fill(self, x0, y0, z0, x1, y1, z1, state):
         for x in range(min(x0, x1), max(x0, x1) + 1):
@@ -162,6 +179,8 @@ class Grid:
         palette, index, blocks = [], {}, []
         for pos in sorted(self.cells):
             state = self.cells[pos]
+            if state == VOID:
+                continue
             if state not in index:
                 index[state] = len(palette)
                 name, _, props = state.partition("[")
@@ -206,12 +225,12 @@ def survivor_shelter():
     g.set(11, 2, 6, "minecraft:water_cauldron[level=3]")
     for x, z in ((4, 4), (10, 4), (4, 10), (10, 10)):
         g.set(x, 5, z, "minecraft:lantern[hanging=true,waterlogged=false]")
-    g.marker(8, 2, 8, "villager:survivor")
-    # puits d'acces : trou dans le plafond, echelle contre le mur sud
-    g.set(7, 6, 11, AIR)
-    g.set(7, 7, 11, AIR)
-    g.ladder(7, 11, 2, 6, "north")
-    g.marker(7, 7, 11, "shaft")
+    # un habitant par lit
+    g.marker(5, 2, 5, "villager:survivor")
+    g.marker(5, 2, 7, "villager:survivor")
+    g.marker(5, 2, 9, "villager:survivor")
+    # puits d'acces : escalier en colimacon de 3 x 3 contre le mur sud (voir ShaftPiece), au-dessus du plafond (y 6)
+    g.marker(7, 7, 10, "shaft:5:south")
     return g
 
 
@@ -258,11 +277,11 @@ def watchers_hold():
     g.set(21, 2, 4, "minecraft:water_cauldron[level=3]")
     g.set(21, 2, 10, "minecraft:water_cauldron[level=3]")
     g.set(19, 5, 7, "minecraft:lantern[hanging=true,waterlogged=false]")
-    # puits d'acces au sud de la grande salle
-    g.set(11, 7, 11, AIR)
-    g.set(11, 8, 11, AIR)
-    g.ladder(11, 11, 2, 7, "north")
-    g.marker(11, 8, 11, "shaft")
+    # un habitant par lit (le Veilleur de la grande salle en plus)
+    for z in (5, 7, 9):
+        g.marker(4, 2, z, "villager:watcher")
+    # puits d'acces : escalier en colimacon de 3 x 3 contre le mur sud de la grande salle (plafond y 7)
+    g.marker(11, 8, 10, "shaft:6:south")
     return g
 
 
@@ -284,14 +303,10 @@ def drifter_den():
     rng = random.Random(1012)
     g = Grid(25, 9, 21)
     wall = "minecraft:deepslate"
-    # atterrissage et puits (echelle contre le mur sud)
+    # atterrissage et pied du puits en colimacon (contre le mur sud, plafond de roche y 5)
     g.fill(10, 2, 15, 14, 4, 18, AIR)
     g.fill(10, 1, 15, 14, 1, 18, "minecraft:cobbled_deepslate")
-    g.set(12, 5, 18, AIR)
-    g.set(12, 6, 18, AIR)
-    g.set(12, 7, 18, AIR)
-    g.ladder(12, 18, 2, 7, "north")
-    g.marker(12, 8, 18, "shaft")
+    g.marker(12, 6, 17, "shaft:4:south")
     # couloir, etroit au milieu pour le piege a fleches
     g.fill(11, 2, 9, 13, 4, 14, AIR)
     g.fill(11, 1, 9, 13, 1, 14, "minecraft:cobbled_deepslate")
@@ -384,13 +399,10 @@ def collapsed_works():
         g.set(x, y, 4, "minecraft:amethyst_cluster[facing=south,waterlogged=false]")
     for x in (9, 13, 17, 21):
         g.set(x, 6, 6, "minecraft:soul_lantern[hanging=true,waterlogged=false]")
-    # entree : puits contre le mur ouest
-    g.set(3, 7, 7, AIR)
-    g.set(3, 8, 7, AIR)
-    g.ladder(3, 7, 2, 7, "east")
-    g.marker(3, 8, 7, "shaft")
+    # entree : puits en colimacon contre le mur ouest (plafond y 7)
+    g.marker(4, 8, 7, "shaft:6:west")
     # deux cloisons qui ne laissent qu'un passage d'un bloc : une plaque au sol, un distributeur de chaque cote
-    for x, gap in ((5, 6), (21, 7)):
+    for x, gap in ((9, 6), (21, 7)):
         g.fill(x, 2, 4, x, 5, 10, walls[0])
         g.fill(x, 2, gap, x, 5, gap, AIR)
         g.set(x, 2, gap, "minecraft:stone_pressure_plate[powered=false]")
@@ -403,7 +415,7 @@ def collapsed_works():
     g.set(24, 2, 7, "minecraft:cobweb")
     g.set(8, 3, 9, "minecraft:cobweb")
     # les gardiens
-    for x, z in ((9, 7), (13, 5), (18, 8), (24, 7)):
+    for x, z in ((10, 8), (13, 5), (18, 8), (24, 7)):
         g.marker(x, 2, z, "echo")
     g.marker(16, 2, 9, "mob:minecraft:skeleton")
     g.marker(22, 2, 5, "mob:minecraft:skeleton")
@@ -437,12 +449,8 @@ def sealed_vault():
     g.set(16, 7, 20, soul)
     g.marker(10, 2, 19, "echo")
     g.marker(16, 2, 19, "echo")
-    # puits : echelle jusqu'au bouchon d'obsidienne (3 x 3, 3 blocs d'epaisseur)
-    g.set(13, 8, 23, AIR)
-    g.set(13, 9, 23, AIR)
-    g.fill(12, 10, 22, 14, 12, 24, "minecraft:obsidian")
-    g.ladder(13, 23, 2, 9, "north")
-    g.marker(13, 13, 23, "shaft")
+    # puits : escalier en colimacon contre le mur sud, bouche d'un bouchon d'obsidienne de 3 blocs (pose par ShaftPiece, y 10 a 12)
+    g.marker(13, 9, 22, "shaft:7:south")
     # couloir : etroit au milieu, piege a fleches, puis sol de magma
     for z in (12, 13, 14):
         for y in (2, 3, 4, 5):
@@ -476,6 +484,244 @@ def sealed_vault():
     return g
 
 
+# ----------------------------------------------------------------------------- les entrees (a la surface)
+def stair(name, facing, half="bottom"):
+    """Un escalier qui monte vers `facing` (son dos, la partie haute, est de ce cote)."""
+    return f"{name}[facing={facing},half={half},shape=straight,waterlogged=false]"
+
+
+def _chamber_and_ramp(drop, air_h, wall, floor, roof, stairs, side, apron):
+    """Une petite chambre (7 x 7 d'air) au pied d'une rampe d'escalier qui descend du sol vers elle.
+
+    Repere : x vers l'est, z vers le sud ; la rampe vient du sud (z croissant), l'ouverture de la chambre est dans son mur sud.
+    Le sommet du puits en colimacon est au centre de la chambre (5, fc, 5), a la couche du sol de la chambre.
+    """
+    fc = GROUND - drop                    # couche du sol de la chambre
+    ceil = fc + air_h + 1                 # couche du plafond
+    g = Grid(11, GROUND + 9, 10 + drop + 3, shell=None)
+    g.fill(1, fc, 1, 9, fc, 9, floor)
+    g.fill(1, fc + 1, 1, 9, ceil - 1, 9, wall)
+    g.carve(2, fc + 1, 2, 8, ceil - 1, 8)
+    g.fill(1, ceil, 1, 9, ceil, 9, roof)
+    g.carve(4, fc + 1, 9, 6, fc + 3, 9)   # l'ouverture sur la rampe
+    for k in range(drop):
+        z, y = 10 + k, fc + 1 + k
+        g.carve(4, y + 1, z, 6, GROUND + 6, z)       # l'air au-dessus : la rampe est une tranchee ouverte au ciel
+        g.fill(4, fc, z, 6, y - 1, z, floor)
+        for x in (4, 5, 6):
+            g.set(x, y, z, stair(stairs, "south"))
+        g.fill(3, fc + 1, z, 3, GROUND + 1, z, side)
+        g.fill(7, fc + 1, z, 7, GROUND + 1, z, side)
+    g.fill(3, GROUND, 10 + drop, 7, GROUND, 10 + drop + 1, apron)
+    g.carve(3, GROUND + 1, 10 + drop, 7, GROUND + 5, 10 + drop + 1)
+    g.marker(5, fc, 5, "shaft")
+    return g, fc, ceil
+
+
+def entrance_bunker():
+    """Survivants : un blockhaus bas d'Ad Astra, une rampe en tranchee et une porte coulissante en bas."""
+    drop = 4
+    white, orange = "minecraft:white_concrete", "minecraft:orange_concrete"
+    plating = "ad_astra:iron_plating"
+    g, fc, ceil = _chamber_and_ramp(drop, 5, white, plating, white, "ad_astra:iron_plating_stairs",
+                                    "minecraft:light_gray_concrete", "minecraft:smooth_stone")
+    # damier de plaques au sol de la chambre, tapis orange de la porte au puits
+    for x in range(2, 9):
+        for z in range(2, 9):
+            if (x + z) % 2 == 0 and not (4 <= x <= 6 and 4 <= z <= 6):
+                g.set(x, fc, z, "minecraft:smooth_stone")
+    g.fill(4, fc + 1, 7, 6, fc + 1, 8, "minecraft:orange_carpet")
+    # coins en piliers, bande orange sous le toit, bord orange du toit
+    for x, z in ((1, 1), (9, 1), (1, 9), (9, 9)):
+        g.fill(x, fc + 1, z, x, ceil - 1, z, "ad_astra:iron_pillar[axis=y]")
+    for x in range(1, 10):
+        for z in range(1, 10):
+            if x in (1, 9) or z in (1, 9):
+                g.set(x, ceil - 1, z, orange)
+                g.set(x, ceil, z, orange)
+    for x, z in ((3, 3), (7, 3), (3, 7), (7, 7)):
+        g.set(x, ceil, z, "minecraft:sea_lantern")
+    # cadre de la porte : montants de pilier, linteau orange ; la porte elle-meme est posee par le marqueur
+    for x in (3, 7):
+        g.fill(x, fc + 1, 9, x, fc + 4, 9, "ad_astra:iron_pillar[axis=y]")
+    g.fill(4, fc + 4, 9, 6, fc + 4, 9, orange)
+    g.marker(5, fc + 1, 9, "door:south")
+    # mat d'antenne au-dessus du puits
+    g.fill(5, ceil + 1, 5, 5, ceil + 3, 5, "minecraft:iron_bars")
+    g.set(5, ceil + 4, 5, "minecraft:sea_lantern")
+    # tranchee : bande orange en haut des murs, lampes dans les murs
+    for k in range(drop):
+        z = 10 + k
+        g.set(3, GROUND + 1, z, orange)
+        g.set(7, GROUND + 1, z, orange)
+    for z in (11, 13):
+        g.set(3, fc + 3, z, "minecraft:sea_lantern")
+        g.set(7, fc + 3, z, "minecraft:sea_lantern")
+    # volume d'air : la chambre (la porte la ferme)
+    g.marker(2, fc + 1, 2, "air")
+    g.marker(8, ceil - 1, 8, "air")
+    return g
+
+
+def entrance_kiosk():
+    """Veilleurs : un kiosque de verre sur socle d'Ad Astra, toit de verre, une porte coulissante au sud."""
+    g = Grid(9, GROUND + 7, 11, shell=None)
+    plating, quartz, pillar = "ad_astra:iron_plating", "minecraft:smooth_quartz", "ad_astra:iron_pillar[axis=y]"
+    glass = "minecraft:glass"
+    top = GROUND + 5                     # couche du toit
+    for x in range(9):
+        for z in range(9):
+            if 3 <= x <= 5 and 3 <= z <= 5:
+                continue                  # le puits (ShaftPiece)
+            ring = (x in (1, 7) or z in (1, 7)) and 1 <= x <= 7 and 1 <= z <= 7
+            g.set(x, GROUND, z, quartz if ring else plating)
+    g.carve(0, GROUND + 1, 0, 8, GROUND + 4, 8)
+    for x, z in ((0, 0), (8, 0), (0, 8), (8, 8), (4, 0), (0, 4), (8, 4), (2, 8), (6, 8)):
+        g.fill(x, GROUND + 1, z, x, GROUND + 4, z, pillar)
+    for x in range(1, 8):
+        if x != 4:
+            g.fill(x, GROUND + 1, 0, x, GROUND + 4, 0, glass)
+    for z in range(1, 8):
+        if z != 4:
+            g.fill(0, GROUND + 1, z, 0, GROUND + 4, z, glass)
+            g.fill(8, GROUND + 1, z, 8, GROUND + 4, z, glass)
+    for x in (1, 7):
+        g.fill(x, GROUND + 1, 8, x, GROUND + 4, 8, glass)
+    # la porte : 3 x 3, linteau de plaque au-dessus
+    g.fill(3, GROUND + 4, 8, 5, GROUND + 4, 8, plating)
+    g.marker(4, GROUND + 1, 8, "door:south")
+    # toit : cadre de plaque, verre au milieu, coins orange, lampe au centre
+    for x in range(9):
+        for z in range(9):
+            on_frame = x in (0, 8) or z in (0, 8) or x == 4 or z == 4
+            g.set(x, top, z, "ad_astra:iron_plateblock" if on_frame else glass)
+    for x, z in ((0, 0), (8, 0), (0, 8), (8, 8)):
+        g.set(x, top, z, "minecraft:orange_concrete")
+    g.set(4, top, 4, "minecraft:sea_lantern")
+    # tapis cyan de la porte au puits, lanternes sous le toit, parvis
+    g.fill(3, GROUND + 1, 6, 5, GROUND + 1, 7, "minecraft:cyan_carpet")
+    for x, z in ((1, 1), (7, 1), (1, 7), (7, 7)):
+        g.set(x, top - 1, z, "minecraft:lantern[hanging=true,waterlogged=false]")
+    g.fill(3, GROUND, 9, 5, GROUND, 10, "minecraft:polished_andesite")
+    g.carve(3, GROUND + 1, 9, 5, GROUND + 4, 10)
+    g.marker(4, GROUND, 4, "shaft")
+    g.marker(1, GROUND + 1, 1, "air")
+    g.marker(7, GROUND + 4, 7, "air")
+    return g
+
+
+def entrance_mine():
+    """Deriveurs : une bouche de mine etayee de bois dans un tas de gravats, une rampe en tranchee, un crane sur un piquet."""
+    drop = 5
+    rng = random.Random(4041)
+    deep, log, plank = "minecraft:cobbled_deepslate", "minecraft:dark_oak_log[axis=y]", "minecraft:dark_oak_planks"
+    g, fc, ceil = _chamber_and_ramp(drop, 4, deep, deep, deep, "minecraft:cobbled_deepslate_stairs", deep, "minecraft:gravel")
+    for x in range(2, 9):
+        for z in range(2, 9):
+            if (4 <= x <= 6 and 4 <= z <= 6) or rng.random() >= 0.25:
+                continue
+            g.set(x, fc, z, rng.choice(["minecraft:gravel", "minecraft:tuff", "minecraft:coarse_dirt"]))
+    # etais de bois : un cadre tous les deux pas de la rampe
+    for k in range(drop):
+        z, y = 10 + k, fc + 1 + k
+        if k % 2 == 0:
+            g.fill(3, fc + 1, z, 3, y + 3, z, log)
+            g.fill(7, fc + 1, z, 7, y + 3, z, log)
+            for x in range(3, 8):
+                g.set(x, y + 4, z, plank)
+    # la bouche : cadre de la mine au bord du sol
+    z = 10 + drop - 1
+    g.carve(4, GROUND + 1, z, 6, GROUND + 3, z)
+    g.set(4, GROUND + 3, z, "minecraft:cobweb")
+    g.set(5, GROUND + 3, z, "minecraft:soul_lantern[hanging=true,waterlogged=false]")
+    # crane sur un piquet, gravats, baril
+    g.fill(8, GROUND + 1, z + 1, 8, GROUND + 2, z + 1, "minecraft:spruce_fence")
+    g.set(8, GROUND + 3, z + 1, "minecraft:skeleton_skull[rotation=4]")
+    for x, zz, h in ((2, z, 1), (8, z - 1, 2), (9, z + 1, 1), (2, z + 2, 1), (6, z + 2, 1)):
+        for yy in range(GROUND + 1, GROUND + 1 + h):
+            g.set(x, yy, zz, rng.choice([deep, "minecraft:gravel", "minecraft:tuff"]))
+    g.set(7, GROUND + 1, z + 2, "minecraft:barrel[facing=up,open=false]")
+    # chambre : lanternes d'ame au plafond, caisses
+    for x, zz in ((3, 3), (7, 3), (3, 7), (7, 7)):
+        g.set(x, ceil - 1, zz, "minecraft:soul_lantern[hanging=true,waterlogged=false]")
+    g.set(2, fc + 1, 2, "minecraft:barrel[facing=up,open=false]")
+    g.set(8, fc + 1, 2, "minecraft:barrel[facing=up,open=false]")
+    g.set(2, fc + 1, 3, "minecraft:cobweb")
+    return g
+
+
+def entrance_ruin():
+    """Chantier des Architectes : un escalier de pierre noire a ciel ouvert sous une arche brisee."""
+    drop = 5
+    rng = random.Random(5150)
+    brick, tile = "minecraft:polished_blackstone_bricks", "minecraft:deepslate_tiles"
+    cracked, col = "minecraft:cracked_polished_blackstone_bricks", "minecraft:chiseled_polished_blackstone"
+    soul = "minecraft:soul_lantern[hanging=true,waterlogged=false]"
+    g, fc, ceil = _chamber_and_ramp(drop, 4, brick, tile, brick, "minecraft:polished_blackstone_brick_stairs", brick, tile)
+    for pos, state in list(g.cells.items()):
+        if state == brick and rng.random() < 0.28:
+            g.set(*pos, cracked)
+    z = 10 + drop - 1
+    # l'arche : un montant entier, un montant brise, un linteau a trous
+    g.fill(3, GROUND + 1, z, 3, GROUND + 4, z, col)
+    g.fill(7, GROUND + 1, z, 7, GROUND + 2, z, col)
+    g.set(7, GROUND + 3, z, cracked)
+    g.carve(4, GROUND + 1, z, 6, GROUND + 4, z)
+    g.set(4, GROUND + 5, z, brick)
+    g.set(3, GROUND + 5, z, brick)
+    g.set(5, GROUND + 5, z, cracked)
+    g.set(4, GROUND + 4, z, soul)
+    # murs de la tranchee a trous, eboulis sur les marches, toiles
+    for k in range(drop):
+        zz = 10 + k
+        for x in (3, 7):
+            if rng.random() < 0.35:
+                g.set(x, GROUND + 1, zz, AIR)
+            if rng.random() < 0.18:
+                g.set(x, GROUND, zz, AIR)
+    g.set(5, GROUND + 1, z + 1, "minecraft:cobweb")
+    for x, zz in ((3, 3), (7, 7)):
+        g.set(x, ceil - 1, zz, soul)
+    return g
+
+
+def entrance_gate():
+    """Caveau : une porte monumentale de pierre noire, deux colonnes a lanterne d'ame, un escalier large qui plonge."""
+    drop = 5
+    brick = "minecraft:polished_blackstone_bricks"
+    col = "minecraft:chiseled_polished_blackstone"
+    soul = "minecraft:soul_lantern[hanging=true,waterlogged=false]"
+    standing = "minecraft:soul_lantern[hanging=false,waterlogged=false]"
+    g, fc, ceil = _chamber_and_ramp(drop, 4, brick, "minecraft:deepslate_tiles", brick,
+                                    "minecraft:polished_blackstone_brick_stairs", brick, "minecraft:polished_blackstone")
+    z = 10 + drop - 1
+    for x in (3, 7):
+        g.fill(x, GROUND + 1, z, x, GROUND + 6, z, col)
+        g.set(x, GROUND + 7, z, standing)
+        g.fill(x, GROUND + 1, z + 1, x, GROUND + 2, z + 1,
+               "minecraft:polished_blackstone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
+    g.carve(4, GROUND + 1, z, 6, GROUND + 5, z)
+    g.fill(3, GROUND + 6, z, 7, GROUND + 6, z, brick)
+    g.set(5, GROUND + 6, z, "gscore:silent_glyph")
+    for x in (4, 6):
+        g.set(x, GROUND + 5, z, soul)
+    # tranchee : murs plus hauts, lanterne tous les deux pas
+    for k in range(drop):
+        zz = 10 + k
+        g.fill(3, GROUND + 1, zz, 3, GROUND + 2, zz, brick)
+        g.fill(7, GROUND + 1, zz, 7, GROUND + 2, zz, brick)
+        if k % 2 == 1:
+            g.set(3, GROUND + 3, zz, standing)
+            g.set(7, GROUND + 3, zz, standing)
+    # chambre : sceaux dans les coins, lanternes
+    for x in (2, 8):
+        g.set(x, fc + 1, 2, col)
+        g.set(x, fc + 2, 2, standing)
+    for x, zz in ((3, 3), (7, 3), (3, 7), (7, 7)):
+        g.set(x, ceil - 1, zz, soul)
+    return g
+
+
 STRUCTURES = {
     "survivor_shelter": survivor_shelter,
     "watchers_hold": watchers_hold,
@@ -484,13 +730,22 @@ STRUCTURES = {
     "sealed_vault": sealed_vault,
 }
 
+# entree (gabarit a la surface) de chaque style ; le style du puits porte le meme nom (ShaftPiece)
+ENTRANCES = {
+    "bunker": entrance_bunker,
+    "kiosk": entrance_kiosk,
+    "mine": entrance_mine,
+    "ruin": entrance_ruin,
+    "gate": entrance_gate,
+}
+
 # nature, ere visee, etage de la base du gabarit (min, max), type de puits, apparitions naturelles dans la boite
 INFO = {
-    "survivor_shelter": dict(nature="good", shaft="good", min_y=-34, max_y=-10),
-    "watchers_hold": dict(nature="good", shaft="good", min_y=-36, max_y=-12),
-    "drifter_den": dict(nature="bad", shaft="bad", min_y=-32, max_y=-8),
-    "collapsed_works": dict(nature="bad", shaft="bad", min_y=-38, max_y=-10),
-    "sealed_vault": dict(nature="worst", shaft="vault", min_y=-46, max_y=-26),
+    "survivor_shelter": dict(nature="good", shaft="bunker", min_y=-34, max_y=-10),
+    "watchers_hold": dict(nature="good", shaft="kiosk", min_y=-36, max_y=-12),
+    "drifter_den": dict(nature="bad", shaft="mine", min_y=-32, max_y=-8),
+    "collapsed_works": dict(nature="bad", shaft="ruin", min_y=-38, max_y=-10),
+    "sealed_vault": dict(nature="worst", shaft="gate", min_y=-46, max_y=-26),
 }
 
 SPAWNS = {
@@ -619,29 +874,33 @@ def datapack():
     for name, info in INFO.items():
         spawns = {"bounding_box": "full" if not SPAWNS[name] else "piece",
                   "spawns": [{"type": t, "weight": w, "minCount": lo, "maxCount": hi} for t, w, lo, hi in SPAWNS[name]]}
-        dump(DATA / f"worldgen/structure/{name}.json", {
+        dump(YDATA / f"worldgen/structure/{name}.json", {
             "type": f"{NS}:civilization",
-            "biomes": f"#{NS}:has_civilization",
+            "biomes": f"#{SNS}:has_civilization",
             "step": "underground_structures",
             "spawn_overrides": {"monster": spawns},
             "terrain_adaptation": "none",
-            "template": f"{NS}:civilisations/{name}",
-            "min_y": info["min_y"], "max_y": info["max_y"], "shaft": info["shaft"]})
+            "template": f"{SNS}:civilisations/{name}",
+            "min_y": info["min_y"], "max_y": info["max_y"], "shaft": info["shaft"],
+            "entrance": f"{SNS}:civilisations/entrance_{info['shaft']}"})
     for set_name, (members, spacing, separation, salt) in SETS.items():
-        dump(DATA / f"worldgen/structure_set/{set_name}.json", {
-            "structures": [{"structure": f"{NS}:{n}", "weight": w} for n, w in members],
+        dump(YDATA / f"worldgen/structure_set/{set_name}.json", {
+            "structures": [{"structure": f"{SNS}:{n}", "weight": w} for n, w in members],
             "placement": {"type": "minecraft:random_spread", "spacing": spacing, "separation": separation, "salt": salt}})
-    dump(DATA / "tags/worldgen/biome/has_civilization.json", {"replace": False, "values": [
+    dump(YDATA / "tags/worldgen/biome/has_civilization.json", {"replace": False, "values": [
         {"id": f"{NS}:{b}", "required": False} for b in
         ("regolith_plains", "crater_fields", "basalt_highlands", "regolith_ice_plains", "dead_canyons")]})
-    dump(DATA / "tags/worldgen/structure/breathable.json", {"replace": False, "values": [
-        f"{NS}:{n}" for n, info in INFO.items() if info["nature"] == "good"]})
+    dump(YDATA / "tags/worldgen/structure/breathable.json", {"replace": False, "values": [
+        f"{SNS}:{n}" for n, info in INFO.items() if info["nature"] == "good"]})
 
 
 # ----------------------------------------------------------------------------- vues isometriques
 def _color(state):
     name = state.split("[")[0].split(":")[1]
-    table = [("water", (60, 110, 220)), ("magma", (210, 90, 20)), ("obsidian", (35, 20, 60)), ("sea_lantern", (190, 240, 235)),
+    table = [("cyan_carpet", (40, 170, 190)), ("glass", (170, 225, 235)), ("plateblock", (205, 208, 214)), ("plating", (185, 190, 200)),
+             ("iron_pillar", (150, 155, 168)), ("white_concrete", (235, 235, 238)), ("dark_oak", (75, 52, 32)), ("spruce", (110, 80, 50)),
+             ("skull", (225, 225, 215)), ("iron_bars", (120, 125, 130)), ("sliding_door", (70, 150, 205)), ("polished_blackstone", (48, 44, 56)),
+             ("water", (60, 110, 220)), ("magma", (210, 90, 20)), ("obsidian", (35, 20, 60)), ("sea_lantern", (190, 240, 235)),
              ("lantern", (255, 200, 90)), ("silent_glyph", (60, 190, 210)), ("bed", (190, 50, 50)), ("carpet", (220, 130, 40)),
              ("chest", (150, 100, 40)), ("barrel", (130, 90, 45)), ("dispenser", (110, 110, 110)), ("pressure_plate", (200, 200, 60)),
              ("structure_block", (255, 0, 255)), ("ladder", (170, 120, 60)), ("cobweb", (235, 235, 235)), ("bookshelf", (120, 80, 40)),
@@ -669,6 +928,17 @@ def preview(name, grid, outdir, cut_y):
     def shade(c, f):
         return tuple(max(0, min(255, int(v * f))) for v in c)
 
+    extra = {}
+    for (mx, my, mz), data in grid.nbt.items():
+        text = data["metadata"].value if "metadata" in data else ""
+        if text.startswith("door:"):
+            horizontal = text.split(":")[1] in ("south", "north")
+            for c in (-1, 0, 1):
+                for r in range(3):
+                    extra[(mx + (c if horizontal else 0), my + r, mz + (0 if horizontal else c))] = "ad_astra:iron_sliding_door"
+    shown = {k: v for k, v in grid.cells.items() if "structure_block" not in v}
+    shown.update(extra)
+    grid = type("View", (), {"size": grid.size, "cells": shown})()
     cells = [(x, y, z) for (x, y, z), s in grid.cells.items() if s != AIR and s != "minecraft:deepslate" and y < cut_y]
     cells.sort(key=lambda p: (p[0] + p[2], p[1]))
     solid = {p for p in cells}
@@ -695,15 +965,20 @@ CUT = {"survivor_shelter": (4, 6), "watchers_hold": (4, 7), "drifter_den": (5, 6
 
 def main():
     grids = {name: build() for name, build in STRUCTURES.items()}
+    grids.update({f"entrance_{name}": build() for name, build in ENTRANCES.items()})
     if "--preview" in sys.argv:
+        out = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else REPO / ".maquettes/structures"
         for name, grid in grids.items():
-            low, high = CUT[name]
-            preview(name + "_plan", grid, REPO / ".maquettes/structures", low)
-            preview(name + "_coupe", grid, REPO / ".maquettes/structures", high)
+            if name in CUT:
+                low, high = CUT[name]
+                preview(name + "_plan", grid, out, low)
+                preview(name + "_coupe", grid, out, high)
+            else:
+                preview(name, grid, out, 99)
             print("vue", name)
         return
     for name, grid in grids.items():
-        write_nbt(DATA / f"structure/civilisations/{name}.nbt", grid.to_nbt())
+        write_nbt(YDATA / f"structure/civilisations/{name}.nbt", grid.to_nbt())
         markers = sorted({v["metadata"].value for (p, v) in grid.nbt.items() if "metadata" in v})
         print(f"{name}: {grid.size} marqueurs {markers}")
     datapack()

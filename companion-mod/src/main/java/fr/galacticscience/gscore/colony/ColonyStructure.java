@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -29,10 +30,10 @@ import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
  * overrides are datapack; the site is chosen here: the flattest of nine places around the middle of the chunk, the floor at the
  * median height of the ground under the dome, the airlock turned towards the easiest way out. A colony is refused (nothing in
  * this region) when the ground under the dome is too rough, or too close to the origin of the world, where the wreck of the
- * Meridian lies.
+ * Meridian lies; both limits are lifted for {@code /place structure ysora:domed_colony}.
  *
  * <p>The air under the dome does not depend on this class: it depends on the structure being in the tag
- * {@code gscore:breathable_domes} (see {@code OxygenRules}).
+ * {@code ysora:breathable_domes} (see {@code OxygenRules}).
  */
 public class ColonyStructure extends Structure {
     public static final MapCodec<ColonyStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -60,7 +61,10 @@ public class ColonyStructure extends Structure {
         ChunkPos chunk = context.chunkPos();
         int middleX = chunk.getMiddleBlockX();
         int middleZ = chunk.getMiddleBlockZ();
-        if (Math.hypot(middleX, middleZ) < minOriginDistance) {
+        // /place structure asks the structure with the server level as height accessor; the generation of the world gives it a
+        // chunk. A colony that somebody asks for by hand is placed where it is asked (near the origin, on rough ground).
+        boolean byHand = context.heightAccessor() instanceof Level;
+        if (!byHand && Math.hypot(middleX, middleZ) < minOriginDistance) {
             return Optional.empty();
         }
         int bestX = 0;
@@ -91,7 +95,7 @@ public class ColonyStructure extends Structure {
                 }
             }
         }
-        if (bestRelief > maxRelief) {
+        if (!byHand && bestRelief > maxRelief) {
             return Optional.empty();
         }
         int floorY = Mth.clamp(bestFloor, context.heightAccessor().getMinBuildHeight() + 40,

@@ -17,10 +17,10 @@ Il ne contient aucune recette. Le pack les écrit en KubeJS, et les exigences de
 - **Moteur Stellaire** (`gscore:stellar_engine_core`) : infrastructure de fin de jeu au palier 6, cinq anneaux construits et activés l'un après l'autre, chacun avec un effet réel (voir plus bas).
 - **Le Silence** (`gscore:silence`) : dimension finale que le dernier anneau ouvre par la Faille, avec son arène construite en code (voir plus bas).
 - **Cœur du Silence** (`gscore:silence_heart`) : boss final d'équipe, invoqué à l'autel de l'arène du Silence avec une offrande. Le vaincre rallume l'étoile d'Ysora : c'est la vraie fin de l'histoire (voir plus bas).
-- **Archives des Architectes** : ruines générées sur Ysora (`gscore:architect_ruin`) avec une épreuve de quatre glyphes, des Échos de pierre et une chambre au butin, **Décodeur** (`gscore:decoder`) qui transforme les fragments en recherches, et **recherches** (datapack) qui verrouillent réellement l'artisanat tant qu'on ne les connaît pas (voir plus bas).
+- **Archives des Architectes** : ruines générées sur Ysora (`ysora:architect_ruin`) avec une épreuve de quatre glyphes, des Échos de pierre et une chambre au butin, **Décodeur** (`gscore:decoder`) qui transforme les fragments en recherches, et **recherches** (datapack) qui verrouillent réellement l'artisanat tant qu'on ne les connaît pas (voir plus bas).
 - **Oxygène d'Ysora** : l'air du monde principal est irrespirable (Ad Astra). Le module de secours de l'épave est un **dôme de verre** sur un cadre blanc et orange, avec un petit sas à deux portes, deux petits chênes et deux parcelles d'herbe libres pour planter, un **Collecteur d'oxygène** (`gscore:oxygen_collector`, il fait de l'oxygène avec les feuilles), un distributeur d'Ad Astra et un **Récolteur stellaire** (`gscore:stellar_harvester`) qui brûle un **Éclat d'étoile** (`gscore:stellar_shard`). Sans air, une **réserve de souffle** de 20 s, l'alerte de VESTA et des sons remplacent les dégâts immédiats d'Ad Astra. L'air redevient respirable par palier (voir plus bas).
-- **Civilisations souterraines** : cinq structures enterrées (`gscore:survivor_shelter`, `watchers_hold`, `drifter_den`, `collapsed_works`, `sealed_vault`), deux avec de l'air respirable, trois sans, la dernière gardée par le **Gardien du Caveau** (`gscore:vault_warden`). Détail et chiffres : `docs/monde/civilisations.md`.
-- **Colonie sous dôme** (`gscore:domed_colony`) : seule structure habitée de la surface d'Ysora, un dôme de verre de rayon 10 (style du module de secours) avec un sas à deux portes Ad Astra, une petite ferme sur terre et trois survivants (métier `gscore:survivor`). L'air est celui du dôme (`OxygenRules.inDome`, étiquette `gscore:breathable_domes`), jamais dehors. Commande de test : `/gscore colony probe <pos>`. Détail : `docs/monde/civilisations.md`.
+- **Civilisations souterraines** : cinq structures enterrées (`ysora:survivor_shelter`, `watchers_hold`, `drifter_den`, `collapsed_works`, `sealed_vault`), deux avec de l'air respirable, trois sans, la dernière gardée par le **Gardien du Caveau** (`gscore:vault_warden`). Chacune s'ouvre à la surface par une entrée à sa façon (blockhaus Ad Astra à porte coulissante, kiosque de verre, bouche de mine, escalier en ruine, porte monumentale) et un escalier en colimaçon descend jusqu'à la salle. Détail et chiffres : `docs/monde/civilisations.md`.
+- **Colonie sous dôme** (`ysora:domed_colony`) : seule structure habitée de la surface d'Ysora, un dôme de verre de rayon 10 (style du module de secours) avec un sas à deux portes Ad Astra, une petite ferme sur terre et trois survivants (métier `gscore:survivor`). L'air est celui du dôme (`OxygenRules.inDome`, étiquette `ysora:breathable_domes`), jamais dehors. Commande de test : `/gscore colony probe <pos>`. Détail : `docs/monde/civilisations.md`.
 - **Identité visuelle** : logo « Relief de régolithe », plaque Genèse, panorama de crépuscule, boutons de pierre, phrases jaunes du menu, et un écran titre à boutons d'aventure (voir plus bas).
 - **Blocs d'Ysora** : `gscore:regolith`, `gscore:regolith_stone`, `gscore:cobbled_regolith_stone`.
 
@@ -315,7 +315,7 @@ Les Architectes ont laissé des archives sous le régolithe. Elles se trouvent d
 
 ### Les ruines
 
-**Où.** Structure `gscore:architect_ruin`, dans les biomes de l'étiquette `gscore:has_architect_ruin` (par défaut les cinq biomes `gscore:*` d'Ysora, déclarés comme optionnels : sans le pack, aucune ruine n'apparaît). Espacement `random_spread` de 48 régions de chunks (une ruine tous les 768 blocs environ), séparation de 24, à l'étape `surface_structures` (`data/gscore/worldgen/structure_set/architect_ruins.json`). La salle est creusée de trois blocs sous la surface la plus basse des alentours : la moitié basse est dans le sol, le toit et le haut des murs dépassent. Tout est calculé en code (`RuinLayout`) à partir de la graine du monde et de la position : la même ruine donne toujours le même ordre et les mêmes fissures, et une limite de chunk ne change rien. `locate structure gscore:architect_ruin` la trouve.
+**Où.** Structure `ysora:architect_ruin`, dans les biomes de l'étiquette `ysora:has_architect_ruin` (par défaut les cinq biomes `gscore:*` d'Ysora, déclarés comme optionnels : sans le pack, aucune ruine n'apparaît). Espacement `random_spread` de 48 régions de chunks (une ruine tous les 768 blocs environ), séparation de 24, à l'étape `surface_structures` (`data/ysora/worldgen/structure_set/architect_ruins.json`). La salle est creusée de trois blocs sous la surface la plus basse des alentours : la moitié basse est dans le sol, le toit et le haut des murs dépassent. Tout est calculé en code (`RuinLayout`) à partir de la graine du monde et de la position : la même ruine donne toujours le même ordre et les mêmes fissures, et une limite de chunk ne change rien. `locate structure ysora:architect_ruin` la trouve.
 
 **La salle.** 17 x 17 blocs en `gscore:silent_stone` et `gscore:silent_glyph` (incassables en survie, comme l'arène du Silence), quatre piliers, quatre lanternes d'âme, un toit éboulé par endroits, de la poussière de régolithe qui a coulé par l'entrée. L'entrée est au sud (avant rotation), au bout d'une rampe de pierre pavée de régolithe qui monte à la surface. Elle est tournée au hasard de 0, 90, 180 ou 270 degrés.
 
@@ -394,12 +394,12 @@ Pour verrouiller ailleurs, le pack garde ses scripts KubeJS : il peut lire le m�
 
 ## Civilisations souterraines
 
-Type de structure `gscore:civilization` (`fr.galacticscience.gscore.civilization`) : un gabarit NBT (`data/gscore/structure/civilisations/*.nbt`, généré par `tools/worldgen/gen_civilisations.py`) enterré entre `min_y` et `max_y`, plus un puits d'accès à échelle jusqu'à la surface (`ShaftPiece`). Les marqueurs DATA des gabarits créent les monstres, les marchands, le boss et les pupitres (`CivilizationMobs`).
+Type de structure `gscore:civilization` (`fr.galacticscience.gscore.civilization`) : un gabarit NBT (`data/ysora/structure/civilisations/*.nbt`, généré par `tools/worldgen/gen_civilisations.py`) enterré entre `min_y` et `max_y`, plus un puits d'accès à échelle jusqu'à la surface (`ShaftPiece`). Les marqueurs DATA des gabarits créent les monstres, les marchands, le boss et les pupitres (`CivilizationMobs`).
 
-- Air : les structures de l'étiquette `gscore:breathable` sont respirables jusqu'à y 16 (`OxygenRules.inBreathableStructure`), sans machine ni énergie. Les autres suivent la règle de la planète.
+- Air : les structures de l'étiquette `ysora:breathable` sont respirables dans leurs salles, leur puits et la partie close de leur entrée (`OxygenRules.inBreathableStructure`), sans machine ni énergie, jamais dans le terrain autour. Les autres suivent la règle de la planète.
 - Boss : `gscore:vault_warden`, un husk géant en armure avec barre de boss, pulsation de pierre, réveil des Échos à 66 % et 33 %, fureur sous 33 %. Il lâche 2 à 3 fragments d'Architecte.
-- Espacement et biomes : `worldgen/structure_set/civ_*.json` et l'étiquette de biomes `gscore:has_civilization`.
-- Pour tester : `place structure gscore:<id> <x y z>` (après un `forceload add`), `locate structure gscore:<id>`, `gscore oxygen at <x y z>`.
+- Espacement et biomes : `worldgen/structure_set/civ_*.json` et l'étiquette de biomes `ysora:has_civilization`.
+- Pour tester : `place structure ysora:<id> <x y z>` (après un `forceload add`), `locate structure ysora:<id>`, `gscore oxygen at <x y z>`. `/place structure ysora:domed_colony` marche aussi près de l'origine (les limites de distance et de relief ne valent que pour la génération naturelle).
 
 ## L'écran titre
 
@@ -437,16 +437,16 @@ Classe `fr.galacticscience.gscore.api.GenesisApi` :
 | condition `gscore:stage_at_least` | `{"type": "gscore:stage_at_least", "stage": 2}` dans `neoforge:conditions` de toute donnée rechargeable : vraie à partir de ce palier (le serveur recharge ses données au franchissement) |
 | `data/gscore/tags/item/gate_attunement/<destination>.json` | objets d'accord d'une Porte : `the_end`, `twilight_forest`, `the_nether` |
 | `data/gscore/loot_table/chests/meridian_*.json` | tables de butin de l'épave (dont `meridian_locker`, le coffre du module de secours), et `chests/parts/*.json` pour les objets du pack (conditionnées par `neoforge:item_exists`) |
-| `data/gscore/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
+| `data/ysora/worldgen/biome/terraformed_*.json` | les trois biomes écrits par les pylônes |
 | `data/gscore/advancement/genesis/` | progrès des paliers |
 | `data/gscore/advancement/boss/crater_guardian.json` | progrès accordé à la mort du Gardien du Cratère |
 | `data/gscore/loot_table/entities/crater_guardian.json` | butin du Gardien (un Cœur de Gardien) |
 | `data/gscore/tags/block/regolith_ground.json` | sol qui soigne le Gardien en phase 3 |
 | `data/<ns>/gscore/stellar_ring/<n>.json` | exigence d'un anneau du Moteur Stellaire : `ring` (1 à 5), `items` (liste de `ingredient` et `count`), `energy` (FE), `duration` (ticks de compte à rebours). Ceux du mod sont dans `data/gscore/gscore/stellar_ring/`, un pack les remplace en réutilisant le même chemin |
-| `data/gscore/dimension_type/silence.json`, `data/gscore/dimension/silence.json`, `data/gscore/worldgen/biome/silence.json` | la dimension du Silence |
+| `data/gscore/dimension_type/silence.json`, `data/gscore/dimension/silence.json`, `data/ysora/worldgen/biome/silence.json` | la dimension du Silence |
 | `data/gscore/advancement/endgame/` | progrès des anneaux, de l'entrée dans le Silence et de la fin (`ending`, accordé à la victoire sur le Cœur du Silence) |
 | `data/gscore/loot_table/entities/silence_heart.json` | butin du Cœur du Silence (un Cœur d'étoile) |
-| `data/gscore/worldgen/structure/architect_ruin.json`, `structure_set/architect_ruins.json`, `data/gscore/tags/worldgen/biome/has_architect_ruin.json` | les ruines : biomes (étiquette, entrées optionnelles), espacement (48) et séparation (24) |
+| `data/ysora/worldgen/structure/architect_ruin.json`, `structure_set/architect_ruins.json`, `data/gscore/tags/worldgen/biome/has_architect_ruin.json` | les ruines : biomes (étiquette, entrées optionnelles), espacement (48) et séparation (24) |
 | `data/gscore/loot_table/chests/architect_ruin.json`, `chests/parts/architect_fragment.json` | butin du coffre des ruines, et ses fragments (condition `neoforge:item_exists`) |
 | `data/<ns>/gscore/decoding/<nom>.json` | un décodage : `input`, `count`, `energy`, `duration`, `research`, `outputs` (voir « Le Décodeur ») |
 | `data/<ns>/gscore/research/<chemin>.json` | une recherche : `min_stage`, `requires` (voir « Les recherches ») |

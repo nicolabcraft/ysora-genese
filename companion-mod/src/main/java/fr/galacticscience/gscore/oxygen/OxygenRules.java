@@ -5,6 +5,8 @@ import org.jetbrains.annotations.Nullable;
 import earth.terrarium.adastra.api.events.AdAstraEvents;
 import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.api.GenesisApi;
+import fr.galacticscience.gscore.civilization.EntrancePiece;
+import fr.galacticscience.gscore.civilization.ShaftPiece;
 import fr.galacticscience.gscore.colony.ColonyPiece;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -53,12 +55,10 @@ public final class OxygenRules {
 
     /** Structures whose inside is breathable air, whatever the stage of the planet. */
     public static final TagKey<Structure> BREATHABLE_STRUCTURES = TagKey.create(Registries.STRUCTURE,
-            ResourceLocation.fromNamespaceAndPath("gscore", "breathable"));
-    /** Highest block where the air of a structure is breathable (the shaft of a civilization goes up to the surface). */
-    public static final int BREATHABLE_MAX_Y = 16;
+            ResourceLocation.fromNamespaceAndPath("ysora", "breathable"));
     /** Structures with a domed volume of air on the surface (the colonies): the air is the shape of the dome, at any height. */
     public static final TagKey<Structure> BREATHABLE_DOMES = TagKey.create(Registries.STRUCTURE,
-            ResourceLocation.fromNamespaceAndPath("gscore", "breathable_domes"));
+            ResourceLocation.fromNamespaceAndPath("ysora", "breathable_domes"));
 
     /** Hooks the entity rule and the leaf rule into Ad Astra. Called once at setup. */
     public static void register() {
@@ -114,18 +114,41 @@ public final class OxygenRules {
     }
 
     /**
-     * True inside a structure of the tag {@code gscore:breathable} (the underground civilizations with air, see
-     * {@code docs/monde/civilizations.md}). The air belongs to the structure itself, not to a machine: it never runs out and it does
-     * not depend on chunks being loaded together. Server side only (the client has no structure data), and only under
-     * {@link #BREATHABLE_MAX_Y}: the surface mark of a shaft stays airless like the rest of the planet.
+     * True inside a structure of the tag {@code ysora:breathable} (the underground civilizations with air, see
+     * {@code docs/monde/civilisations.md}): in the rooms, in the well of the spiral stair and in the sealed part of the entrance on
+     * the surface (its two {@code air} markers), never in the open ground around them. The air belongs to the structure itself, not
+     * to a machine: it never runs out and it does not depend on chunks being loaded together. Server side only (the client has no
+     * structure data).
      */
     public static boolean inBreathableStructure(Level level, BlockPos pos) {
-        return pos.getY() <= BREATHABLE_MAX_Y && level instanceof ServerLevel server
-                && server.structureManager().getStructureWithPieceAt(pos, BREATHABLE_STRUCTURES).isValid();
+        if (!(level instanceof ServerLevel server)) {
+            return false;
+        }
+        StructureStart start = server.structureManager().getStructureWithPieceAt(pos, BREATHABLE_STRUCTURES);
+        if (!start.isValid()) {
+            return false;
+        }
+        for (StructurePiece piece : start.getPieces()) {
+            if (!piece.getBoundingBox().isInside(pos)) {
+                continue;
+            }
+            if (piece instanceof ShaftPiece well) {
+                if (well.hasAir(pos)) {
+                    return true;
+                }
+            } else if (piece instanceof EntrancePiece entrance) {
+                if (entrance.hasAir(pos)) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
-     * True under the dome of a colony (a piece of a structure of the tag {@code gscore:breathable_domes}): inside the hemisphere
+     * True under the dome of a colony (a piece of a structure of the tag {@code ysora:breathable_domes}): inside the hemisphere
      * and the airlock only, never in the open ground around it. Server side only, like {@link #inBreathableStructure}.
      */
     public static boolean inDome(Level level, BlockPos pos) {

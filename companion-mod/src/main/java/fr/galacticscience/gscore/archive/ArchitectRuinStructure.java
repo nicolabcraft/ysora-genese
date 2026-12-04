@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 /**
  * A ruin of the Architects, half sunk in the ground. The biomes, the spacing and the generation step are datapack
  * ({@code worldgen/structure/architect_ruin.json}, {@code structure_set/architect_ruins.json} and the biome tag
- * {@code gscore:has_architect_ruin}); the room itself is drawn by {@link RuinLayout}.
+ * {@code ysora:has_architect_ruin}); the room itself is drawn by {@link RuinLayout}.
  */
 public class ArchitectRuinStructure extends Structure {
     public static final MapCodec<ArchitectRuinStructure> CODEC = simpleCodec(ArchitectRuinStructure::new);

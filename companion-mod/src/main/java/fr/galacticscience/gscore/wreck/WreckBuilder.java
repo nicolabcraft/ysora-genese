@@ -19,6 +19,7 @@ import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
 import fr.galacticscience.gscore.oxygen.StellarHarvesterBlockEntity;
 import fr.galacticscience.gscore.registry.ModBlocks;
+import fr.galacticscience.gscore.worldgen.StructureBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -1286,7 +1287,7 @@ public final class WreckBuilder {
         if (dy == 1 || phi >= 84 || rib) {
             return Blocks.WHITE_CONCRETE.defaultBlockState();
         }
-        return Blocks.GLASS.defaultBlockState();
+        return StructureBlocks.glass();
     }
 
     // ------------------------------------------------------------------ airlock

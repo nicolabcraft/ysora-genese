@@ -4,6 +4,7 @@ import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.archive.ArchitectRuinStructure;
 import fr.galacticscience.gscore.civilization.CivilizationPiece;
 import fr.galacticscience.gscore.civilization.CivilizationStructure;
+import fr.galacticscience.gscore.civilization.EntrancePiece;
 import fr.galacticscience.gscore.colony.ColonyPiece;
 import fr.galacticscience.gscore.colony.ColonyStructure;
 import fr.galacticscience.gscore.civilization.ShaftPiece;
@@ -32,6 +33,10 @@ public final class ModStructures {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CIVILIZATION_PIECE =
             PIECES.register("civilization", () -> (StructurePieceType) (context, tag) ->
                     new CivilizationPiece(context.structureTemplateManager(), tag));
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> ENTRANCE_PIECE =
+            PIECES.register("civilization_entrance", () -> (StructurePieceType) (context, tag) ->
+                    new EntrancePiece(context.structureTemplateManager(), tag));
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> SHAFT_PIECE =
             PIECES.register("civilization_shaft", () -> (StructurePieceType.ContextlessType) ShaftPiece::new);

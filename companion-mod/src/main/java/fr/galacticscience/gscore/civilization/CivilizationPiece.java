@@ -1,5 +1,8 @@
 package fr.galacticscience.gscore.civilization;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -15,6 +18,7 @@ import net.minecraft.world.level.block.state.properties.StructureMode;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -27,17 +31,24 @@ import fr.galacticscience.gscore.registry.ModStructures;
  * {@code villager:<kind>}, {@code book:<id>:<facing>}. The marker "shaft" is read by {@link CivilizationStructure}.
  */
 public class CivilizationPiece extends TemplateStructurePiece {
-    private final Rotation rotation;
+    protected final Rotation rotation;
 
     public CivilizationPiece(StructureTemplateManager manager, ResourceLocation template, BlockPos pos, Rotation rotation) {
-        super(ModStructures.CIVILIZATION_PIECE.get(), 0, manager, template, template.toString(),
-                settings(manager.getOrCreate(template), rotation), pos);
-        this.rotation = rotation;
+        this(ModStructures.CIVILIZATION_PIECE.get(), manager, template, pos, rotation);
     }
 
     public CivilizationPiece(StructureTemplateManager manager, CompoundTag tag) {
-        super(ModStructures.CIVILIZATION_PIECE.get(), tag, manager,
-                id -> settings(manager.getOrCreate(id), Rotation.valueOf(tag.getString("Rot"))));
+        this(ModStructures.CIVILIZATION_PIECE.get(), manager, tag);
+    }
+
+    protected CivilizationPiece(StructurePieceType type, StructureTemplateManager manager, ResourceLocation template, BlockPos pos,
+            Rotation rotation) {
+        super(type, 0, manager, template, template.toString(), settings(manager.getOrCreate(template), rotation), pos);
+        this.rotation = rotation;
+    }
+
+    protected CivilizationPiece(StructurePieceType type, StructureTemplateManager manager, CompoundTag tag) {
+        super(type, tag, manager, id -> settings(manager.getOrCreate(id), Rotation.valueOf(tag.getString("Rot"))));
         this.rotation = Rotation.valueOf(tag.getString("Rot"));
     }
 
@@ -51,17 +62,30 @@ public class CivilizationPiece extends TemplateStructurePiece {
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
     }
 
+    /** A DATA marker of the template: where it stands in the world and what it says. */
+    public record Marker(BlockPos pos, String text) {
+    }
+
+    /** The DATA markers whose text is {@code name} or starts with {@code name:}, in the world (turned with the piece). */
+    public List<Marker> markers(String name) {
+        List<Marker> out = new ArrayList<>();
+        for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(templatePosition, placeSettings, Blocks.STRUCTURE_BLOCK)) {
+            CompoundTag nbt = info.nbt();
+            if (nbt != null && StructureMode.valueOf(nbt.getString("mode")) == StructureMode.DATA) {
+                String text = nbt.getString("metadata");
+                if (text.equals(name) || text.startsWith(name + ":")) {
+                    out.add(new Marker(info.pos(), text));
+                }
+            }
+        }
+        return out;
+    }
+
     /** World position of the first DATA marker of this name, or null. */
     @Nullable
     public BlockPos findMarker(String name) {
-        for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(templatePosition, placeSettings, Blocks.STRUCTURE_BLOCK)) {
-            CompoundTag nbt = info.nbt();
-            if (nbt != null && StructureMode.valueOf(nbt.getString("mode")) == StructureMode.DATA
-                    && name.equals(nbt.getString("metadata"))) {
-                return info.pos();
-            }
-        }
-        return null;
+        List<Marker> found = markers(name);
+        return found.isEmpty() ? null : found.get(0).pos();
     }
 
     @Override
@@ -77,7 +101,7 @@ public class CivilizationPiece extends TemplateStructurePiece {
         }
         // markers are not placed (BlockIgnoreProcessor): the cell still holds the terrain
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-        if (name.equals("shaft")) {
+        if (name.equals("shaft") || name.startsWith("shaft:") || name.equals("air") || name.startsWith("door")) {
             return;
         }
         // `level` is the region being generated: entities and blocks go through it, never through the real ServerLevel

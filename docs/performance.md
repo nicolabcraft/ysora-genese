@@ -107,7 +107,7 @@ LightSpeedRe est retenu : cache des ressources (portage de LightSpeed), version 
 | LightSpeedRe | 2.0.14 | client | LGPL-3.0 | cache des ressources, écran titre plus rapide | voir plus haut |
 | Chunky | 1.4.23 | les deux | GPL-3.0 | prégénération (`/chunky radius 500`, `/chunky start`) | outil de mesure aussi |
 
-Tous les ajouts sont dans la branche `performance` de `pack/mods.toml` ; la liste complète est dans `docs/liste-des-mods.md`. Le pack passe de 119 à 130 mods (Modern Chickens, déjà présent dans le lock, était absent de l'ancienne liste). Chacun a été démarré avec le serveur complet : 0 erreur de mixin nouvelle, structure `gscore:architect_ruin` et biome `gscore:crater_fields` trouvés par `locate`, GS-CHECK 114 OK et 0 FAIL, 0 erreur KubeJS, `invalid_items` vide.
+Tous les ajouts sont dans la branche `performance` de `pack/mods.toml` ; la liste complète est dans `docs/liste-des-mods.md`. Le pack passe de 119 à 130 mods (Modern Chickens, déjà présent dans le lock, était absent de l'ancienne liste). Chacun a été démarré avec le serveur complet : 0 erreur de mixin nouvelle, structure `ysora:architect_ruin` et biome `gscore:crater_fields` trouvés par `locate`, GS-CHECK 114 OK et 0 FAIL, 0 erreur KubeJS, `invalid_items` vide.
 
 ### Essayés ou écartés
 
@@ -152,7 +152,7 @@ Reste une ligne : `RuntimeDistCleaner/DISTXFORM: Attempted to load class net/min
 ## Vérification finale
 
 - `packtool boot --fresh --strict` : démarre en 61 s, 0 erreur KubeJS, `invalid_items` vide, GS-CHECK 114 OK et 0 FAIL, 1 ligne `ERROR` (Relics, ci-dessus).
-- `locate structure gscore:architect_ruin` et `locate biome gscore:crater_fields` : trouvés.
+- `locate structure ysora:architect_ruin` et `locate biome gscore:crater_fields` : trouvés.
 - `packtool export` : zip CurseForge (5,7 Mo, avec LightSpeedRe et Modern Chickens en `overrides/mods`) et zip serveur (420 Mo) construits.
 
 ## Refaire les mesures
@@ -160,7 +160,7 @@ Reste une ligne : `RuntimeDistCleaner/DISTXFORM: Attempted to load class net/min
 ```
 set GS_RUN=G:/dev-tmp/galactic/run-perf
 python tools/packtool.py resolve && python tools/packtool.py fetch && python tools/packtool.py server
-python tools/packtool.py boot --fresh --strict --port 25629 --mem 4G --cmd "locate structure gscore:architect_ruin"
+python tools/packtool.py boot --fresh --strict --port 25629 --mem 4G --cmd "locate structure ysora:architect_ruin"
 python tools/packtool.py prism --name "Ysora Genese (dev)"
 ```
 
