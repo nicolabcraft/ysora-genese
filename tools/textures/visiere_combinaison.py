@@ -3,7 +3,10 @@
 
 Pourquoi : le calque d'armure de Minecraft (armorCutoutNoCull) ne sait pas faire de transparence partielle.
 La visière d'origine (texels à alpha 102) sortait en bloc blanc opaque, on l'a donc effacée (tête nue).
-Ici la visière est dessinée avec des texels pleins (alpha 255) ou absents (alpha 0), jamais entre les deux.
+Les propositions B et C (historique) sont dessinées avec des texels pleins (alpha 255) ou absents (alpha 0).
+L'option A est faite pour la vraie transparence : le mixin SpaceSuitVisorMixin du mod compagnon dessine la visière
+avec entityTranslucentCull, le verre fumé a donc un alpha partiel (environ 45 à 57 %, reflets plus opaques) et le
+cadre est plein. Sans le mixin, les texels partiels sortent opaques : visière sombre pleine, sans plantage.
 
 Zone peinte, calque 64x64, boîte « visor » d'Ad Astra (texOffs 32,0, 8x8x8, déformation 1,0) :
   face avant (40..47, 8..15), joue droite (34..39, 8..15), joue gauche (48..53, 8..15), dessus (40..47, 0..7).
@@ -16,6 +19,7 @@ Usage :
       écrit SORTIE/planches/option-a|b|c-corps.png, -tete.png, actuel-*.png (feuilles d'images pour la maquette)
   python tools/textures/visiere_combinaison.py appliquer A|B|C --jar ...
       copie l'option choisie dans pack/overrides/kubejs/assets/ad_astra/textures/
+  (A : texture translucide, a besoin du mixin ; B et C : texels pleins ou vides)
 
 --jar accepte le jar d'Ad Astra ou le dossier assets/ad_astra déjà extrait.
 """
@@ -138,40 +142,50 @@ def peindre_dessus(p: Pinceau, teintes):
             p.dessus(dx, dy, c)
 
 
-# --- A : verre fumé -------------------------------------------------------------------------
+# --- A : verre fumé, translucide ------------------------------------------------------------
+# Alpha du verre (0..255) : 112 en haut du verre, 146 en bas (44 % à 57 %), reflets plus opaques.
+ALPHA_VERRE_HAUT, ALPHA_VERRE_BAS = 112, 146
+ALPHA_TRAIT, ALPHA_TRAIT_LEGER, ALPHA_ECLAT = 205, 168, 238
+
+
 def option_a(p: Pinceau, t):
     sombre_, base, clair = t
     haut, bas = (46, 62, 96), (14, 19, 34)
     trait, eclat = (118, 150, 196), (214, 232, 255)
 
     def verre(w, fy, cf=0):
-        c = mix(haut, bas, (fy - 1) / 6)
+        """Couleur et alpha d'un texel de verre."""
+        k = (fy - 1) / 6
+        c = mix(haut, bas, k)
         c = sombre(c, 1 - 0.05 * cf)
+        alpha = round(ALPHA_VERRE_HAUT + (ALPHA_VERRE_BAS - ALPHA_VERRE_HAUT) * k)
         d = w - fy * 1.2
         if 1.0 <= d < 2.4 and 1 <= fy <= 6:
-            c = trait if d < 2.0 else mix(trait, c, 0.5)
+            if d < 2.0:
+                c, alpha = trait, ALPHA_TRAIT
+            else:
+                c, alpha = mix(trait, c, 0.5), ALPHA_TRAIT_LEGER
         if 3.6 <= d < 4.2 and 2 <= fy <= 6:
-            c = mix(c, trait, 0.45)
-        return c
+            c, alpha = mix(c, trait, 0.45), max(alpha, ALPHA_TRAIT_LEGER - 24)
+        return c, alpha
 
     for fy in range(8):
         for fx in range(8):
             if fy == 0:
-                c = mix(base, clair, 0.6)
+                p.avant(fx, fy, mix(base, clair, 0.6))
             elif fy == 7:
-                c = sombre_
+                p.avant(fx, fy, sombre_)
             else:
-                c = verre(fx, fy)
-            p.avant(fx, fy, c)
-    p.avant(1, 1, eclat)
+                p.avant(fx, fy, *verre(fx, fy))
+    p.avant(1, 1, eclat, ALPHA_ECLAT)
     for cote, cf, fy in mur_joues():
+        poser = p.droite if cote == "d" else p.gauche
         if fy == 0:
-            c = mix(base, clair, 0.6)
+            poser(cf, fy, mix(base, clair, 0.6))
         elif fy == 7 or cf == cf_max(fy):
-            c = sombre_ if fy == 7 else base
+            poser(cf, fy, sombre_ if fy == 7 else base)
         else:
-            c = verre(-1 - cf if cote == "d" else 8 + cf, fy, cf)
-        (p.droite if cote == "d" else p.gauche)(cf, fy, c)
+            poser(cf, fy, *verre(-1 - cf if cote == "d" else 8 + cf, fy, cf))
 
 
 # --- B : reflet doré --------------------------------------------------------------------------

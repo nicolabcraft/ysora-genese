@@ -2,8 +2,11 @@
 """Rendu logiciel du joueur en combinaison Ad Astra (aperçus de textures d'armure, sans lancer le jeu).
 
 Reproduit le modèle SpaceSuitModel d'Ad Astra 1.21.1 (cubes, décalages, déformations, découpage des textures)
-et le rendu « armorCutoutNoCull » de Minecraft : un texel est soit dessiné opaque (alpha >= 0,1), soit absent,
-les faces arrière sont dessinées aussi (pas de culling), donc un texel semi-transparent sort plein.
+et le rendu de Minecraft en deux passes, comme avec le mixin SpaceSuitVisorMixin du mod compagnon :
+ 1. « armorCutoutNoCull » pour tout sauf la visière : un texel est soit dessiné opaque (alpha >= 0,1), soit absent,
+    les faces arrière sont dessinées aussi (pas de culling), donc un texel semi-transparent sort plein ;
+ 2. « entityTranslucentCull » pour la visière (cube marqué translucide) : seules les faces avant sont dessinées,
+    mélangées au résultat de la passe 1 avec l'alpha du texel, testées en profondeur contre la passe 1.
 Vue orthographique, éclairage par face simplifié : c'est un aperçu, pas une capture du jeu.
 
 Usage en bibliothèque : from rendu_joueur import charger_joueur, rendre
@@ -35,6 +38,7 @@ class Cube:
     deform: float = 0.0
     miroir: bool = False
     decal: tuple = (0.0, 0.0, 0.0)  # position absolue de la pièce
+    translucide: bool = False       # dessiné dans la passe translucide (visière)
 
     def bornes(self):
         ox, oy, oz = self.decal
@@ -51,11 +55,11 @@ def cubes_combinaison(tex: np.ndarray, pieces=("tete", "torse", "jambes", "pieds
     """Cubes de la combinaison (calque space_suit, 64x64), pièces choisies parmi tete, torse, jambes, pieds."""
     c = []
 
-    def cube(u, v, x, y, z, w, h, d, df, off, mir=False):
-        c.append(Cube(tex, u, v, x, y, z, w, h, d, df, mir, off))
+    def cube(u, v, x, y, z, w, h, d, df, off, mir=False, transl=False):
+        c.append(Cube(tex, u, v, x, y, z, w, h, d, df, mir, off, transl))
 
     if "tete" in pieces:
-        cube(32, 0, -4, -8, -4, 8, 8, 8, 1.0, (0, 0, 0))     # visière
+        cube(32, 0, -4, -8, -4, 8, 8, 8, 1.0, (0, 0, 0), transl=True)  # visière
         cube(0, 0, -4, -8, -4, 8, 8, 8, 0.6, (0, 0, 0))      # coque du casque
     if "torse" in pieces:
         cube(24, 16, -4, 0, -2, 8, 12, 4, 0.6, (0, 0.5, 0))
@@ -126,6 +130,29 @@ def _texel(cube: Cube, face: np.ndarray, p: np.ndarray):
     return cube.tex[iv, iu], face
 
 
+def _dalle(cube: Cube, O: np.ndarray, f: np.ndarray):
+    """Entrée et sortie des rayons dans la boîte du cube : (tn, tf, t_in, t_out, ok)."""
+    n = O.shape[0]
+    lo = np.array(cube.bornes()[:3])
+    hi = np.array(cube.bornes()[3:])
+    tn = np.empty((n, 3))
+    tf = np.empty((n, 3))
+    for i in range(3):
+        if abs(f[i]) < 1e-9:
+            dentro = (O[:, i] >= lo[i]) & (O[:, i] <= hi[i])
+            tn[:, i] = np.where(dentro, -np.inf, np.inf)
+            tf[:, i] = np.where(dentro, np.inf, -np.inf)
+        else:
+            t1 = (lo[i] - O[:, i]) / f[i]
+            t2 = (hi[i] - O[:, i]) / f[i]
+            tn[:, i] = np.minimum(t1, t2)
+            tf[:, i] = np.maximum(t1, t2)
+    t_in = tn.max(axis=1)
+    t_out = tf.min(axis=1)
+    ok = (t_in <= t_out) & np.isfinite(t_in)
+    return tn, tf, t_in, t_out, ok
+
+
 def rendre(cubes: list[Cube], lacet: float, echelle: float, centre: tuple, taille: tuple,
            fond=(128, 133, 143, 255), plafond: float | None = None) -> Image.Image:
     """Rend les cubes vus avec un lacet (degrés : 0 face, 90 profil droit, 180 dos, -35 trois quarts).
@@ -146,24 +173,12 @@ def rendre(cubes: list[Cube], lacet: float, echelle: float, centre: tuple, taill
     best = np.full(n, np.inf)
     out = np.zeros((n, 3))
     hit = np.zeros(n, bool)
+    translucides = []
     for cube in cubes:
-        lo = np.array(cube.bornes()[:3])
-        hi = np.array(cube.bornes()[3:])
-        tn = np.empty((n, 3))
-        tf = np.empty((n, 3))
-        for i in range(3):
-            if abs(f[i]) < 1e-9:
-                dentro = (O[:, i] >= lo[i]) & (O[:, i] <= hi[i])
-                tn[:, i] = np.where(dentro, -np.inf, np.inf)
-                tf[:, i] = np.where(dentro, np.inf, -np.inf)
-            else:
-                t1 = (lo[i] - O[:, i]) / f[i]
-                t2 = (hi[i] - O[:, i]) / f[i]
-                tn[:, i] = np.minimum(t1, t2)
-                tf[:, i] = np.maximum(t1, t2)
-        t_in = tn.max(axis=1)
-        t_out = tf.min(axis=1)
-        ok = (t_in <= t_out) & np.isfinite(t_in)
+        if cube.translucide:
+            translucides.append(cube)
+            continue
+        tn, tf, t_in, t_out, ok = _dalle(cube, O, f)
         if not ok.any():
             continue
         for t, axes_src, entrant in ((t_in, tn, True), (t_out, tf, False)):
@@ -185,6 +200,28 @@ def rendre(cubes: list[Cube], lacet: float, echelle: float, centre: tuple, taill
             out[sel] = tex[vis, :3] * lum[:, None]
             best[sel] = t[idx][vis]
             hit[sel] = True
+    # passe translucide : face avant seule (culling), mélange alpha, test de profondeur contre la passe opaque
+    couleur = np.zeros((n, 3))
+    couleur[:] = fond[:3]
+    couleur[hit] = out[hit]
+    for cube in translucides:
+        tn, tf, t_in, t_out, ok = _dalle(cube, O, f)
+        idx = np.where(ok & (t_in < best))[0]
+        if len(idx) == 0:
+            continue
+        ax = tn[idx].argmax(axis=1)
+        cote_min = np.sign(f[ax]) > 0
+        face = ax * 2 + np.where(cote_min, 0, 1)
+        p = O[idx] + f[None, :] * t_in[idx, None]
+        tex, face_m = _texel(cube, face, p)
+        alpha = tex[:, 3] / 255.0
+        vis = alpha > 0
+        sel = idx[vis]
+        al = alpha[vis][:, None]
+        src = tex[vis, :3] * LUMIERE[face_m[vis]][:, None]
+        couleur[sel] = src * al + couleur[sel] * (1 - al)
+        hit[sel] = True
+    out = couleur
     img = np.zeros((n, 4), np.uint8)
     img[:] = fond
     img[hit, :3] = np.clip(out[hit], 0, 255).astype(np.uint8)
