@@ -113,6 +113,8 @@ public final class IntroCinematic {
     private static CameraType savedCameraType;
     @Nullable
     private static SoundInstance descent;
+    /** The server has been told that the ship hit the ground (it writes the wreck then); once per cinematic. */
+    private static boolean impactSent;
     /** The sounds of the cues still playing, so that the impact, a skip or the end can cut them. */
     private static final List<LiveCue> LIVE = new ArrayList<>();
     @Nullable
@@ -168,6 +170,14 @@ public final class IntroCinematic {
         PacketDistributor.sendToServer(new IntroNetwork.Done());
     }
 
+    /** Tells the server the ship has hit the ground: the wreck and the crater do not exist before that. */
+    private static void sendImpact() {
+        if (!impactSent) {
+            impactSent = true;
+            PacketDistributor.sendToServer(new IntroNetwork.Impact());
+        }
+    }
+
     /** Picks the camera spot once the world is there. False when no spot has its chunk loaded. */
     private static boolean placeCamera(Minecraft minecraft) {
         double rad = Math.toRadians(heading);
@@ -206,6 +216,7 @@ public final class IntroCinematic {
         minecraft.setCameraEntity(marker);
         phase = Phase.PLAYING;
         ticks = 0;
+        impactSent = false;
     }
 
     /** The camera goes back to the player, who looks where the wreck wants them to look; the server is told. */
@@ -260,6 +271,7 @@ public final class IntroCinematic {
         spoken = null;
         shakeRoll = 0.0F;
         savedCameraType = null;
+        impactSent = false;
     }
 
     @SubscribeEvent
@@ -357,6 +369,10 @@ public final class IntroCinematic {
             impactEffects(minecraft);
             stopCues(minecraft, true);
         }
+        if (ticks >= IMPACT) {
+            // also reached after a skip, which jumps past the impact
+            sendImpact();
+        }
         if (ticks >= FLIGHT_START && ticks < IMPACT) {
             trail(minecraft, ticks);
         }
@@ -453,37 +469,6 @@ public final class IntroCinematic {
             particle(minecraft, ParticleTypes.FLAME, nose.x + gauss(2.0), nose.y + gauss(2.0), nose.z + gauss(2.0),
                     gauss(0.1), gauss(0.1), gauss(0.1));
         }
-        if (!ClientConfig.INTRO_SHIP_MODEL.get()) {
-            fireball(minecraft, tick, tail, nose, along, heat);
-        }
-    }
-
-    /**
-     * Without the hull: a ball of fire from the tail to the nose, white hot at the front, that grows as the ship comes down, with
-     * sparks thrown back and a thick smoke line behind. From afar it reads as a ship burning up on re-entry.
-     */
-    private static void fireball(Minecraft minecraft, int tick, Vec3 tail, Vec3 nose, Vec3 along, double heat) {
-        double size = 2.0 + 2.5 * heat;
-        if (tick % 2 == 0) {
-            particle(minecraft, ParticleTypes.FLASH, nose.x, nose.y, nose.z, 0.0, 0.0, 0.0);
-        }
-        for (int i = 0; i < 14; i++) {
-            // denser towards the nose
-            double t = 1.0 - Math.pow(RANDOM.nextDouble(), 2.2);
-            Vec3 at = tail.add(nose.subtract(tail).scale(t));
-            double spread = size * (0.35 + 0.65 * t);
-            particle(minecraft, ParticleTypes.FLAME, at.x + gauss(spread), at.y + gauss(spread), at.z + gauss(spread),
-                    -along.x * 0.4 + gauss(0.08), -along.y * 0.4 + gauss(0.08), -along.z * 0.4 + gauss(0.08));
-        }
-        for (int i = 0; i < 2; i++) {
-            particle(minecraft, ParticleTypes.SMALL_FLAME, nose.x + gauss(size), nose.y + gauss(size), nose.z + gauss(size),
-                    -along.x * 0.9 + gauss(0.2), -along.y * 0.9 + gauss(0.2), -along.z * 0.9 + gauss(0.2));
-            particle(minecraft, ParticleTypes.LAVA, nose.x + gauss(size), nose.y + gauss(size), nose.z + gauss(size), 0.0, 0.0, 0.0);
-        }
-        for (int i = 0; i < 3; i++) {
-            particle(minecraft, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, tail.x + gauss(1.5), tail.y + gauss(1.5), tail.z + gauss(1.5),
-                    gauss(0.02), 0.01, gauss(0.02));
-        }
     }
 
     private static void impactEffects(Minecraft minecraft) {
@@ -530,8 +515,7 @@ public final class IntroCinematic {
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
-        if (phase != Phase.PLAYING || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ticks < FLIGHT_START || ticks >= IMPACT
-                || !ClientConfig.INTRO_SHIP_MODEL.get()) {
+        if (phase != Phase.PLAYING || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ticks < FLIGHT_START || ticks >= IMPACT) {
             return;
         }
         float time = ticks + event.getPartialTick().getGameTimeDeltaPartialTick(false);

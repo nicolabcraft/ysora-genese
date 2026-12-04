@@ -14,7 +14,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** The two packets of the intro: the server starts the cinematic on one client, the client says when it is over (or skipped). */
+/**
+ * The three packets of the intro: the server starts the cinematic on one client, the client says when the ship hits the ground (the
+ * wreck is written then) and when it is over (or skipped).
+ */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class IntroNetwork {
     /**
@@ -40,6 +43,17 @@ public final class IntroNetwork {
         }
     }
 
+    /** The ship hit the ground in the cinematic, or the cinematic was skipped past that moment: the server writes the wreck. */
+    public record Impact() implements CustomPacketPayload {
+        public static final Type<Impact> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "intro_impact"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Impact> CODEC = StreamCodec.unit(new Impact());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** The cinematic is over, skipped or switched off on this client: the player is free again. */
     public record Done() implements CustomPacketPayload {
         public static final Type<Done> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "intro_done"));
@@ -56,6 +70,11 @@ public final class IntroNetwork {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(Start.TYPE, Start.CODEC,
                 (payload, context) -> ClientBridge.introStart(payload.crash(), payload.heading(), payload.wake(), payload.wakeYaw()));
+        registrar.playToServer(Impact.TYPE, Impact.CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player) {
+                IntroSequence.onClientImpact(player);
+            }
+        });
         registrar.playToServer(Done.TYPE, Done.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) {
                 IntroSequence.onClientDone(player);

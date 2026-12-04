@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -128,11 +129,59 @@ public final class WreckBuilder {
     public static volatile boolean plannedWakeStandable = true;
 
     public static Result build(ServerLevel level, BlockPos center, long worldSeed) {
-        Result built = new WreckBuilder(level, center, worldSeed).run();
+        return checked(level, new WreckBuilder(level, center, worldSeed).run(false), true);
+    }
+
+    /**
+     * Like {@link #build}, but the wreck itself (everything inside the square of the wreck: crater, hulls, debris, barrels) is
+     * only computed. The emergency module and the beacons outside the square are written at once; the wreck is written by
+     * {@link Pending#complete()}, at the moment of the impact of the intro, so that nobody sees it before the ship falls.
+     */
+    public static Pending buildDeferred(ServerLevel level, BlockPos center, long worldSeed) {
+        WreckBuilder builder = new WreckBuilder(level, center, worldSeed);
+        Result planned = builder.run(true);
+        BlockPos dome = planned.domeSpawn() != null ? standableFeet(level, planned.domeSpawn()) : null;
+        if (!Objects.equals(dome, planned.domeSpawn())) {
+            planned = new Result(planned.spawn(), planned.spawnYaw(), planned.capsule(), planned.barrels(), planned.changed(),
+                    planned.bay(), planned.crash(), planned.crashHeading(), dome);
+        }
+        return new Pending(builder, planned);
+    }
+
+    /** A wreck that is planned but not written yet (see {@link #buildDeferred}). */
+    public static final class Pending {
+        private final WreckBuilder builder;
+        private final Result planned;
+        private Result done;
+
+        private Pending(WreckBuilder builder, Result planned) {
+            this.builder = builder;
+            this.planned = planned;
+        }
+
+        /** What the wreck will be: the wake cell is only planned (the blocks are not there yet), the other sites are final. */
+        public Result planned() {
+            return planned;
+        }
+
+        /** Writes the wreck and checks the wake cell on the real blocks. The same result again when already done. */
+        public Result complete() {
+            if (done == null) {
+                int changed = builder.plan.applyInside(builder.cx, builder.cz, HALF);
+                builder.fillLoot(pos -> true);
+                Result written = new Result(planned.spawn(), planned.spawnYaw(), planned.capsule(), planned.barrels(),
+                        planned.changed() + changed, planned.bay(), planned.crash(), planned.crashHeading(), planned.domeSpawn());
+                done = checked(builder.level, written, false);
+            }
+            return done;
+        }
+    }
+
+    /** The cells where players appear are checked on the real blocks and moved when they are walled in. */
+    private static Result checked(ServerLevel level, Result built, boolean checkDome) {
         plannedWakeStandable = isStanding(level, built.spawn());
-        // whatever the terrain did, the cells where players appear are checked on the real blocks and moved when they are walled in
         BlockPos wake = standableFeet(level, built.spawn());
-        BlockPos dome = built.domeSpawn() != null ? standableFeet(level, built.domeSpawn()) : null;
+        BlockPos dome = checkDome && built.domeSpawn() != null ? standableFeet(level, built.domeSpawn()) : built.domeSpawn();
         if (wake.equals(built.spawn()) && Objects.equals(dome, built.domeSpawn())) {
             return built;
         }
@@ -337,7 +386,7 @@ public final class WreckBuilder {
         return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, path));
     }
 
-    private Result run() {
+    private Result run(boolean deferWreck) {
         snapshotGround();
         digCrater();
 
@@ -375,8 +424,9 @@ public final class WreckBuilder {
         float spawnYaw = bayPlan != null ? yawTowards(spawn, bayPlan.spawn) : capsule.forward.getOpposite().toYRot();
         BlockPos crash = BlockPos.containing(main.at(main.length * 0.5, 0, 0));
         float crashHeading = (float) (Math.atan2(-main.axis.x, main.axis.z) * 180.0 / Math.PI);
-        int changed = plan.apply();
-        fillLoot();
+        int changed = deferWreck ? plan.applyOutside(cx, cz, HALF) : plan.apply();
+        // the barrels already written get their loot now (the locker of the module is one of them), the others when the wreck is
+        fillLoot(deferWreck ? pos -> !inWreckSquare(pos) : pos -> true);
         Bay bay = bayPlan != null ? finishBay(bayPlan) : null;
         return new Result(spawn, spawnYaw, capsule.center, List.copyOf(barrels), changed, bay, crash, crashHeading, domeSpawn);
     }
@@ -1726,10 +1776,18 @@ public final class WreckBuilder {
         return true;
     }
 
-    private void fillLoot() {
+    /** Sets the loot table of the barrels that match, once: a barrel whose table is done is not touched again. */
+    private void fillLoot(Predicate<BlockPos> which) {
         for (int i = 0; i < barrels.size(); i++) {
-            RandomizableContainer.setBlockEntityLootTable(level, random, barrels.get(i), barrelTables.get(i));
+            if (barrelTables.get(i) != null && which.test(barrels.get(i))) {
+                RandomizableContainer.setBlockEntityLootTable(level, random, barrels.get(i), barrelTables.get(i));
+                barrelTables.set(i, null);
+            }
         }
+    }
+
+    private boolean inWreckSquare(BlockPos pos) {
+        return Math.abs(pos.getX() - cx) <= HALF && Math.abs(pos.getZ() - cz) <= HALF;
     }
 
     private double hash(int x, int y, int z, int salt) {
