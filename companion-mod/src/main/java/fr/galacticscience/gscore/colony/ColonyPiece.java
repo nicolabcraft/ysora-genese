@@ -265,7 +265,7 @@ public class ColonyPiece extends StructurePiece {
             int u = -7 + row;
             for (int v = -4; v <= 4; v++) {
                 if (row == 2) {
-                    put(u, -1, v, v == 0 ? farmland() : water);
+                    put(u, -1, v, v == 0 ? Blocks.DIRT.defaultBlockState() : water);
                     continue;
                 }
                 put(u, -1, v, farmland());
@@ -448,7 +448,7 @@ public class ColonyPiece extends StructurePiece {
         return "[GS-COLONY] centre " + ox + " " + oz + " floorY " + floorY + " front " + towardsV().getName() + " path " + path.length
                 + " | air floor " + OxygenApi.API.hasOxygen(level, cell(0, 1, 0)) + " lock " + OxygenApi.API.hasOxygen(level, cell(0, 0, (LOCK_INNER + LOCK_OUTER) / 2))
                 + " outside_behind " + OxygenApi.API.hasOxygen(level, cell(0, 1, -DOME_R_INT - 4)) + " outside_front " + OxygenApi.API.hasOxygen(level, cell(0, 1, LOCK_OUTER + 4))
-                + " above " + OxygenApi.API.hasOxygen(level, cell(0, DOME_R_INT + 3, 0)) + " shell " + OxygenApi.API.hasOxygen(level, cell(0, 0, DOME_R_INT))
+                + " above " + OxygenApi.API.hasOxygen(level, cell(0, DOME_R_INT + 3, 0)) + " shell " + OxygenApi.API.hasOxygen(level, cell(-DOME_R_INT, 0, 0))
                 + " | villagers " + people.size() + " " + who + "| blocks " + counts;
     }
 
