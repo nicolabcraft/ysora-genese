@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 307 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 308 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -21,7 +21,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 307 
 | [Spice of Life: Carrot Edition](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition) | `solcarrot-1.21.1-1.16.6.jar` | both | Variété de nourriture récompensée en cœurs |
 | [Mystical Agradditions](https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions) | `MysticalAgradditions-1.21.1-8.0.15.jar` | both | Ressources et paliers avancés pour Mystical Agriculture |
 | [Mystical Customization](https://www.curseforge.com/minecraft/mc-mods/mystical-customization) | `MysticalCustomization-1.21.1-6.0.2.jar` | both | Personnalise les essences et recettes de Mystical Agriculture |
-| [Twerk Crop Growth](https://modrinth.com/mod/twerk-crop-growth) | `TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar` | both | Se baisser et se relever à côté d'une pousse ou d'une culture la fait grandir plus vite (GPL-3.0) |
+| [Twerk Crop Growth](https://www.curseforge.com/minecraft/mc-mods/twerk-crop-growth) | `TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar` | both | Se baisser et se relever à côté d'une pousse ou d'une culture la fait grandir plus vite (GPL-3.0) |
 
 ## combat
 
@@ -114,6 +114,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 307 
 | [XyCraft](https://www.curseforge.com/minecraft/mc-mods/xycraft) | `xycraft_core-0.7.53-all.jar` | both | Blocs et machines colorés pour remplacer les anciennes variantes Xtones |
 | [Macaw's Bridges](https://www.curseforge.com/minecraft/mc-mods/macaws-bridges) | `mcw-bridges-3.1.2-mc1.21.1neoforge.jar` | both | Ponts décoratifs pour relier les zones d'Ysora |
 | [Macaw's Doors](https://www.curseforge.com/minecraft/mc-mods/macaws-doors) | `mcw-doors-1.1.5-mc1.21.1neoforge.jar` | both | Portes décoratives assorties aux bâtiments |
+| [MalisisDoors Reborn](https://www.curseforge.com/minecraft/mc-mods/malisisdoorsreborn) | `malisisdoorsreborn-neoforge-1.21.1-1.0.20.jar` | both | Portes animées (coulissantes, sas, garage) et usine à portes : l'option Proximité ouvre la porte toute seule devant un joueur, pour les sas des bases et des dômes (licence ARR : téléchargement CurseForge seulement) |
 | [Macaw's Fences and Walls](https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls) | `mcw-mcwfences-1.2.1-mc1.21.1neoforge.jar` | both | Clôtures et barrières décoratives |
 | [Macaw's Roofs](https://www.curseforge.com/minecraft/mc-mods/macaws-roofs) | `mcw-roofs-2.3.2-mc1.21.1neoforge.jar` | both | Toitures et tuiles pour les villages |
 | [Macaw's Windows](https://www.curseforge.com/minecraft/mc-mods/macaws-windows) | `mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar` | both | Fenêtres décoratives et vitrages variés |

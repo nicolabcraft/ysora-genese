@@ -116,3 +116,41 @@ quests:
       - {type: item, item: bhc:red_heart_canister}
     rewards:
       - {type: xp, amount: 40}
+
+  - id: portes_auto
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Des portes qui s'ouvrent seules", en: "Doors that open by themselves"}
+    icon: malisisdoorsreborn:door_factory
+    description:
+      fr:
+        - "&eMalisisDoors Reborn&r ajoute des portes animées (coulissantes, de sas, de garage, rideaux) et l'&eusine à portes&r, un établi où l'on fabrique sa propre porte : matériaux, mouvement, son, temps d'ouverture."
+        - ""
+        - "L'option &eProximité&r de l'usine fait ouvrir la porte toute seule quand un &ejoueur&r se tient devant elle. C'est le détecteur de porte : il n'y a pas de bloc séparé. Pratique pour les sas des bases et des dômes."
+      en:
+        - "&eMalisisDoors Reborn&r adds animated doors (sliding, airlock, garage, curtains) and the &edoor factory&r, a workbench where you build your own door: materials, movement, sound, opening time."
+        - ""
+        - "The factory's &eProximity&r option makes the door open on its own when a &eplayer&r stands in front of it. That is the door detector: there is no separate block. Handy for base and dome airlocks."
+    tasks:
+      - {type: item, item: malisisdoorsreborn:door_factory}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: lecteur_carte
+    dependencies: [portes_auto]
+    optional: true
+    title: {fr: "Une porte à carte d'accès", en: "A card-locked door"}
+    icon: malisisdoorsreborn:access_card_reader
+    description:
+      fr:
+        - "Le &electeur de carte&r ajoute un contrôle d'accès aux portes et appareils à redstone : il envoie un signal quand on lui présente la bonne &ecarte d'accès&r (niveau 1 à 5)."
+        - ""
+        - "Réservez un laboratoire ou un coffre-fort de base à ceux qui ont la carte."
+      en:
+        - "The &ecard reader&r adds access control to redstone doors and devices: it sends a signal when shown the right &eaccess card&r (level 1 to 5)."
+        - ""
+        - "Keep a laboratory or a base vault for those who hold the card."
+    tasks:
+      - {type: item, item: malisisdoorsreborn:access_card_reader}
+    rewards:
+      - {type: xp, amount: 30}

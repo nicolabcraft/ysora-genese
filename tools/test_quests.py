@@ -403,18 +403,14 @@ class ExtensionTests(Helpers):
             self.assertGreaterEqual(im["y"] + im["height"] / 2, y1)
             self.assertAlmostEqual(im["width"] / im["height"], 16 / 9, delta=0.05)
 
-    def test_book_chapters_have_one_background_image(self):
+    def test_book_has_no_chapter_background(self):
+        # FTB Quests 2101.1.39 n'a pas de fond fixe : une image de chapitre défile avec la carte et laissait voir
+        # ses bords au milieu du ciel étoilé. Le livre n'en déclare donc plus (retour de Nicolas, 2026-12-04).
         book, errs = quests.load(quests.DEFAULT_SRC)
         self.assertFalse(errs, errs.items)
+        self.assertIsNone(book.background)
         for c in book.chapters:
-            self.assertLessEqual(len([i for i in c["images"] if i.get("generated")]), 1, c["id"])
-
-    def test_book_background_file_exists(self):
-        book, errs = quests.load(quests.DEFAULT_SRC)
-        self.assertFalse(errs, errs.items)
-        ns, _, path = book.background.partition(":")
-        self.assertTrue((quests.ROOT / "pack" / "overrides" / "kubejs" / "assets" / ns / path).is_file(), book.background)
-        self.assertTrue(all(any(i.get("generated") for i in c["images"]) for c in book.chapters))
+            self.assertFalse([i for i in c["images"] if i.get("generated")], c["id"])
 
     def test_chapter_options_validated(self):
         self.assertError([chapter(default_quest_shape="blob")], "'default_quest_shape'")
