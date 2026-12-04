@@ -522,6 +522,20 @@ def planche(images: list[tuple[str, Image.Image]], chemin: Path) -> None:
     toile.save(chemin)
 
 
+# Textures redessinées dans gscore_propositions.py et choisies par Nicolas : elles remplacent la grille ci-dessus.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gscore_propositions as _choix  # noqa: E402
+
+CHOISIES = {
+    "spirulina_spores": _choix.spores_a,  # 2026-12-04, proposition A (sachet cousu)
+    "spirulina_mat": _choix.spirulina_mat,  # 2026-12-04, planche validée
+    "spirulina": _choix.spirulina,
+    "nutrient_bar": _choix.nutrient_bar,
+    "survival_ration": _choix.survival_ration,
+    "hull_plating": _choix.hull_plating,
+}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Génère les textures 16x16 de Ysora : Genèse.")
     parser.add_argument("--sans-planche", action="store_true", help="N'écrit pas la planche de contrôle.")
@@ -538,7 +552,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rendus: list[tuple[str, Image.Image]] = []
     for nom, s in SPRITES.items():
-        img = dessiner(nom, s)
+        img = CHOISIES[nom]() if nom in CHOISIES else dessiner(nom, s)
         cible = COMPANION / f"{nom}.png" if s["kind"] == "companion" else TEXTURES / s["kind"] / f"{nom}.png"
         cible.parent.mkdir(parents=True, exist_ok=True)
         img.save(cible, optimize=True)

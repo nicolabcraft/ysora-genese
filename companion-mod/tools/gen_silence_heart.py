@@ -20,6 +20,7 @@ Model note: lengths are in pixels (16 to the block). The entity box is 3.6 x 4 b
 the feet. Faces use explicit UVs so that the 64x64 skin can stay compact.
 """
 import json
+import sys
 import math
 import random
 from pathlib import Path
@@ -388,8 +389,11 @@ def main():
 
     blocks = ASSETS / "textures/block"
     save(lantern_metal(), blocks / "stellar_lantern_metal.png")
-    save(lantern_glass(False), blocks / "stellar_lantern_glass_off.png")
-    save(lantern_glass(True), blocks / "stellar_lantern_glass_on.png")
+    # Verre de la lanterne redessiné (planche du 2026-12-04, validée par Nicolas) : tools/textures/gscore_propositions.py.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "textures"))
+    import gscore_propositions as choix
+    save(choix.lanterne_verre(False), blocks / "stellar_lantern_glass_off.png")
+    save(choix.lanterne_verre(True), blocks / "stellar_lantern_glass_on.png")
     save(trophy(True), blocks / "silence_trophy_top.png")
     save(trophy(False), blocks / "silence_trophy_side.png")
     # (texture dérivée d'un mod du pack : écrite par tools/textures/gen_galactic.py à la racine du dépôt)
