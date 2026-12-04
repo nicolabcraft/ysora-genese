@@ -8,9 +8,10 @@ Chaque volume est convexe et se transpose tel quel en boites ou en tronc de pris
 Champs communs : m materiau, sec "front" ou "rear" (le troncon auquel il appartient quand le vaisseau se casse),
 mir 1 pour dupliquer en miroir sur X, rep liste d'angles (degres) pour repeter autour de Z,
 only "broken" ou "whole" pour les pieces qui n'existent que dans un des deux etats.
-Materiaux : white, orange, plate (textures gscore hull_white, hull_orange, hull_plating), gray, dark, glass, metal, glow.
+Materiaux : white, orange, plate (textures gscore hull_white, hull_orange, hull_plating), gray, dark, glass, metal, glow, leaf.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -207,6 +208,70 @@ def model_c():
                     "front": {"off": [0, 0, 0], "yaw": 0, "roll": 0, "pitch": 6}}}
 
 
+# ---------------------------------------------------------------------------------------------- la Meridienne en jeu (A + module)
+
+POD_MOUNT = [0.0, -6.05, 34.0]
+
+
+def octagon(cx, cz, r):
+    return [(cx + r * math.cos(math.radians(45 * k + 22.5)), cz + r * math.sin(math.radians(45 * k + 22.5))) for k in range(8)]
+
+
+def model_meridienne():
+    """Le design A tel qu'il part dans le mod : le vaisseau (sans les cloisons de rupture), le berceau du module de secours
+    sous le ventre, le module lui-meme (repere propre : +Z vers le haut du module, sa base en z = 0) et un parachute (repere
+    propre : +Z vers le sommet, le bord en z = 0). Le module se pose dans le berceau avec la rotation Rx(+90) : z du module
+    devient -y du vaisseau, y du module devient z du vaisseau.
+    Champ grp = "hull" : les volumes qui forment l'enveloppe creuse du fuselage (l'epave les creuse, le reste est plein)."""
+    m = model_a()
+    solids = []
+    for s in m["solids"]:
+        if s.get("only") == "broken":
+            continue
+        if s["t"] == "lathe" and s["n"] == 8 and max(r for _, r in s["p"]) >= 4.3 and s["p"][0][0] != s["p"][-1][0]:
+            s = dict(s, grp="hull")
+        solids.append(s)
+    # le berceau : une plaque octogonale sous le ventre, qui reste sur l'epave une fois le module parti
+    solids.append(ext("xz", octagon(POD_MOUNT[0], POD_MOUNT[2], 5.0), POD_MOUNT[1], POD_MOUNT[1] + 0.65, "plate", sec="front"))
+    solids.append(ext("xz", octagon(POD_MOUNT[0], POD_MOUNT[2], 5.0), POD_MOUNT[1] + 0.2, POD_MOUNT[1] + 0.45, "orange", sec="front"))
+    glass_profile = [[1.0, 4.5], [2.0, 4.3], [3.0, 3.7], [3.9, 2.8], [4.6, 1.7], [5.0, 0.6]]
+    pod = [
+        lathe([[0.0, 4.6], [0.0, 4.6]], "dark", n=12, caps=(1, 0)),
+        lathe([[0.0, 4.9], [1.0, 4.9]], "orange", n=12, caps=(0, 1)),
+        lathe([[1.0, 4.4], [1.0, 4.4]], "plate", n=12, caps=(0, 1)),
+        box([-1.2, -0.8, 1.9], [1.8, 1.8, 1.8], "leaf"),
+        box([1.1, 1.2, 1.8], [1.6, 1.6, 1.6], "leaf"),
+        lathe(glass_profile, "glass", n=12),
+        lathe([[1.9, 4.45], [2.4, 4.35]], "white", n=12, caps=(1, 1)),
+        lathe([[3.3, 3.55], [3.8, 3.1]], "white", n=12, caps=(1, 1)),
+        lathe([[4.7, 1.5], [5.1, 0.55]], "white", n=12, caps=(0, 1)),
+        lathe([[5.1, 0.35], [5.1, 0.35]], "glow", n=12, caps=(0, 1)),
+        box([4.5, 0.0, -0.6], [0.9, 0.9, 1.2], "dark", rep=[0, 90, 180, 270]),
+    ]
+    chute = [
+        lathe([[0.0, 4.6], [1.0, 4.3], [2.0, 3.5], [2.8, 2.3], [3.3, 1.0], [3.5, 0.0]], "orange", n=8),
+        lathe([[0.0, 4.72], [0.55, 4.6]], "white", n=8, caps=(1, 0)),
+        lathe([[1.6, 3.95], [2.2, 3.35]], "white", n=8),
+    ]
+    return {"name": "meridienne", "title": "La Meridienne", "cut": m["cut"], "solids": solids, "engines": m["engines"],
+            "brk": m["brk"], "pod": {"mount": POD_MOUNT, "solids": pod}, "chute": {"solids": chute}}
+
+
+def export_meridienne(path):
+    """Ecrit la ressource du mod (assets/gscore/ship/meridienne.json), lue par le client (rendu) et par WreckBuilder (epave)."""
+    def rnd(v):
+        if isinstance(v, float):
+            return round(v, 3)
+        if isinstance(v, list):
+            return [rnd(x) for x in v]
+        if isinstance(v, dict):
+            return {k: rnd(x) for k, x in v.items()}
+        return v
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rnd(model_meridienne()), separators=(",", ":")), encoding="utf-8")
+
+
 # ---------------------------------------------------------------------------------------------- l'actuel, pour comparer
 
 def model_old():
@@ -228,6 +293,9 @@ def main():
         m = fn()
         (out / f"{key}.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
         print(key, len(m["solids"]), "volumes")
+    target = Path(__file__).resolve().parent.parent.parent / "companion-mod/src/main/resources/assets/gscore/ship/meridienne.json"
+    export_meridienne(target)
+    print("meridienne ->", target)
 
 
 if __name__ == "__main__":

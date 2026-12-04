@@ -20,6 +20,7 @@ import fr.galacticscience.gscore.oxygen.OxygenConfig;
 import fr.galacticscience.gscore.oxygen.OxygenRegistry;
 import fr.galacticscience.gscore.oxygen.StellarHarvesterBlockEntity;
 import fr.galacticscience.gscore.registry.ModBlocks;
+import fr.galacticscience.gscore.ship.ShipModel;
 import fr.galacticscience.gscore.worldgen.StructureBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,9 +60,15 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * Builds the wreck of the Meridian: a shallow impact crater, a fuselage broken in two pieces, a cryogenic capsule,
+ * Builds the wreck of the Meridian: a shallow impact crater, the ship broken in two pieces, a cryogenic capsule,
  * a VESTA post, loot barrels, scattered debris and two smoking vents. Everything is computed from the world seed and
- * the centre, so the same world always gets the same wreck. Nothing is read from a structure file.
+ * the centre, so the same world always gets the same wreck.
+ *
+ * <p>The two pieces are voxelized from the model of the ship ({@code assets/gscore/ship/meridienne.json}, see {@link ShipModel}), the very
+ * file the client draws in the crash cinematic, so the ship that falls and the wreck on the ground are one object: 72 blocks long, an
+ * octagonal fuselage of radius 6 hollowed out to a skin one block thick, with its bands, portholes, canopy, fins, nozzles and antenna. The
+ * forward piece (nose, canopy, antenna) is cut at the break, the stern piece (engines, three fins) lies behind it, thrown sideways, each
+ * with a torn, toothed edge where the fuselage split. The module under the belly is gone (it was dropped during the fall).
  */
 public final class WreckBuilder {
     public static final ResourceKey<LootTable> GALLEY = lootTable("chests/meridian_galley");
@@ -84,10 +91,24 @@ public final class WreckBuilder {
             BlockPos locker, int leavesA, int bubbleCells) {
     }
 
-    private static final int HALF = 44;
+    /** Half side of the square of ground that is read before the wreck changes it: every block of the wreck lies in it. */
+    private static final int HALF = 64;
     private static final int SIDE = 2 * HALF + 1;
-    private static final double MAIN_RADIUS = 3.5;
-    private static final double REAR_RADIUS = 3.2;
+    /**
+     * The wreck is everything inside this circle around the crater: it is written at the impact. The emergency module (96 blocks and
+     * more away, 11 of radius) and the beacons lie outside and are written at once.
+     */
+    private static final int WRECK_RADIUS = 62;
+    /** Radius of the circle of the fuselage, and the distance from its axis to the flat of its belly (octagon: apothem). */
+    private static final double HULL_RADIUS = 6.0;
+    private static final double BELLY = HULL_RADIUS * Math.cos(Math.PI / 8);
+    /** The floor of the corridor lies this far below the axis (the belly is 5.5 below, so the floor is about 2 blocks over it). */
+    private static final double FLOOR_DEPTH = 3.6;
+    private static final double FRONT_LENGTH = ShipModel.MAX_Z - ShipModel.CUT_Z;
+    private static final double REAR_LENGTH = ShipModel.CUT_Z - ShipModel.MIN_Z;
+    /** How far from the axis the pieces reach (antenna and canopy on the forward one, fins on the stern one). */
+    private static final double FRONT_EXTENT = 12.0;
+    private static final double REAR_EXTENT = 18.0;
     /** A hull cell hanging further than this over the ground (a cliff edge) is left to overhang. */
     private static final int MAX_FILL = 14;
 
@@ -135,8 +156,8 @@ public final class WreckBuilder {
     }
 
     /**
-     * Like {@link #build}, but the wreck itself (everything inside the square of the wreck: crater, hulls, debris, barrels) is
-     * only computed. The emergency module and the beacons outside the square are written at once; the wreck is written by
+     * Like {@link #build}, but the wreck itself (everything inside the circle of the wreck: crater, hulls, debris, barrels) is
+     * only computed. The emergency module and the beacons outside the circle are written at once; the wreck is written by
      * {@link Pending#complete()}, at the moment of the impact of the intro, so that nobody sees it before the ship falls.
      */
     public static Pending buildDeferred(ServerLevel level, BlockPos center, long worldSeed) {
@@ -169,7 +190,7 @@ public final class WreckBuilder {
         /** Writes the wreck and checks the wake cell on the real blocks. The same result again when already done. */
         public Result complete() {
             if (done == null) {
-                int changed = builder.plan.applyInside(builder.cx, builder.cz, HALF);
+                int changed = builder.plan.applyInside(builder.cx, builder.cz, WRECK_RADIUS);
                 builder.fillLoot(pos -> true);
                 Result written = new Result(planned.spawn(), planned.spawnYaw(), planned.capsule(), planned.barrels(),
                         planned.changed() + changed, planned.bay(), planned.crash(), planned.crashHeading(), planned.domeSpawn());
@@ -209,12 +230,12 @@ public final class WreckBuilder {
         return false;
     }
 
-    /** How many of nine points (the centre and a ring of 22 blocks) lie in a steep biome: 0 for a footprint on plains or craters. */
+    /** How many of nine points (the centre and a ring of 40 blocks) lie in a steep biome: 0 for a footprint on plains or craters. */
     private static int steepPoints(ServerLevel level, int x, int z) {
         int count = steepBiome(level, x, z) ? 1 : 0;
         for (int k = 0; k < 8; k++) {
             double angle = k * Math.PI / 4;
-            count += steepBiome(level, x + (int) Math.round(Math.cos(angle) * 22), z + (int) Math.round(Math.sin(angle) * 22)) ? 1 : 0;
+            count += steepBiome(level, x + (int) Math.round(Math.cos(angle) * 40), z + (int) Math.round(Math.sin(angle) * 40)) ? 1 : 0;
         }
         return count;
     }
@@ -276,16 +297,16 @@ public final class WreckBuilder {
         return best;
     }
 
-    /** Spread of the ground under a footprint of radius 22 around the column: range plus twice the deviation. */
+    /** Spread of the ground under a footprint of radius 40 around the column (the ship is 72 long): range plus twice the deviation. */
     private static double footprintScore(ServerLevel level, int x, int z) {
         double sum = 0;
         double sumSquares = 0;
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
         int count = 0;
-        for (int sx = -22; sx <= 22; sx += 4) {
-            for (int sz = -22; sz <= 22; sz += 4) {
-                if (sx * sx + sz * sz > 22 * 22) {
+        for (int sx = -40; sx <= 40; sx += 6) {
+            for (int sz = -40; sz <= 40; sz += 6) {
+                if (sx * sx + sz * sz > 40 * 40) {
                     continue;
                 }
                 int h = topSolidY(level, x + sx, z + sz);
@@ -393,16 +414,14 @@ public final class WreckBuilder {
         digCrater();
 
         double theta = random.nextDouble() * Math.PI * 2;
-        double mainLength = 19 + random.nextInt(3);
-        double rearLength = 9 + random.nextInt(3);
         int flip = random.nextBoolean() ? 1 : -1;
 
-        WreckSection main = placeMain(theta, mainLength);
-        WreckSection rear = placeRear(main, theta, rearLength, flip);
+        WreckSection main = placeMain(theta);
+        WreckSection rear = placeRear(main, theta, flip);
         addWindows(main, rear, flip);
 
-        buildSection(main, 12, new double[][] {{3, 2}, {9, 1}});
-        buildSection(rear, 5, new double[][] {{3, 2}});
+        buildModelSection(main);
+        buildModelSection(rear);
         for (int[] support : supports) {
             fillBelow(support[0], support[1], support[2]);
         }
@@ -414,8 +433,8 @@ public final class WreckBuilder {
         BayPlan bayPlan = buildBay();
         scorch();
         outsideBarrel(main, flip);
-        vent(main.at(main.length, 0, 0), main.axis, 4.5 * flip);
-        vent(main.origin, main.axis, -4.0 * flip);
+        vent(main.at(0, 0, 0), main.axis, 8.0 * flip);
+        vent(rear.at(0, 0, 0), rear.axis, -7.0 * flip);
         debris();
 
         BlockPos domeSpawn = bayPlan != null ? bayPlan.spawn : null;
@@ -424,9 +443,10 @@ public final class WreckBuilder {
             beacons(bayPlan, spawn);
         }
         float spawnYaw = bayPlan != null ? yawTowards(spawn, bayPlan.spawn) : capsule.forward.getOpposite().toYRot();
-        BlockPos crash = BlockPos.containing(main.at(main.length * 0.5, 0, 0));
+        // the middle of the ship in the cinematic ends on the axis of the forward piece, at the same place along it
+        BlockPos crash = BlockPos.containing(main.at(ShipModel.CENTER_Z - ShipModel.CUT_Z, 0, 0));
         float crashHeading = (float) (Math.atan2(-main.axis.x, main.axis.z) * 180.0 / Math.PI);
-        int changed = deferWreck ? plan.applyOutside(cx, cz, HALF) : plan.apply();
+        int changed = deferWreck ? plan.applyOutside(cx, cz, WRECK_RADIUS) : plan.apply();
         // the barrels already written get their loot now (the locker of the module is one of them), the others when the wreck is
         fillLoot(deferWreck ? pos -> !inWreckSquare(pos) : pos -> true);
         Bay bay = bayPlan != null ? finishBay(bayPlan) : null;
@@ -476,8 +496,8 @@ public final class WreckBuilder {
      * towards the average height), so the bowl never turns into a flat plate on a slope.
      */
     private void digCrater() {
-        double radius = 11 + random.nextInt(3);
-        double depth = 2.2 + random.nextDouble();
+        double radius = 14 + random.nextInt(4);
+        double depth = 2.6 + random.nextDouble();
         List<Integer> heights = new ArrayList<>();
         for (int dx = -8; dx <= 8; dx++) {
             for (int dz = -8; dz <= 8; dz++) {
@@ -544,34 +564,42 @@ public final class WreckBuilder {
         return h < 0.5 ? regolithStone : h < 0.8 ? cobbled : regolith;
     }
 
-    // ------------------------------------------------------------------ fuselage
+    // ------------------------------------------------------------------ the two pieces
 
-    /** The forward piece: nose sealed and half buried near the crater centre, torn end up the rim. */
-    private WreckSection placeMain(double theta, double length) {
-        double back = 7 + random.nextDouble() * 2 - 1;
-        double noseX = cx + 0.5 - Math.cos(theta) * back;
-        double noseZ = cz + 0.5 - Math.sin(theta) * back;
-        double pitch = pitchFor(noseX, noseZ, theta, length, 0.14, 0.30, 0.10);
+    /**
+     * The forward piece (nose, canopy, antenna): its torn end at the break, 10 blocks behind the crater centre, its nose towards the
+     * way the ship flew, a little lower than the break so that it is half buried. The cinematic ends with the middle of the ship on
+     * this piece, 7 blocks from the break.
+     */
+    private WreckSection placeMain(double theta) {
+        double back = 10 + random.nextDouble() * 2 - 1;
+        double x = cx + 0.5 - Math.cos(theta) * back;
+        double z = cz + 0.5 - Math.sin(theta) * back;
+        double pitch = pitchFor(x, z, theta, FRONT_LENGTH, -0.12, 0.10, -0.05);
         double roll = (random.nextDouble() - 0.5) * 0.12;
-        Vec3 origin = settle(noseX, noseZ, theta, pitch, length, MAIN_RADIUS);
-        return new WreckSection(origin, theta, pitch, roll, length, MAIN_RADIUS, true, false, false, true, random);
+        Vec3 origin = settle(x, z, theta, pitch, FRONT_LENGTH, BELLY);
+        return new WreckSection(origin, theta, pitch, roll, FRONT_LENGTH, FRONT_EXTENT, HULL_RADIUS, FLOOR_DEPTH, ShipModel.CUT_Z,
+                true, false, random);
     }
 
-    /** The stern piece: thrown past the break, sideways, turned and rolled, its engine end sealed. */
-    private WreckSection placeRear(WreckSection main, double theta, double length, int flip) {
-        Vec3 tail = main.at(main.length, 0, 0);
-        double lateral = 6 + random.nextDouble() * 2;
-        double gap = 2.5 + random.nextDouble() * 1.5;
-        double x = tail.x + Math.cos(theta) * gap - Math.sin(theta) * lateral * flip;
-        double z = tail.z + Math.sin(theta) * gap + Math.cos(theta) * lateral * flip;
-        double yaw = theta + flip * (0.35 + random.nextDouble() * 0.2);
-        double pitch = pitchFor(x, z, yaw, length, -0.10, 0.30, 0.0);
-        double roll = flip * (0.25 + random.nextDouble() * 0.15);
-        Vec3 origin = settle(x, z, yaw, pitch, length, REAR_RADIUS);
-        return new WreckSection(origin, yaw, pitch, roll, length, REAR_RADIUS, false, true, true, false, random);
+    /** The stern piece (engines, fins): behind the break, thrown to one side, turned and rolled, its torn end towards the other piece. */
+    private WreckSection placeRear(WreckSection main, double theta, int flip) {
+        Vec3 breakPoint = main.at(0, 0, 0);
+        double lateral = 10 + random.nextDouble() * 2;
+        double gap = 4 + random.nextDouble() * 2;
+        double endX = breakPoint.x - Math.cos(theta) * gap - Math.sin(theta) * lateral * flip;
+        double endZ = breakPoint.z - Math.sin(theta) * gap + Math.cos(theta) * lateral * flip;
+        double yaw = theta + flip * (0.30 + random.nextDouble() * 0.2);
+        double pitch = pitchFor(endX - Math.cos(yaw) * REAR_LENGTH, endZ - Math.sin(yaw) * REAR_LENGTH, yaw, REAR_LENGTH, -0.12, 0.15, -0.03);
+        double roll = flip * (0.2 + random.nextDouble() * 0.2);
+        double x = endX - Math.cos(yaw) * Math.cos(pitch) * REAR_LENGTH;
+        double z = endZ - Math.sin(yaw) * Math.cos(pitch) * REAR_LENGTH;
+        Vec3 origin = settle(x, z, yaw, pitch, REAR_LENGTH, BELLY);
+        return new WreckSection(origin, yaw, pitch, roll, REAR_LENGTH, REAR_EXTENT, HULL_RADIUS, FLOOR_DEPTH, ShipModel.MIN_Z,
+                false, true, random);
     }
 
-    /** Pitch that follows the slope of the ground along the axis, plus a little nose down bias. */
+    /** Pitch that follows the slope of the ground along the axis, plus a bias (nose down when negative). */
     private double pitchFor(double x, double z, double yaw, double length, double min, double max, double bias) {
         double horizontal = length * 0.97;
         int start = groundAt(Mth.floor(x), Mth.floor(z));
@@ -580,8 +608,8 @@ public final class WreckBuilder {
         return Mth.clamp(slope, min, max);
     }
 
-    /** Height of the axis start so that the hull sinks about half a block into the ground on average. */
-    private Vec3 settle(double x, double z, double yaw, double pitch, double length, double radius) {
+    /** Height of the axis start so that the belly sinks about half a block into the ground on average. */
+    private Vec3 settle(double x, double z, double yaw, double pitch, double length, double belly) {
         double sum = 0;
         int count = 0;
         for (double t = 0; t <= length; t += 1.0) {
@@ -590,17 +618,17 @@ public final class WreckBuilder {
             sum += groundAt(Mth.floor(px), Mth.floor(pz)) + 1 - Math.sin(pitch) * t;
             count++;
         }
-        return new Vec3(x, sum / count + radius - 0.5, z);
+        return new Vec3(x, sum / count + belly - 0.5, z);
     }
 
+    /** Breaches in the skin: one big one on a flank of each piece, and a few small ones. The portholes are glass of the model. */
     private void addWindows(WreckSection main, WreckSection rear, int flip) {
-        main.windows.add(new double[] {main.length - 9.5, main.length + 1, 0, 1.3});
-        main.windows.add(new double[] {5, 10, -flip * 1.6, 0.5});
-        rear.windows.add(new double[] {3, 8, flip * 1.7, 0.6});
+        main.windows.add(new double[] {14, 22, -flip * 0.9, 0.5});
+        rear.windows.add(new double[] {8, 14, flip * 1.1, 0.5});
         for (WreckSection section : List.of(main, rear)) {
             for (int i = 0; i < 3; i++) {
-                double t = 2 + random.nextDouble() * (section.length - 6);
-                section.windows.add(new double[] {t, t + 2.5, (random.nextDouble() - 0.5) * 5, 0.3});
+                double t = 3 + random.nextDouble() * (section.length - 10);
+                section.windows.add(new double[] {t, t + 3, (random.nextDouble() - 0.5) * 5, 0.3});
             }
         }
     }
@@ -617,12 +645,35 @@ public final class WreckBuilder {
         return false;
     }
 
-    private void buildSection(WreckSection s, int ribAt, double[][] stripes) {
+    /**
+     * Voxelizes one piece from the model of the ship. A cell is in the hull envelope when the fuselage of the model holds its centre
+     * (the model is whole there: the break is not in it). An envelope cell with all six neighbours in the envelope is the inside: air
+     * above the floor, floor plates under it. The other envelope cells are the skin, one block thick, in the material of the volume
+     * of the model that draws over it (bands, portholes, canopy). Cells outside the envelope take the material of the volume that
+     * holds them (fins, nozzles, antenna, cradle). The piece stops at the break with a toothed edge: teeth of up to 6 blocks, the
+     * inside open there.
+     */
+    private void buildModelSection(WreckSection s) {
+        ShipModel model = ShipModel.get();
         int[] box = s.boundingBox();
-        double uy = s.up.y;
-        for (int x = box[0]; x <= box[3]; x++) {
-            for (int z = box[2]; z <= box[5]; z++) {
-                for (int y = box[1]; y <= box[4]; y++) {
+        int nx = box[3] - box[0] + 1;
+        int ny = box[4] - box[1] + 1;
+        int nz = box[5] - box[2] + 1;
+        boolean[] envelope = new boolean[nx * ny * nz];
+        for (int ix = 0; ix < nx; ix++) {
+            for (int iz = 0; iz < nz; iz++) {
+                for (int iy = 0; iy < ny; iy++) {
+                    Vec3 q = new Vec3(box[0] + ix + 0.5, box[1] + iy + 0.5, box[2] + iz + 0.5).subtract(s.origin);
+                    envelope[(ix * nz + iz) * ny + iy] = model.inHull(-q.dot(s.side), q.dot(s.up), s.modelZ0 + q.dot(s.axis));
+                }
+            }
+        }
+        for (int ix = 0; ix < nx; ix++) {
+            for (int iz = 0; iz < nz; iz++) {
+                for (int iy = 0; iy < ny; iy++) {
+                    int x = box[0] + ix;
+                    int y = box[1] + iy;
+                    int z = box[2] + iz;
                     Vec3 q = new Vec3(x + 0.5, y + 0.5, z + 0.5).subtract(s.origin);
                     double t = q.dot(s.axis);
                     if (t < 0 || t >= s.length) {
@@ -630,72 +681,87 @@ public final class WreckBuilder {
                     }
                     double ru = q.dot(s.up);
                     double rs = q.dot(s.side);
-                    double r = Math.sqrt(ru * ru + rs * rs);
-                    if (r > s.radius) {
-                        continue;
-                    }
                     double phi = Math.atan2(rs, ru);
                     double low = s.tornStart ? WreckSection.jag(s.jagStart, phi) : 0;
                     double high = s.tornEnd ? s.length - WreckSection.jag(s.jagEnd, phi) : s.length;
                     if (t < low || t >= high) {
                         continue;
                     }
-                    if ((s.sealedStart && t < 1.0) || (s.sealedEnd && t >= s.length - 1.0)) {
-                        plan.put(x, y, z, bulkhead(x, y, z, r));
-                        hull(x, y, z);
-                    } else if (r > s.radius - WreckSection.WALL) {
-                        if (y > groundAt(x, z) && inWindow(s, t, phi, x, y, z)) {
+                    int index = (ix * nz + iz) * ny + iy;
+                    String material = model.materialAt(-rs, ru, s.modelZ0 + t);
+                    if (envelope[index]) {
+                        if (inside(envelope, ix, iy, iz, nx, ny, nz)) {
+                            if (ru >= -s.floorDepth) {
+                                plan.put(x, y, z, air);
+                            } else {
+                                plan.put(x, y, z, floor(x, y, z));
+                                s.floorY.merge(WreckSection.column(x, z), y, Math::max);
+                                supports.add(new int[] {x, y, z});
+                            }
+                            continue;
+                        }
+                        String skinMaterial = material != null ? material : "white";
+                        if (y > groundAt(x, z) && !skinMaterial.equals("glass") && inWindow(s, t, phi, x, y, z)) {
                             continue;
                         }
                         double nearTear = Math.min(s.tornEnd ? high - t : 99, s.tornStart ? t - low : 99);
-                        plan.put(x, y, z, skin(s, t, phi, ribAt, stripes, nearTear, x, y, z));
-                        hull(x, y, z);
-                    } else if (ru >= -s.floorDepth) {
-                        plan.put(x, y, z, air);
-                    } else if (ru >= -s.floorDepth - uy) {
-                        plan.put(x, y, z, floor(x, y, z));
-                        s.floorY.merge(WreckSection.column(x, z), y, Math::max);
-                        supports.add(new int[] {x, y, z});
+                        BlockState state = shellBlock(skinMaterial, nearTear, x, y, z);
+                        if (state != null) {
+                            plan.put(x, y, z, state);
+                            hull(x, y, z);
+                        }
+                    } else if (material != null) {
+                        plan.put(x, y, z, solidBlock(material, x, y, z));
+                        occupied.add(BlockPos.asLong(x, 0, z));
                     }
                 }
             }
         }
     }
 
+    /** True when the cell and its six neighbours are all in the envelope (the cells at the edge of the box never are). */
+    private static boolean inside(boolean[] envelope, int ix, int iy, int iz, int nx, int ny, int nz) {
+        if (ix < 1 || iy < 1 || iz < 1 || ix > nx - 2 || iy > ny - 2 || iz > nz - 2) {
+            return false;
+        }
+        int index = (ix * nz + iz) * ny + iy;
+        return envelope[index - nz * ny] && envelope[index + nz * ny] && envelope[index - ny] && envelope[index + ny]
+                && envelope[index - 1] && envelope[index + 1];
+    }
+
+    /** A cell of the skin: burnt near the break, a plate missing now and then; null leaves a hole. */
+    @Nullable
+    private BlockState shellBlock(String material, double nearTear, int x, int y, int z) {
+        double h = hash(x, y, z, 1);
+        if (material.equals("glass")) {
+            return h < 0.92 ? Blocks.GLASS.defaultBlockState() : null;
+        }
+        if (h > 0.985) {
+            return null;
+        }
+        if (nearTear < 3.0 && h < 0.3) {
+            return h < 0.12 ? Blocks.BLACK_CONCRETE.defaultBlockState() : Blocks.GRAY_CONCRETE.defaultBlockState();
+        }
+        return solidBlock(material, x, y, z);
+    }
+
+    /** The block of a material of the model (the same colours as the textures the cinematic draws). */
+    private BlockState solidBlock(String material, int x, int y, int z) {
+        double h = hash(x, y, z, 2);
+        return switch (material) {
+            case "orange" -> h < 0.85 ? Blocks.ORANGE_CONCRETE.defaultBlockState() : Blocks.ORANGE_TERRACOTTA.defaultBlockState();
+            case "plate" -> hullPlating;
+            case "gray" -> h < 0.7 ? Blocks.GRAY_CONCRETE.defaultBlockState() : Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+            case "dark" -> Blocks.BLACK_CONCRETE.defaultBlockState();
+            case "glass" -> Blocks.GLASS.defaultBlockState();
+            case "metal" -> Blocks.IRON_BARS.defaultBlockState();
+            default -> h < 0.84 ? Blocks.WHITE_CONCRETE.defaultBlockState() : Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        };
+    }
+
     private void hull(int x, int y, int z) {
         occupied.add(BlockPos.asLong(x, 0, z));
         supports.add(new int[] {x, y, z});
-    }
-
-    private BlockState bulkhead(int x, int y, int z, double r) {
-        if (r < 1.6) {
-            return Blocks.BLACK_CONCRETE.defaultBlockState();
-        }
-        return hash(x, y, z, 6) < 0.8 ? Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState() : Blocks.GRAY_CONCRETE.defaultBlockState();
-    }
-
-    private BlockState skin(WreckSection s, double t, double phi, int ribAt, double[][] stripes,
-            double nearTear, int x, int y, int z) {
-        double h = hash(x, y, z, 1);
-        double sideAngle = Math.abs(Math.abs(phi) - Math.PI / 2);
-        if (sideAngle < 0.22 && t > 2 && t < s.length - 2 && Math.floorMod((int) Math.floor(t), 4) < 2 && h > 0.12) {
-            return Blocks.GLASS.defaultBlockState();
-        }
-        if (nearTear < 2.5 && h < 0.3) {
-            return h < 0.12 ? Blocks.BLACK_CONCRETE.defaultBlockState() : Blocks.GRAY_CONCRETE.defaultBlockState();
-        }
-        for (double[] stripe : stripes) {
-            if (t >= stripe[0] && t < stripe[0] + stripe[1]) {
-                return h < 0.85 ? Blocks.ORANGE_CONCRETE.defaultBlockState() : Blocks.ORANGE_TERRACOTTA.defaultBlockState();
-            }
-        }
-        if (t >= ribAt && t < ribAt + 1) {
-            return hullPlating;
-        }
-        if (h > 0.97) {
-            return Blocks.GRAY_CONCRETE.defaultBlockState();
-        }
-        return h < 0.84 ? Blocks.WHITE_CONCRETE.defaultBlockState() : Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
     }
 
     /** Floor plates: smooth stone slabs set in the upper half of the cell, with plain stone in between. */
@@ -719,12 +785,12 @@ public final class WreckBuilder {
 
     /** Bent bars sticking out of the torn edges. */
     private void tornEdges(WreckSection s) {
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 14; i++) {
             double phi = random.nextDouble() * Math.PI * 2 - Math.PI;
-            double radial = s.radius - 0.6;
+            double radial = s.hullRadius - 0.8;
             double t = s.tornEnd ? s.length - WreckSection.jag(s.jagEnd, phi) + 0.5 : WreckSection.jag(s.jagStart, phi) - 0.5;
             double dir = s.tornEnd ? 1 : -1;
-            int run = 1 + random.nextInt(3);
+            int run = 1 + random.nextInt(4);
             for (int k = 0; k < run; k++) {
                 Vec3 p = s.at(t + dir * k, Math.sin(phi) * radial, Math.cos(phi) * radial);
                 int x = Mth.floor(p.x);
@@ -762,10 +828,11 @@ public final class WreckBuilder {
                 ? (main.axis.x > 0 ? Direction.EAST : Direction.WEST)
                 : (main.axis.z > 0 ? Direction.SOUTH : Direction.NORTH);
         Direction across = forward.getClockWise();
-        double tc = main.length - 6.5;
+        // 11 blocks from the break: past the teeth, with the way out behind the head of the capsule
+        double tc = 11.0;
         BlockPos bay = floorCell(main, tc, 0);
-        for (double shift = 0.5; bay == null && shift < 4; shift += 0.5) {
-            bay = floorCell(main, tc - shift, 0);
+        for (double shift = 0.5; bay == null && shift < 6; shift += 0.5) {
+            bay = floorCell(main, tc + shift, 0);
         }
         if (bay == null) {
             Vec3 p = main.at(tc, 0, -main.floorDepth + 0.5);
@@ -821,8 +888,8 @@ public final class WreckBuilder {
         }
 
         vestaPost(main, tc, bay);
-        double galleySide = main.side.x + main.side.z >= 0 ? -1.7 : 1.7;
-        placeBarrel(floorCell(main, 7, galleySide), GALLEY);
+        double galleySide = main.side.x + main.side.z >= 0 ? -2.8 : 2.8;
+        placeBarrel(floorCell(main, 24, galleySide), GALLEY);
         return new Capsule(bay.below(), bay.relative(forward, 3), forward, across);
     }
 
@@ -830,10 +897,10 @@ public final class WreckBuilder {
     private void vestaPost(WreckSection main, double tc, BlockPos bay) {
         BlockPos post = null;
         for (double shift = 4.5; post == null && shift < 8; shift += 0.5) {
-            post = floorCell(main, tc - shift, 1.5);
+            post = floorCell(main, tc - shift, 2.0);
         }
         if (post == null) {
-            placeBarrel(floorCell(main, tc - 3, -1.8), LAB);
+            placeBarrel(floorCell(main, tc - 3, -2.8), LAB);
             return;
         }
         Direction toCapsule = Math.abs(bay.getX() - post.getX()) > Math.abs(bay.getZ() - post.getZ())
@@ -857,13 +924,13 @@ public final class WreckBuilder {
                 && !plan.get(labCell.getX(), floorY, labCell.getZ()).isAir()) {
             placeBarrel(labCell, LAB);
         } else {
-            placeBarrel(floorCell(main, tc - 3, -1.8), LAB);
+            placeBarrel(floorCell(main, tc - 3, -2.8), LAB);
         }
     }
 
     private void furnishRear(WreckSection rear) {
-        placeBarrel(floorCell(rear, 4, -1.6), CARGO);
-        placeBarrel(floorCell(rear, 6.5, 1.5), GALLEY);
+        placeBarrel(floorCell(rear, 12, -2.6), CARGO);
+        placeBarrel(floorCell(rear, 16, 2.4), GALLEY);
     }
 
     private void placeBarrel(@Nullable BlockPos pos, ResourceKey<LootTable> table) {
@@ -875,11 +942,11 @@ public final class WreckBuilder {
         barrelTables.add(table);
     }
 
-    /** One more cargo barrel, half sunk in the ground beside the break of the main piece. */
+    /** One more cargo barrel, half sunk in the ground beside the break of the forward piece. */
     private void outsideBarrel(WreckSection main, int flip) {
-        Vec3 tail = main.at(main.length, 0, 0);
-        int[] spot = findFree(Mth.floor(tail.x - main.side.x * flip * 5 + main.axis.x * 2),
-                Mth.floor(tail.z - main.side.z * flip * 5 + main.axis.z * 2), 8);
+        Vec3 breakPoint = main.at(0, 0, 0);
+        int[] spot = findFree(Mth.floor(breakPoint.x - main.side.x * flip * 9 - main.axis.x * 3),
+                Mth.floor(breakPoint.z - main.side.z * flip * 9 - main.axis.z * 3), 8);
         if (spot != null) {
             placeBarrel(new BlockPos(spot[0], groundAt(spot[0], spot[1]) + 1, spot[1]), CARGO);
             occupied.add(BlockPos.asLong(spot[0], 0, spot[1]));
@@ -945,9 +1012,9 @@ public final class WreckBuilder {
     }
 
     private void scorch() {
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 14; i++) {
             double angle = random.nextDouble() * Math.PI * 2;
-            double distance = 3 + random.nextDouble() * 20;
+            double distance = 3 + random.nextDouble() * 34;
             double patch = 1.5 + random.nextDouble() * 1.8;
             int px = cx + (int) Math.round(Math.cos(angle) * distance);
             int pz = cz + (int) Math.round(Math.sin(angle) * distance);
@@ -972,9 +1039,9 @@ public final class WreckBuilder {
     private void debris() {
         BlockState[] pieces = {hullPlating, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.ORANGE_CONCRETE.defaultBlockState(),
                 Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState(), Blocks.GRAY_CONCRETE.defaultBlockState()};
-        for (int i = 0; i < 34; i++) {
+        for (int i = 0; i < 60; i++) {
             double angle = random.nextDouble() * Math.PI * 2;
-            double distance = 7 + random.nextDouble() * 21;
+            double distance = 7 + random.nextDouble() * 40;
             int x = cx + (int) Math.round(Math.cos(angle) * distance);
             int z = cz + (int) Math.round(Math.sin(angle) * distance);
             if (!free(x, z)) {
@@ -1852,7 +1919,7 @@ public final class WreckBuilder {
     }
 
     private boolean inWreckSquare(BlockPos pos) {
-        return Math.abs(pos.getX() - cx) <= HALF && Math.abs(pos.getZ() - cz) <= HALF;
+        return WreckPlan.inCircle(pos.getX() - cx, pos.getZ() - cz, WRECK_RADIUS);
     }
 
     private double hash(int x, int y, int z, int salt) {

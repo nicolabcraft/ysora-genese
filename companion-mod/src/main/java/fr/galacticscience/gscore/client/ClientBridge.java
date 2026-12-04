@@ -3,6 +3,8 @@ package fr.galacticscience.gscore.client;
 import fr.galacticscience.gscore.client.hud.AirAlarmHud;
 import fr.galacticscience.gscore.client.intro.IntroCinematic;
 import fr.galacticscience.gscore.client.vesta.VestaClient;
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.core.BlockPos;
 
 /**
@@ -18,8 +20,8 @@ public final class ClientBridge {
         AirAlarmHud.set(level);
     }
 
-    public static void introStart(BlockPos crash, float heading, BlockPos wake, float wakeYaw) {
-        IntroCinematic.start(crash, heading, wake, wakeYaw);
+    public static void introStart(BlockPos crash, float heading, BlockPos wake, float wakeYaw, @Nullable BlockPos dome) {
+        IntroCinematic.start(crash, heading, wake, wakeYaw, dome);
     }
 
     private ClientBridge() {
