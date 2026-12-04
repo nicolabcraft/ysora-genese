@@ -119,3 +119,82 @@ quests:
       - {type: item, item: cccbridge:source_block}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: tortue_p
+    dependencies: [intro]
+    title: {fr: "La tortue", en: "The turtle"}
+    icon: computercraft:turtle_normal
+    description:
+      fr:
+        - "La &etortue&r est un petit robot programmable qui creuse, pose et ramasse. Un programme de quelques lignes fait d'elle un mineur en tunnel ou un fermier."
+        - ""
+        - "Donnez-lui un nom : vous la retrouverez dans le moniteur."
+      en:
+        - "The &eturtle&r is a small programmable robot that digs, places and picks up. A program of a few lines makes it a tunnel miner or farmer."
+        - ""
+        - "Give it a name: you will find it again on the monitor."
+    tasks:
+      - {type: item, item: "computercraft:turtle_normal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:coal", count: 8}
+
+  - id: moniteur_p
+    dependencies: [intro]
+    title: {fr: "Moniteurs et haut-parleurs", en: "Monitors and speakers"}
+    icon: computercraft:monitor_advanced
+    description:
+      fr:
+        - "Un &emoniteur&r affiche l'état de votre usine sur un mur : énergie, stock, alertes. Le &ehaut-parleur&r fait entendre une alarme ou une musique."
+        - ""
+        - "Un moniteur de quatre blocs de large suffit à un tableau de bord lisible."
+      en:
+        - "A &emonitor&r shows your factory's status on a wall: energy, stock, alerts. The &espeaker&r plays an alarm or music."
+        - ""
+        - "A monitor four blocks wide is enough for a readable dashboard."
+    tasks:
+      - {type: item, item: "computercraft:monitor_advanced", count: 4}
+      - {type: item, item: "computercraft:speaker"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "computercraft:cable", count: 8}
+
+  - id: modem_p
+    dependencies: [intro]
+    title: {fr: "Modems et réseau", en: "Modems and networks"}
+    icon: computercraft:wired_modem
+    description:
+      fr:
+        - "Le &emodem filaire&r relie des ordinateurs et des périphériques par câble ; le &emodem sans fil&r communique à distance. Un modem par appareil, les câbles font le reste."
+        - ""
+        - "Clic droit sur un modem pour l'activer."
+      en:
+        - "The &ewired modem&r links computers and peripherals by cable; the &ewireless modem&r communicates at a distance. One modem per device, cables do the rest."
+        - ""
+        - "Right click a modem to activate it."
+    tasks:
+      - {type: item, item: "computercraft:wired_modem", count: 2}
+      - {type: item, item: "computercraft:cable", count: 8}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: detecteurs_ap_p
+    dependencies: [intro]
+    title: {fr: "Détecteurs", en: "Detectors"}
+    icon: advancedperipherals:player_detector
+    description:
+      fr:
+        - "Le &edétecteur de joueurs&r, le &edétecteur d'énergie&r, le &edétecteur d'environnement&r et la &eboîte de discussion&r donnent des yeux et une voix à vos programmes. Une porte qui reconnaît votre nom est un bon premier projet."
+        - ""
+        - "Le scanner géologique cartographie les minerais proches."
+      en:
+        - "The &eplayer detector&r, &eenergy detector&r, &eenvironment detector&r and &echat box&r give your programs eyes and a voice. A door that recognises your name is a good first project."
+        - ""
+        - "The geo scanner maps nearby ores."
+    tasks:
+      - {type: item, item: "advancedperipherals:player_detector"}
+      - {type: item, item: "advancedperipherals:energy_detector"}
+      - {type: item, item: "advancedperipherals:chat_box"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
