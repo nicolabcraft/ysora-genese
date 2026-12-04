@@ -958,14 +958,19 @@ public final class WreckBuilder {
 
     // ------------------------------------------------------------------ emergency module (glass dome)
 
-    /** Radius of the dome: a voxel hemisphere centred on the floor of the module. About 850 blocks of air under it. */
-    private static final double DOME_R = 7.5;
-    private static final int DOME_R_INT = 8;
+    /**
+     * Radius of the dome: a voxel hemisphere centred on the floor of the module. About 1800 blocks of air under it (the 6000 of
+     * Ad Astra's distributor are far away), 9 blocks high at the centre: room for a vanilla oak (trunk 4 to 6) to grow from a sapling.
+     */
+    private static final double DOME_R = 9.5;
+    private static final int DOME_R_INT = 10;
     /** The floor goes a little further than the dome, so the foot of the shell always stands on it. */
     private static final double DOME_FLOOR_R = DOME_R + 1.6;
-    /** The airlock stands in front of the dome, along v: inner door at v = 8 (in the shell), outer door at v = 12. */
-    private static final int LOCK_INNER = 8;
-    private static final int LOCK_OUTER = 12;
+    /** Cells the floor loops walk from the centre (just over the radius of the floor). */
+    private static final int FLOOR_REACH = DOME_R_INT + 2;
+    /** The airlock stands in front of the dome, along v: inner door at v = 10 (in the shell), outer door at v = 14. */
+    private static final int LOCK_INNER = DOME_R_INT;
+    private static final int LOCK_OUTER = LOCK_INNER + 4;
     /** Height of the airlock walls (the roof is one block above). */
     private static final int LOCK_HEIGHT = 3;
     /** Floor pad in front of the outer door (rows of v), then the path that follows the ground. */
@@ -975,10 +980,18 @@ public final class WreckBuilder {
     private static final int MIN_LEAVES = 50;
     private static final int OAK_HEIGHT = 4;
     /** Where the two oaks stand (u, v), and the other places tried for the first one when it shows too few leaves. */
-    private static final int[][] OAK_A_SPOTS = {{-3, -3}, {-3, -2}, {-2, -2}};
+    private static final int[][] OAK_A_SPOTS = {{-5, -3}, {-5, -2}, {-4, -2}};
     private static final int[] OAK_B_SPOT = {3, -3};
+    /**
+     * Free squares of grass (3 x 3, level with the floor) for the player's own saplings, by the centre (u, v). They stand where the
+     * dome is high enough for a vanilla oak of any height (trunk 4 to 6, and the free column of 3 x 3 the game checks above it):
+     * the corners of the square stay under the shell up to 8 blocks above the floor.
+     */
+    private static final int[][] GARDEN_SPOTS = {{-3, 3}, {3, 3}};
     /** Machines against the west wall: harvester, collector, distributor in a row (the collector feeds the distributor), then the locker. */
-    private static final int WALL_U = -6;
+    private static final int WALL_U = -8;
+    /** The bed against the east wall: its head is at this u. */
+    private static final int BED_U = 8;
     /**
      * The module stands well away from the wreck (a walk of about half a minute, a few percent of the suit), on the flattest of
      * these places around it. Orange beacons mark the way.
@@ -1025,8 +1038,8 @@ public final class WreckBuilder {
 
     /**
      * The emergency module of the Meridian: a glass dome on a white and orange frame, next to the wreck, with a small airlock of
-     * two Ad Astra sliding doors in front. Inside: two small oaks on beds of grass (the first one makes the air, the second one
-     * is for wood), the Oxygen Collector against the first one's side of the room, the Oxygen Distributor it feeds, the Stellar
+     * two Ad Astra sliding doors in front. Inside: two small oaks on grass (the first one makes the air, the second one
+     * is for wood), two more squares of grass left bare where a sapling grows into a full oak, the Oxygen Collector against the first one's side of the room, the Oxygen Distributor it feeds, the Stellar
      * Harvester that powers both, a locker with the space suit, a bed and lamps. Players wake up inside.
      *
      * <p>Everything is computed from the seed and the ground snapshot, so a world always gets the same module. On a slope the
@@ -1070,18 +1083,16 @@ public final class WreckBuilder {
         domeShell(f, floorY);
         airlock(f, floorY);
 
-        // the bed of the trees, the machines, the locker
-        BlockState grass = Blocks.GRASS_BLOCK.defaultBlockState();
+        // the beds of the trees (grass in place of the floor, so a sapling planted there later has the same room), the free
+        // squares of grass for the player's saplings, the machines, the locker
         Oak oakA = chooseOak(f, floorY);
         Oak oakB = oak(f, OAK_B_SPOT[0], OAK_B_SPOT[1], 2);
         for (Oak oak : List.of(oakA, oakB)) {
-            for (int du = -1; du <= 1; du++) {
-                for (int dv = -1; dv <= 1; dv++) {
-                    BlockPos p = cell(f, floorY, oak.u + du, 0, oak.v + dv);
-                    plan.put(p.getX(), p.getY(), p.getZ(), grass);
-                }
-            }
+            grassSquare(f, floorY, oak.u, oak.v);
             growOak(f, floorY, oak);
+        }
+        for (int[] spot : GARDEN_SPOTS) {
+            grassSquare(f, floorY, spot[0], spot[1]);
         }
 
         BlockPos harvester = cell(f, floorY, WALL_U, 0, -2);
@@ -1107,9 +1118,9 @@ public final class WreckBuilder {
             }
         }
         int air = 0;
-        for (int u = -9; u <= 9; u++) {
-            for (int v = -9; v <= 9; v++) {
-                for (int dy = 0; dy <= 8; dy++) {
+        for (int u = -DOME_R_INT; u <= DOME_R_INT; u++) {
+            for (int v = -DOME_R_INT; v <= DOME_R_INT; v++) {
+                for (int dy = 0; dy < DOME_R_INT; dy++) {
                     air += domeInside(u, dy, v) ? 1 : 0;
                 }
             }
@@ -1118,9 +1129,19 @@ public final class WreckBuilder {
 
         approach(f, floorY);
         embankment(f, floorY);
-        BlockPos treeA = cell(f, floorY, oakA.u, 1, oakA.v);
-        BlockPos treeB = cell(f, floorY, oakB.u, 1, oakB.v);
+        BlockPos treeA = cell(f, floorY, oakA.u, 0, oakA.v);
+        BlockPos treeB = cell(f, floorY, oakB.u, 0, oakB.v);
         return new BayPlan(f, floorY, spawn, distributor, collector, harvester, treeA, treeB, locker, leavesA, air);
+    }
+
+    /** A square of 3 x 3 grass blocks in the floor itself (level with it) around the cell (u, v): the sapling goes on the one in the middle. */
+    private void grassSquare(Frame f, int floorY, int u, int v) {
+        BlockState grass = Blocks.GRASS_BLOCK.defaultBlockState();
+        for (int du = -1; du <= 1; du++) {
+            for (int dv = -1; dv <= 1; dv++) {
+                plan.put(f.x(u + du, v + dv), floorY, f.z(u + du, v + dv), grass);
+            }
+        }
     }
 
     /** World position of a local cell: {@code dy} 0 is the first layer of air above the floor. */
@@ -1152,8 +1173,8 @@ public final class WreckBuilder {
 
     private void domeFoundation(Frame f, int floorY) {
         BlockState smooth = Blocks.SMOOTH_STONE.defaultBlockState();
-        for (int u = -11; u <= 11; u++) {
-            for (int v = -11; v <= PAD_LAST; v++) {
+        for (int u = -FLOOR_REACH; u <= FLOOR_REACH; u++) {
+            for (int v = -FLOOR_REACH; v <= PAD_LAST; v++) {
                 if (!onFloor(u, v)) {
                     continue;
                 }
@@ -1222,7 +1243,7 @@ public final class WreckBuilder {
 
     /**
      * Two Ad Astra sliding doors 3 blocks apart in a short white tunnel with an orange roof: the inner one in the shell of the
-     * dome (v = 8), the outer one at v = 12. Both seal when closed. Plating posts frame each door.
+     * dome (v = 10), the outer one at v = 14. Both seal when closed. Plating posts frame each door.
      */
     private void airlock(Frame f, int floorY) {
         BlockState air = Blocks.AIR.defaultBlockState();
@@ -1307,17 +1328,17 @@ public final class WreckBuilder {
     }
 
     /**
-     * A small oak on a bed of grass (the bed is at floor level + 1): four logs, then the leaves of the vanilla oak, in the same
-     * rows as the game's blob foliage (radius 1 at the top, 1, then 2 and 2), the corners dropped by the hash. Only cells of air of
-     * the dome get leaves.
+     * A small oak on a square of grass level with the floor: four logs from the first layer of air, then the leaves of the vanilla
+     * oak, in the same rows as the game's blob foliage (radius 1 at the top, 1, then 2 and 2), the corners dropped by the hash. Only
+     * cells of air of the dome get leaves.
      */
     private Oak oak(Frame f, int u, int v, int salt) {
         List<int[]> logs = new ArrayList<>();
         List<int[]> leaves = new ArrayList<>();
-        for (int dy = 1; dy <= OAK_HEIGHT; dy++) {
+        for (int dy = 0; dy < OAK_HEIGHT; dy++) {
             logs.add(new int[] {u, dy, v});
         }
-        int top = OAK_HEIGHT + 1;
+        int top = OAK_HEIGHT;
         int[][] rows = {{top, 1}, {top - 1, 1}, {top - 2, 2}, {top - 3, 2}};
         for (int[] row : rows) {
             int dy = row[0];
@@ -1328,7 +1349,7 @@ public final class WreckBuilder {
                     if (corner && (dy == top || hash(f.x(u + du, v + dv), dy, f.z(u + du, v + dv), 40 + salt) < 0.5)) {
                         continue;
                     }
-                    if (du == 0 && dv == 0 && dy <= OAK_HEIGHT) {
+                    if (du == 0 && dv == 0 && dy < OAK_HEIGHT) {
                         continue;
                     }
                     if (domeInside(u + du, dy, v + dv)) {
@@ -1387,7 +1408,7 @@ public final class WreckBuilder {
     /** The bed, the lamps and the lanterns under the ribs. */
     private void furnishDome(Frame f, int floorY) {
         Direction towardsU = f.towardsU();
-        BlockPos head = cell(f, floorY, 6, 0, 1);
+        BlockPos head = cell(f, floorY, BED_U, 0, 1);
         BlockPos foot = head.relative(towardsU.getOpposite());
         plan.put(head.getX(), head.getY(), head.getZ(), Blocks.ORANGE_BED.defaultBlockState()
                 .setValue(BedBlock.FACING, towardsU).setValue(BedBlock.PART, BedPart.HEAD));
@@ -1396,14 +1417,15 @@ public final class WreckBuilder {
         Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
         if (lampBlock != null) {
             BlockState lamp = with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north");
-            for (int[] spot : new int[][] {{WALL_U, 3}, {6, -1}, {6, 3}}) {
+            for (int[] spot : new int[][] {{WALL_U, 3}, {BED_U, -1}, {BED_U, 3}}) {
                 BlockPos p = cell(f, floorY, spot[0], 0, spot[1]);
                 plan.put(p.getX(), p.getY(), p.getZ(), lamp);
             }
         }
         BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-        for (int[] spot : new int[][] {{0, -4}, {5, -3}, {-5, 4}, {2, 4}}) {
-            for (int dy = 6; dy >= 2; dy--) {
+        // under a rib of the shell and away from the columns the oaks and the free squares need
+        for (int[] spot : new int[][] {{0, -8}, {6, -3}, {-6, -2}, {3, 6}, {-3, -6}, {6, 6}}) {
+            for (int dy = DOME_R_INT - 2; dy >= 2; dy--) {
                 if (domeInside(spot[0], dy, spot[1]) && !domeInside(spot[0], dy + 1, spot[1])
                         && domeSkinBlock(spot[0], dy + 1, spot[1]).is(Blocks.WHITE_CONCRETE)) {
                     BlockPos p = cell(f, floorY, spot[0], dy, spot[1]);
@@ -1505,8 +1527,8 @@ public final class WreckBuilder {
 
     private int bayFloor(Frame f) {
         List<Integer> heights = new ArrayList<>();
-        for (int u = -11; u <= 11; u++) {
-            for (int v = -11; v <= PAD_LAST; v++) {
+        for (int u = -FLOOR_REACH; u <= FLOOR_REACH; u++) {
+            for (int v = -FLOOR_REACH; v <= PAD_LAST; v++) {
                 if (onFloor(u, v)) {
                     heights.add(groundAt(f.x(u, v), f.z(u, v)));
                 }

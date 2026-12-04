@@ -96,7 +96,7 @@ public final class OxygenConfig {
         SHARD_TOTAL_ENERGY = builder
                 .comment("Total FE a new Star Shard gives before it dies. The harvester only burns what machines take.",
                         "Default: about 3 game days of the collector and the distributor of the wreck bay running without a break.")
-                .defineInRange("shardTotalEnergy", 1_720_000, 1000, 2_000_000_000);
+                .defineInRange("shardTotalEnergy", 2_800_000, 1000, 2_000_000_000);
         builder.pop();
 
         SPEC = builder.build();
