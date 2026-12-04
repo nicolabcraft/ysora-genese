@@ -30,24 +30,6 @@ quests:
       - {type: xp, amount: 30}
       - {type: loot, reward_table: caisse_ere3}
 
-  - id: livre
-    dependencies: [intro]
-    title: {fr: "Le manuel", en: "The manual"}
-    icon: industrialforegoing:book_manual
-    description:
-      fr:
-        - "Le &emanuel d'Industrial Foregoing&r décrit chaque machine avec ses entrées et sorties. Consultez-le avant de poser une machine inconnue : il évite de brancher une sortie sur une entrée qui n'existe pas."
-        - ""
-        - "La page « Conseils » indique les améliorations compatibles."
-      en:
-        - "The &eIndustrial Foregoing manual&r describes every machine with its inputs and outputs. Check it before placing an unfamiliar machine: it avoids wiring an output to an input that does not exist."
-        - ""
-        - "The \"Tips\" page lists compatible upgrades."
-    tasks:
-      - {type: item, item: "industrialforegoing:book_manual"}
-    rewards:
-      - {type: xp, amount: 20}
-
   - id: cadres
     dependencies: [intro]
     title: {fr: "Cadres de machine", en: "Machine frames"}
@@ -131,7 +113,7 @@ quests:
   - id: trou_noir
     dependencies: [cadres]
     title: {fr: "Les trous noirs", en: "Black holes"}
-    icon: industrialforegoing:simple_black_hole_unit
+    icon: industrialforegoing:black_hole_controller
     description:
       fr:
         - "Une unité de &etrou noir&r avale des millions d'objets d'un seul type. Posée à côté d'une machine, elle devient un stock presque sans fin. Associez-la à un &econtrôleur&r pour relier plusieurs unités."
@@ -142,32 +124,10 @@ quests:
         - ""
         - "A black hole tank does the same for liquids."
     tasks:
-      - {type: item, item: "industrialforegoing:simple_black_hole_unit"}
-      - {type: item, item: "industrialforegoing:simple_black_hole_tank"}
+      - {type: item, item: "industrialforegoing:black_hole_controller"}
     rewards:
       - {type: xp, amount: 40}
       - {type: loot, reward_table: caisse_ere3}
-
-  - id: trou_noir_haut
-    dependencies: [trou_noir]
-    optional: true
-    title: {fr: "Trous noirs avancés", en: "Advanced black holes"}
-    icon: industrialforegoing:advanced_black_hole_unit
-    description:
-      fr:
-        - "Les unités &ecommune&r, &eavancée&r et &esuprême&r stockent toujours plus. La suprême est un stockage de fin de partie pour un seul objet."
-        - ""
-        - "Un trou noir qui déborde ne perd rien : il refuse simplement d'avaler plus."
-      en:
-        - "The &ecommon&r, &eadvanced&r and &esupreme&r units store ever more. The supreme is an endgame store for a single item."
-        - ""
-        - "A black hole that overflows loses nothing: it simply refuses to swallow more."
-    tasks:
-      - {type: item, item: "industrialforegoing:common_black_hole_unit"}
-      - {type: item, item: "industrialforegoing:advanced_black_hole_unit"}
-    rewards:
-      - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
 
   - id: plantes
     dependencies: [cadres]

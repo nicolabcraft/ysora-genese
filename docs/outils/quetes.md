@@ -271,7 +271,7 @@ Les chapitres `accueil` (parcours, liens, récompense de secours répétable), `
 
 ## Contrôle des ids
 
-`python tools/quests_ids.py` lit les tâches `item`, les récompenses `item` et les icônes de tous les chapitres et vérifie que chaque id existe : modèles d'objet des jars de `build/cache/mods` (ou du dossier `--mods`), ressources du mod compagnon, objets KubeJS, `minecraft:` toujours accepté, tags ignorés. Code de sortie 1 s'il manque un id. Au démarrage du serveur de test, `packtool boot` complète ce contrôle : `invalid_items` du rapport liste tout objet de quête que FTB Quests n'a pas pu charger (attendu : liste vide).
+`python tools/quests_ids.py` lit les tâches `item`, les récompenses `item` et les icônes de tous les chapitres et vérifie que chaque id existe : modèles d'objet des jars de `build/cache/mods` (ou du dossier `--mods`), ressources du mod compagnon, objets KubeJS, `minecraft:` toujours accepté, tags ignorés. Code de sortie 1 s'il manque un id. Un modèle présent dans un jar ne prouve pas que l'objet soit enregistré (modèles orphelins) : le boot fait foi. Au démarrage du serveur de test, `packtool boot` complète donc ce contrôle : `invalid_items` du rapport liste tout objet de quête que FTB Quests n'a pas pu charger (attendu : liste vide).
 
 ## Chapitres écrits d'après Ragnamod VII
 

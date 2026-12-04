@@ -26,27 +26,8 @@ quests:
       - {type: xp, amount: 30}
       - {type: loot, reward_table: caisse_ere3}
 
-  - id: livre
-    dependencies: [intro]
-    title: {fr: "Le livre de l'aura", en: "The aura book"}
-    icon: naturesaura:book
-    description:
-      fr:
-        - "Le &elivre&r de Nature's Aura décrit les rituels et les machines. Le &eoutil de mesure&r (la fibre d'or sur un détecteur) vous indique l'aura d'un lieu."
-        - ""
-        - "Gardez-le ouvert quand vous construisez l'autel."
-      en:
-        - "The Nature's Aura &ebook&r describes rituals and machines. The &emeasuring tool&r (gold fiber on a detector) tells you a place's aura."
-        - ""
-        - "Keep it open while you build the altar."
-    tasks:
-      - {type: item, item: "naturesaura:book"}
-      - {type: item, item: "naturesaura:gold_fiber", count: 4}
-    rewards:
-      - {type: xp, amount: 20}
-
   - id: feuille
-    dependencies: [livre]
+    dependencies: [intro]
     title: {fr: "Feuilles et poudre d'or", en: "Gold leaf and powder"}
     icon: naturesaura:gold_leaf
     description:
