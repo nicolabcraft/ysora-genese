@@ -9,6 +9,7 @@ python tools/quests.py stats   # chapitres, quêtes, tâches et récompenses par
 python tools/quests.py style   # tableau de style par chapitre (voir « Contrôle de style »)
 python tools/test_quests.py    # tests unitaires et contrôle de style du vrai livre
 python tools/quests_ids.py     # chaque objet visé par une quête existe dans les jars du pack (voir « Contrôle des ids »)
+python tools/quests_eras.py    # aucune quête ne demande un objet d'une ère plus haute que la sienne (voir « Contrôle d'ère »)
 ```
 
 Options : `--src <dossier>` et `--out <dossier>` (par défaut `quests-src` et la sortie du pack).
@@ -276,3 +277,11 @@ Les chapitres `accueil` (parcours, liens, récompense de secours répétable), `
 ## Chapitres écrits d'après Ragnamod VII
 
 La passe du 2026-12-04 (voir `docs/quetes/branches.md`) a repris la couverture des chapitres de Ragnamod VII pour les mods présents dans les deux packs, sans recopier ses textes. Règles suivies : tâche à l'échelle de l'ère du chapitre (le composant d'ère de l'objet n'est jamais d'une ère plus haute que la dépendance), pas de « fabriquer 64 fois X », descriptions réécrites avec un geste ou un conseil concret, récompenses en caisses d'ère ou matériaux modestes.
+
+## Contrôle d'ère
+
+`python tools/quests_eras.py` vérifie qu'aucune tâche `item` ne demande un objet d'une ère plus haute que sa quête. Il tourne aussi dans `python tools/test_quests.py` (test `EraTests.test_book_eras`), donc à chaque contrôle du livre. Attendu : 0 problème.
+
+- Ère d'un objet : le composant d'ère le plus haut de sa recette KubeJS (`gscore:hull_plate` 0, `atmospheric_mechanism` 1, `valve_circuit` et `pressure_cell` 2, `organic_circuit` 3, `ionic_processor`, `magnetic_coil` et `resonance_alloy` 4, `decoded_fragment` 5, `synthesis_core` 6). Si l'objet a plusieurs recettes, la moins exigeante compte. La liste de `checks/progression_check.js` prime. Un objet sans recette KubeJS n'est pas contrôlé.
+- Ère d'une quête : celle de son chapitre pour les chapitres d'ère (`naufrage` et `oxygene` 0 ... `synthese` 6), sinon la plus haute ère de ses dépendances (la plus basse avec `dependency_requirement: one`).
+- Correction : ajouter une dépendance vers la quête d'ère qui fait fabriquer le composant (le message la donne : `biosphere:circuit_org`, `magnetosphere:processeur`, `eveil:decode`...), ou déplacer la tâche dans une quête qui a déjà cette ère. Ne pas changer l'id de la quête.

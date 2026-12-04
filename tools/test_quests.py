@@ -9,6 +9,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quests  # noqa: E402
+import quests_eras  # noqa: E402
 
 
 def T(fr, en):
@@ -723,6 +724,24 @@ class StyleTests(unittest.TestCase):
         rows, failures = quests.style_report(book)
         print("\n" + quests.format_style(rows))
         self.assertEqual(failures, [], "every quest needs a description and a reward")
+
+
+class EraTests(unittest.TestCase):
+    """No quest asks for an item gated by a higher era than its own (tools/quests_eras.py)."""
+
+    def test_quest_era_from_dependencies(self):
+        chapters = {
+            "biosphere": chapter("biosphere", [quest("circuit_org")]),
+            "c1": chapter("c1", [quest("a"), quest("b", dependencies=["a", "biosphere:circuit_org"]),
+                                 quest("c", dependencies=["a", "biosphere:circuit_org"],
+                                       dependency_requirement="one")]),
+        }
+        eras = quests_eras.quest_eras(chapters)
+        self.assertEqual((eras["c1:a"], eras["c1:b"], eras["c1:c"], eras["biosphere:circuit_org"]), (0, 3, 0, 3))
+
+    def test_book_eras(self):
+        found = quests_eras.problems()
+        self.assertEqual(found, [], "\n".join(found))
 
 
 class SnbtTests(unittest.TestCase):

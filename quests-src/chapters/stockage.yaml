@@ -81,19 +81,18 @@ quests:
       fr:
         - "Un &etiroir&r range un seul type d'objet, mais en grande quantité. Cliquez dessus avec un objet : il le mémorise. Cliquez avec une pile : il l'absorbe. Les modèles à 1, 2 ou 4 cases se juxtaposent."
         - ""
-        - "Reliez-les à un &econtrôleur&r et tous vos tiroirs deviennent un seul inventaire, accessible d'un seul endroit. C'est la voie simple : pas de réseau, pas d'énergie, juste du bois."
+        - "C'est la voie simple : pas de réseau, pas d'énergie, juste du bois. Plus tard, un &econtrôleur&r les réunira en un seul inventaire."
       en:
         - "A &edrawer&r holds a single type of item, but in great quantity. Click it with an item: it remembers it. Click with a stack: it absorbs it. Models with 1, 2 or 4 slots sit side by side."
         - ""
-        - "Link them to a &econtroller&r and all your drawers become one inventory, reachable from one spot. It is the simple path: no network, no power, just wood."
+        - "It is the simple path: no network, no power, just wood. Later on, a &econtroller&r will join them into one inventory."
     tasks:
       - {type: item, item: functionalstorage:oak_4, count: 4}
-      - {type: item, item: functionalstorage:storage_controller}
     rewards:
       - {type: item, item: functionalstorage:oak_2, count: 4}
 
   - id: compacteur
-    dependencies: [tiroirs]
+    dependencies: [tiroirs, biosphere:circuit_org]
     title: {fr: "Le tiroir compacteur", en: "The compacting drawer"}
     subtitle: {fr: "Tutoriel : compression automatique", en: "Tutorial: automatic compression"}
     icon: functionalstorage:compacting_drawer
@@ -101,13 +100,18 @@ quests:
       fr:
         - "Le &etiroir compacteur&r garde un matériau et ses formes compressées : lingot, bloc, pépite. Déposez des lingots, il les range en blocs quand c'est possible et vous les rend à l'unité quand vous les sortez."
         - ""
-        - "C'est le stockage des métaux. Une pile de lingots prend de la place, un bloc compacté en prend neuf fois moins. Sous le bois, un petit calcul bien utile."
+        - "C'est le stockage des métaux. Une pile de lingots prend de la place, un bloc compacté en prend neuf fois moins."
+        - ""
+        - "Le circuit organique ouvre aussi le &econtrôleur&r : reliez-y vos tiroirs et ils deviennent un seul inventaire, accessible d'un seul endroit."
       en:
         - "The &ecompacting drawer&r keeps a material and its compressed forms: ingot, block, nugget. Drop in ingots, it stores them as blocks when possible and returns them one by one when you take them out."
         - ""
-        - "It is metal storage. A stack of ingots takes room, a compacted block takes nine times less. Under the wood, a very useful bit of arithmetic."
+        - "It is metal storage. A stack of ingots takes room, a compacted block takes nine times less."
+        - ""
+        - "The organic circuit also unlocks the &econtroller&r: link your drawers to it and they become one inventory, reachable from one spot."
     tasks:
       - {type: item, item: functionalstorage:compacting_drawer}
+      - {type: item, item: functionalstorage:storage_controller}
     rewards:
       - {type: xp, amount: 30}
 
@@ -224,7 +228,7 @@ quests:
       - {type: item, item: pipez:improved_upgrade, count: 2}
 
   - id: laserio
-    dependencies: [intro, hydrosphere:circuit]
+    dependencies: [intro, biosphere:circuit_org]
     title: {fr: "Le réseau laser", en: "The laser network"}
     subtitle: {fr: "Tutoriel : LaserIO", en: "Tutorial: LaserIO"}
     icon: laserio:laser_node
@@ -291,7 +295,7 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: usine_tri
-    dependencies: [logistique]
+    dependencies: [logistique, magnetosphere:processeur]
     title: {fr: "Un flux qui ne s'arrête pas", en: "A flow that never stops"}
     subtitle: {fr: "Usine : améliorations de débit", en: "Factory: throughput upgrades"}
     icon: pipez:advanced_upgrade
