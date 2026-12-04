@@ -1,6 +1,6 @@
 # Guide serveur : Ysora : Genèse
 
-Pour les hébergeurs et administrateurs. Minecraft 1.21.1, NeoForge 21.1.268, pack version 0.1.0. Résumé anglais en fin de document.
+Pour les hébergeurs et administrateurs. Minecraft 1.21.1, NeoForge 21.1.268, pack version 0.1.0-alpha. Résumé anglais en fin de document.
 
 État honnête : le démarrage du pack complet sur serveur dédié a été prouvé par `packtool boot --fresh` (voir `docs/etat.md`). Les jalons du mod (Gardien du Cratère, Moteur Stellaire, Cœur du Silence) ont été testés sur serveur dédié par des scénarios automatiques. Aucun test avec de vrais joueurs, ni à plusieurs, n'a encore été fait.
 
@@ -19,8 +19,8 @@ python tools/packtool.py export
 ```
 
 Les sorties vont dans le dossier de build (`build/` par défaut, ou `build_dir` de `local.toml`) :
-- `Ysora-Genese-0.1.0.zip` : pack client, format CurseForge ;
-- `Ysora-Genese-0.1.0-server.zip` : pack serveur.
+- `Ysora-Genese-0.1.0-alpha.zip` : pack client, format CurseForge ;
+- `Ysora-Genese-0.1.0-alpha-server.zip` : pack serveur.
 
 Contenu du zip serveur, tel que l'écrit `tools/packtool.py` :
 - `mods/` : les mods des côtés `both` et `server`, plus le jar `gscore-*.jar` du mod maison ;

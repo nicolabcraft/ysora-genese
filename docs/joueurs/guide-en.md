@@ -1,6 +1,6 @@
 # Player guide: Ysora: Genesis
 
-A modpack for Minecraft 1.21.1, NeoForge 21.1.268. Pack version: 0.1.0, still in development. The last section is honest about what has been checked and what has not.
+A modpack for Minecraft 1.21.1, NeoForge 21.1.268. Pack version: 0.1.0-alpha, still in development. The last section is honest about what has been checked and what has not.
 
 This guide tells you where to go and what to aim for. It does not replace the quest book (VESTA's Log), which explains every step.
 

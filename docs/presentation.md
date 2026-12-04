@@ -12,7 +12,7 @@ Texte prêt à coller. Français d'abord, anglais ensuite. Les chiffres viennent
 
 Minecraft 1.21.1, NeoForge 21.1.268.
 
-> Pack en développement (version 0.1.0). Le contenu de l'histoire est complet, du réveil dans l'épave au boss final, et il démarre sur serveur dédié. Il n'a pas encore été joué du début à la fin par de vrais joueurs : l'équilibrage est à régler. La liste de ce qui manque est en bas de page.
+> Pack en développement (version 0.1.0-alpha). Le contenu de l'histoire est complet, du réveil dans l'épave au boss final, et il démarre sur serveur dédié. Il n'a pas encore été joué du début à la fin par de vrais joueurs : l'équilibrage est à régler. La liste de ce qui manque est en bas de page.
 
 ### L'histoire
 
@@ -84,7 +84,7 @@ Ce pack n'existe que grâce au travail des auteurs des mods qu'il rassemble. La 
 
 Minecraft 1.21.1, NeoForge 21.1.268.
 
-> Work in progress (version 0.1.0). The story content is complete, from waking up in the wreck to the final boss, and it starts on a dedicated server. It has not yet been played from start to finish by real players: balance still needs tuning. The list of what is missing is at the bottom of the page.
+> Work in progress (version 0.1.0-alpha). The story content is complete, from waking up in the wreck to the final boss, and it starts on a dedicated server. It has not yet been played from start to finish by real players: balance still needs tuning. The list of what is missing is at the bottom of the page.
 
 ### The story
 

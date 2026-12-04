@@ -1,6 +1,6 @@
 # Guide du joueur : Ysora : Genèse
 
-Pack pour Minecraft 1.21.1, NeoForge 21.1.268. Version du pack : 0.1.0, encore en développement. La dernière section dit honnêtement ce qui a été vérifié et ce qui ne l'est pas.
+Pack pour Minecraft 1.21.1, NeoForge 21.1.268. Version du pack : 0.1.0-alpha, encore en développement. La dernière section dit honnêtement ce qui a été vérifié et ce qui ne l'est pas.
 
 Ce guide dit où aller et quoi viser. Il ne remplace pas le livre de quêtes (le Journal de VESTA), qui explique chaque geste.
 
