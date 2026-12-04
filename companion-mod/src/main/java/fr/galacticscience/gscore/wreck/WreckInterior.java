@@ -4,6 +4,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,14 +36,25 @@ import net.minecraft.world.phys.Vec3;
  * is already planned. No flammable block is used: the fires of {@link WreckFire} must not eat the furniture.
  */
 final class WreckInterior {
+    private static final Logger LOGGER = LogUtils.getLogger();
     /** Half width of the aisle that stays free along the whole ship. */
     static final double AISLE = 1.9;
+    /** Sideways reach of the furniture on the skin of the hull, at the foot of the curved walls. */
+    private static final double FLANK = 4.6;
     /** Height of the partitions: they stop well under the ceiling, like the walls of a cabin deck. */
     private static final int WALL = 5;
     private static final double STEP = 0.35;
 
     private final WreckBuilder b;
     private final WreckPlan plan;
+    /** What was really placed, for the log of the build (a spot is skipped where the hull leaves no floor or no head room). */
+    private int beds;
+    private int seats;
+    private int tables;
+    private int machineCount;
+    private int containers;
+    private int pods;
+    private int consoles;
     private final BlockState white = Blocks.WHITE_CONCRETE.defaultBlockState();
     private final BlockState lightGray = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
     private final BlockState gray = Blocks.GRAY_CONCRETE.defaultBlockState();
@@ -66,25 +80,38 @@ final class WreckInterior {
     void furnish(WreckSection main, WreckSection rear) {
         furnishForward(main);
         furnishStern(rear);
+        LOGGER.info("Meridian interior: forward floor over {} blocks, stern floor over {} blocks; {} pods, {} bunks, {} tables, {} seats, {} console blocks,"
+                + " {} machines, {} containers", floorReach(main), floorReach(rear), pods, beds, tables, seats, consoles, machineCount, containers);
+    }
+
+    /** How far from the torn end the piece has a floor with head room along its axis, in blocks. */
+    private double floorReach(WreckSection s) {
+        double last = 0;
+        for (double t = 0; t <= s.length; t += 0.5) {
+            if (spot(s, t, 0) != null) {
+                last = t;
+            }
+        }
+        return last;
     }
 
     /** Cryogenic bay (flanks), passenger cabins, lounge and galley, cockpit. {@code t} counts from the break towards the nose. */
     private void furnishForward(WreckSection s) {
         cryoPods(s, new double[] {8.6, 11.0, 13.4});
-        // cabins: two on each flank behind partitions that start 15 blocks from the break, a door in each
-        double[] bounds = {15.0, 18.6, 22.2};
+        // cabins: two on each flank behind partitions that start 14 blocks from the break, a door in each
+        double[] bounds = {14.4, 17.4, 20.4};
         for (int side = -1; side <= 1; side += 2) {
             for (int i = 0; i < bounds.length - 1; i++) {
                 cabin(s, side, bounds[i], bounds[i + 1], i);
             }
             for (double t : bounds) {
-                wall(s, t, side * AISLE, t, side * 5.2, WALL, Double.NaN, Double.NaN);
+                wall(s, t, side * AISLE, t, side * 4.6, WALL, Double.NaN, Double.NaN);
             }
         }
         lounge(s);
         cockpit(s);
-        ceiling(s, 7.0, 29.0, 16);
-        wreckage(s, 4.5, 29.0, 16);
+        ceiling(s, 7.0, 25.0, 16);
+        wreckage(s, 4.5, 25.0, 16);
     }
 
     /** Engine room (machines against the walls, pillars, cables), cargo hold (containers, crates). {@code t} counts from the stern. */
@@ -105,6 +132,9 @@ final class WreckInterior {
         int z = Mth.floor(p.z);
         Integer floor = s.floorY.get(WreckSection.column(x, z));
         if (floor == null) {
+            floor = skinFloor(s, x, z, Mth.floor(p.y), rs);
+        }
+        if (floor == null) {
             return null;
         }
         int head = 0;
@@ -112,6 +142,24 @@ final class WreckInterior {
             head++;
         }
         return head >= 3 ? new Spot(x, floor + 1, z, head) : null;
+    }
+
+    /**
+     * The floor of a column the voxelization left without deck: the flanks of the cabin deck, where the deck line meets the curve of the
+     * hull. There the hull skin itself is the floor (a step of the skin, a block or two under the deck line). Only inside the hull
+     * ({@link #FLANK} sideways at most), where the first solid block under a free cell is the skin and not the ground outside.
+     */
+    @Nullable
+    private Integer skinFloor(WreckSection s, int x, int z, int deckY, double rs) {
+        if (Math.abs(rs) > FLANK) {
+            return null;
+        }
+        for (int y = deckY + 1; y >= deckY - 3; y--) {
+            if (!plan.get(x, y, z).isAir() && plan.get(x, y + 1, z).isAir()) {
+                return y;
+            }
+        }
+        return null;
     }
 
     private boolean free(int x, int y, int z) {
@@ -237,6 +285,7 @@ final class WreckInterior {
         if (floor == null || floor + 1 != head.y || !free(fx, head.y, fz) || !free(fx, head.y + 1, fz) || !free(head.x, head.y, head.z)) {
             return false;
         }
+        beds++;
         plan.put(head.x, head.y, head.z, bed.setValue(BedBlock.FACING, d).setValue(BedBlock.PART, BedPart.HEAD));
         plan.put(fx, head.y, fz, bed.setValue(BedBlock.FACING, d).setValue(BedBlock.PART, BedPart.FOOT));
         return true;
@@ -250,6 +299,7 @@ final class WreckInterior {
     /** A stone post with a plate on it: a table that does not burn. */
     private void table(Spot spot) {
         if (put(spot, 0, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState())) {
+            tables++;
             put(spot, 1, Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE.defaultBlockState());
         }
     }
@@ -257,6 +307,7 @@ final class WreckInterior {
     /** A seat of dark stairs facing the given way, upside down now and then (it came loose in the fall). */
     private void seat(Spot spot, Direction facing) {
         boolean loose = b.hash(spot.x, spot.y, spot.z, 64) < 0.2;
+        seats++;
         put(spot, 0, Blocks.POLISHED_BLACKSTONE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, facing)
                 .setValue(StairBlock.HALF, loose ? Half.TOP : Half.BOTTOM));
     }
@@ -273,6 +324,7 @@ final class WreckInterior {
                     continue;
                 }
                 boolean whole = ((i + side) & 1) == 0;
+                pods++;
                 put(spot, 0, iron);
                 put(spot, 1, whole ? Blocks.BLUE_ICE.defaultBlockState() : null);
                 put(spot, 2, whole ? glass : (b.hash(spot.x, spot.y, spot.z, 65) < 0.5 ? Blocks.TINTED_GLASS.defaultBlockState() : null));
@@ -290,7 +342,7 @@ final class WreckInterior {
 
     private void lounge(WreckSection s) {
         for (int side = -1; side <= 1; side += 2) {
-            for (double t : new double[] {24.0, 27.0}) {
+            for (double t : new double[] {22.4, 24.4}) {
                 Spot at = spot(s, t, side * 3.2);
                 if (at == null) {
                     continue;
@@ -311,7 +363,7 @@ final class WreckInterior {
         }
         // the galley counter: a run of stone and appliances along the hull, on the cabin side of the lounge
         for (int side = -1; side <= 1; side += 2) {
-            for (double t = 22.6; t < 23.6; t += 0.5) {
+            for (double t = 20.8; t < 21.8; t += 0.5) {
                 Spot spot = spot(s, t, side * 4.3);
                 if (spot == null) {
                     continue;
@@ -335,18 +387,20 @@ final class WreckInterior {
     private void cockpit(WreckSection s) {
         Direction d = along(s);
         for (double rs : new double[] {-1.4, 1.4}) {
-            Spot spot = spot(s, 27.6, rs);
+            Spot spot = spot(s, 25.2, rs);
             if (spot != null) {
+                seats++;
                 put(spot, 0, Blocks.POLISHED_BLACKSTONE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, d));
             }
         }
         Block radio = WreckBuilder.adAstraBlock("radio");
         for (double rs = -3.0; rs <= 3.0; rs += 0.5) {
-            Spot spot = spot(s, 29.2, rs);
+            Spot spot = spot(s, 26.4, rs);
             if (spot == null) {
                 continue;
             }
             if (put(spot, 0, black)) {
+                consoles++;
                 double h = b.hash(spot.x, spot.y, spot.z, 67);
                 put(spot, 1, h < 0.4 ? Blocks.CYAN_STAINED_GLASS.defaultBlockState() : h < 0.55 ? Blocks.SEA_LANTERN.defaultBlockState()
                         : h < 0.7 && radio != null ? radio.defaultBlockState() : null);
@@ -380,6 +434,7 @@ final class WreckInterior {
                     continue;
                 }
                 Block machine = i == 0 ? coal : i == 1 ? compressor : null;
+                machineCount++;
                 if (machine != null) {
                     put(spot, 0, machine.defaultBlockState());
                     put(spot, 1, i == 1 ? null : black);
@@ -415,7 +470,7 @@ final class WreckInterior {
                 continue;
             }
             if (b.hash(spot.x, spot.y, spot.z, 69) < 0.5 && free(spot.x, spot.y, spot.z)) {
-                b.placeBarrel(spot.pos(), at[1] > 0 ? WreckBuilder.CARGO : WreckBuilder.LAB);
+                b.placeBarrel(spot.pos(), at[1] > 0 ? WreckBuilder.CARGO : WreckBuilder.GALLEY);
             } else {
                 put(spot, 0, Blocks.BARREL.defaultBlockState());
             }
@@ -445,6 +500,7 @@ final class WreckInterior {
         if (origin == null) {
             return;
         }
+        containers++;
         BlockState colour = n % 3 == 0 ? orange : n % 3 == 1 ? lightGray : white;
         int top = origin.y + height - 1;
         for (int dx = 0; dx <= 1; dx++) {

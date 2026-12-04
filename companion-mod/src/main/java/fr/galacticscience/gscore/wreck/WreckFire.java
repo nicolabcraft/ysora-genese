@@ -37,8 +37,11 @@ public final class WreckFire {
     /** Out of ten, the share of fires that stand on netherrack (the others on a magma block, which glows through the flames). */
     private static final double NETHERRACK = 0.6;
     /** Radius around the wake cell where nothing burns, and distance to the way to the module. */
-    private static final double WAKE_CLEAR = 9.0;
-    private static final double ROUTE_CLEAR = 5.0;
+    private static final double WAKE_CLEAR = 18.0;
+    private static final double ROUTE_BAND = 15.0;
+    private static final double ROUTE_BEYOND = 12.0;
+    /** Cosine of the angle (from the direction of the module) under which a column is on the side that faces the module. */
+    private static final double FACING = 0.15;
 
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
@@ -99,23 +102,21 @@ public final class WreckFire {
      * smoke columns from signal fires, so that the wreck smokes from far away.
      */
     void place(WreckSection main, WreckSection rear) {
-        // inside: along the flanks of the torn ends and of the engine room, out of the aisle
-        for (int i = 0; i < 4; i++) {
-            interiorFire(main, 1.5 + b.random.nextDouble() * 5.0, side(i) * (3.0 + b.random.nextDouble() * 1.4));
-        }
-        for (int i = 0; i < 4; i++) {
+        // inside: along the flanks of the engine room and of the hold, out of the aisle
+        // (the section the player wakes in stays clear: its torn end is the way out)
+        for (int i = 0; i < 8; i++) {
             interiorFire(rear, 11.0 + b.random.nextDouble() * 12.0, side(i) * (3.2 + b.random.nextDouble() * 1.2));
         }
         // outside: along both pieces, on both sides, near the torn ends, and in the crater
         for (WreckSection s : List.of(main, rear)) {
-            for (int i = 0; i < 12; i++) {
+            for (int i = 0; i < 60; i++) {
                 double t = -3.0 + b.random.nextDouble() * (s.length + 6.0);
                 double rs = side(i) * (6.5 + b.random.nextDouble() * 5.0);
                 Vec3 p = s.at(t, rs, 0);
                 groundFire(Mth.floor(p.x), Mth.floor(p.z));
             }
         }
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < 80; i++) {
             double angle = b.random.nextDouble() * Math.PI * 2;
             double distance = 4 + b.random.nextDouble() * 15;
             groundFire(b.cx + (int) Math.round(Math.cos(angle) * distance), b.cz + (int) Math.round(Math.sin(angle) * distance));
@@ -134,11 +135,18 @@ public final class WreckFire {
         return (i & 1) == 0 ? 1 : -1;
     }
 
-    /** True when the column is out of the way from the wake cell to the module (and a few blocks away from the wake cell itself). */
+    /**
+     * True when the column is out of the way from the wake cell to the module. The player does not walk the straight line: the hull and
+     * the crater send the way round, and it often leaves the wreck by the torn end behind the wake cell. So three things stay clear:
+     * the disc of {@link #WAKE_CLEAR} blocks round the wake cell, the whole half of the plane that faces the module (the way goes through
+     * it whatever the terrain does), and a band of {@link #ROUTE_BAND} blocks on each side of the line to the module. Fires burn on the
+     * other half, all round the pieces and in the far half of the crater.
+     */
     private boolean clearOfWay(int x, int z) {
         double dx = x + 0.5 - (wake.getX() + 0.5);
         double dz = z + 0.5 - (wake.getZ() + 0.5);
-        if (Math.hypot(dx, dz) < WAKE_CLEAR) {
+        double distance = Math.hypot(dx, dz);
+        if (distance < WAKE_CLEAR) {
             return false;
         }
         if (pad == null) {
@@ -146,9 +154,15 @@ public final class WreckFire {
         }
         double ex = pad.getX() - wake.getX();
         double ez = pad.getZ() - wake.getZ();
-        double length2 = ex * ex + ez * ez;
-        double f = length2 < 1.0 ? 0.0 : Mth.clamp((dx * ex + dz * ez) / length2, 0.0, 1.0);
-        return Math.hypot(dx - ex * f, dz - ez * f) >= ROUTE_CLEAR;
+        double length = Math.hypot(ex, ez);
+        if (length < 1.0) {
+            return true;
+        }
+        double along = (dx * ex + dz * ez) / length;
+        double lateral = Math.abs(dx * ez - dz * ex) / length;
+        boolean facing = along / distance > FACING && along <= length + ROUTE_BEYOND;
+        boolean band = lateral < ROUTE_BAND && along > -ROUTE_BEYOND && along <= length + ROUTE_BEYOND;
+        return !facing && !band;
     }
 
     /** A fire on the ground at the column, on the hidden fuel that replaces the top block. Not on the hull, the debris or the module. */
