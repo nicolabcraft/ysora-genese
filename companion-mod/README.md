@@ -408,6 +408,8 @@ Type de structure `gscore:civilization` (`fr.galacticscience.gscore.civilization
 - Espacement et biomes : `worldgen/structure_set/civ_*.json` et l'étiquette de biomes `ysora:has_civilization`.
 - Pour tester : `place structure ysora:<id> <x y z>` (après un `forceload add`), `locate structure ysora:<id>`, `gscore oxygen at <x y z>`. `/place structure ysora:domed_colony` marche aussi près de l'origine (les limites de distance et de relief ne valent que pour la génération naturelle).
 
+**Zone sans danger autour du départ.** Aucune structure, de ce mod ou d'un autre (donjons, forteresses, caveaux et leurs boss, Warden du Caveau compris), ne commence à moins de `[spawnZone] radius` blocs (256 par défaut, 0 pour couper) du point d'apparition du monde, de la case de réveil, du point d'impact ou du dôme de secours, sauf celles de l'étiquette `ysora:allowed_near_spawn` (abri, poste, colonie, villages vanilla, portails en ruine, ruines de sentier ; l'étiquette se complète par datapack). Le point d'apparition suit `/setworldspawn`. 256 blocs = 16 chunks, plus que les chunks chargés à la création du monde (environ 176 blocs) et que la distance de simulation. Un mixin (`ChunkGeneratorMixin`) refuse le départ de la structure dans `ChunkGenerator.tryGenerateStructure`, ce que le générateur sait déjà faire : un jeu de plusieurs structures retombe sur la suivante, et `locate` ne voit rien là. Le test porte sur le chunk où la structure commence, une très grande structure née dehors peut déborder. Un monde qui n'est pas encore initialisé (son premier chunk est généré pendant la recherche du spawn) refuse tout ce qui n'est pas autorisé. Ni `/place structure` ni ce qui existe déjà dans un monde n'est touché. À l'arrêt du serveur, le journal dit `[GS-SPAWNZONE] N structure starts refused around the spawn: id=n ...`.
+
 ## L'écran titre
 
 Tout est dans le mod, sans pack de ressources à part ni FancyMenu.
@@ -544,6 +546,12 @@ Section `[wreck]` (dans `gscore-server.toml`) :
 | Clé | Défaut | Rôle |
 |---|---|---|
 | `enabled` | `true` | construit l'épave et fixe le point d'apparition à la création d'un monde. La commande `/gscore wreck place` marche dans tous les cas |
+
+Section `[spawnZone]` (dans `gscore-server.toml`) :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `radius` | `256` | rayon (0 à 2048) de la zone autour du départ où aucune structure n'est générée hors de l'étiquette `ysora:allowed_near_spawn`. 0 coupe la zone. Ne vaut que pour les chunks générés après le changement |
 
 Fichier serveur `serverconfig/gscore-boss-server.toml` (Gardien du Cratère), section `[crater_guardian]` :
 

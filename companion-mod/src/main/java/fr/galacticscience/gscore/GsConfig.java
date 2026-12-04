@@ -25,6 +25,8 @@ public final class GsConfig {
     public static final ModConfigSpec.BooleanValue WRECK_ENABLED;
     public static final ModConfigSpec.BooleanValue INTRO_ENABLED;
 
+    public static final ModConfigSpec.IntValue SPAWN_SAFE_RADIUS;
+
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
@@ -78,6 +80,18 @@ public final class GsConfig {
                         "with its tank full, and VESTA tells the story (the crash cinematic itself is a client setting).",
                         "False: new players spawn at the world spawn point like in any world. The commands /gscore intro still work.")
                 .define("introEnabled", true);
+        builder.pop();
+
+        builder.comment("Structures around the point where players start.").push("spawnZone");
+        SPAWN_SAFE_RADIUS = builder
+                .comment("Radius in blocks of the zone around the world spawn, the wreck and the emergency dome where no structure is",
+                        "generated except the ones in the tag ysora:allowed_near_spawn (shelters, colonies, quiet vanilla ruins).",
+                        "It covers every structure of every mod (dungeons, bosses, vaults, fortresses). 256 blocks = 16 chunks:",
+                        "more than the chunks loaded when a world is created (about 176 blocks) and than the simulation distance.",
+                        "The test is made on the chunk where the structure starts, a very large structure that starts outside can still reach in.",
+                        "Only applies to chunks generated from now on, a world already explored keeps its structures. 0 turns the zone off.",
+                        "/place structure is never blocked.")
+                .defineInRange("radius", 256, 0, 2048);
         builder.pop();
 
         SPEC = builder.build();

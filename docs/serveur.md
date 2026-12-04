@@ -114,6 +114,12 @@ Section `[wreck]` :
 |---|---|---|
 | `enabled` | `true` | construit l'épave et fixe le point d'apparition à la création d'un monde |
 
+Section `[spawnZone]` :
+
+| Clé | Défaut | Rôle |
+|---|---|---|
+| `radius` | `256` | rayon (0 à 2048) autour du point d'apparition, de l'épave et du dôme où aucune structure (de n'importe quel mod) n'est générée, sauf celles de l'étiquette `ysora:allowed_near_spawn`. 0 coupe la zone. Ne vaut que pour les chunks générés après le changement |
+
 ### `gscore-gate-server.toml`, section `[gate]`
 
 | Clé | Défaut | Rôle |
