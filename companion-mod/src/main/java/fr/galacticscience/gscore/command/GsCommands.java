@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /gscore stage get|set}, {@code /gscore wreck place [pos]}, {@code /gscore wreck probe <start> [raw]}, {@code /gscore guardian summon <pos>},
- * {@code /gscore vesta <id> [players]} (VESTA says a line, ignoring the anti-repetition rules) and
+ * {@code /gscore colony probe <pos>} (describes a domed colony), {@code /gscore vesta <id> [players]} (VESTA says a line, ignoring the anti-repetition rules) and
  * {@code /gscore intro [players]} (plays the crash cinematic again; {@code intro test} checks the first arrival with a fake player).
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
@@ -65,6 +65,10 @@ public final class GsCommands {
                                         .executes(context -> probeWreck(context, BlockPosArgument.getBlockPos(context, "start"), false))
                                         .then(Commands.literal("raw")
                                                 .executes(context -> probeWreck(context, BlockPosArgument.getBlockPos(context, "start"), true))))))
+                .then(Commands.literal("colony")
+                        .then(Commands.literal("probe")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .executes(context -> probeColony(context, BlockPosArgument.getBlockPos(context, "pos"))))))
                 .then(Commands.literal("vesta")
                         .then(Commands.argument("id", StringArgumentType.word())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggest(VestaLines.ids(), builder))
@@ -128,6 +132,36 @@ public final class GsCommands {
         com.mojang.logging.LogUtils.getLogger().info(line);
         source.sendSuccess(() -> Component.literal(line), false);
         return 1;
+    }
+
+    /** Test of a domed colony: describes the one around the column of the position (height ignored) (see {@code ColonyPiece#describe}). */
+    private static int probeColony(CommandContext<CommandSourceStack> context, BlockPos pos) {
+        CommandSourceStack source = context.getSource();
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        // the centre of a colony lies up to 24 blocks from the middle of its chunk, at any height: look around the position
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+              for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y += 16) {
+                net.minecraft.world.level.levelgen.structure.StructureStart start = level.structureManager().getStructureWithPieceAt(
+                        new BlockPos(pos.getX() + dx * 24, y, pos.getZ() + dz * 24), fr.galacticscience.gscore.oxygen.OxygenRules.BREATHABLE_DOMES);
+                if (!start.isValid()) {
+                    continue;
+                }
+                for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : start.getPieces()) {
+                    if (piece instanceof fr.galacticscience.gscore.colony.ColonyPiece colony) {
+                        String line = colony.describe(level);
+                        com.mojang.logging.LogUtils.getLogger().info(line);
+                        source.sendSuccess(() -> Component.literal(line), false);
+                        return 1;
+                    }
+                }
+              }
+            }
+        }
+        String none = "[GS-COLONY] no colony near " + pos.toShortString() + " (chunk loaded: " + level.hasChunkAt(pos) + ")";
+        com.mojang.logging.LogUtils.getLogger().info(none);
+        source.sendFailure(Component.literal(none));
+        return 0;
     }
 
     private static int vesta(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> players) {
