@@ -106,3 +106,183 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: pomme
+    dependencies: [gemme]
+    title: {fr: "Pomme assombrie", en: "Darkened apple"}
+    icon: evilcraft:darkened_apple
+    description:
+      fr:
+        - "La &epomme assombrie&r est un fruit des forêts d'Evil : elle sert d'ingrédient à la plupart des recettes d'EvilCraft. Plantez l'&esapling mort-vivant&r pour en produire à grande échelle."
+        - ""
+        - "Pas de pommes sans gemme sombre en poche."
+      en:
+        - "The &edarkened apple&r is a fruit of the Evil forests: it is an ingredient in most EvilCraft recipes. Plant the &eundead sapling&r to produce it at scale."
+        - ""
+        - "No apples without a dark gem in your pocket."
+    tasks:
+      - {type: item, item: "evilcraft:darkened_apple"}
+      - {type: item, item: "evilcraft:undead_sapling"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "evilcraft:dark_gem", count: 4}
+
+  - id: livre_ombres
+    dependencies: [gemme]
+    title: {fr: "Les origines des ténèbres", en: "Origins of Darkness"}
+    icon: evilcraft:origins_of_darkness
+    description:
+      fr:
+        - "&eLes origines des ténèbres&r est le guide du mod : recettes, rituels, créatures. Gardez-le en main, il se met à jour avec ce que vous avez découvert."
+        - ""
+        - "Le livre est un guide, pas une corvée : une seule consultation suffit."
+      en:
+        - "&eOrigins of Darkness&r is the mod's guide: recipes, rituals, creatures. Keep it in hand, it updates with what you have discovered."
+        - ""
+        - "The book is a guide, not a chore: one look is enough."
+    tasks:
+      - {type: item, item: "evilcraft:origins_of_darkness"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "evilcraft:dark_gem", count: 2}
+
+  - id: sang_seau
+    dependencies: [extracteur]
+    title: {fr: "Sang en bouteille", en: "Bottled blood"}
+    icon: evilcraft:bucket_blood
+    description:
+      fr:
+        - "Le &esang&r est le carburant d'EvilCraft : un extracteur sur un monstre ou un seau de sang suffit. Avec un seau, vous pouvez verser une mare à côté de l'infuseur."
+        - ""
+        - "Une rangée de &epièges à pointes&r (le piège à plaques) produit du sang en continu."
+      en:
+        - "&eBlood&r is EvilCraft's fuel: an extractor on a mob or a blood bucket is enough. With a bucket you can pour a pool next to the infuser."
+        - ""
+        - "A row of &espiked plates&r (the plate trap) produces blood continuously."
+    tasks:
+      - {type: item, item: "evilcraft:bucket_blood"}
+      - {type: item, item: "evilcraft:spiked_plate", count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: sang_dur
+    dependencies: [extracteur]
+    title: {fr: "Sang durci", en: "Hardened blood"}
+    icon: evilcraft:hardened_blood
+    description:
+      fr:
+        - "Le &esang durci&r est du sang qui a séché sur une pierre. C'est la base des armes et des outils sanglants, et un matériau solide pour la construction."
+        - ""
+        - "Versez un seau de sang sur de l'eau pour le fabriquer sans effort."
+      en:
+        - "&eHardened blood&r is blood dried on stone. It is the base of bloody weapons and tools, and a solid building material."
+        - ""
+        - "Pour a bucket of blood on water to make it effortlessly."
+    tasks:
+      - {type: item, item: "evilcraft:hardened_blood", count: 8}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "evilcraft:hardened_blood", count: 8}
+
+  - id: orbe_sang
+    dependencies: [extracteur]
+    title: {fr: "Orbe de sang", en: "Blood orb"}
+    icon: evilcraft:blood_orb_filled
+    description:
+      fr:
+        - "L'&eorbe de sang&r stocke le sang d'un ennemi pour le déverser plus tard. Elle sert aux recettes qui veulent une quantité exacte de sang et aux rituels."
+        - ""
+        - "Remplissez-la près de l'infuseur pour gagner du temps."
+      en:
+        - "The &eblood orb&r stores an enemy's blood to pour later. It serves recipes that want an exact amount of blood and rituals."
+        - ""
+        - "Fill it near the infuser to save time."
+    tasks:
+      - {type: item, item: "evilcraft:blood_orb_filled"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "evilcraft:dark_gem", count: 4}
+
+  - id: sceptre
+    dependencies: [extracteur]
+    optional: true
+    title: {fr: "Le sceptre du tonnerre", en: "Sceptre of thunder"}
+    icon: evilcraft:sceptre_of_thunder
+    description:
+      fr:
+        - "Le &esceptre du tonnerre&r appelle la foudre à la demande. Il consomme un conteneur de météo orageuse à chaque coup : gardez-en quelques-uns sur vous."
+        - ""
+        - "Visez de loin, la foudre ne fait pas le tri."
+      en:
+        - "The &esceptre of thunder&r calls lightning on demand. It uses up a stormy weather container with each strike: keep a few on you."
+        - ""
+        - "Aim from afar, lightning does not pick sides."
+    tasks:
+      - {type: item, item: "evilcraft:sceptre_of_thunder"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: promesses
+    dependencies: [extracteur]
+    title: {fr: "Les promesses", en: "Promises"}
+    icon: evilcraft:promise_speed_0
+    description:
+      fr:
+        - "Les &epromesses&r améliorent l'infuseur, l'extracteur ou l'accumulateur en échange de ténèbres : vitesse, efficacité, niveau. Chaque palier supérieur coûte plus cher que le précédent."
+        - ""
+        - "Montez la vitesse en premier : elle économise tout le reste."
+      en:
+        - "&ePromises&r upgrade the infuser, extractor or accumulator in exchange for darkness: speed, efficiency, tier. Each higher tier costs more than the last."
+        - ""
+        - "Raise speed first: it saves everything else."
+    tasks:
+      - {type: item, item: "evilcraft:promise_speed_0"}
+      - {type: item, item: "evilcraft:promise_efficiency_0"}
+      - {type: item, item: "evilcraft:promise_tier_1"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: accumulateur
+    dependencies: [promesses]
+    optional: true
+    title: {fr: "L'accumulateur sanguin", en: "The sanguinary accumulator"}
+    icon: evilcraft:sanguinary_environmental_accumulator
+    description:
+      fr:
+        - "L'&eaccumulateur d'environnement sanguin&r change la météo, le temps ou la matière des blocs autour de lui avec des cœurs d'accumulation. Un accumulateur à la lisière de la serre règle la pluie pour vous."
+        - ""
+        - "Les piédestaux de sang renforcent l'effet."
+      en:
+        - "The &esanguinary environmental accumulator&r changes weather, time or block matter around it using accumulation cores. One on the edge of the greenhouse sets the rain for you."
+        - ""
+        - "Blood pedestals boost the effect."
+    tasks:
+      - {type: item, item: "evilcraft:sanguinary_environmental_accumulator"}
+      - {type: item, item: "evilcraft:environmental_accumulation_core"}
+      - {type: item, item: "evilcraft:sanguinary_pedestal_0"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: croix_reliquaire
+    dependencies: [tome]
+    optional: true
+    title: {fr: "Croix de la miséricorde", en: "Mercy cross"}
+    icon: reliquary:mercy_cross
+    description:
+      fr:
+        - "La &ecroix de la miséricorde&r frappe les morts-vivants avec une force sacrée. Plus propre que l'épée de lumière, elle est une bonne arme de départ face aux zombies de nuit."
+        - ""
+        - "Un petit sort d'alkahestie finit de la rendre utile."
+      en:
+        - "The &emercy cross&r strikes the undead with sacred force. Cleaner than a light sword, it is a good starter weapon against night zombies."
+        - ""
+        - "A small alkahestry spell finishes making it useful."
+    tasks:
+      - {type: item, item: "reliquary:mercy_cross"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "reliquary:glowing_water", count: 2}

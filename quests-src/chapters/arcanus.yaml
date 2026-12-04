@@ -104,3 +104,209 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: poussiere
+    dependencies: [cristaux]
+    title: {fr: "Poudre de cristal", en: "Crystal dust"}
+    icon: forbidden_arcanus:arcane_crystal_dust
+    description:
+      fr:
+        - "La &epoudre de cristal arcanique&r s'obtient en broyant les cristaux. C'est la base des rituels et de la forge : sans elle, ni lingot de deorum, ni runes."
+        - ""
+        - "Conservez toujours une pile de poudre dans votre coffre de rituels."
+      en:
+        - "&eArcane crystal dust&r comes from crushing crystals. It is the base of rituals and the forge: without it, no deorum ingot, no runes."
+        - ""
+        - "Always keep a stack of dust in your ritual chest."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:arcane_crystal_dust", count: 8}
+      - {type: item, item: "forbidden_arcanus:arcane_crystal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "forbidden_arcanus:arcane_crystal_dust", count: 4}
+
+  - id: rune
+    dependencies: [cristaux]
+    title: {fr: "Les runes", en: "Runes"}
+    icon: forbidden_arcanus:rune
+    description:
+      fr:
+        - "La &erune&r est l'ingrédient qui structure la forge : chaque palier de forge compte les runes autour de l'enclume. Faites-en une réserve."
+        - ""
+        - "Les pierres runiques se posent sur des piédestaux pour déclencher des rituels précis."
+      en:
+        - "The &erune&r is the ingredient that structures the forge: each forge tier counts the runes around the anvil. Keep a stock."
+        - ""
+        - "Rune stones are placed on pedestals to trigger specific rituals."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:rune", count: 4}
+      - {type: item, item: "forbidden_arcanus:darkstone_pedestal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: piedestal
+    dependencies: [rune]
+    title: {fr: "Piédestaux et rituels", en: "Pedestals and rituals"}
+    icon: forbidden_arcanus:darkstone_pedestal
+    description:
+      fr:
+        - "Les &epiédestaux de pierre sombre&r entourent le cercle du rituel. Placez les objets sur eux, posez au centre l'objet à transformer, et jetez la poussière : le rituel se déclenche si tout est exact."
+        - ""
+        - "Vérifiez que vous avez quatre piédestaux au moins avant de verser la poudre."
+      en:
+        - "The &edarkstone pedestals&r surround the ritual circle. Place the items on them, put the item to transform in the centre, and cast the dust: the ritual starts if everything is exact."
+        - ""
+        - "Check that you have at least four pedestals before pouring the dust."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:darkstone_pedestal", count: 4}
+      - {type: item, item: "forbidden_arcanus:rune", count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: ame
+    dependencies: [forge]
+    title: {fr: "Âmes et extracteur", en: "Souls and extractor"}
+    icon: forbidden_arcanus:soul_extractor
+    description:
+      fr:
+        - "L'&eextracteur d'âmes&r tire une âme d'une créature et la stocke dans une fiole. Les âmes servent à la forge d'armes spéciales. Placez-le près d'un piège à monstres : il siphonne les âmes à chaque victime."
+        - ""
+        - "Une âme faible se fait avec un monstre ordinaire, une forte demande une victime plus coriace."
+      en:
+        - "The &esoul extractor&r draws a soul from a creature and stores it in a phial. Souls feed the forge for special weapons. Place it near a mob trap: it siphons a soul from each victim."
+        - ""
+        - "A weak soul comes from an ordinary mob, a strong one needs a tougher victim."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:soul_extractor"}
+      - {type: item, item: "forbidden_arcanus:soul"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: stella
+    dependencies: [forge]
+    optional: true
+    title: {fr: "L'étoile éternelle", en: "The eternal stella"}
+    icon: forbidden_arcanus:eternal_stella
+    description:
+      fr:
+        - "L'&eétoile éternelle&r est un objet rare qui se forge sans être consommé : elle sert de catalyseur à des recettes spéciales. Une seule pour toute la partie."
+        - ""
+        - "Rangez-la précieusement, sa recette est coûteuse."
+      en:
+        - "The &eeternal stella&r is a rare item forged without being consumed: it acts as a catalyst for special recipes. Only one for the whole game."
+        - ""
+        - "Store it carefully, its recipe is expensive."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:eternal_stella"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: orbe_xp
+    dependencies: [forge]
+    optional: true
+    title: {fr: "L'orbe d'expérience pétrifiée", en: "The xpetrified orb"}
+    icon: forbidden_arcanus:xpetrified_orb
+    description:
+      fr:
+        - "L'&eorbe d'expérience pétrifiée&r stocke vos niveaux : sacrifiez-les à la forge, récupérez-les plus tard. Pratique pour garder des niveaux entre deux séances d'enchantement."
+        - ""
+        - "En dessous de 30 niveaux, le gain est faible."
+      en:
+        - "The &expetrified orb&r stores your levels: sacrifice them at the forge, recover them later. Handy to keep levels between two enchanting sessions."
+        - ""
+        - "Below 30 levels the gain is small."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:xpetrified_orb"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: xp_levels, amount: 2}
+
+  - id: armure_tyr
+    dependencies: [deorum]
+    optional: true
+    title: {fr: "Armure de Tyr", en: "Tyr armour"}
+    icon: forbidden_arcanus:tyr_chestplate
+    description:
+      fr:
+        - "L'&earmure de Tyr&r est forgée au deorum. Elle donne de la résistance aux sorts et se porte bien avec une arme à enchantement. Une transition solide avant l'armure draconique."
+        - ""
+        - "Reforgez les pièces abîmées plutôt que de les jeter."
+      en:
+        - "&eTyr armour&r is forged from deorum. It resists spells and pairs well with an enchanted weapon. A solid transition before draconic armour."
+        - ""
+        - "Reforge damaged pieces rather than discarding them."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:tyr_helmet"}
+      - {type: item, item: "forbidden_arcanus:tyr_chestplate"}
+      - {type: item, item: "forbidden_arcanus:tyr_leggings"}
+      - {type: item, item: "forbidden_arcanus:tyr_boots"}
+    rewards:
+      - {type: xp, amount: 70}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: armure_draco
+    dependencies: [armure_tyr]
+    optional: true
+    title: {fr: "Armure draco-arcanique", en: "Draco Arcanus armour"}
+    icon: forbidden_arcanus:draco_arcanus_chestplate
+    description:
+      fr:
+        - "L'&earmure draco-arcanique&r vient après celle de Tyr : écailles de dragon et cristaux de qualité. Elle accorde une résistance au feu et un bonus de santé."
+        - ""
+        - "Ses pièces réclament de la poudre d'écailles de dragon, que seul un combat de dragon donne."
+      en:
+        - "&eDraco Arcanus armour&r comes after Tyr's: dragon scales and quality crystals. It grants fire resistance and a health bonus."
+        - ""
+        - "Its pieces need dragon scale dust, which only a dragon fight yields."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:draco_arcanus_helmet"}
+      - {type: item, item: "forbidden_arcanus:draco_arcanus_chestplate"}
+      - {type: item, item: "forbidden_arcanus:draco_arcanus_leggings"}
+      - {type: item, item: "forbidden_arcanus:draco_arcanus_boots"}
+    rewards:
+      - {type: xp, amount: 90}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: orchidee
+    dependencies: [cristaux]
+    optional: true
+    title: {fr: "L'orchidée jaune", en: "The yellow orchid"}
+    icon: forbidden_arcanus:yellow_orchid
+    description:
+      fr:
+        - "L'&eorchidée jaune&r pousse dans les forêts de la bonne teinte et donne de l'or arcanique à la forge. Elle sert aussi de composant de rituel pour l'or de deorum."
+        - ""
+        - "Cueillez-la avec précaution : elle repousse lentement."
+      en:
+        - "The &eyellow orchid&r grows in the right-hued forests and gives arcane gold at the forge. It also serves as a ritual component for deorum gold."
+        - ""
+        - "Pick it carefully: it regrows slowly."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:yellow_orchid", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "forbidden_arcanus:arcane_crystal_dust", count: 4}
+
+  - id: etoile_sombre
+    dependencies: [forge, eveil:decode]
+    optional: true
+    title: {fr: "L'étoile du Nether sombre", en: "The dark Nether star"}
+    icon: forbidden_arcanus:dark_nether_star
+    description:
+      fr:
+        - "L'&eétoile du Nether sombre&r est une étoile de Nether corrompue : indispensable à la plupart des objets de fin de chaîne du mod. Sa recette demande un fragment décodé dans notre pack."
+        - ""
+        - "Gardez-la pour un objet rare, pas pour le premier venu."
+      en:
+        - "The &edark Nether star&r is a corrupted Nether star: required for most end-of-chain items of the mod. Its recipe asks for a decoded fragment in our pack."
+        - ""
+        - "Save it for a rare item, not the first that comes along."
+    tasks:
+      - {type: item, item: "forbidden_arcanus:dark_nether_star"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere5}
