@@ -4,6 +4,8 @@ import fr.galacticscience.gscore.GsCore;
 import fr.galacticscience.gscore.archive.ArchitectRuinStructure;
 import fr.galacticscience.gscore.civilization.CivilizationPiece;
 import fr.galacticscience.gscore.civilization.CivilizationStructure;
+import fr.galacticscience.gscore.colony.ColonyPiece;
+import fr.galacticscience.gscore.colony.ColonyStructure;
 import fr.galacticscience.gscore.civilization.ShaftPiece;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -11,7 +13,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Worldgen registrations of the mod: the ruins of the Architects and the underground civilizations. */
+/** Worldgen registrations of the mod: the ruins of the Architects, the underground civilizations and the domed colonies. */
 public final class ModStructures {
     public static final DeferredRegister<StructureType<?>> TYPES =
             DeferredRegister.create(Registries.STRUCTURE_TYPE, GsCore.MOD_ID);
@@ -33,6 +35,12 @@ public final class ModStructures {
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> SHAFT_PIECE =
             PIECES.register("civilization_shaft", () -> (StructurePieceType.ContextlessType) ShaftPiece::new);
+
+    public static final DeferredHolder<StructureType<?>, StructureType<ColonyStructure>> COLONY =
+            TYPES.register("domed_colony", () -> () -> ColonyStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> COLONY_PIECE =
+            PIECES.register("domed_colony", () -> (StructurePieceType.ContextlessType) ColonyPiece::new);
 
     private ModStructures() {
     }

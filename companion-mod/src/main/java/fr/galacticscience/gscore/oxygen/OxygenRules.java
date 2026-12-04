@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import earth.terrarium.adastra.api.events.AdAstraEvents;
 import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.api.GenesisApi;
+import fr.galacticscience.gscore.colony.ColonyPiece;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +25,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 /**
  * Who breathes in the overworld of Ysora. Ad Astra declares the overworld airless (datapack override of its planet
@@ -53,6 +56,9 @@ public final class OxygenRules {
             ResourceLocation.fromNamespaceAndPath("gscore", "breathable"));
     /** Highest block where the air of a structure is breathable (the shaft of a civilization goes up to the surface). */
     public static final int BREATHABLE_MAX_Y = 16;
+    /** Structures with a domed volume of air on the surface (the colonies): the air is the shape of the dome, at any height. */
+    public static final TagKey<Structure> BREATHABLE_DOMES = TagKey.create(Registries.STRUCTURE,
+            ResourceLocation.fromNamespaceAndPath("gscore", "breathable_domes"));
 
     /** Hooks the entity rule and the leaf rule into Ad Astra. Called once at setup. */
     public static void register() {
@@ -92,12 +98,12 @@ public final class OxygenRules {
                 && GenesisApi.getStageUnsafe() >= OxygenConfig.AIR_STAGE_EVERYWHERE.get();
     }
 
-    /** True when the stage makes the air breathable at this block (everywhere, in a terraformed biome, or in a safe civilization). */
+    /** True when the stage makes the air breathable at this block (everywhere, in a terraformed biome, in a safe civilization or under a colony dome). */
     public static boolean airAt(@Nullable Level level, BlockPos pos) {
         if (level == null || level.dimension() != Level.OVERWORLD) {
             return false;
         }
-        if (inBreathableStructure(level, pos)) {
+        if (inBreathableStructure(level, pos) || inDome(level, pos)) {
             return true;
         }
         int stage = GenesisApi.getStageUnsafe();
@@ -116,6 +122,26 @@ public final class OxygenRules {
     public static boolean inBreathableStructure(Level level, BlockPos pos) {
         return pos.getY() <= BREATHABLE_MAX_Y && level instanceof ServerLevel server
                 && server.structureManager().getStructureWithPieceAt(pos, BREATHABLE_STRUCTURES).isValid();
+    }
+
+    /**
+     * True under the dome of a colony (a piece of a structure of the tag {@code gscore:breathable_domes}): inside the hemisphere
+     * and the airlock only, never in the open ground around it. Server side only, like {@link #inBreathableStructure}.
+     */
+    public static boolean inDome(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel server)) {
+            return false;
+        }
+        StructureStart start = server.structureManager().getStructureWithPieceAt(pos, BREATHABLE_DOMES);
+        if (!start.isValid()) {
+            return false;
+        }
+        for (StructurePiece piece : start.getPieces()) {
+            if (piece instanceof ColonyPiece colony && colony.getBoundingBox().isInside(pos) && colony.hasAir(pos)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static boolean isTerraformed(Level level, BlockPos pos) {

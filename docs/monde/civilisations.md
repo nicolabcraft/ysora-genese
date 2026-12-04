@@ -1,6 +1,6 @@
 # Civilisations souterraines d'Ysora
 
-Sous le régolithe d'Ysora vivent, ou ont vécu, des gens. Cinq structures enterrées, dans le mod compagnon `gscore` (version 0.10.1), prolongent le récit des Architectes (`docs/01-concepts.md`) : des survivants et des Veilleurs qui gardent de l'air, des Dériveurs qui s'abritent dans la roche, et un caveau scellé des Architectes avec un boss. Le joueur les découvre en creusant ou en suivant la marque d'un puits d'accès à la surface.
+Sous le régolithe d'Ysora vivent, ou ont vécu, des gens. Cinq structures enterrées et une colonie de surface sous dôme, dans le mod compagnon `gscore` (version 0.10.1), prolongent le récit des Architectes (`docs/01-concepts.md`) : des survivants et des Veilleurs qui gardent de l'air, des Dériveurs qui s'abritent dans la roche, et un caveau scellé des Architectes avec un boss. Le joueur les découvre en creusant ou en suivant la marque d'un puits d'accès à la surface.
 
 Le monde est mort et sans air (`docs/monde/ysora.md`) : l'air respirable n'existe que dans les zones équipées. Ces structures sont les seuls endroits sans équipement où on peut respirer, et seulement pour les deux « bonnes ».
 
@@ -113,6 +113,34 @@ Mécaniques :
 3. **Fureur** sous 33 % : plus rapide.
 
 Butin du boss (`loot_table/entities/vault_warden.json`) : 2 à 3 **fragments d'Architecte** (`gscore:architect_fragment`), 2 à 4 diamants, 4 à 8 fioles d'expérience. Pourquoi cette ressource : les fragments sont le matériau de l'ère 5 (décodeur, Portes), déjà portés par les gardiens de Cataclysm (2 à 4 chacun) et par les ruines de surface (1 à 3). Le caveau en donne autant qu'un boss de l'ère 4 et pas plus : de quoi avancer les quêtes de fragment de l'ère 4 et la recherche, pas de quoi sauter l'ère 5, qui demande des fragments décodés (énergie, recherche) et d'autres matières. Le coffre du caveau ajoute 1 fragment, quelques gemmes et des perles.
+
+## Colonie sous dôme (surface, bonne, ère 0 à 1)
+
+Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète morte sans air n'a pas de villageois à l'air libre (voir la section des structures exclues de `docs/monde/structures.md`). La **colonie sous dôme** (`gscore:domed_colony`, FR « Colonie sous dôme », EN « Domed Colony ») est le seul habitat de surface.
+
+| Élément | Valeur |
+|---|---|
+| Dôme | hémisphère de rayon 10 (environ 1 900 blocs d'air), côtes en béton blanc, verre entre les côtes, bas en béton orange, lanterne marine au sommet : le style du module de secours de l'épave (copié dans `colony/ColonyPiece`, `WreckBuilder` n'est pas touché) |
+| Sas | tunnel blanc à toit orange, deux portes coulissantes Ad Astra 3 x 3 à 4 blocs l'une de l'autre, lampe orange, plaque devant la porte puis un chemin de 3 de large qui suit le sol |
+| Ferme | cinq rangées de terre labourée humide : blé, carottes, pommes de terre, blé ; un canal d'eau au milieu ; un épouvantail (clôture, foin, citrouille sculptée) ; deux lampadaires |
+| Vie | trois lits orange, une barrique de butin (`shelter_barrel`), un composteur, un établi, des lampes industrielles d'Ad Astra, des lanternes sous les côtes |
+| Habitants | trois survivants (métier `gscore:survivor`, mêmes échanges que ceux de l'abri), invulnérables et persistants |
+| Air | respirable dans tout l'hémisphère et dans le sas entre ses deux portes, à toute hauteur, jamais dehors ni sur la coque |
+| Monstres | aucun ne naît dans le volume de la structure (`spawn_overrides`) |
+
+**Placement.** Structure de surface, jeu `colonies` : `random_spread`, espacement 80 chunks, séparation 36, dans les cinq biomes d'Ysora (`gscore:has_civilization`). Une colonie est refusée dans sa case quand le sol sous le dôme varie de plus de 10 blocs (réglage `max_relief`) ou quand elle tombe à moins de 900 blocs de l'origine du monde (`min_origin_distance`), là où le naufrage de la Méridienne a son épave et son dôme de secours (au plus 600 blocs de l'origine). En pratique, une colonie tous les 1 300 à 2 500 blocs. Le site est le plus plat de neuf essais autour du milieu du chunk, le sol du dôme à la hauteur médiane du terrain, le sas tourné vers la pente la plus douce. Là où le terrain est creux, une fondation et une berge de quatre blocs comblent ; là où il est haut, le volume du dôme est creusé.
+
+**Air.** Même idée que pour les civilisations enterrées (l'air appartient à la structure), mais en forme de dôme : l'étiquette de structure `gscore:breathable_domes` (qui contient `gscore:domed_colony`) est lue par `OxygenRules.inDome`, qui demande à la pièce (`ColonyPiece.hasAir`) si le bloc est dans l'hémisphère ou le sas. L'étiquette `gscore:breathable` des abris ne convient pas : elle s'arrête à y 16 et ouvre toute la boîte englobante, coins dehors compris.
+
+**Fonctionnement technique.**
+
+| Élément | Rôle |
+|---|---|
+| `colony.ColonyStructure` | type `gscore:domed_colony` : choisit le site, le sol, la façade du sas et le profil du chemin ; `afterPlace` enregistre le départ pour `/place structure` |
+| `colony.ColonyPiece` | la pièce : chaque bloc est une fonction pure de la position, de la hauteur du sol, de la façade et du profil du chemin, donc chaque chunk dessine sa part sans dépendre des autres ; place la barrique et les survivants (`CivilizationMobs`, marqueur `villager:survivor`) une seule fois |
+| `OxygenRules.inDome` | l'air du dôme |
+
+Pour tester : `place structure gscore:domed_colony <x y z>` (après un `forceload add` et loin de l'origine), `locate structure gscore:domed_colony`, `gscore colony probe <x y z>` (une ligne `[GS-COLONY]` : centre, façade, air au sol, dans le sas, dehors, au-dessus, survivants, blocs comptés), `gscore oxygen at <x y z>`.
 
 ## Marchands
 
