@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.LongPredicate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -56,15 +57,33 @@ final class WreckPlan {
 
     /** Writes the cuts, then the blocks. Returns the number of blocks that really changed. */
     int apply() {
+        return apply(key -> true);
+    }
+
+    /** Writes only what lies outside the square of the given half side around the column (cx, cz). */
+    int applyOutside(int cx, int cz, int half) {
+        return apply(key -> !inSquare(key, cx, cz, half));
+    }
+
+    /** Writes only what lies inside the square of the given half side around the column (cx, cz). */
+    int applyInside(int cx, int cz, int half) {
+        return apply(key -> inSquare(key, cx, cz, half));
+    }
+
+    private static boolean inSquare(long key, int cx, int cz, int half) {
+        return Math.abs(BlockPos.getX(key) - cx) <= half && Math.abs(BlockPos.getZ(key) - cz) <= half;
+    }
+
+    private int apply(LongPredicate filter) {
         int changed = 0;
         BlockState air = Blocks.AIR.defaultBlockState();
         for (long key : cuts) {
-            if (!blocks.containsKey(key) && write(BlockPos.of(key), air)) {
+            if (filter.test(key) && !blocks.containsKey(key) && write(BlockPos.of(key), air)) {
                 changed++;
             }
         }
         for (Map.Entry<Long, BlockState> entry : blocks.entrySet()) {
-            if (write(BlockPos.of(entry.getKey()), entry.getValue())) {
+            if (filter.test(entry.getKey()) && write(BlockPos.of(entry.getKey()), entry.getValue())) {
                 changed++;
             }
         }

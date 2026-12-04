@@ -1,7 +1,9 @@
 package fr.galacticscience.gscore.intro;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -17,6 +19,7 @@ import fr.galacticscience.gscore.state.PlanetState;
 import fr.galacticscience.gscore.vesta.VestaAttachments;
 import fr.galacticscience.gscore.vesta.VestaVoice;
 import fr.galacticscience.gscore.wreck.WreckBuilder;
+import fr.galacticscience.gscore.wreck.WreckLifecycle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
@@ -24,6 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -32,6 +36,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -40,6 +45,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * client, then VESTA says her first line. A player who has never played on the world is a new player (no play time yet); the
  * wreck sites come from {@link PlanetState}. During the cinematic the player cannot be hurt; the client tells the server when it
  * is over, with a time limit in case it never does.
+ *
+ * <p>While the wreck is still waiting to be written (see {@link WreckLifecycle}) the player stands outside it, on the ground, and the
+ * cinematic watches the ship fall on bare terrain. The client tells the server at the impact; the server writes the wreck and
+ * puts the player in it. Every other way out of the cinematic (end, skip, time limit, logout, stop) does the same.
  */
 @EventBusSubscriber(modid = GsCore.MOD_ID)
 public final class IntroSequence {
@@ -55,6 +64,8 @@ public final class IntroSequence {
 
     /** Players whose cinematic is running, with the game time at which the server stops waiting for the client. */
     private static final Map<UUID, Long> ACTIVE = new HashMap<>();
+    /** Players kept outside the wreck until it is written: they go in at the impact, or when the cinematic ends. */
+    private static final Set<UUID> HELD = new HashSet<>();
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
@@ -62,6 +73,8 @@ public final class IntroSequence {
             return;
         }
         if (player.getData(VestaAttachments.INTRO_DONE.get()) || player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) > 0) {
+            // not a new player: no cinematic will write the wreck for them
+            WreckLifecycle.completePending(player.server);
             return;
         }
         arrive(player, true);
@@ -80,8 +93,35 @@ public final class IntroSequence {
         }
         equipSuit(player);
         ServerLevel level = player.server.overworld();
-        // the cell is checked on the real blocks at the moment of the arrival: a world built by an older version, or terrain that
-        // closed over the wreck, never puts the player inside blocks
+        // the wreck is kept back only for a real client that is going to see the cinematic and to say when the ship has hit the ground
+        boolean hold = network && WreckLifecycle.isPending() && !(player instanceof FakePlayer) && player.connection != null
+                && state.getCrashPos() != null;
+        if (hold) {
+            BlockPos outside = holdingCell(level, wake);
+            player.teleportTo(level, outside.getX() + 0.5, outside.getY(), outside.getZ() + 0.5, state.getWakeYaw(), 0.0F);
+            HELD.add(player.getUUID());
+            if (replay(player)) {
+                return true;
+            }
+            landInWreck(player);
+            VestaVoice.say(player, "wake");
+            return true;
+        }
+        // a player who is not held (a command, the probe, a second new player) sees the wreck at once
+        WreckLifecycle.completePending(player.server);
+        placeInWreck(player, level, state);
+        if (network && !replay(player)) {
+            VestaVoice.say(player, "wake");
+        }
+        return true;
+    }
+
+    /**
+     * Puts the player in the wreck. The cell is checked on the real blocks at the moment of the arrival: a world built by an older
+     * version, or terrain that closed over the wreck, never puts the player inside blocks.
+     */
+    private static void placeInWreck(ServerPlayer player, ServerLevel level, PlanetState state) {
+        BlockPos wake = state.getWakePos();
         BlockPos safe = WreckBuilder.standableFeet(level, wake);
         if (!safe.equals(wake)) {
             LOGGER.warn("Wake cell {} is not standable, moved to {}", wake, safe);
@@ -93,10 +133,23 @@ public final class IntroSequence {
         } else {
             player.teleportTo(level, wake.getX() + 0.5, wake.getY(), wake.getZ() + 0.5, state.getWakeYaw(), 0.0F);
         }
-        if (network && !replay(player)) {
-            VestaVoice.say(player, "wake");
+    }
+
+    /** A standable cell on the bare ground over the planned wake cell, where the player waits for the wreck to be written. */
+    private static BlockPos holdingCell(ServerLevel level, BlockPos wake) {
+        int surface = level.getChunk(wake.getX() >> 4, wake.getZ() >> 4)
+                .getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, wake.getX() & 15, wake.getZ() & 15);
+        return WreckBuilder.standableFeet(level, new BlockPos(wake.getX(), surface, wake.getZ()));
+    }
+
+    /** Writes the wreck when it is waiting and, for a player kept outside, puts them in it. Safe to call again. */
+    private static void landInWreck(ServerPlayer player) {
+        boolean held = HELD.remove(player.getUUID());
+        WreckLifecycle.completePending(player.server);
+        PlanetState state = PlanetState.get(player.server);
+        if (held && state.getWakePos() != null) {
+            placeInWreck(player, player.server.overworld(), state);
         }
-        return true;
     }
 
     /** Starts the cinematic on the player's client without moving the player. False when the world has no crash site. */
@@ -112,8 +165,16 @@ public final class IntroSequence {
         return true;
     }
 
+    /** The ship hit the ground in the cinematic (or the cinematic was skipped past that moment): the wreck appears. */
+    static void onClientImpact(ServerPlayer player) {
+        if (ACTIVE.containsKey(player.getUUID())) {
+            landInWreck(player);
+        }
+    }
+
     /** The client finished (or skipped, or switched off) the cinematic. */
     static void onClientDone(ServerPlayer player) {
+        landInWreck(player);
         if (ACTIVE.remove(player.getUUID()) != null) {
             VestaVoice.say(player, "wake");
         }
@@ -142,6 +203,7 @@ public final class IntroSequence {
         Long limit = ACTIVE.get(player.getUUID());
         if (limit != null && player.level().getGameTime() >= limit) {
             ACTIVE.remove(player.getUUID());
+            landInWreck(player);
             VestaVoice.say(player, "wake");
         }
     }
@@ -156,6 +218,22 @@ public final class IntroSequence {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         ACTIVE.remove(event.getEntity().getUUID());
+        if (event.getEntity() instanceof ServerPlayer player) {
+            // before the player is saved: they leave inside the wreck, and the wreck is there for the next time
+            landInWreck(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        for (UUID id : Set.copyOf(HELD)) {
+            ServerPlayer player = event.getServer().getPlayerList().getPlayer(id);
+            if (player != null) {
+                landInWreck(player);
+            }
+        }
+        HELD.clear();
+        ACTIVE.clear();
     }
 
     /**
