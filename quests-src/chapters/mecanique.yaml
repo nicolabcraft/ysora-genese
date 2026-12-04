@@ -599,3 +599,250 @@ quests:
       - {type: item, item: create:brass_casing, count: 16}
       - {type: xp_levels, amount: 10}
       - {type: loot, reward_table: caisse_ere2}
+
+  - id: fluides_tuyaux
+    dependencies: [vapeur]
+    title: {fr: "Pompes et tuyaux", en: "Pumps and pipes"}
+    icon: create:mechanical_pump
+    description:
+      fr:
+        - "La &epompe mécanique&r pousse un fluide dans les &etuyaux&r dans le sens de sa flèche ; une pompe tient environ 16 blocs de tuyau. Une &evalve&r ouvre ou ferme la ligne à la demande."
+        - ""
+        - "Le sens de rotation de la pompe fixe le sens du fluide : testez à la manivelle."
+      en:
+        - "The &emechanical pump&r pushes a fluid through &epipes&r in the direction of its arrow; one pump handles about 16 blocks of pipe. A &evalve&r opens or closes the line on demand."
+        - ""
+        - "The pump's rotation direction sets the fluid direction: test with the hand crank."
+    tasks:
+      - {type: item, item: "create:mechanical_pump"}
+      - {type: item, item: "create:fluid_pipe", count: 8}
+      - {type: item, item: "create:fluid_valve"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "create:fluid_pipe", count: 8}
+
+  - id: fluides_remplir
+    dependencies: [fluides_tuyaux]
+    title: {fr: "Remplir et vider", en: "Fill and drain"}
+    icon: create:spout
+    description:
+      fr:
+        - "Le &everseur&r remplit un objet qui passe sous lui (seau, bouteille, bloc de gelée), le &edrain à objets&r le vide. Le &etreuil à tuyau&r puise ou verse une grande nappe de fluide."
+        - ""
+        - "Un tapis, un verseur : voilà une ligne de mise en bouteille."
+      en:
+        - "The &espout&r fills an item passing under it (bucket, bottle, jelly block), the &eitem drain&r empties it. The &ehose pulley&r draws or pours a large body of fluid."
+        - ""
+        - "One belt, one spout: that is a bottling line."
+    tasks:
+      - {type: item, item: "create:spout"}
+      - {type: item, item: "create:item_drain"}
+      - {type: item, item: "create:hose_pulley"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:bucket", count: 2}
+
+  - id: interface_fluide
+    dependencies: [fluides_remplir]
+    optional: true
+    title: {fr: "L'interface portable", en: "The portable interface"}
+    icon: create:portable_fluid_interface
+    description:
+      fr:
+        - "L'&einterface portable&r échange des fluides avec une machine qui bouge : un train citerne ou un chariot à bascule. Posez-la sur un quai et le wagon se vide tout seul."
+        - ""
+        - "Alignez les deux interfaces, face à face."
+      en:
+        - "The &eportable interface&r exchanges fluids with a moving machine: a tank train or a tipping cart. Place it on a platform and the wagon empties on its own."
+        - ""
+        - "Align the two interfaces face to face."
+    tasks:
+      - {type: item, item: "create:portable_fluid_interface"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: chassis
+    dependencies: [chantier]
+    title: {fr: "Châssis et poulies", en: "Chassis and pulleys"}
+    icon: create:linear_chassis
+    description:
+      fr:
+        - "Le &echâssis linéaire&r et le &eradial&r entraînent tous les blocs voisins dans une machine mobile ; la &epoulie à corde&r descend ou monte l'ensemble, le &erouleau mécanique&r pave ou fraise le sol."
+        - ""
+        - "Une colle (super glue) peut remplacer un châssis pour les petites pièces."
+      en:
+        - "The &elinear chassis&r and &eradial&r drag every neighbouring block into a moving machine; the &erope pulley&r lowers or raises the whole, the &emechanical roller&r paves or mills the ground."
+        - ""
+        - "Super glue can replace a chassis for small parts."
+    tasks:
+      - {type: item, item: "create:linear_chassis", count: 2}
+      - {type: item, item: "create:radial_chassis", count: 2}
+      - {type: item, item: "create:rope_pulley"}
+      - {type: item, item: "create:mechanical_roller"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: ascenseur
+    dependencies: [chassis]
+    optional: true
+    title: {fr: "L'ascenseur", en: "The elevator"}
+    icon: create:elevator_pulley
+    description:
+      fr:
+        - "La &epoulie d'ascenseur&r monte une cabine entre des étages, que l'on appelle avec un bouton ; le contact redstone gère l'arrêt. Utile dans une tour de base ou une mine profonde."
+        - ""
+        - "Les portes se font avec un portail de contact."
+      en:
+        - "The &eelevator pulley&r lifts a car between floors, called with a button; the redstone contact handles stopping. Useful in a base tower or a deep mine."
+        - ""
+        - "Doors work with a contact port."
+    tasks:
+      - {type: item, item: "create:elevator_pulley"}
+      - {type: item, item: "create:contraption_controls"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "create:brass_ingot", count: 8}
+
+  - id: chariot
+    dependencies: [train]
+    optional: true
+    title: {fr: "Le chariot d'assemblage", en: "The cart assembler"}
+    icon: create:cart_assembler
+    description:
+      fr:
+        - "L'&eassembleur de chariot&r colle une structure sur une vagonnet et la fait rouler sur des rails. Avec le &eaccouplement&r, vous formez de vrais convois miniers."
+        - ""
+        - "Le rail contrôleur règle la vitesse de la contraption."
+      en:
+        - "The &ecart assembler&r glues a structure to a minecart and makes it ride rails. With the &ecoupling&r you form real mining convoys."
+        - ""
+        - "The controller rail sets the contraption's speed."
+    tasks:
+      - {type: item, item: "create:cart_assembler"}
+      - {type: item, item: "create:minecart_coupling"}
+      - {type: item, item: "create:controller_rail"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: affichage
+    dependencies: [signaux]
+    optional: true
+    title: {fr: "Tableaux d'affichage", en: "Display boards"}
+    icon: create:display_board
+    description:
+      fr:
+        - "Le &etableau d'affichage&r et le &elien d'affichage&r écrivent des informations : stock, vitesse, horaires de train. Placez un tableau à la gare pour afficher la prochaine destination."
+        - ""
+        - "Un lien d'affichage lit n'importe quelle valeur d'un bloc voisin."
+      en:
+        - "The &edisplay board&r and &edisplay link&r write information: stock, speed, train times. Place a board at the station to show the next destination."
+        - ""
+        - "A display link reads any value from a neighbouring block."
+    tasks:
+      - {type: item, item: "create:display_board"}
+      - {type: item, item: "create:display_link"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "create:brass_ingot", count: 4}
+
+  - id: liaison_rs
+    dependencies: [goulottes]
+    title: {fr: "Liens et capteurs", en: "Links and sensors"}
+    icon: create:redstone_link
+    description:
+      fr:
+        - "Le &elien redstone&r transmet un signal sans fil entre deux blocs (deux fréquences). L'&einterrupteur de stock&r mesure un niveau, l'&eobservateur de contenu&r réagit à un objet précis."
+        - ""
+        - "Trois fréquences suffisent à une petite usine."
+      en:
+        - "The &eredstone link&r transmits a wireless signal between two blocks (two frequencies). The &estockpile switch&r measures a level, the &econtent observer&r reacts to a specific item."
+        - ""
+        - "Three frequencies are enough for a small plant."
+    tasks:
+      - {type: item, item: "create:redstone_link", count: 2}
+      - {type: item, item: "create:stockpile_switch"}
+      - {type: item, item: "create:content_observer"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "create:brass_ingot", count: 4}
+
+  - id: regulateur
+    dependencies: [commandes]
+    title: {fr: "Régulateur de vitesse", en: "Rotation speed controller"}
+    icon: create:rotation_speed_controller
+    description:
+      fr:
+        - "Le &erégulateur de vitesse&r règle précisément la vitesse d'un arbre, au tour près. Il remplace les empilements de boîtes de vitesse pour un convoyeur lent ou une presse précise."
+        - ""
+        - "Il demande une pièce de laiton à la base."
+      en:
+        - "The &erotation speed controller&r sets a shaft's speed precisely, to the exact RPM. It replaces stacks of gearboxes for a slow conveyor or a precise press."
+        - ""
+        - "It needs a brass piece at its base."
+    tasks:
+      - {type: item, item: "create:rotation_speed_controller"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "create:brass_ingot", count: 8}
+
+  - id: carters
+    dependencies: [laiton_usine]
+    title: {fr: "Les carters", en: "Casings"}
+    icon: create:brass_casing
+    description:
+      fr:
+        - "Les &ecarters&r d'andésite, de laiton et de cuivre servent de cadres aux machines et fabriquent les boîtes de vitesse, les trains et les entrepôts. Le laiton ouvre les machines précises."
+        - ""
+        - "Un carter se fait avec une planche écorcée et un lingot, à la main."
+      en:
+        - "&eCasings&r of andesite, brass and copper serve as machine frames and make gearboxes, trains and vaults. Brass opens the precise machines."
+        - ""
+        - "A casing is made from a stripped log and an ingot, by hand."
+    tasks:
+      - {type: item, item: "create:copper_casing", count: 4}
+      - {type: item, item: "create:brass_casing", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "create:copper_sheet", count: 8}
+
+  - id: laminoir
+    dependencies: [courant_ca]
+    optional: true
+    title: {fr: "Laminoir et bobine Tesla", en: "Rolling mill and Tesla coil"}
+    icon: createaddition:rolling_mill
+    description:
+      fr:
+        - "Le &elaminoir&r étire les lingots en fils pour tous vos circuits électriques ; la &ebobine Tesla&r projette des arcs sur les mobs et recharge les objets à portée."
+        - ""
+        - "La bobine Tesla est une défense de base efficace contre les petits assauts."
+      en:
+        - "The &erolling mill&r stretches ingots into wire for all your electrical circuits; the &eTesla coil&r throws arcs at mobs and recharges items nearby."
+        - ""
+        - "The Tesla coil is an effective base defence against small raids."
+    tasks:
+      - {type: item, item: "createaddition:rolling_mill"}
+      - {type: item, item: "createaddition:tesla_coil"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "create:copper_sheet", count: 8}
+
+  - id: boite_outils
+    dependencies: [goulottes]
+    optional: true
+    title: {fr: "La boîte à outils", en: "The toolbox"}
+    icon: create:brown_toolbox
+    description:
+      fr:
+        - "La &eboîte à outils&r range vos outils et se récupère sur les voyages : posée au sol elle se vide quand on la touche. Elle accepte la clé et les outils Create."
+        - ""
+        - "Une boîte par couleur, une couleur par usine."
+      en:
+        - "The &etoolbox&r stores your tools and travels with you: set down, it empties when touched. It accepts the wrench and Create tools."
+        - ""
+        - "One box per colour, one colour per plant."
+    tasks:
+      - {type: item, item: "create:brown_toolbox"}
+      - {type: item, item: "create:wrench"}
+    rewards:
+      - {type: xp, amount: 30}
