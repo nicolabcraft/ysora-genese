@@ -1,12 +1,12 @@
 # Civilisations souterraines d'Ysora
 
-Sous le régolithe d'Ysora vivent, ou ont vécu, des gens. Cinq structures enterrées et une colonie de surface sous dôme, dans le mod compagnon `gscore` (version 0.10.1), prolongent le récit des Architectes (`docs/01-concepts.md`) : des survivants et des Veilleurs qui gardent de l'air, des Dériveurs qui s'abritent dans la roche, et un caveau scellé des Architectes avec un boss. Le joueur les découvre en creusant ou en suivant la marque d'un puits d'accès à la surface.
+Sous le régolithe d'Ysora vivent, ou ont vécu, des gens. Cinq structures enterrées et une colonie de surface sous dôme, dans le mod compagnon `gscore`. Leurs ids sont dans l'espace de noms `ysora:` (`ysora:survivor_shelter`...) : jeux de structures, étiquettes et gabarits sont dans `data/ysora/` du jar `gscore`, prolongent le récit des Architectes (`docs/01-concepts.md`) : des survivants et des Veilleurs qui gardent de l'air, des Dériveurs qui s'abritent dans la roche, et un caveau scellé des Architectes avec un boss. Le joueur les découvre en creusant ou en suivant la marque d'un puits d'accès à la surface.
 
 Le monde est mort et sans air (`docs/monde/ysora.md`) : l'air respirable n'existe que dans les zones équipées. Ces structures sont les seuls endroits sans équipement où on peut respirer, et seulement pour les deux « bonnes ».
 
 ## Vue d'ensemble
 
-| Id (`gscore:`) | Nom FR | Nom EN | Nature | Air | Ère visée | Boss | Hauteur de la base | Taille |
+| Id (`ysora:`) | Nom FR | Nom EN | Nature | Air | Ère visée | Boss | Hauteur de la base | Taille |
 |---|---|---|---|---|---|---|---|---|
 | `survivor_shelter` | Abri de survivants | Survivors' Shelter | bonne | respirable | 0 à 1 | aucun | y -34 à -10 | 15 x 8 x 15 |
 | `watchers_hold` | Poste des Veilleurs | Watchers' Post | bonne | respirable | 1 à 2 | aucun | y -36 à -12 | 23 x 9 x 15 |
@@ -14,11 +14,11 @@ Le monde est mort et sans air (`docs/monde/ysora.md`) : l'air respirable n'exist
 | `collapsed_works` | Chantier effondré des Architectes | Collapsed Works of the Architects | mauvaise | aucun | 2 à 3 | aucun | y -38 à -10 | 29 x 9 x 15 |
 | `sealed_vault` | Caveau scellé des Architectes | Sealed Vault of the Architects | très mauvaise | aucun | 3 à 4 | `gscore:vault_warden` | y -46 à -26 | 27 x 14 x 27 |
 
-Les noms FR et EN sont dans `assets/gscore/lang/{fr_fr,en_us}.json`, clés `civilization.gscore.<id>`.
+Les noms FR et EN sont dans `assets/gscore/lang/{fr_fr,en_us}.json`, clés `structure.ysora.<id>`.
 
 ## Densité
 
-Placement `random_spread` (étape `underground_structures`), dans les cinq biomes d'Ysora (étiquette `gscore:has_civilization`). Un jeu de structures par nature, donc trois jeux indépendants :
+Placement `random_spread` (étape `underground_structures`), dans les cinq biomes d'Ysora (étiquette `ysora:has_civilization`). Un jeu de structures par nature, donc trois jeux indépendants :
 
 | Jeu (`worldgen/structure_set/`) | Contenu (poids) | Espacement | Séparation | Distance moyenne entre deux |
 |---|---|---|---|---|
@@ -32,8 +32,8 @@ Un caveau tous les 2 500 blocs environ : on en rencontre un à plusieurs heures 
 
 Choix : l'air appartient à la structure, pas à une machine. Un distributeur d'oxygène d'Ad Astra a besoin d'énergie, de chunks chargés ensemble et de temps pour se remplir ; ici rien de tout cela.
 
-- Les structures « bonnes » sont dans l'étiquette de structure `gscore:breathable` (`data/gscore/tags/worldgen/structure/breathable.json`).
-- `OxygenRules.airAt` (appelée par le mixin sur `OxygenApi.hasOxygen(level, pos)`, donc par le souffle des joueurs, les plantes, les bouteilles et le HUD d'alarme) renvoie vrai quand le bloc est dans une pièce d'une structure de l'étiquette, jusqu'à y 16 (`OxygenRules.BREATHABLE_MAX_Y`).
+- Les structures « bonnes » sont dans l'étiquette de structure `ysora:breathable` (`data/ysora/tags/worldgen/structure/breathable.json`).
+- `OxygenRules.airAt` (appelée par le mixin sur `OxygenApi.hasOxygen(level, pos)`, donc par le souffle des joueurs, les plantes, les bouteilles et le HUD d'alarme) renvoie vrai quand le bloc est dans une pièce d'une structure de l'étiquette : les salles, le puits en colimaçon (3 x 3 autour du pilier, du sol de la salle au sol de la chambre d'entrée) et la partie close de l'entrée (le sas de l'abri, l'intérieur du kiosque, entre deux marqueurs `air` du gabarit). Le terrain autour, la tranchée de la rampe et le parvis n'ont pas d'air.
 - Les structures « mauvaises » restent comme le reste de la planète : sans air, avec la réserve de souffle de `BreathSystem` puis les dégâts. Les monstres s'adaptent (règle de la faune adaptée), pas les joueurs ni les villageois.
 - Limite connue : côté client, `getStructureWithPieceAt` n'existe pas. Les effets de gameplay et le HUD d'alarme viennent du serveur (l'état de souffle est synchronisé), mais un module client qui interrogerait `hasOxygen` sans le serveur ne verrait pas la zone.
 - Les lanternes et torches sont détruites par Ad Astra là où il n'y a pas d'air : les structures « mauvaises » n'utilisent que des lanternes d'âme, de la roche lumineuse et des lanternes marines.
@@ -44,14 +44,15 @@ Test serveur : `gscore oxygen at <x y z>` et `gscore oxygen entity <cibles>` (vo
 
 | Élément | Rôle |
 |---|---|
-| `fr.galacticscience.gscore.civilization.CivilizationStructure` | type de structure `gscore:civilization` : choisit la hauteur de la base dans `[min_y, max_y]`, centre le gabarit sur le chunk, ajoute le puits |
+| `fr.galacticscience.gscore.civilization.CivilizationStructure` | type de structure `gscore:civilization` : choisit la hauteur de la base dans `[min_y, max_y]`, centre le gabarit sur le chunk, pose l'entrée de surface (`entrance`) et le puits en colimaçon qui les relie |
 | `CivilizationPiece` | pièce gabarit NBT (`TemplateStructurePiece`), exécute les marqueurs DATA |
-| `ShaftPiece` | pièce du puits d'accès : colonne 3 x 3 doublée de pierre, échelle, marque de surface selon le type |
+| `EntrancePiece` | pièce de l'entrée de surface (gabarit NBT `entrance_<style>` : blockhaus, kiosque, bouche de mine, escalier en ruine, porte monumentale) ; pose les portes coulissantes Ad Astra des marqueurs `door:<sens>`, remplace le verre par le verre clair, fonde les colonnes en porte-à-faux |
+| `ShaftPiece` | pièce du puits d'accès : escalier en colimaçon (une marche par bloc de hauteur, autour d'un pilier central), doublé de pierre au-dessus du plafond de la salle ; bouchon d'obsidienne de 3 blocs pour le caveau |
 | `CivilizationMobs` | ce que deviennent les marqueurs (monstres, marchands, boss, pupitre) |
 | `VaultWarden` | entité du boss |
 | `tools/worldgen/gen_civilisations.py` | génère les gabarits NBT, les JSON de worldgen, les tables de butin ; `--preview` dessine des vues isométriques dans `.maquettes/structures/` |
 
-Les gabarits sont dans `data/gscore/structure/civilisations/*.nbt` (NBT gzip, DataVersion 3955). Chacun est une boîte pleine de deepslate dans laquelle les salles sont creusées : aucune grotte ne les ouvre. Les champs d'un fichier `worldgen/structure/<id>.json` : `template`, `min_y` et `max_y` (hauteur de la base du gabarit), `shaft` (`none`, `good`, `bad` ou `vault`, le type de marque en surface), plus `spawn_overrides` : vide pour les bonnes structures (aucun monstre ne naît dans leur volume), les monstres propres à la structure pour les autres.
+Les gabarits sont dans `data/ysora/structure/civilisations/*.nbt` (NBT gzip, DataVersion 3955). Chacun est une boîte pleine de deepslate dans laquelle les salles sont creusées : aucune grotte ne les ouvre. Les champs d'un fichier `worldgen/structure/<id>.json` : `template`, `min_y` et `max_y` (hauteur de la base du gabarit), `shaft` (`none`, `good`, `bad` ou `vault`, le type de marque en surface), plus `spawn_overrides` : vide pour les bonnes structures (aucun monstre ne naît dans leur volume), les monstres propres à la structure pour les autres.
 
 Marqueurs DATA des gabarits (blocs de structure en mode DATA, métadonnée) :
 
@@ -71,15 +72,15 @@ Régénérer : `python tools/worldgen/gen_civilisations.py` (réécrit gabarits,
 
 ### Abri de survivants (bonne, ère 0 à 1)
 
-Une salle de 9 x 9 en béton gris à bande orange, trois lits, deux barils, un établi, un four, deux chaudrons d'eau, quatre lanternes. Un survivant y échange (voir marchands). Butin modeste : `chests/civilization/shelter_stash` (coffre) et `shelter_barrel` (deux barils) : charbon, silex, ficelle, nuggets de fer, verre, ration de survie, ferraille de la Méridienne, spores de spiruline, glace de régolithe, une barre nutritive, rarement un filtre à charbon. Rien d'avant l'ère 1.
+Une salle de 9 x 9 en béton gris à bande orange, trois lits, deux barils, un établi, un four, deux chaudrons d'eau, quatre lanternes. Trois survivants, un par lit, y échangent (voir marchands). Butin modeste : `chests/civilization/shelter_stash` (coffre) et `shelter_barrel` (deux barils) : charbon, silex, ficelle, nuggets de fer, verre, ration de survie, ferraille de la Méridienne, spores de spiruline, glace de régolithe, une barre nutritive, rarement un filtre à charbon. Rien d'avant l'ère 1.
 
 ### Poste des Veilleurs (bonne, ère 1 à 2)
 
-Une grande salle en briques de pierre (sol en damier de quartz), un dortoir de quatre lits à l'ouest, une citerne à l'est (bassin d'eau de 3 x 3 à fleur de sol, deux chaudrons), des bibliothèques, un pupitre avec le registre des Veilleurs (livre FR/EN) et un Veilleur marchand. Deux coffres `hold_cache` : fer, cuivre, charbon, papier, livres, fioles d'expérience, et, quand les mods sont là, de l'alliage d'andésite, du zinc et des pépites de laiton de Create, un filtre à charbon, de la glace de régolithe.
+Une grande salle en briques de pierre (sol en damier de quartz), un dortoir de quatre lits à l'ouest, une citerne à l'est (bassin d'eau de 3 x 3 à fleur de sol, deux chaudrons), des bibliothèques, un pupitre avec le registre des Veilleurs (livre FR/EN) et quatre Veilleurs marchands, un par lit. Deux coffres `hold_cache` : fer, cuivre, charbon, papier, livres, fioles d'expérience, et, quand les mods sont là, de l'alliage d'andésite, du zinc et des pépites de laiton de Create, un filtre à charbon, de la glace de régolithe.
 
 ### Antre des Dériveurs (mauvaise, ère 1 à 2)
 
-Un puits étroit, un couloir d'un bloc de large avec un **piège à flèches** (plaque de pression au sol, deux distributeurs de flèches dans les murs), une grotte irrégulière où campent cinq Dériveurs (trois tireurs, deux brutes) avec lits, coffre et barils, et au fond une alcôve à **sol de magma** dont un chemin de pierre permet de traverser, qui garde deux coffres. Butin correct : `den_loot` (fer, cuivre, flèches, poudre, os, nuggets d'or, arme ou casque) et `den_stash` (lingots d'or, fer, redstone, lapis, fioles d'expérience, rarement un diamant, une pomme d'or ou des perles, du laiton de Create et de l'acier d'Immersive Engineering si présents).
+Une entrée de mine (voir Entrées), un couloir d'un bloc de large avec un **piège à flèches** (plaque de pression au sol, deux distributeurs de flèches dans les murs), une grotte irrégulière où campent cinq Dériveurs (trois tireurs, deux brutes) avec lits, coffre et barils, et au fond une alcôve à **sol de magma** dont un chemin de pierre permet de traverser, qui garde deux coffres. Butin correct : `den_loot` (fer, cuivre, flèches, poudre, os, nuggets d'or, arme ou casque) et `den_stash` (lingots d'or, fer, redstone, lapis, fioles d'expérience, rarement un diamant, une pomme d'or ou des perles, du laiton de Create et de l'acier d'Immersive Engineering si présents).
 
 ### Chantier effondré des Architectes (mauvaise, ère 2 à 3)
 
@@ -87,7 +88,7 @@ Une longue galerie de pierre noire fissurée de 23 blocs, colonnes dont certaine
 
 ### Caveau scellé des Architectes (très très mauvaise, ère 3 à 4, boss)
 
-- Le puits d'accès descend jusqu'à un **bouchon d'obsidienne** de 3 x 3 x 3 : il faut une pioche en diamant, donc l'ère 3.
+- La porte monumentale ouvre sur un escalier en colimaçon qui s'arrête sur un **bouchon d'obsidienne** de 3 blocs d'épaisseur, juste au-dessus de la salle : il faut une pioche en diamant, donc l'ère 3.
 - Une antichambre de colonnes avec le sceau des Architectes au sol (bloc gravé `gscore:silent_glyph`) et deux Échos de pierre.
 - Un couloir avec **piège à flèches** (un passage d'un bloc, une plaque, deux distributeurs de douze flèches) puis un **sol de magma** avec une dalle de sûreté.
 - La salle du Gardien : une estrade, quatre hautes colonnes, deux coffres `vault_cache`, trois Échos de pierre et le **Gardien du Caveau**.
@@ -116,11 +117,11 @@ Butin du boss (`loot_table/entities/vault_warden.json`) : 2 à 3 **fragments d'A
 
 ## Colonie sous dôme (surface, bonne, ère 0 à 1)
 
-Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète morte sans air n'a pas de villageois à l'air libre (voir la section des structures exclues de `docs/monde/structures.md`). La **colonie sous dôme** (`gscore:domed_colony`, FR « Colonie sous dôme », EN « Domed Colony ») est le seul habitat de surface.
+Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète morte sans air n'a pas de villageois à l'air libre (voir la section des structures exclues de `docs/monde/structures.md`). La **colonie sous dôme** (`ysora:domed_colony`, FR « Colonie sous dôme », EN « Domed Colony ») est le seul habitat de surface.
 
 | Élément | Valeur |
 |---|---|
-| Dôme | hémisphère de rayon 10 (environ 1 900 blocs d'air), côtes en béton blanc, verre entre les côtes, bas en béton orange, lanterne marine au sommet : le style du module de secours de l'épave (copié dans `colony/ColonyPiece`, `WreckBuilder` n'est pas touché) |
+| Dôme | hémisphère de rayon 10 (environ 1 900 blocs d'air), côtes en béton blanc, verre clair entre les côtes, bas en béton orange, lanterne marine au sommet : le style du module de secours de l'épave (copié dans `colony/ColonyPiece`, `WreckBuilder` n'est pas touché) |
 | Sas | tunnel blanc à toit orange, deux portes coulissantes Ad Astra 3 x 3 à 4 blocs l'une de l'autre, lampe orange, plaque devant la porte puis un chemin de 3 de large qui suit le sol |
 | Ferme | cinq rangées de terre labourée humide : blé, carottes, pommes de terre, blé ; un canal d'eau au milieu ; un épouvantail (clôture, foin, citrouille sculptée) ; deux lampadaires |
 | Vie | trois lits orange, une barrique de butin (`shelter_barrel`), un composteur, un établi, des lampes industrielles d'Ad Astra, des lanternes sous les côtes |
@@ -128,23 +129,25 @@ Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète m
 | Air | respirable dans tout l'hémisphère et dans le sas entre ses deux portes, à toute hauteur, jamais dehors ni sur la coque |
 | Monstres | aucun ne naît dans le volume de la structure (`spawn_overrides`) |
 
-**Placement.** Structure de surface, jeu `colonies` : `random_spread`, espacement 80 chunks, séparation 36, dans les cinq biomes d'Ysora (`gscore:has_civilization`). Une colonie est refusée dans sa case quand le sol sous le dôme varie de plus de 10 blocs (réglage `max_relief`) ou quand elle tombe à moins de 900 blocs de l'origine du monde (`min_origin_distance`), là où le naufrage de la Méridienne a son épave et son dôme de secours (au plus 600 blocs de l'origine). En pratique, une colonie tous les 1 300 à 2 500 blocs. Le site est le plus plat de neuf essais autour du milieu du chunk, le sol du dôme à la hauteur médiane du terrain, le sas tourné vers la pente la plus douce. Là où le terrain est creux, une fondation et une berge de quatre blocs comblent ; là où il est haut, le volume du dôme est creusé.
+**Placement.** Structure de surface, jeu `colonies` : `random_spread`, espacement 80 chunks, séparation 36, dans les cinq biomes d'Ysora (`ysora:has_civilization`). Une colonie est refusée dans sa case quand le sol sous le dôme varie de plus de 10 blocs (réglage `max_relief`) ou quand elle tombe à moins de 900 blocs de l'origine du monde (`min_origin_distance`), là où le naufrage de la Méridienne a son épave et son dôme de secours (au plus 600 blocs de l'origine). En pratique, une colonie tous les 1 300 à 2 500 blocs. Le site est le plus plat de neuf essais autour du milieu du chunk, le sol du dôme à la hauteur médiane du terrain, le sas tourné vers la pente la plus douce. Là où le terrain est creux, une fondation et une berge de quatre blocs comblent ; là où il est haut, le volume du dôme est creusé.
 
-**Air.** Même idée que pour les civilisations enterrées (l'air appartient à la structure), mais en forme de dôme : l'étiquette de structure `gscore:breathable_domes` (qui contient `gscore:domed_colony`) est lue par `OxygenRules.inDome`, qui demande à la pièce (`ColonyPiece.hasAir`) si le bloc est dans l'hémisphère ou le sas. L'étiquette `gscore:breathable` des abris ne convient pas : elle s'arrête à y 16 et ouvre toute la boîte englobante, coins dehors compris.
+**Air.** Même idée que pour les civilisations enterrées (l'air appartient à la structure), mais en forme de dôme : l'étiquette de structure `ysora:breathable_domes` (qui contient `ysora:domed_colony`) est lue par `OxygenRules.inDome`, qui demande à la pièce (`ColonyPiece.hasAir`) si le bloc est dans l'hémisphère ou le sas. L'étiquette `ysora:breathable` des abris ne convient pas : elle s'arrête à y 16 et ouvre toute la boîte englobante, coins dehors compris.
 
 **Fonctionnement technique.**
 
 | Élément | Rôle |
 |---|---|
-| `colony.ColonyStructure` | type `gscore:domed_colony` : choisit le site, le sol, la façade du sas et le profil du chemin ; `afterPlace` enregistre le départ pour `/place structure` |
+| `colony.ColonyStructure` | type `ysora:domed_colony` : choisit le site, le sol, la façade du sas et le profil du chemin ; `afterPlace` enregistre le départ pour `/place structure` |
 | `colony.ColonyPiece` | la pièce : chaque bloc est une fonction pure de la position, de la hauteur du sol, de la façade et du profil du chemin, donc chaque chunk dessine sa part sans dépendre des autres ; place la barrique et les survivants (`CivilizationMobs`, marqueur `villager:survivor`) une seule fois |
 | `OxygenRules.inDome` | l'air du dôme |
 
-Pour tester : `place structure gscore:domed_colony <x y z>` (après un `forceload add` et loin de l'origine), `locate structure gscore:domed_colony`, `gscore colony probe <x y z>` (une ligne `[GS-COLONY]` : centre, façade, air au sol, dans le sas, dehors, au-dessus, survivants, blocs comptés), `gscore oxygen at <x y z>`.
+Pour tester : `place structure ysora:domed_colony <x y z>` (après un `forceload add` et loin de l'origine), `locate structure ysora:domed_colony`, `gscore colony probe <x y z>` (une ligne `[GS-COLONY]` : centre, façade, air au sol, dans le sas, dehors, au-dessus, survivants, blocs comptés), `gscore oxygen at <x y z>`.
 
 ## Marchands
 
-Les deux marchands sont invulnérables, ne disparaissent pas et ont un nombre fini d'échanges (pas de restockage) : ils aident, ils ne remplacent pas une production. Un échange dont l'objet manque est ignoré (message `[GS-CIV]` dans le journal).
+Les marchands (trois survivants dans l'abri, quatre Veilleurs dans le poste : un habitant par lit, marqueurs `villager:<survivor|watcher>` du gabarit) sont invulnérables, ne disparaissent pas et ont un nombre fini d'échanges (pas de restockage) : ils aident, ils ne remplacent pas une production. Un échange dont l'objet manque est ignoré (message `[GS-CIV]` dans le journal).
+
+**Ils restent dans leur salle.** Un villageois monte les escaliers : laissés à eux-mêmes, les habitants montaient le colimaçon jusqu'à la surface (constaté sur un monde de test, trois Veilleurs au sommet du puits en deux minutes). Au pied du puits des deux structures habitées (`ShaftPiece.keepInhabitants`), la première marche a trois cases de plain-pied autour d'elle : celle de l'anneau est fermée par une **barrière de bois** (un villageois n'en ouvre pas, un joueur si), les deux autres par des barreaux de fer (abri) ou un muret de briques (poste), sur deux blocs de haut.
 
 **Tenue.** Les marchands ne sont plus des villageois ordinaires. Deux métiers de villageois du mod, `gscore:survivor` et `gscore:watcher` (`ModProfessions`), n'ont aucun poste de travail et ne sont donnés que par les structures. Le client cherche leur peau par le nom du métier : `textures/entity/villager/profession/survivor.png` et `watcher.png` (64 x 64, au gabarit du villageois de Minecraft, avec un mcmeta `hat: full` qui cache la tête de base). Le survivant porte la combinaison usée de la Méridienne (blanc cassé, bande orange du fuselage, visière fêlée, bloc d'oxygène dans le dos, palette de la combinaison Ad Astra du joueur) ; le Veilleur porte une combinaison sombre gris-bleu avec un liseré bleu pâle lumineux et une capuche à fente. Noms affichés : « Survivant de la Méridienne » / « Meridian Survivor », « Veilleur » / « Watcher ». Les peaux sont dessinées par `tools/textures/gen_survivants.py` (aucune texture copiée). Un marchand déjà généré avant la 0.10.1 (toolsmith ou bibliothécaire au nom du mod) change de métier au chargement : pas besoin de nouveau monde. Les échanges ne changent pas.
 
@@ -174,17 +177,25 @@ Les deux marchands sont invulnérables, ne disparaissent pas et ont un nombre fi
 
 Les objets des mods du pack et les objets `gscore:` définis par KubeJS passent par des sous-tables dans `chests/parts/` qui portent une condition `neoforge:item_exists` : une table ne casse pas si un mod est retiré, la part disparaît. Rien d'avant l'ère visée : pas de netherite, pas d'élytre, pas de gemmes de fin de partie, pas de composant d'ère.
 
-## Puits d'accès
+## Entrées et puits d'accès
 
-Chaque structure a, à la surface, un puits : colonne de 3 x 3 doublée de pierre avec une échelle au milieu, qui descend jusqu'au gabarit. La marque en surface dit ce qu'il y a dessous :
+Chaque structure a, à la surface, une **entrée** propre (un gabarit NBT `entrance_<style>`, pièce `EntrancePiece`), et un **escalier en colimaçon** (`ShaftPiece`) qui relie le sol de l'entrée au sol de la salle. Plus d'échelle : l'escalier est un puits de 3 x 3 autour d'un pilier central, une marche (escalier demi-bloc) par bloc de hauteur, une marche par case de l'anneau, dans le sens des aiguilles d'une montre en descendant. Chaque marche a son dos (sa partie haute) tourné vers la marche suivante, donc on monte en marchant, sans sauter. Une lampe est incrustée dans le pilier tous les quatre à six blocs. Au-dessus du plafond de la salle, le puits est doublé d'un mur de 5 x 5 ; dans la salle, il est ouvert. Dans le sol de la chambre d'entrée, seules les premières marches restent ouvertes, le reste de l'anneau est couvert (on ne tombe pas dans le puits en tournant autour).
 
-| Type | Marque |
-|---|---|
-| `good` | trappe en bois sur le trou, quatre coins en murets avec une lanterne marine bleue au sommet |
-| `bad` | trou nu entre des tas de gravats et un crâne de squelette sur un muret |
-| `vault` | trou entre deux colonnes de roche noire, lanternes d'âme |
+Le style de l'entrée est le champ `shaft` du fichier de structure (`entrance` donne le gabarit) :
 
-Les marques sont posées sur la hauteur de surface du terrain au moment de la génération, avant les cratères ou les cuvettes que d'autres mods pourraient ajouter.
+| Structure | Style | L'entrée |
+|---|---|---|
+| Abri de survivants | `bunker` | blockhaus bas de plaques d'Ad Astra et de béton blanc, bande et bord orange, mât d'antenne ; une rampe d'escalier en tranchée descend vers un sas 7 x 7 fermé par une porte coulissante Ad Astra 3 x 3 (`iron_sliding_door`), sol en damier, tapis orange ; l'air de la chambre est respirable ; puits en plaques de fer, pilier de fer et lampes industrielles orange |
+| Poste des Veilleurs | `kiosk` | kiosque de verre clair (`connectedglass:clear_glass`) sur socle d'Ad Astra, piliers de fer, toit de verre à croisillon, coins orange, lanternes, porte coulissante au sud ; le puits en briques de pierre part du milieu du kiosque ; l'air du kiosque est respirable |
+| Antre des Dériveurs | `mine` | bouche de mine dans un tas de gravats : rampe en tranchée étayée de chêne noir, toiles, lanterne d'âme, crâne sur un piquet, baril ; puits d'ardoise des abîmes taillée et de chêne noir |
+| Chantier effondré | `ruin` | escalier à ciel ouvert sous une arche brisée de pierre noire, pierre fissurée, éboulis ; puits de pierre noire |
+| Caveau scellé | `gate` | porte monumentale : deux colonnes de six blocs à lanterne d'âme et un linteau portant le sceau des Architectes, un large escalier qui plonge ; le puits s'arrête sur un **bouchon d'obsidienne** de trois blocs d'épaisseur juste au-dessus de la salle |
+
+Les portes coulissantes sont posées par le marqueur `door:<sens>` du gabarit (le contrôleur du bloc du bas au milieu), tournées avec l'entrée. Le verre des gabarits est du verre vanilla, remplacé à la pose par le verre clair de Connected Glass (voir plus bas). L'entrée est tournée au hasard et centrée au-dessus du puits ; son niveau de sol est celui de la surface du terrain à cet endroit, et les colonnes qui resteraient en l'air sur une pente reçoivent une fondation de pierre.
+
+## Verre
+
+Tout le verre des structures de `gscore` est le **verre clair de Connected Glass** (`connectedglass:clear_glass`, panneau `clear_glass_pane`) : dôme de secours de l'épave (`WreckBuilder.domeSkinBlock`), colonie sous dôme (`ColonyPiece`), kiosque des Veilleurs. Connected Glass n'est pas une dépendance du mod : le bloc est cherché par son nom à la pose (`worldgen.StructureBlocks.glass()`), le verre vanilla sert de repli.
 
 ## Pièges
 
@@ -196,7 +207,7 @@ Seulement trois sortes, volontairement simples et lisibles :
 
 ## Intégration avec les autres lots
 
-- Pour les quêtes (lot 4) : le boss est l'entité `gscore:vault_warden`, `locate structure gscore:sealed_vault` donne le caveau, les marchands sont des villageois nommés. L'objet du boss est `gscore:architect_fragment`.
+- Pour les quêtes (lot 4) : le boss est l'entité `gscore:vault_warden`, `locate structure ysora:sealed_vault` donne le caveau, les marchands sont des villageois nommés. L'objet du boss est `gscore:architect_fragment`.
 - Pour les structures vanilla coupées (`docs/monde/ysora.md`) : ces structures ne touchent aucune étiquette vanilla `has_structure/*`.
 
 ## Vérification
@@ -206,21 +217,21 @@ Serveur de test de la base, monde neuf, port 25567 (`packtool boot --fresh`), gs
 Génération naturelle (`locate structure`, monde neuf) : les cinq sont trouvées.
 
 ```
-The nearest gscore:survivor_shelter is at [-384, ~, -352] (598 blocks away)
-The nearest gscore:watchers_hold is at [224, ~, 64] (205 blocks away)
-The nearest gscore:drifter_den is at [-320, ~, 224] (365 blocks away)
-The nearest gscore:collapsed_works is at [80, ~, 144] (80 blocks away)
-The nearest gscore:sealed_vault is at [416, ~, 512] (578 blocks away)
+The nearest ysora:survivor_shelter is at [-384, ~, -352] (598 blocks away)
+The nearest ysora:watchers_hold is at [224, ~, 64] (205 blocks away)
+The nearest ysora:drifter_den is at [-320, ~, 224] (365 blocks away)
+The nearest ysora:collapsed_works is at [80, ~, 144] (80 blocks away)
+The nearest ysora:sealed_vault is at [416, ~, 512] (578 blocks away)
 ```
 
 Placement à la commande (`place structure`), sans erreur :
 
 ```
-Generated structure "gscore:survivor_shelter" at 1200, -20, 1200
-Generated structure "gscore:watchers_hold" at 1250, -20, 1200
-Generated structure "gscore:drifter_den" at 1200, -20, 1250
-Generated structure "gscore:collapsed_works" at 1250, -20, 1250
-Generated structure "gscore:sealed_vault" at 1300, -20, 1225
+Generated structure "ysora:survivor_shelter" at 1200, -20, 1200
+Generated structure "ysora:watchers_hold" at 1250, -20, 1200
+Generated structure "ysora:drifter_den" at 1200, -20, 1250
+Generated structure "ysora:collapsed_works" at 1250, -20, 1250
+Generated structure "ysora:sealed_vault" at 1300, -20, 1225
 ```
 
 Air (`gscore oxygen at`, à la position de chaque habitant) : les deux bonnes structures sont respirables, les trois autres non.
