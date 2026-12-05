@@ -3,12 +3,15 @@
 Usage :
   python tools/ship/walk_wreck.py <dossier world> <latest.log> [--slice y1,y2] [--out dossier]
 
-Lit dans le log la ligne `Meridian wreck planned` (case de reveil, tonneaux, de du dome, site du crash), charge les blocs autour, puis :
+Lit dans le log la ligne `Meridian wreck planned` ou `Meridian wreck built` (case de reveil, tonneaux, de du dome, site du crash), charge les blocs autour, puis :
   - parcours simule depuis la case de reveil (pas de cote, montee d'un bloc, chute de 3 au plus, 2 cases de haut ; le feu est un obstacle) :
     sortie de la coque a 12 blocs, chaque tonneau (une case libre accessible a cote), le pied du dome, longueur du chemin ;
-  - le feu : nombre de blocs de feu, distance minimale du chemin aux feux, feux a moins de 3 blocs du chemin ;
+  - le feu : nombre de blocs de feu, feux a moins de 6 blocs de la case de reveil (au moins 3 attendus), feux sur la case de reveil ou
+    ses 8 voisines (0 attendu), distance minimale entre le chemin (calcule sans tenir compte du feu, le plus court) et les feux (au
+    moins 1,5), puis un parcours qui garde une case libre autour de chaque feu : sortie, dome et tonneaux doivent rester atteints ;
   - l'interieur : comptes des blocs de mobilier et de decor ;
-  - des coupes en plan (PNG) a des hauteurs donnees : l'interieur lu de haut.
+  - des coupes en plan (PNG) a des hauteurs donnees : l'interieur lu de haut, et une coupe agrandie autour de la case de reveil
+    (reveil_y<hauteur>.png) avec les feux marques en orange, le chemin en bleu.
 """
 import re
 import sys
@@ -32,9 +35,9 @@ def passable(name):
 
 def parse_log(path):
     text = Path(path).read_text(encoding="utf-8", errors="replace")
-    line = [l for l in text.splitlines() if "Meridian wreck planned" in l]
+    line = [l for l in text.splitlines() if "Meridian wreck planned" in l or "Meridian wreck built" in l]
     if not line:
-        raise SystemExit("pas de ligne 'Meridian wreck planned' dans le log")
+        raise SystemExit("pas de ligne 'Meridian wreck planned' ou 'Meridian wreck built' dans le log")
     line = line[-1]
 
     def pos(label):
@@ -52,6 +55,8 @@ class Grid:
         self.vol, self.names = volume(world, x0, x1, y0, y1, z0, z1)
         self.solid = np.array([not passable(n) for n in self.names])
         self.fire = np.array([n in FIRE for n in self.names])
+        self.ignore_fire = False  # True : le feu n'est pas un obstacle (le chemin le plus court, sans tenir compte du feu)
+        self.blocked = {}  # (x, z) -> hauteurs de feu : une case libre autour de chaque feu, a la meme hauteur (2 blocs pres)
 
     def inside(self, x, y, z):
         return 0 <= x - self.x0 < self.vol.shape[0] and 0 <= y - self.y0 < self.vol.shape[1] and 0 <= z - self.z0 < self.vol.shape[2]
@@ -63,12 +68,17 @@ class Grid:
         return bool(self.solid[self.vol[x - self.x0, y - self.y0, z - self.z0]]) if self.inside(x, y, z) else False
 
     def is_fire(self, x, y, z):
+        return not self.ignore_fire and bool(self.fire[self.vol[x - self.x0, y - self.y0, z - self.z0]]) if self.inside(x, y, z) else False
+
+    def raw_fire(self, x, y, z):
         return bool(self.fire[self.vol[x - self.x0, y - self.y0, z - self.z0]]) if self.inside(x, y, z) else False
 
     def free2(self, x, y, z):
         return not self.is_solid(x, y, z) and not self.is_solid(x, y + 1, z) and not self.is_fire(x, y, z) and not self.is_fire(x, y + 1, z)
 
     def standing(self, x, y, z):
+        if any(abs(y - fy) <= 2 for fy in self.blocked.get((x, z), ())):
+            return False
         return self.free2(x, y, z) and self.is_solid(x, y - 1, z)
 
 
@@ -165,9 +175,9 @@ def main():
     far = [c for c in prev if (c[0] - start[0]) ** 2 + (c[2] - start[2]) ** 2 >= 144 and not grid.is_solid(c[0], c[1] + 12, c[2])]
     print("sortie a 12 blocs sous ciel libre :", bool(far))
 
-    def reach(target, radius=1.6):
+    def reach(target, prevmap, radius=1.6):
         best = None
-        for c in prev:
+        for c in prevmap:
             if abs(c[1] - target[1]) <= 1 and (c[0] - target[0]) ** 2 + (c[2] - target[2]) ** 2 <= radius * radius:
                 d = (c[0] - target[0]) ** 2 + (c[2] - target[2]) ** 2 + abs(c[1] - target[1])
                 if best is None or d < best[0]:
@@ -175,11 +185,11 @@ def main():
         return best[1] if best else None
 
     for b in sites["barrels"]:
-        c = reach(b)
+        c = reach(b, prev)
         print("tonneau", b, grid.name(*b).split(":")[1], "accessible depuis", c)
     path = None
     if dome:
-        c = reach(dome, 2.5)
+        c = reach(dome, prev, 2.5)
         print("pied du dome", dome, "atteint :", c)
         if c:
             path = path_to(prev, c)
@@ -187,13 +197,41 @@ def main():
     fires = np.argwhere(grid.fire[grid.vol])
     fires = [(int(f[0] + grid.x0), int(f[1] + grid.y0), int(f[2] + grid.z0)) for f in fires]
     print("blocs de feu :", len(fires))
+    path0 = None
     if fires:
-        near = [f for f in fires if (f[0] - wake[0]) ** 2 + (f[2] - wake[2]) ** 2 < 81]
-        print("feux a moins de 9 blocs de la case de reveil :", len(near))
+        near9 = [f for f in fires if (f[0] - wake[0]) ** 2 + (f[2] - wake[2]) ** 2 < 81]
+        print("feux a moins de 9 blocs de la case de reveil :", len(near9))
+        near6 = sorted(((f[0] - wake[0]) ** 2 + (f[1] - wake[1]) ** 2 + (f[2] - wake[2]) ** 2) ** 0.5 for f in fires)
+        near6 = [d for d in near6 if d <= 6.0]
+        print("feux a moins de 6 blocs de la case de reveil (3D) : %d %s" % (len(near6), ["%.1f" % d for d in near6]))
+        onwake = [f for f in fires if max(abs(f[0] - wake[0]), abs(f[2] - wake[2])) <= 1 and abs(f[1] - wake[1]) <= 2]
+        print("feux sur la case de reveil ou ses 8 voisines :", len(onwake), onwake)
         if path:
             md = min(min(((p[0] - f[0]) ** 2 + (p[1] - f[1]) ** 2 + (p[2] - f[2]) ** 2) ** 0.5 for f in fires) for p in path)
             close = sum(1 for f in fires if min(((p[0] - f[0]) ** 2 + (p[2] - f[2]) ** 2) ** 0.5 for p in path) < 3)
-            print("distance minimale chemin-feu : %.1f ; feux a moins de 3 blocs du chemin : %d" % (md, close))
+            print("chemin avec les feux pour obstacles : distance minimale chemin-feu %.1f ; feux a moins de 3 blocs du chemin : %d" % (md, close))
+        # the shortest way, the fire not counted: what a player walking straight out and to the dome follows
+        grid.ignore_fire = True
+        prev0 = bfs(grid, start)
+        grid.ignore_fire = False
+        c0 = reach(dome, prev0, 2.5) if dome else None
+        if c0:
+            path0 = path_to(prev0, c0)
+            md0 = min(min(((p[0] - f[0]) ** 2 + (p[1] - f[1]) ** 2 + (p[2] - f[2]) ** 2) ** 0.5 for f in fires) for p in path0)
+            on0 = [p for p in path0 if grid.raw_fire(*p) or grid.raw_fire(p[0], p[1] + 1, p[2])]
+            print("chemin le plus court sans tenir compte du feu (%d cases) : distance minimale chemin-feu %.1f (au moins 1,5 attendu), cases de feu sur le chemin %d" % (len(path0), md0, len(on0)))
+        # a way that keeps one free cell round every fire
+        grid.blocked = {}
+        for f in fires:
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    grid.blocked.setdefault((f[0] + dx, f[2] + dz), []).append(f[1])
+        prev1 = bfs(grid, start)
+        grid.blocked = {}
+        far1 = [c for c in prev1 if (c[0] - start[0]) ** 2 + (c[2] - start[2]) ** 2 >= 144 and not grid.is_solid(c[0], c[1] + 12, c[2])]
+        d1 = reach(dome, prev1, 2.5) if dome else None
+        nb = sum(1 for b in sites["barrels"] if reach(b, prev1))
+        print("avec une case libre autour de chaque feu : sortie a 12 blocs %s, dome %s, tonneaux %d sur %d" % (bool(far1), "atteint" if d1 else "NON ATTEINT", nb, len(sites["barrels"])))
         under = {}
         for f in fires:
             n = grid.name(f[0], f[1] - 1, f[2]).split(":")[1]
@@ -212,15 +250,25 @@ def main():
         print("  %6d %s" % (k, n))
     slices = [int(v) for v in opts["--slice"].split(",")] if "--slice" in opts else [wake[1], wake[1] + 3]
     marks = [(wake[0], wake[2], "reveil", (80, 255, 120))] + [(b[0], b[2], "T", (255, 200, 0)) for b in sites["barrels"]]
+    marks += [(f[0], f[2], "F", (255, 90, 20)) for f in fires]
     if path:
         for p in path[::3]:
             marks.append((p[0], p[2], "", (80, 160, 255)))
+    if path0:
+        for p in path0[::3]:
+            marks.append((p[0], p[2], "", (200, 120, 255)))
     box2 = (crash[0] - 46, crash[0] + 46, crash[2] - 46, crash[2] + 46)
     for y in slices:
         f = out / ("plan_y%d.png" % y)
         plan_view(grid, y, f, box=box2, marks=marks)
         print("coupe", f)
-
+    # zoom round the wake cell, fires marked (the fire cell is drawn with the block, then circled)
+    R = 14
+    box3 = (wake[0] - R, wake[0] + R, wake[2] - R, wake[2] + R)
+    for y in (wake[1], wake[1] + 1):
+        f = out / ("reveil_y%d.png" % y)
+        plan_view(grid, y, f, cell=24, box=box3, marks=marks)
+        print("coupe reveil", f)
 
 if __name__ == "__main__":
     main()
