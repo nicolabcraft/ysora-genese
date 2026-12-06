@@ -64,7 +64,9 @@ def parse_nbt(buf):
 
 
 class World:
-    def __init__(self, folder, dimension_dir=""):
+    def __init__(self, folder, dimension_dir="", props=False):
+        """props=True : les noms de blocs portent leurs proprietes (`minecraft:oak_stairs[facing=east,half=bottom]`), pour les rendus."""
+        self.props = props
         self.region = Path(folder) / dimension_dir / "region"
         self.chunks = {}
         self.files = {}
@@ -92,7 +94,8 @@ class World:
                     bs = s.get("block_states")
                     if not bs:
                         continue
-                    pal = [p["Name"] for p in bs["palette"]]
+                    pal = [p["Name"] + ("[" + ",".join("%s=%s" % kv for kv in sorted(p["Properties"].items())) + "]" if self.props and p.get("Properties") else "")
+                           for p in bs["palette"]]
                     arr = bs.get("data")
                     out[s["Y"]] = (pal, arr)
         self.chunks[key] = out

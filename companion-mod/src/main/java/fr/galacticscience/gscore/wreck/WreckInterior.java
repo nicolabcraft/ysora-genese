@@ -78,10 +78,17 @@ final class WreckInterior {
     // ------------------------------------------------------------------ the two pieces
 
     void furnish(WreckSection main, WreckSection rear) {
-        furnishForward(main);
-        furnishStern(rear);
-        LOGGER.info("Meridian interior: forward floor over {} blocks, stern floor over {} blocks; {} pods, {} bunks, {} tables, {} seats, {} console blocks,"
-                + " {} machines, {} containers", floorReach(main), floorReach(rear), pods, beds, tables, seats, consoles, machineCount, containers);
+        WreckShip ship = new WreckShip(this, b);
+        cryoPods(main, new double[] {8.6, 11.0, 13.4});
+        ship.forward(main);
+        ship.stern(rear);
+        ceiling(main, 7.0, 25.0, 16);
+        wreckage(main, 4.5, 25.0, 16);
+        ceiling(rear, 7.0, 25.0, 12);
+        wreckage(rear, 6.0, 25.0, 14);
+        ship.log();
+        LOGGER.info("Meridian interior: forward floor over {} blocks, stern floor over {} blocks; {} pods, {} chairs", floorReach(main), floorReach(rear), pods,
+                ship.chairs());
     }
 
     /** How far from the torn end the piece has a floor with head room along its axis, in blocks. */
@@ -162,12 +169,12 @@ final class WreckInterior {
         return null;
     }
 
-    private boolean free(int x, int y, int z) {
+    boolean free(int x, int y, int z) {
         return plan.get(x, y, z).isAir();
     }
 
     /** Puts the block when the cell is free (nothing planned there, air in the world). */
-    private boolean put(int x, int y, int z, @Nullable BlockState state) {
+    boolean put(int x, int y, int z, @Nullable BlockState state) {
         if (state == null || !free(x, y, z)) {
             return false;
         }
@@ -175,12 +182,12 @@ final class WreckInterior {
         return true;
     }
 
-    private boolean put(Spot spot, int dy, @Nullable BlockState state) {
+    boolean put(Spot spot, int dy, @Nullable BlockState state) {
         return put(spot.x, spot.y + dy, spot.z, state);
     }
 
     /** The horizontal direction the piece mostly runs along, towards its nose. */
-    private static Direction along(WreckSection s) {
+    static Direction along(WreckSection s) {
         return Math.abs(s.axis.x) > Math.abs(s.axis.z) ? (s.axis.x > 0 ? Direction.EAST : Direction.WEST)
                 : (s.axis.z > 0 ? Direction.SOUTH : Direction.NORTH);
     }
@@ -315,7 +322,7 @@ final class WreckInterior {
     // ------------------------------------------------------------------ cryogenic bay
 
     /** Empty pods along the flanks of the bay: blue ice behind blue glass for those that held, bare frames for the others. */
-    private void cryoPods(WreckSection s, double[] ts) {
+    void cryoPods(WreckSection s, double[] ts) {
         BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
         for (int side = -1; side <= 1; side += 2) {
             for (int i = 0; i < ts.length; i++) {
@@ -531,7 +538,7 @@ final class WreckInterior {
      * Cables and dead lamps hanging from the ceiling: chains of one to three blocks, some ending in a dead lamp. Never lower than
      * four blocks over the floor, so the aisle stays open.
      */
-    private void ceiling(WreckSection s, double t0, double t1, int count) {
+    void ceiling(WreckSection s, double t0, double t1, int count) {
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         for (int i = 0; i < count; i++) {
             double t = t0 + b.random.nextDouble() * (t1 - t0);
@@ -553,7 +560,7 @@ final class WreckInterior {
     }
 
     /** Fallen panels and loose pieces on the floor: plates and slabs you step over in the aisle, blocks along the walls. */
-    private void wreckage(WreckSection s, double t0, double t1, int count) {
+    void wreckage(WreckSection s, double t0, double t1, int count) {
         for (int i = 0; i < count; i++) {
             double t = t0 + b.random.nextDouble() * (t1 - t0);
             double rs = (b.random.nextDouble() - 0.5) * 8.6;

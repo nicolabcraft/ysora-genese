@@ -184,6 +184,28 @@ def main():
                     best = (d, c)
         return best[1] if best else None
 
+    # le mobilier de l'interieur : combien de blocs de chaque famille, combien ont une case atteignable a cote (un bloc a 2 cases, 1 de haut)
+    reached = {}
+    for c in prev:
+        reached.setdefault((c[0], c[2]), []).append(c[1])
+    families = {"chaises Macaw": re.compile(r"mcwfurnitures:.*(chair)"), "meubles Macaw": re.compile(r"mcwfurnitures:"), "portes MalisisDoors": re.compile(r"malisisdoorsreborn:.*_door$"),
+                "lits": re.compile(r"_bed$"), "tonneaux": re.compile(r"minecraft:barrel$"), "machines Ad Astra": re.compile(r"ad_astra:(coal_generator|compressor|oxygen_distributor)"),
+                "escaliers Ad Astra": re.compile(r"ad_astra:iron_plating_stairs"), "dalles de pont": re.compile(r"ad_astra:iron_plateblock")}
+    for label, rx in families.items():
+        ids = [i for i, n in enumerate(grid.names) if rx.search(n)]
+        if not ids:
+            print("mobilier", label, ": 0")
+            continue
+        pts = np.argwhere(np.isin(grid.vol, ids))
+        total = len(pts)
+        ok = 0
+        for p in pts:
+            x, y, z = int(p[0] + grid.x0), int(p[1] + grid.y0), int(p[2] + grid.z0)
+            if any(abs(yy - y) <= 2 for dx in (-1, 0, 1) for dz in (-1, 0, 1) for yy in reached.get((x + dx, z + dz), ())):
+                ok += 1
+            elif "--list" in sys.argv:
+                print("   hors d'atteinte :", grid.name(x, y, z), (x, y, z))
+        print("mobilier %s : %d, dont %d avec une case atteignable a cote" % (label, total, ok))
     for b in sites["barrels"]:
         c = reach(b, prev)
         print("tonneau", b, grid.name(*b).split(":")[1], "accessible depuis", c)
