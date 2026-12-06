@@ -70,7 +70,7 @@ public final class GalleryVillage {
     }
 
     public static int[] pathStart(P p) {
-        return new int[] {p.lockDir.getStepX() * (p.domeR + 5), p.lockDir.getStepZ() * (p.domeR + 5), p.lockDir.get2DDataValue()};
+        return new int[] {p.lockDir.getStepX() * (p.domeR + 5), p.lockDir.getStepZ() * (p.domeR + 5), VillagePlan.horizontalIndex(p.lockDir)};
     }
 
     private static int vault(P p, double lateral) {
@@ -421,6 +421,12 @@ public final class GalleryVillage {
         int hz1 = Math.max(lz(p, leg, mid, t0 - 1, wall), lz(p, leg, mid, t0 + w, inner1 + s));
         VillageParts.furnish(plan, random, new VillageParts.House(hx0, hz0, hx1 - hx0 + 1, hz1 - hz0 + 1, f, toGallery, dx, dz, 4),
                 random.nextInt(100) < 60);
+        // the air of the room: the whole interior (beds and furniture included) and the doorway, which the gallery volume does not reach
+        final int rx0 = x0;
+        final int rx1 = x1;
+        final int rz0 = z0;
+        final int rz1 = z1;
+        plan.air.add((x, y, z) -> y > f && ((y <= f + 4 && x >= rx0 && x <= rx1 && z >= rz0 && z <= rz1) || (y <= f + 2 && x == dx && z == dz)));
         return true;
     }
 

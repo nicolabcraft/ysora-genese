@@ -63,7 +63,7 @@ public final class DomeVillage {
 
     /** Where the path to the outside starts: the cell beyond the outer door of the surface airlock, and its direction. */
     public static int[] pathStart(P p) {
-        return new int[] {p.lockDir.getStepX() * (p.r + 5), p.lockDir.getStepZ() * (p.r + 5), p.lockDir.get2DDataValue()};
+        return new int[] {p.lockDir.getStepX() * (p.r + 5), p.lockDir.getStepZ() * (p.r + 5), VillagePlan.horizontalIndex(p.lockDir)};
     }
 
     private static void floor(VillagePlan plan, Random random, int cx, int cz, int y, int r, BlockState surface) {
