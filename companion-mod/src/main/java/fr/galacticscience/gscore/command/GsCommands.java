@@ -73,6 +73,11 @@ public final class GsCommands {
                         .then(Commands.literal("probe")
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                         .executes(context -> probeVillage(context, BlockPosArgument.getBlockPos(context, "pos"))))))
+                .then(Commands.literal("dump")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .then(Commands.argument("radius", IntegerArgumentType.integer(1, 40))
+                                        .executes(context -> dump(context, BlockPosArgument.getBlockPos(context, "pos"),
+                                                IntegerArgumentType.getInteger(context, "radius"))))))
                 .then(Commands.literal("vesta")
                         .then(Commands.argument("id", StringArgumentType.word())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggest(VestaLines.ids(), builder))
@@ -191,6 +196,55 @@ public final class GsCommands {
         com.mojang.logging.LogUtils.getLogger().info(none);
         source.sendFailure(Component.literal(none));
         return 0;
+    }
+
+    /**
+     * Test aid: writes {@code gs-dump-<x>_<y>_<z>.txt} in the server directory, a map of the blocks round the position (layers from one block
+     * under it to three over it, a letter per block id) and the villagers in the square with their air. Used to see what stands where a villager died.
+     */
+    private static int dump(CommandContext<CommandSourceStack> context, BlockPos pos, int radius) {
+        net.minecraft.server.level.ServerLevel level = context.getSource().getLevel();
+        String nl = System.lineSeparator();
+        java.util.Map<String, Character> legend = new java.util.TreeMap<>();
+        String letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        StringBuilder out = new StringBuilder();
+        for (int y = pos.getY() - 1; y <= pos.getY() + 3; y++) {
+            out.append("## y ").append(y).append(" (x ").append(pos.getX() - radius).append(" to ").append(pos.getX() + radius).append(", z down)").append(nl);
+            for (int z = pos.getZ() - radius; z <= pos.getZ() + radius; z++) {
+                for (int x = pos.getX() - radius; x <= pos.getX() + radius; x++) {
+                    net.minecraft.world.level.block.state.BlockState state = level.getBlockState(new BlockPos(x, y, z));
+                    if (state.isAir()) {
+                        out.append('.');
+                        continue;
+                    }
+                    String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                    Character c = legend.get(id);
+                    if (c == null) {
+                        c = letters.charAt(Math.min(letters.length() - 1, legend.size()));
+                        legend.put(id, c);
+                    }
+                    out.append(c);
+                }
+                out.append(nl);
+            }
+        }
+        StringBuilder head = new StringBuilder();
+        legend.forEach((id, c) -> head.append(c).append(' ').append(id).append(nl));
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(pos).inflate(radius, 6, radius);
+        for (net.minecraft.world.entity.npc.Villager v : level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, box)) {
+            head.append(String.format("villager %s at %.1f %.1f %.1f alive %s air %s", net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION
+                    .getKey(v.getVillagerData().getProfession()).getPath(), v.getX(), v.getY(), v.getZ(), v.isAlive(),
+                    fr.galacticscience.gscore.oxygen.OxygenRules.airAt(level, BlockPos.containing(v.getX(), v.getEyeY(), v.getZ())))).append(nl);
+        }
+        String name = "gs-dump-" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ() + ".txt";
+        try {
+            java.nio.file.Files.writeString(java.nio.file.Path.of(name), head + nl + out);
+        } catch (java.io.IOException e) {
+            context.getSource().sendFailure(Component.literal(e.toString()));
+            return 0;
+        }
+        context.getSource().sendSuccess(() -> Component.literal("[GS-DUMP] " + name), false);
+        return 1;
     }
 
     private static int vesta(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> players) {

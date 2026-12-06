@@ -66,10 +66,14 @@ public class CivilizationPiece extends TemplateStructurePiece {
     public record Marker(BlockPos pos, String text) {
     }
 
-    /** The DATA markers whose text is {@code name} or starts with {@code name:}, in the world (turned with the piece). */
+    /**
+     * The DATA markers whose text is {@code name} or starts with {@code name:}, in the world (turned with the piece). All of them, whichever
+     * chunk is being drawn: {@code postProcess} leaves the box of its chunk in {@code placeSettings}, and the template keeps only the
+     * markers inside that box, so asking later (the air of the entrance, the well) would find none or one.
+     */
     public List<Marker> markers(String name) {
         List<Marker> out = new ArrayList<>();
-        for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(templatePosition, placeSettings, Blocks.STRUCTURE_BLOCK)) {
+        for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(templatePosition, settings(template, rotation), Blocks.STRUCTURE_BLOCK)) {
             CompoundTag nbt = info.nbt();
             if (nbt != null && StructureMode.valueOf(nbt.getString("mode")) == StructureMode.DATA) {
                 String text = nbt.getString("metadata");

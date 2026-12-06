@@ -63,6 +63,8 @@ public class VillagePiece extends StructurePiece {
     private final int pathZ;
     private final int pathDir;
     private final VillagePlan plan;
+    /** Test aid: cells closed by {@link #seal} (all chunks), shown by the probe. */
+    private final java.util.concurrent.atomic.AtomicInteger sealed = new java.util.concurrent.atomic.AtomicInteger();
 
     private static final Map<String, VillagePlan> CACHE = new java.util.LinkedHashMap<>(8, 0.75f, true) {
         @Override
@@ -198,6 +200,7 @@ public class VillagePiece extends StructurePiece {
                 level.setBlock(pos, e.getValue(), 2);
             }
         }
+        seal(level, clip);
         if (path.length > 0) {
             drawPath(level, clip);
         }
@@ -212,6 +215,53 @@ public class VillagePiece extends StructurePiece {
             BlockPos at = new BlockPos(ox + spot.x(), spot.y(), oz + spot.z());
             if (clip.isInside(at)) {
                 CivilizationMobs.handle(spot.marker(), at, level, random, Rotation.NONE);
+            }
+        }
+    }
+
+    /**
+     * Closes what the drawing left open: every cell beside the open space of the village (see {@link VillagePlan#isOpen}) that the plan
+     * does not decide and that is not a full block (air, fluid, plants, carpets of moss), or that would fall into the open cell (regolith, sand, gravel), becomes rock. Where a cave of the planet ran into the dug volume (a wall of the
+     * cavern, a room or a gallery was never drawn there, or the cave opened after the lining), the villagers would walk out of the air and
+     * suffocate. Cells are taken chunk by chunk like everything else: each chunk closes the cells it holds, whoever holds the open cell
+     * beside them.
+     */
+    private void seal(WorldGenLevel level, BoundingBox clip) {
+        int[] e = plan.extent();
+        int minX = Math.max(ox + e[0] - 1, clip.minX());
+        int maxX = Math.min(ox + e[3] + 1, clip.maxX());
+        int minZ = Math.max(oz + e[2] - 1, clip.minZ());
+        int maxZ = Math.min(oz + e[5] + 1, clip.maxZ());
+        int minY = Math.max(e[1] - 1, clip.minY());
+        int maxY = Math.min(e[4] + 1, clip.maxY());
+        if (minX > maxX || minZ > maxZ || minY > maxY) {
+            return;
+        }
+        BlockState rock = ModBlocks.REGOLITH_STONE.get().defaultBlockState();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                for (int y = minY; y <= maxY; y++) {
+                    pos.set(x, y, z);
+                    BlockState here = level.getBlockState(pos);
+                    int rx = x - ox;
+                    int rz = z - oz;
+                    // a block that falls (the regolith of the surface, sand, gravel) over an open cell of the village would fall into it and
+                    // open the roof it held: it is lined too
+                    boolean falls = here.getBlock() instanceof net.minecraft.world.level.block.FallingBlock && plan.isOpen(rx, y - 1, rz);
+                    // a full block stays; air, fluids and what a villager can walk through or stand in (plants, carpet of moss, vines, slabs) do not
+                    if (!falls && !replaceable(here) && here.isCollisionShapeFullBlock(level, pos)) {
+                        continue;
+                    }
+                    if (plan.isHard(rx, y, rz) || plan.isOpen(rx, y, rz)) {
+                        continue;
+                    }
+                    if (plan.isOpen(rx + 1, y, rz) || plan.isOpen(rx - 1, y, rz) || plan.isOpen(rx, y + 1, rz) || plan.isOpen(rx, y - 1, rz)
+                            || plan.isOpen(rx, y, rz + 1) || plan.isOpen(rx, y, rz - 1)) {
+                        level.setBlock(pos, rock, 2);
+                        sealed.incrementAndGet();
+                    }
+                }
             }
         }
     }
@@ -286,9 +336,77 @@ public class VillagePiece extends StructurePiece {
             }
         }
         String line = "[GS-VILLAGE] " + plan.kind + " seed " + seed + " origin " + ox + " " + oz + " surfY " + surfY + " | houses " + plan.houses + " fields " + plan.fields
-                + " spots " + plan.spots.size() + " | villagers " + people.size() + " alive " + alive + " " + jobs + " | air " + air + " | stash " + stash + " | " + plan.notes;
+                + " spots " + plan.spots.size() + " | villagers " + people.size() + " alive " + alive + " " + jobs + " | air " + air + " | stash " + stash + " | sealed " + sealed.get() + " | leak " + leak(level) + " | " + plan.notes;
         dump(level, box);
         return line;
+    }
+
+    /**
+     * Test aid: floods the cells a creature could stand in (no collision) from every spot of villagers, and counts the cells reached that the
+     * plan does not hold as air, or that lie outside its box: the way out of the air. {@code 0} is a closed village. Gives the first few.
+     */
+    private String leak(ServerLevel level) {
+        int[] e = plan.extent();
+        int minX = ox + e[0] - 2;
+        int maxX = ox + e[3] + 2;
+        int minZ = oz + e[2] - 2;
+        int maxZ = oz + e[5] + 2;
+        int minY = e[1] - 2;
+        int maxY = e[4] + 2;
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        java.util.Map<Long, Long> from = new java.util.HashMap<>();
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        for (VillagePlan.Spot spot : plan.spots) {
+            BlockPos at = new BlockPos(ox + spot.x(), spot.y(), oz + spot.z());
+            if (seen.add(at.asLong())) {
+                queue.add(at);
+            }
+        }
+        int outside = 0;
+        int zoneExits = 0;
+        int reached = 0;
+        int[] lo = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
+        int[] hi = {Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        StringBuilder first = new StringBuilder();
+        BlockPos.MutableBlockPos next = new BlockPos.MutableBlockPos();
+        while (!queue.isEmpty() && reached < 600000) {
+            BlockPos at = queue.poll();
+            reached++;
+            if (!plan.hasAir(at.getX() - ox, at.getY(), at.getZ() - oz) && !plan.isHard(at.getX() - ox, at.getY(), at.getZ() - oz)) {
+                outside++;
+                lo[0] = Math.min(lo[0], at.getX());
+                lo[1] = Math.min(lo[1], at.getY());
+                lo[2] = Math.min(lo[2], at.getZ());
+                hi[0] = Math.max(hi[0], at.getX());
+                hi[1] = Math.max(hi[1], at.getY());
+                hi[2] = Math.max(hi[2], at.getZ());
+                if (outside <= 3) {
+                    Long before = from.get(at.asLong());
+                    first.append(first.length() == 0 ? " at " : " ").append(at.toShortString())
+                            .append(before == null ? "" : " via " + BlockPos.of(before).toShortString());
+                }
+            }
+            for (Direction d : Direction.values()) {
+                next.setWithOffset(at, d);
+                BlockState state = level.getBlockState(next);
+                if (!state.getCollisionShape(level, next).isEmpty()) {
+                    continue;
+                }
+                if (next.getX() < minX || next.getX() > maxX || next.getZ() < minZ || next.getZ() > maxZ || next.getY() < minY || next.getY() > maxY) {
+                    outside++;
+                    zoneExits++;
+                    if (outside <= 3) {
+                        first.append(first.length() == 0 ? " at " : " ").append(next.toShortString());
+                    }
+                    continue;
+                }
+                if (seen.add(next.asLong())) {
+                    from.put(next.asLong(), at.asLong());
+                    queue.add(next.immutable());
+                }
+            }
+        }
+        return outside + "/" + reached + " exits " + zoneExits + (outside == 0 ? "" : " in " + lo[0] + "," + lo[1] + "," + lo[2] + ".." + hi[0] + "," + hi[1] + "," + hi[2]) + first;
     }
 
     /** What the table would give now (a draw that changes nothing), for the test line. */

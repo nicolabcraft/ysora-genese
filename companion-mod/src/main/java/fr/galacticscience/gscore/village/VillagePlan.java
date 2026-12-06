@@ -149,13 +149,41 @@ public final class VillagePlan {
         return soft;
     }
 
+    /** True where the village holds breathable air: a volume of {@link #air}, or any cell the plan clears itself (rooms, tunnels, light wells). */
     public boolean hasAir(int x, int y, int z) {
+        BlockState state = hard.get(key(x, y, z));
+        if (state != null && state.isAir()) {
+            return true;
+        }
+        return inVolume(x, y, z);
+    }
+
+    private boolean inVolume(int x, int y, int z) {
         for (Air shape : air) {
             if (shape.contains(x, y, z)) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * True when a creature of the village can be in this cell: a cell the plan clears, or a cell of an air volume that the plan fills with
+     * nothing. A cell the plan fills with a block (wall, furniture, glass) is not open. See {@code VillagePiece#seal}.
+     */
+    public boolean isOpen(int x, int y, int z) {
+        BlockState state = hard.get(key(x, y, z));
+        return state != null ? state.isAir() : inVolume(x, y, z);
+    }
+
+    /** True when the plan decides this cell itself (a block or an explicit clear): the lining never touches it. */
+    public boolean isHard(int x, int y, int z) {
+        return hard.containsKey(key(x, y, z));
+    }
+
+    /** Box of every cell the plan holds, relative to the origin (min x, y, z, max x, y, z). */
+    public int[] extent() {
+        return new int[] {minX, minY, minZ, maxX, maxY, maxZ};
     }
 
     /** Box of everything drawn, relative to the origin; absolute with {@code ox, oz}. */
@@ -186,6 +214,16 @@ public final class VillagePlan {
     }
 
     public static final Direction[] HORIZONTAL = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+
+    /** Index of a horizontal direction in {@link #HORIZONTAL} ({@code get2DDataValue} orders them south, west, north, east: not the same). */
+    public static int horizontalIndex(Direction d) {
+        for (int i = 0; i < HORIZONTAL.length; i++) {
+            if (HORIZONTAL[i] == d) {
+                return i;
+            }
+        }
+        return 0;
+    }
 
     public static <T> T pick(Random random, List<T> list) {
         return list.get(random.nextInt(list.size()));

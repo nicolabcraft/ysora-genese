@@ -87,25 +87,28 @@ public class EntrancePiece extends CivilizationPiece {
         if (area.maxX() < area.minX() || area.maxZ() < area.minZ()) {
             return;
         }
+        // The template has blocks from the layer of its marker "shaft" up (the layers under it are empty, only the box reaches down there).
+        // The box can reach into the room far below (a short stair): the layers under the marker belong to the ground, never to the
+        // foundation, or the cells of the room would be filled with stone from its ceiling down.
+        BlockPos shaft = findMarker("shaft");
+        int bottom = shaft == null ? area.minY() : Math.max(area.minY(), shaft.getY());
         BlockState foundation = ModBlocks.COBBLED_REGOLITH_STONE.get().defaultBlockState();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = area.minX(); x <= area.maxX(); x++) {
             for (int z = area.minZ(); z <= area.maxZ(); z++) {
-                int lowest = Integer.MIN_VALUE;
-                for (int y = area.minY(); y <= area.maxY(); y++) {
+                for (int y = bottom; y <= area.maxY(); y++) {
                     cursor.set(x, y, z);
                     BlockState state = level.getBlockState(cursor);
                     BlockState swapped = StructureBlocks.swapGlass(state);
                     if (swapped != state) {
                         level.setBlock(cursor, swapped, 2);
                     }
-                    if (lowest == Integer.MIN_VALUE && !state.isAir() && state.getFluidState().isEmpty()) {
-                        lowest = y;
-                    }
                 }
-                // a column that stands over a hollow (the template over a lower slope): the foundation goes down to the ground
-                if (lowest != Integer.MIN_VALUE) {
-                    fill(level, cursor, x, z, lowest, foundation);
+                // a column whose lowest block of the template stands over a hollow (the template over a lower slope): the foundation goes down to the ground
+                cursor.set(x, bottom, z);
+                BlockState lowest = level.getBlockState(cursor);
+                if (!lowest.isAir() && lowest.getFluidState().isEmpty()) {
+                    fill(level, cursor, x, z, bottom, foundation);
                 }
             }
         }
