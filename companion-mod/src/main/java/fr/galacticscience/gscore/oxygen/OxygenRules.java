@@ -163,6 +163,9 @@ public final class OxygenRules {
             if (piece instanceof ColonyPiece colony && colony.getBoundingBox().isInside(pos) && colony.hasAir(pos)) {
                 return true;
             }
+            if (piece instanceof fr.galacticscience.gscore.village.VillagePiece village && village.getBoundingBox().isInside(pos) && village.hasAir(pos)) {
+                return true;
+            }
         }
         return false;
     }

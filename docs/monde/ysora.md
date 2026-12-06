@@ -110,7 +110,7 @@ Analyse des 66 structures déclarées dans les jars de mods : seules deux atteig
 - AE2 : météorites (`ae2:has_meteorites`). Elles collent à l'ère 0 (pluies de météorites), mais leur butin est à contrôler.
 - Malum : puits des pleurs (`malum:has_weeping_well`).
 
-Correctif du 2026-12-04 : Moog's Voyager Structures (58 structures, dont fermes, maisons et campements avec villageois) visait `#c:is_overworld`, qui contient les biomes d'Ysora, et Mowzie's Mobs avait trois structures de peuplades sur une étiquette partagée. Elles sont retirées d'Ysora par des fichiers de structure `biomes: #gscore:no_structure` (voir `docs/monde/structures.md`). La seule vie de surface est la colonie sous dôme de gscore (`docs/monde/civilisations.md`).
+Correctif du 2026-12-04 : Moog's Voyager Structures (58 structures, dont fermes, maisons et campements avec villageois) visait `#c:is_overworld`, qui contient les biomes d'Ysora, et Mowzie's Mobs avait trois structures de peuplades sur une étiquette partagée. Elles sont retirées d'Ysora par des fichiers de structure `biomes: #gscore:no_structure` (voir `docs/monde/structures.md`). La seule vie de surface est la colonie sous dôme de gscore et les trois villages de gscore (troglodyte, grand dôme, galeries), tous sous air (`docs/monde/civilisations.md`).
 
 Les autres structures de mods (Twilight Forest, Cataclysm, Iron's Spells, Ars Elemental, etc.) utilisent des étiquettes de biomes propres qui ne contiennent pas `is_overworld` : elles n'apparaissent pas. PneumaticCraft pose aussi ses lacs de pétrole (surface et profondeur) par `is_overworld`, ce qui est voulu.
 

@@ -120,7 +120,7 @@ Butin du boss (`loot_table/entities/vault_warden.json`) : 2 à 3 **fragments d'A
 
 ## Colonie sous dôme (surface, bonne, ère 0 à 1)
 
-Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète morte sans air n'a pas de villageois à l'air libre (voir la section des structures exclues de `docs/monde/structures.md`). La **colonie sous dôme** (`ysora:domed_colony`, FR « Colonie sous dôme », EN « Domed Colony ») est le seul habitat de surface.
+Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète morte sans air n'a pas de villageois à l'air libre (voir la section des structures exclues de `docs/monde/structures.md`). La **colonie sous dôme** (`ysora:domed_colony`, FR « Colonie sous dôme », EN « Domed Colony ») est le premier habitat de surface ; les trois villages plus bas en sont la suite.
 
 | Élément | Valeur |
 |---|---|
@@ -150,6 +150,43 @@ Nicolas voulait que les villages d'Ysora soient sous des dômes : une planète m
 | `OxygenRules.inDome` | l'air du dôme |
 
 Pour tester : `place structure ysora:domed_colony <x y z>` (après un `forceload add` et loin de l'origine), `locate structure ysora:domed_colony`, `gscore colony probe <x y z>` (une ligne `[GS-COLONY]` : centre, façade, air au sol, dans le sas, dehors, au-dessus, survivants, blocs comptés), `gscore oxygen at <x y z>`.
+
+## Les trois villages (surface, bonne, ère 0 à 1)
+
+Nicolas a choisi les trois maquettes, chacune avec un plan tiré au hasard : un **village troglodyte**, un **village sous grand dôme** et un **village des galeries**. Ils ajoutent de la vie à Ysora sans jamais la mettre à l'air libre (même règle que la colonie : une planète morte, donc de l'air tenu par la structure). La colonie sous dôme reste telle quelle.
+
+| Village | FR / EN | Volume | Entrée |
+|---|---|---|---|
+| A | Village troglodyte / Troglodyte Village (`ysora:troglodyte_village`) | une caverne en forme de patate (ellipse de 18 à 27 sur 15 à 22 blocs de demi-axes, exposant de forme 2,2 à 3,0, hauteur 11 à 15) sous la colline, toit de roche d'au moins 5 blocs sous le point le plus bas du terrain | un colimaçon de pierre sous un sas de surface (porte coulissante Ad Astra), puis un tunnel vers la caverne |
+| B | Village sous grand dôme / Domed Village (`ysora:dome_village`) | un dôme de rayon 15 à 21 (côtes en béton blanc, verre entre les côtes), une serre de rayon 7 à 11 reliée par un couloir de 4 à 8 blocs, un petit dôme-jardin de rayon 6 à 8 une fois sur deux | un sas à deux portes sur un côté tiré au hasard, un chemin qui suit le sol |
+| C | Village des galeries / Gallery Village (`ysora:gallery_village`) | un petit dôme-serre (rayon 6 à 10) en surface, un colimaçon d'au moins 13 blocs, une galerie voûtée de 11 à 17 de large et 26 à 40 de long, avec une seconde branche une fois sur deux (14 à 24 blocs), des salles creusées dans la roche, des caves de cultures | un sas à deux portes sur le dôme |
+
+**Ce qui change d'un village à l'autre.** Tout vient d'une graine tirée de la position (`VillagePlan` est une fonction pure de la graine, donc deux chunks dessinent la même chose et un même monde donne toujours le même village). Elle décide :
+- la forme et la taille du volume (voir le tableau) ; le côté du sas ; le sens du colimaçon ; l'orientation et la longueur des branches ;
+- les rues : un réseau de rues de 3 de large qui tournent (tronçons de 5 à 12 blocs, quarts de tour), des ruelles d'une case et des impasses, une placette avec fontaine ;
+- les maisons : de 5 x 5 à 9 x 7, toit à deux pentes ou plat, porche, cheminée, fenêtres, orientées vers leur rue, avec deux palettes tirées au hasard par village parmi cinq palettes de pierre (A et C : pierre lisse et chêne noir, briques de pierre et épicéa, andésite polie, terre cuite blanche, béton gris clair à toit rouge) ou quatre palettes de coque (B : béton blanc, orange ou gris clair, pierre lisse) ; entre 5 et 9 par village de type A, 2 à 6 sous un dôme, 2 à 6 en galerie (maisons en façade, à l'écart, ou creusées dans la roche). Chaque maison est posée entière ou pas du tout (toute la zone doit être libre, avoir la hauteur du toit et être à l'intérieur du volume), et sa porte donne sur une rue ou sur un chemin d'une case relié à la rue la plus proche ;
+- les champs (blé, carottes, pommes de terre, betteraves, un canal d'eau toutes les trois rangées, un composteur et son fermier, des lampes), un étang, des étals, de l'herbe, des arbres, des lampadaires, des petites scènes (table et chaise Macaw's, tonneaux, pots de fleurs, foin et citrouille, composteur) ;
+- les villageois : de 6 à 17 par village (8 à 13 en moyenne). Deux à sept survivants (métier `gscore:survivor`, échanges du pack, invulnérables) et des habitants sans métier à qui un poste de travail tiré au hasard (composteur, table de cartographie, pupitre, table de forge, tonneau de pêche...) donne un métier vanilla.
+
+**Air.** Même mécanisme que la colonie, la structure possède son air : les trois structures sont dans l'étiquette `ysora:breathable_domes`, `OxygenRules.inDome` demande à la pièce (`VillagePiece.hasAir`) si le bloc est dans un des volumes du plan (caverne, puits, tunnel, dômes, couloirs, galerie, salles, caves), à toute hauteur, jamais dehors ni sur la coque. L'étiquette est la seule couche : pas de machines.
+
+**Monstres.** `spawn_overrides` vide pour la catégorie des monstres sur toute la boîte de chaque village : aucun ne naît dedans.
+
+**Placement.** Un seul jeu `villages` (`random_spread`, espacement 100 chunks, séparation 44, une structure par case de 1 600 blocs), les trois structures de poids égal (1, 1, 1) : un type donné couvre un tiers des cases. Quand le type tiré est refusé dans la case (relief), le jeu essaie les deux autres. Refus : sol trop accidenté (`max_relief` 14 pour A, 13 pour B, 12 pour C, mesuré sur l'emprise de la surface : dôme pour B et C, champ de hauteurs de la caverne pour A) ; moins de 900 blocs de l'origine (`min_origin_distance`, là où l'épave de la Méridienne et son dôme de secours sont, au plus 600 blocs de l'origine) ; à moins de 5 chunks d'un site de `civ_hostile` (antres des Rôdeurs, chantiers effondrés : un Rôdeur voisin tuait les villageois d'un village chevauché, constaté en test), par `exclusion_zone`. Fréquence : au plus un village par case de 1 600 blocs, un type donné au plus un tiers des cases. Mesure de `locate structure` depuis l'origine sur 7 mondes d'essai : le village le plus proche, tous types confondus, à 965 à 2 038 blocs (médiane 1 205) ; par type, médiane et fourchette : troglodyte 2 200 (965 à 3 150), grand dôme 3 800 (1 650 à 7 700, le plus exigeant en sol plat), galeries 1 500 (1 000 à 3 150). La colonie sous dôme (jeu `colonies`, espacement 80) est plus fréquente : les villages sont plus rares et plus grands qu'elle.
+
+**Où le plan est lu.** `VillageStructure.findGenerationPoint` lit la hauteur du sol en une grille de points (pas de 4 à 8) sur l'emprise du plan, choisit la hauteur médiane pour la surface et la plus basse pour la roche, calcule le profil du chemin d'accès de B et C (pente de 1 par bloc au plus), et refuse le site si le sol est trop accidenté ou s'il est trop près de l'origine. Pour `/place structure` (hauteur donnée par `Level`), ces deux refus sont levés.
+
+**Fonctionnement technique** (paquet `village`).
+
+| Élément | Rôle |
+|---|---|
+| `VillageStructure` | type `gscore:village`, champ `kind` (`cavern`, `dome`, `gallery`), `min_origin_distance`, `max_relief` ; `afterPlace` enregistre le départ pour `/place structure` |
+| `VillagePiece` | la pièce : calcule le plan à la demande (`CavernVillage`, `DomeVillage` ou `GalleryVillage`, selon la graine), écrit chunk par chunk les fondations, les cellules « douces » (là où le terrain est remplaçable), les cellules dures et les villageois ; `hasAir` pour l'air ; `describe` pour le test |
+| `VillagePlan` | le plan : cellules dures, douces, colonnes de fondation (26 blocs au plus), points d'apparition, volumes d'air |
+| `Layout` | la grille d'occupation : placette, rues qui tournent et ruelles, maisons (en façade de rue ou à l'écart reliées par un chemin), champs |
+| `VillageParts` | maisons, mobilier Macaw's, postes de travail, champs, fontaine, arbres, colimaçon, sas, dôme |
+
+Pour tester : `place structure ysora:troglodyte_village|dome_village|gallery_village <x y z>` (après un `forceload add` autour, loin de l'origine), `locate structure ysora:<nom>`, `gscore village probe <x y z>` (une ligne `[GS-VILLAGE]` : type, graine, maisons, champs, villageois et métiers, vivants, air dedans, au-dessus et dehors, notes du plan ; écrit aussi `gs-village-<x>_<z>.txt`, la vue du dessus, et `gs-zones-<x>_<z>.txt`, la grille d'occupation, dans le dossier du serveur).
 
 ## Marchands
 

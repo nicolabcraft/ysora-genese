@@ -69,6 +69,10 @@ public final class GsCommands {
                         .then(Commands.literal("probe")
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                         .executes(context -> probeColony(context, BlockPosArgument.getBlockPos(context, "pos"))))))
+                .then(Commands.literal("village")
+                        .then(Commands.literal("probe")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .executes(context -> probeVillage(context, BlockPosArgument.getBlockPos(context, "pos"))))))
                 .then(Commands.literal("vesta")
                         .then(Commands.argument("id", StringArgumentType.word())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggest(VestaLines.ids(), builder))
@@ -159,6 +163,31 @@ public final class GsCommands {
             }
         }
         String none = "[GS-COLONY] no colony near " + pos.toShortString() + " (chunk loaded: " + level.hasChunkAt(pos) + ")";
+        com.mojang.logging.LogUtils.getLogger().info(none);
+        source.sendFailure(Component.literal(none));
+        return 0;
+    }
+
+    /** Test of a village (troglodyte, dome or gallery): describes the one that holds the position, at any height (see {@code VillagePiece#describe}). */
+    private static int probeVillage(CommandContext<CommandSourceStack> context, BlockPos pos) {
+        CommandSourceStack source = context.getSource();
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y += 8) {
+            net.minecraft.world.level.levelgen.structure.StructureStart start = level.structureManager().getStructureWithPieceAt(
+                    new BlockPos(pos.getX(), y, pos.getZ()), fr.galacticscience.gscore.oxygen.OxygenRules.BREATHABLE_DOMES);
+            if (!start.isValid()) {
+                continue;
+            }
+            for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : start.getPieces()) {
+                if (piece instanceof fr.galacticscience.gscore.village.VillagePiece village) {
+                    String line = village.describe(level);
+                    com.mojang.logging.LogUtils.getLogger().info(line);
+                    source.sendSuccess(() -> Component.literal(line), false);
+                    return 1;
+                }
+            }
+        }
+        String none = "[GS-VILLAGE] no village at " + pos.toShortString() + " (chunk loaded: " + level.hasChunkAt(pos) + ")";
         com.mojang.logging.LogUtils.getLogger().info(none);
         source.sendFailure(Component.literal(none));
         return 0;

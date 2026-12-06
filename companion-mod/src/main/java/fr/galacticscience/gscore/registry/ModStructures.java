@@ -47,6 +47,12 @@ public final class ModStructures {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> COLONY_PIECE =
             PIECES.register("domed_colony", () -> (StructurePieceType.ContextlessType) ColonyPiece::new);
 
+    public static final DeferredHolder<StructureType<?>, StructureType<fr.galacticscience.gscore.village.VillageStructure>> VILLAGE =
+            TYPES.register("village", () -> () -> fr.galacticscience.gscore.village.VillageStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> VILLAGE_PIECE =
+            PIECES.register("village", () -> (StructurePieceType.ContextlessType) fr.galacticscience.gscore.village.VillagePiece::new);
+
     private ModStructures() {
     }
 }
