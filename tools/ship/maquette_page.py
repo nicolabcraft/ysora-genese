@@ -11,8 +11,8 @@ META = {
           "moins": ["Peu de butin évident hors cabines et soute", "Le plus de cloisons à poser et à tester dans le code"],
           "enterre": "Salon et pilotage sont fermés par leurs cloisons et posés en entier. Si la colline recouvre plus de la moitié du sol d'une pièce, on creuse le volume de la pièce dans le terrain (air dans la coque, roche derrière les vitres) puis on pose tout son mobilier. Jamais de pièce à moitié meublée. Les cabines sont au-dessus, hors de la colline."},
     "b": {"nom": "Vaisseau d'exploration",
-          "pitch": "Un navire scientifique : laboratoire, infirmerie, armurerie derrière une porte à carte, quartiers de l'équipage, réacteur, atelier avec son rover, réfectoire, sas.",
-          "plus": ["Le plus de matière à fouiller : paillasses, établis, casiers, armurerie", "Dix pièces de natures différentes, de vrais lieux de quête", "Mobilier varié : lits médicaux, machines, rover, globe sur le pont de commandement"],
+          "pitch": "Un navire scientifique, version enrichie : laboratoire, commandement, infirmerie, armurerie à carte, quartiers, salle de communication et bureau du capitaine, sanitaires, réserve, réacteur, atelier avec rover, réfectoire, sas. Vraies chaises Macaw's en bois du Nether (crimson, warped), qui ne brûlent pas.",
+          "plus": ["Le plus de matière à fouiller : paillasses, établis, casiers, armurerie", "Douze pièces de natures différentes, de vrais lieux de quête", "Mobilier varié : lits médicaux, machines, rover, globe sur le pont de commandement"],
           "moins": ["Le plus long à construire : beaucoup de blocs spéciaux", "Les sièges sont moins nombreux (13), l'accent est sur les postes de travail"],
           "enterre": "Laboratoire et pont de commandement sont des pièces closes, posées en entier ou creusées en entier dans la colline. L'infirmerie, l'armurerie et les quartiers sont sur le pont haut du même tube : si le nez est pris, ces modules sont remplacés par un seul local creusé (la porte de l'armurerie reste, elle est le repère)."},
     "c": {"nom": "Cargo habité",
@@ -28,7 +28,7 @@ VIEWS = [("plan_bas", "Plan du pont bas"), ("plan_haut", "Plan du pont haut"), (
 def main():
     out = Path(sys.argv[1])
     opts = []
-    for k in "abc":
+    for k in (sys.argv[2] if len(sys.argv) > 2 else "abc"):
         pieces = json.loads((out / k / "pieces.json").read_text(encoding="utf-8"))
         rooms = [f'{r["nom"]} ({r["piece"]}, pont {r["pont"]})' for r in pieces["pieces"]]
         opts.append({"id": k.upper(), "dossier": k, "fichier": f"{k}/plan_bas.png", "nom": META[k]["nom"], "pitch": META[k]["pitch"], "plus": META[k]["plus"], "moins": META[k]["moins"],

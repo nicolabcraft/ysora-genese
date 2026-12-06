@@ -179,14 +179,20 @@ class Piece:
     def seat(self, x, z, looks, upper=False, kind="minecraft:polished_blackstone_stairs", y=None):
         y = self.feet(x, z, upper) if y is None else y
         loose = h(x, y, z, 64) < 0.12
-        ok = self.put(x, y, z, f"{kind}[facing={OPP[looks]},half={'top' if loose else 'bottom'}]", cat="siege")
+        if kind.startswith("mcwfurnitures"):
+            ok = self.put(x, y, z, f"{kind}[facing={looks}]", cat="siege")
+        else:
+            ok = self.put(x, y, z, f"{kind}[facing={OPP[looks]},half={'top' if loose else 'bottom'}]", cat="siege")
         self.tags["siege"] += ok
         return ok
 
-    def table(self, x, z, upper=False, y=None, top="minecraft:polished_blackstone_pressure_plate"):
+    def table(self, x, z, upper=False, y=None, top="mcw"):
         y = self.feet(x, z, upper) if y is None else y
-        ok = self.put(x, y, z, "minecraft:polished_blackstone_wall", cat="table")
-        self.put(x, y + 1, z, top, cat="table")
+        if top == "mcw":
+            ok = self.put(x, y, z, "mcwfurnitures:warped_table", cat="table")
+        else:
+            ok = self.put(x, y, z, "minecraft:polished_blackstone_wall", cat="table")
+            self.put(x, y + 1, z, top, cat="table")
         self.tags["table"] += ok
 
     def bed(self, x, z, head, color="orange", upper=False, y=None):

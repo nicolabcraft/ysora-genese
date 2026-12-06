@@ -189,7 +189,7 @@ def build_b(S):
     F.table(-1, 18)
     F.table(0, 18)
     for z in (17, 20):
-        F.seat(-2, z, "west", kind="minecraft:smooth_quartz_stairs")
+        F.seat(-2, z, "west", kind="mcwfurnitures:warped_stool_chair")
     for x in (-3, 2):
         F.put(x, FLOOR + 2, 21, "minecraft:cyan_stained_glass")
     F.hang(-1, 17, -1, 2)
@@ -197,7 +197,9 @@ def build_b(S):
     F.room("Pont de commandement", "bas", 23, 29)
     for x in (-2, 1):
         F.seat(x, 25, "south")
-    F.seat(-1, 24, "south", kind="minecraft:smooth_quartz_stairs")
+    F.seat(-1, 24, "south", kind="mcwfurnitures:crimson_modern_chair")
+    F.seat(-3, 25, "south", kind="mcwfurnitures:crimson_modern_chair")
+    F.seat(2, 25, "south", kind="mcwfurnitures:crimson_modern_chair")
     F.console(-3, 2, 28, FLOOR)
     F.put(-3, FLOOR, 26, BLACK)
     F.put(2, FLOOR, 26, BLACK)
@@ -220,11 +222,19 @@ def build_b(S):
     F.put(3, UPPER, 22, "minecraft:target")
     F.put(2, UPPER + 1, 17, "malisisdoorsreborn:access_card_reader[facing=west]")
     F.wall_z(23, UPPER, UPPER + 2, -5, 4, gaps=(-1, 0), door=LAB, torn=0.05)
-    F.room("Quartiers de l'équipage", "haut", 24, 29)
-    for z in (24, 26, 28):
-        for x in (-4, 2):
-            F.bed(x, z + 1, "south", "light_gray", upper=True)
-            F.put(x, UPPER + 2, z + 1, "minecraft:light_gray_bed[facing=south,part=foot]" if False else None)
+    # le cone du nez se resserre apres t 27 : les deux locaux du nez ne font que trois cases de profondeur
+    F.room("Quartiers de l'équipage", "haut", 24, 26, -4, -3)
+    F.wall_x(-2, UPPER, UPPER + 2, 24, 26, gaps=(26,), door=LAB, facing="east", torn=0.04)
+    F.bed(-4, 25, "south", "light_gray", upper=True)
+    F.bed(-3, 25, "south", "light_gray", upper=True)
+    F.put(-4, UPPER, 26, "minecraft:barrel[facing=up]")
+    F.room("Salle de communication et bureau du capitaine", "haut", 24, 26, 2, 3)
+    F.wall_x(1, UPPER, UPPER + 2, 24, 26, gaps=(26,), door=SEC, facing="west", torn=0.03)
+    F.put(2, UPPER, 24, BLACK)
+    F.put(2, UPPER + 1, 24, "minecraft:cyan_stained_glass")
+    F.put(3, UPPER, 24, "mcwfurnitures:crimson_desk")
+    F.seat(3, 25, "north", upper=True, kind="mcwfurnitures:crimson_chair")
+    F.put(3, UPPER, 26, "ad_astra:radio[facing=west]")
     F.rubble(16, 22, -1, 0, UPPER, 3, 9)
     R.room("Salle du réacteur", "bas", 6, 15)
     R.put(-1, FLOOR, 10, "ad_astra:glowing_iron_pillar")
@@ -260,15 +270,25 @@ def build_b(S):
     for z in (9, 10, 11, 12):
         R.put(-5, UPPER, z, "minecraft:smooth_stone")
         R.put(-5, UPPER + 1, z, ["minecraft:smoker[facing=east,lit=false]", "minecraft:cauldron", "minecraft:smooth_stone_slab[type=bottom]", "minecraft:blast_furnace[facing=east,lit=false]"][z - 9])
-    for z in (14, 15):
-        R.table(-3, z, upper=True)
-        R.table(2, z, upper=True)
-        for x in (-4, -2, 1, 3):
-            R.seat(x, z, "east" if x in (-4, 1) else "west", upper=True)
+    for z in (13, 14):
+        R.table(-4, z, upper=True)
+        R.table(3, z, upper=True)
+        for x in (-5, -3, 2, 4):
+            R.seat(x, z, "east" if x in (-5, 2) else "west", upper=True, kind="mcwfurnitures:warped_chair")
     R.wall_z(7, UPPER, UPPER + 3, gaps=(-1, 0), door=SLIDE, torn=0.05)
     R.wall_z(17, UPPER, UPPER + 3, gaps=(-1, 0), door=LAB, torn=0.06)
-    R.room("Sas et casiers", "haut", 18, 28)
-    for z in range(19, 26, 2):
+    R.room("Sanitaires", "haut", 18, 21, -4, -3)
+    R.wall_x(-2, UPPER, UPPER + 2, 18, 21, gaps=(19,), door=LAB, facing="east", torn=0.03)
+    for z in (18, 20):
+        R.put(-4, UPPER, z, "minecraft:cauldron")
+        R.put(-4, UPPER, z + 1, "minecraft:smooth_quartz_slab[type=bottom]")
+    R.room("Réserve", "haut", 18, 21, 2, 3)
+    R.wall_x(1, UPPER, UPPER + 2, 18, 21, gaps=(19,), door=SEC, facing="west", torn=0.03)
+    R.put(3, UPPER, 18, "minecraft:barrel[facing=up]")
+    R.put(3, UPPER, 19, "minecraft:barrel[facing=up]")
+    R.put(3, UPPER, 21, "mcwfurnitures:crimson_wardrobe")
+    R.room("Sas et casiers", "haut", 22, 28)
+    for z in range(23, 26, 2):
         R.put(-5, UPPER, z, "minecraft:iron_door[facing=east,half=lower,hinge=left,open=false]")
         R.put(-5, UPPER + 1, z, "minecraft:iron_door[facing=east,half=upper,hinge=left,open=false]")
         R.put(4, UPPER, z, "minecraft:barrel[facing=west]")

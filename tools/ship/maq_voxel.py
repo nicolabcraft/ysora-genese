@@ -198,6 +198,18 @@ def boxes(block):
     emit = any(k in block for k in EMISSIVE) and "lit=false" not in block
     glass = any(k in name for k in GLASS)
     full = (0, 0, 0, 16, 16, 16)
+    if bid.startswith("mcwfurnitures:"):
+        wood = "minecraft:crimson_planks" if "crimson" in name else "minecraft:warped_planks"
+        wr = (wood,) * 3
+        fl = {"opaque": False, "glass": False, "emit": False}
+        if "chair" in name:
+            f = props.get("facing", "north")
+            back = {"north": (2, 8, 12, 14, 18, 14), "south": (2, 8, 2, 14, 18, 4), "west": (12, 8, 2, 14, 18, 14), "east": (2, 8, 2, 4, 18, 14)}[f]
+            back = tuple(min(v, 16) for v in back)
+            return [((2, 0, 2, 14, 8, 14), wr, fl), (back, wr, fl)]
+        if "table" in name or "desk" in name:
+            return [((0, 12, 0, 16, 16, 16), wr, fl), ((6, 0, 6, 10, 12, 10), wr, fl)]
+        return [(full, wr, {**fl, "opaque": True})]
     flags = {"opaque": False, "glass": glass, "emit": emit}
     facing = props.get("facing", "north")
     if name.endswith("_slab"):
