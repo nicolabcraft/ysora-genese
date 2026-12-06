@@ -255,6 +255,7 @@ public final class VillageParts {
      * station and its villager takes the job; otherwise it is a survivor.
      */
     public static void furnish(VillagePlan plan, Random random, House h, boolean job) {
+        plan.homes.add(h);
         String wood = WOODS[random.nextInt(WOODS.length)];
         int y = h.floorY + 1;
         List<int[]> wall = new ArrayList<>();       // x, z, dx, dz of the wall that cell touches
@@ -344,6 +345,48 @@ public final class VillageParts {
             plan.spot(h.doorX - h.doorSide.getStepX(), y, h.doorZ - h.doorSide.getStepZ(), "villager:vanilla");
         } else {
             plan.spot(h.doorX - h.doorSide.getStepX(), y, h.doorZ - h.doorSide.getStepZ(), "villager:survivor");
+        }
+    }
+
+    /**
+     * The chest of rations: one per village, in the largest house (the first one built when sizes tie), against a wall, outside the
+     * way from the door and not on a bed or a table. Falls back to the next largest house when the first has no free wall cell. Call it
+     * last, so that it changes nothing of the plan drawn before.
+     */
+    public static void stash(VillagePlan plan, Random random) {
+        List<House> homes = new ArrayList<>(plan.homes);
+        homes.sort((a, b) -> Integer.compare(b.w() * b.d(), a.w() * a.d()));
+        for (House h : homes) {
+            int y = h.floorY() + 1;
+            List<int[]> cells = new ArrayList<>();
+            for (int x = h.x0() + 1; x < h.x1(); x++) {
+                for (int z = h.z0() + 1; z < h.z1(); z++) {
+                    // three cells from the door at least (the way in and the first chair), and a free cell above for the lid
+                    if (Math.abs(x - h.doorX()) + Math.abs(z - h.doorZ()) <= 3 || plan.isSolid(x, y, z) || plan.isSolid(x, y + 1, z)) {
+                        continue;
+                    }
+                    for (Direction wall : VillagePlan.HORIZONTAL) {
+                        int wx = x + wall.getStepX();
+                        int wz = z + wall.getStepZ();
+                        boolean onWall = wx <= h.x0() || wx >= h.x1() || wz <= h.z0() || wz >= h.z1();
+                        // a corner cell leaves both its free sides open; the cell in front must be free too, so nobody is walled in
+                        int fx = x - wall.getStepX();
+                        int fz = z - wall.getStepZ();
+                        if (onWall && fx > h.x0() && fx < h.x1() && fz > h.z0() && fz < h.z1() && !plan.isSolid(fx, y, fz)) {
+                            cells.add(new int[] {x, z, wall.ordinal()});
+                            break;
+                        }
+                    }
+                }
+            }
+            if (cells.isEmpty()) {
+                continue;
+            }
+            int[] c = cells.get(random.nextInt(cells.size()));
+            Direction wall = Direction.from3DDataValue(c[2]);
+            plan.set(c[0], y, c[1], Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, wall.getOpposite()));
+            plan.stash = new int[] {c[0], y, c[1]};
+            return;
         }
     }
 

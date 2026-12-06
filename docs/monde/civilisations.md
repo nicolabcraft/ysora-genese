@@ -168,6 +168,8 @@ Nicolas a choisi les trois maquettes, chacune avec un plan tiré au hasard : un 
 - les champs (blé, carottes, pommes de terre, betteraves, un canal d'eau toutes les trois rangées, un composteur et son fermier, des lampes), un étang, des étals, de l'herbe, des arbres, des lampadaires, des petites scènes (table et chaise Macaw's, tonneaux, pots de fleurs, foin et citrouille, composteur) ;
 - les villageois : de 6 à 17 par village (8 à 13 en moyenne). Deux à sept survivants (métier `gscore:survivor`, échanges du pack, invulnérables) et des habitants sans métier à qui un poste de travail tiré au hasard (composteur, table de cartographie, pupitre, table de forge, tonneau de pêche...) donne un métier vanilla.
 
+**Coffre de rations.** Un seul coffre par village, dans la plus grande maison (la première bâtie à taille égale, ou la suivante si la première n'a pas de case libre), posé contre un mur, face vers la pièce, à trois cases au moins de la porte, jamais sur un lit ni une table (`VillageParts.stash`, appelé en dernier : il ne change rien au plan déjà dessiné). Il est rempli à la pose par `RandomizableContainer.setBlockEntityLootTable` avec la table `chests/civilization/village_stash`, par la seule pièce de chunk qui contient la case, avec une graine tirée de celle du village : même coffre pour un même monde. La sonde `/gscore village probe` donne sa position, son orientation, sa table et un tirage d'essai.
+
 **Air.** Même mécanisme que la colonie, la structure possède son air : les trois structures sont dans l'étiquette `ysora:breathable_domes`, `OxygenRules.inDome` demande à la pièce (`VillagePiece.hasAir`) si le bloc est dans un des volumes du plan (caverne, puits, tunnel, dômes, couloirs, galerie, salles, caves), à toute hauteur, jamais dehors ni sur la coque. L'étiquette est la seule couche : pas de machines.
 
 **Monstres.** `spawn_overrides` vide pour la catégorie des monstres sur toute la boîte de chaque village : aucun ne naît dedans.
@@ -181,8 +183,8 @@ Nicolas a choisi les trois maquettes, chacune avec un plan tiré au hasard : un 
 | Élément | Rôle |
 |---|---|
 | `VillageStructure` | type `gscore:village`, champ `kind` (`cavern`, `dome`, `gallery`), `min_origin_distance`, `max_relief` ; `afterPlace` enregistre le départ pour `/place structure` |
-| `VillagePiece` | la pièce : calcule le plan à la demande (`CavernVillage`, `DomeVillage` ou `GalleryVillage`, selon la graine), écrit chunk par chunk les fondations, les cellules « douces » (là où le terrain est remplaçable), les cellules dures et les villageois ; `hasAir` pour l'air ; `describe` pour le test |
-| `VillagePlan` | le plan : cellules dures, douces, colonnes de fondation (26 blocs au plus), points d'apparition, volumes d'air |
+| `VillagePiece` | la pièce : calcule le plan à la demande (`CavernVillage`, `DomeVillage` ou `GalleryVillage`, selon la graine), écrit chunk par chunk les fondations, les cellules « douces » (là où le terrain est remplaçable), les cellules dures, le butin du coffre et les villageois ; `hasAir` pour l'air ; `describe` pour le test |
+| `VillagePlan` | le plan : cellules dures, douces, colonnes de fondation (26 blocs au plus), points d'apparition, volumes d'air, maisons meublées et case du coffre de rations |
 | `Layout` | la grille d'occupation : placette, rues qui tournent et ruelles, maisons (en façade de rue ou à l'écart reliées par un chemin), champs |
 | `VillageParts` | maisons, mobilier Macaw's, postes de travail, champs, fontaine, arbres, colimaçon, sas, dôme |
 
@@ -215,6 +217,7 @@ Les métiers `survivor` et `watcher` restent : ils portent les échanges de l'é
 |---|---|---|---|
 | `shelter_barrel` | abri (barils) | 0 | charbon, silex, algue séchée, spores, barre nutritive |
 | `shelter_stash` | abri (coffre) | 0 à 1 | ration, charbon, silex, verre, nuggets de fer, ferraille, glace, filtre à charbon |
+| `village_stash` | village (1 coffre par village) | 0 à 1 | 2 à 4 rations de survie, 2 à 3 tirages parmi charbon, silex, ficelle, nuggets de fer, pain, algue séchée, spores de spiruline |
 | `hold_cache` | poste (2 coffres) | 1 à 2 | fer, cuivre, papier, livres, fioles ; Create : andésite, zinc, laiton |
 | `den_loot` | antre (coffre, baril) | 1 à 2 | fer, cuivre, flèches, poudre, os, or ; hache, arbalète, bouclier, casque |
 | `den_stash` | antre (2 coffres) | 2 | or, redstone, lapis, fioles ; laiton ; acier ; diamant rare |

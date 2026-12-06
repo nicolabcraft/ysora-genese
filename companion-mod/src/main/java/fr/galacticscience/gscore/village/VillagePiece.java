@@ -12,7 +12,10 @@ import fr.galacticscience.gscore.registry.ModStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.Villager;
@@ -20,6 +23,11 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -39,6 +47,9 @@ public class VillagePiece extends StructurePiece {
     public static final int GALLERY = 2;
     private static final int FOUNDATION_DEPTH = 26;
     private static final int PATH_MAX = 16;
+    /** The chest of rations of the village, one per village (see {@link VillageParts#stash}). */
+    private static final ResourceKey<LootTable> STASH_LOOT = ResourceKey.create(Registries.LOOT_TABLE,
+            ResourceLocation.fromNamespaceAndPath("gscore", "chests/civilization/village_stash"));
 
     private final int kind;
     private final int ox;
@@ -190,6 +201,13 @@ public class VillagePiece extends StructurePiece {
         if (path.length > 0) {
             drawPath(level, clip);
         }
+        if (plan.stash != null) {
+            // the chest was drawn with the hard cells of its own chunk: fill it from the seed, once, by that chunk only
+            BlockPos chest = new BlockPos(ox + plan.stash[0], plan.stash[1], oz + plan.stash[2]);
+            if (clip.isInside(chest)) {
+                RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(seed ^ 0x5a17c0deL), chest, STASH_LOOT);
+            }
+        }
         for (VillagePlan.Spot spot : plan.spots) {
             BlockPos at = new BlockPos(ox + spot.x(), spot.y(), oz + spot.z());
             if (clip.isInside(at)) {
@@ -252,10 +270,36 @@ public class VillagePiece extends StructurePiece {
             BlockPos outside = new BlockPos(box.minX() - 6, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, box.minX() - 6, oz + s.z()) + 1, oz + s.z());
             air = "inside " + OxygenApi.API.hasOxygen(level, inside) + " above " + OxygenApi.API.hasOxygen(level, above) + " outside " + OxygenApi.API.hasOxygen(level, outside);
         }
+        String stash = "none";
+        if (plan.stash != null) {
+            BlockPos chest = new BlockPos(ox + plan.stash[0], plan.stash[1], oz + plan.stash[2]);
+            if (level.getBlockEntity(chest) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity entity) {
+                int items = 0;
+                for (int i = 0; i < entity.getContainerSize(); i++) {
+                    items += entity.getItem(i).getCount();
+                }
+                stash = chest.toShortString() + " " + level.getBlockState(chest).getValue(net.minecraft.world.level.block.ChestBlock.FACING) + " table "
+                        + (entity.getLootTable() == null ? "opened/empty" : entity.getLootTable().location()) + " items " + items
+                        + " sample " + sample(level, chest);
+            } else {
+                stash = chest.toShortString() + " no chest entity (" + level.getBlockState(chest).getBlock() + ")";
+            }
+        }
         String line = "[GS-VILLAGE] " + plan.kind + " seed " + seed + " origin " + ox + " " + oz + " surfY " + surfY + " | houses " + plan.houses + " fields " + plan.fields
-                + " spots " + plan.spots.size() + " | villagers " + people.size() + " alive " + alive + " " + jobs + " | air " + air + " | " + plan.notes;
+                + " spots " + plan.spots.size() + " | villagers " + people.size() + " alive " + alive + " " + jobs + " | air " + air + " | stash " + stash + " | " + plan.notes;
         dump(level, box);
         return line;
+    }
+
+    /** What the table would give now (a draw that changes nothing), for the test line. */
+    private String sample(ServerLevel level, BlockPos chest) {
+        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(chest))
+                .create(LootContextParamSets.CHEST);
+        StringBuilder out = new StringBuilder();
+        for (net.minecraft.world.item.ItemStack stack : level.getServer().reloadableRegistries().getLootTable(STASH_LOOT).getRandomItems(params, seed)) {
+            out.append(out.length() == 0 ? "" : ",").append(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath()).append('x').append(stack.getCount());
+        }
+        return "[" + out + "]";
     }
 
     private void dump(ServerLevel level, BoundingBox box) {

@@ -220,6 +220,7 @@ public final class DomeVillage {
         if (p.hasAnnex()) {
             annex(plan, random, p.annexCx(), p.annexCz(), p.annexRadius, f, p.annexDir.getOpposite(), random.nextBoolean());
         }
+        VillageParts.stash(plan, random);
         plan.zones = lay.zoneMap();
         plan.notes.add("r " + r + " green " + p.greenRadius + (p.hasAnnex() ? " annex " + p.annexRadius : "") + " houses " + houses + " stalls " + stalls);
         return plan;

@@ -844,6 +844,12 @@ def loot():
                     item("minecraft:iron_nugget", 3, 3, 8), item("minecraft:glass", 2, 4, 8), part("meridian_scrap"),
                     part("spirulina_spores"), part("regolith_ice")]),
         pool(1, None, [item("minecraft:iron_ingot", 3, 1, 2), part("carbon_filter")])])
+    # ere 0 a 1 : coffre de rations des villages (un par village, dans une maison), plus modeste que l'abri
+    chest("village_stash", [
+        pool(1, None, [part("survival_ration")]),
+        pool(2, 3, [item("minecraft:coal", 4, 2, 5), item("minecraft:flint", 3, 2, 5), item("minecraft:string", 2, 2, 4),
+                    item("minecraft:iron_nugget", 3, 3, 7), item("minecraft:bread", 3, 2, 4), item("minecraft:dried_kelp", 2, 3, 6),
+                    part("spirulina_spores")])])
     # ere 1 a 2 : poste des Veilleurs
     chest("hold_cache", [
         pool(1, None, [part("survival_ration")]),

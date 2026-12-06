@@ -45,6 +45,11 @@ public final class VillagePlan {
     /** Floor block of the level where people live (the test view is drawn from there). */
     public int floorRef;
     public int fields;
+    /** The one chest of rations (x, y, z relative to the origin), set by {@link VillageParts#stash}; null when no house had room. */
+    @Nullable
+    public int[] stash;
+    /** Every house furnished, in order: the chest goes in the largest. */
+    public final List<VillageParts.House> homes = new ArrayList<>();
     /** Test aid: the zone map of the main layout, see {@code Layout#zoneMap}. */
     public String zones = "";
     public String kind = "";

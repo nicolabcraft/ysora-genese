@@ -250,6 +250,7 @@ public final class CavernVillage {
             final int top = oculusTop;
             plan.air.add((x, y, z) -> Math.abs(x - ocx) <= 2 && Math.abs(z - ocz) <= 2 && y >= oc && y < top);
         }
+        VillageParts.stash(plan, random);
         plan.zones = lay.zoneMap();
         plan.notes.add("floorY " + f + " layersMax " + (p.heightMax - 1) + " houses " + houses);
         return plan;

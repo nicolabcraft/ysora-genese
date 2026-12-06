@@ -277,6 +277,7 @@ public final class GalleryVillage {
                 plan.set(toX(p, a, 0), f + l, toZ(p, a, 0), VillageParts.glowBlock());
             }
         }
+        VillageParts.stash(plan, random);
         plan.zones = lay.zoneMap();
         plan.notes.add("floorY " + f + " legs " + (p.bend ? 2 : 1) + " width " + (2 * p.half + 1) + " rooms " + rooms + " free " + freeHouses + " caves " + caves);
         return plan;
