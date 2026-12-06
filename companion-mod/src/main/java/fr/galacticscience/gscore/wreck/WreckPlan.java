@@ -8,6 +8,7 @@ import java.util.function.LongPredicate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -69,9 +70,14 @@ final class WreckPlan {
                 changed++;
             }
         }
-        for (Map.Entry<Long, BlockState> entry : blocks.entrySet()) {
-            if (filter.test(entry.getKey()) && write(BlockPos.of(entry.getKey()), entry.getValue())) {
-                changed++;
+        // a fire goes last: placing it checks the block under it (FireBlock#onPlace), which must already be the fuel, not the old
+        // floor (a slab does not hold a fire), or the fire is removed on the spot
+        for (boolean fires : new boolean[] {false, true}) {
+            for (Map.Entry<Long, BlockState> entry : blocks.entrySet()) {
+                if (entry.getValue().is(BlockTags.FIRE) == fires && filter.test(entry.getKey())
+                        && write(BlockPos.of(entry.getKey()), entry.getValue())) {
+                    changed++;
+                }
             }
         }
         return changed;

@@ -42,6 +42,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * the structures of every mod (dungeons, fortresses, vaults and their bosses), on the worldgen threads. It only reads: the world
  * spawn live from the level data, and a snapshot of the wreck sites refreshed on the server thread.
  *
+ * <p>Villages (tag {@code ysora:villages_near_spawn}: vanilla and mod villages) are not refused in the zone but only within
+ * {@code [spawnZone] villageMinDistance} blocks (50 by default) of the centres, so that none is stuck to the landing site.
+ *
  * <p>Centres: the world spawn (inside the wreck once it is built, so the zone follows {@code /setworldspawn}), the cell where
  * players wake up, the impact point and the emergency dome. A world that is not initialised yet (its first chunk is generated
  * while the spawn is being searched) refuses everything that is not allowed, since the spawn is not known.
@@ -54,7 +57,12 @@ public final class SpawnZone {
     public static final TagKey<Structure> ALLOWED = TagKey.create(
             Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("ysora", "allowed_near_spawn"));
 
+    /** Villages that may start in the zone, but not closer than {@code villageMinDistance} to the centres. */
+    public static final TagKey<Structure> VILLAGES = TagKey.create(
+            Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("ysora", "villages_near_spawn"));
+
     private static final int DEFAULT_RADIUS = 256;
+    private static final int DEFAULT_VILLAGE_DISTANCE = 50;
     private static final int REFRESH_TICKS = 20;
     /**
      * Extra radius while the wreck site is being searched: the search reads heights up to 384 blocks from the vanilla spawn, which
@@ -72,11 +80,17 @@ public final class SpawnZone {
 
     private static final Map<String, AtomicInteger> REFUSED = new ConcurrentHashMap<>();
 
-    /** True when the generator must not start this structure on this chunk. Worldgen threads. */
+    /** True when the generator must not start this structure on this chunk (a village: within the minimum distance). Worldgen threads. */
     public static boolean blocks(ChunkGenerator generator, Holder<Structure> structure, ChunkPos chunk) {
         int radius = radius();
         if (radius <= 0 || structure.is(ALLOWED)) {
             return false;
+        }
+        if (structure.is(VILLAGES)) {
+            radius = villageDistance();
+            if (radius <= 0) {
+                return false;
+            }
         }
         ServerLevel level = overworld;
         boolean refused = level == null || inZone(level, generator, chunk, radius);
@@ -120,6 +134,10 @@ public final class SpawnZone {
 
     private static int radius() {
         return GsConfig.SPEC.isLoaded() ? GsConfig.SPAWN_SAFE_RADIUS.get() : DEFAULT_RADIUS;
+    }
+
+    private static int villageDistance() {
+        return GsConfig.SPEC.isLoaded() ? GsConfig.SPAWN_VILLAGE_DISTANCE.get() : DEFAULT_VILLAGE_DISTANCE;
     }
 
     /** Server thread: copies the wreck sites of the planet state. */

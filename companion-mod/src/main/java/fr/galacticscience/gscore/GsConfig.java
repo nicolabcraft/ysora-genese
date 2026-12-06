@@ -26,6 +26,7 @@ public final class GsConfig {
     public static final ModConfigSpec.BooleanValue INTRO_ENABLED;
 
     public static final ModConfigSpec.IntValue SPAWN_SAFE_RADIUS;
+    public static final ModConfigSpec.IntValue SPAWN_VILLAGE_DISTANCE;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -92,6 +93,12 @@ public final class GsConfig {
                         "Only applies to chunks generated from now on, a world already explored keeps its structures. 0 turns the zone off.",
                         "/place structure is never blocked.")
                 .defineInRange("radius", 256, 0, 2048);
+        SPAWN_VILLAGE_DISTANCE = builder
+                .comment("Villages (vanilla and mods, the tag ysora:villages_near_spawn) may start inside the zone, but not closer than this",
+                        "many blocks to the world spawn, the wreck, the impact point or the emergency dome, so that none is stuck to the",
+                        "landing site. Same test as the radius (the chunk where the village starts). 0 lets villages start anywhere.",
+                        "Has no effect when the radius is 0. Only applies to chunks generated from now on.")
+                .defineInRange("villageMinDistance", 50, 0, 2048);
         builder.pop();
 
         SPEC = builder.build();
