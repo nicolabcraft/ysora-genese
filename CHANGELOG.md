@@ -1,0 +1,38 @@
+# Journal des versions / Changelog
+
+## 0.2.0-alpha (2026-12-12)
+
+Mod compagnon gscore 0.10.13. Minecraft 1.21.1, NeoForge 21.1.268.
+
+### Nouveau
+- **Villages d'Ysora** : trois types de villages au plan aléatoire, troglodyte, grand dôme et galeries. De 6 à 17 villageois par village, et un coffre de rations dans la plus grande maison.
+- **Colonies sous dôme** : dôme de verre avec sas, ferme et survivants. Elles remplacent sur Ysora les fermes, maisons et campements de Moog's Voyager Structures et trois structures de Mowzie's Mobs.
+- **Alarme d'oxygène des bases** : fuite d'air, oxygène bas et oxygène épuisé, par zone de distributeur. Lampes d'alarme qui clignotent, pièce qui rougit, sirène et voix de VESTA en français et en anglais.
+- **Écran d'oxygène** : nouveau bloc qui affiche l'état de l'air d'un dôme (recette en ère 1).
+- **Intro du crash refaite** : le paquebot colonial la Méridienne, une épave grandeur nature en deux tronçons, un module de secours qui se détache en vol et se pose sur le dôme. Feux autour du réveil, intérieur du vaisseau aménagé (pièces fermées, chaises, portes).
+- **MalisisDoors Reborn** : portes animées qui s'ouvrent à l'approche d'un joueur, avec 2 quêtes Confort.
+- **Quêtes** : nouveaux chapitres Industrial Foregoing, Powah, Alchimie et Aura. Chapitres étoffés : Botania, Psi, Arcanus, Sang, Occultism, Ars Nouveau, Create, Immersive Engineering, PneumaticCraft, AE2, ordinateurs, réacteurs, Undergarden et cuisine.
+
+### Amélioré
+- **Dôme de secours** agrandi, avec des parcelles d'herbe pour planter et un nouvel éclairage (appliques bleues, ampoule rouge dans le sas).
+- **Pierres d'Ysora** à la teinte du régolithe : pierre de régolithe (pavée, pilier), basalte, pierre noire, deepslate, andésite et tuf. Diorite et granite gardent leur style.
+- **Combinaisons spatiales** : visière en verre fumé translucide sur les 3 combinaisons.
+- **Départ plus sûr** : aucune structure à moins de 256 blocs du point de départ. Les villages restent autorisés à partir de 50 blocs.
+- **Structures** : puits plus courts, escaliers en colimaçon praticables, lumières qui tiennent, métiers vanilla pour les villageois.
+- **Nouvelles textures** : spiruline, barre nutritive, ration, blindage, verre de lanterne stellaire.
+
+### Corrigé
+- Villageois qui mouraient étouffés dans les villages et les postes des Veilleurs.
+- Quêtes : objets absents du jeu retirés, 20 quêtes rattachées à la bonne ère, fond d'image des chapitres retiré (il défilait avec la carte).
+- Twerk Crop Growth téléchargé depuis CurseForge.
+
+### English
+- **New**: three randomly laid out village types on Ysora (cliff dwellings, great dome, galleries) with 6 to 17 villagers and a ration chest each. Domed colonies with an airlock, a farm and survivors. Base oxygen alarm (air leak, low and depleted oxygen per distributor zone, flashing alarm lamps, red room tint, siren, VESTA voice in French and English). New Oxygen Screen block. Reworked crash intro (the colonial liner Meridienne, a full scale wreck in two sections, an escape pod that lands on the dome, furnished ship interior). MalisisDoors Reborn proximity doors with 2 Comfort quests. New quest chapters (Industrial Foregoing, Powah, Alchemy, Aura) and expanded chapters for many mods.
+- **Improved**: larger emergency dome with grass plots and new lighting. Ysora stones tinted to match the regolith (diorite and granite unchanged). Smoked translucent visor on all 3 space suits. No structures within 256 blocks of spawn, except villages from 50 blocks. Shorter shafts, climbable spiral stairs, lasting lights, vanilla villager jobs. New textures.
+- **Fixed**: villagers suffocating in villages and Watchers' outposts. Missing quest items removed, 20 quests moved to the right era, chapter background removed. Twerk Crop Growth now from CurseForge.
+
+## 0.1.0-alpha (2026-12-04)
+
+Première version de test, non publiée. Mod compagnon gscore 0.10.1. Histoire complète, du réveil dans l'épave au boss final.
+
+First test build, not released. Companion mod gscore 0.10.1. Full story, from waking up in the wreck to the final boss.
