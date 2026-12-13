@@ -86,4 +86,25 @@ ServerEvents.recipes(event => {
     }).id(ID(gate))
   })
 
+  // ---------------------------------------------------------------- Perles des assauts de boss (K2-03)
+  // Une âme du boss (butin du vrai boss, loot/ames_de_boss.js), un grand catalyseur et trois composants d'ère.
+  // [assaut, ère, composant d'ère, âme]
+  const PERLES_BOSS = [
+    ["boss_ignis", 4, "gscore:ionic_processor", "gscore:soul_ignis"],
+    ["boss_monstrosity", 4, "gscore:ionic_processor", "gscore:soul_monstrosity"],
+    ["boss_maledictus", 4, "gscore:ionic_processor", "gscore:soul_maledictus"],
+    ["boss_ender_guardian", 5, "gscore:decoded_fragment", "gscore:soul_ender_guardian"],
+    ["boss_harbinger", 5, "gscore:decoded_fragment", "gscore:soul_harbinger"],
+    ["boss_ancient_remnant", 5, "gscore:decoded_fragment", "gscore:soul_ancient_remnant"],
+  ]
+  PERLES_BOSS.forEach(([gate, ere, comp, ame]) => {
+    event.custom({
+      type: 'gateways:gate_recipe',
+      group: 'gateways',
+      pattern: [' K ', 'KSK', ' C '],
+      key: { K: { item: comp }, S: { item: ame }, C: { item: 'gscore:catalyst_large' } },
+      result: { id: 'gateways:gate_pearl' },
+      gateway: `gateways:gscore/${gate}`
+    }).id(ID(gate))
+  })
 })

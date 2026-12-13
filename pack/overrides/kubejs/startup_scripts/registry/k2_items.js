@@ -7,4 +7,12 @@ StartupEvents.registry('item', event => {
   event.create('gscore:catalyst_small')
   event.create('gscore:catalyst_medium').rarity('uncommon')
   event.create('gscore:catalyst_large').rarity('rare')
+
+  // K2-03 : âmes de boss. Butin garanti des boss de Cataclysm (loot/ames_de_boss.js), ingrédient de la perle de leur assaut.
+  event.create('gscore:soul_ignis').rarity('rare')               // ère 4
+  event.create('gscore:soul_monstrosity').rarity('rare')         // ère 4
+  event.create('gscore:soul_maledictus').rarity('rare')          // ère 4
+  event.create('gscore:soul_ender_guardian').rarity('epic')      // ère 5
+  event.create('gscore:soul_harbinger').rarity('epic')           // ère 5
+  event.create('gscore:soul_ancient_remnant').rarity('epic')     // ère 5
 })
