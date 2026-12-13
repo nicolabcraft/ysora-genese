@@ -2,6 +2,7 @@ id: biosphere
 group: histoire
 icon: farmersdelight:rich_soil
 order: 4
+layout: dense
 title: {fr: "Ère 3 : Biosphère", en: "Era 3: Biosphere"}
 subtitle: {fr: "Faire naître la vie", en: "Bringing life into being"}
 quests:
@@ -89,6 +90,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: circuit_meka
+    shape: hexagon
+    size: 1.5
     dependencies: [infuseur, hydrosphere:circuit]
     title: {fr: "Circuit de contrôle", en: "Control circuit"}
     icon: mekanism:basic_control_circuit
@@ -107,6 +110,7 @@ quests:
       - {type: xp, amount: 40}
 
   - id: enrichissement
+    shape: octagon
     dependencies: [circuit_meka]
     title: {fr: "Doubler le minerai", en: "Doubling ore"}
     icon: mekanism:enrichment_chamber
@@ -126,6 +130,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: cadre
+    shape: hexagon
+    size: 1.5
     dependencies: [hydrosphere:cellule]
     title: {fr: "Cadre de machine", en: "Machine frame"}
     icon: industrialforegoing:machine_frame_pity
@@ -163,6 +169,7 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: plastique
+    shape: octagon
     dependencies: [latex]
     title: {fr: "Plastique", en: "Plastic"}
     icon: industrialforegoing:plastic
@@ -181,6 +188,7 @@ quests:
       - {type: xp, amount: 35}
 
   - id: sol_riche
+    shape: octagon
     dependencies: [pluie]
     title: {fr: "Sol riche", en: "Rich soil"}
     icon: farmersdelight:rich_soil
@@ -200,6 +208,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: bio
+    shape: hexagon
+    size: 1.5
     dependencies: [enrichissement]
     title: {fr: "Biocarburant", en: "Biofuel"}
     icon: mekanism:bio_fuel
@@ -218,6 +228,7 @@ quests:
       - {type: xp, amount: 35}
 
   - id: livre
+    shape: octagon
     dependencies: [pluie]
     title: {fr: "Le carnet de la Résonance", en: "The Resonance notebook"}
     icon: ars_nouveau:worn_notebook
@@ -237,6 +248,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: source
+    shape: hexagon
+    size: 1.5
     dependencies: [livre]
     title: {fr: "La source", en: "Source"}
     icon: ars_nouveau:source_jar
@@ -386,6 +399,7 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: ext_enderio
+    shape: gear
     dependencies: [circuit_meka]
     optional: true
     title: {fr: "Pour aller plus loin : Ender IO", en: "Going further: Ender IO"}
@@ -402,6 +416,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_botania
+    shape: gear
     dependencies: [bio]
     optional: true
     title: {fr: "Pour aller plus loin : Fleurs et mana", en: "Going further: Flowers and mana"}
@@ -418,6 +433,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_fermes
+    shape: gear
     dependencies: [bio]
     optional: true
     title: {fr: "Pour aller plus loin : Fermes de créatures", en: "Going further: Creature farms"}
@@ -434,6 +450,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_industrial
+    shape: gear
     dependencies: [plastique]
     optional: true
     title: {fr: "Pour aller plus loin : Usine végétale", en: "Going further: The living factory"}
@@ -450,6 +467,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_aura
+    shape: gear
     dependencies: [circuit_org]
     optional: true
     title: {fr: "Pour aller plus loin : L'aura des choses vivantes", en: "Going further: The aura of living things"}
@@ -464,3 +482,141 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: robit
+    dependencies: [circuit_meka, hydrosphere:servo]
+    title: {fr: "Le Robit", en: "The Robit"}
+    icon: mekanism:robit
+    description:
+      fr:
+        - "Un petit compagnon à chenilles de &eMekanism&r : il vous suit, ramasse ce qui traîne et fait office de sac à dos roulant. Il s'alimente en énergie, comme toute machine."
+        - ""
+        - "Son châssis demande un &eservo-actionneur&r : le chapitre « Hydrosphère » vous a montré comment en assembler."
+      en:
+        - "A small tracked companion from &eMekanism&r: it follows you, picks up what lies around and doubles as a rolling backpack. It runs on energy, like any machine."
+        - ""
+        - "Its chassis needs a &eservo actuator&r: the \"Hydrosphere\" chapter showed you how to assemble one."
+    tasks:
+      - {type: item, item: mekanism:robit}
+    rewards:
+      - {type: xp, amount: 40}
+      - {credits: 1}
+
+  - id: purification
+    dependencies: [enrichissement]
+    title: {fr: "La chambre de purification", en: "The purification chamber"}
+    icon: mekanism:purification_chamber
+    description:
+      fr:
+        - "Avec de l'&eoxygène&r, la chambre de purification tire d'un minerai plus de métal que la chambre d'enrichissement. L'oxygène se sépare de l'eau avec un &eséparateur électrolytique&r."
+        - ""
+        - "Chaînez les deux chambres : l'une prépare, l'autre pousse le rendement."
+      en:
+        - "With &eoxygen&r, the purification chamber draws more metal from an ore than the enrichment chamber. Oxygen is split from water with an &eelectrolytic separator&r."
+        - ""
+        - "Chain the two chambers: one prepares, the other pushes the yield."
+    tasks:
+      - {type: item, item: mekanism:purification_chamber}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: bio_generator
+    dependencies: [bio]
+    title: {fr: "Brûler la biomasse", en: "Burning biomass"}
+    icon: mekanismgenerators:bio_generator
+    description:
+      fr:
+        - "Le &ebiocarburant&r ne sert pas qu'à fabriquer : le &egénérateur à biocarburant&r de Mekanism Generators le brûle et fournit du courant. Un champ, une presse, un générateur : une petite centrale qui pousse."
+        - ""
+        - "Raccordez-le par câble à vos machines, et gardez un coffre de biocarburant à côté."
+      en:
+        - "&eBio fuel&r is not only for crafting: Mekanism Generators' &ebio-fuel generator&r burns it and supplies power. A field, a press, a generator: a small plant that grows."
+        - ""
+        - "Connect it by cable to your machines, and keep a chest of bio fuel beside it."
+    tasks:
+      - {type: item, item: mekanismgenerators:bio_generator}
+    rewards:
+      - {type: xp, amount: 35}
+      - {credits: 1}
+
+  - id: ferme_auto
+    dependencies: [cadre]
+    title: {fr: "La ferme sans les mains", en: "The hands-free farm"}
+    icon: industrialforegoing:plant_gatherer
+    description:
+      fr:
+        - "Deux machines d'&eIndustrial Foregoing&r : le &esemeur&r plante, le &ecueilleur&r récolte. Entre les deux, un champ de sol riche, et vous n'avez plus rien à faire sauf ramasser."
+        - ""
+        - "Elles se montent sur un &ecadre de machine&r et demandent du courant. Un coffre en bout de champ reçoit la récolte."
+      en:
+        - "Two &eIndustrial Foregoing&r machines: the &esower&r plants, the &egatherer&r harvests. Between them, a field of rich soil, and you have nothing left to do but collect."
+        - ""
+        - "They sit on a &emachine frame&r and need power. A chest at the end of the field receives the harvest."
+    tasks:
+      - {type: item, item: industrialforegoing:plant_sower}
+      - {type: item, item: industrialforegoing:plant_gatherer}
+    rewards:
+      - {type: xp, amount: 40}
+      - {credits: 1}
+
+  - id: livre_sorts
+    dependencies: [livre]
+    title: {fr: "Le livre de sorts", en: "The spell book"}
+    icon: ars_nouveau:novice_spell_book
+    description:
+      fr:
+        - "Un &elivre de sorts novice&r : le premier endroit où vos glyphes prendront forme. Il se tient en main, et un clic envoie le sort choisi."
+        - ""
+        - "La Résonance de ce chapitre n'est pas qu'un décor : ses sorts servent à la graine de biosphère."
+      en:
+        - "A &enovice spell book&r: the first place where your glyphs take shape. It is held in hand, and a click casts the chosen spell."
+        - ""
+        - "This chapter's Resonance is more than decoration: its spells help make the biosphere seed."
+    tasks:
+      - {type: item, item: ars_nouveau:novice_spell_book}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}
+
+  - id: table_scribe
+    size: 0.5
+    dependencies: [livre_sorts]
+    title: {fr: "La table du scribe", en: "The scribe's table"}
+    icon: ars_nouveau:scribes_table
+    optional: true
+    description:
+      fr:
+        - "Les glyphes se gravent à la &etable du scribe&r : chacun coûte de la Source et des matériaux, et se range ensuite dans votre livre. Un sort, c'est une forme, des effets, des augmentations."
+        - ""
+        - "Commencez petit : un projectile et un effet suffisent pour avancer."
+      en:
+        - "Glyphs are engraved at the &escribe's table&r: each costs Source and materials, then goes into your book. A spell is a form, effects and augments."
+        - ""
+        - "Start small: one projectile and one effect are enough to move on."
+    tasks:
+      - {type: item, item: ars_nouveau:scribes_table}
+    rewards:
+      - {type: xp, amount: 35}
+      - {credits: 1}
+
+  - id: marmite
+    size: 0.5
+    dependencies: [sol_riche]
+    title: {fr: "La marmite", en: "The cooking pot"}
+    icon: farmersdelight:cooking_pot
+    optional: true
+    description:
+      fr:
+        - "La &emarmite&r de Farmer's Delight assemble légumes, viandes et bols en plats qui rassasient bien plus qu'une barre nutritive. Posez-la sur une source de chaleur : feu de camp ou fourneau."
+        - ""
+        - "La biosphère vous donne enfin quelque chose à cuisiner. Profitez-en."
+      en:
+        - "Farmer's Delight's &ecooking pot&r combines vegetables, meat and bowls into dishes that fill you far more than a nutrient bar. Put it on a heat source: campfire or stove."
+        - ""
+        - "The biosphere finally gives you something to cook. Enjoy it."
+    tasks:
+      - {type: item, item: farmersdelight:cooking_pot}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}

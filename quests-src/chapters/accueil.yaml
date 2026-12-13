@@ -299,3 +299,86 @@ quests:
     rewards:
       - {credits: 2}
       - {type: xp_levels, amount: 1}
+
+  - id: ftb_team
+    x: -6.5
+    y: -3.5
+    shape: gear
+    dependencies: [claims]
+    title: {fr: "Jouer en équipe", en: "Playing as a team"}
+    subtitle: {fr: "Créer, inviter, rejoindre", en: "Create, invite, join"}
+    icon: minecraft:player_head
+    description:
+      fr:
+        - "Une &eéquipe&r partage les quêtes, les claims et les récompenses d'équipe. Pour la créer : &e/ftbteams party create <nom>&r."
+        - ""
+        - "Ouvrez ensuite votre inventaire : le bouton &eMon équipe&r, en haut à gauche, donne les réglages (nom, couleur, description)."
+        - "{@pagebreak}"
+        - "Pour inviter un ami : &e/ftbteams party invite <joueur>&r, il n'a plus qu'à accepter. Pour rejoindre une équipe qui existe déjà : &e/ftbteams party join <équipe>&r."
+        - ""
+        - "&6Conseil&r : créez l'équipe avant de poser vos machines, les claims de la base suivent l'équipe."
+      en:
+        - "A &eteam&r shares quests, claims and team rewards. To create one: &e/ftbteams party create <name>&r."
+        - ""
+        - "Then open your inventory: the &eMy Team&r button, top left, gives the settings (name, colour, description)."
+        - "{@pagebreak}"
+        - "To invite a friend: &e/ftbteams party invite <player>&r, they just have to accept. To join an existing team: &e/ftbteams party join <team>&r."
+        - ""
+        - "&6Tip&r: create the team before placing your machines, the base claims follow the team."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 1}
+      - {type: item, item: minecraft:experience_bottle, count: 2}
+
+  - id: fake_player
+    x: -9
+    y: -1.5
+    shape: gear
+    dependencies: [claims]
+    title: {fr: "Machines et joueurs factices", en: "Machines and fake players"}
+    subtitle: {fr: "Autoriser les machines dans votre claim", en: "Let machines work inside your claim"}
+    icon: computercraft:turtle_advanced
+    description:
+      fr:
+        - "Votre claim &eFTB Chunks&r repousse tout ce qui n'est pas un joueur. Un &eplaceur de blocs&r, un déployeur ou un bras qui pose et casse des blocs agit comme un &ejoueur factice&r : chez vous, il reste muet tant que vous ne l'autorisez pas."
+        - ""
+        - "Ouvrez l'équipe depuis votre inventaire (icône en haut à gauche), puis la roue crantée en haut à droite : les réglages du claim s'y trouvent, joueurs factices compris."
+        - ""
+        - "&cAttention&r : autoriser tous les joueurs factices permet à n'importe qui sur le serveur d'utiliser vos machines pour abîmer la base. Gardez l'accès le plus étroit qui fait marcher vos usines."
+      en:
+        - "Your &eFTB Chunks&r claim turns back anything that is not a player. A &eblock placer&r, a deployer or an arm that places and breaks blocks acts as a &efake player&r: in your claim it stays silent until you allow it."
+        - ""
+        - "Open the team from your inventory (icon at the top left), then the gear at the top right: the claim settings are there, fake players included."
+        - ""
+        - "&cWarning&r: allowing every fake player lets anyone on the server use your machines to damage the base. Keep the narrowest access that keeps your factories running."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: minecraft:experience_bottle, count: 2}
+
+  - id: ftb_essentials
+    x: -4
+    y: -3.5
+    shape: gear
+    dependencies: [commandes]
+    title: {fr: "Les commandes en plus", en: "More commands"}
+    subtitle: {fr: "/leaderboard, /rec, /setworldspawn", en: "/leaderboard, /rec, /setworldspawn"}
+    icon: minecraft:command_block
+    description:
+      fr:
+        - "Quelques commandes de &eFTB Essentials&r qu'on oublie :"
+        - ""
+        - "&e/leaderboard&r affiche les statistiques des joueurs. &e/rec&r prévient les autres que vous enregistrez ou diffusez. &e/hat&r met l'objet en main sur la tête."
+        - ""
+        - "&7Opérateur : pensez à redéfinir le point d'apparition du monde avec &e/setworldspawn&r, sinon &e/spawn&r vous ramène au mauvais endroit.&r"
+      en:
+        - "A few &eFTB Essentials&r commands that are easy to forget:"
+        - ""
+        - "&e/leaderboard&r shows player statistics. &e/rec&r tells the others you are recording or streaming. &e/hat&r puts the held item on your head."
+        - ""
+        - "&7Operator: remember to reset the world spawn with &e/setworldspawn&r, otherwise &e/spawn&r takes you to the wrong place.&r"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 1}

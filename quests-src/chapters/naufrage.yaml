@@ -6,6 +6,8 @@ title: {fr: "Ère 0 : Naufrage", en: "Era 0: Shipwreck"}
 subtitle: {fr: "Premier chapitre à ouvrir. Ysora est morte, vous pas encore.", en: "First chapter to open. Ysora is dead, you are not, yet."}
 quests:
   - id: reveil
+    x: 2
+    y: -1.5
     title: {fr: "Réveil", en: "Awakening"}
     subtitle: {fr: "Module de secours actif", en: "Backup module active"}
     icon: minecraft:clock
@@ -41,6 +43,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: regolithe
+    x: 2
+    y: -3
     dependencies: [reveil]
     title: {fr: "Poussière grise", en: "Grey dust"}
     icon: gscore:regolith
@@ -60,6 +64,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: pioche
+    x: 0.5
+    y: -1.5
     dependencies: [reveil]
     title: {fr: "Creuser", en: "Dig"}
     icon: minecraft:wooden_pickaxe
@@ -74,6 +80,9 @@ quests:
       - {type: xp, amount: 10}
 
   - id: pierre
+    shape: octagon
+    x: 0.5
+    y: -2.5
     dependencies: [pioche]
     title: {fr: "La roche d'Ysora", en: "Ysora's rock"}
     icon: gscore:cobbled_regolith_stone
@@ -92,6 +101,8 @@ quests:
       - {type: item, item: minecraft:string, count: 4}
 
   - id: marteau
+    x: 0.5
+    y: -3.5
     dependencies: [pierre]
     title: {fr: "Réduire en poudre", en: "Grind it down"}
     icon: exdeorum:wooden_hammer
@@ -111,6 +122,9 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: plaque
+    shape: octagon
+    x: 3.5
+    y: -1.5
     dependencies: [reveil]
     title: {fr: "Plaque de coque", en: "Hull plate"}
     icon: gscore:hull_plate
@@ -129,6 +143,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tamis
+    x: 3.5
+    y: -2.5
     dependencies: [plaque]
     title: {fr: "Le tamis", en: "The sieve"}
     icon: exdeorum:oak_sieve
@@ -148,6 +164,9 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: maille
+    shape: hexagon
+    x: 3.5
+    y: -3.5
     dependencies: [tamis]
     title: {fr: "Maille de ficelle", en: "String mesh"}
     icon: exdeorum:string_mesh
@@ -166,6 +185,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ferraille
+    shape: octagon
+    x: 3.5
+    y: -4.5
     dependencies: [maille]
     title: {fr: "Ce qu'il reste de la Méridienne", en: "What remains of the Meridian"}
     icon: gscore:meridian_scrap
@@ -185,6 +207,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: glace
+    x: 4.5
+    y: -3.5
     dependencies: [maille]
     title: {fr: "De la glace dans la poussière", en: "Ice in the dust"}
     icon: gscore:regolith_ice
@@ -203,6 +227,8 @@ quests:
       - {type: xp, amount: 10}
 
   - id: creuset
+    x: 4.5
+    y: -4.5
     dependencies: [glace]
     title: {fr: "Fondre la glace", en: "Melt the ice"}
     icon: exdeorum:oak_crucible
@@ -222,6 +248,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: eau
+    x: 4.5
+    y: -5.5
     dependencies: [creuset]
     title: {fr: "Premier litre", en: "First litre"}
     icon: minecraft:water_bucket
@@ -240,6 +268,8 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 1}
 
   - id: tonneau
+    x: 4.5
+    y: -6.5
     dependencies: [eau]
     title: {fr: "Le tonneau", en: "The barrel"}
     icon: exdeorum:oak_barrel
@@ -258,6 +288,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: spiruline
+    shape: hexagon
+    x: 2.5
+    y: -4.5
+    hidden_lines: [tonneau]
     dependencies: [tonneau, maille]
     title: {fr: "Une vie minuscule", en: "A tiny life"}
     subtitle: {fr: "Nourriture", en: "Food"}
@@ -277,6 +311,8 @@ quests:
       - {type: item, item: gscore:spirulina_spores, count: 2}
 
   - id: barre
+    x: 2.5
+    y: -5.5
     dependencies: [spiruline]
     title: {fr: "Ration maison", en: "Home-made ration"}
     icon: gscore:nutrient_bar
@@ -296,6 +332,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: compost
+    x: 1.5
+    y: -4.5
     dependencies: [spiruline]
     title: {fr: "Du compost à la terre", en: "From compost to soil"}
     icon: minecraft:dirt
@@ -314,6 +352,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: arbre
+    x: 4
+    y: 0
+    shape: square
+    hidden_lines: [compost]
     dependencies: [compost]
     title: {fr: "Une serre de fortune", en: "A makeshift greenhouse"}
     icon: minecraft:oak_log
@@ -333,6 +375,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: fer
+    x: 3.5
+    y: -5.5
     dependencies: [ferraille]
     title: {fr: "Le métal de l'épave", en: "The wreck's metal"}
     icon: minecraft:iron_ingot
@@ -351,6 +395,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: four
+    x: -0.5
+    y: -2.5
     dependencies: [pierre]
     title: {fr: "Le four", en: "The furnace"}
     icon: minecraft:furnace
@@ -369,6 +415,8 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 1}
 
   - id: verre
+    x: -0.5
+    y: -3.5
     dependencies: [four]
     title: {fr: "Verre de régolithe", en: "Regolith glass"}
     icon: gscore:regolith_glass
@@ -388,6 +436,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: silex
+    x: 3.5
+    y: -6.5
     dependencies: [fer]
     title: {fr: "Maille de silex", en: "Flint mesh"}
     icon: exdeorum:flint_mesh
@@ -406,6 +456,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: minerais
+    x: 3.5
+    y: -7.5
     dependencies: [silex]
     title: {fr: "Les morceaux de minerai", en: "Ore chunks"}
     icon: exdeorum:copper_ore_chunk
@@ -425,6 +477,9 @@ quests:
       - {type: xp, amount: 20}
 
   - id: filtre
+    x: 3
+    y: 0
+    hidden_lines: [ferraille]
     dependencies: [arbre, ferraille]
     title: {fr: "Filtre à charbon", en: "Carbon filter"}
     icon: gscore:carbon_filter
@@ -443,6 +498,8 @@ quests:
       - {type: xp, amount: 25}
 
   - id: blindage
+    x: 4.5
+    y: -1.5
     dependencies: [plaque]
     title: {fr: "Blindage", en: "Plating"}
     icon: gscore:hull_plating
@@ -461,6 +518,9 @@ quests:
       - {type: xp, amount: 20}
 
   - id: signal
+    x: -0.5
+    y: -5
+    hidden_lines: [blindage]
     dependencies: [verre, blindage]
     title: {fr: "Le signal du cratère", en: "The crater signal"}
     icon: minecraft:beacon
@@ -482,6 +542,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: coeur
+    x: -0.5
+    y: -7
     dependencies: [signal]
     title: {fr: "Le Cœur de Genèse", en: "The Genesis Core"}
     subtitle: {fr: "Fin de l'ère 0", en: "End of era 0"}
@@ -502,3 +564,148 @@ quests:
     rewards:
       - {type: xp_levels, amount: 3}
       - {type: loot, reward_table: caisse_ere0}
+
+  - id: crosse
+    x: 0.5
+    y: 0.5
+    shape: octagon
+    size: 1.5
+    dependencies: [reveil]
+    title: {fr: "La crosse", en: "The crook"}
+    subtitle: {fr: "Un outil de plus avant l'ère 1", en: "One more tool before era 1"}
+    icon: exdeorum:crook
+    description:
+      fr:
+        - "Le régolithe donne du métal, mais pas tout. Il vous manque encore de la ficelle en quantité, du gravier et du sable : trois matières que le tamis ne rend pas."
+        - ""
+        - "La &ecrosse&r d'Ex Deorum, un bâton recourbé, est l'outil de départ de cette branche : elle sert à cueillir ce que les feuilles cachent. Gardez-la, vous la reprendrez."
+      en:
+        - "Regolith gives metal, but not everything. You still lack string in quantity, gravel and sand: three materials the sieve does not give."
+        - ""
+        - "The &ecrook&r from Ex Deorum, a bent stick, is the starting tool of this branch: it picks what the leaves hide. Keep it, you will use it again."
+    tasks:
+      - {type: item, item: exdeorum:crook}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: vers_soie
+    x: -1
+    y: 0.5
+    dependencies: [crosse]
+    title: {fr: "Des vers à soie", en: Silkworms}
+    icon: exdeorum:silkworm
+    description:
+      fr:
+        - "Cassez des feuilles à la crosse : avec un peu de chance, un &ever à soie&r tombe. Posé sur des feuilles, il les infeste. L'infestation gagne ensuite les feuilles voisines, et il ne reste qu'à attendre."
+        - ""
+        - "&6Astuce&r : les feuilles de votre serre de fortune (quête « Une serre de fortune ») font un bon élevage, à l'abri du vent."
+      en:
+        - "Break leaves with the crook: with a little luck, a &esilkworm&r drops. Placed on leaves, it infests them. The infestation then spreads to nearby leaves, and all that is left is waiting."
+        - ""
+        - "&6Tip&r: the leaves of your makeshift greenhouse (quest \"A makeshift greenhouse\") make a good nursery, sheltered from the wind."
+    tasks:
+      - {type: item, item: exdeorum:silkworm}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: string
+    x: -2.5
+    y: 0.5
+    dependencies: [vers_soie]
+    title: {fr: "De la ficelle sans mouton", en: "String without sheep"}
+    icon: minecraft:string
+    description:
+      fr:
+        - "Des feuilles bien infestées, la crosse en main : cassez-les et la &eficelle&r tombe. C'est la matière des mailles de tamis et de plusieurs recettes d'Ex Deorum."
+        - ""
+        - "&7Touche U sur la ficelle dans JEI : toutes ses sources, bêtes comprises, y sont listées.&r"
+      en:
+        - "Well-infested leaves and the crook in hand: break them and &estring&r falls. It is the stuff of sieve meshes and of several Ex Deorum recipes."
+        - ""
+        - "&7Press U on string in JEI: all its sources, mobs included, are listed there.&r"
+    tasks:
+      - {type: item, item: minecraft:string, count: 4}
+    rewards:
+      - {type: item, item: chipped:stringy_cobweb, count: 4}
+
+  - id: gravel
+    x: 0.5
+    y: 2
+    dependencies: [crosse]
+    title: {fr: "Du gravier", en: Gravel}
+    icon: minecraft:gravel
+    description:
+      fr:
+        - "Le gravier ne se ramasse pas, il se fabrique : un coup de marteau sur de la pierre taillée, comme pour le régolithe (quête « Réduire en poudre »)."
+        - ""
+        - "C'est le premier maillon d'une chaîne : la pierre devient gravier, le gravier sable, le sable poussière."
+      en:
+        - "Gravel is not picked up, it is made: one hammer blow on cobbled stone, as for regolith (quest \"Grind it down\")."
+        - ""
+        - "It is the first link of a chain: stone becomes gravel, gravel becomes sand, sand becomes dust."
+    tasks:
+      - {type: item, item: minecraft:gravel}
+    rewards:
+      - {type: item, item: minecraft:gravel, count: 8, random_bonus: 8}
+
+  - id: sable
+    x: 0.5
+    y: 3
+    dependencies: [gravel]
+    title: {fr: "Du gravier au sable", en: "From gravel to sand"}
+    icon: minecraft:sand
+    description:
+      fr:
+        - "Un coup de marteau de plus et le gravier devient du &esable&r. Il servira au &epapier de verre&r de Create, qui polit le quartz des tubes électroniques de l'ère 1."
+        - ""
+        - "Pensez à en garder un peu : le papier de verre s'use."
+      en:
+        - "One more hammer blow and gravel becomes &esand&r. It will be used for Create's &esandpaper&r, which polishes the quartz of era 1's electron tubes."
+        - ""
+        - "Keep some aside: sandpaper wears out."
+    tasks:
+      - {type: item, item: minecraft:sand, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: marteau_fer
+    x: 0.5
+    y: 4
+    dependencies: [sable]
+    title: {fr: "Un marteau de fer", en: "An iron hammer"}
+    icon: exdeorum:iron_hammer
+    description:
+      fr:
+        - "Le marteau en bois a fait son temps. Avec des lingots de fer de l'épave, forgez un &emarteau de fer&r : il casse plus vite et dure bien plus longtemps."
+        - ""
+        - "Il vous suit jusqu'à l'ère 1 : tout ce que Create broie, vous le brisez d'abord à la main."
+      en:
+        - "The wooden hammer has had its day. With iron ingots from the wreck, forge an &eiron hammer&r: it breaks faster and lasts much longer."
+        - ""
+        - "It follows you into era 1: everything Create grinds, you first break by hand."
+    tasks:
+      - {type: item, item: exdeorum:iron_hammer}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: natte
+    x: 1.5
+    y: -5.5
+    size: 0.5
+    dependencies: [spiruline]
+    title: {fr: "La natte verte", en: "The green mat"}
+    icon: gscore:spirulina_mat
+    optional: true
+    description:
+      fr:
+        - "Spores de spiruline et un seau d'eau dans le tonneau : une &enatte de spiruline&r. Découpée, elle donne quatre &espirulines&r ; passée au fumoir ou au feu de camp, une &ebarre nutritive&r."
+        - ""
+        - "Deux spirulines refont des spores : la culture se renouvelle toute seule."
+      en:
+        - "Spirulina spores and a bucket of water in the barrel: a &espirulina mat&r. Cut up, it gives four &espirulina&r; run through the smoker or a campfire, a &enutrient bar&r."
+        - ""
+        - "Two spirulina make spores again: the culture renews itself."
+    tasks:
+      - {type: item, item: gscore:spirulina_mat, count: 2}
+    rewards:
+      - {type: xp, amount: 15}

@@ -2,6 +2,7 @@ id: atmosphere
 group: histoire
 icon: create:cogwheel
 order: 2
+layout: dense
 title: {fr: "Ère 1 : Atmosphère", en: "Era 1: Atmosphere"}
 subtitle: {fr: "Un premier souffle d'air", en: "A first breath of air"}
 quests:
@@ -70,6 +71,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: engrenages
+    shape: hexagon
+    size: 1.5
     dependencies: [moulin]
     title: {fr: "Transmission", en: "Transmission"}
     icon: create:cogwheel
@@ -90,6 +93,7 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: broyeur
+    shape: octagon
     dependencies: [engrenages, naufrage:minerais]
     title: {fr: "Broyer le minerai", en: "Crush the ore"}
     icon: create:crushing_wheel
@@ -127,6 +131,7 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: melangeur
+    shape: octagon
     dependencies: [engrenages]
     title: {fr: "Le mélangeur", en: "The mixer"}
     icon: create:mechanical_mixer
@@ -165,6 +170,7 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: presse
+    shape: octagon
     dependencies: [engrenages]
     title: {fr: "La presse", en: "The press"}
     icon: create:mechanical_press
@@ -202,6 +208,7 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: deployeur
+    shape: octagon
     dependencies: [toles]
     title: {fr: "Le déployeur", en: "The deployer"}
     icon: create:deployer
@@ -282,6 +289,7 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: ext_create
+    shape: gear
     dependencies: [deployeur]
     optional: true
     title: {fr: "Pour aller plus loin : Create, les extensions", en: "Going further: Create, the extensions"}
@@ -296,3 +304,105 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: create_millstone
+    dependencies: [engrenages]
+    title: {fr: "La meule", en: "The millstone"}
+    subtitle: {fr: "Moudre sans électricité", en: "Grinding without electricity"}
+    icon: create:millstone
+    description:
+      fr:
+        - "La &emeule&r de Create moud sans électricité : un peu de rotation, un objet jeté dessus, de la poudre ou une matière plus fine en dessous. Elle écrase la pierre, l'os et bien d'autres choses, mais par petites quantités."
+        - ""
+        - "Elle ne remplace pas les roues de broyage, qui font le gros œuvre pour les minerais. Gardez-la pour le reste, et pour le gravier."
+      en:
+        - "Create's &emillstone&r grinds without electricity: a little rotation, an item dropped on top, powder or a finer material below. It crushes stone, bone and plenty else, but in small amounts."
+        - ""
+        - "It does not replace the crushing wheels, which do the heavy lifting for ores. Keep it for everything else, and for gravel."
+    tasks:
+      - {type: item, item: create:millstone}
+    rewards:
+      - {type: item, item: create:andesite_casing, count: 2}
+
+  - id: create_electron_tube
+    dependencies: [presse, naufrage:sable]
+    title: {fr: "Le tube électronique", en: "The electron tube"}
+    subtitle: {fr: "Pour l'assembleur mécanique", en: "For the mechanical crafter"}
+    icon: create:electron_tube
+    description:
+      fr:
+        - "Un petit tube de verre et de métal : un &equartz rose poli&r au papier de verre, monté sur une &eplaque de fer&r. Le sable que vous avez broyé sur l'épave sert enfin."
+        - ""
+        - "Le tube entre dans l'&eassembleur mécanique&r, la machine qui construira le Moulin de l'atmosphère. Faites-en quelques-uns d'avance."
+        - ""
+        - "&7Le quartz rose et son papier de verre : la recette est dans JEI.&r"
+      en:
+        - "A small tube of glass and metal: a &epolished rose quartz&r, sanded with sandpaper, mounted on an &eiron sheet&r. The sand you ground on the wreck finally pays off."
+        - ""
+        - "The tube goes into the &emechanical crafter&r, the machine that will build the Atmosphere Mill. Make a few ahead of time."
+        - ""
+        - "&7Rose quartz and its sandpaper: the recipe is in JEI.&r"
+    tasks:
+      - {type: item, item: create:electron_tube}
+    rewards:
+      - {type: item, item: create:rose_quartz, count: 1, random_bonus: 3}
+
+  - id: ventilateur
+    dependencies: [engrenages]
+    title: {fr: "Le ventilateur encastré", en: "The encased fan"}
+    icon: create:encased_fan
+    description:
+      fr:
+        - "Un &eventilateur encastré&r souffle des objets le long d'un couloir, et traite ce qui le traverse : un rideau d'eau, un feu, de la lave changent le résultat. C'est le premier atelier sans machine apparente."
+        - ""
+        - "La vitesse de rotation règle la portée. Placez la roue d'un côté, le tapis de l'autre."
+      en:
+        - "An &eencased fan&r blows items along a corridor and processes what passes through: a curtain of water, a fire, lava all change the result. It is the first workshop with no visible machine."
+        - ""
+        - "The rotation speed sets the range. Put the wheel on one side, the belt on the other."
+    tasks:
+      - {type: item, item: create:encased_fan}
+    rewards:
+      - {type: xp, amount: 25}
+      - {credits: 1}
+
+  - id: pompe
+    dependencies: [melangeur]
+    title: {fr: "Tuyaux et pompe", en: "Pipes and pump"}
+    icon: create:mechanical_pump
+    description:
+      fr:
+        - "Une &epompe mécanique&r pousse un liquide dans des &etuyaux&r. La flèche de la pompe donne le sens du flux, et il lui faut de la rotation pour tourner."
+        - ""
+        - "Amenez l'eau de vos creusets jusqu'au bassin du mélangeur, sans porter un seau à la main."
+      en:
+        - "A &emechanical pump&r pushes a liquid through &epipes&r. The pump's arrow gives the flow direction, and it needs rotation to turn."
+        - ""
+        - "Bring the water from your crucibles to the mixer's basin, without carrying a bucket by hand."
+    tasks:
+      - {type: item, item: create:mechanical_pump}
+      - {type: item, item: create:fluid_pipe, count: 8}
+    rewards:
+      - {type: xp, amount: 25}
+      - {credits: 1}
+
+  - id: foreuse
+    size: 0.5
+    dependencies: [broyeur]
+    title: {fr: "La foreuse mécanique", en: "The mechanical drill"}
+    icon: create:mechanical_drill
+    optional: true
+    description:
+      fr:
+        - "La &eforeuse mécanique&r casse, bloc après bloc, tout ce qu'elle a devant elle tant qu'elle tourne. Posez-la face à une veine, branchez une chute ou un tapis derrière, et la mine travaille seule."
+        - ""
+        - "&6Astuce&r : les objets cassés tombent au sol. Un coffre ou un entonnoir au bon endroit évite de courir après."
+      en:
+        - "The &emechanical drill&r breaks, block after block, anything in front of it while it spins. Put it facing a vein, attach a chute or a belt behind, and the mine works by itself."
+        - ""
+        - "&6Tip&r: broken items fall on the ground. A chest or funnel in the right spot saves chasing them."
+    tasks:
+      - {type: item, item: create:mechanical_drill}
+    rewards:
+      - {type: xp, amount: 25}
+      - {credits: 1}

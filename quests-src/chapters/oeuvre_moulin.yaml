@@ -2,6 +2,7 @@ id: oeuvre_moulin
 group: oeuvres
 icon: gscore:atmosphere_mill
 order: 1
+layout: dense
 title: {fr: "Le Moulin", en: "The Mill"}
 subtitle: {fr: "Douze rotors pour brasser le ciel", en: "Twelve rotors to stir the sky"}
 quests:
@@ -34,6 +35,8 @@ quests:
       - {credits: 1}
 
   - id: plan
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le plan du Moulin", en: "The Mill's plan"}
     subtitle: {fr: "Rotors, carters, réseau", en: "Rotors, casings, grid"}
@@ -101,6 +104,7 @@ quests:
       - {type: "item", item: "create:zinc_ingot", count: 6}
 
   - id: machines
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Le déployeur et la presse", en: "The deployer and the press"}
     subtitle: {fr: "Deux machines pour l'assemblage", en: "Two machines for the assembly"}
@@ -163,6 +167,8 @@ quests:
       - {type: "item", item: "create:cogwheel", count: 8}
 
   - id: assembleurs
+    shape: hexagon
+    size: 1.5
     dependencies: [carters]
     title: {fr: "Le réseau de 6 x 6", en: "The 6 x 6 grid"}
     subtitle: {fr: "Trente-six assembleurs mécaniques", en: "Thirty-six mechanical crafters"}
@@ -250,3 +256,65 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 4}
+
+  - id: rotor_essai
+    size: 0.5
+    dependencies: [machines]
+    title: {fr: "Un rotor d'essai", en: "A trial rotor"}
+    icon: gscore:wind_rotor
+    optional: true
+    description:
+      fr:
+        - "Avant de lancer la série de douze, passez un seul &erotor éolien&r dans la séquence : un palier, une voile, une plaque de laiton, un coup de presse, deux tours."
+        - ""
+        - "Si le rotor sort du tapis, la ligne est bonne. Sinon, il vous reste onze paliers intacts."
+      en:
+        - "Before starting the run of twelve, put a single &ewind rotor&r through the sequence: a bearing, a sail, a brass sheet, a press stroke, two loops."
+        - ""
+        - "If the rotor comes off the belt, the line is good. If not, you still have eleven intact bearings."
+    tasks:
+      - {type: item, item: gscore:wind_rotor}
+    rewards:
+      - {credits: 1}
+      - {type: item, item: create:shaft, count: 4}
+
+  - id: entonnoirs
+    dependencies: [assembleurs]
+    title: {fr: "Alimenter le réseau", en: "Feeding the grid"}
+    icon: create:brass_funnel
+    description:
+      fr:
+        - "Trente-six assembleurs, c'est trente-six bouches à nourrir. Des &eentonnoirs de laiton&r posés dessus, branchés à des chutes ou à un tapis, remplissent chaque case sans que vous ayez à charger à la main."
+        - ""
+        - "Le filtre de l'entonnoir évite de mélanger rotors et carters."
+      en:
+        - "Thirty-six crafters are thirty-six mouths to feed. &eBrass funnels&r placed on them, linked to chutes or a belt, fill every cell without you loading by hand."
+        - ""
+        - "The funnel filter keeps rotors and casings from mixing."
+    tasks:
+      - {type: item, item: create:brass_funnel, count: 4}
+    rewards:
+      - {credits: 2}
+      - {type: xp, amount: 30}
+
+  - id: embrayage
+    size: 0.5
+    dependencies: [assembleurs]
+    title: {fr: "Couper et inverser", en: "Cut and reverse"}
+    icon: create:clutch
+    optional: true
+    description:
+      fr:
+        - "Un &eembrayage&r coupe la rotation d'un signal de redstone, un &einverseur de vitesse&r la renverse. Pratique quand une trentaine d'assembleurs tourne et qu'il faut tout arrêter d'un coup de levier."
+        - ""
+        - "Gardez le levier à portée de main : un réseau sans arrêt d'urgence, c'est une mauvaise idée."
+      en:
+        - "A &eclutch&r cuts the rotation on a redstone signal, a &egearshift&r reverses it. Handy when thirty-odd crafters are running and everything must stop with one lever."
+        - ""
+        - "Keep the lever within reach: a grid with no emergency stop is a bad idea."
+    tasks:
+      - {type: item, item: create:clutch}
+      - {type: item, item: create:gearshift}
+    rewards:
+      - {credits: 2}
+      - {type: item, item: create:large_cogwheel, count: 2}

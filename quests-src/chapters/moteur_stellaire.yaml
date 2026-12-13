@@ -10,6 +10,8 @@ subtitle:
   en: "Relight Ysora's star"
 quests:
   - id: etoile
+    x: 0
+    y: 0
     dependencies: ["synthese:suite"]
     title: {fr: "L'étoile qui faiblit", en: "The fading star"}
     icon: minecraft:nether_star
@@ -35,6 +37,9 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: socle
+    shape: hexagon
+    x: 0
+    y: -1.5
     dependencies: [etoile]
     title: {fr: "Le socle", en: "The base"}
     subtitle: {fr: "Tutoriel : construire le Moteur", en: "Tutorial: building the Engine"}
@@ -56,6 +61,9 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau1
+    shape: octagon
+    x: 0
+    y: -3
     dependencies: [socle]
     title: {fr: "Premier anneau", en: "First ring"}
     icon: gscore:stellar_ring
@@ -74,6 +82,8 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: anneau2
+    x: 0
+    y: -4
     dependencies: [anneau1]
     title: {fr: "Deuxième anneau", en: "Second ring"}
     icon: gscore:stellar_ring
@@ -93,6 +103,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau3
+    x: 0
+    y: -5
     dependencies: [anneau2]
     title: {fr: "Troisième anneau : l'Aube", en: "Third ring: the Dawn"}
     icon: gscore:stellar_ring
@@ -111,6 +123,9 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: anneau4
+    shape: octagon
+    x: 0
+    y: -6
     dependencies: [anneau3]
     title: {fr: "Quatrième anneau", en: "Fourth ring"}
     icon: gscore:stellar_ring
@@ -130,6 +145,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau5
+    x: 0
+    y: -7.5
     dependencies: [anneau4, oeuvre_reacteur:oeuvre]
     title: {fr: "Cinquième anneau : la Faille", en: "Fifth ring: the Rift"}
     icon: gscore:stellar_ring
@@ -151,6 +168,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: silence
+    x: 0
+    y: -9
     dependencies: [anneau5]
     title: {fr: "Le Silence", en: "The Silence"}
     icon: gscore:silent_stone
@@ -169,6 +188,8 @@ quests:
       - {type: xp, amount: 500}
 
   - id: preparation
+    x: 0
+    y: -10
     dependencies: [silence]
     title: {fr: "Se préparer", en: "Prepare"}
     subtitle: {fr: "Le combat final se joue à plusieurs", en: "The final fight is a team effort"}
@@ -190,6 +211,8 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: offrande
+    x: 0
+    y: -11
     dependencies: [preparation]
     title: {fr: "L'offrande", en: "The offering"}
     icon: gscore:synthesis_core
@@ -208,6 +231,8 @@ quests:
       - {type: xp, amount: 300}
 
   - id: coeur_silence
+    x: 0
+    y: -12.5
     dependencies: [offrande]
     title: {fr: "Le Cœur du Silence", en: "The Heart of the Silence"}
     icon: gscore:star_heart
@@ -228,6 +253,8 @@ quests:
       - {type: xp_levels, amount: 30}
 
   - id: fin
+    x: 0
+    y: -15
     dependencies: [coeur_silence]
     title: {fr: "L'étoile rallumée", en: "The star relit"}
     icon: gscore:star_heart
@@ -253,6 +280,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: retour_silence
+    x: 0
+    y: -17
     dependencies: [fin]
     repeatable: true
     title: {fr: "Le Silence se reforme", en: "The Silence reforms"}
@@ -272,3 +301,92 @@ quests:
     rewards:
       - {type: item, item: gscore:helion_credit, count: 50}
       - {type: xp_levels, amount: 20}
+
+  - id: salle
+    x: 2
+    y: -1.5
+    shape: octagon
+    size: 1.5
+    dependencies: [socle]
+    title: {fr: "La salle de contrôle", en: "The control room"}
+    subtitle: {fr: "Lumière et liaisons", en: "Light and links"}
+    icon: entangled:block
+    optional: true
+    description:
+      fr:
+        - "Un Moteur de cette taille mérite une salle à sa mesure. Elle doit se voir de loin et s'atteindre sans courir : seize &elampes hadaline&r, à la lumière froide, et quelques &eblocs intriqués&r."
+        - ""
+        - "Un bloc intriqué se lie à un bloc éloigné et lui sert de porte pour les objets et les fluides. Mettez-en un côté Moteur, l'autre dans votre entrepôt : plus de tuyau de cent blocs."
+      en:
+        - "An engine this size deserves a room to match. It must be seen from afar and reached without running: sixteen &ehadaline lamps&r, with their cold light, and a few &eentangled blocks&r."
+        - ""
+        - "An entangled block links to a distant block and acts as its door for items and fluids. Put one on the Engine side, the other in your warehouse: no more hundred-block pipes."
+    tasks:
+      - {type: item, item: architects_palette:hadaline_lamp, count: 16}
+      - {type: item, item: entangled:block, count: 5}
+    rewards:
+      - {type: xp_levels, amount: 8}
+      - {credits: 2}
+
+  - id: servos
+    x: -1.5
+    y: -3
+    dependencies: [socle]
+    title: {fr: "Seize servo-actionneurs", en: "Sixteen servo actuators"}
+    icon: gscore:servo_actuator
+    description:
+      fr:
+        - "Le premier anneau réclame &e16 servo-actionneurs&r, avec &e32 alliages de Résonance&r, &e64 plaques d'ostrum&r de Mars et &e16 bobines magnétiques&r."
+        - ""
+        - "Les servos s'assemblent en séquence sur un tapis Create (voir le chapitre Hydrosphère) : montez une ligne qui tourne seule et laissez-la ronronner pendant que vous allez chercher l'ostrum."
+      en:
+        - "The first ring demands &e16 servo actuators&r, with &e32 Resonance alloys&r, &e64 ostrum plates&r from Mars and &e16 magnetic coils&r."
+        - ""
+        - "Servos are assembled in sequence on a Create belt (see the Hydrosphere chapter): build a line that runs by itself and let it hum while you fetch the ostrum."
+    tasks:
+      - {type: item, item: gscore:servo_actuator, count: 16}
+    rewards:
+      - {type: xp_levels, amount: 5}
+      - {credits: 2}
+
+  - id: polonium
+    x: -1.5
+    y: -4
+    dependencies: [anneau1]
+    title: {fr: "Seize pastilles de polonium", en: "Sixteen polonium pellets"}
+    icon: mekanism:pellet_polonium
+    description:
+      fr:
+        - "Le deuxième anneau veut &e64 plaques de calorite&r, &e8 noyaux wyverne&r, &e32 processeurs ioniques&r et &e16 pastilles de polonium&r."
+        - ""
+        - "Le polonium vient du traitement des déchets d'un réacteur de fission : JEI trace la chaîne, le chapitre Énergie a de quoi la nourrir. Une usine stable n'est plus un luxe."
+      en:
+        - "The second ring wants &e64 calorite plates&r, &e8 wyvern cores&r, &e32 ionic processors&r and &e16 polonium pellets&r."
+        - ""
+        - "Polonium comes from processing a fission reactor's waste: JEI traces the chain, the Energy chapter has what feeds it. A stable plant is no longer a luxury."
+    tasks:
+      - {type: item, item: mekanism:pellet_polonium, count: 16}
+    rewards:
+      - {type: xp_levels, amount: 6}
+      - {credits: 2}
+
+  - id: noyaux_chaotiques
+    x: -1.5
+    y: -6.5
+    dependencies: [anneau4]
+    title: {fr: "Quatre noyaux chaotiques", en: "Four chaotic cores"}
+    icon: draconicevolution:chaotic_core
+    description:
+      fr:
+        - "Le dernier anneau demande &e8 noyaux de Synthèse&r, &e4 noyaux chaotiques&r, &e16 étoiles du Nether&r, &e8 Clés de Porte&r et un &eRéacteur-Cœur&r."
+        - ""
+        - "Les noyaux chaotiques sont l'étape finale de la fusion draconique : le plus gros du coût. Commencez-les tôt, ils prennent du temps."
+      en:
+        - "The last ring asks for &e8 synthesis cores&r, &e4 chaotic cores&r, &e16 nether stars&r, &e8 gate keys&r and a &eHeart Reactor&r."
+        - ""
+        - "Chaotic cores are the final stage of draconic fusion: the biggest part of the cost. Start them early, they take time."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_core, count: 4}
+    rewards:
+      - {type: xp_levels, amount: 8}
+      - {credits: 2}

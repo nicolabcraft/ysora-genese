@@ -2,6 +2,7 @@ id: synthese
 group: histoire
 icon: gscore:synthesis_core
 order: 7
+layout: dense
 title: {fr: "Ère 6 : Synthèse", en: "Era 6: Synthesis"}
 subtitle: {fr: "Marier la science humaine et celle des Architectes", en: "Marrying human science with the Architects'"}
 quests:
@@ -138,6 +139,7 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: draconium
+    shape: octagon
     dependencies: [vide]
     title: {fr: "Draconium", en: "Draconium"}
     icon: draconicevolution:draconium_ingot
@@ -177,6 +179,7 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: antimatiere
+    shape: octagon
     dependencies: [portes]
     title: {fr: "Antimatière", en: "Antimatter"}
     icon: mekanism:pellet_antimatter
@@ -308,3 +311,79 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 5}
+
+  - id: ironwood
+    dependencies: [sylve]
+    title: {fr: "Le bois de fer", en: Ironwood}
+    icon: twilightforest:ironwood_ingot
+    description:
+      fr:
+        - "Le premier métal de la forêt de Sylve n'en est pas un : l'&eingot de bois de fer&r, mi-bois, mi-fer, sert aux outils et aux armures de l'endroit. Il se fabrique avec des ingrédients de la forêt."
+        - ""
+        - "La recette est dans JEI. C'est un bon test pour savoir si vous avez bien exploré."
+      en:
+        - "The first metal of the Sylve forest is not quite one: the &eironwood ingot&r, half wood, half iron, goes into the place's tools and armour. It is made from ingredients found in the forest."
+        - ""
+        - "The recipe is in JEI. It is a good test of whether you have explored well."
+    tasks:
+      - {type: item, item: twilightforest:ironwood_ingot}
+    rewards:
+      - {type: xp, amount: 90}
+      - {credits: 1}
+
+  - id: wyverne
+    dependencies: [draconium]
+    title: {fr: "Le noyau wyverne", en: "The wyvern core"}
+    icon: draconicevolution:wyvern_core
+    description:
+      fr:
+        - "Entre le draconium brut et le noyau éveillé, il y a le &enoyau wyverne&r : un cran d'énergie de plus, un cran de coût de plus. Les anneaux du Moteur Stellaire en réclameront huit."
+        - ""
+        - "Ne le brûlez pas en route : il sert de marche pour tout ce qui suit."
+      en:
+        - "Between raw draconium and the awakened core stands the &ewyvern core&r: one more notch of energy, one more notch of cost. The Stellar Engine's rings will ask for eight."
+        - ""
+        - "Do not burn it on the way: it is a step for everything that follows."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_core}
+    rewards:
+      - {type: xp, amount: 100}
+      - {credits: 1}
+
+  - id: injecteurs
+    dependencies: [noyau_eveille]
+    title: {fr: "Le noyau d'assemblage et ses injecteurs", en: "The crafting core and its injectors"}
+    icon: draconicevolution:crafting_core
+    description:
+      fr:
+        - "Le noyau de synthèse se forge par &efusion draconique&r : un &enoyau d'assemblage&r au centre, des &einjecteurs&r autour, un objet par injecteur. La recette compte huit ingrédients, donc huit injecteurs."
+        - ""
+        - "Les injecteurs doivent avoir le niveau de technologie demandé. JEI l'affiche sur la recette : lisez-le avant de construire."
+      en:
+        - "The synthesis core is forged by &edraconic fusion&r: a &ecrafting core&r in the centre, &einjectors&r around it, one item per injector. The recipe has eight ingredients, so eight injectors."
+        - ""
+        - "The injectors must have the required tech level. JEI shows it on the recipe: read it before building."
+    tasks:
+      - {type: item, item: draconicevolution:crafting_core}
+      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 8}
+    rewards:
+      - {type: xp, amount: 120}
+
+  - id: nucleo
+    dependencies: [antimatiere]
+    title: {fr: "Une usine d'antimatière", en: "An antimatter plant"}
+    icon: mekanism:antiprotonic_nucleosynthesizer
+    description:
+      fr:
+        - "Une pastille d'antimatière se paie cher. Le &esynthétiseur antiprotonique&r de &eMekanism&r la fabrique en continu, à partir de pastilles, au prix d'un courant énorme."
+        - ""
+        - "Les anneaux du Moteur Stellaire en demandent des dizaines : autant automatiser dès maintenant."
+      en:
+        - "An antimatter pellet costs dearly. &eMekanism&r's &eantiprotonic nucleosynthesizer&r makes it continuously, from pellets, at the price of enormous power."
+        - ""
+        - "The Stellar Engine's rings ask for dozens: you may as well automate now."
+    tasks:
+      - {type: item, item: mekanism:antiprotonic_nucleosynthesizer}
+    rewards:
+      - {type: xp, amount: 110}
+      - {credits: 1}

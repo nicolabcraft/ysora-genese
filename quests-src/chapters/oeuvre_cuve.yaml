@@ -2,6 +2,7 @@ id: oeuvre_cuve
 group: oeuvres
 icon: gscore:glacial_vat
 order: 0
+layout: dense
 title: {fr: "La Cuve glacée", en: "The Glacial Vat"}
 subtitle: {fr: "Garder l'eau sur une planète qui la boit", en: "Keeping water on a planet that drinks it"}
 quests:
@@ -34,6 +35,8 @@ quests:
       - {credits: 1}
 
   - id: plan
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le plan de la Cuve", en: "The Vat's plan"}
     subtitle: {fr: "Quatre étapes, aucune machine", en: "Four steps, no machine"}
@@ -57,6 +60,7 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: creusets
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Huit creusets", en: "Eight crucibles"}
     subtitle: {fr: "Du chêne et de la patience", en: "Oak and patience"}
@@ -77,6 +81,7 @@ quests:
       - {type: "item", item: "minecraft:bone_meal", count: 16}
 
   - id: glace
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Soixante-quatre glaces", en: "Sixty-four ice"}
     subtitle: {fr: "Le tamis, encore et encore", en: "The sieve, again and again"}
@@ -197,3 +202,43 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 3}
+
+  - id: essai
+    dependencies: [creusets, glace]
+    title: {fr: "Un creuset givré d'essai", en: "A trial frozen crucible"}
+    icon: gscore:frozen_crucible
+    description:
+      fr:
+        - "Avant d'en faire huit, vérifiez la recette : un &ecreuset en chêne&r entouré de huit &eglaces de régolithe&r donne un &ecreuset givré&r. Il garde l'eau que l'air d'Ysora boit sinon."
+        - ""
+        - "Si le premier vous convient, le reste n'est qu'une affaire de glace."
+      en:
+        - "Before making eight, check the recipe: an &eoak crucible&r ringed by eight &eregolith ice&r blocks gives a &efrozen crucible&r. It keeps the water that Ysora's air would otherwise drink."
+        - ""
+        - "If the first one suits you, the rest is only a matter of ice."
+    tasks:
+      - {type: item, item: gscore:frozen_crucible}
+    rewards:
+      - {credits: 1}
+      - {type: xp_levels, amount: 2}
+
+  - id: ration
+    size: 0.5
+    dependencies: [plan]
+    title: {fr: "Nourrir l'équipe", en: "Feeding the crew"}
+    icon: gscore:nutrient_bar
+    optional: true
+    description:
+      fr:
+        - "Construire la Cuve prend des heures, et l'estomac ne suit pas. Quatre &ebarres nutritives&r, cuites au fumoir ou au feu de camp à partir d'une natte de spiruline, tiennent le chantier debout."
+        - ""
+        - "&7Une barre ne rassasie pas longtemps : emportez-en plusieurs.&r"
+      en:
+        - "Building the Vat takes hours, and the stomach does not keep up. Four &enutrient bars&r, cooked in the smoker or on a campfire from a spirulina mat, keep the site on its feet."
+        - ""
+        - "&7A bar does not fill you for long: carry several.&r"
+    tasks:
+      - {type: item, item: gscore:nutrient_bar, count: 4}
+    rewards:
+      - {credits: 1}
+      - {type: item, item: minecraft:bone_meal, count: 4}
