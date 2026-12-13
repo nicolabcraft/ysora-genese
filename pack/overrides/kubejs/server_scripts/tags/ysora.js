@@ -18,6 +18,8 @@ ServerEvents.tags('item', event => {
     'gscore:hull_plate', 'gscore:atmospheric_mechanism', 'gscore:valve_circuit', 'gscore:pressure_cell', 'gscore:organic_circuit',
     'gscore:ionic_processor', 'gscore:magnetic_coil', 'gscore:resonance_alloy', 'gscore:decoded_fragment', 'gscore:synthesis_core'
   ])
+  // Voiles du moulin de Create : le cadre de voile (sans laine) fait tourner le moulin comme la voile blanche. La quête du moulin accepte les deux.
+  event.add('gscore:windmill_sails', ['create:sail_frame', 'create:white_sail'])
 })
 
 ServerEvents.tags('block', event => {
