@@ -2,6 +2,7 @@ id: undergarden
 group: exploration
 icon: undergarden:catalyst
 order: 4
+layout: dense
 title: {fr: "Le Sous-Jardin", en: "The Undergarden"}
 subtitle: {fr: "Une dimension souterraine : minerais relégués et boss", en: "An underground dimension: relegated ores and bosses"}
 quests:
@@ -43,7 +44,7 @@ quests:
       - {type: xp, amount: 40}
 
   - id: minerais
-    dependencies: [catalyseur]
+    dependencies: [portail]
     title: {fr: "Les minerais d'en bas", en: "The ores below"}
     icon: undergarden:cloggrum_ingot
     description:
@@ -90,7 +91,7 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: cloggrum_p
-    dependencies: [intro]
+    dependencies: [portail]
     title: {fr: "Le cloggrum", en: "Cloggrum"}
     icon: undergarden:cloggrum_ingot
     description:
@@ -108,3 +109,25 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: portail
+    dependencies: [catalyseur]
+    title: {fr: "Le portail du Sous-Jardin", en: "The Undergarden portal"}
+    subtitle: {fr: "Descendre", en: "Going down"}
+    icon: undergarden:catalyst
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Montez un cadre de &ebriques de pierre&r comme pour un portail du Manteau, puis clic droit dedans avec le catalyseur : le vide s'allume et mène au Sous-Jardin."
+        - ""
+        - "Posez une torche à l'arrivée, ou mieux, notez les coordonnées : la lumière y est rare et le retour se retrouve mal. Emportez de quoi remonter à pied."
+      en:
+        - "Build a frame of &estone bricks&r as for a Mantle portal, then right click inside it with the catalyst: the void lights up and leads to the Undergarden."
+        - ""
+        - "Place a torch on arrival, or better, write the coordinates down: light is scarce and the way back is easy to lose. Bring enough to climb back on foot."
+    tasks:
+      - {type: dimension, dimension: "undergarden:undergarden"}
+    rewards:
+      - {type: item, item: minecraft:bucket}
+      - {type: xp, amount: 70}

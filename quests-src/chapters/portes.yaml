@@ -2,6 +2,7 @@ id: portes
 group: exploration
 icon: gscore:gate_controller
 order: 2
+layout: dense
 title: {fr: "Les Portes", en: "The Gates"}
 subtitle: {fr: "Manteau, Sylve, Vide", en: "Mantle, Sylve, Void"}
 quests:
@@ -49,6 +50,28 @@ quests:
     rewards:
       - {type: "item", item: "minecraft:polished_deepslate", count: 16}
       - {type: "xp", amount: 80}
+
+  - id: cle
+    dependencies: [pierre, eveil:decode]
+    title: {fr: "La Clé de Porte", en: "The Gate Key"}
+    subtitle: {fr: "Le composant pivot de l'Éveil", en: "The Awakening's pivot component"}
+    icon: gscore:gate_key
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Rien ne s'ouvre sans la &eClé de Porte&r. Elle se forge à l'établi avec &equatre fragments décodés&r, deux plaques de desh, deux alliages de Résonance et une bobine magnétique."
+        - ""
+        - "C'est la pièce la plus chère de l'ère. Décodez vos fragments avant de commencer : l'orbe de Powah ne se presse pas."
+      en:
+        - "Nothing opens without the &eGate Key&r. It is forged at the workbench from &efour decoded fragments&r, two desh plates, two resonance alloys and a magnetic coil."
+        - ""
+        - "It is the most expensive piece of the era. Decode your fragments before starting: Powah's orb cannot be hurried."
+    tasks:
+      - {type: item, item: gscore:gate_key}
+    rewards:
+      - {type: xp_levels, amount: 4}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: energie_meka
     dependencies: [intro]
@@ -107,7 +130,7 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: controleur
-    dependencies: [pierre, eveil:decode]
+    dependencies: [pierre, cle]
     title: {fr: "Le contrôleur", en: "The controller"}
     icon: gscore:gate_controller
     shape: ysora_console_hex
@@ -148,6 +171,28 @@ quests:
       - {type: "checkmark"}
     rewards:
       - {type: "xp", amount: 70}
+
+  - id: accords
+    dependencies: [controleur]
+    title: {fr: "Trois objets d'accord", en: "Three attunement items"}
+    icon: minecraft:ender_eye
+    shape: gear
+    size: 1
+    description:
+      fr:
+        - "Une Porte ne s'accorde qu'avec un objet, consommé au clic droit sur le contrôleur : l'&eobsidienne&r pour le Manteau, le &ediamant&r pour Sylve, l'&eœil d'ender&r pour le Vide."
+        - ""
+        - "Rangez-les dans un même coffre près du contrôleur : une Porte à moitié chargée mais sans objet d'accord ne mène nulle part."
+      en:
+        - "A Gate only attunes with an item, consumed on right click on the controller: &eobsidian&r for the Mantle, a &ediamond&r for Sylve, an &eender eye&r for the Void."
+        - ""
+        - "Keep them in one chest near the controller: a half-charged Gate with no attunement item leads nowhere."
+    tasks:
+      - {type: item, item: minecraft:obsidian}
+      - {type: item, item: minecraft:diamond}
+      - {type: item, item: minecraft:ender_eye}
+    rewards:
+      - {type: xp, amount: 50}
 
   - id: manteau
     dependencies: [dresser]
@@ -288,6 +333,27 @@ quests:
     rewards:
       - {type: "xp_levels", amount: 6}
 
+  - id: carte
+    dependencies: [minoshroom]
+    optional: true
+    title: {fr: "La carte du labyrinthe", en: "The maze map"}
+    icon: twilightforest:maze_map
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Les couloirs du Minoshroom se ressemblent tous. La &ecarte du labyrinthe&r dessine les murs que vous avez vus et vous évite de tourner en rond."
+        - ""
+        - "Facultatif, mais ceux qui s'en passent y laissent leur sac."
+      en:
+        - "The Minoshroom's corridors all look alike. The &emaze map&r draws the walls you have seen and keeps you from going in circles."
+        - ""
+        - "Optional, but those who go without leave their pack behind."
+    tasks:
+      - {type: item, item: twilightforest:maze_map}
+    rewards:
+      - {type: xp, amount: 50}
+
   - id: hydra
     dependencies: [lich]
     title: {fr: "L'Hydre", en: "The Hydra"}
@@ -349,6 +415,23 @@ quests:
       - {type: "xp_levels", amount: 8}
       - {type: loot, reward_table: caisse_ere5}
 
+  - id: piedestal
+    dependencies: [ur_ghast]
+    optional: true
+    title: {fr: "Un piédestal pour les trophées", en: "A pedestal for the trophies"}
+    icon: twilightforest:trophy_pedestal
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Chaque gardien de Sylve vaincu laisse un &etrophée&r. Le &epiédestal&r les expose : posez-le près de la Porte, le salon de l'équipage en sera plus fier."
+      en:
+        - "Each defeated Sylve guardian leaves a &etrophy&r. The &epedestal&r displays them: place it near the Gate, the crew lounge will be prouder for it."
+    tasks:
+      - {type: item, item: twilightforest:trophy_pedestal}
+    rewards:
+      - {type: xp, amount: 50}
+
   - id: yeti
     dependencies: [lich]
     optional: true
@@ -368,6 +451,25 @@ quests:
     rewards:
       - {type: "item", item: "twilightforest:arctic_fur", count: 4}
       - {type: "xp_levels", amount: 6}
+
+  - id: reine
+    dependencies: [yeti]
+    title: {fr: "La Reine des neiges", en: "The Snow Queen"}
+    icon: twilightforest:snow_queen_trophy
+    description:
+      fr:
+        - "Au sommet du palais aurore, la &eReine des neiges&r règne sur des salles de glace. Elle invoque des cristaux qui tombent sur vous, puis tire à distance."
+        - ""
+        - "Le yéti ne l'a pas annoncée. Prenez de quoi vous réchauffer : une combinaison contre le froid vaut mieux qu'un bouclier de plus."
+      en:
+        - "At the top of the aurora palace, the &eSnow Queen&r rules over halls of ice. She summons crystals that fall on you, then fires from afar."
+        - ""
+        - "The yeti did not warn of her. Bring something to warm up: a cold-resistant suit beats one more shield."
+    tasks:
+      - {type: kill, entity: "twilightforest:snow_queen"}
+    rewards:
+      - {type: xp_levels, amount: 7}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: vide
     dependencies: [dresser, eveil:palier5]

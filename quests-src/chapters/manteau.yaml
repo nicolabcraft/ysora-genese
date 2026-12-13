@@ -2,6 +2,7 @@ id: manteau
 group: exploration
 icon: infernalexp:glowlight_lantern
 order: 5
+layout: dense
 title: {fr: "Le Manteau, enrichi", en: "The enriched Mantle"}
 subtitle: {fr: "Infernal Expansion : nouveaux biomes du Manteau d'Ysora", en: "Infernal Expansion: new biomes in the Mantle of Ysora"}
 quests:
@@ -73,3 +74,58 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: canyon
+    dependencies: [lumiere]
+    title: {fr: "Le canyon de glowstone", en: "The glowstone canyon"}
+    icon: minecraft:glowstone
+    description:
+      fr:
+        - "Quelque part sous la voûte du Manteau, un &ecanyon de glowstone&r : des parois jaunes, des grappes de lumière, un fond qui brille comme un matin. Les créatures y sont rares, les vues belles."
+        - ""
+        - "Notez ce que vous voyez : cet endroit est une réserve de lumière, et la lumière manque à Ysora."
+      en:
+        - "Somewhere under the Mantle's vault, a &eglowstone canyon&r: yellow walls, clusters of light, a floor that glows like a morning. Creatures are few, the views fine."
+        - ""
+        - "Note what you see: this place is a reserve of light, and light is scarce on Ysora."
+    tasks:
+      - {type: biome, biome: "infernalexp:glowstone_canyon"}
+    rewards:
+      - {type: item, item: minecraft:glowstone_dust, count: 16}
+      - {type: xp, amount: 60}
+
+  - id: delta
+    dependencies: [canyon]
+    title: {fr: "Les rives du delta", en: "The delta shores"}
+    icon: minecraft:basalt
+    description:
+      fr:
+        - "Les &erives du delta&r bordent la mer de lave : sol de basalte, peu de relief, peu d'abris. Repérez-les depuis la hauteur avant de vous y aventurer."
+        - ""
+        - "Avancez avec des blocs de pont en réserve : la lave est proche."
+      en:
+        - "The &edelta shores&r border the lava sea: basalt ground, little relief, little shelter. Spot them from above before venturing in."
+        - ""
+        - "Move with bridging blocks in reserve: lava is close."
+    tasks:
+      - {type: biome, biome: "infernalexp:delta_shores"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: brasero
+    dependencies: [soie]
+    optional: true
+    title: {fr: "Un feu qui ne meurt pas", en: "A fire that does not die"}
+    icon: infernalexp:glowlight_brazier
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le &ebraséro luminescent&r éclaire une base du Manteau avec la lueur des champignons de là-bas. Posez-en un à chaque sas : on retrouve plus facilement son chemin au retour."
+      en:
+        - "The &eglowlight brazier&r lights a Mantle base with the glow of the fungi down there. Place one at every airlock: it is easier to find your way back."
+    tasks:
+      - {type: item, item: infernalexp:glowlight_brazier}
+    rewards:
+      - {type: xp, amount: 40}

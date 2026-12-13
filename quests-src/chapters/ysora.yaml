@@ -2,6 +2,7 @@ id: ysora
 group: exploration
 icon: gscore:regolith
 order: 0
+layout: dense
 title: {fr: "Ysora", en: "Ysora"}
 subtitle: {fr: "Cratères, météorites, ruines", en: "Craters, meteorites, ruins"}
 quests:
@@ -221,6 +222,107 @@ quests:
     rewards:
       - {type: "xp", amount: 90}
       - {type: loot, reward_table: caisse_ere0}
+
+  - id: abri
+    dependencies: [crateres]
+    title: {fr: "Un abri sous le régolithe", en: "A shelter under the regolith"}
+    subtitle: {fr: "Abri de survivants", en: "Survivors' shelter"}
+    icon: minecraft:barrel
+    description:
+      fr:
+        - "Mes cartes ne montrent rien, mais certains champs cachent un &epuits en colimaçon&r : dix à treize marches vers une salle de béton gris, trois lits, un four, des barils. &eL'air y est respirable&r, sans machine."
+        - ""
+        - "Trois rescapés de la Méridienne y vivent encore et échangent. Pour la première fois depuis le réveil, vous pourrez ôter votre casque. Ne cassez rien : ce sont les seuls murs debout qui soient habités."
+      en:
+        - "My maps show nothing, but some fields hide a &espiral well&r: ten to thirteen steps down to a gray concrete room, three beds, a furnace, barrels. &eThe air is breathable&r there, no machine needed."
+        - ""
+        - "Three survivors of the Meridian still live there and trade. For the first time since waking, you can take your helmet off. Break nothing: these are the only inhabited walls still standing."
+    tasks:
+      - {type: structure, structure: "ysora:survivor_shelter"}
+    rewards:
+      - {type: item, item: gscore:survival_ration, count: 4}
+      - {type: xp, amount: 60}
+
+  - id: poste
+    dependencies: [abri]
+    title: {fr: "Le poste des Veilleurs", en: "The Watchers' post"}
+    subtitle: {fr: "Un lieu où l'on respire", en: "A place to breathe"}
+    icon: minecraft:lectern
+    description:
+      fr:
+        - "Plus grande que l'abri, une salle de briques de pierre au sol en damier, un dortoir, une citerne, des bibliothèques. Quatre &eVeilleurs&r y tiennent un registre : ils notent ce qui tombe du ciel et ce qui sort de terre."
+        - ""
+        - "Lisez le pupitre, regardez leurs échanges, vidangez les deux coffres : du fer, du papier, de la glace de régolithe. L'air y est respirable comme à l'abri."
+      en:
+        - "Bigger than the shelter, a room of stone bricks with a checkered floor, a dormitory, a cistern, bookshelves. Four &eWatchers&r keep a ledger: they note what falls from the sky and what comes out of the ground."
+        - ""
+        - "Read the lectern, look at their trades, empty the two chests: iron, paper, regolith ice. The air is breathable there, as at the shelter."
+    tasks:
+      - {type: structure, structure: "ysora:watchers_hold"}
+    rewards:
+      - {type: item, item: minecraft:paper, count: 8}
+      - {type: xp, amount: 70}
+
+  - id: statues
+    dependencies: [canyons]
+    title: {fr: "Ruines de statues", en: "Statue ruins"}
+    icon: minecraft:stone_bricks
+    description:
+      fr:
+        - "Dans les cratères, sur les plateaux et au bord des canyons, des &eruines de statues&r : de la pierre taillée par quelqu'un qui avait le temps. Personne n'y vit, mais les coffres gardent des rations et un peu de récupération."
+        - ""
+        - "Elles sont rares et loin de l'épave. Marchez vers l'extérieur, la carte se remplira."
+      en:
+        - "In the craters, on the plateaus and at canyon edges, &estatue ruins&r: stone carved by someone with time to spare. Nobody lives there, but the chests keep rations and a little salvage."
+        - ""
+        - "They are rare and far from the wreck. Walk outward, the map will fill in."
+    tasks:
+      - {type: structure, structure: "mvs:statue_ruins"}
+    rewards:
+      - {type: item, item: gscore:nutrient_bar, count: 4}
+      - {type: xp, amount: 60}
+
+  - id: chateau
+    dependencies: [statues]
+    title: {fr: "Ruines de château", en: "Castle ruins"}
+    icon: minecraft:cobblestone_wall
+    description:
+      fr:
+        - "Un pan de rempart, une tour effondrée, des salles sans plafond : un &echâteau&r bâti pour tenir un siège qui n'a jamais eu lieu, ou que la planète a gagné seule. Les structures sont vastes, comptez plus d'un millier de blocs."
+        - ""
+        - "Emportez de quoi respirer longtemps. L'endroit n'a pas d'air."
+      en:
+        - "A stretch of rampart, a fallen tower, rooms without a roof: a &ecastle&r built to hold a siege that never came, or that the planet won on its own. These are huge, count on over a thousand blocks."
+        - ""
+        - "Bring enough to breathe for a long time. The place has no air."
+    tasks:
+      - {type: structure, structure: "mvs:castle_ruins"}
+    rewards:
+      - {type: item, item: gscore:survival_ration, count: 4}
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere1}
+
+  - id: temple
+    dependencies: [chateau]
+    optional: true
+    title: {fr: "Le temple abandonné", en: "The abandoned temple"}
+    icon: minecraft:chiseled_sandstone
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Sur les hauts plateaux de basalte et au fond des canyons morts, un &etemple&r d'un autre âge. Ses coffres rendent de la ferraille de la Méridienne et de la récupération, jamais un diamant : les Architectes n'ont rien laissé de précieux dehors."
+        - ""
+        - "Quête facultative, mais c'est le meilleur endroit pour mesurer ce que vaut votre armure avant les gardiens."
+      en:
+        - "On the basalt highlands and at the bottom of dead canyons, a &etemple&r from another age. Its chests yield Meridian scrap and salvage, never a diamond: the Architects left nothing precious outside."
+        - ""
+        - "Optional quest, but the best place to measure what your armor is worth before the guardians."
+    tasks:
+      - {type: structure, structure: "dungeons_arise:abandoned_temple"}
+    rewards:
+      - {type: item, item: gscore:meridian_scrap, count: 8}
+      - {type: xp, amount: 60}
 
   - id: tamis_meca
     dependencies: [glace]

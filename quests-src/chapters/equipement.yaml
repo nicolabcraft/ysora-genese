@@ -2,6 +2,7 @@ id: equipement
 group: combat
 icon: minecraft:iron_chestplate
 order: 0
+layout: dense
 title: {fr: "Équipement", en: "Gear"}
 subtitle: {fr: "Armes, armures, raretés, reliques", en: "Weapons, armor, rarities, relics"}
 quests:
@@ -52,6 +53,31 @@ quests:
     rewards:
       - {type: "xp", amount: 60}
       - {type: loot, reward_table: caisse_ere0}
+
+  - id: acier_armure
+    dependencies: [fer_armure, hydrosphere:acier]
+    title: {fr: "Armure d'acier", en: "Steel armor"}
+    subtitle: {fr: "Immersive Engineering", en: "Immersive Engineering"}
+    icon: immersiveengineering:armor_steel_chestplate
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Le fer ne tient plus longtemps face à ce qui rôde au-delà des plaines. L'&eacier&r, coulé au haut fourneau, donne une armure plus dense : casque, plastron, jambières et bottes d'&eImmersive Engineering&r."
+        - ""
+        - "Quatre pièces à lingots d'acier : le haut fourneau de l'ère d'avant s'amortit ici."
+      en:
+        - "Iron no longer holds long against what prowls beyond the plains. &eSteel&r, cast in the blast furnace, gives denser armor: &eImmersive Engineering&r helmet, chestplate, leggings and boots."
+        - ""
+        - "Four pieces made of steel ingots: the previous era's blast furnace pays for itself here."
+    tasks:
+      - {type: item, item: immersiveengineering:armor_steel_helmet}
+      - {type: item, item: immersiveengineering:armor_steel_chestplate}
+      - {type: item, item: immersiveengineering:armor_steel_leggings}
+      - {type: item, item: immersiveengineering:armor_steel_boots}
+    rewards:
+      - {type: xp_levels, amount: 4}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: fer_arme
     dependencies: [intro]
@@ -110,6 +136,47 @@ quests:
       - {type: "item", item: "immersiveengineering:revolver"}
     rewards:
       - {type: "xp", amount: 80}
+
+  - id: balles
+    dependencies: [revolver]
+    title: {fr: "Cartouches du revolver", en: "Revolver cartridges"}
+    icon: immersiveengineering:bullet_casull
+    shape: gear
+    description:
+      fr:
+        - "Un revolver vide ne sert à rien. La &ecartouche Casull&r est la balle de base, forte et lente. Le &echargeur rapide&r remplit le barillet d'un seul geste : gardez-en un chargé en réserve."
+        - ""
+        - "Réservez les cartouches spéciales (chevrotine, perforante) aux ennemis blindés. Chaque type se fabrique à l'établi d'ingénieur."
+      en:
+        - "An empty revolver is useless. The &eCasull cartridge&r is the base bullet, strong and slow. The &espeedloader&r fills the cylinder in one motion: keep a loaded one in reserve."
+        - ""
+        - "Save the special cartridges (buckshot, armor-piercing) for armored enemies. Each type is made at the engineer's workbench."
+    tasks:
+      - {type: item, item: immersiveengineering:bullet_casull, count: 8}
+      - {type: item, item: immersiveengineering:speedloader}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: lance_flammes
+    dependencies: [balles]
+    optional: true
+    title: {fr: "Le lanceur de fluides", en: "The fluid thrower"}
+    icon: immersiveengineering:chemthrower
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le &elanceur de fluides&r d'Immersive Engineering projette ce qu'on met dans son réservoir : de l'eau pour éteindre un feu, une huile pour en allumer un autre."
+        - ""
+        - "Pas une arme de précision. Une arme de couloir."
+      en:
+        - "Immersive Engineering's &efluid thrower&r sprays whatever sits in its tank: water to put out a fire, oil to start another."
+        - ""
+        - "Not a precision weapon. A corridor weapon."
+    tasks:
+      - {type: item, item: immersiveengineering:chemthrower}
+    rewards:
+      - {type: xp, amount: 50}
 
   - id: faraday
     dependencies: [revolver]
@@ -324,6 +391,31 @@ quests:
     rewards:
       - {type: "xp_levels", amount: 6}
 
+  - id: hazmat
+    dependencies: [armure5, energie:meka_fission]
+    title: {fr: "La combinaison de radioprotection", en: "The hazmat suit"}
+    subtitle: {fr: "Mekanism", en: "Mekanism"}
+    icon: mekanism:hazmat_gown
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Un réacteur qui fuit, un minerai d'uranium qu'on remue : la radiation n'a pas d'odeur. La &ecombinaison de radioprotection&r de Mekanism en protège, pièce par pièce. Il en faut les quatre pour être à l'abri."
+        - ""
+        - "Portez-la dès que vous touchez au combustible usé. Un dosimètre vous dit où vous en êtes : je ne mens pas sur ce qui tue lentement."
+      en:
+        - "A leaking reactor, an uranium ore being moved: radiation has no smell. Mekanism's &ehazmat suit&r protects against it, piece by piece. You need all four to be safe."
+        - ""
+        - "Wear it as soon as you touch spent fuel. A dosimeter tells you where you stand: I do not lie about what kills slowly."
+    tasks:
+      - {type: item, item: mekanism:hazmat_mask}
+      - {type: item, item: mekanism:hazmat_gown}
+      - {type: item, item: mekanism:hazmat_pants}
+      - {type: item, item: mekanism:hazmat_boots}
+    rewards:
+      - {type: xp_levels, amount: 6}
+      - {type: loot, reward_table: caisse_ere4}
+
   - id: armure_sylve
     dependencies: [eveil:palier5]
     title: {fr: "Armure de chevalier", en: "Knightmetal armor"}
@@ -342,6 +434,45 @@ quests:
       - {type: "item", item: "twilightforest:knightmetal_chestplate"}
     rewards:
       - {type: "xp_levels", amount: 6}
+
+  - id: armure_naga
+    dependencies: [armure_sylve]
+    optional: true
+    title: {fr: "Écailles de Naga", en: "Naga scales"}
+    icon: twilightforest:naga_chestplate
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Les &eécailles du Naga&r, ramassées sur le serpent de pierre, se cousent en plastron et en jambières. Légères, elles protègent moins que le métal de chevalier, mais elles ne pèsent presque rien."
+        - ""
+        - "Un bon complément si la forêt vous ralentit."
+      en:
+        - "The &eNaga scales&r, picked up from the stone serpent, are sewn into a chestplate and leggings. Light, they protect less than knightmetal, but weigh almost nothing."
+        - ""
+        - "A good complement if the forest slows you down."
+    tasks:
+      - {type: item, item: twilightforest:naga_chestplate}
+      - {type: item, item: twilightforest:naga_leggings}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: epee_feu
+    dependencies: [armure_sylve]
+    optional: true
+    title: {fr: "L'épée de feu", en: "The fiery sword"}
+    icon: twilightforest:fiery_sword
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le sang de l'Hydre, forgé en &elingot de feu&r, donne une épée qui enflamme ce qu'elle touche. Gardez-la pour les créatures de glace et de bois."
+      en:
+        - "The Hydra's blood, forged into a &efiery ingot&r, gives a sword that sets what it hits ablaze. Keep it for ice and wood creatures."
+    tasks:
+      - {type: item, item: twilightforest:fiery_sword}
+    rewards:
+      - {type: xp, amount: 60}
 
   - id: armure_ignitium
     dependencies: [eveil:palier5]
