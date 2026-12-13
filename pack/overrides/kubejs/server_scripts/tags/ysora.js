@@ -7,6 +7,11 @@ ServerEvents.tags('item', event => {
   event.add('c:cobblestones', 'gscore:cobbled_regolith_stone')
   event.add('c:stones', 'gscore:regolith_stone')
   event.add('c:sands', 'gscore:regolith')
+  // Le verre de régolithe est un verre incolore : accepté par les recettes qui demandent du verre.
+  event.add('c:glass_blocks/colorless', 'gscore:regolith_glass')
+  // Le lingot d'ysorite (four à arc d'IE) porte les tags de lingot, pour les recettes et les tâches de quête par tag.
+  event.add('c:ingots', 'gscore:ysorite_ingot')
+  event.add('c:ingots/ysorite', 'gscore:ysorite_ingot')
 })
 
 ServerEvents.tags('block', event => {
