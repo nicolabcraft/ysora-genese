@@ -11,7 +11,7 @@ Principe : chaque machine « clé » d'un mod exige le composant de l'ère où l
 | PneumaticCraft | 2 | compresseur d'air, raffinerie, imprimante de circuits (assembly) | cellule de pression (raffinerie, assembly), plaque de coque (compresseur) | drones : processeur ionique |
 | Create Crafts & Additions | 1-2 | alternateur, moteur électrique | mécanisme atmosphérique (alternateur) | |
 | Mekanism | 3 | infuseur (déjà), purificateur, chambre d'injection, réacteur de fission, SPS, cloneur | circuits Mekanism (déjà rebranchés), cellule de pression (purificateur), processeur ionique (injection), bobine magnétique (fission), noyau de synthèse (SPS) | multiplication x5 avant l'ère 4 |
-| Industrial Foregoing | 3 | cadre (déjà), laser de forage, matter fabricator | lentilles et cadre avancé du laser : processeur ionique et alliage de Résonance | laser de forage avant l'ère 4 |
+| Industrial Foregoing | 3 | cadre (déjà), laser de forage, matter fabricator | lentilles et cadre avancé du laser : processeur ionique et alliage de Résonance | laser de forage avant l'ère 4 ; les tables diamant, émeraude, débris antiques, draconium et iridium sont retirées (K1-02, voir `k1.md`) |
 | Powah | 4 | orbe d'énergie, réacteur | processeur ionique (orbe), bobine magnétique (réacteur) | |
 | AE2 | 4 | contrôleur (déjà), inscripteur, assembleur moléculaire, I/O spatial | plaque de coque (inscripteur), processeur ionique (assembleur), fragment décodé (spatial) | |
 | NuclearCraft | 4 | réacteur de fission, accélérateur | bobine magnétique | |
@@ -23,7 +23,7 @@ Principe : chaque machine « clé » d'un mod exige le composant de l'ère où l
 | Draconic Evolution | 6 | noyau de fusion, réacteur | fragment décodé (fusion), noyau de synthèse (réacteur) | |
 | Flux Networks | 5 | point et contrôleur | processeur ionique | |
 | Ars Nouveau | 3 | appareil d'enchantement, chambre d'imprégnation | spiruline (appareil : Résonance née de la vie) | |
-| Occultism | 3-4 | craft du premier esprit, dimensions miniatures | circuit organique | |
+| Occultism | 3-6 | craft du premier esprit, dimensions miniatures, mineurs d'esprit | circuit organique ; mineur djinn : processeur ionique, mineur afrit : fragment décodé, mineur marid : noyau de synthèse | minerais sensibles (uranium, osmium, diamant, émeraude, iridium, draconium...) retirés de la table du foliot, réservés aux rangs 4, 5 et 6 (K1-01, voir `k1.md`) |
 | Iron's Spells | 4 | enclume arcanique, livres de sorts rares | alliage de Résonance (rares) | |
 | Malum | 4 | autel des esprits | aucun (ère 4 naturelle, Nether) | |
 | Apotheosis | 4-5 | table d'enchantement avancée | alliage de Résonance | |
