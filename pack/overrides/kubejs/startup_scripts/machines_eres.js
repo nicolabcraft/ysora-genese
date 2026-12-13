@@ -12,8 +12,9 @@
 // (ils sérialisent toutes les recettes à chaque chargement : plusieurs secondes et des centaines de lignes de journal).
 global.GS_DEV_CHECKS = false
 try {
-  // KubeJSPaths est déjà un nom global de KubeJS : ne pas le redéclarer (« redeclaration of var »).
-  global.GS_DEV_CHECKS = KubeJSPaths.CONFIG.resolve('dev_checks').toFile().exists()
+  // Chemin relatif au dossier de jeu (dossier du serveur ou de l'instance) : KubeJSPaths n'est pas visible dans ce script (boots d'essai K1).
+  const gsFichierDev = Java.loadClass('java.io.File')
+  global.GS_DEV_CHECKS = new gsFichierDev('kubejs/config/dev_checks').exists()
 } catch (e) {
   console.warn('[GS-CHECK] drapeau de développement illisible : ' + e)
 }
