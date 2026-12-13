@@ -20,14 +20,18 @@ quests:
         - "Je vous dois de la franchise : ces combats peuvent vous tuer. Les &eDériveurs&r, eux, vous testent avant : leurs portails d'assaut sont des épreuves de difficulté croissante, plus douces que les boss."
         - ""
         - "Ce chapitre prépare le terrain, ouvre les assauts et vous mène aux quatre gardiens que cette planète peut offrir."
+        - ""
+        - "Fabriquez un &epetit catalyseur de brèche&r pour ouvrir le chapitre : c'est l'ingrédient commun des perles d'assaut des Dériveurs."
       en:
         - "Under Ysora, in the Mantle, in the ruins of the Void, guardians have waited for centuries. They carry the &eArchitect Fragments&r, and without them, no decoder, no key, no Gate."
         - ""
         - "I owe you frankness: these fights can kill you. The &eDrifters&r, on the other hand, test you first: their assault portals are trials of rising difficulty, gentler than the bosses."
         - ""
         - "This chapter prepares the ground, opens the assaults and leads you to the four guardians this planet can offer."
+        - ""
+        - "Craft a &esmall breach catalyst&r to open the chapter: it is the common ingredient of the Drifters' assault pearls."
     tasks:
-      - {type: "checkmark"}
+      - {type: item, item: gscore:catalyst_small}
     rewards:
       - {type: "item", item: "gscore:survival_ration", count: 4}
       - {type: loot, reward_table: caisse_aventure_ere4}
@@ -75,15 +79,15 @@ quests:
     icon: gateways:gate_pearl
     description:
       fr:
-        - "Les portails d'assaut des Dériveurs s'ouvrent avec une &eperle de porte&r : une perle d'ender, des ingrédients propres à l'épreuve, et la bonne forme sur l'établi. Chaque épreuve a sa recette dans JEI."
+        - "Les portails d'assaut des Dériveurs s'ouvrent avec une &eperle de porte&r : une perle d'ender, des ingrédients propres à l'épreuve, et la bonne forme sur l'établi. Chaque épreuve a sa recette dans JEI. Pour commencer, la perle de la &egelée&r : la plus douce."
         - ""
         - "Lancez la perle, un portail apparaît, des vagues d'ennemis en sortent. Tuez-les tous avant la fin du temps, et la récompense tombe. Si vous mourez, le portail se ferme, la perle est perdue."
       en:
-        - "The Drifters' assault portals open with a &egate pearl&r: an ender pearl, trial-specific ingredients, and the right shape at the workbench. Each trial has its recipe in JEI."
+        - "The Drifters' assault portals open with a &egate pearl&r: an ender pearl, trial-specific ingredients, and the right shape at the workbench. Each trial has its recipe in JEI. To begin, the &ejelly&r pearl: the gentlest."
         - ""
         - "Throw the pearl, a portal appears, waves of enemies come out. Kill them all before time runs out, and the reward drops. If you die, the portal closes, the pearl is lost."
     tasks:
-      - {type: "item", item: "gateways:gate_pearl"}
+      - {type: "item", item: "gateways:gate_pearl", components: {"gateways:gateway": "gateways:basic/slime"}}
     rewards:
       - {type: item, item: minecraft:slime_ball, count: 8}
 
@@ -433,3 +437,238 @@ quests:
     rewards:
       - {type: item, item: minecraft:experience_bottle, count: 8}
       - {type: loot, reward_table: caisse_aventure_ere4}
+
+  - id: catalyseur_moyen
+    dependencies: [perle]
+    title: {fr: "Le catalyseur moyen", en: "The medium catalyst"}
+    icon: gscore:catalyst_medium
+    description:
+      fr:
+        - "Les épreuves plus longues se paient en &ecatalyseurs&r. Le &ecatalyseur de brèche moyen&r se fait à l'appareil d'enchantement d'Ars Nouveau : le petit catalyseur au centre, un circuit organique, deux gemmes de Source et un tapis de spiruline sur les socles."
+        - ""
+        - "Il ouvre les perles de taille moyenne et ouvre la route du grand."
+      en:
+        - "Longer trials are paid for in &ecatalysts&r. The &emedium breach catalyst&r is made at the Ars Nouveau enchanting apparatus: the small catalyst in the center, an organic circuit, two Source gems and a spirulina mat on the pedestals."
+        - ""
+        - "It opens medium-size pearls and leads to the large one."
+    tasks:
+      - {type: item, item: gscore:catalyst_medium}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 2}
+
+  - id: catalyseur_grand
+    dependencies: [catalyseur_moyen]
+    title: {fr: "Le grand catalyseur", en: "The large catalyst"}
+    icon: gscore:catalyst_large
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Le &egrand catalyseur de brèche&r est le plus exigeant : l'orbe d'énergie de Powah y verse quatre millions d'énergie sur un catalyseur moyen, un processeur ionique et un alliage de Résonance."
+        - ""
+        - "Il ouvre les assauts de grande taille, et ceux des boss. Préparez une alimentation à la hauteur."
+      en:
+        - "The &elarge breach catalyst&r is the most demanding: Powah's energizing orb pours four million energy into a medium catalyst, an ionic processor and a resonance alloy."
+        - ""
+        - "It opens large-size assaults, and those of the bosses. Prepare a power supply to match."
+    tasks:
+      - {type: item, item: gscore:catalyst_large}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: perle_maree
+    dependencies: [perle]
+    optional: true
+    title: {fr: "Assaut : la marée", en: "Assault: the tide"}
+    icon: minecraft:rotten_flesh
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Première perle des Dériveurs faite pour Ysora : l'assaut de la &emarée&r, petit format, trois vagues de noyés. À l'établi : un petit catalyseur au centre, de la chair putréfiée, du cuivre et un circuit à lampes."
+        - ""
+        - "Les noyés sortent de l'eau et vous suivent sur terre. Combattez au sec, dos au mur."
+      en:
+        - "The first Drifters pearl made for Ysora: the &etide&r assault, small size, three waves of drowned. At the workbench: a small catalyst in the center, rotten flesh, copper and a valve circuit."
+        - ""
+        - "The drowned come out of the water and follow you on land. Fight on dry ground, back to a wall."
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/maree_small"}}
+    rewards:
+      - {type: xp, amount: 50}
+      - {credits: 2}
+
+  - id: perle_gouffre
+    dependencies: [catalyseur_moyen]
+    optional: true
+    title: {fr: "Assaut : le gouffre", en: "Assault: the chasm"}
+    icon: undergarden:raw_dweller_meat
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "L'assaut du &egouffre&r fait sortir les habitants de l'Undergarden en quatre vagues. La perle moyenne demande un catalyseur moyen, de la viande crue d'habitant, du cloggrum et un circuit organique."
+        - ""
+        - "La récompense est généreuse en cloggrum : de quoi équiper tout le chapitre Undergarden."
+      en:
+        - "The &echasm&r assault brings the Undergarden's dwellers out in four waves. The medium pearl asks for a medium catalyst, raw dweller meat, cloggrum and an organic circuit."
+        - ""
+        - "The reward is generous in cloggrum: enough to equip the whole Undergarden chapter."
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/gouffre_medium"}}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 2}
+
+  - id: perle_arcanes
+    dependencies: [catalyseur_grand]
+    optional: true
+    title: {fr: "Assaut : les arcanes", en: "Assault: the arcane"}
+    icon: irons_spellbooks:arcane_essence
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Cinq vagues de &epyromanciens&r, la plus grande épreuve de lanceurs de sorts. La perle de grande taille demande un grand catalyseur, de l'essence arcanique, de l'étoffe magique et deux alliages de Résonance."
+        - ""
+        - "Récompense : de l'essence arcanique en abondance, et le butin de chaque lanceur."
+      en:
+        - "Five waves of &epyromancers&r, the greatest trial of spellcasters. The large pearl asks for a large catalyst, arcane essence, magic cloth and two resonance alloys."
+        - ""
+        - "Reward: arcane essence in abundance, and the loot of each caster."
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/arcanes_large"}}
+    rewards:
+      - {type: xp, amount: 80}
+      - {credits: 3}
+
+  - id: perle_vide
+    dependencies: [catalyseur_grand, eveil:decode]
+    optional: true
+    title: {fr: "Assaut : le vide", en: "Assault: the void"}
+    icon: minecraft:ender_pearl
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Cinq vagues d'&eendermen&r. La perle de grande taille demande un grand catalyseur, des perles d'ender, des fruits de chorus et deux fragments décodés : c'est le seul assaut des Dériveurs qui réclame des composants de l'Éveil."
+        - ""
+        - "Ne les regardez pas dans les yeux : fixez leurs pieds."
+      en:
+        - "Five waves of &eendermen&r. The large pearl asks for a large catalyst, ender pearls, chorus fruit and two decoded fragments: it is the only Drifters assault that calls for Awakening components."
+        - ""
+        - "Do not look them in the eyes: watch their feet."
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/vide_large"}}
+    rewards:
+      - {type: xp, amount: 100}
+      - {credits: 3}
+
+  - id: perle_boss_ignis
+    dependencies: [catalyseur_grand, ignis]
+    optional: true
+    title: {fr: "L'âme d'Ignis", en: "Ignis's soul"}
+    icon: gscore:soul_ignis
+    description:
+      fr:
+        - "Ignis laisse toujours une &eâme&r, à chaque victoire. Avec trois processeurs ioniques et un grand catalyseur, elle devient la perle d'un &eassaut de boss&r : Ignis de nouveau, entouré de ses brûlés."
+        - ""
+        - "L'assaut ne redonne pas le butin du boss, juste ses propres récompenses : pas de boucle sans fin."
+      en:
+        - "Ignis always leaves a &esoul&r, at each victory. With three ionic processors and a large catalyst, it becomes the pearl of a &eboss assault&r: Ignis again, surrounded by his burned."
+        - ""
+        - "The assault does not give the boss loot again, only its own rewards: no endless loop."
+    tasks:
+      - {type: item, item: gscore:soul_ignis}
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_ignis"}}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: perle_boss_monstrosity
+    dependencies: [catalyseur_grand, monstrosity]
+    optional: true
+    title: {fr: "L'âme de la Monstruosité", en: "The Monstrosity's soul"}
+    icon: gscore:soul_monstrosity
+    description:
+      fr:
+        - "La Monstruosité de netherite laisse aussi une &eâme&r à chaque victoire. La recette est la même : trois processeurs ioniques, l'âme et un grand catalyseur donnent la perle de son assaut."
+        - ""
+        - "Venez avec une armure complète et de quoi guérir : l'assaut est un duel, mais avec ses renforts."
+      en:
+        - "The Netherite Monstrosity also leaves a &esoul&r at each victory. The recipe is the same: three ionic processors, the soul and a large catalyst give the pearl of its assault."
+        - ""
+        - "Come with full armor and something to heal: the assault is a duel, but with its reinforcements."
+    tasks:
+      - {type: item, item: gscore:soul_monstrosity}
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_monstrosity"}}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: perle_boss_harbinger
+    dependencies: [catalyseur_grand, harbinger, eveil:decode]
+    optional: true
+    title: {fr: "L'âme de l'Annonciateur", en: "The Harbinger's soul"}
+    icon: gscore:soul_harbinger
+    description:
+      fr:
+        - "Le Messager de vos quêtes précédentes laisse une &eâme de l'Annonciateur&r à chaque victoire. Avec trois fragments décodés et un grand catalyseur, elle donne la perle de son assaut."
+        - ""
+        - "Les boss de l'Éveil exigent des composants de l'Éveil : la forge ne triche pas."
+      en:
+        - "The Messenger of your earlier quests leaves a &eHarbinger's soul&r at each victory. With three decoded fragments and a large catalyst, it gives the pearl of its assault."
+        - ""
+        - "Awakening bosses call for Awakening components: the forge does not cheat."
+    tasks:
+      - {type: item, item: gscore:soul_harbinger}
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_harbinger"}}
+    rewards:
+      - {type: xp, amount: 120}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: perle_boss_ender
+    dependencies: [catalyseur_grand, ender_guardian, eveil:decode]
+    optional: true
+    title: {fr: "L'âme du gardien de l'ombre", en: "The shadow guardian's soul"}
+    icon: gscore:soul_ender_guardian
+    description:
+      fr:
+        - "Le gardien de l'ombre laisse une &eâme du Gardien de l'Ender&r. Même recette que les autres âmes de l'Éveil : trois fragments décodés, l'âme et un grand catalyseur."
+        - ""
+        - "Son assaut ne remplace pas le vrai combat : il le rejoue, avec d'autres récompenses."
+      en:
+        - "The shadow guardian leaves an &eEnder Guardian's soul&r. Same recipe as the other Awakening souls: three decoded fragments, the soul and a large catalyst."
+        - ""
+        - "Its assault does not replace the real fight: it replays it, with other rewards."
+    tasks:
+      - {type: item, item: gscore:soul_ender_guardian}
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_ender_guardian"}}
+    rewards:
+      - {type: xp, amount: 120}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: ames_autres
+    dependencies: [trio, eveil:decode]
+    optional: true
+    title: {fr: "Les deux âmes oubliées", en: "The two forgotten souls"}
+    icon: gscore:soul_maledictus
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Cataclysm compte deux autres boss qui laissent une &eâme&r : &eMaledictus&r (ère 4) et l'&eAncient Remnant&r (ère 5). Aucune quête de ce chapitre ne vous les envoie, mais leurs âmes ouvrent aussi un assaut de boss."
+        - ""
+        - "Si un jour ils croisent votre route, gardez leur butin."
+      en:
+        - "Cataclysm has two other bosses that leave a &esoul&r: &eMaledictus&r (era 4) and the &eAncient Remnant&r (era 5). No quest in this chapter sends you after them, but their souls also open a boss assault."
+        - ""
+        - "If they ever cross your path, keep their loot."
+    tasks:
+      - {type: item, item: gscore:soul_maledictus}
+      - {type: item, item: gscore:soul_ancient_remnant}
+    rewards:
+      - {type: xp, amount: 120}
+      - {credits: 3}
