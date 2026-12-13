@@ -120,7 +120,7 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 4}
 
   - id: mekanism_mekasuit_helmet
-    dependencies: [biosphere:circuit_meka]
+    dependencies: [biosphere:circuit_meka, guide_nucleaire:construire]
     title: {fr: "L'armure MekaSuit", en: "The MekaSuit armor"}
     subtitle: {fr: "Armure modulaire de fin de partie", en: "Late-game modular armor"}
     shape: hexagon
@@ -140,8 +140,8 @@ quests:
       - {type: item, item: mekanism:mekasuit_pants}
       - {type: item, item: mekanism:mekasuit_boots}
     rewards:
-      - {type: item, item: mekanism:pellet_polonium, count: 8}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: item, item: mekanism:alloy_reinforced, count: 4}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: mekanism_module_magnetic_attraction_unit
     dependencies: [mekanism_module_vision_enhancement_unit]
@@ -169,7 +169,7 @@ quests:
     tasks:
       - {type: item, item: mekanism:module_nutritional_injection_unit}
     rewards:
-      - {type: item, item: mekanism:pellet_polonium, random_bonus: 1}
+      - {type: item, item: mekanism:alloy_reinforced, count: 2}
 
   - id: mekanism_module_dosimeter_unit
     dependencies: [mekanism_module_radiation_shielding_unit]
@@ -186,7 +186,7 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet, random_bonus: 3}
 
   - id: mekanism_module_gravitational_modulating_unit
-    dependencies: [mekanism_module_hydraulic_propulsion_unit]
+    dependencies: [mekanism_module_hydraulic_propulsion_unit, guide_machines:sps]
     title: {fr: "Module de modulation gravitationnelle", en: "Gravitational modulating module"}
     subtitle: {fr: "MekaSuit : vol", en: "MekaSuit: flight"}
     description:
@@ -201,7 +201,7 @@ quests:
     tasks:
       - {type: item, item: mekanism:module_gravitational_modulating_unit}
     rewards:
-      - {type: item, item: mekanism:pellet_antimatter, random_bonus: 2}
+      - {type: item, item: mekanism:alloy_atomic, count: 2, random_bonus: 2}
 
   - id: mekanism_module_energy_unit
     dependencies: [mekanism_mekasuit_helmet]

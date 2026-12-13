@@ -31,7 +31,7 @@ quests:
     x: 0
     y: 1
     shape: diamond
-    dependencies: [porte_mecanique]
+    dependencies: [porte_mecanique, mecanique:convoi]
     title: {fr: "Terminé : Mécanique", en: "Done: Mechanics"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: create:large_cogwheel
@@ -76,7 +76,7 @@ quests:
     x: 1
     y: 1
     shape: diamond
-    dependencies: [porte_industrie]
+    dependencies: [porte_industrie, industrie:excavatrice]
     title: {fr: "Terminé : Industrie", en: "Done: Industry"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: immersiveengineering:ingot_steel
@@ -121,7 +121,7 @@ quests:
     x: 2
     y: 1
     shape: diamond
-    dependencies: [porte_stockage]
+    dependencies: [porte_stockage, stockage:usine_finale]
     title: {fr: "Terminé : Stockage", en: "Done: Storage"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: ae2:drive
@@ -166,7 +166,7 @@ quests:
     x: 3
     y: 1
     shape: diamond
-    dependencies: [porte_powah]
+    dependencies: [porte_powah, powah:powah_binding_card]
     title: {fr: "Terminé : Énergie en cristaux", en: "Done: Crystal power"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: powah:energizing_rod_nitro
@@ -211,7 +211,7 @@ quests:
     x: 4
     y: 1
     shape: diamond
-    dependencies: [porte_industrial_foregoing]
+    dependencies: [porte_industrial_foregoing, industrial_foregoing:industrialforegoing_mycelial_ender]
     title: {fr: "Terminé : Usine végétale", en: "Done: The living factory"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: industrialforegoing:machine_frame_simple
@@ -256,7 +256,7 @@ quests:
     x: 5
     y: 1
     shape: diamond
-    dependencies: [porte_haute_technologie]
+    dependencies: [porte_haute_technologie, haute_technologie:convergence]
     title: {fr: "Terminé : Haute technologie", en: "Done: High technology"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: oritech:atomic_forge_block
@@ -301,7 +301,7 @@ quests:
     x: 6
     y: 1
     shape: diamond
-    dependencies: [porte_alchimie]
+    dependencies: [porte_alchimie, alchimie:boitier]
     title: {fr: "Terminé : L'atome en main", en: "Done: The atom in hand"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: alchemistry:dissolver
@@ -346,7 +346,7 @@ quests:
     x: 0
     y: 3
     shape: diamond
-    dependencies: [porte_source]
+    dependencies: [porte_source, source:couplet]
     title: {fr: "Terminé : Le Chant de la Source", en: "Done: The Song of the Source"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: ars_nouveau:source_gem
@@ -391,7 +391,7 @@ quests:
     x: 1
     y: 3
     shape: diamond
-    dependencies: [porte_botania]
+    dependencies: [porte_botania, botania:diffuseur_elfe]
     title: {fr: "Terminé : Fleurs et mana", en: "Done: Flowers and mana"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: botania:lexicon
@@ -436,7 +436,7 @@ quests:
     x: 2
     y: 3
     shape: diamond
-    dependencies: [porte_esprits]
+    dependencies: [porte_esprits, esprits:couplet]
     title: {fr: "Terminé : Les Veilleurs", en: "Done: The Watchers"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: occultism:dictionary_of_spirits
@@ -481,7 +481,7 @@ quests:
     x: 3
     y: 3
     shape: diamond
-    dependencies: [porte_arcanus]
+    dependencies: [porte_arcanus, arcanus:forbidden_arcanus_scale_variants]
     title: {fr: "Terminé : Arcanes interdites", en: "Done: Forbidden arcana"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: forbidden_arcanus:rune_block
@@ -526,7 +526,7 @@ quests:
     x: 4
     y: 3
     shape: diamond
-    dependencies: [porte_ames_sorts]
+    dependencies: [porte_ames_sorts, ames_sorts:couplet]
     title: {fr: "Terminé : Âmes et sortilèges", en: "Done: Souls and Spells"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: malum:soul_stained_steel_ingot
@@ -571,7 +571,7 @@ quests:
     x: 5
     y: 3
     shape: diamond
-    dependencies: [porte_poulets]
+    dependencies: [porte_poulets, poulets:final]
     title: {fr: "Terminé : Poulets d'Ysora", en: "Done: Ysora's Chickens"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: chickens:roost
@@ -616,7 +616,7 @@ quests:
     x: 6
     y: 3
     shape: diamond
-    dependencies: [porte_agriculture]
+    dependencies: [porte_agriculture, agriculture:graines_ender]
     title: {fr: "Terminé : Semer sur la cendre", en: "Done: Sowing on ash"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: minecraft:wheat
@@ -661,7 +661,7 @@ quests:
     x: 7
     y: 3
     shape: diamond
-    dependencies: [porte_espace]
+    dependencies: [porte_espace, espace:congelateur]
     title: {fr: "Terminé : L'Espace", en: "Done: Space"}
     subtitle: {fr: "Branche terminée", en: "Branch completed"}
     icon: ad_astra:tier_1_rocket
@@ -723,3 +723,51 @@ quests:
       - {type: checkmark}
     rewards:
       - {credits: 1}
+
+  - id: trophee_mekanism
+    x: 7
+    y: 1
+    shape: diamond
+    dependencies: [porte_mekanism, mekanism:mekanism_module_gravitational_modulating_unit]
+    title: {fr: "Terminé : Mekanism", en: "Done: Mekanism"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: mekanism:steel_casing
+    description:
+      fr:
+        - "Le chapitre &eMekanism&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eMekanism&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+      - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:mekanism"}}
+
+  - id: trophee_draconic_evolution
+    x: 8
+    y: 1
+    shape: diamond
+    dependencies: [porte_draconic_evolution, draconic_evolution:draconicevolution_chaos_shard]
+    title: {fr: "Terminé : Draconic Evolution", en: "Done: Draconic Evolution"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: draconicevolution:chaotic_staff
+    description:
+      fr:
+        - "Le chapitre &eDraconic Evolution&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eDraconic Evolution&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+      - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:draconic_evolution"}}
