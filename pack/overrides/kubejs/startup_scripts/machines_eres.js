@@ -12,7 +12,7 @@
 // (ils sérialisent toutes les recettes à chaque chargement : plusieurs secondes et des centaines de lignes de journal).
 global.GS_DEV_CHECKS = false
 try {
-  const KubeJSPaths = Java.loadClass('dev.latvian.mods.kubejs.KubeJSPaths')
+  // KubeJSPaths est déjà un nom global de KubeJS : ne pas le redéclarer (« redeclaration of var »).
   global.GS_DEV_CHECKS = KubeJSPaths.CONFIG.resolve('dev_checks').toFile().exists()
 } catch (e) {
   console.warn('[GS-CHECK] drapeau de développement illisible : ' + e)
