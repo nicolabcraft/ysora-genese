@@ -12,6 +12,7 @@
 // python tools/jei_check.py relit ces lignes dans logs/kubejs/server.log et échoue s'il manque quelque chose.
 
 ServerEvents.loaded(event => {
+  if (!global.GS_DEV_CHECKS) return  // contrôle de développement : voir startup_scripts/machines_eres.js
   const server = event.server
   const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
   const Recipe = Java.loadClass('net.minecraft.world.item.crafting.Recipe')

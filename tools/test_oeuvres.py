@@ -86,7 +86,7 @@ class RecettesTest(unittest.TestCase):
             self.assertIn(f"gscore:{name}", js, name)
 
     def test_gs_check_couvre_les_oeuvres(self):
-        js = read(KJS / "server_scripts" / "checks" / "progression_check.js")
+        js = read(KJS / "startup_scripts" / "machines_eres.js")  # table GS_MACHINES (ex progression_check.js)
         for name in [o[0] for o in OEUVRES]:
             self.assertIn(f"gscore:{name}", js, name)
 

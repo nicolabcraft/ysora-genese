@@ -73,12 +73,13 @@ def item_gates(scripts: Path = SCRIPTS) -> dict[str, dict[str, int]]:
         best = min(recipes, key=lambda c: max(c.values(), default=-1))
         if best:
             gates[item] = best
-    check = scripts / "checks" / "progression_check.js"
-    if check.exists():
-        for m in MACHINE_RE.finditer(check.read_text(encoding="utf-8")):
-            comps = _comps(m.group(2))
-            if comps:
-                gates[m.group(1)] = comps
+    # Table des machines clés : startup_scripts/machines_eres.js (ancienne place : checks/progression_check.js).
+    for check in (scripts.parent / "startup_scripts" / "machines_eres.js", scripts / "checks" / "progression_check.js"):
+        if check.exists():
+            for m in MACHINE_RE.finditer(check.read_text(encoding="utf-8")):
+                comps = _comps(m.group(2))
+                if comps:
+                    gates[m.group(1)] = comps
     return gates
 
 
