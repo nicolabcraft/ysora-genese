@@ -13,11 +13,18 @@ fabriquer le composant (voir ERA_QUEST), ou déplacer la tâche dans une quête 
 
   python tools/quests_eras.py [--src quests-src]
 
+Contrôles ajoutés par la revue R1 :
+- `reward_problems` : une récompense (objet ou table de butin liée à la quête) ne saute pas d'ère, et une table
+  `caisse_ereN` ne contient rien d'une ère plus haute que N ;
+- `masked_problems` : aucune tâche, récompense, table ni icône ne désigne un objet masqué par AlmostUnified (lu dans
+  `logs/almostunified/almostunified.log` d'un boot, option `--unified-log`) : cet objet n'est plus fabriqué ni visible.
+
 Code de sortie 0 sans problème, 1 sinon. Lancé aussi par tools/test_quests.py.
 """
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -137,16 +144,151 @@ def problems(src: Path = ROOT / "quests-src", scripts: Path = SCRIPTS) -> list[s
     return out
 
 
+# --- Récompenses, tables de butin et objets masqués par l'unification (revue R1, P0-1 et P1-1) -------------------
+
+TABLE_ERA_RE = re.compile(r"caisse_ere(\d+)$")
+# [AutoHiding] Hiding 2/3 items for tag '#c:ingots/silver' -> [occultism:silver_ingot, ...]
+HIDING_RE = re.compile(r"\[AutoHiding\] Hiding \d+/\d+ items for tag '#([^']+)' -> \[([^\]]*)\]")
+
+
+def load_tables(src: Path) -> dict[str, list[dict]]:
+    """Table de récompenses -> ses entrées (reward_tables/**/*.yaml et l'ancien reward_tables.yaml)."""
+    files = [src / "reward_tables.yaml"] if (src / "reward_tables.yaml").is_file() else []
+    if (src / "reward_tables").is_dir():
+        files += sorted((src / "reward_tables").rglob("*.yaml"))
+    tables: dict[str, list[dict]] = {}
+    for f in files:
+        for tid, t in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).items():
+            tables[str(tid)] = [r for r in (t or {}).get("rewards", []) if isinstance(r, dict)]
+    return tables
+
+
+def _gated(item, gates: dict[str, dict[str, int]]):
+    """(composant, ère) d'un objet verrouillé, ou None (objet libre, tag, valeur absente)."""
+    if not isinstance(item, str) or item.startswith("#") or item not in gates:
+        return None
+    comps = gates[item]
+    top = max(comps, key=comps.get)
+    return top, comps[top]
+
+
+def reward_problems(src: Path = ROOT / "quests-src", scripts: Path = SCRIPTS) -> list[str]:
+    """Récompenses (objets et tables de butin) qui sautent une ère.
+
+    1. une récompense `item`, ou un objet d'une table de butin liée à la quête, d'une ère plus haute que la quête ;
+    2. une table `caisse_ereN` qui contient un objet d'une ère plus haute que N.
+    """
+    gates = item_gates(scripts)
+    chapters = load_chapters(src)
+    eras = quest_eras(chapters)
+    tables = load_tables(src)
+    out = []
+    for c, d in chapters.items():
+        for q in d.get("quests", []):
+            key = f"{c}:{q['id']}"
+            for r in q.get("rewards", []) or []:
+                if not isinstance(r, dict):
+                    continue
+                if r.get("type") == "item":
+                    g = _gated(r.get("item"), gates)
+                    if g and g[1] > eras[key]:
+                        out.append(f"{key} (ère {eras[key]}) donne {r['item']}, ère {g[1]} "
+                                   f"({', '.join(sorted(gates[r['item']]))}) : récompense de l'ère de la quête, "
+                                   f"ou dépendre de {ERA_QUEST[g[0]]}")
+                elif r.get("type") == "loot":
+                    for e in tables.get(str(r.get("reward_table")), []):
+                        g = _gated(e.get("item"), gates)
+                        if g and g[1] > eras[key]:
+                            out.append(f"{key} (ère {eras[key]}) tire {e['item']} dans la table {r['reward_table']}, "
+                                       f"ère {g[1]} : table de l'ère de la quête")
+    for tid, entries in sorted(tables.items()):
+        m = TABLE_ERA_RE.match(tid)
+        if not m:
+            continue
+        for e in entries:
+            g = _gated(e.get("item"), gates)
+            if g and g[1] > int(m.group(1)):
+                out.append(f"table {tid} (ère {m.group(1)}) contient {e['item']}, ère {g[1]}")
+    return out
+
+
+def hidden_items(log_text: str) -> dict[str, str]:
+    """Objets masqués par AlmostUnified (journal `logs/almostunified/almostunified.log`) -> tag unifié."""
+    hidden: dict[str, str] = {}
+    for tag, items in HIDING_RE.findall(log_text):
+        for item in (i.strip() for i in items.split(",")):
+            if item:
+                hidden.setdefault(item, tag)
+    return hidden
+
+
+def default_unified_log() -> Path:
+    """Journal AlmostUnified du dernier boot (dossier de test de packtool : GS_RUN ou run_dir de local.toml)."""
+    run = os.environ.get("GS_RUN")
+    if not run:
+        local = ROOT / "local.toml"
+        if local.is_file():
+            import tomllib
+            run = tomllib.loads(local.read_text(encoding="utf-8")).get("run_dir")
+    return Path(run or ROOT / "run") / "server" / "logs" / "almostunified" / "almostunified.log"
+
+
+def masked_problems(hidden: dict[str, str], src: Path = ROOT / "quests-src") -> list[str]:
+    """Objets masqués par l'unification dans les tâches, récompenses, tables de butin et icônes.
+
+    Un tel objet n'apparaît plus dans JEI et aucune recette ne le produit (la sortie est remplacée par l'objet
+    préféré) : la tâche ne se coche jamais. Correction : l'objet préféré (voir la tâche de tag correspondante)
+    ou un tag (`#c:ingots/silver`).
+    """
+    chapters = load_chapters(src)
+    tables = load_tables(src)
+    out = []
+
+    def check(where: str, what: str, item) -> None:
+        if isinstance(item, str) and item in hidden:
+            out.append(f"{where} {what} {item}, masqué par l'unification (#{hidden[item]}) : objet préféré ou tag")
+
+    for tid, entries in sorted(tables.items()):
+        for e in entries:
+            check(f"table {tid}", "contient", e.get("item"))
+    for c, d in chapters.items():
+        check(f"chapitre {c}", "a pour icône", d.get("icon"))
+        for q in d.get("quests", []):
+            key = f"{c}:{q['id']}"
+            check(key, "a pour icône", q.get("icon"))
+            for t in q.get("tasks", []) or []:
+                if isinstance(t, dict) and t.get("type") == "item":
+                    check(key, "demande", t.get("item"))
+            for r in q.get("rewards", []) or []:
+                if isinstance(r, dict) and r.get("type") == "item":
+                    check(key, "donne", r.get("item"))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--src", default=str(ROOT / "quests-src"))
+    ap.add_argument("--unified-log", help="journal AlmostUnified d'un boot (défaut : celui du dossier de test de packtool)")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    found = problems(Path(args.src))
+    src = Path(args.src)
+    found = problems(src)
     for line in found:
         print("ERE", line)
-    print(f"{len(item_gates())} objets à composant d'ère, {len(found)} problème(s)")
-    return 1 if found else 0
+    rewards = reward_problems(src)
+    for line in rewards:
+        print("RECOMPENSE", line)
+    log = Path(args.unified_log) if args.unified_log else default_unified_log()
+    masked = []
+    if log.is_file():
+        masked = masked_problems(hidden_items(log.read_text(encoding="utf-8", errors="replace")), src)
+        for line in masked:
+            print("MASQUE", line)
+    else:
+        print(f"objets masqués par l'unification : contrôle ignoré (journal absent : {log})")
+    print(f"{len(item_gates())} objets à composant d'ère, {len(found)} problème(s) de tâche, "
+          f"{len(rewards)} de récompense, {len(masked)} d'objet masqué")
+    return 1 if found or rewards or masked else 0
 
 
 if __name__ == "__main__":

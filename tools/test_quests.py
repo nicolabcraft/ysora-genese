@@ -543,6 +543,20 @@ class ExtensionTests(Helpers):
         d = self.desc(["a", "{@pagebreak}", "b"], ["a", "b"])
         self.assertError([chapter(quests_=[quest("a", **d)])], "different number of {@pagebreak}")
 
+    def test_line_count_must_match_in_both_languages(self):
+        d = self.desc(["a", "", "b"], ["a"])
+        errs = self.assertError([chapter(quests_=[quest("a", **d)])], "different number of lines in each language")
+        self.assertIn("'en': 1, 'fr': 3", " ".join(errs))
+        _, ok = self.load([chapter(quests_=[quest("a", **self.desc(["a", "", "b"], ["x", "", "y"]))])])
+        self.assertFalse(ok, ok.items)
+
+    def test_line_count_exemption_is_only_for_powah_emetteur(self):
+        d = self.desc(["a", "", "b"], ["a"])
+        _, errs = self.load([chapter("powah", quests_=[quest("emetteur", **d)])])
+        self.assertFalse(errs, errs.items)
+        _, errs = self.load([chapter("powah", quests_=[quest("autre", **d)])])
+        self.assertTrue(errs)
+
     def test_json_segments_and_links(self):
         seg_fr = ["Voir ", {"text": "Wiki", "color": "aqua", "underlined": True, "url": "https://example.org",
                             "hover": "Ouvrir"},
@@ -988,6 +1002,97 @@ class EraTests(unittest.TestCase):
     def test_book_eras(self):
         found = quests_eras.problems()
         self.assertEqual(found, [], "\n".join(found))
+
+    # --- R2a : récompenses, tables de butin et objets masqués par l'unification -------------------------------
+
+    @staticmethod
+    def scripts_dir(tmp: Path) -> Path:
+        """Faux dossier server_scripts : `mod:ion` exige un processeur ionique (ère 4), `mod:hull` une plaque (ère 0)."""
+        (tmp / "scripts" / "recipes").mkdir(parents=True)
+        (tmp / "scripts" / "recipes" / "x.js").write_text(
+            "ServerEvents.recipes(event => {\n"
+            "  event.shaped('mod:ion', ['AB'], {A: 'gscore:ionic_processor', B: 'minecraft:stick'})\n\n"
+            "  event.shaped('mod:hull', ['AB'], {A: 'gscore:hull_plate', B: 'minecraft:stick'})\n"
+            "})\n", encoding="utf-8")
+        return tmp / "scripts"
+
+    def era_src(self, chapters, tables=None):
+        s = Src(chapters, table_files={"t.yaml": tables} if tables else None)
+        self.addCleanup(s.close)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        return s.path, self.scripts_dir(Path(tmp.name))
+
+    def test_reward_above_the_quest_era(self):
+        src, scripts = self.era_src([
+            chapter("naufrage", [quest("a", rewards=[{"type": "item", "item": "mod:ion"},
+                                                     {"type": "item", "item": "mod:hull"}])]),
+            chapter("magnetosphere", [quest("b", rewards=[{"type": "item", "item": "mod:ion"}])]),
+        ])
+        found = quests_eras.reward_problems(src, scripts)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("naufrage:a (ère 0) donne mod:ion, ère 4", found[0])
+        self.assertIn("magnetosphere:processeur", found[0])
+
+    def test_loot_table_above_the_quest_era(self):
+        tables = {"caisse_ere4": {"rewards": [{"item": "mod:ion", "weight": 5}, {"credits": 2, "weight": 5}]},
+                  "caisse_ere0": {"rewards": [{"item": "mod:ion", "weight": 5}, {"item": "mod:hull", "weight": 5}]},
+                  "libre": {"rewards": [{"item": "mod:ion", "weight": 5}]}}
+        src, scripts = self.era_src([
+            chapter("naufrage", [quest("a", rewards=[{"type": "loot", "reward_table": "caisse_ere4"}]),
+                                 quest("b", rewards=[{"type": "loot", "reward_table": "libre"}])]),
+            chapter("magnetosphere", [quest("c", rewards=[{"type": "loot", "reward_table": "caisse_ere4"}])]),
+        ], tables)
+        found = quests_eras.reward_problems(src, scripts)
+        self.assertEqual(sorted(f.split(" tire ")[0].split(" (")[0] for f in found if " tire " in f),
+                         ["naufrage:a", "naufrage:b"])
+        # la table de l'ère 0 contient un objet d'ère 4 : signalée une seule fois, par son nom
+        table_lines = [f for f in found if f.startswith("table ")]
+        self.assertEqual(len(table_lines), 1, found)
+        self.assertIn("table caisse_ere0 (ère 0) contient mod:ion, ère 4", table_lines[0])
+
+    def test_reward_free_item_and_tag_are_fine(self):
+        src, scripts = self.era_src([chapter("naufrage", [quest("a", rewards=[
+            {"type": "item", "item": "mod:inconnu"}, {"type": "item", "item": "#c:ingots/iron"}, {"type": "xp", "amount": 5}])])])
+        self.assertEqual(quests_eras.reward_problems(src, scripts), [])
+
+    LOG = ("[11:16:46.170] [INFO]: [AutoHiding] Hiding 2/3 items for tag '#c:nuggets/zinc' -> "
+           "[chemlib:zinc_nugget, nuclearcraft:zinc_nugget]\n"
+           "[11:16:46.171] [INFO]: [AutoHiding] Hiding 1/2 items for tag '#c:ingots/silver' -> [occultism:silver_ingot]\n"
+           "[11:16:46.172] [INFO]: [Unifying] une autre ligne\n"
+           "[11:16:46.173] [INFO]: [AutoHiding] Hiding 0/1 items for tag '#c:ingots/tin' -> []\n")
+
+    def test_hidden_items_are_read_from_the_unification_log(self):
+        hidden = quests_eras.hidden_items(self.LOG)
+        self.assertEqual(hidden, {"chemlib:zinc_nugget": "c:nuggets/zinc", "nuclearcraft:zinc_nugget": "c:nuggets/zinc",
+                                  "occultism:silver_ingot": "c:ingots/silver"})
+        self.assertEqual(quests_eras.hidden_items(""), {})
+
+    def test_masked_items_in_tasks_rewards_tables_and_icons(self):
+        hidden = quests_eras.hidden_items(self.LOG)
+        tables = {"butin": {"rewards": [{"item": "chemlib:zinc_nugget", "weight": 3}, {"item": "create:zinc_ingot", "weight": 3}]}}
+        src, _ = self.era_src([chapter("c1", [
+            quest("a", icon="occultism:silver_ingot", tasks=[{"type": "item", "item": "occultism:silver_ingot", "count": 4},
+                                                         {"type": "item", "item": "#c:ingots/silver"},
+                                                         {"type": "item", "item": "immersiveengineering:ingot_silver"}],
+                  rewards=[{"type": "item", "item": "nuclearcraft:zinc_nugget"}, {"type": "item", "item": "create:zinc_ingot"}]),
+            quest("b", tasks=[{"type": "checkmark"}]),
+        ], icon="chemlib:zinc_nugget")], tables)
+        found = quests_eras.masked_problems(hidden, src)
+        self.assertEqual(len(found), 5, found)
+        text = "\n".join(found)
+        for expected in ("table butin contient chemlib:zinc_nugget", "chapitre c1 a pour icône chemlib:zinc_nugget",
+                         "c1:a a pour icône occultism:silver_ingot", "c1:a demande occultism:silver_ingot",
+                         "c1:a donne nuclearcraft:zinc_nugget"):
+            self.assertIn(expected, text)
+        self.assertIn("#c:ingots/silver", text)
+        self.assertEqual(quests_eras.masked_problems({}, src), [])
+
+    def test_book_rewards_known_gaps_only(self):
+        """Écarts de récompense connus du livre actuel : corrigés par les lots de quêtes, à retirer ici ensuite."""
+        known = ("stockage:acier ", "stockage:usine_entrepot ", "stockage:pipez_fluide ", "botany:intro ", "botany:entonnoir ")
+        new = [f for f in quests_eras.reward_problems() if not f.startswith(known)]
+        self.assertEqual(new, [], "\n".join(new))
 
 
 class SnbtTests(unittest.TestCase):
