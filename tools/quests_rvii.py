@@ -1195,7 +1195,7 @@ def run(rvii_dir: Path, a1_path: Path, a2_path: Path, src: Path, out: Path, mods
         t = targets[ycid]
         if ycid == FEUILLE:
             continue
-        if ycid in ych and not t["sources_rvii"]:
+        if not t["sources_rvii"]:
             continue
         if KEEP_MANUAL and ycid in ych and any(q.get("x") is not None for q in ych[ycid].quests):
             continue        # chapitre placé à la main (accueil, histoire) : recopié tel quel

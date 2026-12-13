@@ -58,7 +58,15 @@ quests:
     size: 1.5
     dependencies: [metaux]
     title: {fr: "Psigem", en: "Psigem"}
-    todo_text: "Psigem : quête découpée de « La poussière psionique », texte à écrire"
+    description:
+      fr:
+        - "Le &epsigem&r est un cristal de psimétal, la pièce maîtresse de tout ce qui lance des sorts."
+        - ""
+        - "Cette étape marque le passage à la magie programmable : préparez votre premier appareil de lancement."
+      en:
+        - "The &epsigem&r is a psimetal crystal, the core part of everything that casts spells."
+        - ""
+        - "This step marks the move to programmable magic: prepare your first casting device."
     tasks:
       - {type: item, item: psi:psigem}
     rewards:
@@ -87,8 +95,16 @@ quests:
     x: 2
     y: -3
     dependencies: [intro]
-    title: {fr: "Basic CAD Core", en: "Basic CAD Core"}
-    todo_text: "Basic CAD Core : quête découpée de « L'assembleur de CAD », texte à écrire"
+    title: {fr: "Noyau CAD basique", en: "Basic CAD core"}
+    description:
+      fr:
+        - "Le &enoyau CAD basique&r exécute un sort dans l'assembleur de CAD."
+        - ""
+        - "Un sort est un programme : placez le noyau en premier, puis ajoutez des composants."
+      en:
+        - "The &ebasic CAD core&r runs a spell in the CAD assembler."
+        - ""
+        - "A spell is a program: place the core first, then add components."
     tasks:
       - {type: item, item: psi:cad_core_basic}
     rewards:
@@ -98,8 +114,16 @@ quests:
     x: 2
     y: -4
     dependencies: [assembleur_cad_core_basic]
-    title: {fr: "Basic CAD Socket", en: "Basic CAD Socket"}
-    todo_text: "Basic CAD Socket : quête découpée de « L'assembleur de CAD », texte à écrire"
+    title: {fr: "Support CAD basique", en: "Basic CAD socket"}
+    description:
+      fr:
+        - "Le &esupport CAD basique&r accueille les composants qui complètent le noyau dans l'assembleur de CAD."
+        - ""
+        - "Placez-le après le noyau : il relie les effets à votre sort."
+      en:
+        - "The &ebasic CAD socket&r holds the components that complete the core in the CAD assembler."
+        - ""
+        - "Place it after the core: it links the effects to your spell."
     tasks:
       - {type: item, item: psi:cad_socket_basic}
     rewards:
@@ -423,8 +447,16 @@ quests:
     x: 3.5
     y: 2.5
     dependencies: [metaux]
-    title: {fr: "Cad Assembly Ebony Psimetal", en: "Cad Assembly Ebony Psimetal"}
-    todo_text: "Cad Assembly Ebony Psimetal: Craft an Ebony Psimetal Rod Frame using Ebony Psimetal Ingots."
+    title: {fr: "Assemblage CAD en ébène psimétal", en: "Ebony psimetal CAD assembly"}
+    description:
+      fr:
+        - "L'&eassemblage CAD en ébène psimétal&r est un châssis de CAD de niveau supérieur, fait de psimétal d'ébène."
+        - ""
+        - "Rassemblez les ressources de psimétal avant de le fabriquer."
+      en:
+        - "The &eebony psimetal CAD assembly&r is a higher tier CAD frame made of ebony psimetal."
+        - ""
+        - "Gather the psimetal resources before crafting it."
     tasks:
       - {type: item, item: psi:cad_assembly_ebony_psimetal}
     rewards:
@@ -434,8 +466,16 @@ quests:
     x: 8
     y: 3
     dependencies: [poussiere_psigem]
-    title: {fr: "Cad Battery Ultradense", en: "Cad Battery Ultradense"}
-    todo_text: "Cad Battery Ultradense: A Rod Source is an optional attachment to a Rod, allowing it to indefinitely store a small amount of its user's Psi energy. A Battery discharges after its user's main supply of PSI energy runs out, but before the Rod taps into its user's health. The Bursting Rod Source has an overflow of 400."
+    title: {fr: "Batterie CAD ultradense", en: "Ultradense CAD battery"}
+    description:
+      fr:
+        - "La &ebatterie CAD ultradense&r fournit l'énergie de vos sorts à l'intérieur d'un CAD."
+        - ""
+        - "Une batterie plus dense tient plus longtemps : rechargez-la entre deux combats."
+      en:
+        - "The &eultradense CAD battery&r powers your spells inside a CAD."
+        - ""
+        - "A denser battery lasts longer: recharge it between two fights."
     tasks:
       - {type: item, item: psi:cad_battery_ultradense}
     rewards:
@@ -446,9 +486,17 @@ quests:
     y: 0
     shape: ysora_console_hex
     dependencies: [assembleur]
-    title: {fr: "Custom Machine Item", en: "Custom Machine Item"}
+    title: {fr: "Le bloc de psigem", en: "The psigem block"}
+    description:
+      fr:
+        - "Le &ebloc de psigem&r et la machine personnalisée marquent la fin de cette étape de Psi."
+        - ""
+        - "Vous pouvez désormais construire un appareil de lancement complet, et le programmer vous-même."
+      en:
+        - "The &epsigem block&r and the custom machine mark the end of this Psi step."
+        - ""
+        - "You can now build a complete casting device and program it yourself."
     icon: custommachinery:custom_machine_item
-    todo_text: "Custom Machine Item: The PSI Stabilizer is a multiblock that farm for you the stuff you put inside from PSI. {image:ftbquests:textures/quests/psi_stabilizer.png width:150 height:100 align:1} §5To see how to build this multiblock, simply put your bloc where you want it and check in JEI what recipe it can do. §5In the bottom left corner, you have this icon (see below) click on it, and it will display ghost blocks. {image:ftbquests:textures/quests/multiblock_icon.png width:26 height:29 align:1}"
     tasks:
       - {type: item, item: custommachinery:custom_machine_item}
       - {type: item, item: psi:psigem_block}

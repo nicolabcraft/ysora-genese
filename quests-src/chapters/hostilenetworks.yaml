@@ -33,8 +33,16 @@ quests:
     y: -1
     hidden_lines: [hnn_chambre]
     dependencies: [hnn_chambre]
-    title: {fr: "Cadre de modèle", en: "Model Framework"}
-    todo_text: "Cadre de modèle : quête découpée de « La chambre de simulation », texte à écrire"
+    title: {fr: "Cadre de modèle", en: "Blank data model"}
+    description:
+      fr:
+        - "Le &ecadre de modèle&r est la base de chaque modèle de données créé dans la chambre de simulation."
+        - ""
+        - "Il en faut deux pour cette étape : préparez les matériaux avant de commencer."
+      en:
+        - "The &eblank data model&r is the base of every data model made in the simulation chamber."
+        - ""
+        - "You need two for this step: prepare the materials before you start."
     tasks:
       - {type: item, item: hostilenetworks:blank_data_model, count: 2}
     rewards:
@@ -44,8 +52,16 @@ quests:
     x: 6.5
     y: -1
     dependencies: [hnn_chambre_blank_data_model]
-    title: {fr: "Apprenant profond", en: "Deep Learner"}
-    todo_text: "Apprenant profond : quête découpée de « La chambre de simulation », texte à écrire"
+    title: {fr: "Apprenant profond", en: "Deep learner"}
+    description:
+      fr:
+        - "L'&eapprenant profond&r apprend d'un modèle de données pour simuler les créatures avec plus de finesse."
+        - ""
+        - "Il se construit à partir d'un cadre de modèle : gardez-en un de côté."
+      en:
+        - "The &edeep learner&r learns from a data model to simulate creatures more precisely."
+        - ""
+        - "It is built from a blank data model, so keep one aside."
     tasks:
       - {type: item, item: hostilenetworks:deep_learner}
     rewards:
@@ -77,8 +93,16 @@ quests:
     x: 0
     y: -2.5
     dependencies: [hnn_fabricateur]
-    title: {fr: "Directive de fabrication", en: "Fabrication Directive"}
-    todo_text: "Directive de fabrication : quête découpée de « Le fabricateur de butin », texte à écrire"
+    title: {fr: "Directive de fabrication", en: "Fabrication directive"}
+    description:
+      fr:
+        - "La &edirective de fabrication&r indique au fabricateur de butin quel objet produire."
+        - ""
+        - "Choisissez-la selon le butin que vous recherchez."
+      en:
+        - "The &efabrication directive&r tells the loot fabricator which item to produce."
+        - ""
+        - "Choose it according to the loot you are after."
     tasks:
       - {type: item, item: hostilenetworks:fab_directive}
     rewards:
@@ -88,8 +112,16 @@ quests:
     x: 3
     y: 1
     dependencies: [hnn_modeles]
-    title: {fr: "Prédiction généralisée du monde supérieur", en: "Generalized Overworld Prediction"}
-    todo_text: "Prédiction généralisée du monde supérieur : quête découpée de « Le fabricateur de butin », texte à écrire"
+    title: {fr: "Prédiction générale du monde supérieur", en: "Overworld general prediction"}
+    description:
+      fr:
+        - "La &eprédiction générale du monde supérieur&r est un modèle qui simule les créatures de la surface."
+        - ""
+        - "Il en faut quatre pour cette étape, et elle permet de fabriquer du butin de surface."
+      en:
+        - "The &eoverworld general prediction&r is a model that simulates surface creatures."
+        - ""
+        - "Four are needed for this step, and they let you make surface loot."
     tasks:
       - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
     rewards:
@@ -399,8 +431,16 @@ quests:
     x: 1.5
     y: -1
     dependencies: [hnn_chambre]
-    title: {fr: "Custom Machine Item", en: "Custom Machine Item"}
-    todo_text: "Custom Machine Item: Model Evolution allows you to evolve your data models. When you look at the crafts available on a data model in JEI, you must Shift on your model to see his tier and therefore find the right craft to upgrade your Faulty models to Basic, from Basic to Advanced, Advanced to Superior and finally from Superior to Self Aware."
+    title: {fr: "Objet de machine personnalisée", en: "Custom machine item"}
+    description:
+      fr:
+        - "L'&eobjet de machine personnalisée&r sert de base à une machine sur mesure, qu'on pose comme un bloc."
+        - ""
+        - "Vous l'utiliserez pour automatiser certaines étapes de la chambre de simulation."
+      en:
+        - "The &ecustom machine item&r is the base of a custom machine, placed like a block."
+        - ""
+        - "You will use it to automate some steps of the simulation chamber."
     tasks:
       - {type: item, item: custommachinery:custom_machine_item}
     rewards:
@@ -412,8 +452,18 @@ quests:
     shape: ysora_console_hex
     dependencies: [hnn_chambre]
     hidden_lines: [hnn_chambre]
-    title: {fr: "Important message regarding the Hostile Neural", en: "Important message regarding the Hostile Neural"}
+    title: {fr: "Un message important", en: "An important message"}
+    description:
+      fr:
+        - "VESTA vous signale un point essentiel sur les réseaux neuronaux hostiles."
+        - ""
+        - "Cette étape marque votre entrée dans la simulation : lisez-la attentivement avant de continuer."
+      en:
+        - "VESTA flags an essential point about hostile neural networks."
+        - ""
+        - "This step marks your entry into the simulation: read it carefully before going on."
     icon: architects_palette:hazard_sign
-    todo_text: "Important message regarding the Hostile Neural Networks mod. As you can see, we are on a “TS Edition” made by Veydiz. This version allows me to control the evolution of your data models and therefore change the way in which you will be able to upgrade your data models. To understand how to upgrade your data models, read the quest “Model Evolution”."
     tasks:
       - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 15}

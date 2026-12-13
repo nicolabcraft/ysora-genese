@@ -4,6 +4,8 @@ icon: occultism:dictionary_of_spirits
 order: 1
 title: {fr: "Occultism", en: "Occultism"}
 subtitle: {fr: "Occultism, les esprits qui travaillent pour vous", en: "Occultism, the spirits that work for you"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/cercle_30x30.png", x: 0, y: -1, width: 30, height: 30, order: -2}
 quests:
   - id: intro
     x: 0
@@ -189,8 +191,16 @@ quests:
     x: -2
     y: 5
     dependencies: [encre]
-    title: {fr: "Plume éveillée", en: "Awakened Feather"}
-    todo_text: "Plume éveillée : quête découpée de « Encre, plume et livre interdit », texte à écrire"
+    title: {fr: "La plume éveillée", en: "The awakened feather"}
+    description:
+      fr:
+        - "La &eplume éveillée&r est l'outil d'écriture des rituels : sans elle, aucun nom d'esprit ne se couche sur le papier."
+        - ""
+        - "Fabriquez-la avec soin : c'est une première étape vers le livre tabou."
+      en:
+        - "The &eawakened feather&r is the writing tool of rituals: without it, no spirit's name goes onto paper."
+        - ""
+        - "Craft it with care: it is a first step toward the taboo book."
     tasks:
       - {type: item, item: occultism:awakened_feather}
     rewards:
@@ -200,8 +210,16 @@ quests:
     x: -2
     y: 4
     dependencies: [encre_awakened_feather]
-    title: {fr: "Livre tabou", en: "Taboo Book"}
-    todo_text: "Livre tabou : quête découpée de « Encre, plume et livre interdit », texte à écrire"
+    title: {fr: "Le livre tabou", en: "The taboo book"}
+    description:
+      fr:
+        - "Le &elivre tabou&r sert de support à vos premiers contrats avec les esprits."
+        - ""
+        - "Gardez-le sur vous : il vous suivra tout au long de vos rituels, des plus simples aux plus ambitieux."
+      en:
+        - "The &etaboo book&r is the medium for your first contracts with the spirits."
+        - ""
+        - "Keep it on you: it will follow you through all your rituals, from the simplest to the most ambitious."
     tasks:
       - {type: item, item: occultism:taboo_book}
     rewards:
@@ -254,8 +272,16 @@ quests:
     x: 3
     y: 5.5
     dependencies: [craie_bols]
-    title: {fr: "Bol sacrificiel", en: "Sacrificial Bowl"}
-    todo_text: "Bol sacrificiel : quête découpée de « Craie, bols et pentacle », texte à écrire"
+    title: {fr: "Les bols sacrificiels", en: "The sacrificial bowls"}
+    description:
+      fr:
+        - "Les &ebols sacrificiels&r portent les offrandes d'un rituel, disposés autour du cercle de craie."
+        - ""
+        - "Prévoyez-en quatre pour cette quête, et placez-les à la distance indiquée par le livre. Un bol mal placé fait rater tout le rituel."
+      en:
+        - "The &esacrificial bowls&r carry a ritual's offerings, laid out around the chalk circle."
+        - ""
+        - "Plan on four for this quest, and place them at the distance shown in the book. A badly placed bowl ruins the whole ritual."
     tasks:
       - {type: item, item: occultism:sacrificial_bowl, count: 4}
     rewards:
@@ -265,8 +291,16 @@ quests:
     x: 2.5
     y: 2.5
     dependencies: [pierre_autre]
-    title: {fr: "Bol rituel doré", en: "Golden Ritual Bowl"}
-    todo_text: "Bol rituel doré : quête découpée de « Craie, bols et pentacle », texte à écrire"
+    title: {fr: "Le bol rituel doré", en: "The golden ritual bowl"}
+    description:
+      fr:
+        - "Le &ebol rituel doré&r se pose au centre du cercle : c'est lui qui reçoit l'objet principal du rituel."
+        - ""
+        - "Presque tous les rituels le demandent. Placez-le d'abord, puis entourez-le de ses bols."
+      en:
+        - "The &egolden ritual bowl&r sits at the center of the circle: it receives the main item of the ritual."
+        - ""
+        - "Almost every ritual requires it. Place it first, then surround it with its bowls."
     tasks:
       - {type: item, item: occultism:golden_sacrificial_bowl}
     rewards:
@@ -422,8 +456,16 @@ quests:
     y: -3
     dependencies: [strigeor_s_higher_binding]
     hidden_lines: [strigeor_s_higher_binding]
-    title: {fr: "Stockage dimensionnel Actionneur", en: "Dimensional Storage Actuator"}
-    todo_text: "Stockage dimensionnel Actionneur : quête découpée de « L'armoire des esprits », texte à écrire"
+    title: {fr: "Le stockage dimensionnel", en: "Dimensional storage"}
+    description:
+      fr:
+        - "Le &eactionneur de stockage dimensionnel&r est le cœur d'un entrepôt qui range vos objets dans une autre dimension."
+        - ""
+        - "Reliez-y des armoires et des accès par un réseau de câbles. Vous gagnez beaucoup de place."
+      en:
+        - "The &edimensional storage actuator&r is the heart of a warehouse that stores your items in another dimension."
+        - ""
+        - "Connect cabinets and access points to it through a cable network. You save a lot of space."
     tasks:
       - {type: item, item: occultism:storage_controller}
     rewards:
@@ -730,8 +772,16 @@ quests:
     x: 5.5
     y: 7
     dependencies: [occultism_chalk_purple_impure]
-    title: {fr: "Craie violette", en: "Purple Chalk"}
-    todo_text: "Craie violette : quête découpée de « La craie violette impure », texte à écrire"
+    title: {fr: "La craie violette", en: "Purple chalk"}
+    description:
+      fr:
+        - "La &ecraie violette&r trace les cercles des rituels de niveau supérieur."
+        - ""
+        - "Elle se purifie à partir de la version impure. Préparez-en une bonne réserve avant de dessiner."
+      en:
+        - "&ePurple chalk&r draws the circles of higher-level rituals."
+        - ""
+        - "It is purified from the impure version. Prepare a good supply before drawing."
     tasks:
       - {type: item, item: occultism:chalk_purple}
     rewards:
@@ -758,8 +808,16 @@ quests:
     x: -5.5
     y: 7
     dependencies: [occultism_chalk_red_impure]
-    title: {fr: "Craie rouge", en: "Red Chalk"}
-    todo_text: "Craie rouge : quête découpée de « La craie rouge impure », texte à écrire"
+    title: {fr: "La craie rouge", en: "Red chalk"}
+    description:
+      fr:
+        - "La &ecraie rouge&r sert aux rituels les plus exigeants, ceux qui demandent un cercle plus puissant."
+        - ""
+        - "Comme les autres craies, elle s'obtient en purifiant la version impure. Dessinez lentement : un trait de travers annule le cercle."
+      en:
+        - "&eRed chalk&r is used for the most demanding rituals, the ones that need a more powerful circle."
+        - ""
+        - "Like the other chalks, it comes from purifying the impure version. Draw slowly: a crooked line voids the circle."
     tasks:
       - {type: item, item: occultism:chalk_red}
     rewards:
@@ -1058,9 +1116,17 @@ quests:
     x: 0
     y: 1.5
     dependencies: [datura]
-    title: {fr: "Spiritfire", en: "Spiritfire"}
+    title: {fr: "Le feu des esprits", en: "Spirit fire"}
+    description:
+      fr:
+        - "Le &efeu des esprits&r est une flamme étrange qu'on observe sans la toucher."
+        - ""
+        - "Regardez-le brûler : il est lié aux esprits que vous appelez, et un bon indice de leur présence."
+      en:
+        - "&eSpirit fire&r is a strange flame you observe without touching."
+        - ""
+        - "Watch it burn: it is tied to the spirits you call, and a good sign of their presence."
     icon: occultism:spirit_fire
-    todo_text: "Spiritfire: Throw a Demon's Fruit on the ground and lit it with a flint and steel. This fire is used to transform items into another items."
     tasks:
       - {type: observation, to_observe: occultism:spirit_fire}
     rewards:
@@ -1071,8 +1137,16 @@ quests:
     y: 9.5
     dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, craie_bols, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Hedyrin's Lure", en: "Hedyrin's Lure"}
-    todo_text: "Hedyrin's Lure: {image:ftbquests:textures/quests/occultism_hedyrin_lure.png width:150 height:100 align:1}"
+    title: {fr: "L'appât d'Hedyrin", en: "Hedyrin's lure"}
+    description:
+      fr:
+        - "L'&eappât d'Hedyrin&r est un rituel d'Occultism, à retrouver dans votre livre."
+        - ""
+        - "Réunissez craies, bols dorés et bougies avant de commencer, puis cochez cette quête quand le rituel a fonctionné."
+      en:
+        - "&eHedyrin's lure&r is an Occultism ritual, to be found in your book."
+        - ""
+        - "Gather chalks, golden bowls and candles before starting, then check off this quest once the ritual has worked."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1083,8 +1157,16 @@ quests:
     y: 9.5
     dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, occultism_chalk_purple_impure, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Ihagan's Enthrallment", en: "Ihagan's Enthrallment"}
-    todo_text: "Ihagan's Enthrallment: {image:ftbquests:textures/quests/occultism_ihagan_enthrallment.png width:150 height:100 align:1}"
+    title: {fr: "L'emprise d'Ihagan", en: "Ihagan's enthrallment"}
+    description:
+      fr:
+        - "L'&eemprise d'Ihagan&r est un rituel d'Occultism qui demande un cercle de craie violette."
+        - ""
+        - "Lisez bien la liste d'offrandes dans le livre, puis cochez cette quête une fois le rituel accompli."
+      en:
+        - "&eIhagan's enthrallment&r is an Occultism ritual that needs a purple chalk circle."
+        - ""
+        - "Read the offering list in the book carefully, then check off this quest once the ritual is done."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1095,8 +1177,16 @@ quests:
     y: 10
     dependencies: [craie_bols_golden_sacrificial_bowl, craies, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Abras' Commanding Conjure", en: "Abras' Commanding Conjure"}
-    todo_text: "Abras' Commanding Conjure: {image:ftbquests:textures/quests/occultism_abras_commanding_conjure.png width:150 height:100 align:1}"
+    title: {fr: "L'invocation impérieuse d'Abras", en: "Abras' commanding conjure"}
+    description:
+      fr:
+        - "L'&einvocation impérieuse d'Abras&r est un rituel d'Occultism : il faut y mêler les craies de rituel et un cercle violet."
+        - ""
+        - "Laissez le temps à l'esprit de venir. Cochez cette quête dès que le rituel est terminé."
+      en:
+        - "&eAbras' commanding conjure&r is an Occultism ritual: it mixes the ritual chalks with a purple circle."
+        - ""
+        - "Give the spirit time to come. Check off this quest as soon as the ritual is finished."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1107,19 +1197,37 @@ quests:
     y: 1.5
     dependencies: [intro]
     hidden_lines: [intro]
-    title: {fr: "Candles", en: "Candles"}
-    todo_text: "Candles: To craft Candles, you're going to need tallow, and to get Tallow you have to kill a cow, pig, sheep, horse or a llama with a Butcher Knife! Candles are very important for your ritual, you're gonna need those in bulk."
+    title: {fr: "Les bougies et le couteau", en: "Candles and the knife"}
+    description:
+      fr:
+        - "Le &ecouteau de boucher&r et le &esuif&r servent à fabriquer les bougies dont les rituels ont besoin."
+        - ""
+        - "Tuez des bêtes avec le couteau pour récupérer du suif, puis laissez durcir. Les bougies se placent autour du cercle."
+      en:
+        - "The &ebutcher knife&r and &etallow&r are used to make the candles rituals need."
+        - ""
+        - "Kill animals with the knife to get tallow, then let it harden. Candles go around the circle."
     tasks:
       - {type: item, item: occultism:butcher_knife}
       - {type: item, item: occultism:tallow}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: uphyxes_inverted_tower
     x: 7.5
     y: 5.5
     dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, craies, occultism_chalk_red_impure, occultism_butcher_knife, occultism_spirit_attuned_crystal, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craies, occultism_chalk_red_impure, occultism_spirit_attuned_crystal, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Uphyxes Inverted Tower", en: "Uphyxes Inverted Tower"}
-    todo_text: "Uphyxes Inverted Tower: {image:ftbquests:textures/quests/occultism_uphyxes_inverted_tower.png width:150 height:100 align:1}"
+    title: {fr: "La tour inversée d'Uphyxes", en: "Uphyxes' inverted tower"}
+    description:
+      fr:
+        - "La &etour inversée d'Uphyxes&r est un rituel d'Occultism, qui demande de la craie rouge et un cristal lié à un esprit."
+        - ""
+        - "Vérifiez que vous avez tous les éléments, puis cochez cette quête après le rituel."
+      en:
+        - "&eUphyxes' inverted tower&r is an Occultism ritual that needs red chalk and a crystal tied to a spirit."
+        - ""
+        - "Check that you have every element, then check off this quest after the ritual."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1130,8 +1238,16 @@ quests:
     y: 5.5
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_otherworld_ashes, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, occultism_spirit_attuned_crystal, craies, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_otherworld_ashes, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Strigeor's Higher Binding", en: "Strigeor's Higher Binding"}
-    todo_text: "Strigeor's Higher Binding: {image:ftbquests:textures/quests/occultism_strigeor_higher_binding.png width:150 height:100 align:1}"
+    title: {fr: "Le lien supérieur de Strigeor", en: "Strigeor's higher binding"}
+    description:
+      fr:
+        - "Le &elien supérieur de Strigeor&r est un rituel d'Occultism avancé : il ouvre la voie au stockage dimensionnel."
+        - ""
+        - "Il demande des cendres de l'autre monde et un cristal d'esprit. Rassemblez tout avant de commencer."
+      en:
+        - "&eStrigeor's higher binding&r is an advanced Occultism ritual: it opens the way to dimensional storage."
+        - ""
+        - "It needs otherworld ashes and a spirit crystal. Gather everything before starting."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1142,8 +1258,16 @@ quests:
     y: 1
     dependencies: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_chalk_purple_impure, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_chalk_purple_impure, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Sevira's Permanent Confinement", en: "Sevira's Permanent Confinement"}
-    todo_text: "Sevira's Permanent Confinement: {image:ftbquests:textures/quests/occultism_sevira_permanent_confinement.png width:150 height:100 align:1}"
+    title: {fr: "Le confinement de Sevira", en: "Sevira's permanent confinement"}
+    description:
+      fr:
+        - "Le &econfinement permanent de Sevira&r est un rituel d'Occultism qui enferme un esprit durablement."
+        - ""
+        - "Suivez le livre à la lettre, puis cochez cette quête quand le rituel est accompli."
+      en:
+        - "&eSevira's permanent confinement&r is an Occultism ritual that locks a spirit away for good."
+        - ""
+        - "Follow the book to the letter, then check off this quest when the ritual is done."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1154,8 +1278,16 @@ quests:
     y: 1
     dependencies: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_butcher_knife, occultism_spirit_attuned_crystal, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Eziveus' Spectral Compulsion", en: "Eziveus' Spectral Compulsion"}
-    todo_text: "Eziveus' Spectral Compulsion: {image:ftbquests:textures/quests/occultism_eziveu_spectral_compulsion.png width:150 height:100 align:1}"
+    title: {fr: "La contrainte d'Eziveus", en: "Eziveus' spectral compulsion"}
+    description:
+      fr:
+        - "La &econtrainte spectrale d'Eziveus&r est un rituel d'Occultism, qui demande un cristal lié à un esprit."
+        - ""
+        - "Préparez cercle, bols et bougies, puis cochez cette quête une fois le rituel mené à terme."
+      en:
+        - "&eEziveus' spectral compulsion&r is an Occultism ritual that needs a crystal tied to a spirit."
+        - ""
+        - "Prepare the circle, bowls and candles, then check off this quest once the ritual is completed."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1166,8 +1298,16 @@ quests:
     y: -5.5
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_chalk_purple_impure, craie_bols, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Ophyx' Calling", en: "Ophyx' Calling"}
-    todo_text: "Ophyx' Calling: {image:ftbquests:textures/quests/occultism_ophyx_calling.png width:150 height:100 align:1}"
+    title: {fr: "L'appel d'Ophyx", en: "Ophyx's calling"}
+    description:
+      fr:
+        - "L'&eappel d'Ophyx&r est un rituel d'Occultism accessible avec de la craie violette et quelques bougies."
+        - ""
+        - "Un bon rituel pour s'exercer. Cochez cette quête quand il a réussi."
+      en:
+        - "&eOphyx's calling&r is an Occultism ritual accessible with purple chalk and a few candles."
+        - ""
+        - "A good ritual to practice on. Check off this quest when it has succeeded."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1178,8 +1318,16 @@ quests:
     y: -5.5
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Aviar's Circle", en: "Aviar's Circle"}
-    todo_text: "Aviar's Circle: {image:ftbquests:textures/quests/occultism_aviar_circle.png width:150 height:100 align:1}"
+    title: {fr: "Le cercle d'Aviar", en: "Aviar's circle"}
+    description:
+      fr:
+        - "Le &ecercle d'Aviar&r est l'un des rituels les plus simples d'Occultism : bol doré, bougies et un peu de patience."
+        - ""
+        - "Commencez par lui pour vous faire la main. Cochez cette quête une fois le rituel terminé."
+      en:
+        - "&eAviar's circle&r is one of the simplest Occultism rituals: golden bowl, candles and a little patience."
+        - ""
+        - "Start with it to get a feel for it. Check off this quest once the ritual is finished."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1190,8 +1338,16 @@ quests:
     y: -8
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols, occultism_chalk_purple_impure, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols, occultism_chalk_purple_impure]
-    title: {fr: "Abras' Open Conjure", en: "Abras' Open Conjure"}
-    todo_text: "Abras' Open Conjure: {image:ftbquests:textures/quests/occultism_abras_open_conjure.png width:150 height:100 align:1}"
+    title: {fr: "L'invocation ouverte d'Abras", en: "Abras' open conjure"}
+    description:
+      fr:
+        - "L'&einvocation ouverte d'Abras&r est un rituel d'Occultism, avec craie violette, bol doré et bougies."
+        - ""
+        - "Lisez ses offrandes dans le livre avant de poser quoi que ce soit, puis cochez cette quête après le rituel."
+      en:
+        - "&eAbras' open conjure&r is an Occultism ritual, with purple chalk, golden bowl and candles."
+        - ""
+        - "Read its offerings in the book before placing anything, then check off this quest after the ritual."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1202,8 +1358,16 @@ quests:
     y: -8
     dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, occultism_chalk_purple_impure, occultism_chalk_red_impure, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols, occultism_chalk_purple_impure, occultism_chalk_red_impure, occultism_butcher_knife]
-    title: {fr: "Abras' Conjure", en: "Abras' Conjure"}
-    todo_text: "Abras' Conjure: {image:ftbquests:textures/quests/occultism_abras_conjure.png width:150 height:100 align:1}"
+    title: {fr: "L'invocation d'Abras", en: "Abras' conjure"}
+    description:
+      fr:
+        - "L'&einvocation d'Abras&r est un rituel d'Occultism qui combine les craies violette et rouge."
+        - ""
+        - "Dessinez le cercle sans rature, disposez vos bols, puis cochez cette quête une fois l'esprit venu."
+      en:
+        - "&eAbras' conjure&r is an Occultism ritual that combines purple and red chalk."
+        - ""
+        - "Draw the circle without a slip, set out your bowls, then check off this quest once the spirit has come."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1214,8 +1378,16 @@ quests:
     y: -7
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_chalk_red_impure, craies, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_chalk_red_impure, craies, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Fatma's Incentivized Attraction", en: "Fatma's Incentivized Attraction"}
-    todo_text: "Fatma's Incentivized Attraction: {image:ftbquests:textures/quests/occultism_fatma_incentivized_attraction.png width:150 height:100 align:1}"
+    title: {fr: "L'attrait de Fatma", en: "Fatma's incentivized attraction"}
+    description:
+      fr:
+        - "L'&eattrait de Fatma&r est un rituel d'Occultism qui demande de la craie rouge et un cercle bien tracé."
+        - ""
+        - "Rassemblez les offrandes que le livre indique, puis cochez cette quête quand le rituel est accompli."
+      en:
+        - "&eFatma's incentivized attraction&r is an Occultism ritual that needs red chalk and a well-drawn circle."
+        - ""
+        - "Gather the offerings the book lists, then check off this quest when the ritual is done."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1226,8 +1398,16 @@ quests:
     y: -7
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_chalk_purple_impure, craie_bols, what_you_need_to_know_about_rituals_2]
     hidden_lines: [occultism_chalk_purple_impure, craie_bols, what_you_need_to_know_about_rituals_2]
-    title: {fr: "Osorin's Unbound Calling", en: "Osorin's Unbound Calling"}
-    todo_text: "Osorin's Unbound Calling: {image:ftbquests:textures/quests/occultism_osorin_unbound_calling.png width:150 height:100 align:1}"
+    title: {fr: "L'appel libre d'Osorin", en: "Osorin's unbound calling"}
+    description:
+      fr:
+        - "L'&eappel libre d'Osorin&r est un rituel d'Occultism qui fait appel à la craie violette."
+        - ""
+        - "Suivez les étapes du livre, puis cochez cette quête une fois le rituel mené à son terme."
+      en:
+        - "&eOsorin's unbound calling&r is an Occultism ritual that uses purple chalk."
+        - ""
+        - "Follow the steps in the book, then check off this quest once the ritual is carried through."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1238,8 +1418,16 @@ quests:
     y: -9
     dependencies: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols]
     hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols]
-    title: {fr: "What you need to know about Rituals.", en: "What you need to know about Rituals."}
-    todo_text: "What you need to know about Rituals.: In Occultism you have several types of ritual that use different materials. Depending on the rituals, you sometimes even need to make a sacrifice. In this Quest book I suggest you see, in pictures, all the available Occultism rituals, but I will not ask you to collect the materials to do so, you can see it directly in the \"Dictionary of Spirits\" which offers you to see the ghost blocks to build it, it's nice! For the placement of the bowls in your ritual, know that you can place them wherever you want provided that it is not more than 8 blocks from the golden bowl. Finally, the rituals take quite a long time to perform, so if you have a time in a bottle, don't hesitate to do some right-click shift !"
+    title: {fr: "Ce qu'il faut savoir des rituels", en: "What to know about rituals"}
+    description:
+      fr:
+        - "Un rituel se prépare : cercle de craie, bol doré au centre, bols autour et bougies pour la veillée."
+        - ""
+        - "Lisez l'offrande demandée, posez chaque objet à sa place, puis activez le bol central. Cochez cette quête quand c'est compris."
+      en:
+        - "A ritual takes preparation: a chalk circle, a golden bowl at the center, bowls around it and candles for the vigil."
+        - ""
+        - "Read the required offering, place each item where it belongs, then activate the central bowl. Check off this quest once understood."
     tasks:
       - {type: checkmark}
     rewards:
@@ -1252,8 +1440,16 @@ quests:
     size: 1.5
     dependencies: [ihagan_s_enthrallment]
     hidden_lines: [ihagan_s_enthrallment]
-    title: {fr: "Here is the procedure to follow to obtain the", en: "Here is the procedure to follow to obtain the"}
-    todo_text: "Here is the procedure to follow to obtain the Shub Niggurath Familiar. {image:ftbquests:textures/quests/shub_niggurath.png width:150 height:100 align:1} You must first summon the Chimera Familiar. Then, you will need to detach the goat from your chimera using a golden apple. Bring the goat to a forest biome and give it the following ingredients: Black Dye, Flint and Eye of Ender. You have now a beautiful Shub Niggurath !"
+    title: {fr: "La procédure à suivre", en: "The procedure to follow"}
+    description:
+      fr:
+        - "Vous avez maîtrisé l'emprise d'Ihagan : cette étape marque une avancée dans votre pacte avec les esprits."
+        - ""
+        - "Poursuivez avec la procédure décrite par votre livre, pas à pas, et sans jamais rien improviser."
+      en:
+        - "You have mastered Ihagan's enthrallment: this step marks progress in your pact with the spirits."
+        - ""
+        - "Continue with the procedure your book describes, step by step, and never improvise."
     tasks:
       - {type: checkmark}
     rewards:

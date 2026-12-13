@@ -4,6 +4,74 @@ Les chapitres d'Histoire (ères 0 à 6) donnent le fil. Les chapitres de branche
 
 Cible : environ 375 quêtes de branches, pour environ 500 au total. Chiffres indicatifs : on préfère moins de quêtes, toutes utiles.
 
+## Organisation depuis 0.2.2-alpha (issue #7)
+
+Le livre a été refait sur le modèle de Ragnamod VII : un chapitre par mod (nommé d'après le mod), une quête par machine ou par objet, des lignes longues par mod, des cadres dessinés autour des multiblocs. Les petits mods sont dans `divers` (« Divers »). Les quêtes déplacées gardent leurs ids FTB par la clé `legacy:` (voir docs/outils/quetes.md). Chapitres retirés, leurs quêtes sont dans un chapitre de mod ou dans `divers` : `ars_ext`, `botany`, `confort`, `create_extra`, `cuisine`, `equipement`, `explorateur`, `fermes`, `haute_technologie`, `manteau`, `stockage_plus`.
+
+Tableau généré par le script de la mission (chapitre, nombre de quêtes, quête qui ouvre le chapitre) :
+
+| Groupe | Id | Chapitre | Quêtes | Ouvert par |
+|---|---|---|---|---|
+| Commencer ici | `accueil` | Commencer ici | 12 | début |
+| Commencer ici | `feuille_de_route` | Feuille de route | 60 | `mecanique:intro` |
+| Histoire | `naufrage` | Ère 0 : Naufrage | 34 | début |
+| Histoire | `oxygene` | Ère 0 : Respirer | 11 | `naufrage:reveil` |
+| Histoire | `atmosphere` | Ère 1 : Atmosphère | 23 | `naufrage:coeur` |
+| Histoire | `hydrosphere` | Ère 2 : Hydrosphère | 29 | `atmosphere:palier1` |
+| Histoire | `biosphere` | Ère 3 : Biosphère | 33 | `hydrosphere:palier2` |
+| Histoire | `magnetosphere` | Ère 4 : Magnétosphère | 36 | `biosphere:palier3` |
+| Histoire | `eveil` | Ère 5 : Éveil | 26 | `magnetosphere:palier4` |
+| Histoire | `synthese` | Ère 6 : Synthèse | 20 | `eveil:palier5` |
+| Histoire | `moteur_stellaire` | Ère finale : le Moteur | 17 | `synthese:suite` |
+| Grandes œuvres | `oeuvre_cuve` | La Cuve glacée | 11 | `naufrage:coeur` |
+| Grandes œuvres | `oeuvre_moulin` | Le Moulin | 15 | `atmosphere:mecanisme` |
+| Grandes œuvres | `oeuvre_mine` | La Mine d'ysorite | 14 | `hydrosphere:circuit` |
+| Grandes œuvres | `oeuvre_arche` | L'Arche verte | 16 | `biosphere:appareil` |
+| Grandes œuvres | `oeuvre_centrale` | La Centrale | 14 | `magnetosphere:bobine` |
+| Grandes œuvres | `oeuvre_archive` | L'Archive ouverte | 14 | `eveil:decode` |
+| Grandes œuvres | `oeuvre_reacteur` | Le Réacteur-Cœur | 14 | `synthese:synthese` |
+| Guides pas à pas | `guide_minerais` | Multiplier les minerais | 25 | `hydrosphere:maille_fer` |
+| Guides pas à pas | `guide_machines` | Les grosses machines | 11 | `biosphere:circuit_meka` |
+| Guides pas à pas | `guide_nucleaire` | Le nucléaire pas à pas | 15 | `magnetosphere:tempetes` |
+| Guides pas à pas | `minerais` | Minerais | 25 | `hydrosphere:maille_fer` |
+| Guides pas à pas | `energie` | Énergie | 34 | `hydrosphere:courant` |
+| Résonance | `source` | Ars Nouveau | 69 | `biosphere:livre` |
+| Résonance | `esprits` | Occultism | 71 | `biosphere:echo` |
+| Résonance | `ames_sorts` | Malum | 25 | `magnetosphere:nether` |
+| Résonance | `botania` | Botania | 84 | `biosphere:bio` |
+| Résonance | `arcanus` | Forbidden & Arcanus | 32 | `magnetosphere:arcane` |
+| Résonance | `psi` | Psi | 23 | `magnetosphere:alliage` |
+| Résonance | `sang` | EvilCraft | 31 | `magnetosphere:nether` |
+| Résonance | `aura` | Nature's Aura | 20 | `biosphere:circuit_org` |
+| Vie | `agriculture` | Mystical Agriculture | 81 | `naufrage:spiruline` |
+| Vie | `poulets` | Chickens | 69 | `agriculture:elevage` |
+| Technologie | `mecanique` | Create | 110 | `atmosphere:andesite` |
+| Technologie | `industrie` | Immersive Engineering | 110 | `hydrosphere:annonce` |
+| Technologie | `stockage` | Applied Energistics 2 | 101 | `magnetosphere:reseau` |
+| Technologie | `logistique` | RFTools et XNet | 15 | `hydrosphere:circuit` |
+| Technologie | `enderio` | Ender IO | 22 | `biosphere:circuit_meka` |
+| Technologie | `integrated` | Integrated Dynamics | 17 | `magnetosphere:circuits_av` |
+| Technologie | `reacteurs` | Extreme Reactors | 15 | `eveil:orbe` |
+| Technologie | `ordinateurs` | CC: Tweaked | 20 | `eveil:decode` |
+| Technologie | `industrial_foregoing` | Industrial Foregoing | 39 | `biosphere:plastique` |
+| Technologie | `powah` | Powah | 39 | `magnetosphere:processeur` |
+| Technologie | `alchimie` | Alchemistry | 136 | `magnetosphere:processeur` |
+| Technologie | `draconic_evolution` | Draconic Evolution | 67 | `eveil:decode` |
+| Technologie | `mekanism` | Mekanism | 127 | `biosphere:circuit_meka` |
+| Technologie | `divers` | Divers | 258 | `agriculture:serre` |
+| Technologie | `oritech` | Oritech | 20 | `magnetosphere:tempetes` |
+| Technologie | `nuclearcraft` | NuclearCraft | 9 | `oritech:intro` |
+| Technologie | `hostilenetworks` | Hostile Neural Networks | 21 | `oritech:intro` |
+| Technologie | `pneumaticcraft` | PneumaticCraft | 54 | `industrie:intro` |
+| Exploration | `ysora` | Ysora | 22 | `naufrage:reveil` |
+| Exploration | `espace` | Ad Astra | 34 | `eveil:nasa` |
+| Exploration | `portes` | Les Portes | 30 | `eveil:calme` |
+| Exploration | `undergarden` | The Undergarden | 9 | `hydrosphere:circuit` |
+| Combat | `gardiens` | Gardiens | 39 | `magnetosphere:tempetes` |
+| Hélion | `contrats` | Contrats Hélion | 36 | `hydrosphere:courant` |
+
+Le plan ci-dessous est l'ancien plan par thème, gardé pour l'historique.
+
 ## Règles communes
 
 - Chaque chapitre commence par une quête d'introduction (coche) qui dit à quoi sert le domaine dans l'histoire d'Ysora et ce qu'il débloque.

@@ -4,6 +4,13 @@ icon: exdeorum:oak_barrel
 order: 19
 title: {fr: "Divers", en: "Miscellaneous"}
 subtitle: {fr: "Petits mods utiles : stockage, confort, outils, cuisine", en: "Handy small mods: storage, comfort, tools, cooking"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/cadre_8x10.png", x: -1, y: -1, width: 8, height: 10, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/cadre_8x10.png", x: 6.5, y: -1, width: 8, height: 10, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/cadre_8x10.png", x: -8.5, y: -1, width: 8, height: 10, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/cadre_14x6_5.png", x: -1, y: 6.5, width: 14, height: 6.5, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/cadre_7x6_5.png", x: 8.5, y: 6.5, width: 7, height: 6.5, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/cadre_7x6_5.png", x: -10.5, y: 6.5, width: 7, height: 6.5, order: -2}
 quests:
   - id: batterie
     x: -13
@@ -3958,6 +3965,8 @@ quests:
     todo_text: "Silver Furnace: The Silver Furnace use 140 ticks to smelt something."
     tasks:
       - {type: item, item: ironfurnaces:silver_furnace}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ironfurnaces_gold_furnace
     x: -3
@@ -4037,6 +4046,8 @@ quests:
     todo_text: "Million Furnace: The Rainbow Furnace use 20 ticks to smelt something, but smelt an entire stack."
     tasks:
       - {type: item, item: ironfurnaces:million_furnace}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ironfurnaces_item_heater
     x: 4
@@ -4246,6 +4257,8 @@ quests:
     todo_text: "Personal Shrinking Device: The Personal Shrinking Device allows you to enter and exit your compact machine. {image:ftbquests:textures/quests/compact_crafting.png width:150 height:100 align:1} Field Projectors are used to miniaturize your compact machines and other craft. You don't have to make the biggest size, just a 9x9 is sufficient for all crafts."
     tasks:
       - {type: item, item: compactmachines:personal_shrinking_device}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tag_comforts_sleeping_bags
     x: -2.5
@@ -4283,6 +4296,8 @@ quests:
     todo_text: "Netherite Monstrosity: You need to find the Soul Blacksmith structure to fight the Netherite Monstrosity. {image:ftbquests:textures/quests/cataclysm_netherite_monstrosity.png width:150 height:100 align:1}"
     tasks:
       - {type: kill, entity: cataclysm:netherite_monstrosity}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cataclysm_monstrous_horn
     x: 4
@@ -4307,6 +4322,8 @@ quests:
     todo_text: "Ignited Revenant: The Ignited Revenant is found in the Burning Arena. It's in this place you can fight also the Ignis. {image:ftbquests:textures/quests/cataclysm_ignited.png width:150 height:100 align:1}"
     tasks:
       - {type: kill, entity: cataclysm:ignited_revenant}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cataclysm_burning_ashes
     x: 5.5
@@ -4316,6 +4333,8 @@ quests:
     todo_text: "Burning Ashes: The Ignited Revenant drop Burning Ashes."
     tasks:
       - {type: item, item: cataclysm:burning_ashes}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cataclysm_ignitium_ingot
     x: 6.5
@@ -4336,6 +4355,8 @@ quests:
     todo_text: "Ignis: To summon the Ignis you need to use a Burning Ashes on the Altar Of Fire. {image:ftbquests:textures/quests/cataclysm_ignis.png width:150 height:100 align:1}"
     tasks:
       - {type: kill, entity: cataclysm:ignis}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cataclysm_void_core
     x: 7.5
@@ -4357,6 +4378,8 @@ quests:
     todo_text: "Ender Golem: The Ender Golem is found in the Ruined Citadel, in the End. {image:ftbquests:textures/quests/cataclysm_ender_golem.png width:150 height:100 align:1}"
     tasks:
       - {type: kill, entity: cataclysm:ender_golem}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cataclysm_gauntlet_of_guard
     x: 9
@@ -4380,6 +4403,8 @@ quests:
     todo_text: "Ender Guardian: The Ender Guardian is found in the Ruined Citadel, in the End. {image:ftbquests:textures/quests/cataclysm_ender_guardian.png width:150 height:100 align:1}"
     tasks:
       - {type: kill, entity: cataclysm:ender_guardian}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: torchmaster_megatorch
     x: -0.5
@@ -4406,31 +4431,6 @@ quests:
       - {type: item, item: custommachinery:custom_machine_item}
     rewards:
       - {type: item, item: minecraft:writable_book}
-
-  - id: on_this_pack_tinkers_construct_is_much_more
-    x: 7
-    y: 6
-    shape: ysora_console_hex
-    size: 2
-    dependencies: [batterie]
-    hidden_lines: [batterie]
-    title: {fr: "On this pack Tinkers' Construct is much more", en: "On this pack Tinkers' Construct is much more"}
-    icon: architects_palette:hazard_sign
-    todo_text: "On this pack Tinkers' Construct is much more powerful and the possibility of upgrading your tools has been made easier to overcome the ease of having enchantments easily with Aoptheosis. The Improvable modifier allows you to have Tool Leveling on your tools, it can go up to 15 levels and will give you random stats in addition to an upgrade or ability slot each level (50/50). In addition to that, you can get more slots with Creative slot obtainable after Mythic Botany using Tinkers crystals. You'll also be able to find new modifiers in this pack, you have a quest with only a checkmark to give you additional information concerning the new modifiers."
-    tasks:
-      - {type: checkmark}
-
-  - id: here_is_a_list_of_all_the_new_modifier_you_can
-    x: 7
-    y: 8
-    dependencies: [on_this_pack_tinkers_construct_is_much_more]
-    title: {fr: "Here is a list of all the new modifier, you can", en: "Here is a list of all the new modifier, you can"}
-    icon: reliquary:magicbane
-    todo_text: "Here is a list of all the new modifier, you can also check \"modifier\" in JEI. §9Boon Of The Earth§r = Drops Ores mining stone §bCapturing§r = Have a chance to drop a spawn egg killing a mob §9Experience Harvester§r = Drop extra experience when killing a mob §bMending§r = Work like vanilla §9Nature's Mend§r = Repairs tools using Aura §bOverpowered§r = Increase significantly your stats. §9Reaper§r = Have a chance to drop a Draconic soul killing a mob §bReliquary Drop§r = Increases chance of Reliquary drops §9Soul Reaper§r = Grants additional soul per kill §bTeleportation§r = Teleport you in a short range and to Travel Anchor §9Teleportation Range§r = Increase the range to teleport on a Travel Anchor §bVengeance§r = Using a tool will spawn Vengeance Spirits"
-    tasks:
-      - {type: checkmark}
-    rewards:
-      - {type: item, item: culturaldelights:rice_ball}
 
   - id: sophisticatedstorage_copper_shulker_box
     x: -9

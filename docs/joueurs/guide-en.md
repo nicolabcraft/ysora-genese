@@ -61,31 +61,69 @@ Useful details:
 
 ## 4. The quest book branches
 
-The book has 24 chapters, 541 quests and 7 groups. Story chapters follow the eras. The other chapters unlock when one specific quest is done.
+The book has 57 chapters, 2364 quests and 10 groups. Story chapters follow the eras. The other chapters are named after their mod (Create, Mekanism, Botania...): one quest per machine or item, laid out in rows. Small mods are gathered in "Miscellaneous". Each chapter opens once a given quest is done. The "Roadmap" gives one gate and one trophy per chapter.
 
-| Group | Chapter | Topic | Unlocks after quest |
-|---|---|---|---|
-| Story | Era 0 to Era 6 | the thread of the Genesis Core (7 chapters) | the previous era |
-| Story | Final era: the Stellar Engine | relight the star, final boss | `synthese:suite` |
-| Technology | Mechanics | Create | `atmosphere:andesite` (andesite alloy) |
-| Technology | Industry | Immersive Engineering, PneumaticCraft | `hydrosphere:annonce` |
-| Technology | Ores | ore processing | `hydrosphere:maille_fer` |
-| Technology | Energy | generators, reactors | `hydrosphere:courant` |
-| Technology | Storage | chests, AE2 and beyond | `atmosphere:exigences` |
-| Technology | High technology | Oritech, Alchemistry, NuclearCraft, neural networks, Draconic Evolution | `magnetosphere:tempetes` |
-| Resonance | The Song of the Source | Ars Nouveau | `biosphere:livre` |
-| Resonance | The Watchers | Occultism | `biosphere:echo` |
-| Resonance | Souls and Spells | Malum, Iron's Spells | `magnetosphere:nether` |
-| Life | Sowing on ash | greenhouses, cooking, husbandry | `naufrage:spiruline` |
-| Life | Ysora's Chickens | resource chickens (Modern Chickens) | `agriculture:elevage` |
-| Exploration | Ysora | biomes, meteorites, ruins | `naufrage:reveil` |
-| Exploration | Space | Ad Astra rockets | `eveil:nasa` |
-| Exploration | The Gates | Gates of the Architects | `eveil:calme` |
-| Combat | Gear | weapons, armor, rarities, relics | `naufrage:fer` |
-| Combat | Guardians | Gateways assaults, Cataclysm bosses | `magnetosphere:tempetes` |
-| Helion | Helion Contracts | repeatable contracts, credits | `hydrosphere:courant` |
+| Group | Chapter | Topic | Quests | Opens after |
+|---|---|---|---|---|
+| Start here | Start here | Read this first: the story, the commands, the emergency suit, your links | 12 | start |
+| Start here | Roadmap | One gate per chapter, a trophy once it is done | 60 | `mecanique:intro` |
+| Story | Era 0: Shipwreck | First chapter to open. Ysora is dead, you are not, yet. | 34 | start |
+| Story | Era 0: Breathing | Second chapter of era 0: the air, the tree, the suit | 11 | `naufrage:reveil` |
+| Story | Era 1: Atmosphere | A first breath of air | 23 | `naufrage:coeur` |
+| Story | Era 2: Hydrosphere | Steel, current and pressure | 29 | `atmosphere:palier1` |
+| Story | Era 3: Biosphere | Bringing life into being | 33 | `hydrosphere:palier2` |
+| Story | Era 4: Magnetosphere | Stopping the solar storms | 36 | `biosphere:palier3` |
+| Story | Era 5: Awakening | Leaving Ysora, waking the Gates | 26 | `magnetosphere:palier4` |
+| Story | Era 6: Synthesis | Marrying human science with the Architects' | 20 | `eveil:palier5` |
+| Story | Final era: the Engine | Relight Ysora's star | 17 | `synthese:suite` |
+| Great works | The Glacial Vat | Keeping water on a planet that drinks it | 11 | `naufrage:coeur` |
+| Great works | The Mill | Twelve rotors to stir the sky | 15 | `atmosphere:mecanisme` |
+| Great works | The Ysorite Mine | Ysora's alloy, melted in the arc furnace | 14 | `hydrosphere:circuit` |
+| Great works | The Green Ark | Eight keystones, one seed, an arch of life | 16 | `biosphere:appareil` |
+| Great works | The Power Plant | Four stabilizers to hold back the storms | 14 | `magnetosphere:bobine` |
+| Great works | The Open Archive | Finally reading what the Architects wrote | 14 | `eveil:decode` |
+| Great works | The Heart Reactor | A core forged so that Ysora's core answers | 14 | `synthese:synthese` |
+| Step-by-step guides | Multiply every ore | From ore chunk to crystal: x2, x3, x4, x5, then metal by metal | 25 | `hydrosphere:maille_fer` |
+| Step-by-step guides | The big machines | Multiblocks, digital miner, big tanks: build big without getting lost | 11 | `biosphere:circuit_meka` |
+| Step-by-step guides | Nuclear step by step | From uranium ore to the Mekanism fission reactor, with safety rules | 15 | `magnetosphere:tempetes` |
+| Step-by-step guides | Ores | From pebble to ingot: double, triple, multiply | 25 | `hydrosphere:maille_fer` |
+| Step-by-step guides | Energy | From the first alternator to the reactor: produce, store, choose | 34 | `hydrosphere:courant` |
+| Resonance | Ars Nouveau | Ars Nouveau, the voice of the Architects | 69 | `biosphere:livre` |
+| Resonance | Occultism | Occultism, the spirits that work for you | 71 | `biosphere:echo` |
+| Resonance | Malum | Malum: souls, the Resonance of battle | 25 | `magnetosphere:nether` |
+| Resonance | Botania | Botania: magic flowers, mana, manasteel and terrasteel | 84 | `biosphere:bio` |
+| Resonance | Forbidden & Arcanus | Forbidden and Arcanus, Apothic Enchanting | 32 | `magnetosphere:arcane` |
+| Resonance | Psi | Psi: a casting device you build and program | 23 | `magnetosphere:alliage` |
+| Resonance | EvilCraft | EvilCraft, Reliquary Reincarnations | 31 | `magnetosphere:nether` |
+| Resonance | Nature's Aura | Nature's Aura: altar, bottles, ancient tree, caches and generators | 20 | `biosphere:circuit_org` |
+| Life | Mystical Agriculture | Resource seeds, greenhouses and crops | 81 | `naufrage:spiruline` |
+| Life | Chickens | A henhouse that lays resources | 69 | `agriculture:elevage` |
+| Technology | Create | Create: the force that turns | 110 | `atmosphere:andesite` |
+| Technology | Immersive Engineering | Immersive Engineering: steel, wires and multiblocks | 110 | `hydrosphere:annonce` |
+| Technology | Applied Energistics 2 | From chests to quantum cells: storing, sorting, automating | 101 | `magnetosphere:reseau` |
+| Technology | RFTools and XNet | XNet, Modular Routers, Entangled | 15 | `hydrosphere:circuit` |
+| Technology | Ender IO | Alloys, conduits, capacitors, souls | 22 | `biosphere:circuit_meka` |
+| Technology | Integrated Dynamics | Integrated Dynamics, tunnels, terminals, scripts | 17 | `magnetosphere:circuits_av` |
+| Technology | Extreme Reactors | Modular reactor, turbine, energizer | 15 | `eveil:orbe` |
+| Technology | CC: Tweaked | CC: Tweaked, Advanced Peripherals, Create bridge | 20 | `eveil:decode` |
+| Technology | Industrial Foregoing | Industrial Foregoing: frames, fields, ranches and laser drill | 39 | `biosphere:plastique` |
+| Technology | Powah | Powah: panels, generators, cells, cables and reactor | 39 | `magnetosphere:processeur` |
+| Technology | Alchemistry | Alchemistry: dissolver, combiner, compactor, fission and fusion | 136 | `magnetosphere:processeur` |
+| Technology | Draconic Evolution | Draconic power | 67 | `eveil:decode` |
+| Technology | Mekanism | Mekanism machines and factories | 127 | `biosphere:circuit_meka` |
+| Technology | Miscellaneous | Handy small mods: storage, comfort, tools, cooking | 258 | `agriculture:serre` |
+| Technology | Oritech | Heavy machines and the accelerator | 20 | `magnetosphere:tempetes` |
+| Technology | NuclearCraft | Fission, fusion and accelerators | 9 | `oritech:intro` |
+| Technology | Hostile Neural Networks | Simulate creatures for their loot | 21 | `oritech:intro` |
+| Technology | PneumaticCraft | Compressed air, tubes and drones | 54 | `industrie:intro` |
+| Exploration | Ysora | Craters, meteorites, ruins | 22 | `naufrage:reveil` |
+| Exploration | Ad Astra | Rockets, oxygen, metals from elsewhere | 34 | `eveil:nasa` |
+| Exploration | The Gates | Mantle, Sylve, Void | 30 | `eveil:calme` |
+| Exploration | The Undergarden | An underground dimension: relegated ores and bosses | 9 | `hydrosphere:circuit` |
+| Combat | Guardians | Assaults, bosses, Architect Fragments | 39 | `magnetosphere:tempetes` |
+| Helion | Helion Contracts | Deliver, get paid, ask no questions | 36 | `hydrosphere:courant` |
 
-The book is available in French and English. High technology serves the late game. It leads to Draconic Evolution, whose cores are required at stage 6 and for the Stellar Engine rings.
+The book is available in French and English. Oritech, NuclearCraft and Draconic Evolution serve the late game. Draconic Evolution cores are required at stage 6 and for the Stellar Engine rings.
 
 ## 5. Systems unique to this pack
 
@@ -269,13 +307,13 @@ The first victory relights Ysora's star for good. VESTA closes the story in fron
 
 ### After the ending
 
-The book stays open. A new offering restarts the fight, harder: the Silence level goes up by 1 with each victory, and each level adds 25% health and damage. From the second victory on, the Heart also drops a Trophy of the Silence (a decorative block). The command `/gscore silence level` (admin) shows the level. Helion contracts stay available, and the "High technology" chapter gives you plenty to build.
+The book stays open. A new offering restarts the fight, harder: the Silence level goes up by 1 with each victory, and each level adds 25% health and damage. From the second victory on, the Heart also drops a Trophy of the Silence (a decorative block). The command `/gscore silence level` (admin) shows the level. Helion contracts stay available, and the Oritech, NuclearCraft and Draconic Evolution chapters give you plenty to build.
 
 ## 8. Tips
 
 **Energy.**
 - Stages ask for a lot of FE, and the Engine rings even more (up to 2 billion each). Plan some storage before you start a stage.
-- The "Energy" chapter offers several paths: Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft. High technology adds more (Oritech, Draconic Evolution).
+- The "Energy" chapter offers several paths: Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft. The Oritech and Draconic Evolution chapters add more.
 - A pylon only spends energy when it actually changes something.
 - Before stage 4, solar storms return every 30 minutes on average.
 
