@@ -1,0 +1,2220 @@
+{
+ "genere": "2026-12-13",
+ "cible_total": 1500,
+ "notes": "Une ligne par paire (chapitre RVII, chapitre Ysora). Un chapitre RVII réparti (get_back_to_earth, miscellaneous) a une ligne par cible, choisie par l'espace de noms (route_ns) de la première tâche objet ; defaut=true reçoit le reste. Un chapitre Ysora alimenté par plusieurs chapitres RVII a une ligne principal=true dont quetes_visees inclut ysora_actuel ; la cible complète d'un chapitre est dans cibles_ysora. faisables = quêtes dont les mods existent dans Ysora (ou sans objet) ; deja_couvertes = objets déjà visés par une quête Ysora ; candidats = faisables non couvertes. Les cibles sont arrondies au plus fort reste pour que total_vise soit exact.",
+ "source": {
+  "rvii_quetes": 2159,
+  "rvii_chapitres": 35,
+  "ysora_quetes": 1069,
+  "ysora_chapitres": 60,
+  "ysora_commit": "6fcadeb"
+ },
+ "parametres": {
+  "echelle_taux": 0.511,
+  "taux_base": 0.75
+ },
+ "substitutions_ns": {
+  "beyond_earth": "ad_astra",
+  "beyond_earth_giselle_addon": "ad_astra_giselle_addon",
+  "exnihilosequentia": "exdeorum",
+  "createsifter": "exdeorum"
+ },
+ "groupes_rvii": [
+  {
+   "id": "",
+   "titre": "(aucun groupe : chapter_groups.snbt est vide, l'ordre vient de order_index)",
+   "chapitres": [
+    "welcome",
+    "progression",
+    "get_back_to_earth",
+    "miscellaneous",
+    "ars_nouveau",
+    "create",
+    "chickens",
+    "mystical_agriculture",
+    "add_astra",
+    "nature_aura",
+    "botania",
+    "biomancy",
+    "evilcraft",
+    "hexerei",
+    "blue_skies",
+    "occultism",
+    "blood_magic",
+    "spirits",
+    "forbidden_and_arcanus",
+    "immersive_engineering",
+    "ae2",
+    "psi",
+    "thermal",
+    "powah",
+    "ftb_industrial_contraption",
+    "pneumaticcraft",
+    "rftools_and_co",
+    "industrial_foregoing",
+    "mekanism",
+    "hostil_neural_networks",
+    "alchemistry",
+    "draconic_evolution",
+    "extended_crafting",
+    "end_game",
+    "creative_stuff"
+   ]
+  }
+ ],
+ "chapitres": [
+  {
+   "rvii": "welcome",
+   "rvii_titre": "Welcome",
+   "rvii_ordre": 0,
+   "rvii_quetes": 10,
+   "rvii_quetes_chapitre": 10,
+   "ysora": "accueil",
+   "ysora_nouveau": false,
+   "groupe_ysora": "depart",
+   "mods_requis": [],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 12,
+   "ysora_actuel": 9,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 10,
+   "deja_couvertes": 0,
+   "candidats": 10,
+   "statuts": {
+    "neutre": 10
+   },
+   "remarque": "10 quêtes de lecture (équipe, joueur factice, remerciements) : l'accueil Ysora garde sa mise en page, passe à 12 quêtes de lecture et de consignes"
+  },
+  {
+   "rvii": "progression",
+   "rvii_titre": "Progression",
+   "rvii_ordre": 1,
+   "rvii_quetes": 62,
+   "rvii_quetes_chapitre": 62,
+   "ysora": "feuille_de_route",
+   "ysora_nouveau": true,
+   "groupe_ysora": "depart",
+   "mods_requis": [],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 30,
+   "ysora_actuel": 0,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 62,
+   "deja_couvertes": 0,
+   "candidats": 62,
+   "statuts": {
+    "neutre": 62
+   },
+   "remarque": "31 portes (une par mod, case cochée à la main) et 31 trophées, grille de 11 par 6 : modèle de la feuille de route Ysora (une porte par chapitre de mod, un trophée par chapitre terminé)"
+  },
+  {
+   "rvii": "get_back_to_earth",
+   "rvii_titre": "Destination Moon",
+   "rvii_ordre": 2,
+   "rvii_quetes": 52,
+   "rvii_quetes_chapitre": 82,
+   "ysora": "naufrage",
+   "ysora_nouveau": false,
+   "groupe_ysora": "histoire",
+   "mods_requis": [
+    "create",
+    "createaddition",
+    "exdeorum",
+    "immersiveengineering",
+    "mekanism",
+    "naturesaura",
+    "twilightforest"
+   ],
+   "mods_absents": [
+    "ftbic",
+    "hexerei",
+    "immersivepetroleum",
+    "ragnamod_seven",
+    "tconstruct",
+    "telepastries",
+    "woodenbucket"
+   ],
+   "mods_substitues": {
+    "createsifter": "exdeorum",
+    "exnihilosequentia": "exdeorum"
+   },
+   "quetes_visees": 33,
+   "ysora_actuel": 26,
+   "principal": true,
+   "route_ns": [],
+   "defaut": true,
+   "faisables": 32,
+   "deja_couvertes": 13,
+   "candidats": 19,
+   "statuts": {
+    "neutre": 3,
+    "pack": 6,
+    "ok_mod": 12,
+    "ok_item": 17,
+    "absent": 14
+   },
+   "remarque": "reprise de 36 % des 19 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns). absents : ftbic, hexerei, immersivepetroleum, ragnamod_seven, tconstruct, telepastries"
+  },
+  {
+   "rvii": "get_back_to_earth",
+   "rvii_titre": "Destination Moon",
+   "rvii_ordre": 2,
+   "rvii_quetes": 14,
+   "rvii_quetes_chapitre": 82,
+   "ysora": "ames_sorts",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "malum"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 30,
+   "ysora_actuel": 26,
+   "principal": true,
+   "route_ns": [
+    "malum"
+   ],
+   "defaut": false,
+   "faisables": 14,
+   "deja_couvertes": 4,
+   "candidats": 10,
+   "statuts": {
+    "ok_item": 12,
+    "ok_mod": 2
+   },
+   "remarque": "reprise de 36 % des 10 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns)"
+  },
+  {
+   "rvii": "get_back_to_earth",
+   "rvii_titre": "Destination Moon",
+   "rvii_ordre": 2,
+   "rvii_quetes": 9,
+   "rvii_quetes_chapitre": 82,
+   "ysora": "espace",
+   "ysora_nouveau": false,
+   "groupe_ysora": "exploration",
+   "mods_requis": [
+    "ad_astra"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {
+    "beyond_earth": "ad_astra"
+   },
+   "quetes_visees": 3,
+   "ysora_actuel": 24,
+   "principal": false,
+   "route_ns": [
+    "beyond_earth",
+    "beyond_earth_giselle_addon",
+    "ad_astra"
+   ],
+   "defaut": false,
+   "faisables": 9,
+   "deja_couvertes": 0,
+   "candidats": 9,
+   "statuts": {
+    "ok_mod": 8,
+    "ok_item": 1
+   },
+   "remarque": "reprise de 36 % des 9 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns)"
+  },
+  {
+   "rvii": "get_back_to_earth",
+   "rvii_titre": "Destination Moon",
+   "rvii_ordre": 2,
+   "rvii_quetes": 7,
+   "rvii_quetes_chapitre": 82,
+   "ysora": "undergarden",
+   "ysora_nouveau": false,
+   "groupe_ysora": "exploration",
+   "mods_requis": [
+    "undergarden"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 7,
+   "ysora_actuel": 6,
+   "principal": true,
+   "route_ns": [
+    "undergarden"
+   ],
+   "defaut": false,
+   "faisables": 7,
+   "deja_couvertes": 3,
+   "candidats": 4,
+   "statuts": {
+    "ok_item": 7
+   },
+   "remarque": "reprise de 36 % des 4 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns)"
+  },
+  {
+   "rvii": "miscellaneous",
+   "rvii_titre": "Miscellaneous",
+   "rvii_ordre": 3,
+   "rvii_quetes": 79,
+   "rvii_quetes_chapitre": 160,
+   "ysora": "confort",
+   "ysora_nouveau": false,
+   "groupe_ysora": "vie",
+   "mods_requis": [
+    "akashictome",
+    "apotheosis",
+    "architects_palette",
+    "bhc",
+    "buildinggadgets",
+    "chipped",
+    "clickmachine",
+    "comforts",
+    "compactmachines",
+    "dummmmmmy",
+    "explorerscompass",
+    "farmingforblockheads",
+    "framedblocks",
+    "morphtool",
+    "naturescompass",
+    "scannable",
+    "snad",
+    "tempad",
+    "tiab",
+    "torchmaster",
+    "waystones"
+   ],
+   "mods_absents": [
+    "cable_facades",
+    "camera",
+    "chickenchunks",
+    "compactcrafting",
+    "constructionwand",
+    "enderchests",
+    "endertanks",
+    "engineersdecor",
+    "javd",
+    "miniutilities",
+    "nomowanderer",
+    "ragnamod_seven",
+    "rainshield",
+    "simplemagnets",
+    "solarflux",
+    "summoningrituals",
+    "supercircuitmaker",
+    "tconstruct",
+    "toolbelt",
+    "travel_anchors",
+    "wormhole"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 17,
+   "ysora_actuel": 9,
+   "principal": true,
+   "route_ns": [],
+   "defaut": true,
+   "faisables": 33,
+   "deja_couvertes": 8,
+   "candidats": 25,
+   "statuts": {
+    "neutre": 7,
+    "ok_item": 20,
+    "ok_mod": 6,
+    "absent": 43,
+    "pack": 3
+   },
+   "remarque": "reprise de 31 % des 25 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns). absents : cable_facades, camera, chickenchunks, compactcrafting, constructionwand, enderchests"
+  },
+  {
+   "rvii": "miscellaneous",
+   "rvii_titre": "Miscellaneous",
+   "rvii_ordre": 3,
+   "rvii_quetes": 55,
+   "rvii_quetes_chapitre": 160,
+   "ysora": "stockage",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "compactmachines",
+    "entangled",
+    "fluxnetworks",
+    "functionalstorage",
+    "laserio",
+    "modularrouters",
+    "pipez",
+    "sophisticatedbackpacks",
+    "sophisticatedstorage"
+   ],
+   "mods_absents": [
+    "dankstorage"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 12,
+   "ysora_actuel": 40,
+   "principal": false,
+   "route_ns": [
+    "sophisticatedstorage",
+    "sophisticatedbackpacks",
+    "functionalstorage",
+    "laserio",
+    "pipez",
+    "dankstorage",
+    "compactmachines",
+    "entangled",
+    "modularrouters",
+    "fluxnetworks",
+    "xnet"
+   ],
+   "defaut": false,
+   "faisables": 47,
+   "deja_couvertes": 8,
+   "candidats": 39,
+   "statuts": {
+    "ok_item": 41,
+    "absent": 8,
+    "ok_mod": 6
+   },
+   "remarque": "reprise de 31 % des 39 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns). absents : dankstorage"
+  },
+  {
+   "rvii": "miscellaneous",
+   "rvii_titre": "Miscellaneous",
+   "rvii_ordre": 3,
+   "rvii_quetes": 10,
+   "rvii_quetes_chapitre": 160,
+   "ysora": "gardiens",
+   "ysora_nouveau": false,
+   "groupe_ysora": "combat",
+   "mods_requis": [
+    "cataclysm"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 21,
+   "ysora_actuel": 19,
+   "principal": true,
+   "route_ns": [
+    "cataclysm"
+   ],
+   "defaut": false,
+   "faisables": 5,
+   "deja_couvertes": 0,
+   "candidats": 5,
+   "statuts": {
+    "pack": 5,
+    "ok_item": 5
+   },
+   "remarque": "reprise de 31 % des 5 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "miscellaneous",
+   "rvii_titre": "Miscellaneous",
+   "rvii_ordre": 3,
+   "rvii_quetes": 16,
+   "rvii_quetes_chapitre": 160,
+   "ysora": "fermes",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "ironfurnaces",
+    "itemcollectors",
+    "mob_grinding_utils"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 11,
+   "ysora_actuel": 6,
+   "principal": true,
+   "route_ns": [
+    "mob_grinding_utils",
+    "itemcollectors",
+    "ironfurnaces"
+   ],
+   "defaut": false,
+   "faisables": 16,
+   "deja_couvertes": 0,
+   "candidats": 16,
+   "statuts": {
+    "ok_item": 15,
+    "ok_mod": 1
+   },
+   "remarque": "reprise de 31 % des 16 candidates (faisables et non couvertes dans Ysora). chapitre RVII réparti par espace de noms (voir route_ns)"
+  },
+  {
+   "rvii": "ars_nouveau",
+   "rvii_titre": "Ars Nouveau",
+   "rvii_ordre": 4,
+   "rvii_quetes": 47,
+   "rvii_quetes_chapitre": 47,
+   "ysora": "source",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "ars_nouveau"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 42,
+   "ysora_actuel": 38,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 46,
+   "deja_couvertes": 35,
+   "candidats": 11,
+   "statuts": {
+    "neutre": 5,
+    "ok_item": 40,
+    "ok_mod": 1,
+    "pack": 1
+   },
+   "remarque": "reprise de 38 % des 11 candidates (faisables et non couvertes dans Ysora). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "create",
+   "rvii_titre": "Create",
+   "rvii_ordre": 5,
+   "rvii_quetes": 96,
+   "rvii_quetes_chapitre": 96,
+   "ysora": "mecanique",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "ars_creo",
+    "create",
+    "create_enchantment_industry",
+    "createaddition",
+    "sliceanddice"
+   ],
+   "mods_absents": [
+    "createqol",
+    "ftbic"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 47,
+   "ysora_actuel": 40,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 93,
+   "deja_couvertes": 76,
+   "candidats": 17,
+   "statuts": {
+    "ok_item": 91,
+    "ok_mod": 2,
+    "absent": 3
+   },
+   "remarque": "reprise de 38 % des 17 candidates (faisables et non couvertes dans Ysora). absents : createqol, ftbic"
+  },
+  {
+   "rvii": "chickens",
+   "rvii_titre": "Chickens",
+   "rvii_ordre": 6,
+   "rvii_quetes": 190,
+   "rvii_quetes_chapitre": 190,
+   "ysora": "poulets",
+   "ysora_nouveau": false,
+   "groupe_ysora": "vie",
+   "mods_requis": [
+    "chickens",
+    "forbidden_arcanus"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 67,
+   "ysora_actuel": 48,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 190,
+   "deja_couvertes": 2,
+   "candidats": 188,
+   "statuts": {
+    "ok_item": 2,
+    "ok_mod": 188
+   },
+   "remarque": "190 quêtes dont 188 sont une race de poulet : on garde un jalon par famille, pas une quête par race. reprise de 10 % des 188 candidates (faisables et non couvertes dans Ysora)"
+  },
+  {
+   "rvii": "mystical_agriculture",
+   "rvii_titre": "Mystical Agriculture",
+   "rvii_ordre": 7,
+   "rvii_quetes": 59,
+   "rvii_quetes_chapitre": 59,
+   "ysora": "agriculture",
+   "ysora_nouveau": false,
+   "groupe_ysora": "vie",
+   "mods_requis": [
+    "mysticalagradditions",
+    "mysticalagriculture"
+   ],
+   "mods_absents": [
+    "matc",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 47,
+   "ysora_actuel": 32,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 44,
+   "deja_couvertes": 6,
+   "candidats": 38,
+   "statuts": {
+    "ok_item": 28,
+    "absent": 5,
+    "pack": 10,
+    "ok_mod": 15,
+    "neutre": 1
+   },
+   "remarque": "reprise de 38 % des 38 candidates (faisables et non couvertes dans Ysora). absents : matc, ragnamod_seven"
+  },
+  {
+   "rvii": "add_astra",
+   "rvii_titre": "Beyond Earth",
+   "rvii_ordre": 8,
+   "rvii_quetes": 18,
+   "rvii_quetes_chapitre": 18,
+   "ysora": "espace",
+   "ysora_nouveau": false,
+   "groupe_ysora": "exploration",
+   "mods_requis": [
+    "ad_astra",
+    "ad_astra_giselle_addon"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {
+    "beyond_earth": "ad_astra",
+    "beyond_earth_giselle_addon": "ad_astra_giselle_addon"
+   },
+   "quetes_visees": 31,
+   "ysora_actuel": 24,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 17,
+   "deja_couvertes": 0,
+   "candidats": 17,
+   "statuts": {
+    "ok_mod": 17,
+    "pack": 1
+   },
+   "remarque": "reprise de 38 % des 17 candidates (faisables et non couvertes dans Ysora). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "nature_aura",
+   "rvii_titre": "Nature's Aura",
+   "rvii_ordre": 9,
+   "rvii_quetes": 22,
+   "rvii_quetes_chapitre": 22,
+   "ysora": "aura",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "naturesaura"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 19,
+   "ysora_actuel": 17,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 22,
+   "deja_couvertes": 16,
+   "candidats": 6,
+   "statuts": {
+    "ok_item": 18,
+    "ok_mod": 4
+   },
+   "remarque": "reprise de 38 % des 6 candidates (faisables et non couvertes dans Ysora)"
+  },
+  {
+   "rvii": "botania",
+   "rvii_titre": "Botania",
+   "rvii_ordre": 10,
+   "rvii_quetes": 114,
+   "rvii_quetes_chapitre": 114,
+   "ysora": "botania",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "botania"
+   ],
+   "mods_absents": [
+    "mythicbotany"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 56,
+   "ysora_actuel": 38,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 93,
+   "deja_couvertes": 45,
+   "candidats": 48,
+   "statuts": {
+    "ok_item": 90,
+    "absent": 21,
+    "ok_mod": 2,
+    "neutre": 1
+   },
+   "remarque": "reprise de 38 % des 48 candidates (faisables et non couvertes dans Ysora). absents : mythicbotany"
+  },
+  {
+   "rvii": "biomancy",
+   "rvii_titre": "Biomancy",
+   "rvii_ordre": 11,
+   "rvii_quetes": 13,
+   "rvii_quetes_chapitre": 13,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "biomancy"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 2,
+   "deja_couvertes": 0,
+   "candidats": 2,
+   "statuts": {
+    "absent": 11,
+    "neutre": 2
+   },
+   "remarque": "Biomancy absent du pack"
+  },
+  {
+   "rvii": "evilcraft",
+   "rvii_titre": "EvilCraft",
+   "rvii_ordre": 12,
+   "rvii_quetes": 35,
+   "rvii_quetes_chapitre": 35,
+   "ysora": "sang",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "evilcraft"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 21,
+   "ysora_actuel": 15,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 34,
+   "deja_couvertes": 18,
+   "candidats": 16,
+   "statuts": {
+    "ok_item": 34,
+    "pack": 1
+   },
+   "remarque": "reprise de 38 % des 16 candidates (faisables et non couvertes dans Ysora). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "hexerei",
+   "rvii_titre": "Hexerei",
+   "rvii_ordre": 13,
+   "rvii_quetes": 20,
+   "rvii_quetes_chapitre": 20,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "hexerei"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 1,
+   "deja_couvertes": 0,
+   "candidats": 1,
+   "statuts": {
+    "absent": 19,
+    "neutre": 1
+   },
+   "remarque": "Hexerei absent du pack"
+  },
+  {
+   "rvii": "blue_skies",
+   "rvii_titre": "Blue Skies",
+   "rvii_ordre": 14,
+   "rvii_quetes": 31,
+   "rvii_quetes_chapitre": 31,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "blue_skies"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 0,
+   "deja_couvertes": 0,
+   "candidats": 0,
+   "statuts": {
+    "absent": 31
+   },
+   "remarque": "Blue Skies absent du pack (dimension remplacée par Twilight Forest et l'Undergarden)"
+  },
+  {
+   "rvii": "occultism",
+   "rvii_titre": "Occultism",
+   "rvii_ordre": 15,
+   "rvii_quetes": 65,
+   "rvii_quetes_chapitre": 65,
+   "ysora": "esprits",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "occultism"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 47,
+   "ysora_actuel": 35,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 65,
+   "deja_couvertes": 34,
+   "candidats": 31,
+   "statuts": {
+    "ok_item": 47,
+    "ok_mod": 3,
+    "neutre": 15
+   },
+   "remarque": "reprise de 38 % des 31 candidates (faisables et non couvertes dans Ysora)"
+  },
+  {
+   "rvii": "blood_magic",
+   "rvii_titre": "Blood Magic",
+   "rvii_ordre": 16,
+   "rvii_quetes": 69,
+   "rvii_quetes_chapitre": 69,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "bloodmagic",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 0,
+   "deja_couvertes": 0,
+   "candidats": 0,
+   "statuts": {
+    "absent": 66,
+    "pack": 3
+   },
+   "remarque": "Blood Magic absent du pack ; le sang est couvert par EvilCraft (chapitre sang)"
+  },
+  {
+   "rvii": "spirits",
+   "rvii_titre": "Spirit",
+   "rvii_ordre": 17,
+   "rvii_quetes": 10,
+   "rvii_quetes_chapitre": 10,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "spirit"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 0,
+   "deja_couvertes": 0,
+   "candidats": 0,
+   "statuts": {
+    "absent": 10
+   },
+   "remarque": "Spirit absent du pack ; les âmes sont couvertes par Malum (chapitre ames_sorts)"
+  },
+  {
+   "rvii": "forbidden_and_arcanus",
+   "rvii_titre": "Forbidden and Arcanus",
+   "rvii_ordre": 18,
+   "rvii_quetes": 29,
+   "rvii_quetes_chapitre": 29,
+   "ysora": "arcanus",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "forbidden_arcanus"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 23,
+   "ysora_actuel": 16,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 28,
+   "deja_couvertes": 11,
+   "candidats": 17,
+   "statuts": {
+    "ok_item": 19,
+    "ok_mod": 9,
+    "pack": 1
+   },
+   "remarque": "reprise de 38 % des 17 candidates (faisables et non couvertes dans Ysora). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "immersive_engineering",
+   "rvii_titre": "Immersive Engineering",
+   "rvii_ordre": 19,
+   "rvii_quetes": 74,
+   "rvii_quetes_chapitre": 74,
+   "ysora": "industrie",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "ad_astra",
+    "immersiveengineering"
+   ],
+   "mods_absents": [
+    "immersivepetroleum",
+    "thermal"
+   ],
+   "mods_substitues": {
+    "beyond_earth": "ad_astra"
+   },
+   "quetes_visees": 60,
+   "ysora_actuel": 41,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 69,
+   "deja_couvertes": 19,
+   "candidats": 50,
+   "statuts": {
+    "ok_item": 44,
+    "ok_mod": 7,
+    "absent": 5,
+    "neutre": 18
+   },
+   "remarque": "reprise de 38 % des 50 candidates (faisables et non couvertes dans Ysora). absents : immersivepetroleum, thermal"
+  },
+  {
+   "rvii": "ae2",
+   "rvii_titre": "Applied Energistics 2",
+   "rvii_ordre": 20,
+   "rvii_quetes": 57,
+   "rvii_quetes_chapitre": 57,
+   "ysora": "stockage",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "ae2",
+    "ae2additions",
+    "ae2things",
+    "ae2wtlib",
+    "appliedcooking",
+    "megacells",
+    "merequester"
+   ],
+   "mods_absents": [
+    "appbot",
+    "packagedauto"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 53,
+   "ysora_actuel": 40,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 54,
+   "deja_couvertes": 21,
+   "candidats": 33,
+   "statuts": {
+    "ok_mod": 4,
+    "ok_item": 50,
+    "absent": 3
+   },
+   "remarque": "reprise de 38 % des 33 candidates (faisables et non couvertes dans Ysora). absents : appbot, packagedauto"
+  },
+  {
+   "rvii": "psi",
+   "rvii_titre": "PSI",
+   "rvii_ordre": 21,
+   "rvii_quetes": 34,
+   "rvii_quetes_chapitre": 34,
+   "ysora": "psi",
+   "ysora_nouveau": false,
+   "groupe_ysora": "resonance",
+   "mods_requis": [
+    "psi"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 17,
+   "ysora_actuel": 16,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 33,
+   "deja_couvertes": 30,
+   "candidats": 3,
+   "statuts": {
+    "ok_item": 33,
+    "pack": 1
+   },
+   "remarque": "reprise de 38 % des 3 candidates (faisables et non couvertes dans Ysora). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "thermal",
+   "rvii_titre": "Thermal",
+   "rvii_ordre": 22,
+   "rvii_quetes": 67,
+   "rvii_quetes_chapitre": 67,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "ragnamod_seven",
+    "thermal",
+    "thermal_extra"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 0,
+   "deja_couvertes": 0,
+   "candidats": 0,
+   "statuts": {
+    "absent": 64,
+    "pack": 3
+   },
+   "remarque": "Thermal absent du pack (Mekanism, Create et Immersive Engineering couvrent le rôle)"
+  },
+  {
+   "rvii": "powah",
+   "rvii_titre": "Powah",
+   "rvii_ordre": 23,
+   "rvii_quetes": 27,
+   "rvii_quetes_chapitre": 27,
+   "ysora": "powah",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "powah"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 24,
+   "ysora_actuel": 17,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 27,
+   "deja_couvertes": 10,
+   "candidats": 17,
+   "statuts": {
+    "neutre": 13,
+    "ok_item": 14
+   },
+   "remarque": "reprise de 38 % des 17 candidates (faisables et non couvertes dans Ysora)"
+  },
+  {
+   "rvii": "ftb_industrial_contraption",
+   "rvii_titre": "FTB Industrial Contraptions",
+   "rvii_ordre": 24,
+   "rvii_quetes": 81,
+   "rvii_quetes_chapitre": 81,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "fe_transformer",
+    "ftbic",
+    "myrtrees",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 0,
+   "deja_couvertes": 0,
+   "candidats": 0,
+   "statuts": {
+    "absent": 80,
+    "pack": 1
+   },
+   "remarque": "FTB Industrial Contraptions absent du pack (89 tâches sur ftbic)"
+  },
+  {
+   "rvii": "pneumaticcraft",
+   "rvii_titre": "Pneumaticcraft",
+   "rvii_ordre": 25,
+   "rvii_quetes": 39,
+   "rvii_quetes_chapitre": 39,
+   "ysora": "industrie",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "pneumaticcraft"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 6,
+   "ysora_actuel": 41,
+   "principal": false,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 39,
+   "deja_couvertes": 23,
+   "candidats": 16,
+   "statuts": {
+    "ok_item": 39
+   },
+   "remarque": "PneumaticCraft partage le chapitre industrie avec Immersive Engineering : deux branches côte à côte. reprise de 38 % des 16 candidates (faisables et non couvertes dans Ysora)"
+  },
+  {
+   "rvii": "rftools_and_co",
+   "rvii_titre": "RFTools and Xnet",
+   "rvii_ordre": 26,
+   "rvii_quetes": 25,
+   "rvii_quetes_chapitre": 25,
+   "ysora": "logistique",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "rftoolsbase",
+    "rftoolsbuilder",
+    "xnet"
+   ],
+   "mods_absents": [
+    "rftoolspower",
+    "rftoolsstorage",
+    "rftoolsutility"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 10,
+   "ysora_actuel": 7,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 9,
+   "deja_couvertes": 1,
+   "candidats": 8,
+   "statuts": {
+    "ok_item": 9,
+    "absent": 16
+   },
+   "remarque": "seuls rftoolsbase, rftoolsbuilder et xnet existent ; storage, utility et power sont absents. reprise de 38 % des 8 candidates (faisables et non couvertes dans Ysora). absents : rftoolspower, rftoolsstorage, rftoolsutility"
+  },
+  {
+   "rvii": "industrial_foregoing",
+   "rvii_titre": "Industrial Foregoing",
+   "rvii_ordre": 27,
+   "rvii_quetes": 50,
+   "rvii_quetes_chapitre": 50,
+   "ysora": "industrial_foregoing",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "industrialforegoing"
+   ],
+   "mods_absents": [],
+   "mods_substitues": {},
+   "quetes_visees": 30,
+   "ysora_actuel": 23,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 50,
+   "deja_couvertes": 32,
+   "candidats": 18,
+   "statuts": {
+    "ok_item": 50
+   },
+   "remarque": "reprise de 38 % des 18 candidates (faisables et non couvertes dans Ysora)"
+  },
+  {
+   "rvii": "mekanism",
+   "rvii_titre": "Mekanism",
+   "rvii_ordre": 28,
+   "rvii_quetes": 121,
+   "rvii_quetes_chapitre": 121,
+   "ysora": "mekanism",
+   "ysora_nouveau": true,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "ad_astra_giselle_addon",
+    "mekanism",
+    "mekanismgenerators"
+   ],
+   "mods_absents": [
+    "gravitationalmodulatingunittweaks",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {
+    "beyond_earth_giselle_addon": "ad_astra_giselle_addon"
+   },
+   "quetes_visees": 32,
+   "ysora_actuel": 0,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 117,
+   "deja_couvertes": 34,
+   "candidats": 83,
+   "statuts": {
+    "ok_item": 106,
+    "ok_mod": 3,
+    "neutre": 8,
+    "absent": 1,
+    "pack": 3
+   },
+   "remarque": "nouveau chapitre pour les machines et usines Mekanism non couvertes par minerais, energie et les guides. reprise de 38 % des 83 candidates (faisables et non couvertes dans Ysora). absents : gravitationalmodulatingunittweaks, ragnamod_seven"
+  },
+  {
+   "rvii": "hostil_neural_networks",
+   "rvii_titre": "Hostile Neural Networks",
+   "rvii_ordre": 29,
+   "rvii_quetes": 20,
+   "rvii_quetes_chapitre": 20,
+   "ysora": "haute_technologie",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "architects_palette",
+    "create",
+    "hostilenetworks"
+   ],
+   "mods_absents": [
+    "decorative_blocks",
+    "ragnamod_seven",
+    "spirit"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 34,
+   "ysora_actuel": 32,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 18,
+   "deja_couvertes": 13,
+   "candidats": 5,
+   "statuts": {
+    "ok_mod": 4,
+    "ok_item": 13,
+    "pack": 2,
+    "neutre": 1
+   },
+   "remarque": "reprise de 38 % des 5 candidates (faisables et non couvertes dans Ysora). absents : decorative_blocks, ragnamod_seven, spirit"
+  },
+  {
+   "rvii": "alchemistry",
+   "rvii_titre": "Alchemistry",
+   "rvii_ordre": 30,
+   "rvii_quetes": 129,
+   "rvii_quetes_chapitre": 129,
+   "ysora": "alchimie",
+   "ysora_nouveau": false,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "alchemistry",
+    "chemlib"
+   ],
+   "mods_absents": [
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 23,
+   "ysora_actuel": 8,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 127,
+   "deja_couvertes": 9,
+   "candidats": 118,
+   "statuts": {
+    "ok_item": 125,
+    "ok_mod": 2,
+    "pack": 2
+   },
+   "remarque": "129 quêtes dont 119 sont un élément chimique (ChemLib) : on garde les familles et les machines, pas un élément par quête. reprise de 13 % des 118 candidates (faisables et non couvertes dans Ysora). absents : ragnamod_seven"
+  },
+  {
+   "rvii": "draconic_evolution",
+   "rvii_titre": "Draconic Evolution",
+   "rvii_ordre": 31,
+   "rvii_quetes": 64,
+   "rvii_quetes_chapitre": 64,
+   "ysora": "draconic_evolution",
+   "ysora_nouveau": true,
+   "groupe_ysora": "technologie",
+   "mods_requis": [
+    "draconicevolution"
+   ],
+   "mods_absents": [
+    "kubejs",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 18,
+   "ysora_actuel": 0,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 58,
+   "deja_couvertes": 11,
+   "candidats": 47,
+   "statuts": {
+    "ok_item": 40,
+    "ok_mod": 18,
+    "pack": 6
+   },
+   "remarque": "nouveau chapitre ; l'essentiel de l'existant est dans synthese et haute_technologie. reprise de 38 % des 47 candidates (faisables et non couvertes dans Ysora). absents : kubejs, ragnamod_seven"
+  },
+  {
+   "rvii": "extended_crafting",
+   "rvii_titre": "Avaritia",
+   "rvii_ordre": 32,
+   "rvii_quetes": 138,
+   "rvii_quetes_chapitre": 138,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [],
+   "mods_absents": [
+    "avaritia",
+    "packagedavaritia",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 0,
+   "deja_couvertes": 0,
+   "candidats": 0,
+   "statuts": {
+    "absent": 16,
+    "pack": 122
+   },
+   "remarque": "Avaritia et Extended Crafting absents ; 120 des 141 tâches sont des objets propres à RVII (ragnamod_seven)"
+  },
+  {
+   "rvii": "end_game",
+   "rvii_titre": "End Game",
+   "rvii_ordre": 33,
+   "rvii_quetes": 71,
+   "rvii_quetes_chapitre": 71,
+   "ysora": "moteur_stellaire",
+   "ysora_nouveau": false,
+   "groupe_ysora": "histoire",
+   "mods_requis": [
+    "architects_palette",
+    "ars_nouveau",
+    "draconicevolution",
+    "entangled",
+    "forbidden_arcanus",
+    "simplylight"
+   ],
+   "mods_absents": [
+    "avaritia",
+    "byg",
+    "gemsnjewels",
+    "miniutilities",
+    "ragnamod_seven"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 17,
+   "ysora_actuel": 13,
+   "principal": true,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 1,
+   "deja_couvertes": 0,
+   "candidats": 1,
+   "statuts": {
+    "pack": 65,
+    "absent": 5,
+    "neutre": 1
+   },
+   "remarque": "structure de fin de jeu (grande sphère, 20 racines) : sert de modèle au Moteur Stellaire ; presque tous les objets sont propres à RVII. chapitre existant x1,30 ; seulement 1 quête(s) RVII faisable(s). absents : avaritia, byg, gemsnjewels, miniutilities, ragnamod_seven"
+  },
+  {
+   "rvii": "creative_stuff",
+   "rvii_titre": "Creative Stuff",
+   "rvii_ordre": 34,
+   "rvii_quetes": 30,
+   "rvii_quetes_chapitre": 30,
+   "ysora": null,
+   "ysora_nouveau": false,
+   "groupe_ysora": null,
+   "mods_requis": [
+    "ae2",
+    "ars_nouveau",
+    "botania",
+    "create",
+    "createaddition",
+    "createcasing",
+    "draconicevolution",
+    "evilcraft",
+    "functionalstorage",
+    "immersiveengineering",
+    "integrateddynamics",
+    "mekanism",
+    "pipez",
+    "pneumaticcraft",
+    "powah",
+    "psi"
+   ],
+   "mods_absents": [
+    "bloodmagic",
+    "rftoolspower",
+    "thermal",
+    "wormhole"
+   ],
+   "mods_substitues": {},
+   "quetes_visees": 0,
+   "ysora_actuel": 0,
+   "principal": null,
+   "route_ns": [],
+   "defaut": false,
+   "faisables": 26,
+   "deja_couvertes": 0,
+   "candidats": 26,
+   "statuts": {
+    "absent": 4,
+    "ok_item": 25,
+    "ok_mod": 1
+   },
+   "remarque": "30 quêtes d'objets créatifs qui dépendent des 31 trophées : remplacé par les trophées de la feuille de route"
+  }
+ ],
+ "chapitres_ysora_sans_rvii": [
+  {
+   "ysora": "equipement",
+   "groupe_ysora": "combat",
+   "ysora_actuel": 20,
+   "quetes_visees": 26,
+   "coefficient": 1.3,
+   "remarque": "chapitre de combat : une quête centrale et des branches par famille (équipement, boss) ; coefficient x1,30"
+  },
+  {
+   "ysora": "ysora",
+   "groupe_ysora": "exploration",
+   "ysora_actuel": 17,
+   "quetes_visees": 22,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'exploration : placement et densité RVII, une quête centrale et des branches courtes ; coefficient x1,30"
+  },
+  {
+   "ysora": "portes",
+   "groupe_ysora": "exploration",
+   "ysora_actuel": 23,
+   "quetes_visees": 28,
+   "coefficient": 1.2,
+   "remarque": "chapitre d'exploration : placement et densité RVII, une quête centrale et des branches courtes ; coefficient x1,20"
+  },
+  {
+   "ysora": "manteau",
+   "groupe_ysora": "exploration",
+   "ysora_actuel": 4,
+   "quetes_visees": 7,
+   "coefficient": 1.75,
+   "remarque": "chapitre d'exploration : placement et densité RVII, une quête centrale et des branches courtes ; coefficient x1,75"
+  },
+  {
+   "ysora": "explorateur",
+   "groupe_ysora": "exploration",
+   "ysora_actuel": 6,
+   "quetes_visees": 9,
+   "coefficient": 1.5,
+   "remarque": "chapitre d'exploration : placement et densité RVII, une quête centrale et des branches courtes ; coefficient x1,50"
+  },
+  {
+   "ysora": "guide_minerais",
+   "groupe_ysora": "guides",
+   "ysora_actuel": 23,
+   "quetes_visees": 25,
+   "coefficient": 1.1,
+   "remarque": "guide pas à pas : déjà dense, on resserre le placement et on ajoute très peu de quêtes ; coefficient x1,10"
+  },
+  {
+   "ysora": "guide_machines",
+   "groupe_ysora": "guides",
+   "ysora_actuel": 9,
+   "quetes_visees": 11,
+   "coefficient": 1.2,
+   "remarque": "guide pas à pas : déjà dense, on resserre le placement et on ajoute très peu de quêtes ; coefficient x1,20"
+  },
+  {
+   "ysora": "guide_nucleaire",
+   "groupe_ysora": "guides",
+   "ysora_actuel": 14,
+   "quetes_visees": 15,
+   "coefficient": 1.1,
+   "remarque": "guide pas à pas : déjà dense, on resserre le placement et on ajoute très peu de quêtes ; coefficient x1,10"
+  },
+  {
+   "ysora": "contrats",
+   "groupe_ysora": "helion",
+   "ysora_actuel": 28,
+   "quetes_visees": 36,
+   "coefficient": 1.3,
+   "remarque": "économie d'Ysora : quêtes de rang et de contrat ; coefficient x1,30"
+  },
+  {
+   "ysora": "oxygene",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 8,
+   "quetes_visees": 10,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "atmosphere",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 15,
+   "quetes_visees": 20,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "hydrosphere",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 21,
+   "quetes_visees": 27,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "biosphere",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 24,
+   "quetes_visees": 31,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "magnetosphere",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 27,
+   "quetes_visees": 35,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "eveil",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 18,
+   "quetes_visees": 23,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "synthese",
+   "groupe_ysora": "histoire",
+   "ysora_actuel": 14,
+   "quetes_visees": 18,
+   "coefficient": 1.3,
+   "remarque": "chapitre d'ère : une quête centrale en hexagone de taille 2 (le jalon), des branches par thème, quêtes de liaison vers les chapitres de mod de l'ère ; coefficient x1,30"
+  },
+  {
+   "ysora": "oeuvre_cuve",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 9,
+   "quetes_visees": 11,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "oeuvre_moulin",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 12,
+   "quetes_visees": 15,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "oeuvre_mine",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 11,
+   "quetes_visees": 14,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "oeuvre_arche",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 13,
+   "quetes_visees": 16,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "oeuvre_centrale",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 11,
+   "quetes_visees": 14,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "oeuvre_archive",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 11,
+   "quetes_visees": 14,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "oeuvre_reacteur",
+   "groupe_ysora": "oeuvres",
+   "ysora_actuel": 11,
+   "quetes_visees": 14,
+   "coefficient": 1.25,
+   "remarque": "grande oeuvre : une quête clé de taille 1,5 à 2 par étape de construction, sous-quêtes de taille 0,5 pour les ingrédients ; coefficient x1,25"
+  },
+  {
+   "ysora": "ars_ext",
+   "groupe_ysora": "resonance",
+   "ysora_actuel": 5,
+   "quetes_visees": 8,
+   "coefficient": 1.6,
+   "remarque": "extension de mod magique : branche courte reliée au chapitre principal du mod ; coefficient x1,60"
+  },
+  {
+   "ysora": "minerais",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 22,
+   "quetes_visees": 25,
+   "coefficient": 1.15,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,15"
+  },
+  {
+   "ysora": "energie",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 30,
+   "quetes_visees": 34,
+   "coefficient": 1.15,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,15"
+  },
+  {
+   "ysora": "create_extra",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 8,
+   "quetes_visees": 12,
+   "coefficient": 1.5,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,50"
+  },
+  {
+   "ysora": "enderio",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 9,
+   "quetes_visees": 14,
+   "coefficient": 1.5,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,50"
+  },
+  {
+   "ysora": "integrated",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 7,
+   "quetes_visees": 10,
+   "coefficient": 1.5,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,50"
+  },
+  {
+   "ysora": "reacteurs",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 8,
+   "quetes_visees": 12,
+   "coefficient": 1.5,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,50"
+  },
+  {
+   "ysora": "ordinateurs",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 11,
+   "quetes_visees": 15,
+   "coefficient": 1.4,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,40"
+  },
+  {
+   "ysora": "stockage_plus",
+   "groupe_ysora": "technologie",
+   "ysora_actuel": 6,
+   "quetes_visees": 9,
+   "coefficient": 1.5,
+   "remarque": "chapitre technique propre à Ysora ou extension de mod : une branche par famille de machines ; coefficient x1,50"
+  },
+  {
+   "ysora": "cuisine",
+   "groupe_ysora": "vie",
+   "ysora_actuel": 8,
+   "quetes_visees": 12,
+   "coefficient": 1.5,
+   "remarque": "chapitre de vie : une quête centrale et des branches par famille ; coefficient x1,50"
+  },
+  {
+   "ysora": "botany",
+   "groupe_ysora": "vie",
+   "ysora_actuel": 5,
+   "quetes_visees": 8,
+   "coefficient": 1.6,
+   "remarque": "chapitre de vie : une quête centrale et des branches par famille ; coefficient x1,60"
+  }
+ ],
+ "cibles_ysora": {
+  "accueil": {
+   "actuel": 9,
+   "vise": 12,
+   "nouveau": false,
+   "groupe": "depart",
+   "sources_rvii": [
+    "welcome"
+   ]
+  },
+  "feuille_de_route": {
+   "actuel": 0,
+   "vise": 30,
+   "nouveau": true,
+   "groupe": "depart",
+   "sources_rvii": [
+    "progression"
+   ]
+  },
+  "naufrage": {
+   "actuel": 26,
+   "vise": 33,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": [
+    "get_back_to_earth"
+   ]
+  },
+  "ames_sorts": {
+   "actuel": 26,
+   "vise": 30,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "get_back_to_earth"
+   ]
+  },
+  "espace": {
+   "actuel": 24,
+   "vise": 34,
+   "nouveau": false,
+   "groupe": "exploration",
+   "sources_rvii": [
+    "get_back_to_earth",
+    "add_astra"
+   ]
+  },
+  "undergarden": {
+   "actuel": 6,
+   "vise": 7,
+   "nouveau": false,
+   "groupe": "exploration",
+   "sources_rvii": [
+    "get_back_to_earth"
+   ]
+  },
+  "confort": {
+   "actuel": 9,
+   "vise": 17,
+   "nouveau": false,
+   "groupe": "vie",
+   "sources_rvii": [
+    "miscellaneous"
+   ]
+  },
+  "stockage": {
+   "actuel": 40,
+   "vise": 65,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "miscellaneous",
+    "ae2"
+   ]
+  },
+  "gardiens": {
+   "actuel": 19,
+   "vise": 21,
+   "nouveau": false,
+   "groupe": "combat",
+   "sources_rvii": [
+    "miscellaneous"
+   ]
+  },
+  "fermes": {
+   "actuel": 6,
+   "vise": 11,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "miscellaneous"
+   ]
+  },
+  "source": {
+   "actuel": 38,
+   "vise": 42,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "ars_nouveau"
+   ]
+  },
+  "mecanique": {
+   "actuel": 40,
+   "vise": 47,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "create"
+   ]
+  },
+  "poulets": {
+   "actuel": 48,
+   "vise": 67,
+   "nouveau": false,
+   "groupe": "vie",
+   "sources_rvii": [
+    "chickens"
+   ]
+  },
+  "agriculture": {
+   "actuel": 32,
+   "vise": 47,
+   "nouveau": false,
+   "groupe": "vie",
+   "sources_rvii": [
+    "mystical_agriculture"
+   ]
+  },
+  "aura": {
+   "actuel": 17,
+   "vise": 19,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "nature_aura"
+   ]
+  },
+  "botania": {
+   "actuel": 38,
+   "vise": 56,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "botania"
+   ]
+  },
+  "sang": {
+   "actuel": 15,
+   "vise": 21,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "evilcraft"
+   ]
+  },
+  "esprits": {
+   "actuel": 35,
+   "vise": 47,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "occultism"
+   ]
+  },
+  "arcanus": {
+   "actuel": 16,
+   "vise": 23,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "forbidden_and_arcanus"
+   ]
+  },
+  "industrie": {
+   "actuel": 41,
+   "vise": 66,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "immersive_engineering",
+    "pneumaticcraft"
+   ]
+  },
+  "psi": {
+   "actuel": 16,
+   "vise": 17,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": [
+    "psi"
+   ]
+  },
+  "powah": {
+   "actuel": 17,
+   "vise": 24,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "powah"
+   ]
+  },
+  "logistique": {
+   "actuel": 7,
+   "vise": 10,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "rftools_and_co"
+   ]
+  },
+  "industrial_foregoing": {
+   "actuel": 23,
+   "vise": 30,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "industrial_foregoing"
+   ]
+  },
+  "mekanism": {
+   "actuel": 0,
+   "vise": 32,
+   "nouveau": true,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "mekanism"
+   ]
+  },
+  "haute_technologie": {
+   "actuel": 32,
+   "vise": 34,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "hostil_neural_networks"
+   ]
+  },
+  "alchimie": {
+   "actuel": 8,
+   "vise": 23,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "alchemistry"
+   ]
+  },
+  "draconic_evolution": {
+   "actuel": 0,
+   "vise": 18,
+   "nouveau": true,
+   "groupe": "technologie",
+   "sources_rvii": [
+    "draconic_evolution"
+   ]
+  },
+  "moteur_stellaire": {
+   "actuel": 13,
+   "vise": 17,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": [
+    "end_game"
+   ]
+  },
+  "equipement": {
+   "actuel": 20,
+   "vise": 26,
+   "nouveau": false,
+   "groupe": "combat",
+   "sources_rvii": []
+  },
+  "ysora": {
+   "actuel": 17,
+   "vise": 22,
+   "nouveau": false,
+   "groupe": "exploration",
+   "sources_rvii": []
+  },
+  "portes": {
+   "actuel": 23,
+   "vise": 28,
+   "nouveau": false,
+   "groupe": "exploration",
+   "sources_rvii": []
+  },
+  "manteau": {
+   "actuel": 4,
+   "vise": 7,
+   "nouveau": false,
+   "groupe": "exploration",
+   "sources_rvii": []
+  },
+  "explorateur": {
+   "actuel": 6,
+   "vise": 9,
+   "nouveau": false,
+   "groupe": "exploration",
+   "sources_rvii": []
+  },
+  "guide_minerais": {
+   "actuel": 23,
+   "vise": 25,
+   "nouveau": false,
+   "groupe": "guides",
+   "sources_rvii": []
+  },
+  "guide_machines": {
+   "actuel": 9,
+   "vise": 11,
+   "nouveau": false,
+   "groupe": "guides",
+   "sources_rvii": []
+  },
+  "guide_nucleaire": {
+   "actuel": 14,
+   "vise": 15,
+   "nouveau": false,
+   "groupe": "guides",
+   "sources_rvii": []
+  },
+  "contrats": {
+   "actuel": 28,
+   "vise": 36,
+   "nouveau": false,
+   "groupe": "helion",
+   "sources_rvii": []
+  },
+  "oxygene": {
+   "actuel": 8,
+   "vise": 10,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "atmosphere": {
+   "actuel": 15,
+   "vise": 20,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "hydrosphere": {
+   "actuel": 21,
+   "vise": 27,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "biosphere": {
+   "actuel": 24,
+   "vise": 31,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "magnetosphere": {
+   "actuel": 27,
+   "vise": 35,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "eveil": {
+   "actuel": 18,
+   "vise": 23,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "synthese": {
+   "actuel": 14,
+   "vise": 18,
+   "nouveau": false,
+   "groupe": "histoire",
+   "sources_rvii": []
+  },
+  "oeuvre_cuve": {
+   "actuel": 9,
+   "vise": 11,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "oeuvre_moulin": {
+   "actuel": 12,
+   "vise": 15,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "oeuvre_mine": {
+   "actuel": 11,
+   "vise": 14,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "oeuvre_arche": {
+   "actuel": 13,
+   "vise": 16,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "oeuvre_centrale": {
+   "actuel": 11,
+   "vise": 14,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "oeuvre_archive": {
+   "actuel": 11,
+   "vise": 14,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "oeuvre_reacteur": {
+   "actuel": 11,
+   "vise": 14,
+   "nouveau": false,
+   "groupe": "oeuvres",
+   "sources_rvii": []
+  },
+  "ars_ext": {
+   "actuel": 5,
+   "vise": 8,
+   "nouveau": false,
+   "groupe": "resonance",
+   "sources_rvii": []
+  },
+  "minerais": {
+   "actuel": 22,
+   "vise": 25,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "energie": {
+   "actuel": 30,
+   "vise": 34,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "create_extra": {
+   "actuel": 8,
+   "vise": 12,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "enderio": {
+   "actuel": 9,
+   "vise": 14,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "integrated": {
+   "actuel": 7,
+   "vise": 10,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "reacteurs": {
+   "actuel": 8,
+   "vise": 12,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "ordinateurs": {
+   "actuel": 11,
+   "vise": 15,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "stockage_plus": {
+   "actuel": 6,
+   "vise": 9,
+   "nouveau": false,
+   "groupe": "technologie",
+   "sources_rvii": []
+  },
+  "cuisine": {
+   "actuel": 8,
+   "vise": 12,
+   "nouveau": false,
+   "groupe": "vie",
+   "sources_rvii": []
+  },
+  "botany": {
+   "actuel": 5,
+   "vise": 8,
+   "nouveau": false,
+   "groupe": "vie",
+   "sources_rvii": []
+  }
+ },
+ "total_vise": 1500
+}
