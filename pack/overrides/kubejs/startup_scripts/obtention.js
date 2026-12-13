@@ -50,4 +50,14 @@ global.GS_CHICKEN_BATH = {
 // jei.gscore.ext.<espace de noms>.<chemin avec des points à la place des « / » et « : »>.
 // Liste de départ établie avec le contrôle [GS-JEI] EXT-SANS-RECETTE (checks/jei_check.js) : à compléter au fil des quêtes.
 global.GS_OBTENTION_EXT = {
+  "twilightforest:naga_scale": "butin du Naga",
+  "twilightforest:hydra_chop": "butin de l'Hydre",
+  "twilightforest:fiery_tears": "butin de l'Ur-Ghast",
+  "twilightforest:naga_trophy": "butin du Naga",
+  "twilightforest:hydra_trophy": "butin de l'Hydre",
+  "twilightforest:ur_ghast_trophy": "butin de l'Ur-Ghast",
+  "twilightforest:lich_trophy": "butin du Liche",
+  "twilightforest:minoshroom_trophy": "butin du Minoshroom",
+  "twilightforest:knight_phantom_trophy": "butin du Chevalier fantôme",
+  "twilightforest:alpha_yeti_trophy": "butin du Yéti alpha"
 }

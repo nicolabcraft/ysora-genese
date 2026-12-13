@@ -34,13 +34,13 @@ const GS_K1_MINERAIS_RESERVES = ['diamond', 'emerald', 'iridium', 'uranium', 'ur
 ServerEvents.loaded(event => {
   if (!global.GS_DEV_CHECKS) return
   try {
-    gsControle(event)
+    gsControleAjouts(event)
   } catch (e) {
     console.error('[GS-K1] FAIL contrôle interrompu : ' + e)
   }
 })
 
-function gsControle(event) {
+function gsControleAjouts(event) {
   const server = event.server
   const Recipe = Java.loadClass('net.minecraft.world.item.crafting.Recipe')
   const JsonOps = Java.loadClass('com.mojang.serialization.JsonOps')
