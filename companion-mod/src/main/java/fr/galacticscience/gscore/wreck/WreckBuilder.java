@@ -1134,8 +1134,11 @@ public final class WreckBuilder {
     /** Leaves the first oak must show to the collector, a bit above the 40 that keep the bubble alive. */
     private static final int MIN_LEAVES = 50;
     private static final int OAK_HEIGHT = 4;
-    /** Where the two oaks stand (u, v), and the other places tried for the first one when it shows too few leaves. */
-    private static final int[][] OAK_A_SPOTS = {{-5, -3}, {-5, -2}, {-4, -2}};
+    /**
+     * Where the two oaks stand (u, v). The first one is on the same grid as the second one and the free squares (u and v at 3 from
+     * the centre), so the four beds of grass line up; the machines stand two blocks off the wall so the collector sees its leaves.
+     */
+    private static final int[][] OAK_A_SPOTS = {{-3, -3}};
     private static final int[] OAK_B_SPOT = {3, -3};
     /**
      * Free squares of grass (3 x 3, level with the floor) for the player's own saplings, by the centre (u, v). They stand where the
@@ -1143,8 +1146,10 @@ public final class WreckBuilder {
      * the corners of the square stay under the shell up to 8 blocks above the floor.
      */
     private static final int[][] GARDEN_SPOTS = {{-3, 3}, {3, 3}};
-    /** Machines against the west wall: harvester, collector, distributor in a row (the collector feeds the distributor), then the locker. */
+    /** The west wall, inside the shell (the oxygen screen hangs on it, one block further). */
     private static final int WALL_U = -8;
+    /** Machines in a row in front of the west wall: harvester, collector, distributor (the collector feeds the distributor), then the locker. */
+    private static final int MACHINES_U = WALL_U + 2;
     /** The bed against the east wall: its head is at this u. */
     private static final int BED_U = 8;
     /**
@@ -1250,10 +1255,10 @@ public final class WreckBuilder {
             grassSquare(f, floorY, spot[0], spot[1]);
         }
 
-        BlockPos harvester = cell(f, floorY, WALL_U, 0, -2);
-        BlockPos collector = cell(f, floorY, WALL_U, 0, -1);
-        BlockPos distributor = cell(f, floorY, WALL_U, 0, 0);
-        BlockPos locker = cell(f, floorY, WALL_U, 0, 2);
+        BlockPos harvester = cell(f, floorY, MACHINES_U, 0, -2);
+        BlockPos collector = cell(f, floorY, MACHINES_U, 0, -1);
+        BlockPos distributor = cell(f, floorY, MACHINES_U, 0, 0);
+        BlockPos locker = cell(f, floorY, MACHINES_U, 0, 2);
         BlockPos spawn = cell(f, floorY, 0, 0, 1);
         plan.put(harvester.getX(), harvester.getY(), harvester.getZ(), OxygenRegistry.STELLAR_HARVESTER.get().defaultBlockState());
         plan.put(collector.getX(), collector.getY(), collector.getZ(), OxygenRegistry.OXYGEN_COLLECTOR.get().defaultBlockState());
@@ -1267,7 +1272,7 @@ public final class WreckBuilder {
 
         int leavesA = 0;
         for (int[] leaf : oakA.leaves) {
-            if (Math.abs(leaf[0] - WALL_U) <= OxygenConfig.COLLECTOR_RADIUS.get() && Math.abs(leaf[1]) <= OxygenConfig.COLLECTOR_RADIUS.get()
+            if (Math.abs(leaf[0] - MACHINES_U) <= OxygenConfig.COLLECTOR_RADIUS.get() && Math.abs(leaf[1]) <= OxygenConfig.COLLECTOR_RADIUS.get()
                     && Math.abs(leaf[2] + 1) <= OxygenConfig.COLLECTOR_RADIUS.get()) {
                 leavesA++;
             }
@@ -1473,7 +1478,7 @@ public final class WreckBuilder {
             Oak candidate = oak(f, spot[0], spot[1], 1);
             int seen = 0;
             for (int[] leaf : candidate.leaves) {
-                if (Math.abs(leaf[0] - WALL_U) <= OxygenConfig.COLLECTOR_RADIUS.get() && Math.abs(leaf[1]) <= OxygenConfig.COLLECTOR_RADIUS.get()
+                if (Math.abs(leaf[0] - MACHINES_U) <= OxygenConfig.COLLECTOR_RADIUS.get() && Math.abs(leaf[1]) <= OxygenConfig.COLLECTOR_RADIUS.get()
                         && Math.abs(leaf[2] + 1) <= OxygenConfig.COLLECTOR_RADIUS.get()) {
                     seen++;
                 }
@@ -1587,7 +1592,7 @@ public final class WreckBuilder {
         Block lampBlock = adAstraBlock("small_orange_industrial_lamp");
         if (lampBlock != null) {
             BlockState lamp = with(with(lampBlock.defaultBlockState(), "face", "floor"), "facing", "north");
-            for (int[] spot : new int[][] {{WALL_U, 3}, {BED_U, -1}, {BED_U, 3}}) {
+            for (int[] spot : new int[][] {{MACHINES_U, 3}, {BED_U, -1}, {BED_U, 3}}) {
                 BlockPos p = cell(f, floorY, spot[0], 0, spot[1]);
                 plan.put(p.getX(), p.getY(), p.getZ(), lamp);
             }
@@ -1647,7 +1652,7 @@ public final class WreckBuilder {
     }
 
     /**
-     * The oxygen screen of the dome: on the white plating of the wall behind the machines, one block above the floor (at eye height),
+     * The oxygen screen of the dome: on the white plating of the wall behind the machines (two blocks behind them), one block above the floor (at eye height),
      * looking towards the middle of the dome. It shows the air of the room and flashes with the alarm (see {@code OxygenScreenBlock}).
      */
     private void oxygenScreen(Frame f, int floorY) {

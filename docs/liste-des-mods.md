@@ -1,6 +1,6 @@
 # Liste des mods
 
-Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 308 mods, Minecraft 1.21.1, NeoForge.
+Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 309 mods, Minecraft 1.21.1, NeoForge.
 
 ## agriculture
 
@@ -21,7 +21,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 308 
 | [Spice of Life: Carrot Edition](https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition) | `solcarrot-1.21.1-1.16.6.jar` | both | Variété de nourriture récompensée en cœurs |
 | [Mystical Agradditions](https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions) | `MysticalAgradditions-1.21.1-8.0.15.jar` | both | Ressources et paliers avancés pour Mystical Agriculture |
 | [Mystical Customization](https://www.curseforge.com/minecraft/mc-mods/mystical-customization) | `MysticalCustomization-1.21.1-6.0.2.jar` | both | Personnalise les essences et recettes de Mystical Agriculture |
-| [Twerk Crop Growth](https://www.curseforge.com/minecraft/mc-mods/twerk-crop-growth) | `TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar` | both | Se baisser et se relever à côté d'une pousse ou d'une culture la fait grandir plus vite (GPL-3.0) |
+| [Squat Grow (Shift / Twerk to grow plants)](https://www.curseforge.com/minecraft/mc-mods/squat-grow) | `squatgrow-neoforge-21.1.4+mc1.21.1.jar` | both | S'accroupir à côté d'une pousse ou d'une culture la fait grandir, avec des particules visibles (remplace Twerk Crop Growth) |
 
 ## combat
 
@@ -124,6 +124,7 @@ Généré par `python tools/packtool.py list` depuis `pack/mods.lock.json`. 308 
 | [Macaw's Furniture](https://www.curseforge.com/minecraft/mc-mods/macaws-furniture) | `mcw-furniture-3.4.1-mc1.21.1neoforge.jar` | both | Mobilier décoratif pour les bâtiments |
 | [Macaw's Stairs](https://www.curseforge.com/minecraft/mc-mods/macaws-stairs) | `mcw-mcwstairs-1.0.2-mc1.21.1neoforge.jar` | both | Escaliers décoratifs assortis aux matériaux |
 | [Macaw's Paths and Pavings](https://www.curseforge.com/minecraft/mc-mods/macaws-paths-and-pavings) | `mcw-mcwpaths-1.1.1-mc1.21.1neoforge.jar` | both | Chemins décoratifs pour les villages et routes |
+| [Trofers](https://www.curseforge.com/minecraft/mc-mods/trofers) | `trofers-neoforge-8.0.1.jar` | both | Trophees decoratifs pilotes par donnees, utilises pour les grandes oeuvres et les boss |
 
 ## espace
 
