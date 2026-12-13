@@ -20,7 +20,7 @@ const GS_K1_RECETTES = [
   'gscore:mods/naturesaura/animal_spawner_wilden_hunter', 'gscore:mods/naturesaura/animal_spawner_wilden_stalker',
   'gscore:mods/naturesaura/animal_spawner_wilden_guardian', 'gscore:mods/naturesaura/animal_spawner_deer',
   'gscore:mods/naturesaura/animal_spawner_winter_wolf',
-  'gscore:lychee/liveroot',
+  'gscore:lychee/liveroot', 'gscore:unification/oritech_nickelgem_alloy', 'gscore:unification/oritech_nickelgem_arc',
   'gscore:mods/occultism/miner_diamond_ore', 'gscore:mods/occultism/miner_emerald_ore',
   'gscore:mods/occultism/miner_uranium_ore', 'gscore:mods/occultism/miner_osmium_ore', 'gscore:mods/occultism/miner_draconium_ore',
   'gscore:mods/occultism/ritual_craft_miner_djinni_ores', 'gscore:mods/occultism/ritual_craft_miner_afrit_deeps',

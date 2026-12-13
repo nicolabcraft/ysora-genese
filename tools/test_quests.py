@@ -10,6 +10,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quests  # noqa: E402
 import quests_eras  # noqa: E402
+import quests_ids  # noqa: E402
 
 
 def T(fr, en):
@@ -1085,6 +1086,53 @@ class EraTests(unittest.TestCase):
         """Aucune récompense du livre ne saute une ère (objets de récompense et tables de butin liées)."""
         found = quests_eras.reward_problems()
         self.assertEqual(found, [], "\n".join(found))
+
+
+class RegistryIdTests(unittest.TestCase):
+    """tools/quests_ids.py refuses an item id that is absent from the boot registry (not just from the jars)."""
+
+    REG = {"minecraft:stone", "gscore:hull_plate", "mekanism:ingot_steel"}
+
+    def chapters(self):
+        return [{"id": "c", "quests": [
+            {"id": "ok", "icon": "minecraft:stone", "tasks": [{"type": "item", "item": "gscore:hull_plate"}],
+             "rewards": [{"type": "item", "item": "mekanism:ingot_steel"}]},
+            {"id": "task", "tasks": [{"type": "item", "item": "mekanism:ingot_inexistant"}]},
+            {"id": "reward", "tasks": [{"type": "checkmark"}], "rewards": [{"type": "item", "item": "gscore:nope"}]},
+            {"id": "icon", "icon": "minecraft:pas_un_objet", "tasks": [{"type": "checkmark"}]},
+            {"id": "tag", "tasks": [{"type": "item", "item": "#c:ingots/steel"}]},
+        ]}]
+
+    def test_absent_ids_are_refused_everywhere(self):
+        total, bad = quests_ids.check_chapters(self.chapters(), self.REG.__contains__)
+        self.assertEqual(total, 6)  # le tag est écarté
+        self.assertEqual(bad, ["c:task mekanism:ingot_inexistant", "c:reward gscore:nope", "c:icon minecraft:pas_un_objet"])
+
+    def test_minecraft_is_not_exempt(self):
+        # Contrairement à la voie des jars, un id minecraft: inconnu du registre est refusé.
+        bad = quests_ids.check_chapters(self.chapters(), {"gscore:hull_plate"}.__contains__)[1]
+        self.assertIn("c:ok minecraft:stone", bad)
+
+    def test_load_registry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good = Path(tmp) / "registre.json"
+            good.write_text('{"item": ["minecraft:stone", "gscore:hull_plate"], "block": []}', encoding="utf-8")
+            self.assertEqual(quests_ids.load_registry(good), {"minecraft:stone", "gscore:hull_plate"})
+            for body in ('{"block": ["x:y"]}', '{"item": []}', '{"item": "x"}'):
+                bad = Path(tmp) / "mauvais.json"
+                bad.write_text(body, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    quests_ids.load_registry(bad)
+
+    def test_book_ids_are_in_registry(self):
+        path = quests_ids.default_registry()
+        if path is None or not path.exists():
+            self.skipTest("aucun registre.json de démarrage disponible")
+        registry = quests_ids.load_registry(path)
+        chapters = [yaml.safe_load(f.read_text(encoding="utf-8"))
+                    for f in sorted((quests_ids.ROOT / "quests-src" / "chapters").glob("*.yaml"))]
+        _, bad = quests_ids.check_chapters(chapters, registry.__contains__)
+        self.assertEqual(bad, [])
 
 
 class SnbtTests(unittest.TestCase):

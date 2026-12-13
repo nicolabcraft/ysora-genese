@@ -12,6 +12,12 @@ ServerEvents.tags('item', event => {
   // Le lingot d'ysorite (four à arc d'IE) porte les tags de lingot, pour les recettes et les tâches de quête par tag.
   event.add('c:ingots', 'gscore:ysorite_ingot')
   event.add('c:ingots/ysorite', 'gscore:ysorite_ingot')
+  // Table de décraft de Twilight Forest : ses recettes de démontage rendraient des composants d'ère à qui défait un objet fabriqué
+  // avec eux. Le tag des ingrédients interdits (fourni par le mod) reçoit les dix composants d'ère : aucun n'est rendu par le décraft.
+  event.add('twilightforest:banned_uncrafting_ingredients', [
+    'gscore:hull_plate', 'gscore:atmospheric_mechanism', 'gscore:valve_circuit', 'gscore:pressure_cell', 'gscore:organic_circuit',
+    'gscore:ionic_processor', 'gscore:magnetic_coil', 'gscore:resonance_alloy', 'gscore:decoded_fragment', 'gscore:synthesis_core'
+  ])
 })
 
 ServerEvents.tags('block', event => {
