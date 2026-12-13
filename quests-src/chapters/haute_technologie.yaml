@@ -19,14 +19,18 @@ quests:
         - "&eOritech&r : des usines compactes, qui s'améliorent par modules. &eAlchemistry&r : dissoudre la matière en éléments, la recombiner autrement. &eNuclearCraft&r : accélérateurs et fusion. &eHostile Neural Networks&r : simuler des créatures plutôt que les chasser. &eDraconic Evolution&r : le dernier des grands noyaux."
         - ""
         - "Rien ici n'est nécessaire pour finir l'histoire. Tout ici y aide. Les quantités demandées par les chaînes d'usine sont des vrais volumes, pas des compteurs de patience."
+        - ""
+        - "Pour commencer, fabriquez des &etuyaux d'énergie d'Oritech&r : c'est le sang de ses machines."
       en:
         - "The magnetic field holds. Fine electronics no longer fear the sun, and with them come back machines the Meridians had only dreamed of. This chapter is the top shelf."
         - ""
         - "&eOritech&r: compact factories, improved by modules. &eAlchemistry&r: dissolving matter into elements, recombining it differently. &eNuclearCraft&r: accelerators and fusion. &eHostile Neural Networks&r: simulating creatures rather than hunting them. &eDraconic Evolution&r: the last of the great cores."
         - ""
         - "Nothing here is required to finish the story. Everything here helps. The quantities asked for factory chains are real volumes, not patience counters."
+        - ""
+        - "To begin, craft some &eOritech energy pipes&r: the lifeblood of its machines."
     tasks:
-      - {type: checkmark}
+      - {type: item, item: oritech:energy_pipe, count: 8}
     rewards:
       - {type: item, item: gscore:ionic_processor, count: 2}
       - {type: loot, reward_table: caisse_ere4}
@@ -745,3 +749,137 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 40}
+
+  - id: hnn_paisibles
+    dependencies: [hnn_modeles]
+    title: {fr: "Les modèles paisibles", en: "Peaceful models"}
+    subtitle: {fr: "Abeille, panda, tortue", en: "Bee, panda, turtle"}
+    description:
+      fr:
+        - "Ysora a ajouté trois modèles de données inoffensifs : l'&eabeille&r, le &epanda&r et la &etortue&r. Leur simulation rend des prédictions du monde ordinaire, et le fabricant de butin les transforme en miel, bambou ou algues."
+        - ""
+        - "Un bon entraînement pour la chambre avant de s'attaquer aux dimensions étrangères."
+      en:
+        - "Ysora added three harmless data models: the &ebee&r, the &epanda&r and the &eturtle&r. Simulating them yields overworld predictions, and the loot fabricator turns those into honey, bamboo or kelp."
+        - ""
+        - "Good practice for the chamber before tackling foreign dimensions."
+    tasks:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model}
+      - {type: xp, amount: 40}
+
+  - id: hnn_undergarden
+    dependencies: [hnn_modeles]
+    title: {fr: "Les modèles de l'Undergarden", en: "Undergarden models"}
+    subtitle: {fr: "Douze créatures des profondeurs", en: "Twelve creatures of the deep"}
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "L'Undergarden compte douze modèles de données propres à Ysora : rotlings, munchers, gloompers, mogs, sploogies et leurs cousins. Leur simulation produit une &eprédiction de l'Undergarden&r, que le fabricant de butin consomme."
+        - ""
+        - "Tuez quelques-unes de ces créatures avec le Deep Learner dans l'inventaire pour monter leurs modèles."
+      en:
+        - "The Undergarden has twelve data models unique to Ysora: rotlings, munchers, gloompers, mogs, sploogies and their cousins. Simulating them produces an &eUndergarden prediction&r, which the loot fabricator consumes."
+        - ""
+        - "Kill a few of these creatures with the Deep Learner in your inventory to level their models."
+    tasks:
+      - {type: kill, entity: undergarden:rotling, count: 3}
+      - {type: kill, entity: undergarden:muncher, count: 3}
+      - {type: kill, entity: undergarden:gloomper, count: 3}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model, count: 2}
+      - {type: xp, amount: 60}
+
+  - id: hnn_undergarden_gardiens
+    dependencies: [hnn_undergarden]
+    title: {fr: "Brutes et gardiens des profondeurs", en: "Brutes and guardians of the deep"}
+    subtitle: {fr: "Undergarden : les costauds", en: "Undergarden: the heavies"}
+    description:
+      fr:
+        - "Les modèles les plus rares de l'Undergarden sont ceux de ses colosses : brutes, stoneborns et gardien oublié. Ils exigent plus de victoires pour progresser, mais leurs prédictions rapportent davantage."
+      en:
+        - "The rarest Undergarden models belong to its giants: brutes, stoneborns and the forgotten guardian. They need more victories to level up, but their predictions pay better."
+    tasks:
+      - {type: kill, entity: undergarden:brute, count: 2}
+      - {type: kill, entity: undergarden:stoneborn, count: 1}
+      - {type: kill, entity: undergarden:forgotten_guardian, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+      - {type: xp, amount: 80}
+
+  - id: hnn_infernal
+    dependencies: [hnn_modeles]
+    title: {fr: "Les modèles d'Infernal Expansion", en: "Infernal Expansion models"}
+    subtitle: {fr: "Cinq habitants du Nether", en: "Five Nether dwellers"}
+    description:
+      fr:
+        - "Cinq créatures d'Infernal Expansion ont leur modèle : aveuglette, phalène de soie, moustique luisant, voline et scarabée distordu. Leurs prédictions sont celles du Nether, et rapportent leur butin de braise et de lueur."
+        - ""
+        - "Chassez-les dans les contrées infernales avec le Deep Learner sur vous."
+      en:
+        - "Five Infernal Expansion creatures have their own model: blindsight, glowsilk moth, glowsquito, voline and warp beetle. Their predictions are Nether ones, and yield ember and glow loot."
+        - ""
+        - "Hunt them in the infernal lands with the Deep Learner on you."
+    tasks:
+      - {type: kill, entity: infernalexp:glowsquito, count: 3}
+      - {type: kill, entity: infernalexp:warpbeetle, count: 3}
+      - {type: kill, entity: infernalexp:voline, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:nether_prediction, count: 4}
+      - {type: xp, amount: 60}
+
+  - id: hnn_cataclysm
+    dependencies: [hnn_fabricateur]
+    title: {fr: "Les modèles de Cataclysm", en: "Cataclysm models"}
+    subtitle: {fr: "Les boss infernaux", en: "The infernal bosses"}
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Les boss de Cataclysm ont eux aussi un modèle : Ignis, la Monstruosité de Netherite et leurs semblables. Leur simulation donne une &eprédiction de Cataclysm&r, matière rare du fabricant de butin."
+        - ""
+        - "Il faut d'abord les vaincre une fois pour que le modèle ait un sens."
+      en:
+        - "Cataclysm's bosses have a model too: Ignis, the Netherite Monstrosity and their kin. Simulating them gives a &eCataclysm prediction&r, a rare input for the loot fabricator."
+        - ""
+        - "You have to defeat them once first for the model to mean anything."
+    tasks:
+      - {type: kill, entity: cataclysm:ignis, count: 1}
+      - {type: kill, entity: cataclysm:netherite_monstrosity, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:nether_prediction, count: 8}
+      - {type: xp, amount: 100}
+
+  - id: hnn_gardien_ender
+    dependencies: [hnn_cataclysm]
+    title: {fr: "Le Gardien de l'Ender", en: "The Ender Guardian"}
+    subtitle: {fr: "Boss du bout de l'Ender", en: "Boss at the End"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &eGardien de l'Ender&r clôt la liste de Cataclysm. Son modèle livre des prédictions de l'End, de quoi nourrir longtemps votre ferme virtuelle."
+      en:
+        - "The &eEnder Guardian&r closes Cataclysm's list. Its model yields End predictions, enough to feed your virtual farm for a long time."
+    tasks:
+      - {type: kill, entity: cataclysm:ender_guardian, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:end_prediction, count: 4}
+
+  - id: hnn_gaia
+    dependencies: [hnn_fabricateur]
+    title: {fr: "Le gardien de Botania", en: "The Botania guardian"}
+    subtitle: {fr: "Un boss de fleurs", en: "A boss of flowers"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le gardien de Gaïa de Botania a aussi son modèle de données. Le vaincre une fois, puis l'entraîner : ses prédictions sont les plus riches du monde ordinaire."
+      en:
+        - "Botania's Gaia guardian also has a data model. Defeat it once, then train on it: its predictions are the richest of the ordinary world."
+    tasks:
+      - {type: kill, entity: botania:doppleganger, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
