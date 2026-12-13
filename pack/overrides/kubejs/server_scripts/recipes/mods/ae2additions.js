@@ -19,4 +19,27 @@ ServerEvents.recipes(event => {
   redo('ae2additions:cells/chemical/4096k', {"neoforge:conditions": [{"type": "neoforge:and", "values": [{"type": "neoforge:mod_loaded", "modid": "appmek"}]}], "type": "minecraft:crafting_shaped", "category": "misc", "key": {"a": {"item": "ae2:quartz_glass"}, "b": {"item": "ae2:fluix_dust"}, "c": {"item": "ae2additions:cell_component_4096"}, "d": {"tag": "c:ingots/osmium"}, "@": {"item": "gscore:resonance_alloy"}}, "pattern": ["@ba", "bcb", "ddd"], "result": {"count": 1, "id": "ae2additions:chemical_storage_cell_4096"}})
   // Cellule chimique 16384k : un fragment décodé.
   redo('ae2additions:cells/chemical/16384k', {"neoforge:conditions": [{"type": "neoforge:and", "values": [{"type": "neoforge:mod_loaded", "modid": "appmek"}]}], "type": "minecraft:crafting_shaped", "category": "misc", "key": {"a": {"item": "ae2:quartz_glass"}, "b": {"item": "ae2:fluix_dust"}, "c": {"item": "ae2additions:cell_component_16384"}, "d": {"tag": "c:ingots/osmium"}, "@": {"item": "gscore:decoded_fragment"}}, "pattern": ["@ba", "bcb", "ddd"], "result": {"count": 1, "id": "ae2additions:chemical_storage_cell_16384"}})
+
+  // Disques de fluides (R1 P0-2). Les recettes du jar exigent AE2 Things, absent du pack : les disques
+  // restaient sans source. On refait le boîtier (un processeur ionique au centre, ère 4) puis chaque disque
+  // en sans forme : boîtier + composant de cellule. Les gros disques reprennent le verrou des cellules
+  // de fluides : alliage de Résonance pour 4096k, fragment décodé pour 16384k et 65536k.
+  const gs = (id, recipe) => event.custom(recipe).id('gscore:mods/ae2additions/' + id)
+  gs('disk_fluid_housing', {"type": "minecraft:crafting_shaped", "category": "misc", "key": {"a": {"item": "ae2:quartz_glass"}, "b": {"tag": "c:dusts/redstone"}, "d": {"tag": "c:ingots/netherite"}, "e": {"tag": "c:gems/lapis"}, "@": {"item": "gscore:ionic_processor"}}, "pattern": ["aba", "b@b", "ded"], "result": {"count": 1, "id": "ae2additions:disk_fluid_housing"}})
+  const disks = [
+    ['1k', 'ae2:cell_component_1k', null],
+    ['4k', 'ae2:cell_component_4k', null],
+    ['16k', 'ae2:cell_component_16k', null],
+    ['64k', 'ae2:cell_component_64k', null],
+    ['256k', 'ae2:cell_component_256k', null],
+    ['1024k', 'ae2additions:cell_component_1024', null],
+    ['4096k', 'ae2additions:cell_component_4096', 'gscore:resonance_alloy'],
+    ['16384k', 'ae2additions:cell_component_16384', 'gscore:decoded_fragment'],
+    ['65536k', 'ae2additions:cell_component_65536', 'gscore:decoded_fragment']
+  ]
+  disks.forEach(([size, component, gate]) => {
+    const ingredients = [{"item": "ae2additions:disk_fluid_housing"}, {"item": component}]
+    if (gate) ingredients.push({"item": gate})
+    gs('disk_fluid_' + size, {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ingredients, "result": {"count": 1, "id": "ae2additions:disk_fluid_" + size}})
+  })
 })
