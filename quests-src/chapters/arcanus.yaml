@@ -25,7 +25,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: cristaux
     dependencies: [intro]
@@ -42,7 +42,8 @@ quests:
     tasks:
       - {type: item, item: forbidden_arcanus:arcane_crystal_ore}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: edelwood
     dependencies: [cristaux]
@@ -56,7 +57,7 @@ quests:
     tasks:
       - {type: item, item: forbidden_arcanus:edelwood_log, count: 4}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 8, random_bonus: 4}
 
   - id: forbidden_arcanus_dark_matter
     dependencies: [edelwood]
@@ -87,7 +88,7 @@ quests:
       - {type: item, item: forbidden_arcanus:rune_block, count: 4}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: forbidden_arcanus_obsidian_skull
     dependencies: [forge]
@@ -102,6 +103,7 @@ quests:
       - {type: item, item: forbidden_arcanus:obsidian_skull}
     rewards:
       - {type: item, item: forbidden_arcanus:obsidiansteel_ingot, count: 2}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: forbidden_arcanus_quantum_catcher
     dependencies: [forge]
@@ -116,6 +118,7 @@ quests:
       - {type: item, item: forbidden_arcanus:quantum_catcher}
     rewards:
       - {type: item, item: forbidden_arcanus:quantum_catcher}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: deorum
     dependencies: [forge]
@@ -129,7 +132,7 @@ quests:
     tasks:
       - {type: item, item: forbidden_arcanus:deorum_ingot}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: forbidden_arcanus:obsidiansteel_ingot, count: 2}
 
   - id: bibliotheque
     dependencies: [intro]
@@ -147,7 +150,7 @@ quests:
       - {type: item, item: apothic_enchanting:weapon_tome}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: poussiere
     dependencies: [cristaux]
@@ -201,7 +204,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:darkstone_pedestal"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: piedestal
     dependencies: [rune]
@@ -222,7 +225,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:rune", count: 4}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: ame
     dependencies: [forge]
@@ -242,7 +245,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:soul"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: stella
     dependencies: [forge]
@@ -263,7 +266,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:eternal_stella"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: orbe_xp
     dependencies: [forge]
@@ -283,8 +286,9 @@ quests:
     tasks:
       - {type: item, item: "forbidden_arcanus:xpetrified_orb"}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
       - {type: xp_levels, amount: 2}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: armure_tyr
     dependencies: [deorum]
@@ -307,7 +311,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:tyr_boots"}
     rewards:
       - {type: xp, amount: 70}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: armure_draco
     dependencies: [armure_tyr]
@@ -331,7 +335,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:draco_arcanus_boots"}
     rewards:
       - {type: xp, amount: 90}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: orchidee
     dependencies: [cristaux]
@@ -353,6 +357,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "forbidden_arcanus:arcane_crystal_dust", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: etoile_sombre
     dependencies: [forge, eveil:decode]
@@ -372,7 +377,7 @@ quests:
       - {type: item, item: "forbidden_arcanus:dark_nether_star"}
     rewards:
       - {type: xp, amount: 100}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere5}
 
   - id: forbidden_arcanus_dragon_scale
     dependencies: [etoile_sombre]
@@ -417,3 +422,4 @@ quests:
       - {type: item, item: forbidden_arcanus:arcane_dragon_egg}
     rewards:
       - {type: item, item: minecraft:dragon_egg}
+      - {type: loot, reward_table: caisse_magie_ere5}

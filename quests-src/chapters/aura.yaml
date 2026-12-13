@@ -24,7 +24,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: naturesaura_gold_fiber
     dependencies: [intro]
@@ -39,6 +39,7 @@ quests:
       - {type: item, item: naturesaura:gold_fiber, count: 4}
     rewards:
       - {type: item, item: naturesaura:gold_fiber, random_bonus: 7}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: feuille
     dependencies: [intro]
@@ -80,7 +81,7 @@ quests:
       - {type: item, item: "naturesaura:gold_brick", count: 4}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: bouteille
     dependencies: [autel]
@@ -99,7 +100,7 @@ quests:
       - {type: item, item: "naturesaura:aura_bottle", count: 2}
       - {type: item, item: "naturesaura:bottle_two_the_rebottling"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
 
   - id: fer_infuse
     dependencies: [autel]
@@ -138,7 +139,7 @@ quests:
       - {type: item, item: "naturesaura:tainted_gold", count: 2}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: lingot_ciel
     dependencies: [autel]
@@ -158,7 +159,7 @@ quests:
       - {type: item, item: "naturesaura:sky_ingot", count: 2}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: arbre_ancien
     dependencies: [bouteille]
@@ -179,7 +180,8 @@ quests:
       - {type: item, item: "naturesaura:ancient_sapling"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: item, item: "naturesaura:ancient_log", count: 8}
+      - {type: item, item: "naturesaura:ancient_log", count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: generateur_mousse
     dependencies: [arbre_ancien]
@@ -199,7 +201,7 @@ quests:
       - {type: item, item: "naturesaura:oak_generator"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: cache
     dependencies: [bouteille]
@@ -220,7 +222,7 @@ quests:
       - {type: item, item: "naturesaura:aura_trove"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: jetons
     dependencies: [arbre_ancien]
@@ -241,7 +243,8 @@ quests:
       - {type: item, item: "naturesaura:token_joy"}
       - {type: item, item: "naturesaura:token_anger"}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: botania:livingrock, count: 8}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: oeil
     dependencies: [lingot_ciel]
@@ -263,7 +266,7 @@ quests:
       - {type: item, item: "naturesaura:eye_improved"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: catalyseurs_a
     dependencies: [autel]
@@ -285,7 +288,7 @@ quests:
       - {type: item, item: "naturesaura:crushing_catalyst"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: poudres
     dependencies: [autel]
@@ -308,6 +311,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "naturesaura:effect_powder", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: chargeur
     dependencies: [cache, magnetosphere:bobine]
@@ -329,7 +333,7 @@ quests:
       - {type: item, item: "naturesaura:rf_converter"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: animaux
     dependencies: [cache]
@@ -349,7 +353,7 @@ quests:
       - {type: item, item: "naturesaura:animal_spawner"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: naturesaura_birth_spirit
     dependencies: [animaux]
@@ -364,6 +368,7 @@ quests:
       - {type: item, item: naturesaura:birth_spirit}
     rewards:
       - {type: item, item: naturesaura:birth_spirit, random_bonus: 7}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: meteo
     dependencies: [cache, magnetosphere:processeur]
@@ -385,4 +390,4 @@ quests:
       - {type: item, item: "naturesaura:time_changer"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}

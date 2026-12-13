@@ -69,7 +69,8 @@ quests:
     tasks:
       - {type: item, item: createaddition:alternator}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: maille_fer
     dependencies: [annonce]
@@ -107,7 +108,7 @@ quests:
       - {type: item, item: exdeorum:nickel_ore_chunk, count: 4}
       - {type: item, item: exdeorum:lead_ore_chunk, count: 4}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: coke
     dependencies: [annonce]
@@ -144,7 +145,7 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:blastbrick, count: 27}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
 
   - id: acier
     shape: hexagon
@@ -184,7 +185,8 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:hammer}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: minecraft:coal_block}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: etabli
     dependencies: [marteau_ie]
@@ -222,7 +224,7 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:electron_tube, count: 8}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: pneumaticcraft:plastic, count: 4}
 
   - id: circuit
     dependencies: [tubes, atmosphere:toles]
@@ -280,7 +282,7 @@ quests:
     tasks:
       - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
   - id: chambre
     dependencies: [fer_comprime]
@@ -298,7 +300,7 @@ quests:
     tasks:
       - {type: item, item: pneumaticcraft:pressure_chamber_valve}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:wire_copper, count: 8, random_bonus: 4}
 
   - id: cellule
     dependencies: [chambre]
@@ -337,7 +339,7 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:capacitor_lv}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: pneumaticcraft:plastic, count: 4}
 
   - id: livraison
     dependencies: [circuit, cellule, acier, energie, oeuvre_moulin:oeuvre]

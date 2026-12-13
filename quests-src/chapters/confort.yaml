@@ -41,7 +41,7 @@ quests:
     tasks:
       - {type: item, item: comforts:sleeping_bag_white}
     rewards:
-      - {type: xp, amount: 20}
+      - {type: item, item: gscore:nutrient_bar, count: 2}
 
   - id: poubelle
     dependencies: [intro]
@@ -56,7 +56,7 @@ quests:
     tasks:
       - {type: item, item: trashcans:item_trash_can}
     rewards:
-      - {type: xp, amount: 20}
+      - {type: item, item: gscore:survival_ration, count: 3}
 
   - id: bouteille
     dependencies: [intro]
@@ -71,7 +71,7 @@ quests:
     tasks:
       - {type: item, item: tiab:time_in_a_bottle}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:iron_ingot, count: 6, random_bonus: 3}
 
   - id: jetpack
     dependencies: [sac]
@@ -86,22 +86,22 @@ quests:
     tasks:
       - {type: item, item: ironjetpacks:jetpack}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: gscore:regolith_glass, count: 8, random_bonus: 4}
 
   - id: poche
-    dependencies: [bouteille]
+    dependencies: [bouteille, magnetosphere:processeur]
     optional: true
     title: {fr: "La machine de poche", en: "The pocket machine"}
-    icon: compactmachines:machine
+    icon: compactmachines:new_machine
     description:
       fr:
-        - "&eCompact Machines&r range une usine dans un bloc : l'intérieur est un petit monde où l'on construit à l'échelle."
+        - "&eCompact Machines&r range une usine dans un bloc : l'intérieur est un petit monde où l'on construit à l'échelle. La machine demande un module de rétrécissement et un module d'agrandissement, donc un processeur ionique."
       en:
-        - "&eCompact Machines&r stores a factory in a block: the inside is a small world where you build to scale."
+        - "&eCompact Machines&r stores a factory in a block: the inside is a small world where you build to scale. The machine needs a shrinking module and an enlarging module, hence an ionic processor."
     tasks:
-      - {type: item, item: compactmachines:machine}
+      - {type: item, item: compactmachines:new_machine}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:bone_meal, count: 8, random_bonus: 4}
 
   - id: coeurs
     dependencies: [intro]
@@ -116,7 +116,7 @@ quests:
     tasks:
       - {type: item, item: bhc:red_heart_canister}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:coal, count: 12}
 
   - id: portes_auto
     dependencies: [cadres]
@@ -135,7 +135,7 @@ quests:
     tasks:
       - {type: item, item: malisisdoorsreborn:door_factory}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:copper_ingot, count: 6, random_bonus: 3}
 
   - id: lecteur_carte
     dependencies: [portes_auto]
@@ -154,7 +154,7 @@ quests:
     tasks:
       - {type: item, item: malisisdoorsreborn:access_card_reader}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:torch, count: 16}
 
   - id: mannequin
     dependencies: [tome]
@@ -192,7 +192,7 @@ quests:
     tasks:
       - {type: item, item: ironfurnaces:iron_furnace}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: gscore:nutrient_bar, count: 2}
 
   - id: tome
     dependencies: [intro]
@@ -212,7 +212,7 @@ quests:
       - {type: item, item: akashictome:tome}
       - {type: item, item: morphtool:tool}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:copper_ingot, count: 6, random_bonus: 3}
 
   - id: snad
     dependencies: [poubelle]
@@ -233,7 +233,8 @@ quests:
     tasks:
       - {type: item, item: snad:snad}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:coal, count: 12}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: pierres_dressees
     dependencies: [tome, eveil:decode]
@@ -300,7 +301,8 @@ quests:
     tasks:
       - {type: item, item: bhc:heart_amulet}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: gscore:regolith_glass, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: ascenseur
     dependencies: [cadres]
@@ -321,4 +323,5 @@ quests:
     tasks:
       - {type: item, item: elevatorid:elevator_white, count: 2}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:iron_ingot, count: 6, random_bonus: 3}
+      - {type: loot, reward_table: caisse_ere0}

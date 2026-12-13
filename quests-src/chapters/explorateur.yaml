@@ -26,7 +26,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: boussole
     dependencies: [intro, eveil:decode]
@@ -41,7 +41,7 @@ quests:
     tasks:
       - {type: item, item: explorerscompass:explorerscompass}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: caveau
     dependencies: [boussole]
@@ -64,7 +64,7 @@ quests:
       - {type: kill, entity: "gscore:vault_warden"}
     rewards:
       - {type: xp_levels, amount: 8}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: nature
     dependencies: [intro]
@@ -78,7 +78,7 @@ quests:
     tasks:
       - {type: item, item: naturescompass:naturescompass}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:glowstone_dust, count: 16, random_bonus: 8}
 
   - id: scanneur
     dependencies: [boussole]
@@ -94,7 +94,7 @@ quests:
       - {type: item, item: scannable:common_ores_module}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: modules
     dependencies: [scanneur]
@@ -117,7 +117,7 @@ quests:
       - {type: item, item: scannable:hostile_entity_module}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tombe
     dependencies: [intro]
@@ -131,7 +131,7 @@ quests:
     tasks:
       - {type: item, item: tombstone:grave_key}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: tempad
     dependencies: [boussole]
@@ -147,7 +147,7 @@ quests:
       - {type: item, item: tempad:tempad}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: chronon
     dependencies: [tempad]
@@ -169,4 +169,5 @@ quests:
       - {type: item, item: tempad:chronon_battery}
       - {type: item, item: tempad:player_teleport_upgrade}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: gscore:survival_ration, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_aventure_ere5}

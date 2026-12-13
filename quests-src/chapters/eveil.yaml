@@ -54,7 +54,8 @@ quests:
     tasks:
       - {type: item, item: ad_astra:nasa_workbench}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: fusee
     dependencies: [nasa]
@@ -97,7 +98,8 @@ quests:
       - {type: item, item: ad_astra:space_pants}
       - {type: item, item: ad_astra:space_boots}
     rewards:
-      - {type: xp, amount: 70}
+      - {type: item, item: minecraft:ender_pearl, count: 4}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: lune
     dependencies: [fusee, combinaison]
@@ -136,7 +138,7 @@ quests:
     tasks:
       - {type: item, item: ad_astra:desh_ingot, count: 16}
     rewards:
-      - {type: xp, amount: 70}
+      - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: orbe
     shape: hexagon
@@ -156,7 +158,8 @@ quests:
     tasks:
       - {type: item, item: powah:energizing_orb}
     rewards:
-      - {type: xp, amount: 70}
+      - {type: item, item: minecraft:ender_pearl, count: 4}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: chasse_ignis
     dependencies: [calme]
@@ -175,7 +178,7 @@ quests:
     tasks:
       - {type: kill, entity: "cataclysm:ignis"}
     rewards:
-      - {type: xp_levels, amount: 8}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: chasse_monstrosity
     dependencies: [calme]
@@ -194,7 +197,7 @@ quests:
     tasks:
       - {type: kill, entity: "cataclysm:netherite_monstrosity"}
     rewards:
-      - {type: xp_levels, amount: 8}
+      - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: chasse_harbinger
     dependencies: [calme]
@@ -213,7 +216,7 @@ quests:
     tasks:
       - {type: kill, entity: "cataclysm:the_harbinger"}
     rewards:
-      - {type: xp_levels, amount: 8}
+      - {type: item, item: minecraft:ender_pearl, count: 4}
 
   - id: gardien
     dependencies: [chasse_ignis, chasse_monstrosity, chasse_harbinger]
@@ -328,7 +331,7 @@ quests:
     tasks:
       - {type: item, item: mekanism:elite_control_circuit, count: 16}
     rewards:
-      - {type: xp, amount: 90}
+      - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: palier5
     dependencies: [cle, elite, oeuvre_centrale:oeuvre]
@@ -488,3 +491,4 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_ere5}

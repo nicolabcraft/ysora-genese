@@ -10,7 +10,7 @@ python tools/quests.py style   # tableau de style par chapitre (voir « Contrôl
 python tools/quests.py layout  # lignes, croisements, densité et voisin le plus proche par chapitre (voir « Placement »)
 python tools/test_quests.py    # tests unitaires et contrôle de style du vrai livre
 python tools/quests_ids.py     # chaque objet visé par une quête existe dans les jars du pack (voir « Contrôle des ids »)
-python tools/quests_eras.py    # aucune quête ne demande un objet d'une ère plus haute que la sienne (voir « Contrôle d'ère »)
+python tools/quests_eras.py    # aucune tâche ni récompense ne saute une ère, aucun objet masqué par l'unification (voir « Contrôle d'ère »)
 ```
 
 Options : `--src <dossier>` et `--out <dossier>` (par défaut `quests-src` et la sortie du pack), `--allow-todo` (voir « Texte à réécrire : `todo_text` »).
@@ -293,7 +293,15 @@ Clés d'un segment : `text`*, `color` (nom Minecraft, `rainbow` ou `#RRGGBB`), `
 
 ## Exemples vivants
 
-Les chapitres `accueil` (parcours, liens, récompense de secours répétable), `guide_minerais`, `guide_nucleaire` et `guide_machines` (guides pas à pas avec images, liens de quête, tâches facultatives) montrent les ajouts les plus récents. Les tables de récompenses sont dans `quests-src/reward_tables/butin.yaml` : une caisse par ère (`caisse_ere0` à `caisse_ere6`, tirage au sort), `trouvaille` (bonus rare), `choix_lingots` et `choix_confort` (au choix). Règle : une caisse ne contient jamais un objet de l'ère suivante.
+Les chapitres `accueil` (parcours, liens, récompense de secours répétable), `guide_minerais`, `guide_nucleaire` et `guide_machines` (guides pas à pas avec images, liens de quête, tâches facultatives) montrent les ajouts les plus récents. Les tables de récompenses sont dans `quests-src/reward_tables/` : `butin.yaml` (une caisse par ère, `caisse_ere0` à `caisse_ere6`, tirage au sort ; `trouvaille`, bonus rare ; `choix_lingots` et `choix_confort`, au choix) et `themes.yaml` (caisses thématiques `caisse_magie_ere3` à `5`, `caisse_nature_ere3` et `4`, `caisse_aventure_ere4` et `5`, et `choix_lingots_base` pour les ères 0 à 2, sans métal de Mekanism). Règle : une caisse ne contient jamais un objet de l'ère suivante.
+
+### Récompenses du livre (règles de la passe Q5)
+
+- Une quête de lecture (coche) peut ne donner que de l'XP ou des crédits. Une quête qui demande un vrai objet donne un objet (matériau utile, souvent par 4, 8 ou 16, avec `random_bonus` sur les matériaux), jamais de l'XP seule : le contrôle de style tolère 50 % d'XP seule par chapitre, le livre est à 5 %.
+- Hubs (`hexagon`, taille 1,5 ou plus), sous-hubs (`octagon`) et quêtes bonus de fin de branche (`size: 0.5`) portent une caisse de butin (`loot`). La caisse est celle de l'ère de la quête, dans la famille du chapitre : magie (`botania`, `source`, `ars_ext`, `arcanus`, `esprits`, `sang`, `aura`, `psi`, `ames_sorts`, `alchimie`), nature (`agriculture`, `cuisine`, `poulets`, `botany`) ou aventure (`espace`, `portes`, `manteau`, `explorateur`, `gardiens`, `equipement`, `undergarden`, `ysora`), sinon la caisse d'ère générale. Une quête de l'ère 1 ne tire donc jamais dans `caisse_ere3`.
+- Jamais d'objet masqué par AlmostUnified (voir ci-dessous) : utiliser l'objet préféré (`immersiveengineering:ingot_lead`, `ingot_steel`, `ingot_uranium`, `dust_iron`, `dust_sulfur`, `storage_uranium`...) ou un tag dans une tâche (`#c:ingots/silver`, `#c:dusts/iron`, `#c:wires/copper`).
+- Quêtes d'usine : une par chaîne de production, quantité de 256 au plus. Les contrats Hélion (`contrats`), les multiblocs (casings) et `oeuvre_cuve:glace` gardent leurs quantités de jeu.
+- Ids stables : on peut changer l'objet, la quantité, le type ou la table d'une récompense existante, jamais son rang ; on ajoute à la fin.
 
 ## Contrôle des ids
 
@@ -310,3 +318,5 @@ La passe du 2026-12-04 (voir `docs/quetes/branches.md`) a repris la couverture d
 - Ère d'un objet : le composant d'ère le plus haut de sa recette KubeJS (`gscore:hull_plate` 0, `atmospheric_mechanism` 1, `valve_circuit` et `pressure_cell` 2, `organic_circuit` 3, `ionic_processor`, `magnetic_coil` et `resonance_alloy` 4, `decoded_fragment` 5, `synthesis_core` 6). Si l'objet a plusieurs recettes, la moins exigeante compte. La liste de `checks/progression_check.js` prime. Un objet sans recette KubeJS n'est pas contrôlé.
 - Ère d'une quête : celle de son chapitre pour les chapitres d'ère (`naufrage` et `oxygene` 0 ... `synthese` 6), sinon la plus haute ère de ses dépendances (la plus basse avec `dependency_requirement: one`).
 - Correction : ajouter une dépendance vers la quête d'ère qui fait fabriquer le composant (le message la donne : `biosphere:circuit_org`, `magnetosphere:processeur`, `eveil:decode`...), ou déplacer la tâche dans une quête qui a déjà cette ère. Ne pas changer l'id de la quête.
+- Récompenses (`reward_problems`, test `test_book_rewards_have_no_era_gap`) : un objet de récompense, ou un objet d'une table de butin liée à la quête, ne dépasse pas l'ère de la quête ; une table `caisse_ereN` ne contient rien de l'ère N+1. Correction : récompense ou table de l'ère de la quête, ou dépendance vers la quête d'ère.
+- Objets masqués (`masked_problems`) : aucune tâche, récompense, table ni icône ne désigne un objet que AlmostUnified masque (journal `logs/almostunified/almostunified.log` d'un boot, option `--unified-log`, défaut : dossier de test de `packtool`). Cet objet n'est plus fabriqué ni visible : prendre l'objet préféré ou un tag.

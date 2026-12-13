@@ -41,7 +41,7 @@ quests:
       - {type: item, item: enderio:alloy_smelter}
       - {type: item, item: enderio:energetic_alloy_ingot}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: farmersdelight:rich_soil, count: 4, random_bonus: 2}
 
   - id: broyeur
     dependencies: [alliages]
@@ -55,7 +55,7 @@ quests:
     tasks:
       - {type: item, item: enderio:sag_mill}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:ingot_tin, count: 4, random_bonus: 2}
 
   - id: conduits
     dependencies: [alliages]
@@ -76,7 +76,7 @@ quests:
       - {type: item, item: enderio:conduit_binder}
       - {type: item, item: enderio:conduit_probe}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 4, random_bonus: 2}
 
   - id: condensateurs
     dependencies: [conduits]
@@ -111,7 +111,7 @@ quests:
       - {type: item, item: enderio:energetic_photovoltaic_module}
       - {type: item, item: enderio:stirling_generator}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:ingot_osmium, count: 6, random_bonus: 3}
 
   - id: cuve
     dependencies: [conduits]
@@ -126,7 +126,7 @@ quests:
       - {type: item, item: enderio:fluid_tank}
       - {type: item, item: enderio:vat}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:bone_meal, count: 16, random_bonus: 8}
 
   - id: ames
     dependencies: [alliages, eveil:decode]
@@ -142,7 +142,7 @@ quests:
       - {type: item, item: enderio:soul_binder}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: xp
     dependencies: [ames]
@@ -157,7 +157,7 @@ quests:
     tasks:
       - {type: item, item: enderio:xp_obelisk}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: acier_noir
     dependencies: [alliages]
@@ -212,7 +212,8 @@ quests:
     tasks:
       - {type: item, item: enderio:crafter}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: mekanism:bio_fuel, count: 16}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: enchanteur_eio
     dependencies: [xp]
@@ -230,7 +231,7 @@ quests:
     tasks:
       - {type: item, item: enderio:enchanter}
     rewards:
-      - {type: xp_levels, amount: 3}
+      - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: obelisques
     dependencies: [ames]
@@ -251,4 +252,5 @@ quests:
       - {type: item, item: enderio:attractor_obelisk}
       - {type: item, item: enderio:aversion_obelisk}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:ender_pearl, count: 4}
+      - {type: loot, reward_table: caisse_ere5}

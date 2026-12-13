@@ -30,17 +30,17 @@ quests:
   - id: combustible
     dependencies: [intro]
     title: {fr: "Du combustible", en: "Fuel"}
-    icon: bigreactors:yellorite_ore
+    icon: immersiveengineering:ore_uranium
     description:
       fr:
-        - "La &eyellorite&r se mine en profondeur. Une fois traitée, elle donne le &ecombustible&r de la cuve et la &ecyanite&r, déchet à surveiller."
+        - "Le &eminerai d'uranium&r se mine en profondeur (la yellorite de Big Reactors compte aussi). Une fois traité, il donne le &ecombustible&r de la cuve et la &ecyanite&r, déchet à surveiller."
       en:
-        - "&eYellorite&r is mined deep. Processed, it yields the reactor's &efuel&r and &ecyanite&r, a waste to watch."
+        - "&eUranium ore&r is mined deep (Big Reactors' yellorite counts too). Processed, it yields the reactor's &efuel&r and &ecyanite&r, a waste to watch."
     tasks:
-      - {type: item, item: bigreactors:yellorite_ore}
+      - {type: item, item: "#c:ores/uranium"}
       - {type: item, item: bigreactors:cyanite_ingot}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:ender_pearl, count: 4}
 
   - id: reacteur
     dependencies: [combustible]
@@ -58,7 +58,7 @@ quests:
       - {type: item, item: bigreactors:basic_reactorfuelrod}
       - {type: item, item: bigreactors:basic_reactorcontrolrod}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: bigreactors:basic_turbinecasing, count: 4}
 
   - id: turbine
     dependencies: [reacteur]
@@ -93,7 +93,7 @@ quests:
     tasks:
       - {type: item, item: bigreactors:reinforced_reactorcontroller}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: accumulateur
     dependencies: [turbine]
@@ -109,7 +109,7 @@ quests:
       - {type: item, item: bigreactors:energizercontroller}
       - {type: item, item: energymeter:meter}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: refroidissement_p
     dependencies: [intro]
@@ -212,7 +212,7 @@ quests:
       - {type: item, item: bigreactors:fluidizercontroller}
       - {type: item, item: bigreactors:fluidizercasing, count: 8}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: blutonium
     dependencies: [reacteur]
@@ -232,4 +232,5 @@ quests:
     tasks:
       - {type: item, item: bigreactors:blutonium_ingot}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: bigreactors:basic_reactorcasing, count: 4}
+      - {type: loot, reward_table: caisse_ere5}

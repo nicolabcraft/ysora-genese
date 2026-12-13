@@ -44,7 +44,7 @@ quests:
     tasks:
       - {type: item, item: createoreexcavation:vein_finder}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: create:zinc_ingot, count: 3}
 
   - id: atlas
     dependencies: [detecteur]
@@ -59,7 +59,7 @@ quests:
     tasks:
       - {type: item, item: createoreexcavation:vein_atlas}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: create:iron_sheet, count: 4, random_bonus: 2}
 
   - id: foreuse
     dependencies: [detecteur, hydrosphere:circuit]
@@ -82,7 +82,7 @@ quests:
       - {type: item, item: createoreexcavation:extractor}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere1}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: carters
     dependencies: [intro]
@@ -98,7 +98,7 @@ quests:
       - {type: item, item: createcasing:andesite_configurable_gearbox}
       - {type: item, item: createcasing:andesite_automatic_clutch}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:redstone, count: 12}
 
   - id: copycat
     dependencies: [carters]
@@ -113,7 +113,7 @@ quests:
     tasks:
       - {type: item, item: copycats:copycat_block, count: 4}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: create:cogwheel, count: 6}
 
   - id: trancheuse
     dependencies: [intro]
@@ -128,7 +128,7 @@ quests:
       - {type: item, item: sliceanddice:slicer}
       - {type: item, item: sliceanddice:sprinkler}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: create:shaft, count: 8}
 
   - id: enchanteur
     dependencies: [carters]
@@ -144,7 +144,7 @@ quests:
       - {type: item, item: create_enchantment_industry:blaze_enchanter}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: forage_echantillon
     dependencies: [detecteur]
@@ -160,7 +160,8 @@ quests:
     tasks:
       - {type: item, item: createoreexcavation:sample_drill}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:copper_ingot, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: forets_diamant
     dependencies: [foreuse]
@@ -198,6 +199,7 @@ quests:
       - {type: item, item: copycats:copycat_wall}
     rewards:
       - {type: item, item: copycats:copycat_block, count: 4}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: engrais_trancheuse
     dependencies: [trancheuse]

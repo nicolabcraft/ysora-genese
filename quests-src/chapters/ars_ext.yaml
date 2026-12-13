@@ -25,7 +25,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: elemancie
     dependencies: [intro]
@@ -43,7 +43,8 @@ quests:
       - {type: item, item: ars_elemancy:elemancer_focus}
       - {type: item, item: ars_elemancy:lava_focus}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: tenues
     dependencies: [elemancie]
@@ -76,7 +77,8 @@ quests:
     tasks:
       - {type: item, item: ars_additions:handy_haversack}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: charmes
     dependencies: [pratique]
@@ -109,7 +111,7 @@ quests:
       - {type: item, item: ars_controle:scroll_holder}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: delai
     dependencies: [controle]
@@ -125,7 +127,7 @@ quests:
       - {type: item, item: ars_controle:glyph_precise_delay}
       - {type: item, item: ars_controle:glyph_filter_random}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
 
   - id: glyphes
     dependencies: [controle]
@@ -142,4 +144,5 @@ quests:
       - {type: item, item: toomanyglyphs:glyph_ray}
       - {type: item, item: not_enough_glyphs:glyph_plow}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: occultism:chalk_white, count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}

@@ -68,7 +68,7 @@ quests:
       - {type: item, item: create:windmill_bearing}
       - {type: item, item: create:white_sail, count: 8}
     rewards:
-      - {type: xp, amount: 20}
+      - {type: item, item: minecraft:redstone, count: 12}
 
   - id: engrenages
     shape: hexagon
@@ -109,7 +109,8 @@ quests:
     tasks:
       - {type: item, item: create:crushing_wheel, count: 2}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: create:cogwheel, count: 6}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: zinc
     dependencies: [broyeur]
@@ -148,7 +149,8 @@ quests:
       - {type: item, item: create:mechanical_mixer}
       - {type: item, item: create:basin}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: create:andesite_casing, count: 2}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: laiton
     dependencies: [melangeur, zinc]
@@ -186,7 +188,8 @@ quests:
     tasks:
       - {type: item, item: create:mechanical_press}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: create:andesite_alloy, count: 8}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: toles
     dependencies: [presse, laiton]
@@ -224,7 +227,8 @@ quests:
     tasks:
       - {type: item, item: create:deployer}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: create:zinc_ingot, count: 3}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: tapis
     dependencies: [engrenages]
@@ -242,7 +246,7 @@ quests:
     tasks:
       - {type: item, item: create:belt_connector, count: 16}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: create:shaft, count: 8}
 
   - id: mecanisme
     dependencies: [deployeur, tapis, naufrage:filtre, naufrage:verre]
@@ -406,3 +410,4 @@ quests:
     rewards:
       - {type: xp, amount: 25}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_ere1}

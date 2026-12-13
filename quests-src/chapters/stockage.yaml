@@ -113,7 +113,7 @@ quests:
       - {type: item, item: functionalstorage:compacting_drawer}
       - {type: item, item: functionalstorage:storage_controller}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: mekanism:bio_fuel, count: 16}
 
   - id: entrepot
     dependencies: [coffre, tiroirs]
@@ -157,32 +157,33 @@ quests:
       - {type: item, item: sophisticatedbackpacks:gold_backpack}
       - {type: item, item: functionalstorage:gold_upgrade}
     rewards:
-      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_2}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_1, count: 2}
       - {type: xp, amount: 40}
 
   - id: usine_entrepot
     dependencies: [acier, compacteur]
-    title: {fr: "L'entrepôt de fer", en: "The iron warehouse"}
-    subtitle: {fr: "Usine : 1 024 lingots en réserve", en: "Factory: 1,024 ingots in stock"}
-    icon: minecraft:iron_block
+    title: {fr: "L'entrepôt", en: "The warehouse"}
+    subtitle: {fr: "Usine : un mur de tiroirs qui range seul", en: "Factory: a wall of drawers that stores on its own"}
+    icon: functionalstorage:compacting_drawer
     shape: ysora_console_hex
     size: 1.5
     description:
       fr:
-        - "Mille vingt-quatre lingots de fer, cela fait seize piles pleines : à la main, c'est un inventaire entier avec rien dedans qu'un tas de métal. Il faut des tiroirs, un broyeur qui ne s'arrête pas, et un moyen de ne pas vider le tout à chaque achat."
+        - "Un entrepôt n'est pas un tas de lingots : c'est un mur de &etiroirs compacteurs&r qui avale ce qu'on lui apporte et le range sans qu'on y pense. Quatre tiroirs, deux améliorations de pile, et votre fer, votre cuivre et votre acier cessent de déborder des coffres."
         - ""
         - "Ce n'est pas une fin en soi. C'est le seuil où vous cessez de compter ce que vous avez et commencez à compter ce que vous consommez à l'heure."
       en:
-        - "One thousand twenty-four iron ingots make sixteen full stacks: by hand, that is an entire inventory with nothing in it but a heap of metal. You need drawers, a crusher that never stops, and a way not to empty everything with each purchase."
+        - "A warehouse is not a heap of ingots: it is a wall of &ecompacting drawers&r that swallows what you bring and stores it without a thought. Four drawers, two stack upgrades, and your iron, copper and steel stop spilling out of chests."
         - ""
         - "It is not an end in itself. It is the threshold where you stop counting what you have and start counting what you consume per hour."
     tasks:
-      - {type: item, item: minecraft:iron_ingot, count: 1024}
+      - {type: item, item: functionalstorage:compacting_drawer, count: 4}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_2, count: 2}
     rewards:
       - {type: item, item: functionalstorage:storage_controller}
-      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_3}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_2}
       - {type: xp_levels, amount: 6}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: loot, reward_table: caisse_ere3}
       - {type: choice, reward_table: choix_confort}
 
   - id: pipez
@@ -225,7 +226,7 @@ quests:
       - {type: item, item: pipez:gas_pipe, count: 4}
       - {type: item, item: pipez:universal_pipe, count: 4}
     rewards:
-      - {type: item, item: pipez:improved_upgrade, count: 2}
+      - {type: item, item: pipez:basic_upgrade, count: 2}
 
   - id: laserio
     dependencies: [intro, biosphere:circuit_org]
@@ -292,7 +293,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: usine_tri
     shape: ysora_console_hex
@@ -316,7 +317,7 @@ quests:
     rewards:
       - {type: item, item: pipez:ultimate_upgrade, count: 2}
       - {type: xp_levels, amount: 6}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: loot, reward_table: caisse_ere4}
       - {type: choice, reward_table: choix_confort}
 
   - id: ae2_cellule
@@ -539,7 +540,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: mega
     dependencies: [ae2_usine]
@@ -721,7 +722,7 @@ quests:
       - {type: item, item: "ae2:wireless_crafting_terminal"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: interface_ae
     dependencies: [ae2_bus]
@@ -741,7 +742,7 @@ quests:
       - {type: item, item: "ae2:fluix_smart_cable", count: 4}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: cables_ae
     dependencies: [ae2_drive]
@@ -761,7 +762,7 @@ quests:
       - {type: item, item: "ae2:fluix_smart_dense_cable", count: 2}
       - {type: item, item: "ae2:fluix_glass_cable", count: 4}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ae2:view_cell}
 
   - id: chargeur_ae
     dependencies: [magnetosphere:quartz]
@@ -780,7 +781,7 @@ quests:
       - {type: item, item: "ae2:charger"}
       - {type: item, item: "ae2:charged_certus_quartz_crystal", count: 4}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: trashcans:item_trash_can}
 
   - id: p2p
     dependencies: [ae2_bus]
@@ -801,7 +802,7 @@ quests:
       - {type: item, item: "ae2:memory_card"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: atelier_cellules
     dependencies: [ae2_cellule]
@@ -819,7 +820,7 @@ quests:
     tasks:
       - {type: item, item: "ae2:cell_workbench"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
 
   - id: applicateur
     dependencies: [ae2_usine]
@@ -838,7 +839,7 @@ quests:
     tasks:
       - {type: item, item: "ae2:color_applicator"}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: ae2:energy_acceptor}
 
   - id: singularite
     dependencies: [spatial]
@@ -858,7 +859,7 @@ quests:
       - {type: item, item: "ae2:singularity"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_ere5}
 
   - id: sommet_p2p
     dependencies: [ae2_motifs]
@@ -877,7 +878,7 @@ quests:
       - {type: item, item: "ae2:pattern_access_terminal"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: ae2additions_disk_chemical_housing
     dependencies: [ae2_cellule]
@@ -1021,6 +1022,7 @@ quests:
       - {type: item, item: ae2additions:super_cell_component_1k}
     rewards:
       - {type: item, item: ae2additions:super_cell_component_1k}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: ae2_energy_cell
     dependencies: [ae2_fluix_dust]
@@ -1172,7 +1174,7 @@ quests:
     tasks:
       - {type: item, item: sophisticatedstorage:shulker_box}
     rewards:
-      - {type: item, item: gateways:gate_pearl}
+      - {type: item, item: sophisticatedstorage:upgrade_base, count: 4}
 
   - id: sophisticatedstorage_packing_tape
     dependencies: [coffre]
@@ -1189,6 +1191,7 @@ quests:
       - {type: item, item: sophisticatedstorage:packing_tape}
     rewards:
       - {type: item, item: sophisticatedstorage:packing_tape}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: entangled_block
     dependencies: [pipez_fluide, magnetosphere:bobine]
@@ -1247,7 +1250,7 @@ quests:
       - {type: item, item: functionalstorage:puller_upgrade}
       - {type: item, item: functionalstorage:pusher_upgrade}
     rewards:
-      - {type: item, item: functionalstorage:void_upgrade, random_bonus: 4}
+      - {type: item, item: functionalstorage:redstone_upgrade, random_bonus: 2}
       - {type: item, item: functionalstorage:copper_upgrade, random_bonus: 4}
 
   - id: functionalstorage_framed_1
@@ -1265,6 +1268,7 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
     rewards:
       - {type: item, item: functionalstorage:framed_1, random_bonus: 7}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: sophisticatedstorage_controller
     dependencies: [coffre, biosphere:circuit_org]
@@ -1302,6 +1306,7 @@ quests:
       - {type: item, item: sophisticatedbackpacks:copper_backpack}
     rewards:
       - {type: item, item: minecraft:copper_ingot, random_bonus: 7}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: sophisticatedstorage_copper_barrel
     dependencies: [sophisticatedstorage_barrel]
@@ -1318,6 +1323,7 @@ quests:
       - {type: item, item: sophisticatedstorage:copper_barrel}
     rewards:
       - {type: item, item: minecraft:copper_ingot, random_bonus: 15}
+      - {type: loot, reward_table: caisse_ere1}
 
   - id: sophisticatedstorage_copper_chest
     dependencies: [coffre]
@@ -1334,3 +1340,4 @@ quests:
       - {type: item, item: sophisticatedstorage:copper_chest}
     rewards:
       - {type: item, item: minecraft:copper_ingot, random_bonus: 15}
+      - {type: loot, reward_table: caisse_ere1}

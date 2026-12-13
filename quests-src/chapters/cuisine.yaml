@@ -26,7 +26,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: table
     dependencies: [intro]
@@ -43,7 +43,7 @@ quests:
       - {type: item, item: cookingforblockheads:black_fridge}
       - {type: item, item: cookingforblockheads:sink}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:golden_carrot, count: 8}
 
   - id: four
     dependencies: [table]
@@ -58,7 +58,7 @@ quests:
       - {type: item, item: cookingforblockheads:black_oven}
       - {type: item, item: cookingforblockheads:counter}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: farmersdelight:rich_soil, count: 8, random_bonus: 4}
 
   - id: marche
     dependencies: [intro]
@@ -72,7 +72,7 @@ quests:
     tasks:
       - {type: item, item: farmingforblockheads:market}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: gscore:survival_ration, count: 4, random_bonus: 2}
 
   - id: engrais
     dependencies: [marche]
@@ -114,7 +114,7 @@ quests:
       - {type: item, item: croptopia:food_press}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: boulange
     dependencies: [croptopia]
@@ -138,7 +138,7 @@ quests:
       - {type: item, item: croptopia:pizza}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: cafe
     dependencies: [boulange]
@@ -162,6 +162,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: croptopia:cheese_cake, count: 2}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: livre
     dependencies: [croptopia]
@@ -176,7 +177,7 @@ quests:
     tasks:
       - {type: item, item: solcarrot:food_book}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:egg, count: 16}
 
   - id: cuisine_reseau
     dependencies: [livre, stockage:interface_ae]
@@ -198,7 +199,7 @@ quests:
       - {type: item, item: appliedcooking:kitchen_station}
     rewards:
       - {type: xp, amount: 70}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: culturel
     dependencies: [croptopia]
@@ -214,7 +215,7 @@ quests:
       - {type: item, item: culturaldelights:corn_kernels}
       - {type: item, item: culturaldelights:eggplant}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mysticalagriculture:inferium_essence, count: 8, random_bonus: 4}
 
   - id: table_cuisson_p
     dependencies: [intro]

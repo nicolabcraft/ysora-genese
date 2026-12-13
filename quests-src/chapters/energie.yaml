@@ -48,7 +48,7 @@ quests:
     tasks:
       - {type: item, item: createaddition:electric_motor}
     rewards:
-      - {type: xp, amount: 25}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: connecteurs
     dependencies: [moteur]
@@ -87,7 +87,7 @@ quests:
     tasks:
       - {type: item, item: createaddition:modular_accumulator, count: 4}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:connector_hv, count: 2}
 
   - id: biocarburant
     dependencies: [accumulateur]
@@ -127,7 +127,7 @@ quests:
       - {type: item, item: immersiveengineering:windmill}
       - {type: item, item: immersiveengineering:dynamo}
     rewards:
-      - {type: item, item: immersiveengineering:wire_copper, count: 16}
+      - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: capacite
     dependencies: [moulin]
@@ -166,7 +166,7 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:thermoelectric_generator, count: 4}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: diesel
     dependencies: [thermo]
@@ -229,7 +229,7 @@ quests:
       - {type: item, item: ftbquests:task_screen_configurator}
       - {type: forge_energy, value: 100000, max_input: 10000}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
 
   - id: usine_courant
     dependencies: [ecran]
@@ -292,7 +292,7 @@ quests:
     tasks:
       - {type: item, item: mekanismgenerators:bio_generator, count: 2}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:bio_fuel, count: 16}
 
   - id: meka_cubes
     dependencies: [meka_solaire]
@@ -352,7 +352,7 @@ quests:
     tasks:
       - {type: item, item: powah:solar_panel_starter, count: 4}
     rewards:
-      - {type: xp, amount: 35}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
   - id: powah_orbe
     dependencies: [powah_solaire, magnetosphere:tempetes]
@@ -412,7 +412,7 @@ quests:
     tasks:
       - {type: item, item: nuclearcraft:solar_panel_basic, count: 4}
     rewards:
-      - {type: xp, amount: 35}
+      - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: nc_fission
     dependencies: [nc_solaire, magnetosphere:tempetes]
@@ -454,7 +454,7 @@ quests:
       - {type: item, item: nuclearcraft:water_heat_sink, count: 8}
       - {type: item, item: nuclearcraft:fission_reactor_designer}
     rewards:
-      - {type: xp, amount: 45}
+      - {type: item, item: nuclearcraft:fission_reactor_glass, count: 4, random_bonus: 2}
 
   - id: meka_turbine
     dependencies: [meka_cubes, magnetosphere:bobine]
@@ -522,7 +522,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: mekanism:basic_energy_cube}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: atome
     dependencies: [meka_fission, nc_fission, powah_reacteur]
@@ -614,7 +614,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 6}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_ere3}
 
   - id: usine_finale
     dependencies: [atome, reserve, usine_courant]
@@ -638,7 +638,7 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 4}
       - {type: item, item: powah:crystal_nitro, count: 4}
       - {type: xp_levels, amount: 15}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_ere4}
       - {type: choice, reward_table: choix_lingots}
 
   - id: alternateur
@@ -674,7 +674,8 @@ quests:
     tasks:
       - {type: item, item: createaddition:portable_energy_interface}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: pneumaticcraft:plastic, count: 4}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: powah_cellule
     dependencies: [powah_furnator]
@@ -711,4 +712,5 @@ quests:
       - {type: item, item: powah:ender_gate_starter}
       - {type: item, item: powah:ender_cell_starter}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: pneumaticcraft:plastic, count: 4}
+      - {type: loot, reward_table: caisse_ere2}

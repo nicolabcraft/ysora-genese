@@ -49,6 +49,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:egg, count: 16}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: roost
     dependencies: [intro]
@@ -115,7 +116,7 @@ quests:
       - {type: item, item: chickens:chicken, count: 2, components: {"minecraft:custom_data": {ChickenType: 9000001}, "minecraft:custom_model_data": 9000001}}
       - {type: item, item: chickens:chicken, count: 2, components: {"minecraft:custom_data": {ChickenType: 9000002}, "minecraft:custom_model_data": 9000002}}
       - {credits: 3}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: oeuf
     shape: square
@@ -181,6 +182,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:chest, count: 2}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: poulailler
     dependencies: [roost]
@@ -204,6 +206,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:hay_block, count: 8}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: analyseur
     dependencies: [catcher]
@@ -227,15 +230,17 @@ quests:
     rewards:
       - {credits: 1}
       - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: conseil_air
-    dependencies: []
+    dependencies: [intro]
     title: {fr: "Poulets et air respirable", en: "Chickens and breathable air"}
     subtitle: {fr: "Conseil : élevage sous bulle", en: "Tip: farming under a bubble"}
     icon: minecraft:glass
     shape: ysora_console
     size: 0.75
     optional: true
+    hide_until_deps_visible: true
     description:
       fr:
         - "Les poulets du mod (espace &echickens&r) sont des &eanimaux d'élevage&r : comme eux, ils ne vivent que sous une bulle d'air respirable. Perchoirs et enclos restent dans la zone de votre pylône ou près d'un distributeur d'oxygène."
@@ -251,13 +256,14 @@ quests:
       - {credits: 1}
 
   - id: conseil_tamis
-    dependencies: []
+    dependencies: [premiers]
     title: {fr: "Le tamis d'abord", en: "The sieve first"}
     subtitle: {fr: "Conseil : les métaux de base viennent du tamis", en: "Tip: base metals come from the sieve"}
     icon: exdeorum:iron_mesh
     shape: ysora_console
     size: 0.75
     optional: true
+    hide_until_deps_visible: true
     description:
       fr:
         - "Il n'existe aucun poulet de fer, de cuivre, d'étain, de plomb, de zinc, de nickel, d'or ou d'argent. Ces métaux sortent du &etamis&r, et il le reste jusqu'au bout."
@@ -273,13 +279,14 @@ quests:
       - {credits: 1}
 
   - id: conseil_jei
-    dependencies: []
+    dependencies: [breeder]
     title: {fr: "L'arbre dans JEI", en: "The tree in JEI"}
     subtitle: {fr: "Conseil : touche U sur un poulet", en: "Tip: press U on a chicken"}
     icon: minecraft:book
     shape: ysora_console
     size: 0.75
     optional: true
+    hide_until_deps_visible: true
     description:
       fr:
         - "Dans &eJEI&r, cherchez un poulet ou son objet : les onglets &eCroisement de poulets&r, &ePonte d'oeuf&r et &eBain aviaire&r montrent ses parents, ce qu'il pond et son prix."
@@ -295,13 +302,14 @@ quests:
       - {credits: 1}
 
   - id: conseil_noms
-    dependencies: []
+    dependencies: [catcher]
     title: {fr: "Noms des poulets", en: "Chicken names"}
     subtitle: {fr: "Conseil : les noms suivent votre langue", en: "Tip: names follow your language"}
     icon: minecraft:name_tag
     shape: ysora_console
     size: 0.75
     optional: true
+    hide_until_deps_visible: true
     description:
       fr:
         - "Les poulets d'Ysora sont traduits : &ePoulet des sables&r en français, &eSand Chicken&r en anglais. Le nom s'affiche dans l'infobulle, JEI et Jade selon la langue du jeu."
@@ -317,13 +325,14 @@ quests:
       - {credits: 1}
 
   - id: conseil_perchoirs
-    dependencies: []
+    dependencies: [roost]
     title: {fr: "Une ferme de base", en: "A basic farm"}
     subtitle: {fr: "Conseil : perchoirs autour d'un collecteur", en: "Tip: roosts around a collector"}
     icon: minecraft:chest
     shape: ysora_console
     size: 0.75
     optional: true
+    hide_until_deps_visible: true
     description:
       fr:
         - "Quatre perchoirs autour d'un &ecollecteur&r, un coffre sous celui-ci, un nid au milieu : c'est la ferme de base. Ajoutez un tuyau pour envoyer le butin dans votre stockage."
@@ -356,7 +365,7 @@ quests:
       - {type: checkmark, title: {fr: "Obtenir un Poulet des sables", en: "Get a Sand Chicken"}}
       - {type: item, item: minecraft:sand, count: 16}
     rewards:
-      - {type: item, item: minecraft:wheat_seeds, count: 16}
+      - {type: item, item: minecraft:wheat_seeds, count: 16, random_bonus: 8}
       - {credits: 2}
 
   - id: flint
@@ -377,7 +386,7 @@ quests:
       - {type: checkmark, title: {fr: "Obtenir un Poulet silex", en: "Get a Flint Chicken"}}
       - {type: item, item: minecraft:flint, count: 16}
     rewards:
-      - {type: item, item: minecraft:wheat_seeds, count: 16}
+      - {type: item, item: minecraft:wheat_seeds, count: 16, random_bonus: 8}
       - {credits: 2}
 
   - id: clay
@@ -419,7 +428,7 @@ quests:
       - {type: checkmark, title: {fr: "Obtenir un Poulet de bois", en: "Get a Wood Chicken"}}
       - {type: item, item: minecraft:oak_log, count: 16}
     rewards:
-      - {type: item, item: minecraft:wheat_seeds, count: 16}
+      - {type: item, item: minecraft:wheat_seeds, count: 16, random_bonus: 8}
       - {credits: 2}
 
   - id: redstone
@@ -507,7 +516,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:glowstone, count: 4}
       - {credits: 3}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: poudre
     dependencies: [flint, clay]
@@ -532,6 +541,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:tnt, count: 4}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: slime
     dependencies: [clay]
@@ -556,6 +566,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:slime_block, count: 2}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: ere4
     dependencies: [magnetosphere:processeur, glow]
@@ -578,7 +589,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:redstone_block, count: 2}
       - {credits: 3}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: convertisseur_fluide
     dependencies: [ere4]
@@ -683,7 +694,7 @@ quests:
       - {type: checkmark, title: {fr: "Obtenir un Poulet de laiton", en: "Get a Brass Chicken"}}
       - {type: item, item: create:brass_ingot, count: 16}
     rewards:
-      - {type: item, item: create:brass_nugget, count: 16}
+      - {type: item, item: create:brass_nugget, count: 16, random_bonus: 8}
       - {credits: 2}
 
   - id: osmium
@@ -723,9 +734,9 @@ quests:
         - "&cWarning:&r uranium is radioactive. An isolated roost, away from the base."
     tasks:
       - {type: checkmark, title: {fr: "Obtenir un Poulet d'uranium", en: "Get a Uranium Chicken"}}
-      - {type: item, item: mekanism:ingot_uranium, count: 8}
+      - {type: item, item: "#c:ingots/uranium", count: 8}
     rewards:
-      - {type: item, item: mekanism:ingot_uranium, count: 4}
+      - {type: item, item: immersiveengineering:ingot_uranium, count: 4}
       - {credits: 3}
 
   - id: flux
@@ -785,7 +796,8 @@ quests:
     tasks:
       - {type: item, item: chickens:configurator}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:bone_meal, count: 32, random_bonus: 16}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: perchoir_meca
     dependencies: [flux]
@@ -828,7 +840,8 @@ quests:
       - {type: item, item: chickens:speedupgrade}
       - {type: item, item: chickens:stackupgrade}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: gscore:survival_ration, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: nid_meca
     dependencies: [perchoir_meca]
@@ -852,6 +865,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:redstone, count: 32}
       - {credits: 2}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: bobine
     dependencies: [osmium]
@@ -872,7 +886,7 @@ quests:
       - {type: checkmark, title: {fr: "Obtenir un Poulet à bobines", en: "Get a Coil Chicken"}}
       - {type: item, item: gscore:magnetic_coil, count: 4}
     rewards:
-      - {type: item, item: minecraft:copper_ingot, count: 16}
+      - {type: item, item: minecraft:copper_ingot, count: 16, random_bonus: 8}
       - {credits: 4}
 
   - id: ionique
@@ -941,7 +955,7 @@ quests:
     rewards:
       - {type: item, item: gscore:decoded_fragment, count: 2}
       - {credits: 4}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: thorium
     dependencies: [ere5]
@@ -1030,6 +1044,7 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {credits: 2}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: generateur
     dependencies: [perchoir_meca, ere5]
@@ -1054,6 +1069,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:redstone_block, count: 4}
       - {credits: 3}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: ere6
     dependencies: [synthese:synthese, draconium, architecte]
@@ -1076,7 +1092,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {credits: 5}
-      - {type: loot, reward_table: caisse_ere6}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: supreme
     dependencies: [ere6]
@@ -1146,7 +1162,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:golden_apple, count: 2}
       - {credits: 5}
-      - {type: loot, reward_table: caisse_ere6}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: capture_glass
     shape: diamond
@@ -1164,6 +1180,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000011}, "minecraft:custom_model_data": 9000011}}
     rewards:
       - {type: item, item: minecraft:glass, count: 64}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_gunpowder
     shape: diamond
@@ -1181,6 +1198,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000006}, "minecraft:custom_model_data": 9000006}}
     rewards:
       - {type: item, item: quark:gunpowder_sack, random_bonus: 15}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_brass
     shape: diamond
@@ -1198,6 +1216,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000015}, "minecraft:custom_model_data": 9000015}}
     rewards:
       - {type: item, item: create:brass_block, random_bonus: 7}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: capture_uranium
     shape: diamond
@@ -1214,7 +1233,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000017}, "minecraft:custom_model_data": 9000017}}
     rewards:
-      - {type: item, item: mekanism:block_uranium, random_bonus: 7}
+      - {type: item, item: immersiveengineering:storage_uranium, random_bonus: 7}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: capture_log
     shape: diamond
@@ -1232,6 +1252,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000008}, "minecraft:custom_model_data": 9000008}}
     rewards:
       - {type: item, item: minecraft:oak_log, random_bonus: 63}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_quartz
     shape: diamond
@@ -1248,7 +1269,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000013}, "minecraft:custom_model_data": 9000013}}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:golden_carrot, count: 16}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: capture_osmium
     shape: diamond
@@ -1266,6 +1288,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000016}, "minecraft:custom_model_data": 9000016}}
     rewards:
       - {type: item, item: mekanism:block_osmium, random_bonus: 7}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: capture_sand
     shape: diamond
@@ -1282,7 +1305,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000003}, "minecraft:custom_model_data": 9000003}}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mysticalagriculture:inferium_essence, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_coal
     shape: diamond
@@ -1299,7 +1323,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000010}, "minecraft:custom_model_data": 9000010}}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: farmersdelight:rich_soil, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_silicon
     shape: diamond
@@ -1316,7 +1341,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000014}, "minecraft:custom_model_data": 9000014}}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:ingot_osmium, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: capture_redstone
     shape: diamond
@@ -1333,7 +1359,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000009}, "minecraft:custom_model_data": 9000009}}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mysticalagriculture:mystical_fertilizer, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_slime
     shape: diamond
@@ -1351,6 +1378,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000007}, "minecraft:custom_model_data": 9000007}}
     rewards:
       - {type: item, item: minecraft:slime_block, random_bonus: 15}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_clay
     shape: diamond
@@ -1367,7 +1395,8 @@ quests:
     tasks:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000005}, "minecraft:custom_model_data": 9000005}}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mysticalagriculture:mystical_fertilizer, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: capture_draconium
     shape: diamond
@@ -1385,6 +1414,7 @@ quests:
       - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000023}, "minecraft:custom_model_data": 9000023}}
     rewards:
       - {type: item, item: draconicevolution:draconium_block, random_bonus: 7}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: convertisseur_flux
     dependencies: [flux]
