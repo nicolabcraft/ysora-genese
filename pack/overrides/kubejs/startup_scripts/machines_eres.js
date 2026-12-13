@@ -7,17 +7,12 @@
 // Format d'une entrée : [id de la sortie, [composants exigés par TOUTES ses recettes], expression régulière facultative des ids de recettes à ignorer].
 // Liste produite à partir de docs/recettes/refonte.md et des fichiers recipes/mods/*.js (poulets : recipes/mods/chickens.js).
 
-// Drapeau de développement : le fichier kubejs/config/dev_checks existe. `packtool boot` le crée dans le dossier du serveur de test ;
-// `packtool export` ne l'embarque jamais. Sans lui, les contrôles [GS-CHECK], [GS-JEI] et [GS-UNIF] ne tournent pas
+// Drapeau de développement : global.GS_DEV_CHECKS. Faux par défaut. `packtool boot` écrit startup_scripts/zz_dev_checks.js
+// (qui le met à vrai, chargé après ce fichier par ordre alphabétique) dans le dossier du serveur de test seulement ; ce fichier n'est
+// jamais dans pack/overrides, donc jamais exporté. Sans lui, les contrôles [GS-CHECK], [GS-JEI], [GS-UNIF] et [GS-K1] ne tournent pas
 // (ils sérialisent toutes les recettes à chaque chargement : plusieurs secondes et des centaines de lignes de journal).
+// Pas de lecture de fichier : le filtre de classes de KubeJS refuse java.io.File (essai du boot 3 de K1).
 global.GS_DEV_CHECKS = false
-try {
-  // Chemin relatif au dossier de jeu (dossier du serveur ou de l'instance) : KubeJSPaths n'est pas visible dans ce script (boots d'essai K1).
-  const gsFichierDev = Java.loadClass('java.io.File')
-  global.GS_DEV_CHECKS = new gsFichierDev('kubejs/config/dev_checks').exists()
-} catch (e) {
-  console.warn('[GS-CHECK] drapeau de développement illisible : ' + e)
-}
 
 // Composant d'ère -> ère (0 = Naufrage ... 6 = Synthèse). Même table que tools/quests_eras.py (COMPONENTS).
 global.GS_COMPOSANTS_ERE = {

@@ -67,7 +67,7 @@ def journal(chemin: Path) -> list[str]:
         return [f"journal introuvable : {chemin}"]
     lignes = [l for l in chemin.read_text(encoding="utf-8", errors="replace").splitlines() if "[GS-UNIF]" in l]
     if not lignes:
-        return ["aucune ligne [GS-UNIF] : le contrôle n'a pas tourné (drapeau kubejs/config/dev_checks absent ?)"]
+        return ["aucune ligne [GS-UNIF] : le contrôle n'a pas tourné (drapeau zz_dev_checks.js absent ?)"]
     erreurs = []
     for l in lignes:
         msg = l.split("[GS-UNIF]", 1)[1].strip()

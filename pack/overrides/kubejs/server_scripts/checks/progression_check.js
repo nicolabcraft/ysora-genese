@@ -10,7 +10,7 @@
 // puis un résumé : [GS-CHECK] n OK, m FAIL
 //
 // La liste des machines est dans startup_scripts/machines_eres.js (global.GS_MACHINES), partagée avec les infobulles d'ère.
-// Ce contrôle ne tourne qu'avec le drapeau de développement (fichier kubejs/config/dev_checks, créé par `packtool boot`) :
+// Ce contrôle ne tourne qu'avec le drapeau de développement (script startup_scripts/zz_dev_checks.js, créé par `packtool boot`) :
 // il sérialise toutes les recettes, ce qui coûte plusieurs secondes sur le thread serveur.
 
 const GS_MACHINES = global.GS_MACHINES  // table dans startup_scripts/machines_eres.js
