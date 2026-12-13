@@ -17,12 +17,14 @@ quests:
         - "Un Écho murmure : &e« Il y a des savoirs qu'on a cachés pour de bonnes raisons. »&r Forbidden and Arcanus ouvre la &eforge d'Héphaïstos&r, les cristaux arcaniques et le bois d'edelwood."
         - ""
         - "Les livres d'enchantement d'Apothic Enchanting complètent le tout."
+        - "Pour commencer : minez un &eminerai de cristal arcanique&r."
       en:
         - "An Echo whispers: &e\"Some knowledge was hidden for good reasons.\"&r Forbidden and Arcanus opens the &eHephaestus forge&r, arcane crystals and edelwood."
         - ""
         - "Apothic Enchanting's enchanting tomes complete it."
+        - "To begin: mine an &earcane crystal ore&r."
     tasks:
-      - {type: checkmark}
+      - {type: item, item: forbidden_arcanus:arcane_crystal_ore}
     rewards:
       - {type: xp, amount: 40}
       - {type: loot, reward_table: caisse_magie_ere4}
@@ -246,6 +248,81 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_magie_ere4}
+
+  - id: forbidden_arcanus_alliage_famille
+    dependencies: [ame, magnetosphere:alliage]
+    title: {fr: "Pépites et blocs d'alliage", en: "Alloy nuggets and blocks"}
+    icon: gscore:resonance_alloy_block
+    description:
+      fr:
+        - "L'alliage de Résonance se range en &epépites&r (neuf par lingot) et en &eblocs&r (neuf lingots). Les rituels de la forge consomment des lingots entiers : gardez les blocs pour le stockage et les pépites pour les petits ajustements."
+      en:
+        - "Resonance alloy is stored as &enuggets&r (nine per ingot) and &eblocks&r (nine ingots). Forge rituals consume whole ingots: keep blocks for storage and nuggets for small adjustments."
+    tasks:
+      - {type: item, item: gscore:resonance_alloy_nugget, count: 9}
+      - {type: item, item: gscore:resonance_alloy_block}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
+
+  - id: forbidden_arcanus_rituel_ignis
+    dependencies: [ame, magnetosphere:alliage]
+    title: {fr: "Le rituel d'Ignis", en: "The Ignis ritual"}
+    description:
+      fr:
+        - "Posez un lingot d'alliage de Résonance sur la &eforge d'Héphaïstos&r (niveau 2), avec l'âme d'Ignis et deux essences arcaniques d'Iron's Spells : le rituel le double. L'âme tombe quand on vainc Ignis, le boss de Cataclysm."
+        - "Chargez la forge en essences avant de lancer le rituel."
+      en:
+        - "Put a Resonance alloy ingot on the &eHephaestus forge&r (level 2), with Ignis' soul and two arcane essences from Iron's Spells: the ritual doubles it. The soul drops when Ignis, the Cataclysm boss, is defeated."
+        - "Charge the forge with essences before starting the ritual."
+    tasks:
+      - {type: item, item: gscore:soul_ignis}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
+
+  - id: forbidden_arcanus_rituel_monstrosity
+    dependencies: [forbidden_arcanus_rituel_ignis]
+    title: {fr: "Le rituel de la Monstruosité", en: "The Monstrosity ritual"}
+    description:
+      fr:
+        - "Même geste avec l'âme de la Monstruosité en netherite, mais la forge doit être au niveau 3 et demande plus d'essences. Le rituel double encore un lingot d'alliage."
+      en:
+        - "Same move with the Netherite Monstrosity's soul, but the forge must be at level 3 and asks for more essences. The ritual doubles another alloy ingot."
+    tasks:
+      - {type: item, item: gscore:soul_monstrosity}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
+
+  - id: forbidden_arcanus_rituel_maledictus
+    dependencies: [forbidden_arcanus_rituel_ignis]
+    title: {fr: "Le rituel de Maledictus", en: "The Maledictus ritual"}
+    description:
+      fr:
+        - "L'âme de Maledictus ouvre un second rituel de niveau 3, aux mêmes essences que celui de la Monstruosité. Vous pouvez en lancer un seul, ou les deux pour multiplier votre stock d'alliage."
+      en:
+        - "Maledictus' soul opens a second level 3 ritual, with the same essences as the Monstrosity's. You can run just one, or both to multiply your alloy stock."
+    tasks:
+      - {type: item, item: gscore:soul_maledictus}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
+
+  - id: forbidden_arcanus_rituel_gardien_ender
+    dependencies: [forbidden_arcanus_rituel_maledictus, eveil:decode]
+    title: {fr: "Le rituel du Gardien de l'Ender", en: "The Ender Guardian ritual"}
+    size: 0.5
+    description:
+      fr:
+        - "Le dernier rituel exige une forge de niveau 4 et l'âme du Gardien de l'Ender. C'est le plus coûteux en essences, et le seul qui demande d'avoir franchi l'éveil : un dernier doublement avant la synthèse."
+      en:
+        - "The last ritual requires a level 4 forge and the Ender Guardian's soul. It is the costliest in essences, and the only one that requires having passed the awakening: one last doubling before the synthesis."
+    tasks:
+      - {type: item, item: gscore:soul_ender_guardian}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
 
   - id: stella
     dependencies: [forge]
