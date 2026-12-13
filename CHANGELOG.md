@@ -1,5 +1,23 @@
 # Journal des versions / Changelog
 
+## 0.2.1-alpha (2026-12-13)
+
+Mod compagnon gscore 0.10.14. Minecraft 1.21.1, NeoForge 21.1.268. Retours des premiers joueurs.
+
+### Amélioré
+- **Squat Grow** remplace Twerk Crop Growth : s'accroupir à côté d'une plante la fait pousser, avec des particules vertes et un son. Chaque plante à 3 blocs ou moins a une chance sur deux par accroupissement.
+- **Ficelle** : de 2 à 5 ficelles par feuille infestée cassée à la crosse, au lieu d'une demie en moyenne. Ver à soie 1 fois sur 10 au lieu de 1 sur 100.
+- **Laine sans mouton** : quête de la laine à partir de ficelle, moulin construit en cadres de voile ou voiles blanches.
+- **Générateur à charbon** : 60 FE/t, pour moins de charbon brûlé par énergie produite.
+- **Poudre d'os** : la spiruline et le tapis de spiruline vont au composteur.
+
+### Corrigé
+- Dôme de secours : le premier chêne est aligné sur les autres carrés d'herbe. Les machines d'oxygène sont deux blocs devant le mur. Nouveaux mondes seulement.
+
+### English
+- **Improved**: Squat Grow replaces Twerk Crop Growth (crouch next to a plant to grow it, with green particles and a sound; one in two chance per plant within 3 blocks). 2 to 5 strings per infested leaf broken with a crook; silkworm 1 in 10 instead of 1 in 100. Wool quest from string, windmill built with sail frames or white sails. Coal generator 60 FE/t. Spirulina and spirulina mat are compostable.
+- **Fixed**: emergency dome, the first oak lines up with the other grass squares and the oxygen machines stand two blocks off the wall (new worlds only).
+
 ## 0.2.0-alpha (2026-12-12)
 
 Mod compagnon gscore 0.10.13. Minecraft 1.21.1, NeoForge 21.1.268.
