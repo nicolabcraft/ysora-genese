@@ -48,7 +48,7 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:manual}
     rewards:
-      - {type: xp, amount: 20}
+      - {type: item, item: immersiveengineering:conveyor_basic, count: 8}
 
   - id: fils
     dependencies: [manuel]
@@ -70,7 +70,7 @@ quests:
       - {type: item, item: immersiveengineering:wirecutter}
       - {type: item, item: immersiveengineering:voltmeter}
     rewards:
-      - {type: item, item: immersiveengineering:wire_copper, count: 16}
+      - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: convoyeurs
     dependencies: [fils]
@@ -110,7 +110,7 @@ quests:
       - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_metalpress"}
       - {type: item, item: immersiveengineering:plate_steel, count: 64}
     rewards:
-      - {type: item, item: immersiveengineering:plate_steel, count: 16}
+      - {type: item, item: immersiveengineering:plate_steel, count: 16, random_bonus: 8}
       - {type: xp, amount: 40}
 
   - id: alliages
@@ -132,7 +132,7 @@ quests:
       - {type: item, item: immersiveengineering:ingot_electrum, count: 16}
       - {type: item, item: immersiveengineering:ingot_constantan, count: 16}
     rewards:
-      - {type: item, item: immersiveengineering:wire_electrum, count: 8}
+      - {type: item, item: immersiveengineering:wire_electrum, count: 8, random_bonus: 4}
 
   - id: arc
     dependencies: [presse]
@@ -151,7 +151,7 @@ quests:
     tasks:
       - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_arcfurnace"}
     rewards:
-      - {type: xp_levels, amount: 4}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: acier_usine
     dependencies: [presse, arc]
@@ -213,7 +213,7 @@ quests:
       - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_squeezer"}
       - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_fermenter"}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: raffinerie_ie
     dependencies: [carburant]
@@ -252,7 +252,7 @@ quests:
       - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_silo"}
       - {type: advancement, advancement: "immersiveengineering:multiblocks/mb_tank"}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: immersiveengineering:component_steel, count: 4}
 
   - id: diesel
     dependencies: [raffinerie_ie]
@@ -398,7 +398,7 @@ quests:
       - {type: item, item: pneumaticcraft:thermopneumatic_processing_plant}
       - {type: item, item: pneumaticcraft:heat_pipe, count: 8}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: immersiveengineering:capacitor_mv}
 
   - id: petrole
     dependencies: [chaleur]
@@ -437,7 +437,7 @@ quests:
       - {type: item, item: pneumaticcraft:refinery}
       - {type: item, item: pneumaticcraft:refinery_output, count: 3}
     rewards:
-      - {type: xp_levels, amount: 4}
+      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 4}
 
   - id: plastique
     dependencies: [raffinerie]
@@ -457,7 +457,7 @@ quests:
       - {type: item, item: pneumaticcraft:plastic, count: 192}
     rewards:
       - {type: item, item: pneumaticcraft:plastic, count: 32}
-      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16}
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16, random_bonus: 8}
       - {type: xp_levels, amount: 6}
 
   - id: pcb
@@ -551,7 +551,7 @@ quests:
       - {type: item, item: pneumaticcraft:assembly_io_unit_import}
       - {type: item, item: pneumaticcraft:assembly_io_unit_export}
     rewards:
-      - {type: xp_levels, amount: 5}
+      - {type: item, item: immersiveengineering:electron_tube, count: 8}
 
   - id: drones
     dependencies: [circuits, magnetosphere:processeur]
@@ -680,7 +680,7 @@ quests:
     tasks:
       - {type: item, item: "immersiveengineering:charging_station"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: immersiveengineering:capacitor_lv, count: 2}
 
   - id: bois_traite
     dependencies: [manuel]
@@ -699,7 +699,7 @@ quests:
       - {type: item, item: "immersiveengineering:treated_wood_horizontal", count: 8}
       - {type: item, item: "immersiveengineering:treated_post"}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: marteau_tournevis
     dependencies: [manuel]
@@ -717,7 +717,7 @@ quests:
     tasks:
       - {type: item, item: "immersiveengineering:screwdriver"}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:watermill, count: 3}
 
   - id: graphite
     dependencies: [alliages]
@@ -779,7 +779,7 @@ quests:
       - {type: item, item: "pneumaticcraft:pneumatic_boots"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: dissipateur
     dependencies: [chaleur]
@@ -798,7 +798,7 @@ quests:
       - {type: item, item: "pneumaticcraft:heat_sink"}
       - {type: item, item: "pneumaticcraft:liquid_hopper"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: pneumaticcraft:pressure_gauge_module}
 
   - id: melangeur_pneu
     dependencies: [raffinerie]
@@ -819,7 +819,7 @@ quests:
       - {type: item, item: "pneumaticcraft:vortex_tube"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: briques_plastique
     dependencies: [plastique]
@@ -861,7 +861,7 @@ quests:
       - {type: item, item: "pneumaticcraft:amadron_tablet"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: immersiveengineering_windmill
     dependencies: [marteau_tournevis, bois_traite]
@@ -1113,7 +1113,8 @@ quests:
       - {type: item, item: immersiveengineering:crate}
       - {type: item, item: immersiveengineering:reinforced_crate}
     rewards:
-      - {type: xp, amount: 20}
+      - {type: item, item: immersiveengineering:reinforced_crate}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: assembler_quest
     dependencies: [presse]
@@ -1134,7 +1135,8 @@ quests:
       - {type: item, item: immersiveengineering:drill}
       - {type: item, item: immersiveengineering:drillhead_iron}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:concrete_bucket}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_concrete
     dependencies: [graphite]
@@ -1177,6 +1179,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: immersiveengineering:steel_fence, count: 8}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_concrete_bucket
     dependencies: [immersiveengineering_heavy_engineering]
@@ -1193,6 +1196,7 @@ quests:
       - {type: item, item: immersiveengineering:concrete_bucket}
     rewards:
       - {type: item, item: immersiveengineering:concrete_bucket}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_biodiesel_bucket
     dependencies: [immersiveengineering_ethanol_bucket, immersiveengineering_plantoil_bucket]
@@ -1209,6 +1213,7 @@ quests:
       - {type: item, item: immersiveengineering:biodiesel_bucket}
     rewards:
       - {type: item, item: immersiveengineering:biodiesel_bucket}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_plantoil_bucket
     dependencies: [carburant]
@@ -1264,6 +1269,7 @@ quests:
       - {type: item, item: pneumaticcraft:pressure_chamber_interface, count: 2}
     rewards:
       - {type: item, item: pneumaticcraft:pressure_chamber_wall, count: 32, random_bonus: 32}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: pneumaticcraft_pneumatic_wrench
     dependencies: [pression]
@@ -1316,6 +1322,7 @@ quests:
       - {type: item, item: pneumaticcraft:speed_upgrade}
     rewards:
       - {type: item, item: pneumaticcraft:speed_upgrade, random_bonus: 3}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: pneumaticcraft_security_upgrade
     dependencies: [compresseur_av]
@@ -1350,3 +1357,4 @@ quests:
       - {type: item, item: pneumaticcraft:camo_applicator}
     rewards:
       - {type: item, item: pneumaticcraft:air_canister}
+      - {type: loot, reward_table: caisse_ere2}

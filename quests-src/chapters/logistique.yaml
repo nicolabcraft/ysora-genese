@@ -42,7 +42,7 @@ quests:
       - {type: item, item: xnet:netcable_blue, count: 8}
       - {type: item, item: xnet:connector_blue, count: 2}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
   - id: xnet_adv
     dependencies: [xnet, biosphere:circuit_org]
@@ -57,7 +57,7 @@ quests:
       - {type: item, item: xnet:advanced_connector_blue, count: 2}
       - {type: item, item: xnet:router}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
 
   - id: routeur
     dependencies: [intro]
@@ -78,7 +78,7 @@ quests:
       - {type: item, item: modularrouters:puller_module_1}
       - {type: item, item: modularrouters:sender_module_1}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: pneumaticcraft:plastic, count: 4}
 
   - id: ameliorations
     dependencies: [routeur]
@@ -95,7 +95,7 @@ quests:
       - {type: item, item: modularrouters:stack_upgrade}
       - {type: item, item: modularrouters:void_module}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: choix
     dependencies: [xnet, routeur]
@@ -134,7 +134,7 @@ quests:
       - {type: item, item: entangled:block}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: rftoolsbase_machine_frame
     dependencies: [intro]
@@ -155,6 +155,7 @@ quests:
       - {type: item, item: rftoolsbase:machine_frame}
     rewards:
       - {type: item, item: rftoolsbase:machine_frame}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: rftoolsbase_dimensionalshard
     dependencies: [rftoolsbase_machine_frame]
@@ -172,7 +173,7 @@ quests:
     tasks:
       - {type: item, item: rftoolsbase:dimensionalshard, count: 8}
     rewards:
-      - {type: item, item: rftoolsbase:dimensionalshard, count: 8}
+      - {type: item, item: rftoolsbase:dimensionalshard, count: 8, random_bonus: 4}
 
   - id: rftoolsbuilder_builder
     dependencies: [rftoolsbase_machine_frame, magnetosphere:processeur]

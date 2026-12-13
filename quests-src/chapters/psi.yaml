@@ -25,7 +25,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: poussiere
     dependencies: [intro]
@@ -43,7 +43,8 @@ quests:
       - {type: item, item: psi:psidust, count: 8}
       - {type: item, item: psi:psigem}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: assembleur
     dependencies: [poussiere]
@@ -61,7 +62,8 @@ quests:
       - {type: item, item: psi:cad_core_basic}
       - {type: item, item: psi:cad_socket_basic}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: forbidden_arcanus:arcane_crystal_dust, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: programmeur
     dependencies: [assembleur]
@@ -79,7 +81,7 @@ quests:
       - {type: item, item: psi:programmer}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: balles
     dependencies: [programmeur]
@@ -94,7 +96,7 @@ quests:
     tasks:
       - {type: item, item: psi:spell_bullet, count: 4}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
 
   - id: metaux
     dependencies: [poussiere]
@@ -118,6 +120,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "psi:psidust", count: 8}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: cadres
     dependencies: [metaux]
@@ -138,7 +141,7 @@ quests:
       - {type: item, item: "psi:cad_assembly_psimetal"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: psi_cad_assembly_ivory_psimetal
     dependencies: [cadres]
@@ -153,6 +156,7 @@ quests:
       - {type: item, item: psi:cad_assembly_ivory_psimetal}
     rewards:
       - {type: item, item: psi:ivory_psimetal, count: 4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: coeurs
     dependencies: [cadres, magnetosphere:bobine]
@@ -172,7 +176,7 @@ quests:
       - {type: item, item: "psi:cad_core_conductive"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: coeurs_hyper
     dependencies: [coeurs]
@@ -194,7 +198,7 @@ quests:
       - {type: item, item: "psi:cad_core_radiative"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: sockets
     dependencies: [cadres]
@@ -237,7 +241,7 @@ quests:
       - {type: item, item: "psi:cad_socket_huge"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: batteries
     dependencies: [cadres]
@@ -276,7 +280,7 @@ quests:
       - {type: item, item: "psi:spell_drive"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: balles_projectile
     dependencies: [balles]
@@ -300,6 +304,7 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: "psi:spell_bullet", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: balles_boucle
     dependencies: [balles]
@@ -323,6 +328,7 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: item, item: "psi:spell_bullet", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: exosquelette
     dependencies: [metaux, coeurs]
@@ -346,4 +352,4 @@ quests:
       - {type: item, item: "psi:psimetal_exosuit_boots"}
     rewards:
       - {type: xp, amount: 100}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere4}

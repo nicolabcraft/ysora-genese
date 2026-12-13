@@ -30,7 +30,7 @@ quests:
       - {type: "checkmark"}
     rewards:
       - {type: "item", item: "gscore:survival_ration", count: 4}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: oxygene
     dependencies: [intro]
@@ -48,7 +48,7 @@ quests:
     tasks:
       - {type: "item", item: "ad_astra:oxygen_loader"}
     rewards:
-      - {type: "xp", amount: 60}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: distributeur
     dependencies: [oxygene]
@@ -67,7 +67,7 @@ quests:
       - {type: "item", item: "ad_astra:oxygen_distributor"}
       - {type: "item", item: "ad_astra:airlock"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: minecraft:emerald, count: 4}
 
   - id: capteur
     dependencies: [distributeur]
@@ -84,7 +84,8 @@ quests:
     tasks:
       - {type: item, item: ad_astra:oxygen_sensor}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: gravite
     dependencies: [distributeur]
@@ -102,7 +103,7 @@ quests:
     tasks:
       - {type: "item", item: "ad_astra:gravity_normalizer"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: carburant
     dependencies: [intro]
@@ -178,7 +179,7 @@ quests:
       - {type: item, item: ad_astra:launch_pad}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: astrodux
     dependencies: [intro]
@@ -196,7 +197,7 @@ quests:
     tasks:
       - {type: "item", item: "patchouli:guide_book", components: {"patchouli:book": "ad_astra:astrodux"}}
     rewards:
-      - {type: "xp", amount: 40}
+      - {type: item, item: minecraft:diamond, count: 2}
 
   - id: cle
     dependencies: [astrodux]
@@ -213,7 +214,8 @@ quests:
     tasks:
       - {type: item, item: ad_astra:wrench}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:emerald, count: 4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: rover
     dependencies: [eveil:lune]
@@ -231,7 +233,7 @@ quests:
     tasks:
       - {type: "item", item: "ad_astra:tier_1_rover"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: jetpack
     dependencies: [eveil:lune]
@@ -249,7 +251,7 @@ quests:
     tasks:
       - {type: "item", item: "mekanism:jetpack"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: mobilite
     dependencies: [rover, jetpack]
@@ -308,10 +310,10 @@ quests:
     tasks:
       - {type: "item", item: "ad_astra:desh_block", count: 16}
     rewards:
-      - {type: "item", item: "ad_astra:desh_plate", count: 16}
-      - {type: "item", item: "gscore:survival_ration", count: 8}
+      - {type: "item", item: "ad_astra:desh_plate", count: 16, random_bonus: 8}
+      - {type: "item", item: "gscore:survival_ration", count: 8, random_bonus: 4}
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_desh
@@ -352,7 +354,7 @@ quests:
       - {type: "item", item: "ad_astra:tier_2_rocket"}
     rewards:
       - {type: "xp_levels", amount: 5}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: orbite
     dependencies: [tier2]
@@ -371,7 +373,7 @@ quests:
     tasks:
       - {type: "dimension", dimension: "ad_astra:earth_orbit"}
     rewards:
-      - {type: "xp", amount: 80}
+      - {type: item, item: minecraft:diamond, count: 2}
 
   - id: mars
     dependencies: [tier2]
@@ -392,7 +394,7 @@ quests:
       - {type: "dimension", dimension: "ad_astra:mars"}
     rewards:
       - {type: "xp_levels", amount: 6}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mars_temple
     dependencies: [mars]
@@ -432,10 +434,10 @@ quests:
     tasks:
       - {type: "item", item: "ad_astra:ostrum_ingot", count: 64}
     rewards:
-      - {type: "item", item: "ad_astra:ostrum_plate", count: 16}
+      - {type: "item", item: "ad_astra:ostrum_plate", count: 16, random_bonus: 8}
       - {type: "item", item: "gscore:survival_ration", count: 6}
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_ostrum
@@ -456,7 +458,7 @@ quests:
       - {type: item, item: ad_astra:ostrum_engine}
     rewards:
       - {type: xp, amount: 70}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier3
     dependencies: [ostrum_usine]
@@ -477,7 +479,7 @@ quests:
       - {type: "item", item: "ad_astra:tier_3_rocket"}
     rewards:
       - {type: "xp_levels", amount: 6}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: venus
     dependencies: [tier3]
@@ -498,7 +500,7 @@ quests:
       - {type: "dimension", dimension: "ad_astra:venus"}
     rewards:
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mercure
     dependencies: [tier3]
@@ -517,7 +519,7 @@ quests:
     tasks:
       - {type: "dimension", dimension: "ad_astra:mercury"}
     rewards:
-      - {type: "xp_levels", amount: 5}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: calorite_usine
     dependencies: [venus]
@@ -540,7 +542,7 @@ quests:
       - {type: "item", item: "ad_astra:calorite_plate", count: 16}
       - {type: "item", item: "gscore:survival_ration", count: 6}
       - {type: "xp_levels", amount: 10}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_calorite
@@ -561,7 +563,7 @@ quests:
       - {type: item, item: ad_astra:calorite_engine}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier4
     dependencies: [calorite_usine]
@@ -582,7 +584,7 @@ quests:
       - {type: "item", item: "ad_astra:tier_4_rocket"}
     rewards:
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: cryo
     dependencies: [tier4]
@@ -600,7 +602,7 @@ quests:
     tasks:
       - {type: "item", item: "ad_astra:cryo_fuel_bucket"}
     rewards:
-      - {type: "xp", amount: 100}
+      - {type: item, item: minecraft:diamond, count: 2}
 
   - id: glacio
     dependencies: [tier4]
@@ -621,7 +623,7 @@ quests:
       - {type: "dimension", dimension: "ad_astra:glacio"}
     rewards:
       - {type: "xp_levels", amount: 10}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: glace
     dependencies: [glacio]
@@ -642,7 +644,8 @@ quests:
     tasks:
       - {type: item, item: ad_astra:ice_shard, count: 8}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:emerald, count: 4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: congelateur
     dependencies: [cryo, glace]
@@ -681,7 +684,7 @@ quests:
     tasks:
       - {type: "checkmark"}
     rewards:
-      - {type: "item", item: "gscore:survival_ration", count: 8}
+      - {type: "item", item: "gscore:survival_ration", count: 8, random_bonus: 4}
       - {type: "item", item: "minecraft:golden_apple", count: 2}
       - {type: "xp_levels", amount: 10}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}

@@ -334,16 +334,6 @@ def _check_rich_line(where: str, field: str, x, errs: Errors) -> bool:
     return ok
 
 
-# Quêtes dont la description FR et EN n'ont pas encore le même nombre de lignes (revue R1, P2-8).
-# Temporaire : « powah:emetteur » est réécrite par le lot Q3 ; retirer l'entrée ensuite.
-LINE_COUNT_EXEMPT = ("quest 'emetteur'",)
-
-
-def _line_count_exempt(where: str) -> bool:
-    """`where` est de la forme « powah.yaml quest 'emetteur' »."""
-    return where.startswith("powah.yaml ") and any(where.endswith(x) for x in LINE_COUNT_EXEMPT)
-
-
 def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool = False, rich: bool = False):
     """Validate a {fr, en} text. Returns {lang: str|list[str]} or None.
 
@@ -395,7 +385,7 @@ def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool =
         if len(set(pages.values())) > 1:
             errs.add(where, f"'{field}' has a different number of {PAGEBREAK} in each language ({pages})")
         counts = {lang: len(out[lang]) for lang in LANGS}
-        if len(set(counts.values())) > 1 and not _line_count_exempt(where):
+        if len(set(counts.values())) > 1:
             errs.add(where, f"'{field}' has a different number of lines in each language ({counts})")
     return out if len(out) == len(LANGS) else None
 

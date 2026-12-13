@@ -29,7 +29,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: occultism:datura_seeds, count: 2}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: datura
     dependencies: [intro]
@@ -50,7 +50,7 @@ quests:
       - {type: item, item: occultism:datura, count: 8}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: obs_occultism_spirit_fire
     dependencies: [datura]
@@ -67,6 +67,7 @@ quests:
       - {type: observation, to_observe: occultism:spirit_fire}
     rewards:
       - {type: item, item: occultism:datura, random_bonus: 3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_otherworld_ashes
     dependencies: [obs_occultism_spirit_fire]
@@ -94,6 +95,7 @@ quests:
       - {type: item, item: occultism:otherworld_sapling_natural}
     rewards:
       - {type: item, item: occultism:otherworld_sapling_natural}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: dictionnaire
     dependencies: [datura]
@@ -112,7 +114,8 @@ quests:
     tasks:
       - {type: item, item: occultism:dictionary_of_spirits}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: tombstone:lollipop, count: 8}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: feu_spirituel
     dependencies: [dictionnaire]
@@ -132,7 +135,7 @@ quests:
       - {type: item, item: occultism:spirit_attuned_gem}
     rewards:
       - {type: xp, amount: 45}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_spirit_attuned_crystal
     dependencies: [feu_spirituel]
@@ -165,7 +168,7 @@ quests:
       - {type: item, item: occultism:awakened_feather}
       - {type: item, item: occultism:taboo_book}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
 
   - id: liaison
     dependencies: [encre]
@@ -184,7 +187,7 @@ quests:
       - {type: item, item: occultism:book_of_binding_bound_foliot}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: craie_bols
     dependencies: [dictionnaire]
@@ -205,7 +208,8 @@ quests:
       - {type: item, item: occultism:sacrificial_bowl, count: 4}
       - {type: item, item: occultism:golden_sacrificial_bowl}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: occultism:chalk_purple_impure}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: what_you_need_to_know_about_rituals
     dependencies: [craie_bols]
@@ -243,7 +247,7 @@ quests:
       - {type: advancement, advancement: occultism:occultism/summon_foliot_crusher, title: {fr: "Invoquer un foliot broyeur", en: "Summon a crusher foliot"}}
     rewards:
       - {type: xp_levels, amount: 3}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: foliot_fermier
     dependencies: [premier_rituel]
@@ -316,7 +320,7 @@ quests:
       - {type: item, item: occultism:magic_lamp_empty}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: controleur
     dependencies: [premier_rituel]
@@ -335,7 +339,7 @@ quests:
       - {type: item, item: occultism:storage_controller_base}
       - {type: item, item: occultism:storage_controller}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
 
   - id: coffre_choix
     dependencies: [controleur, source:stockage]
@@ -374,7 +378,7 @@ quests:
       - {type: item, item: occultism:otherworld_goggles}
     rewards:
       - {type: xp, amount: 45}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: iesnium
     dependencies: [lunettes, magnetosphere:nether]
@@ -392,7 +396,7 @@ quests:
     tasks:
       - {type: item, item: occultism:iesnium_ingot, count: 16}
     rewards:
-      - {type: xp, amount: 70}
+      - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
 
   - id: mineur
     dependencies: [lampe, iesnium]
@@ -411,7 +415,7 @@ quests:
       - {type: item, item: occultism:miner_foliot_unspecialized}
     rewards:
       - {type: xp_levels, amount: 4}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: djinn
     dependencies: [premier_rituel]
@@ -429,7 +433,7 @@ quests:
     tasks:
       - {type: item, item: occultism:book_of_binding_bound_djinni}
     rewards:
-      - {type: xp, amount: 70}
+      - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
 
   - id: occultism_soul_gem
     dependencies: [djinn]
@@ -460,7 +464,7 @@ quests:
     tasks:
       - {type: item, item: occultism:dimensional_matrix}
     rewards:
-      - {type: xp, amount: 80}
+      - {type: item, item: occultism:chalk_gold, count: 4}
 
   - id: puits
     dependencies: [matrice, mineur]
@@ -478,7 +482,7 @@ quests:
     tasks:
       - {type: item, item: occultism:dimensional_mineshaft}
     rewards:
-      - {type: xp_levels, amount: 4}
+      - {type: item, item: psi:psidust, count: 8, random_bonus: 4}
 
   - id: usine_mineur
     dependencies: [puits]
@@ -519,7 +523,7 @@ quests:
     tasks:
       - {type: item, item: occultism:familiar_ring}
     rewards:
-      - {type: xp, amount: 55}
+      - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
 
   - id: marid
     dependencies: [matrice, djinn]
@@ -540,7 +544,7 @@ quests:
       - {type: item, item: occultism:book_of_binding_bound_marid}
     rewards:
       - {type: xp_levels, amount: 6}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: couplet
     dependencies: [marid, usine_mineur]
@@ -601,6 +605,7 @@ quests:
       - {type: item, item: occultism:chalk_purple}
     rewards:
       - {type: item, item: occultism:chalk_purple_impure}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_chalk_red_impure
     dependencies: [craies]
@@ -616,6 +621,7 @@ quests:
       - {type: item, item: occultism:chalk_red}
     rewards:
       - {type: item, item: occultism:chalk_red_impure}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: pentacles
     dependencies: [craies]
@@ -635,7 +641,7 @@ quests:
       - {type: item, item: "occultism:sacrificial_bowl", count: 4}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: autre_monde
     dependencies: [dictionnaire]
@@ -674,7 +680,7 @@ quests:
       - {type: item, item: "occultism:otherstone", count: 8}
       - {type: item, item: "occultism:brush"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: naturesaura:infused_iron, count: 4}
 
   - id: stabilisateurs
     dependencies: [controleur]
@@ -695,7 +701,7 @@ quests:
       - {type: item, item: "occultism:storage_stabilizer_tier2"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_storage_stabilizer_tier3
     dependencies: [stabilisateurs]
@@ -723,6 +729,7 @@ quests:
       - {type: item, item: occultism:storage_stabilizer_tier4}
     rewards:
       - {type: item, item: occultism:iesnium_ingot, count: 8}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: trou_ver
     dependencies: [stabilisateurs]
@@ -742,7 +749,7 @@ quests:
       - {type: item, item: "occultism:storage_remote"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: baguette_div
     dependencies: [iesnium]
@@ -796,7 +803,7 @@ quests:
       - {type: item, item: "occultism:infused_pickaxe"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: afrit
     dependencies: [djinn]
@@ -815,7 +822,7 @@ quests:
       - {type: item, item: "occultism:book_of_binding_bound_afrit"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: minecraft_wither_skeleton_skull
     dependencies: [afrit]
@@ -830,6 +837,7 @@ quests:
       - {type: item, item: minecraft:wither_skeleton_skull, count: 3}
     rewards:
       - {type: item, item: occultism:spirit_attuned_gem, count: 2}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: marid_minerais
     dependencies: [marid, magnetosphere:processeur, eveil:decode, synthese:synthese]
@@ -852,7 +860,7 @@ quests:
       - {type: item, item: "occultism:miner_marid_master"}
     rewards:
       - {type: xp, amount: 100}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere5}
 
   - id: sac
     dependencies: [liaison]
@@ -874,3 +882,4 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "occultism:tallow", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}

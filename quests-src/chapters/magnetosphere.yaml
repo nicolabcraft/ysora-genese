@@ -72,7 +72,8 @@ quests:
     tasks:
       - {type: item, item: ae2:certus_quartz_crystal, count: 16}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: inscripteur
     dependencies: [quartz]
@@ -109,7 +110,7 @@ quests:
     tasks:
       - {type: item, item: ae2:printed_silicon, count: 8}
     rewards:
-      - {type: xp, amount: 45}
+      - {type: item, item: ae2:printed_silicon, count: 3}
 
   - id: processeur
     dependencies: [silicium, biosphere:circuit_org]
@@ -173,7 +174,7 @@ quests:
     tasks:
       - {type: item, item: nuclearcraft:basic_electromagnet, count: 8}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: nether
     shape: hexagon
@@ -195,6 +196,7 @@ quests:
     rewards:
       - {type: item, item: minecraft:golden_carrot, count: 8}
       - {type: xp_levels, amount: 3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: brasier
     dependencies: [nether]
@@ -232,7 +234,8 @@ quests:
     tasks:
       - {type: item, item: malum:soul_stained_steel_ingot, count: 8}
     rewards:
-      - {type: xp, amount: 70}
+      - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: arcane
     shape: hexagon
@@ -252,7 +255,8 @@ quests:
     tasks:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 16}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: alliage
     dependencies: [brasier, ames, arcane]
@@ -321,7 +325,8 @@ quests:
     tasks:
       - {type: item, item: mekanism:advanced_control_circuit, count: 16}
     rewards:
-      - {type: xp, amount: 80}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: balise
     dependencies: [tempetes]
@@ -340,7 +345,7 @@ quests:
     tasks:
       - {type: item, item: "gscore:crater_beacon"}
     rewards:
-      - {type: xp, amount: 80}
+      - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: gardien_cratere
     dependencies: [balise]
@@ -363,7 +368,8 @@ quests:
     tasks:
       - {type: kill, entity: "gscore:crater_guardian", count: 1}
     rewards:
-      - {type: xp_levels, amount: 10}
+      - {type: item, item: ae2:printed_silicon, count: 3}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: palier4
     dependencies: [bobine, circuits_av, reseau, gardien_cratere, oeuvre_arche:oeuvre, coeur_gardien]
@@ -624,6 +630,7 @@ quests:
     rewards:
       - {type: xp, amount: 30}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: autel_esprits
     dependencies: [ames]
@@ -683,6 +690,7 @@ quests:
     rewards:
       - {type: xp, amount: 30}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: coeur_gardien
     dependencies: [gardien_cratere]

@@ -90,7 +90,7 @@ quests:
     tasks:
       - {type: item, item: gscore:regolith_glass, count: 48}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:copper_ingot, count: 8, random_bonus: 4}
 
   - id: premier_semis
     dependencies: [serre, hydrosphere:palier2]
@@ -151,7 +151,7 @@ quests:
       - {type: item, item: industrialforegoing:plant_fertilizer}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: usine_ble
     dependencies: [moissonneuse, recolte_if, source:rituel_recolte, esprits:foliot_fermier]
@@ -175,7 +175,7 @@ quests:
     rewards:
       - {type: item, item: gscore:survival_ration, count: 8}
       - {type: xp_levels, amount: 4}
-      - {type: choice, reward_table: choix_lingots}
+      - {type: choice, reward_table: choix_lingots_base}
 
   - id: usine_bio
     dependencies: [usine_ble, biosphere:bio]
@@ -216,7 +216,7 @@ quests:
     tasks:
       - {type: item, item: farmersdelight:organic_compost, count: 8}
     rewards:
-      - {type: item, item: farmersdelight:rich_soil, count: 8}
+      - {type: item, item: farmersdelight:rich_soil, count: 8, random_bonus: 4}
 
   - id: cuisine
     dependencies: [terre_riche]
@@ -235,7 +235,7 @@ quests:
       - {type: item, item: farmersdelight:cooking_pot}
       - {type: item, item: farmersdelight:stove}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:egg, count: 16}
 
   - id: riz_tomate
     dependencies: [cuisine]
@@ -254,7 +254,7 @@ quests:
       - {type: advancement, advancement: "farmersdelight:main/plant_rice", title: {fr: "Planter du riz", en: "Plant rice"}}
       - {type: item, item: farmersdelight:tomato, count: 8}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:wheat_seeds, count: 16, random_bonus: 8}
 
   - id: repas
     dependencies: [riz_tomate]
@@ -336,7 +336,7 @@ quests:
       - {type: item, item: industrialforegoing:animal_rancher}
       - {type: item, item: industrialforegoing:animal_feeder}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: minecraft:bone_meal, count: 8, random_bonus: 4}
 
   - id: usine_laine
     dependencies: [enclos_auto]
@@ -380,8 +380,8 @@ quests:
     tasks:
       - {type: checkmark}
     rewards:
-      - {type: item, item: mysticalagriculture:inferium_essence, count: 8}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: item, item: mysticalagriculture:inferium_essence, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: ma_inferium
     shape: circle
@@ -400,7 +400,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:inferium_essence, count: 32}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: croptopia:beef_wellington, count: 8}
 
   - id: ma_terre
     dependencies: [ma_inferium]
@@ -418,7 +418,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:inferium_farmland, count: 8}
     rewards:
-      - {type: xp, amount: 45}
+      - {type: item, item: mysticalagriculture:prosperity_seed_base}
 
   - id: ma_graine
     shape: circle
@@ -437,7 +437,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:iron_seeds, count: 4}
     rewards:
-      - {type: xp, amount: 45}
+      - {type: item, item: croptopia:stir_fry, count: 8}
 
   - id: ma_acceleration
     dependencies: [ma_terre, ma_graine]
@@ -455,7 +455,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:inferium_growth_accelerator, count: 4}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:nether_wart_stew, count: 8}
 
   - id: ma_harvester
     dependencies: [ma_graine]
@@ -473,7 +473,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:harvester}
     rewards:
-      - {type: xp, amount: 55}
+      - {type: item, item: croptopia:scones, count: 8}
 
   - id: ma_usine_t1
     dependencies: [ma_acceleration, ma_harvester]
@@ -516,7 +516,7 @@ quests:
       - {type: item, item: mysticalagriculture:infusion_pedestal, count: 4}
       - {type: item, item: mysticalagriculture:infusion_crystal}
     rewards:
-      - {type: xp_levels, amount: 3}
+      - {type: item, item: mysticalagriculture:inferium_essence}
 
   - id: ma_prudentium
     shape: circle
@@ -536,7 +536,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:prudentium_essence, count: 32}
     rewards:
-      - {type: xp_levels, amount: 4}
+      - {type: item, item: croptopia:scones, count: 8}
 
   - id: ma_tertium
     shape: circle
@@ -556,7 +556,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:tertium_essence, count: 32}
     rewards:
-      - {type: xp_levels, amount: 5}
+      - {type: item, item: croptopia:roasted_turnips, count: 8}
 
   - id: ma_imperium
     shape: circle
@@ -576,7 +576,7 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:imperium_essence, count: 16}
     rewards:
-      - {type: xp_levels, amount: 6}
+      - {type: item, item: croptopia:tofuburger, count: 8}
 
   - id: ma_supremium
     shape: circle
@@ -597,7 +597,7 @@ quests:
       - {type: item, item: mysticalagriculture:supremium_essence, count: 8}
     rewards:
       - {type: xp_levels, amount: 8}
-      - {type: loot, reward_table: caisse_ere6}
+      - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: ext_cuisine
     dependencies: [cuisine]
@@ -668,7 +668,8 @@ quests:
     tasks:
       - {type: item, item: mysticalagriculture:prosperity_shard, count: 4}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mysticalagriculture:prosperity_gemstone}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: prosperity_gemstone
     shape: circle
@@ -954,7 +955,7 @@ quests:
       - {type: item, item: immersiveengineering:cloche}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: inferium_seeds
     shape: diamond

@@ -47,6 +47,7 @@ quests:
     rewards:
       - {type: xp, amount: 30}
       - {type: item, item: "powah:dielectric_paste", count: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: uraninite
     dependencies: [intro]
@@ -65,7 +66,7 @@ quests:
       - {type: item, item: "powah:uraninite", count: 4}
       - {type: item, item: "powah:dry_ice"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: acier_energise
     dependencies: [pate]
@@ -83,7 +84,7 @@ quests:
     tasks:
       - {type: item, item: "powah:steel_energized", count: 4}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
 
   - id: baton
     dependencies: [pate]
@@ -106,6 +107,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "powah:dielectric_paste", count: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: cristaux_p
     dependencies: [acier_energise]
@@ -149,6 +151,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "powah:dielectric_paste", count: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: powah_photoelectric_pane
     dependencies: [solaire]
@@ -176,6 +179,7 @@ quests:
       - {type: filter, tag: powah:solar_panels}
     rewards:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: thermo
     dependencies: [pate]
@@ -194,7 +198,7 @@ quests:
       - {type: item, item: "powah:thermo_generator_starter"}
       - {type: item, item: "powah:thermoelectric_plate"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: magmator
     dependencies: [pate]
@@ -236,6 +240,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "powah:dielectric_paste", count: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_energy_cells
     dependencies: [cellules]
@@ -250,6 +255,7 @@ quests:
       - {type: filter, tag: powah:energy_cells}
     rewards:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: cables
     dependencies: [pate]
@@ -268,7 +274,7 @@ quests:
       - {type: item, item: "powah:energy_cable_starter", count: 8}
       - {type: item, item: "powah:energy_cable_basic", count: 8}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ae2:printed_silicon, count: 3}
 
   - id: tag_powah_energy_cables
     dependencies: [cables]
@@ -283,6 +289,7 @@ quests:
       - {type: filter, tag: powah:energy_cables, count: 8}
     rewards:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: ender_cell
     dependencies: [cellules]
@@ -317,6 +324,7 @@ quests:
       - {type: filter, tag: powah:ender_cells}
     rewards:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: powah_binding_card
     dependencies: [ender_cell]
@@ -344,11 +352,14 @@ quests:
         - "Placez-le dans le hangar de la base."
       en:
         - "The &eplayer transmitter&r charges what you carry from a distance. For the emergency suit and jetpack, it saves the trip back to base."
+        - ""
+        - "Place it in the base's hangar."
     tasks:
       - {type: item, item: "powah:player_transmitter_starter"}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: "powah:dielectric_paste", count: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur
     dependencies: [uraninite, cristaux_p]
@@ -385,6 +396,7 @@ quests:
       - {type: filter, tag: powah:reactors}
     rewards:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur_haut
     dependencies: [reacteur]
@@ -406,7 +418,7 @@ quests:
       - {type: item, item: "powah:reactor_niotic"}
     rewards:
       - {type: xp, amount: 120}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: batteries_p
     dependencies: [cellules]
@@ -427,7 +439,8 @@ quests:
       - {type: item, item: "powah:battery_starter"}
       - {type: item, item: "powah:battery_basic"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: condensateurs
     dependencies: [cellules]
@@ -448,4 +461,5 @@ quests:
       - {type: item, item: "powah:capacitor_basic"}
       - {type: item, item: "powah:capacitor_hardened"}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_ere4}

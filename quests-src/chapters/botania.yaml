@@ -25,7 +25,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: lexicon
     dependencies: [intro]
@@ -42,7 +42,8 @@ quests:
     tasks:
       - {type: item, item: botania:lexicon}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:cake}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: fleurs
     dependencies: [lexicon]
@@ -59,7 +60,8 @@ quests:
       - {type: item, item: botania:pure_daisy}
       - {type: item, item: botania:endoflame}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: mana
     dependencies: [fleurs]
@@ -78,7 +80,7 @@ quests:
       - {type: item, item: botania:mana_spreader}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: botania_manastar
     dependencies: [mana]
@@ -93,6 +95,7 @@ quests:
       - {type: item, item: botania:manastar}
     rewards:
       - {type: item, item: botania:floating_manastar}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: apothicaire
     dependencies: [lexicon]
@@ -107,7 +110,8 @@ quests:
     tasks:
       - {type: item, item: botania:apothecary_default}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: botania:floating_jiyuulia}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: manasteel
     dependencies: [mana]
@@ -122,7 +126,8 @@ quests:
     tasks:
       - {type: item, item: botania:manasteel_ingot, count: 4}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: terrasteel
     dependencies: [manasteel]
@@ -140,7 +145,7 @@ quests:
       - {type: item, item: botania:terrasteel_ingot}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: etincelle
     dependencies: [mana]
@@ -156,7 +161,8 @@ quests:
     tasks:
       - {type: item, item: botania:spark, count: 2}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: occultism:chalk_white, count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: baguette
     dependencies: [lexicon]
@@ -271,6 +277,7 @@ quests:
       - {type: item, item: botania:bellethorn}
     rewards:
       - {type: item, item: minecraft:zombie_spawn_egg}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: fleur_therm
     dependencies: [fleurs]
@@ -290,7 +297,7 @@ quests:
       - {type: item, item: "botania:hydroangeas"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: item, item: "botania:mana_powder", count: 8}
+      - {type: item, item: "botania:mana_powder", count: 8, random_bonus: 4}
 
   - id: botania_exoflame
     dependencies: [fleur_therm]
@@ -431,6 +438,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "minecraft:experience_bottle", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: fleurs_ferme
     dependencies: [apothicaire]
@@ -573,6 +581,7 @@ quests:
       - {type: item, item: botania:bubbell}
     rewards:
       - {type: item, item: supplementaries:bubble_blower}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: botania_orechid_ignem
     dependencies: [botania_orechid, magnetosphere:processeur]
@@ -587,6 +596,7 @@ quests:
       - {type: item, item: botania:orechid_ignem}
     rewards:
       - {type: item, item: minecraft:ancient_debris, count: 2}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: autel
     dependencies: [manasteel]
@@ -607,7 +617,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "botania:livingrock", count: 4}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: runes_elem
     dependencies: [autel]
@@ -652,7 +662,7 @@ quests:
       - {type: item, item: "botania:rune_winter"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: runes_peches
     dependencies: [runes_saisons]
@@ -679,7 +689,7 @@ quests:
       - {type: item, item: "botania:rune_pride"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: matieres_mana
     dependencies: [mana]
@@ -721,7 +731,7 @@ quests:
       - {type: item, item: "botania:mana_pearl"}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: catalyseurs
     dependencies: [matieres_mana]
@@ -762,7 +772,7 @@ quests:
       - {type: item, item: "botania:magnet_ring"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: bagues_sup
     dependencies: [bagues, diamant_mana]
@@ -785,7 +795,7 @@ quests:
       - {type: item, item: "botania:magnet_ring_greater"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: armure_manasteel
     dependencies: [manasteel]
@@ -829,7 +839,7 @@ quests:
       - {type: item, item: "botania:alfheim_portal"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: elfique
     dependencies: [portail]
@@ -850,7 +860,7 @@ quests:
       - {type: item, item: "botania:dragonstone"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: diffuseur_elfe
     dependencies: [elfique]
@@ -893,7 +903,7 @@ quests:
       - {type: item, item: "botania:elementium_boots"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: armure_terrasteel
     dependencies: [terrasteel, armure_manasteel]
@@ -917,7 +927,7 @@ quests:
       - {type: item, item: "botania:terrasteel_boots"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: gaia_prep
     dependencies: [elfique, terrasteel]
@@ -938,7 +948,7 @@ quests:
       - {type: item, item: "botania:terrasteel_ingot"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: gaia
     dependencies: [gaia_prep]
@@ -958,7 +968,7 @@ quests:
     rewards:
       - {type: xp, amount: 100}
       - {type: xp_levels, amount: 3}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: gaia_lingot
     dependencies: [gaia]
@@ -979,7 +989,7 @@ quests:
       - {type: item, item: "botania:gaia_ingot"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: tiare
     dependencies: [gaia_lingot]
@@ -1000,7 +1010,7 @@ quests:
       - {type: item, item: "botania:flight_tiara"}
     rewards:
       - {type: xp, amount: 100}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: halo
     dependencies: [matieres_mana]
@@ -1022,3 +1032,4 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "botania:manasteel_ingot", count: 2}
+      - {type: loot, reward_table: caisse_magie_ere3}

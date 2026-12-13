@@ -550,13 +550,6 @@ class ExtensionTests(Helpers):
         _, ok = self.load([chapter(quests_=[quest("a", **self.desc(["a", "", "b"], ["x", "", "y"]))])])
         self.assertFalse(ok, ok.items)
 
-    def test_line_count_exemption_is_only_for_powah_emetteur(self):
-        d = self.desc(["a", "", "b"], ["a"])
-        _, errs = self.load([chapter("powah", quests_=[quest("emetteur", **d)])])
-        self.assertFalse(errs, errs.items)
-        _, errs = self.load([chapter("powah", quests_=[quest("autre", **d)])])
-        self.assertTrue(errs)
-
     def test_json_segments_and_links(self):
         seg_fr = ["Voir ", {"text": "Wiki", "color": "aqua", "underlined": True, "url": "https://example.org",
                             "hover": "Ouvrir"},
@@ -1088,11 +1081,10 @@ class EraTests(unittest.TestCase):
         self.assertIn("#c:ingots/silver", text)
         self.assertEqual(quests_eras.masked_problems({}, src), [])
 
-    def test_book_rewards_known_gaps_only(self):
-        """Écarts de récompense connus du livre actuel : corrigés par les lots de quêtes, à retirer ici ensuite."""
-        known = ("stockage:acier ", "stockage:usine_entrepot ", "stockage:pipez_fluide ", "botany:intro ", "botany:entonnoir ")
-        new = [f for f in quests_eras.reward_problems() if not f.startswith(known)]
-        self.assertEqual(new, [], "\n".join(new))
+    def test_book_rewards_have_no_era_gap(self):
+        """Aucune récompense du livre ne saute une ère (objets de récompense et tables de butin liées)."""
+        found = quests_eras.reward_problems()
+        self.assertEqual(found, [], "\n".join(found))
 
 
 class SnbtTests(unittest.TestCase):

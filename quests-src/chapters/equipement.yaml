@@ -135,7 +135,7 @@ quests:
     tasks:
       - {type: "item", item: "immersiveengineering:revolver"}
     rewards:
-      - {type: "xp", amount: 80}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: balles
     dependencies: [revolver]
@@ -176,7 +176,8 @@ quests:
     tasks:
       - {type: item, item: immersiveengineering:chemthrower}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_ere2}
 
   - id: faraday
     dependencies: [revolver]
@@ -237,7 +238,7 @@ quests:
     tasks:
       - {type: "item", item: "apotheosis:salvaging_table"}
     rewards:
-      - {type: "xp", amount: 60}
+      - {type: item, item: minecraft:iron_ingot, count: 6, random_bonus: 3}
 
   - id: taille
     dependencies: [raretes]
@@ -274,7 +275,7 @@ quests:
     tasks:
       - {type: "item", item: "apotheosis:sigil_of_socketing"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: apotheosis:gem_dust, count: 8, random_bonus: 4}
 
   - id: reforge
     dependencies: [salvage, magnetosphere:alliage]
@@ -292,7 +293,7 @@ quests:
     tasks:
       - {type: "item", item: "apotheosis:reforging_table"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: minecraft:experience_bottle, count: 8}
 
   - id: dust_usine
     dependencies: [reforge, socket]
@@ -315,7 +316,7 @@ quests:
       - {type: "item", item: "minecraft:diamond", count: 4}
       - {type: "item", item: "gscore:survival_ration", count: 6}
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere0}
+      - {type: loot, reward_table: caisse_aventure_ere4}
       - {type: choice, reward_table: choix_confort}
 
   - id: mimic
@@ -334,7 +335,7 @@ quests:
     tasks:
       - {type: "kill", entity: "artifacts:mimic"}
     rewards:
-      - {type: "xp_levels", amount: 5}
+      - {type: item, item: gscore:regolith_glass, count: 8, random_bonus: 4}
 
   - id: reliques
     dependencies: [intro]
@@ -352,7 +353,7 @@ quests:
     tasks:
       - {type: "item", item: "relics:researching_table"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: minecraft:copper_ingot, count: 6, random_bonus: 3}
 
   - id: totem
     dependencies: [fer_armure, contrats:achat_totem]
@@ -389,7 +390,7 @@ quests:
     tasks:
       - {type: "item", item: "immersiveengineering:railgun"}
     rewards:
-      - {type: "xp_levels", amount: 6}
+      - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: hazmat
     dependencies: [armure5, energie:meka_fission]
@@ -414,7 +415,7 @@ quests:
       - {type: item, item: mekanism:hazmat_boots}
     rewards:
       - {type: xp_levels, amount: 6}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: armure_sylve
     dependencies: [eveil:palier5]
@@ -433,7 +434,7 @@ quests:
       - {type: "item", item: "twilightforest:knightmetal_helmet"}
       - {type: "item", item: "twilightforest:knightmetal_chestplate"}
     rewards:
-      - {type: "xp_levels", amount: 6}
+      - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: armure_naga
     dependencies: [armure_sylve]
@@ -455,7 +456,8 @@ quests:
       - {type: item, item: twilightforest:naga_chestplate}
       - {type: item, item: twilightforest:naga_leggings}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: epee_feu
     dependencies: [armure_sylve]
@@ -472,7 +474,8 @@ quests:
     tasks:
       - {type: item, item: twilightforest:fiery_sword}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: armure_ignitium
     dependencies: [eveil:palier5]
@@ -491,7 +494,7 @@ quests:
       - {type: "item", item: "cataclysm:ignitium_helmet"}
       - {type: "item", item: "cataclysm:ignitium_chestplate"}
     rewards:
-      - {type: "xp_levels", amount: 6}
+      - {type: item, item: minecraft:golden_apple, count: 2}
 
   - id: armure5
     dependencies: [armure_sylve, armure_ignitium]
@@ -534,4 +537,4 @@ quests:
       - {type: "item", item: "minecraft:golden_apple", count: 2}
       - {type: "item", item: "gscore:survival_ration", count: 8}
       - {type: "xp_levels", amount: 10}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}

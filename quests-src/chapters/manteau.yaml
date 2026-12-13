@@ -26,7 +26,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: lumiere
     dependencies: [intro]
@@ -42,7 +42,7 @@ quests:
       - {type: item, item: infernalexp:luminous_fungus}
       - {type: item, item: infernalexp:glowlight_lantern}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: soie
     dependencies: [lumiere]
@@ -57,7 +57,7 @@ quests:
       - {type: item, item: infernalexp:glowsilk_string}
       - {type: item, item: infernalexp:glowsilk_bow}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: gscore:survival_ration, count: 6, random_bonus: 3}
 
   - id: fouet
     dependencies: [lumiere]
@@ -73,7 +73,7 @@ quests:
       - {type: item, item: infernalexp:blindsight_tongue_whip}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: canyon
     dependencies: [lumiere]
@@ -91,7 +91,7 @@ quests:
     tasks:
       - {type: biome, biome: "infernalexp:glowstone_canyon"}
     rewards:
-      - {type: item, item: minecraft:glowstone_dust, count: 16}
+      - {type: item, item: minecraft:glowstone_dust, count: 16, random_bonus: 8}
       - {type: xp, amount: 60}
 
   - id: delta
@@ -111,7 +111,7 @@ quests:
       - {type: biome, biome: "infernalexp:delta_shores"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: brasero
     dependencies: [soie]
@@ -128,4 +128,5 @@ quests:
     tasks:
       - {type: item, item: infernalexp:glowlight_brazier}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:experience_bottle, count: 8}
+      - {type: loot, reward_table: caisse_aventure_ere4}

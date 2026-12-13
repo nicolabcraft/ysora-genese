@@ -41,7 +41,7 @@ quests:
       - {type: item, item: integrateddynamics:cable, count: 8}
       - {type: item, item: integrateddynamics:logic_programmer}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: lecteur
     dependencies: [cable]
@@ -56,7 +56,7 @@ quests:
       - {type: item, item: integrateddynamics:part_inventory_reader}
       - {type: item, item: integrateddynamics:part_block_reader}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
 
   - id: variable
     dependencies: [lecteur]
@@ -72,7 +72,7 @@ quests:
       - {type: item, item: integrateddynamics:variable}
       - {type: item, item: integrateddynamics:variablestore}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: tunnels
     dependencies: [variable]
@@ -106,7 +106,7 @@ quests:
     tasks:
       - {type: item, item: integratedcrafting:part_interface_crafting}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: integratedterminals:menril_glass, count: 4, random_bonus: 2}
 
   - id: scripts
     dependencies: [variable]
@@ -122,7 +122,7 @@ quests:
       - {type: item, item: integratedscripting:scripting_disk}
       - {type: item, item: integratedscripting:part_terminal_scripting}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
 
   - id: terminal_stockage
     dependencies: [tunnels]
@@ -160,7 +160,7 @@ quests:
       - {type: item, item: integratedtunnels:part_importer_fluid}
       - {type: item, item: integratedtunnels:part_exporter_energy}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: ae2:printed_silicon, count: 3}
 
   - id: generateur_charbon
     dependencies: [cable]
@@ -177,4 +177,5 @@ quests:
       - {type: item, item: integrateddynamics:coal_generator}
       - {type: item, item: integrateddynamics:energy_battery}
     rewards:
-      - {type: xp, amount: 30}
+      - {type: item, item: mekanism:alloy_reinforced, count: 3}
+      - {type: loot, reward_table: caisse_ere4}

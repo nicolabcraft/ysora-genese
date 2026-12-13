@@ -24,7 +24,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: dissolveur
     dependencies: [intro]
@@ -45,7 +45,7 @@ quests:
       - {type: item, item: "alchemistry:dissolver"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_iron
     dependencies: [dissolveur]
@@ -60,6 +60,7 @@ quests:
       - {type: item, item: chemlib:iron}
     rewards:
       - {type: item, item: functionalstorage:framed_1}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_manganese
     dependencies: [chemlib_iron]
@@ -100,6 +101,7 @@ quests:
       - {type: item, item: chemlib:lutetium}
     rewards:
       - {type: item, item: functionalstorage:framed_1}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_copper
     dependencies: [dissolveur]
@@ -114,6 +116,7 @@ quests:
       - {type: item, item: chemlib:copper}
     rewards:
       - {type: item, item: functionalstorage:framed_1}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_zinc
     dependencies: [chemlib_copper]
@@ -145,7 +148,7 @@ quests:
       - {type: item, item: "alchemistry:combiner"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: compacteur
     dependencies: [dissolveur]
@@ -163,7 +166,7 @@ quests:
     tasks:
       - {type: item, item: "alchemistry:compactor"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
 
   - id: atomiseur
     dependencies: [dissolveur]
@@ -184,7 +187,7 @@ quests:
       - {type: item, item: "alchemistry:liquifier"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_hydrogen
     dependencies: [atomiseur]
@@ -264,6 +267,7 @@ quests:
       - {type: item, item: chemlib:oganesson}
     rewards:
       - {type: item, item: functionalstorage:framed_1}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_sulfur
     dependencies: [chemlib_oxygen]
@@ -304,6 +308,7 @@ quests:
       - {type: item, item: chemlib:magnesium}
     rewards:
       - {type: item, item: functionalstorage:framed_1}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fission_alch
     dependencies: [combineur, magnetosphere:bobine]
@@ -325,7 +330,7 @@ quests:
       - {type: item, item: "alchemistry:fission_core"}
     rewards:
       - {type: xp, amount: 100}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fusion_alch
     dependencies: [fission_alch]
@@ -348,7 +353,7 @@ quests:
       - {type: item, item: "alchemistry:fusion_core"}
     rewards:
       - {type: xp, amount: 120}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: boitier
     dependencies: [fission_alch]
@@ -370,4 +375,4 @@ quests:
       - {type: item, item: "alchemistry:reactor_output"}
       - {type: item, item: "alchemistry:reactor_energy"}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}

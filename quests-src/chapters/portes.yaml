@@ -30,7 +30,7 @@ quests:
       - {type: "checkmark"}
     rewards:
       - {type: "item", item: "gscore:survival_ration", count: 4}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: pierre
     dependencies: [intro]
@@ -71,7 +71,7 @@ quests:
       - {type: item, item: gscore:gate_key}
     rewards:
       - {type: xp_levels, amount: 4}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: energie_meka
     dependencies: [intro]
@@ -89,7 +89,7 @@ quests:
     tasks:
       - {type: "item", item: "mekanism:elite_energy_cube"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: mekanism:basic_universal_cable, count: 16}
 
   - id: energie_powah
     dependencies: [intro]
@@ -107,7 +107,7 @@ quests:
     tasks:
       - {type: "item", item: "powah:energy_cell_blazing"}
     rewards:
-      - {type: "xp", amount: 70}
+      - {type: item, item: minecraft:polished_deepslate, count: 16}
 
   - id: reserve
     dependencies: [energie_meka, energie_powah]
@@ -148,7 +148,7 @@ quests:
       - {type: "item", item: "gscore:gate_controller"}
     rewards:
       - {type: "xp_levels", amount: 5}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: dresser
     dependencies: [controleur, reserve]
@@ -252,7 +252,7 @@ quests:
       - {type: "item", item: "minecraft:ender_eye", count: 4}
       - {type: "item", item: "gscore:survival_ration", count: 6}
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
       - {type: choice, reward_table: choix_lingots}
 
   - id: sylve
@@ -275,7 +275,7 @@ quests:
     rewards:
       - {type: "item", item: "minecraft:diamond", count: 4}
       - {type: "xp_levels", amount: 5}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: naga
     dependencies: [sylve]
@@ -331,7 +331,7 @@ quests:
     tasks:
       - {type: "kill", entity: "twilightforest:minoshroom"}
     rewards:
-      - {type: "xp_levels", amount: 6}
+      - {type: item, item: twilightforest:knightmetal_ingot, count: 2}
 
   - id: carte
     dependencies: [minoshroom]
@@ -352,7 +352,8 @@ quests:
     tasks:
       - {type: item, item: twilightforest:maze_map}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: hydra
     dependencies: [lich]
@@ -413,7 +414,7 @@ quests:
     rewards:
       - {type: "item", item: "twilightforest:fiery_tears"}
       - {type: "xp_levels", amount: 8}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: piedestal
     dependencies: [ur_ghast]
@@ -430,7 +431,8 @@ quests:
     tasks:
       - {type: item, item: twilightforest:trophy_pedestal}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:experience_bottle, count: 8}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: yeti
     dependencies: [lich]
@@ -469,7 +471,7 @@ quests:
       - {type: kill, entity: "twilightforest:snow_queen"}
     rewards:
       - {type: xp_levels, amount: 7}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: vide
     dependencies: [dresser, eveil:palier5]
@@ -491,7 +493,7 @@ quests:
     rewards:
       - {type: "item", item: "minecraft:ender_eye", count: 4}
       - {type: "xp_levels", amount: 5}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: dragon
     dependencies: [vide]
@@ -512,7 +514,7 @@ quests:
       - {type: "kill", entity: "minecraft:ender_dragon"}
     rewards:
       - {type: "xp_levels", amount: 15}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: oeuf
     dependencies: [dragon]
@@ -530,7 +532,7 @@ quests:
     tasks:
       - {type: "item", item: "minecraft:dragon_egg"}
     rewards:
-      - {type: "xp", amount: 150}
+      - {type: item, item: minecraft:obsidian, count: 4}
 
   - id: cite
     dependencies: [vide]
@@ -573,4 +575,4 @@ quests:
       - {type: "item", item: "gscore:survival_ration", count: 8}
       - {type: "item", item: "minecraft:golden_apple", count: 2}
       - {type: "xp_levels", amount: 12}
-      - {type: loot, reward_table: caisse_ere5}
+      - {type: loot, reward_table: caisse_aventure_ere5}

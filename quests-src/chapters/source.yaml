@@ -29,7 +29,7 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: item, item: ars_nouveau:source_gem, count: 4}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: tag_c_logs_archwood
     dependencies: [intro]
@@ -48,6 +48,7 @@ quests:
       - {type: filter, tag: c:logs/archwood}
     rewards:
       - {type: item, item: ars_nouveau:red_archwood_sapling}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: livre_sorts
     dependencies: [intro]
@@ -66,7 +67,7 @@ quests:
       - {type: item, item: ars_nouveau:novice_spell_book}
     rewards:
       - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: scribe
     dependencies: [livre_sorts]
@@ -86,7 +87,8 @@ quests:
     tasks:
       - {type: item, item: ars_nouveau:scribes_table}
     rewards:
-      - {type: xp_levels, amount: 2}
+      - {type: item, item: occultism:chalk_white, count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: glyphes
     dependencies: [scribe]
@@ -105,7 +107,7 @@ quests:
       - {type: checkmark, title: {fr: "Avoir appris trois glyphes", en: "Have learned three glyphs"}}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: premier_sort
     dependencies: [glyphes]
@@ -143,7 +145,7 @@ quests:
       - {type: item, item: ars_nouveau:volcanic_sourcelink}
     rewards:
       - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: agronomique
     dependencies: [intro]
@@ -162,7 +164,7 @@ quests:
     tasks:
       - {type: item, item: ars_nouveau:agronomic_sourcelink}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
 
   - id: ars_nouveau_magebloom_crop
     dependencies: [agronomique]
@@ -197,7 +199,8 @@ quests:
     tasks:
       - {type: item, item: ars_nouveau:source_jar, count: 3}
     rewards:
-      - {type: item, item: ars_nouveau:source_gem, count: 8}
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: relais
     dependencies: [reseau_source]
@@ -219,7 +222,7 @@ quests:
       - {type: item, item: ars_nouveau:dominion_wand}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: usine_source
     dependencies: [relais, biosphere:imbuement]
@@ -281,7 +284,8 @@ quests:
     tasks:
       - {type: item, item: ars_nouveau:ritual_brazier}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: rituel_recolte
     dependencies: [brasier]
@@ -300,7 +304,7 @@ quests:
       - {type: item, item: ars_nouveau:ritual_harvest}
     rewards:
       - {type: xp, amount: 45}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: rituel_vie
     dependencies: [brasier]
@@ -319,7 +323,7 @@ quests:
       - {type: item, item: ars_nouveau:ritual_overgrowth}
       - {type: item, item: ars_nouveau:ritual_fertility}
     rewards:
-      - {type: xp, amount: 55}
+      - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
 
   - id: familier
     dependencies: [brasier]
@@ -339,7 +343,7 @@ quests:
       - {type: advancement, advancement: ars_nouveau:familiar, title: {fr: "Apprendre un familier", en: "Learn a familiar"}}
     rewards:
       - {type: xp_levels, amount: 3}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: roue
     dependencies: [familier]
@@ -358,7 +362,7 @@ quests:
     tasks:
       - {type: item, item: ars_creo:starbuncle_wheel}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: create:cogwheel, count: 8}
 
   - id: rotation
     dependencies: [roue, atmosphere:moulin]
@@ -398,7 +402,7 @@ quests:
       - {type: item, item: ars_nouveau:apprentice_spell_book}
     rewards:
       - {type: xp_levels, amount: 3}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ecole_feu
     dependencies: [apprenti]
@@ -417,7 +421,7 @@ quests:
     tasks:
       - {type: item, item: ars_elemental:lesser_fire_focus}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: naturesaura:infused_iron, count: 4}
 
   - id: ecole_eau
     dependencies: [apprenti]
@@ -437,7 +441,7 @@ quests:
       - {type: item, item: ars_elemental:lesser_water_focus}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ecole_air
     dependencies: [apprenti]
@@ -456,7 +460,7 @@ quests:
     tasks:
       - {type: item, item: ars_elemental:lesser_air_focus}
     rewards:
-      - {type: xp, amount: 60}
+      - {type: item, item: botania:livingrock, count: 8}
 
   - id: ecole_terre
     dependencies: [apprenti]
@@ -476,7 +480,7 @@ quests:
       - {type: item, item: ars_elemental:lesser_earth_focus}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: maitrise
     dependencies: [ecole_feu, ecole_eau, ecole_air, ecole_terre]
@@ -497,7 +501,8 @@ quests:
     tasks:
       - {type: item, item: ars_elemental:mark_of_mastery}
     rewards:
-      - {type: xp_levels, amount: 4}
+      - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: stockage
     dependencies: [relais]
@@ -516,7 +521,7 @@ quests:
       - {type: item, item: ars_nouveau:repository, count: 4}
       - {type: item, item: ars_nouveau:repository_controller}
     rewards:
-      - {type: xp, amount: 55}
+      - {type: item, item: occultism:chalk_white, count: 4}
 
   - id: archimage
     dependencies: [apprenti, usine_source]
@@ -538,7 +543,7 @@ quests:
     rewards:
       - {type: xp_levels, amount: 6}
       - {type: item, item: ars_nouveau:source_gem_block, count: 2}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: couplet
     dependencies: [archimage, rituel_recolte]
@@ -622,7 +627,7 @@ quests:
       - {type: item, item: "ars_nouveau:amethyst_golem_charm"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: sourcelinks
     dependencies: [reseau_source]
@@ -643,7 +648,7 @@ quests:
       - {type: item, item: "ars_nouveau:mycelial_sourcelink"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: apparatus_coeur
     dependencies: [biosphere:appareil]
@@ -663,7 +668,8 @@ quests:
     tasks:
       - {type: item, item: "ars_nouveau:arcane_core"}
     rewards:
-      - {type: xp, amount: 40}
+      - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ars_nouveau_enchanting_apparatus
     dependencies: [apparatus_coeur]
@@ -694,7 +700,8 @@ quests:
     tasks:
       - {type: item, item: ars_nouveau:alteration_table}
     rewards:
-      - {type: item, item: ars_nouveau:source_gem, count: 8}
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: essences
     dependencies: [biosphere:appareil]
@@ -716,7 +723,7 @@ quests:
       - {type: item, item: "ars_nouveau:earth_essence"}
     rewards:
       - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere3}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: essences_hautes
     dependencies: [essences]
@@ -739,7 +746,7 @@ quests:
       - {type: item, item: "ars_nouveau:abjuration_essence"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: anneaux
     dependencies: [maitrise]
@@ -760,7 +767,7 @@ quests:
       - {type: item, item: "ars_nouveau:amulet_of_mana_regen"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: anneaux_sup
     dependencies: [anneaux]
@@ -782,7 +789,7 @@ quests:
       - {type: item, item: "ars_nouveau:belt_of_unstable_gifts"}
     rewards:
       - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: sourcier
     dependencies: [livre_sorts]
@@ -804,6 +811,7 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: "ars_nouveau:source_gem", count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: gemme_xp
     dependencies: [usine_source]
@@ -823,8 +831,9 @@ quests:
     tasks:
       - {type: item, item: "ars_nouveau:experience_gem"}
     rewards:
-      - {type: xp, amount: 50}
+      - {type: item, item: ars_nouveau:magebloom_crop}
       - {type: xp_levels, amount: 2}
+      - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: bookwyrm
     dependencies: [charmes]
@@ -845,4 +854,4 @@ quests:
       - {type: item, item: "ars_nouveau:bookwyrm_charm"}
     rewards:
       - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: loot, reward_table: caisse_magie_ere3}
