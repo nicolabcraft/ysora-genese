@@ -37,9 +37,9 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: socle
+    x: 2
+    y: 0
     shape: hexagon
-    x: 0
-    y: -1.5
     dependencies: [etoile]
     title: {fr: "Le socle", en: "The base"}
     subtitle: {fr: "Tutoriel : construire le Moteur", en: "Tutorial: building the Engine"}
@@ -61,9 +61,9 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau1
+    x: 4
+    y: 0
     shape: octagon
-    x: 0
-    y: -3
     dependencies: [socle]
     title: {fr: "Premier anneau", en: "First ring"}
     icon: gscore:stellar_ring
@@ -83,8 +83,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau2
-    x: 0
-    y: -4
+    x: 5
+    y: 0
     dependencies: [anneau1]
     title: {fr: "Deuxième anneau", en: "Second ring"}
     icon: gscore:stellar_ring
@@ -104,8 +104,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau3
-    x: 0
-    y: -5
+    x: 6
+    y: 0
     dependencies: [anneau2]
     title: {fr: "Troisième anneau : l'Aube", en: "Third ring: the Dawn"}
     icon: gscore:stellar_ring
@@ -124,9 +124,9 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: anneau4
+    x: 7
+    y: 0
     shape: octagon
-    x: 0
-    y: -6
     dependencies: [anneau3]
     title: {fr: "Quatrième anneau", en: "Fourth ring"}
     icon: gscore:stellar_ring
@@ -146,8 +146,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau5
-    x: 0
-    y: -7.5
+    x: 8.5
+    y: 0
     dependencies: [anneau4, oeuvre_reacteur:oeuvre]
     title: {fr: "Cinquième anneau : la Faille", en: "Fifth ring: the Rift"}
     icon: gscore:stellar_ring
@@ -169,8 +169,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: silence
-    x: 0
-    y: -9
+    x: 8.5
+    y: 4
     dependencies: [anneau5]
     title: {fr: "Le Silence", en: "The Silence"}
     icon: gscore:silent_stone
@@ -189,8 +189,8 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: preparation
-    x: 0
-    y: -10
+    x: 7.5
+    y: 4
     dependencies: [silence]
     title: {fr: "Se préparer", en: "Prepare"}
     subtitle: {fr: "Le combat final se joue à plusieurs", en: "The final fight is a team effort"}
@@ -212,8 +212,8 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: offrande
-    x: 0
-    y: -11
+    x: 6.5
+    y: 4
     dependencies: [preparation]
     title: {fr: "L'offrande", en: "The offering"}
     icon: gscore:synthesis_core
@@ -232,8 +232,8 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: coeur_silence
-    x: 0
-    y: -12.5
+    x: 4.5
+    y: 4
     dependencies: [offrande]
     title: {fr: "Le Cœur du Silence", en: "The Heart of the Silence"}
     icon: gscore:star_heart
@@ -255,8 +255,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: fin
-    x: 0
-    y: -15
+    x: 1.5
+    y: 4
     dependencies: [coeur_silence]
     title: {fr: "L'étoile rallumée", en: "The star relit"}
     icon: gscore:star_heart
@@ -282,8 +282,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: retour_silence
-    x: 0
-    y: -17
+    x: -1
+    y: 4
     dependencies: [fin]
     repeatable: true
     title: {fr: "Le Silence se reforme", en: "The Silence reforms"}
@@ -306,7 +306,7 @@ quests:
 
   - id: salle
     x: 2
-    y: -1.5
+    y: -2
     shape: octagon
     size: 1.5
     dependencies: [socle]
@@ -332,8 +332,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: servos
-    x: -1.5
-    y: -3
+    x: 4
+    y: 1.5
     dependencies: [socle]
     title: {fr: "Seize servo-actionneurs", en: "Sixteen servo actuators"}
     icon: gscore:servo_actuator
@@ -353,8 +353,8 @@ quests:
       - {credits: 2}
 
   - id: polonium
-    x: -1.5
-    y: -4
+    x: 5
+    y: 1.5
     dependencies: [anneau1]
     title: {fr: "Seize pastilles de polonium", en: "Sixteen polonium pellets"}
     icon: mekanism:pellet_polonium
@@ -374,8 +374,8 @@ quests:
       - {credits: 2}
 
   - id: noyaux_chaotiques
-    x: -1.5
-    y: -6.5
+    x: 7
+    y: 1.5
     dependencies: [anneau4]
     title: {fr: "Quatre noyaux chaotiques", en: "Four chaotic cores"}
     icon: draconicevolution:chaotic_core
