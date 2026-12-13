@@ -9,7 +9,10 @@ Commands:
   check   validate only, write nothing
   stats   print chapter, quest, task and reward counts
   style   print the style table (share of open, optional, XP-only quests per chapter)
-  layout  print the line table per chapter (drawn, hidden, crossings; build fails above 0)
+  layout  print the line table per chapter (drawn, hidden, crossings, density, nearest neighbour)
+
+Option --allow-todo: a quest may carry `todo_text` (text still to rewrite); without the option every command
+fails and lists the chapter:quest that still have one. `todo_text` is never written to the book.
 
 Only external dependency: PyYAML. Format documented in docs/outils/quetes.md.
 """
@@ -207,12 +210,15 @@ QUEST_KEYS = {
     "id", "title", "subtitle", "description", "icon", "x", "y", "shape", "size",
     "dependencies", "dependency_requirement", "optional", "hide_until_deps_visible",
     "repeatable", "tasks", "rewards", "hide_until_deps_complete", "invisible", "invisible_until_tasks",
-    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown",
+    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown", "todo_text",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
-                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background"}
+                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background", "layout"}
 IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha", "color", "dependency", "url"}
-BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items", "background"}
+BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items", "background", "layout"}
+# Automatic placement of the chapters without x/y: sparse (planar columns, the historical default) or dense
+# (grid of 0.5, quests one cell apart, style Ragnamod VII). Key `layout` of book.yaml, overridable per chapter.
+LAYOUT_MODES = {"sparse", "dense"}
 GROUP_KEYS = {"id", "title"}
 TABLE_KEYS = {"title", "icon", "loot_size", "rewards", "use_title", "hide_tooltip"}
 TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight", "credits", "random_bonus",
@@ -436,9 +442,11 @@ class Book:
         self.tables: dict[str, dict] = {}
         self.emergency_items: list[dict] = []
         self.background: str | None = None   # image de fond des chapitres (ns:chemin), ou None
+        self.layout: str = "sparse"          # placement automatique par défaut des chapitres (sparse ou dense)
 
 
-def load(src: Path) -> tuple[Book | None, Errors]:
+def load(src: Path, allow_todo: bool = False) -> tuple[Book | None, Errors]:
+    """Read and validate the sources. A quest with `todo_text` is an error unless allow_todo is set."""
     errs = Errors()
     book = Book()
     bpath = src / "book.yaml"
@@ -457,6 +465,11 @@ def load(src: Path) -> tuple[Book | None, Errors]:
         book.settings = bdata["settings"]
     if bdata.get("background") is not None and _res(w, bdata["background"], "background", errs):
         book.background = bdata["background"]
+    if "layout" in bdata:
+        if bdata["layout"] in LAYOUT_MODES:
+            book.layout = bdata["layout"]
+        else:
+            errs.add(w, f"'layout' must be one of {sorted(LAYOUT_MODES)} (got {bdata['layout']!r})")
     book.emergency_items = []
     for i, e in enumerate(bdata.get("emergency_items") or []):
         ew = f"book.yaml emergency item {i}"
@@ -505,6 +518,7 @@ def load(src: Path) -> tuple[Book | None, Errors]:
             continue
         ch = _load_chapter(f.name, data, book, chap_ids, errs)
         if ch:
+            ch["layout_mode"] = ch["layout_explicit"] or book.layout
             book.chapters.append(ch)
     _check_deps(book, errs)
     _check_id_collisions(book, errs)
@@ -513,7 +527,19 @@ def load(src: Path) -> tuple[Book | None, Errors]:
     if not errs:
         _add_backgrounds(book)
         _check_id_collisions(book, errs)   # the generated images get ids too
+    if not allow_todo:
+        _check_todo(book, errs)
     return book, errs
+
+
+def _check_todo(book: Book, errs: Errors) -> None:
+    """A quest that still carries `todo_text` blocks every command (unless --allow-todo)."""
+    todo = [(c["id"], q) for c in book.chapters for q in c["quests"] if q.get("todo")]
+    if not todo:
+        return
+    errs.add("todo_text", f"{len(todo)} quest(s) still carry a text to rewrite (fix them, or pass --allow-todo)")
+    for cid, q in todo:
+        errs.add(f"{cid}:{q['id']}", "todo_text")
 
 
 def _expand_credits(where: str, e, errs: Errors, typed: bool):
@@ -625,6 +651,10 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
             opts["hide_quest_details_until_startable"] = data["hide_quest_details_until_startable"]
     if "background" in data and not isinstance(data["background"], bool):
         errs.add(w, "'background' must be true or false")
+    layout_explicit = data.get("layout")
+    if layout_explicit is not None and layout_explicit not in LAYOUT_MODES:
+        errs.add(w, f"'layout' must be one of {sorted(LAYOUT_MODES)} (got {layout_explicit!r})")
+        layout_explicit = None
     images = _load_images(w, data.get("images"), errs)
     quests_in = data.get("quests")
     if not isinstance(quests_in, list) or not quests_in:
@@ -647,7 +677,7 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
     return {"id": cid, "group": group, "icon": data.get("icon") or book.icon,
             "title": title or {}, "subtitle": subtitle, "order": order,
             "file": fname, "quests": quests, "images": images, "opts": opts,
-            "background": data.get("background") is not False}
+            "background": data.get("background") is not False, "layout_explicit": layout_explicit}
 
 
 def _load_images(w: str, images, errs: Errors) -> list[dict]:
@@ -728,6 +758,10 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
     if not isinstance(hl, list) or not all(isinstance(d, str) for d in hl):
         errs.add(w, "'hidden_lines' must be a list of dependency ids")
         hl = []
+    todo = q.get("todo_text")
+    if "todo_text" in q and (not isinstance(todo, str) or not todo.strip()):
+        errs.add(w, "'todo_text' must be a non-empty string")
+        todo = None
     if "invisible_until_tasks" in q and (isinstance(q["invisible_until_tasks"], bool)
                                          or not isinstance(q["invisible_until_tasks"], int)
                                          or q["invisible_until_tasks"] < 0):
@@ -749,7 +783,7 @@ def _load_quest(fname: str, cid: str, q: dict, errs: Errors) -> dict:
         _check_entry(f"{w} reward {i}", r, REWARD_SPECS, REWARD_COMMON, "reward", errs)
     return {"id": qid, "chapter": cid, "file": fname, "raw": q, "title": title or {},
             "subtitle": subtitle, "desc": desc, "deps": deps, "tasks": tasks, "rewards": rewards,
-            "hidden_raw": hl}
+            "hidden_raw": hl, "todo": todo}
 
 
 def _check_entry(w: str, e, specs: dict, common: set, kind: str, errs: Errors) -> None:
@@ -930,23 +964,31 @@ def _check_deps(book: Book, errs: Errors) -> None:
 def chapter_layout(c: dict) -> dict:
     """Positions and hidden dependency lines of one chapter, with the drawing measures.
 
-    Returns {mode, pos, hidden, report, error}. mode is 'auto' (no quest has x and y: planar layout, secondary
-    lines hidden as needed) or 'manual' (positions from the file, lines hidden by `hidden_lines`).
+    Returns {mode, pos, hidden, report, error, measures}. mode is 'auto' (no quest has x and y: planar layout,
+    secondary lines hidden as needed), 'dense' (same, with the dense placement of `layout: dense`) or 'manual'
+    (positions from the file, lines hidden by `hidden_lines`).
     """
     qs = c["quests"]
     ids = [q["id"] for q in qs]
     sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in qs}
     local = {q["id"]: [n for cc, n in q["dep_keys"] if cc == c["id"]] for q in qs}
     placed = [q for q in qs if q["raw"].get("x") is not None or q["raw"].get("y") is not None]
-    out = {"mode": "auto", "pos": {}, "hidden": set(), "report": None, "error": None}
+    out = {"mode": "auto", "pos": {}, "hidden": set(), "report": None, "error": None, "measures": None}
+    dense = c.get("layout_mode") == "dense"
     if placed and (len(placed) != len(qs) or any(q["raw"].get("x") is None or q["raw"].get("y") is None
                                                   for q in placed)):
         out["error"] = "give 'x' and 'y' to every quest of the chapter, or to none (automatic layout)"
         return out
     if not placed:
-        pos, hidden = ql.planar_layout(ids, local, sizes)
+        if dense:
+            out["mode"] = "dense"
+            pos, hidden = ql.dense_layout(ids, local, sizes)
+        else:
+            pos, hidden = ql.planar_layout(ids, local, sizes)
     else:
         out["mode"] = "manual"
+        if c.get("layout_explicit") == "dense":
+            out["error"] = "'layout: dense' places the quests itself: remove 'x' and 'y' from the quests (or the 'layout' key)"
         pos = {q["id"]: (float(q["raw"]["x"]), float(q["raw"]["y"])) for q in qs}
         hidden = set()
         for q in qs:
@@ -959,7 +1001,7 @@ def chapter_layout(c: dict) -> dict:
                 else:
                     out["error"] = f"quest '{q['id']}': hidden_lines '{ref}' is not one of its dependencies"
     edges = [(d, q) for q in ids for d in local[q] if (d, q) not in hidden]
-    out.update(pos=pos, hidden=hidden, report=ql.analyse(pos, sizes, edges))
+    out.update(pos=pos, hidden=hidden, report=ql.analyse(pos, sizes, edges), measures=ql.measures(pos))
     return out
 
 
@@ -1018,27 +1060,45 @@ def _add_backgrounds(book: Book) -> None:
 
 
 def layout_summary(book: Book) -> list[dict]:
-    """Per chapter: quests, drawn lines, hidden lines, crossings, traversals, overlaps."""
+    """Per chapter: quests, drawn lines, hidden lines, crossings, traversals, overlaps, density, nearest neighbour."""
     rows = []
     for c in book.chapters:
         lay = c.get("layout") or chapter_layout(c)
         rep = lay["report"] or {"crossings": [], "through": [], "overlaps": []}
+        mes = lay.get("measures") or {"density": 0.0, "nn": None}
         total = sum(len([n for cc, n in q["dep_keys"] if cc == c["id"]]) for q in c["quests"])
         rows.append({"chapter": c["id"], "mode": lay["mode"], "quests": len(c["quests"]),
                      "lines": total - len(lay["hidden"]), "hidden": len(lay["hidden"]),
                      "crossings": len(rep["crossings"]), "through": len(rep["through"]),
-                     "overlaps": len(rep["overlaps"])})
+                     "overlaps": len(rep["overlaps"]), "density": mes["density"], "nn": mes["nn"]})
     return rows
 
 
+def _median(values: list) -> float | None:
+    v = sorted(x for x in values if x is not None)
+    if not v:
+        return None
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+
+
 def format_layout(rows: list[dict]) -> str:
-    head = ("chapter", "mode", "quests", "lines", "hidden", "crossings", "through", "overlaps")
-    lines = [(r["chapter"], r["mode"], *(str(r[k]) for k in head[2:])) for r in rows]
-    tot = ("TOTAL", "", *(str(sum(r[k] for r in rows)) for k in head[2:]))
+    """Text table of layout_summary rows. In the TOTAL row, density and nn are medians over the chapters."""
+    head = ("chapter", "mode", "quests", "lines", "hidden", "crossings", "through", "overlaps", "density", "nn")
+    def cell(r: dict, k: str) -> str:
+        if k not in ("density", "nn"):
+            return str(r[k])
+        return "-" if r[k] is None else f"{r[k]:.3f}" if k == "density" else f"{r[k]:.2f}"
+
+    lines = [(r["chapter"], r["mode"], *(cell(r, k) for k in head[2:])) for r in rows]
+    med = {k: _median([r[k] for r in rows]) for k in ("density", "nn")}
+    tot = ("TOTAL", "", *(str(sum(r[k] for r in rows)) for k in head[2:8]),
+           cell(med, "density"), cell(med, "nn"))
     widths = [max(len(head[i]), *(len(x[i]) for x in lines + [tot])) for i in range(len(head))]
     fmt = lambda row: "  ".join(v.ljust(widths[i]) if i < 2 else v.rjust(widths[i]) for i, v in enumerate(row))
     sep = "  ".join("-" * w for w in widths)
-    return "\n".join([fmt(head), sep] + [fmt(x) for x in lines] + [sep, fmt(tot)])
+    return "\n".join([fmt(head), sep] + [fmt(x) for x in lines] + [sep, fmt(tot)]
+                     + ["density = quests per cell of the bounding box, nn = median distance to the nearest quest;"
+                        " in TOTAL: median over the chapters"])
 
 
 # --------------------------------------------------------------------------
@@ -1590,8 +1650,8 @@ def format_style(rows: list[dict]) -> str:
 # CLI
 # --------------------------------------------------------------------------
 
-def _load_or_fail(src: Path) -> Book:
-    book, errs = load(src)
+def _load_or_fail(src: Path, allow_todo: bool = False) -> Book:
+    book, errs = load(src, allow_todo)
     if errs or book is None:
         print(f"{len(errs.items)} error(s):", file=sys.stderr)
         for e in errs.items:
@@ -1605,8 +1665,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("command", choices=["build", "check", "stats", "style", "layout"])
     ap.add_argument("--src", type=Path, default=DEFAULT_SRC, help="source directory (default: quests-src)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
+    ap.add_argument("--allow-todo", action="store_true",
+                    help="accept quests that still carry a todo_text (never written to the book)")
     args = ap.parse_args(argv)
-    book = _load_or_fail(args.src)
+    book = _load_or_fail(args.src, args.allow_todo)
     if args.command == "check":
         s = stats(book)
         print(f"OK: {s['chapters']} chapters, {s['quests']} quests")

@@ -7,12 +7,13 @@ python tools/quests.py build   # contrôle, vide puis réécrit pack/overrides/c
 python tools/quests.py check   # contrôles seulement, n'écrit rien
 python tools/quests.py stats   # chapitres, quêtes, tâches et récompenses par type
 python tools/quests.py style   # tableau de style par chapitre (voir « Contrôle de style »)
+python tools/quests.py layout  # lignes, croisements, densité et voisin le plus proche par chapitre (voir « Placement »)
 python tools/test_quests.py    # tests unitaires et contrôle de style du vrai livre
 python tools/quests_ids.py     # chaque objet visé par une quête existe dans les jars du pack (voir « Contrôle des ids »)
 python tools/quests_eras.py    # aucune quête ne demande un objet d'une ère plus haute que la sienne (voir « Contrôle d'ère »)
 ```
 
-Options : `--src <dossier>` et `--out <dossier>` (par défaut `quests-src` et la sortie du pack).
+Options : `--src <dossier>` et `--out <dossier>` (par défaut `quests-src` et la sortie du pack), `--allow-todo` (voir « Texte à réécrire : `todo_text` »).
 
 **Ne jamais éditer la sortie à la main** : `build` supprime le dossier avant de l'écrire.
 
@@ -35,6 +36,7 @@ groups:                          # l'ordre de la liste est l'ordre dans le livre
   - id: genese
     title: {fr: "&6Genèse", en: "&6Genesis"}
 # background: "ns:chemin.png"   # optionnel, NON utilisé par le livre (voir « Fond des chapitres »)
+layout: sparse                   # optionnel : placement automatique des chapitres, sparse (défaut) ou dense (voir « Placement dense »)
 settings: {}                     # optionnel : surcharge de data.snbt (ex. emergency_items_cooldown: 900)
 emergency_items:                 # optionnel : objets du bouton « Objets de secours » natif de FTB Quests
   - {item: ad_astra:space_helmet}
@@ -53,6 +55,7 @@ subtitle: {fr: "...", en: "..."} # optionnel
 default_quest_shape: rsquare     # optionnel, forme des quêtes sans `shape` (défaut du livre : ysora_console)
 default_min_width: 250           # optionnel, largeur minimale du panneau d'une quête (250)
 progression_mode: linear         # optionnel : default, flexible ou linear
+layout: dense                    # optionnel : sparse ou dense, remplace celui de book.yaml pour ce chapitre
 hide_quest_details_until_startable: true   # optionnel, détails cachés tant que la quête n'est pas démarrable
 images: [...]                    # optionnel, décors du chapitre (voir plus bas)
 background: false                # optionnel : pas de fond de chapitre pour celui-ci (défaut : fond du livre)
@@ -95,12 +98,13 @@ Le thème visuel (console de vaisseau : cadres graphite, formes `ysora_console*`
 | `subtitle` | non | `{fr, en}` |
 | `description` | non | `{fr, en}`, chaque langue = liste de lignes (`""` = ligne vide, `"{@pagebreak}"` = saut de page). Codes `&a`, `&r`... autorisés. Une ligne peut aussi être une image ou des segments cliquables (voir « Textes riches ») |
 | `icon` | non | `ns:item` ou `{id, components}` |
-| `x`, `y` | non | les deux ou aucun. Sans position : placement automatique en couches (x = profondeur de dépendance, y = lignes centrées) |
+| `x`, `y` | non | les deux ou aucun. Sans position : placement automatique du chapitre (`layout` : en couches espacées par défaut, ou dense) |
 | `shape` | non | `circle`, `square`, `rsquare`, `diamond`, `hexagon`, `octagon`, `pentagon`, `heart`, `gear`, `ysora_console` (quête du thème Ysora), `ysora_console_hex` (jalon du thème Ysora) ou `none` (sans cadre, seule l'icône reste : points d'ancrage) |
 | `size` | non | nombre décimal > 0 (`0.75`, `1.5`, `2`) |
 | `min_width` | non | largeur minimale du panneau, entier > 0 |
 | `icon_scale` | non | échelle de l'icône, nombre > 0 |
 | `dependencies` | non | liste d'ids locaux ou `chapitre:quete` |
+| `todo_text` | non | chaîne non vide : texte à réécrire (repère interne). Bloque `check`, `build`, `layout`, `stats` et `style` tant qu'une quête en porte une, sauf avec `--allow-todo`. Jamais écrit dans le livre (voir « Texte à réécrire : `todo_text` ») |
 | `hidden_lines` | non | liste d'ids pris parmi `dependencies` : la ligne vers cette dépendance n'est pas dessinée (`dep_line_visibility`). Utile sur une quête qui a une position manuelle. Avec le placement automatique, le générateur masque lui-même les lignes qui croiseraient autre chose et ajoute à la fin de la description une note « autres prérequis » qui les nomme |
 | `dependency_requirement` | non | `all` (défaut) ou `one` |
 | `optional` | non | quête facultative |
@@ -117,7 +121,27 @@ Toute clé inconnue est une erreur (protège des fautes de frappe).
 
 Seul le chapitre `accueil` est placé à la main (`x`/`y` sur chaque quête, logo du pack en image, cliquable vers le site). Les autres n'ont pas de `x`/`y` : le générateur place chaque chapitre tout seul (`tools/quests_layout.py`). Chaque quête a pour parent principal sa dépendance la plus profonde, l'arbre ainsi formé est étalé sur une ligne par feuille (donc sans croisement), les colonnes s'élargissent quand un éventail est raide. Une dépendance secondaire n'est dessinée que si sa ligne ne croise ni ne frôle rien, sinon elle est masquée.
 
-`python tools/quests.py layout` affiche par chapitre le nombre de lignes, de lignes masquées, de **croisements** (deux lignes qui se coupent), de **traversées** (une ligne qui passe à moins d'une demi-quête d'une autre quête) et de **chevauchements** (quêtes trop proches). `build` et `python tools/test_quests.py` échouent si l'un de ces trois nombres dépasse 0, y compris pour un chapitre à positions manuelles. Les jalons sont en `shape: ysora_console_hex`, les autres quêtes prennent la forme par défaut du livre (`ysora_console`).
+`python tools/quests.py layout` affiche par chapitre le mode (`auto`, `dense` ou `manual`), le nombre de lignes, de lignes masquées, de **croisements** (deux lignes qui se coupent), de **traversées** (une ligne qui passe à moins d'une demi-quête d'une autre quête) et de **chevauchements** (quêtes trop proches), puis la **densité** et le **voisin** (`nn`). `build` et `python tools/test_quests.py` échouent si l'un des trois premiers nombres dépasse 0, y compris pour un chapitre à positions manuelles. Les jalons sont en `shape: ysora_console_hex`, les autres quêtes prennent la forme par défaut du livre (`ysora_console`).
+
+Définitions : la densité est le nombre de quêtes divisé par la surface `(largeur + 1) x (hauteur + 1)` de l'étendue des centres, en cases ; `nn` est la médiane, sur les quêtes du chapitre, de la distance au plus proche voisin (`-` pour une quête seule). Dans la ligne TOTAL, densité et `nn` sont les médianes des chapitres. Repères : Ragnamod VII 0,45 quête par case et voisin 1,1 ; placement par défaut d'Ysora 0,05 et 3,0.
+
+### Placement dense
+
+`layout: dense` (clé de `book.yaml`, remplaçable par chapitre ; défaut `sparse` = le placement ci-dessus, inchangé) donne au chapitre le placement de Ragnamod VII (`dense_layout` dans `tools/quests_layout.py`). Il ne touche que les chapitres sans `x`/`y` : un chapitre à positions manuelles garde les siennes, et `layout: dense` écrit dans un chapitre qui a des `x`/`y` est une erreur.
+
+- Grille de 0,5 : toutes les positions sont des multiples de 0,5.
+- Une quête est à 1 case de sa dépendance principale (la plus profonde). Les quêtes de taille 1,5 ou 2 écartent leurs voisines du juste nécessaire (1,5 ou 2 cases), jamais de chevauchement. Le premier enfant (le plus gros sous-arbre) part à droite, les autres se rangent dessous, dessus ou en diagonale, au plus près : les lignes verticales sont permises.
+- Chaque sous-arbre est un bloc rigide ; le générateur place les blocs des enfants autour de leur parent à l'endroit qui ajoute le moins de surface au dessin, parmi ceux où la ligne du parent ne coupe ni ne traverse rien. Une quête qui a beaucoup d'enfants (la quête centrale) les étale donc en éventail autour d'elle. Les chapitres à plusieurs racines empilent leurs racines dans la colonne de départ.
+- Environ cinq enfants tiennent à droite, dessous et dessus d'une quête sans qu'une ligne en traverse une autre. Au-delà, l'enfant est posé au plus près et **sa ligne est masquée** (`dep_line_visibility`, avec la note « autres prérequis » dans la description, comme pour les dépendances secondaires).
+- Les dépendances secondaires ne sont dessinées que si leur ligne est propre, sinon elles sont masquées (comme en `sparse`).
+- Toujours 0 croisement, 0 traversée, 0 chevauchement, quelle que soit la taille des quêtes. Résultat déterministe.
+- Sur le livre actuel (59 chapitres automatiques) : densité médiane 0,44 (de 0,18 à 0,74), voisin médian 1,0, lignes masquées 189 sur 1160 contre 68 en `sparse`.
+
+Ordre de lecture : vers la droite, les chaînes restent sur une ligne et les branches se rangent dessous. Pour garder une dépendance verticale ou diagonale sur une quête précise, place le chapitre à la main (`x`/`y`).
+
+### Texte à réécrire : `todo_text`
+
+`todo_text: "..."` sur une quête marque un texte provisoire (par exemple un repère repris d'un autre livre) à réécrire en français et en anglais. Le contenu est un repère pour l'humain : il n'est jamais écrit dans le livre ni dans les fichiers de langue. Tant qu'une quête en porte un, `check`, `build`, `stats`, `style` et `layout` échouent et listent chaque `chapitre:quete` concerné ; `--allow-todo` (sur les cinq commandes) les laisse passer, ce qui sert à travailler sur un livre en cours de réécriture. La clé doit être une chaîne non vide. Retirer la clé une fois le texte réécrit.
 
 ## Tâches
 
@@ -209,6 +233,7 @@ Chaque erreur indique le fichier et la quête. `build` n'écrit rien si une erre
 - lien de quête inconnu dans un texte ou une image, `{@pagebreak}` en nombre différent entre les langues, couleur ou lien invalide dans un segment
 - filtre sans `title` (hors tag unique), entrée de table sans `item`, `credits` ou `command`
 - tiret cadratin ou demi-cadratin dans un texte
+- quête qui porte encore un `todo_text` (sauf avec `--allow-todo`), valeur de `layout` inconnue, `layout: dense` sur un chapitre à positions manuelles
 - collision d'identifiants
 
 ## Sortie

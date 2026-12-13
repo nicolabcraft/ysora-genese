@@ -406,7 +406,7 @@ class ExtensionTests(Helpers):
     def test_book_has_no_chapter_background(self):
         # FTB Quests 2101.1.39 n'a pas de fond fixe : une image de chapitre défile avec la carte et laissait voir
         # ses bords au milieu du ciel étoilé. Le livre n'en déclare donc plus (retour de Nicolas, 2026-12-04).
-        book, errs = quests.load(quests.DEFAULT_SRC)
+        book, errs = quests.load(quests.DEFAULT_SRC, allow_todo=True)
         self.assertFalse(errs, errs.items)
         self.assertIsNone(book.background)
         for c in book.chapters:
@@ -668,11 +668,261 @@ class LayoutTests(Helpers):
         self.assertIn("minecraft:damage", out)
 
     def test_book_has_clean_layout(self):
-        book, errs = quests.load(quests.DEFAULT_SRC)
+        book, errs = quests.load(quests.DEFAULT_SRC, allow_todo=True)
         self.assertFalse(errs, errs.items)
         rows = quests.layout_summary(book)
         print("\n" + quests.format_layout(rows))
         self.assertEqual(sum(r["crossings"] + r["through"] + r["overlaps"] for r in rows), 0)
+
+
+class TodoTests(Helpers):
+    """`todo_text` marks a text still to rewrite: it blocks every command unless --allow-todo."""
+
+    def load_todo(self, chapters, allow=True):
+        s = Src(chapters)
+        self.addCleanup(s.close)
+        return s, quests.load(s.path, allow_todo=allow)
+
+    def test_key_is_accepted_with_the_flag(self):
+        _, (book, errs) = self.load_todo([chapter(quests_=[quest("a", todo_text="repere interne")])])
+        self.assertFalse(errs, errs.items)
+        self.assertEqual(book.chapters[0]["quests"][0]["todo"], "repere interne")
+
+    def test_refused_without_the_flag_and_listed(self):
+        qs = [quest("a", todo_text="x"), quest("b"), quest("c", todo_text="y")]
+        _, (book, errs) = self.load_todo([chapter("c1", qs), chapter("c2", [quest("z", todo_text="w")])], allow=False)
+        self.assertTrue(errs)
+        for ref in ("c1:a", "c1:c", "c2:z"):
+            self.assertTrue(any(e.startswith(ref + ": todo_text") for e in errs.items), (ref, errs.items))
+        self.assertFalse(any(e.startswith("c1:b") for e in errs.items))
+        self.assertTrue(any("3 quest(s)" in e and "--allow-todo" in e for e in errs.items), errs.items)
+
+    def test_default_is_strict(self):
+        s = Src([chapter(quests_=[quest("a", todo_text="x")])])
+        self.addCleanup(s.close)
+        _, errs = quests.load(s.path)
+        self.assertTrue(errs)
+
+    def test_must_be_a_non_empty_string(self):
+        for bad in ("", "  ", 3, ["x"]):
+            self.assertError([chapter(quests_=[quest("a", todo_text=bad)])], "'todo_text' must be a non-empty string")
+
+    def test_never_written_to_the_book(self):
+        _, (book, errs) = self.load_todo([chapter(quests_=[quest("a", todo_text="MARQUEUR_UNIQUE")])])
+        self.assertFalse(errs, errs.items)
+        for name, text in quests.generate(book).items():
+            self.assertNotIn("MARQUEUR_UNIQUE", text, name)
+            self.assertNotIn("todo", text, name)
+
+    def run_cli(self, *argv):
+        import contextlib
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        code = 0
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = quests.main(list(argv))
+            except SystemExit as e:
+                code = e.code
+        return code, out.getvalue(), err.getvalue()
+
+    def test_cli_flag_on_every_command(self):
+        s = Src([chapter(quests_=[quest("a", todo_text="x", description=T(["d"], ["d"]),
+                                        rewards=[{"type": "xp", "amount": 1}])])])
+        self.addCleanup(s.close)
+        out = Path(s.path) / "out"
+        for cmd in ("check", "stats", "style", "layout", "build"):
+            base = [cmd, "--src", str(s.path), "--out", str(out)]
+            code, _, err = self.run_cli(*base)
+            self.assertEqual(code, 1, cmd)
+            self.assertIn("c1:a: todo_text", err, cmd)
+            self.assertFalse(out.exists(), "build must not write anything when it fails")
+            code, _, err = self.run_cli(*base, "--allow-todo")
+            self.assertEqual(code, 0, (cmd, err))
+        self.assertTrue((out / "chapters" / "c1.snbt").is_file())
+
+
+class DenseLayoutTests(Helpers):
+    """`layout: dense`: grid of 0.5, quests one cell apart, no crossing, no traversal, no overlap."""
+
+    @staticmethod
+    def graph(seed, n, sizes=(1.0,), roots=1):
+        import random
+        rnd = random.Random(seed)
+        order = [f"q{i}" for i in range(n)]
+        deps = {q: [] for q in order}
+        for i in range(roots, n):
+            d = {order[rnd.randrange(max(0, i - 6), i)]}
+            if i > 3 and rnd.random() < 0.3:
+                d.add(order[rnd.randrange(0, i)])
+            deps[order[i]] = [x for x in order if x in d]
+        return order, deps, {q: rnd.choice(sizes) for q in order}
+
+    def assertClean(self, order, deps, sizes, pos, hidden):
+        import quests_layout as ql
+        self.assertEqual(set(pos), set(order))
+        edges = [(d, q) for q in order for d in deps[q] if (d, q) not in hidden]
+        rep = ql.analyse(pos, sizes, edges)
+        self.assertEqual((rep["crossings"], rep["through"], rep["overlaps"]), ([], [], []))
+        for q, (x, y) in pos.items():
+            self.assertEqual((x * 2) % 1, 0, (q, x))
+            self.assertEqual((y * 2) % 1, 0, (q, y))
+
+    # --- keys ----------------------------------------------------------------
+    def test_default_mode_is_sparse(self):
+        qs = [quest("a"), quest("b", dependencies=["a"]), quest("c", dependencies=["a"])]
+        default, e1 = self.load([chapter(quests_=qs)])
+        sparse, e2 = self.load([chapter(quests_=qs, layout="sparse")], book={**BOOK, "layout": "sparse"})
+        self.assertFalse(e1 or e2)
+        self.assertEqual(default.chapters[0]["layout"]["pos"], sparse.chapters[0]["layout"]["pos"])
+        self.assertEqual(default.chapters[0]["layout"]["mode"], "auto")
+
+    def test_chapter_key_and_book_key(self):
+        qs = [quest("a"), quest("b", dependencies=["a"])]
+        book, errs = self.load([chapter("c1", qs, layout="dense"), chapter("c2", qs)])
+        self.assertFalse(errs, errs.items)
+        self.assertEqual({c["id"]: c["layout"]["mode"] for c in book.chapters}, {"c1": "dense", "c2": "auto"})
+        book, errs = self.load([chapter("c1", qs), chapter("c2", qs, layout="sparse")], book={**BOOK, "layout": "dense"})
+        self.assertFalse(errs, errs.items)
+        self.assertEqual({c["id"]: c["layout"]["mode"] for c in book.chapters}, {"c1": "dense", "c2": "auto"})
+
+    def test_bad_values(self):
+        self.assertError([chapter(layout="tight")], "'layout' must be one of")
+        self.assertError([chapter()], "'layout' must be one of", book={**BOOK, "layout": "tight"})
+
+    def test_dense_with_manual_positions(self):
+        self.assertError([chapter(quests_=[quest("a", x=0, y=0)], layout="dense")], "remove 'x' and 'y'")
+        # a book wide `dense` leaves a hand placed chapter alone
+        book, errs = self.load([chapter(quests_=[quest("a", x=3, y=1)])], book={**BOOK, "layout": "dense"})
+        self.assertFalse(errs, errs.items)
+        self.assertEqual(book.chapters[0]["layout"]["mode"], "manual")
+
+    # --- geometry ------------------------------------------------------------
+    def test_chain_is_one_cell_apart_on_one_row(self):
+        import quests_layout as ql
+        order = [f"q{i}" for i in range(6)]
+        deps = {q: ([order[i - 1]] if i else []) for i, q in enumerate(order)}
+        pos, hidden = ql.dense_layout(order, deps, {q: 1.0 for q in order})
+        self.assertEqual(hidden, set())
+        self.assertEqual([pos[q] for q in order], [(float(i), 0.0) for i in range(6)])
+
+    def test_hub_fans_its_children_around_it(self):
+        import quests_layout as ql
+        order = ["hub"] + [f"k{i}" for i in range(5)]
+        deps = {"hub": [], **{f"k{i}": ["hub"] for i in range(5)}}
+        sizes = {q: 1.0 for q in order}
+        pos, hidden = ql.dense_layout(order, deps, sizes)
+        self.assertClean(order, deps, sizes, pos, hidden)
+        self.assertEqual(hidden, set())
+        for k in order[1:]:
+            self.assertLessEqual(max(abs(pos[k][0] - pos["hub"][0]), abs(pos[k][1] - pos["hub"][1])), 1.5, k)
+        self.assertTrue(any(pos[k][0] == pos["hub"][0] for k in order[1:]), "a vertical line is allowed")
+
+    def test_a_fan_that_cannot_be_drawn_hides_lines_instead_of_crossing(self):
+        import quests_layout as ql
+        order = ["hub"] + [f"k{i}" for i in range(14)]
+        deps = {"hub": [], **{f"k{i}": ["hub"] for i in range(14)}}
+        sizes = {q: 1.0 for q in order}
+        pos, hidden = ql.dense_layout(order, deps, sizes)
+        self.assertClean(order, deps, sizes, pos, hidden)
+        self.assertGreater(len(hidden), 0)
+
+    def test_big_quests_keep_their_distance(self):
+        import quests_layout as ql
+        for seed in range(5):
+            order, deps, sizes = self.graph(seed, 40, sizes=(0.5, 1.0, 1.0, 1.5, 2.0), roots=2)
+            pos, hidden = ql.dense_layout(order, deps, sizes)
+            self.assertClean(order, deps, sizes, pos, hidden)
+
+    def test_random_graphs_are_clean_and_deterministic(self):
+        import quests_layout as ql
+        for seed in range(8):
+            order, deps, sizes = self.graph(seed, 30 + seed * 5, roots=1 + seed % 3)
+            pos, hidden = ql.dense_layout(order, deps, sizes)
+            self.assertClean(order, deps, sizes, pos, hidden)
+            self.assertEqual((pos, hidden), ql.dense_layout(order, deps, sizes))
+
+    def test_independent_quests_and_one_quest(self):
+        import quests_layout as ql
+        order = [f"q{i}" for i in range(7)]
+        deps = {q: [] for q in order}
+        sizes = {q: 1.0 for q in order}
+        pos, hidden = ql.dense_layout(order, deps, sizes)
+        self.assertClean(order, deps, sizes, pos, hidden)
+        self.assertEqual(ql.dense_layout(["a"], {"a": []}, {"a": 1.0}), ({"a": (0.0, 0.0)}, set()))
+
+    def test_a_big_chapter_stays_fast(self):
+        import time
+        import quests_layout as ql
+        order, deps, sizes = self.graph(3, 160, sizes=(1.0, 1.0, 1.5))
+        t0 = time.time()
+        pos, hidden = ql.dense_layout(order, deps, sizes)
+        self.assertLess(time.time() - t0, 20.0)
+        self.assertClean(order, deps, sizes, pos, hidden)
+
+    def test_generated_positions_are_on_the_grid(self):
+        import re
+        qs = [quest("a"), quest("b", dependencies=["a"]), quest("c", dependencies=["a"]),
+              quest("d", dependencies=["b", "c"], size=2)]
+        book, errs = self.load([chapter(quests_=qs, layout="dense")])
+        self.assertFalse(errs, errs.items)
+        out = quests.generate(book)["chapters/c1.snbt"]
+        coords = re.findall(r"\t(?:x|y): (-?[0-9.]+)d", out)
+        self.assertEqual(len(coords), 8)
+        for v in coords:
+            self.assertEqual(float(v) * 2 % 1, 0.0, v)
+
+    def test_hidden_lines_of_a_dense_chapter_get_the_note(self):
+        kids = [quest(f"k{i}", dependencies=["hub"], description=T(["texte"], ["text"])) for i in range(14)]
+        book, errs = self.load([chapter(quests_=[quest("hub")] + kids, layout="dense")])
+        self.assertFalse(errs, errs.items)
+        lay = book.chapters[0]["layout"]
+        self.assertGreater(len(lay["hidden"]), 0)
+        rep = lay["report"]
+        self.assertEqual((rep["crossings"], rep["through"], rep["overlaps"]), ([], [], []))
+        files = quests.generate(book)
+        self.assertIn("dep_line_visibility", files["chapters/c1.snbt"])
+        self.assertIn("Autres pr", files["lang/fr_fr.snbt"])
+        self.assertIn("Other requirements", files["lang/en_us.snbt"])
+
+    # --- measures ------------------------------------------------------------
+    def test_measures(self):
+        import quests_layout as ql
+        m = ql.measures({"a": (0, 0), "b": (1, 0), "c": (2, 0), "d": (2, 1)})
+        self.assertAlmostEqual(m["density"], 4 / (3 * 2))
+        self.assertAlmostEqual(m["nn"], 1.0)
+        self.assertEqual(ql.measures({"a": (0, 0)}), {"density": 1.0, "nn": None})
+
+    def test_layout_table_has_density_and_neighbour(self):
+        book, errs = self.load([chapter(quests_=[quest("a"), quest("b", dependencies=["a"])], layout="dense")])
+        self.assertFalse(errs, errs.items)
+        table = quests.format_layout(quests.layout_summary(book))
+        self.assertIn("density", table.splitlines()[0])
+        self.assertIn("nn", table.splitlines()[0])
+        row = quests.layout_summary(book)[0]
+        self.assertEqual((row["mode"], row["density"], row["nn"]), ("dense", 1.0, 1.0))
+
+    # --- the real book ---------------------------------------------------------
+    def test_real_book_is_clean_and_dense_in_dense_mode(self):
+        import statistics
+        import quests_layout as ql
+        book, errs = quests.load(quests.DEFAULT_SRC, allow_todo=True)
+        self.assertFalse(errs, errs.items)
+        dens, nns = [], []
+        for c in book.chapters:
+            if c["layout"]["mode"] == "manual":
+                continue
+            order = [q["id"] for q in c["quests"]]
+            sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in c["quests"]}
+            local = {q["id"]: [n for cc, n in q["dep_keys"] if cc == c["id"]] for q in c["quests"]}
+            pos, hidden = ql.dense_layout(order, local, sizes)
+            self.assertClean(order, local, sizes, pos, hidden)
+            m = ql.measures(pos)
+            dens.append(m["density"])
+            if m["nn"] is not None:
+                nns.append(m["nn"])
+        self.assertTrue(0.30 <= statistics.median(dens) <= 0.65, statistics.median(dens))
+        self.assertTrue(1.0 <= statistics.median(nns) <= 1.5, statistics.median(nns))
 
 
 class StyleTests(unittest.TestCase):
@@ -715,7 +965,7 @@ class StyleTests(unittest.TestCase):
         self.assertIn("2 warning(s)", table)
 
     def test_book_style(self):
-        book, errs = quests.load(quests.DEFAULT_SRC)
+        book, errs = quests.load(quests.DEFAULT_SRC, allow_todo=True)
         self.assertFalse(errs, errs.items)
         rows, failures = quests.style_report(book)
         print("\n" + quests.format_style(rows))
