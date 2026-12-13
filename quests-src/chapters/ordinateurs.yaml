@@ -198,3 +198,74 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: imprimante
+    dependencies: [ordinateur]
+    title: {fr: "L'imprimante", en: "The printer"}
+    subtitle: {fr: "Sortie papier", en: "Paper output"}
+    description:
+      fr:
+        - "L'&eimprimante&r écrit sur du papier ce que votre programme lui envoie : pages, livrets, rapports. Un coin d'atelier avec une imprimante, de l'encre et du papier, et les journaux de l'usine s'impriment tout seuls."
+        - ""
+        - "Parfait pour garder une trace des inventaires ou des alarmes."
+      en:
+        - "The &eprinter&r writes on paper whatever your program sends it: pages, booklets, reports. A workshop corner with a printer, dye and paper, and the factory logs print themselves."
+        - ""
+        - "Perfect for keeping a record of inventories or alarms."
+    tasks:
+      - {type: item, item: computercraft:printer}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:paper, count: 16}
+
+  - id: pocket
+    dependencies: [ordinateur]
+    title: {fr: "L'ordinateur de poche", en: "The pocket computer"}
+    subtitle: {fr: "Programmes portables", en: "Portable programs"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "L'&eordinateur de poche&r met un petit terminal dans votre inventaire : lancez un script, interrogez un modem sans fil, lisez un état d'usine d'où que vous soyez."
+      en:
+        - "The &epocket computer&r puts a small terminal in your inventory: run a script, query a wireless modem, read a factory's status from anywhere."
+    tasks:
+      - {type: item, item: computercraft:pocket_computer_normal}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: integrateur
+    dependencies: [peripheriques]
+    title: {fr: "L'intégrateur de redstone", en: "The redstone integrator"}
+    subtitle: {fr: "Signaux : lire et émettre", en: "Signals: read and emit"}
+    description:
+      fr:
+        - "L'&eintégrateur de redstone&r lit et émet des signaux sur chaque face, pilotés par un script. Le &erelais&r de CC: Tweaked fait la même chose, plus simplement."
+        - ""
+        - "C'est la porte entre vos programmes et le monde des leviers et des pistons."
+      en:
+        - "The &eredstone integrator&r reads and emits signals on each face, driven by a script. CC: Tweaked's &erelay&r does the same thing, more simply."
+        - ""
+        - "It is the door between your programs and the world of levers and pistons."
+    tasks:
+      - {type: item, item: advancedperipherals:redstone_integrator}
+      - {type: item, item: computercraft:redstone_relay}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: minecraft:redstone, count: 16}
+
+  - id: geo_scanner
+    dependencies: [peripheriques]
+    title: {fr: "Le scanner géologique", en: "The geo scanner"}
+    subtitle: {fr: "Minerais à distance", en: "Ores at range"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &escanner géologique&r liste les blocs et minerais dans un rayon autour de lui et vous en donne la position. Une tortue qui le porte sait où creuser avant de lever la pioche."
+      en:
+        - "The &egeo scanner&r lists the blocks and ores in a radius around it and gives you their positions. A turtle carrying it knows where to dig before it lifts a pickaxe."
+    tasks:
+      - {type: item, item: advancedperipherals:geo_scanner}
+    rewards:
+      - {type: xp, amount: 40}

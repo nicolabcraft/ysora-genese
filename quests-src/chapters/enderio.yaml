@@ -158,3 +158,97 @@ quests:
       - {type: item, item: enderio:xp_obelisk}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: acier_noir
+    dependencies: [alliages]
+    title: {fr: "L'acier noir", en: "Dark steel"}
+    subtitle: {fr: "Alliage : robustesse", en: "Alloy: toughness"}
+    description:
+      fr:
+        - "L'&eacier noir&r est l'alliage de base d'Ender IO : résistant, sombre, et à l'épreuve des explosions. Il se tisse en barreaux et en portes que rien ne perce."
+        - ""
+        - "Fabriquez-en une réserve, il entre dans presque toutes les machines suivantes."
+      en:
+        - "&eDark steel&r is Ender IO's base alloy: tough, dark and blast-resistant. It weaves into bars and doors nothing breaks through."
+        - ""
+        - "Make a stock, it goes into almost every machine that follows."
+    tasks:
+      - {type: item, item: enderio:dark_steel_ingot, count: 4}
+      - {type: item, item: enderio:dark_steel_bars, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: enderio:dark_steel_ingot, count: 4}
+
+  - id: station_agricole
+    dependencies: [conduits]
+    title: {fr: "La station d'agriculture", en: "The farming station"}
+    subtitle: {fr: "Cultures automatiques", en: "Automatic crops"}
+    description:
+      fr:
+        - "La &estation d'agriculture&r sème, récolte et replante toute seule dans une zone autour d'elle. Elle accepte de l'engrais et des outils pour couper tiges et canne."
+        - ""
+        - "Un carré de terre labouré, une station au milieu, et le champ se gère seul."
+      en:
+        - "The &efarming station&r sows, harvests and replants by itself in an area around it. It accepts fertiliser and tools to cut stems and cane."
+        - ""
+        - "A square of tilled earth, a station in the middle, and the field runs itself."
+    tasks:
+      - {type: item, item: enderio:farming_station}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:bone_meal, count: 16}
+
+  - id: fabricant
+    dependencies: [conduits]
+    title: {fr: "Le fabricant automatique", en: "The automatic crafter"}
+    subtitle: {fr: "Fabrication", en: "Crafting"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &efabricant&r est un établi automatique : on lui donne une recette, il puise les ingrédients dans les conduits et dépose le résultat. Il économise des centaines de clics sur les recettes répétitives."
+      en:
+        - "The &ecrafter&r is an automatic workbench: give it a recipe and it pulls ingredients from the conduits and deposits the result. It saves hundreds of clicks on repetitive recipes."
+    tasks:
+      - {type: item, item: enderio:crafter}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: enchanteur_eio
+    dependencies: [xp]
+    title: {fr: "L'enchanteur d'Ender IO", en: "The Ender IO enchanter"}
+    subtitle: {fr: "Livres et expérience", en: "Books and experience"}
+    description:
+      fr:
+        - "L'&eenchanteur&r d'Ender IO enchante un livre en échange d'un peu de lapis et de niveaux. Prévoyez du lapis et un stock de niveaux d'expérience."
+        - ""
+        - "Vous choisissez l'enchantement et le niveau, sans le hasard de la table classique."
+      en:
+        - "The Ender IO &eenchanter&r enchants a book in exchange for some lapis and levels. Plan for lapis and a stock of experience levels."
+        - ""
+        - "You pick the enchantment and the level, without the randomness of the standard table."
+    tasks:
+      - {type: item, item: enderio:enchanter}
+    rewards:
+      - {type: xp_levels, amount: 3}
+
+  - id: obelisques
+    dependencies: [ames]
+    title: {fr: "Les obélisques", en: "The obelisks"}
+    subtitle: {fr: "Créatures : attirer ou éloigner", en: "Creatures: draw or repel"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "L'&eobélisque d'attraction&r ramène les créatures dans un rayon autour de lui, celui d'&eaversion&r les repousse. Le premier alimente une ferme, le second protège un coin de la base."
+        - ""
+        - "Réglez leur rayon et leur filtre avec soin : leur zone couvre une grande surface."
+      en:
+        - "The &eattractor obelisk&r pulls creatures in from a radius around it, the &eaversion obelisk&r pushes them away. The first feeds a farm, the second protects a corner of the base."
+        - ""
+        - "Set their range and filter with care: their zone covers a large area."
+    tasks:
+      - {type: item, item: enderio:attractor_obelisk}
+      - {type: item, item: enderio:aversion_obelisk}
+    rewards:
+      - {type: xp, amount: 40}

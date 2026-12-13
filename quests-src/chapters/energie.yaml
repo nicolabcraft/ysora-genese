@@ -640,3 +640,75 @@ quests:
       - {type: xp_levels, amount: 15}
       - {type: loot, reward_table: caisse_ere5}
       - {type: choice, reward_table: choix_lingots}
+
+  - id: alternateur
+    dependencies: [moteur]
+    title: {fr: "L'alternateur", en: "The alternator"}
+    subtitle: {fr: "Courant : la rotation", en: "Power: rotation"}
+    description:
+      fr:
+        - "L'&ealternateur&r est le frère inverse du moteur électrique : il tire du courant d'un arbre qui tourne. Branchez-le sur une roue à eau ou un moulin, et la force de Create devient des unités d'énergie."
+        - ""
+        - "C'est le pont naturel entre la mécanique et le reste de ce chapitre."
+      en:
+        - "The &ealternator&r is the electric motor's mirror image: it draws power from a spinning shaft. Hook it to a water wheel or windmill and Create's force becomes energy units."
+        - ""
+        - "It is the natural bridge between mechanics and the rest of this chapter."
+    tasks:
+      - {type: item, item: createaddition:alternator}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: createaddition:copper_spool, count: 2}
+
+  - id: interface_portable
+    dependencies: [accumulateur]
+    title: {fr: "L'interface d'énergie portable", en: "The portable energy interface"}
+    subtitle: {fr: "Courant en mouvement", en: "Power on the move"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "L'&einterface d'énergie portable&r transmet du courant à une structure mobile qui s'arrête à sa hauteur : un train, un ascenseur, un chantier mobile. Posez-en une face à l'autre, la recharge se fait à l'arrêt."
+      en:
+        - "The &eportable energy interface&r passes power to a moving structure that stops level with it: a train, an elevator, a mobile worksite. Place one face to face and the recharge happens at standstill."
+    tasks:
+      - {type: item, item: createaddition:portable_energy_interface}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: powah_cellule
+    dependencies: [powah_furnator]
+    title: {fr: "La cellule et la batterie de Powah", en: "Powah's cell and battery"}
+    subtitle: {fr: "Powah : réserve", en: "Powah: buffer"}
+    description:
+      fr:
+        - "La &ecellule d'énergie&r stocke ce que produisent vos générateurs, et la &ebatterie&r garde une petite réserve sur vous. Elles montent en paliers : chaque nouvelle série garde plus, et vide plus vite."
+        - ""
+        - "Placez la cellule au centre de votre réseau, câbles tirés tout autour."
+      en:
+        - "The &eenergy cell&r stores what your generators produce, and the &ebattery&r keeps a small reserve on you. They climb in tiers: each new series holds more and discharges faster."
+        - ""
+        - "Put the cell at the centre of your network, cables running all around."
+    tasks:
+      - {type: item, item: powah:energy_cell_starter}
+      - {type: item, item: powah:battery_starter}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: powah:energy_cable_starter, count: 8}
+
+  - id: powah_ender
+    dependencies: [powah_solaire]
+    title: {fr: "La porte d'Ender de Powah", en: "Powah's Ender gate"}
+    subtitle: {fr: "Powah : sans câble", en: "Powah: cable-free"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "La &eporte d'Ender&r et la &ecellule d'Ender&r envoient l'énergie à distance, sans câble, d'un bout à l'autre de la base. Reliez-les avec une carte de liaison et tout se passe comme si le fil existait."
+      en:
+        - "The &eEnder gate&r and the &eEnder cell&r send energy across distance, with no cable, from one end of the base to the other. Link them with a binding card and it behaves as if the wire were there."
+    tasks:
+      - {type: item, item: powah:ender_gate_starter}
+      - {type: item, item: powah:ender_cell_starter}
+    rewards:
+      - {type: xp, amount: 40}

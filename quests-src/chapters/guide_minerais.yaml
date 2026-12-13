@@ -552,3 +552,37 @@ quests:
       - {type: choice, reward_table: choix_lingots}
       - {type: loot, reward_table: trouvaille}
       - {credits: 10}
+
+  - id: bronze
+    dependencies: [etain]
+    title: {fr: "Bronze", en: "Bronze"}
+    subtitle: {fr: "Alliage : cuivre et étain", en: "Alloy: copper and tin"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Une fois votre étain en cristaux, le &ebronze&r est un jeu d'enfant : de l'étain et du cuivre dans l'infuseur métallurgique, et le lingot tombe. Il sert aux boîtiers et aux machines avancées."
+      en:
+        - "Once your tin comes as crystals, &ebronze&r is child's play: tin and copper in the metallurgic infuser and the ingot drops. It goes into casings and advanced machines."
+    tasks:
+      - {type: item, item: mekanism:ingot_bronze, count: 8}
+    rewards:
+      - {type: item, item: mekanism:ingot_bronze, count: 8}
+      - {credits: 1}
+
+  - id: acier
+    dependencies: [fer]
+    title: {fr: "Acier", en: "Steel"}
+    subtitle: {fr: "Alliage : fer et carbone", en: "Alloy: iron and carbon"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le fer des cristaux, un peu de charbon dans l'infuseur métallurgique, et l'&eacier&r sort. Il remplace le fer simple dans presque toute la suite : boîtiers, cubes d'énergie, réacteurs."
+      en:
+        - "Iron from crystals, a little coal in the metallurgic infuser, and &esteel&r comes out. It replaces plain iron in almost everything that follows: casings, energy cubes, reactors."
+    tasks:
+      - {type: item, item: mekanism:ingot_steel, count: 8}
+    rewards:
+      - {type: item, item: mekanism:ingot_steel, count: 8}
+      - {credits: 1}

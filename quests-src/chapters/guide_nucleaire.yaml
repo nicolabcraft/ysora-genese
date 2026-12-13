@@ -368,3 +368,24 @@ quests:
       - {type: loot, reward_table: trouvaille}
       - {type: choice, reward_table: choix_confort}
       - {credits: 10}
+
+  - id: alarme
+    dependencies: [securite]
+    title: {fr: "L'alarme industrielle", en: "The industrial alarm"}
+    subtitle: {fr: "Prévenir à temps", en: "Warning in time"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Une &ealarme industrielle&r qui hurle quand le réacteur passe en alerte : branchée sur la sortie de redstone de l'adaptateur logique, elle vous prévient même si vous êtes à l'autre bout de la base."
+        - ""
+        - "À installer avant le premier démarrage, pas après."
+      en:
+        - "An &eindustrial alarm&r that blares when the reactor goes on alert: wired to the logic adapter's redstone output, it warns you even from the far end of the base."
+        - ""
+        - "Install it before the first start, not after."
+    tasks:
+      - {type: item, item: mekanism:industrial_alarm}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}

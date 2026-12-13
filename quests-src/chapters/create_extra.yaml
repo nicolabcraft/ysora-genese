@@ -145,3 +145,76 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere2}
+
+  - id: forage_echantillon
+    dependencies: [detecteur]
+    title: {fr: "Le foret d'échantillons", en: "The sample drill"}
+    subtitle: {fr: "Prospection", en: "Prospecting"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &eforet d'échantillons&r vérifie rapidement ce qu'une veine contient avant d'y installer une foreuse lourde. Un petit forage, une réponse nette : cela évite d'implanter un chantier sur une veine pauvre."
+      en:
+        - "The &esample drill&r quickly checks what a vein holds before you commit a heavy drill to it. A small bore, a clear answer: it saves building a site on a poor vein."
+    tasks:
+      - {type: item, item: createoreexcavation:sample_drill}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: forets_diamant
+    dependencies: [foreuse]
+    title: {fr: "Les forets renforcés", en: "Reinforced drill bits"}
+    subtitle: {fr: "Foreuse : rendement", en: "Drill: yield"}
+    description:
+      fr:
+        - "Un &eforet en diamant&r use la veine plus vite et tient plus longtemps que le foret de départ. Une veine bien choisie, un bon foret : la foreuse travaille sans qu'on l'arrête."
+        - ""
+        - "Remplacez les forets avant qu'ils ne cassent, une veine à l'arrêt perd son temps."
+      en:
+        - "A &ediamond drill bit&r wears the vein down faster and lasts longer than the starter bit. A well-chosen vein, a good bit: the drill works without being stopped."
+        - ""
+        - "Swap bits before they break, an idle vein wastes time."
+    tasks:
+      - {type: item, item: createoreexcavation:diamond_drill}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: createoreexcavation:drill}
+
+  - id: copycat_formes
+    dependencies: [copycat]
+    title: {fr: "Pentes et escaliers de copycat", en: "Copycat slopes and stairs"}
+    subtitle: {fr: "Décoration", en: "Decoration"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Les &ecopycats&r existent en pentes, en escaliers, en murets : chaque forme prend la texture du bloc que vous lui donnez. Une façade entière se refait sans changer de matériau."
+      en:
+        - "&eCopycats&r come as slopes, stairs and low walls: each shape takes on the texture of the block you give it. A whole facade is redone without changing material."
+    tasks:
+      - {type: item, item: copycats:copycat_slope}
+      - {type: item, item: copycats:copycat_stairs}
+      - {type: item, item: copycats:copycat_wall}
+    rewards:
+      - {type: item, item: copycats:copycat_block, count: 4}
+
+  - id: engrais_trancheuse
+    dependencies: [trancheuse]
+    title: {fr: "L'arroseur et l'engrais", en: "The sprinkler and fertiliser"}
+    subtitle: {fr: "Cultures : automatiser", en: "Crops: automating"}
+    description:
+      fr:
+        - "L'&earroseur&r pulvérise de l'engrais sur les cultures autour de lui et les fait pousser plus vite. La version à poser au sol couvre un champ entier sans rien déranger."
+        - ""
+        - "Alimentez-le en fluide par un tuyau, il fonctionne tant que le réservoir est plein."
+      en:
+        - "The &esprinkler&r sprays fertiliser on the crops around it and speeds their growth. The floor version covers a whole field without getting in the way."
+        - ""
+        - "Feed it fluid through a pipe, it runs as long as the tank is full."
+    tasks:
+      - {type: item, item: sliceanddice:sprinkler}
+      - {type: item, item: sliceanddice:floor_sprinkler}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:bone_meal, count: 16}

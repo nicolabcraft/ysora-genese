@@ -252,3 +252,39 @@ quests:
       - {type: loot, reward_table: trouvaille}
       - {type: choice, reward_table: choix_lingots}
       - {credits: 10}
+
+  - id: laser
+    dependencies: [mineur]
+    title: {fr: "Le laser", en: "The laser"}
+    subtitle: {fr: "Énergie dirigée", en: "Directed energy"}
+    description:
+      fr:
+        - "Le &elaser&r tire un faisceau énergétique qui perce la roche et allume la matière sur son passage. Le &eamplificateur&r le renforce et peut déclencher un signal de redstone selon l'énergie reçue."
+        - ""
+        - "Ne vous placez jamais dans l'axe : le faisceau ne fait pas de différence."
+      en:
+        - "The &elaser&r fires an energy beam that bores rock and ignites matter on its path. The &eamplifier&r strengthens it and can trigger a redstone signal depending on the energy received."
+        - ""
+        - "Never stand in its line: the beam makes no distinction."
+    tasks:
+      - {type: item, item: mekanism:laser}
+      - {type: item, item: mekanism:laser_amplifier}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: mekanism:alloy_reinforced, count: 4}
+
+  - id: stabilisateur
+    dependencies: [regles]
+    title: {fr: "Le stabilisateur dimensionnel", en: "The dimensional stabilizer"}
+    subtitle: {fr: "Garder la machine chargée", en: "Keeping the machine loaded"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Une grosse machine qui s'arrête dès que vous partez ne vous sert à rien. Le &estabilisateur dimensionnel&r maintient chargée la zone autour de lui : les mineurs et les usines continuent à tourner en votre absence."
+      en:
+        - "A big machine that stops as soon as you leave is no use to you. The &edimensional stabilizer&r keeps the area around it loaded: miners and factories keep running while you are away."
+    tasks:
+      - {type: item, item: mekanism:dimensional_stabilizer}
+    rewards:
+      - {type: xp, amount: 40}
