@@ -2,6 +2,7 @@ id: poulets
 group: vie
 icon: chickens:roost
 order: 1
+layout: dense
 title: {fr: "Poulets d'Ysora", en: "Ysora's Chickens"}
 subtitle: {fr: "Une basse-cour qui pond des ressources", en: "A henhouse that lays resources"}
 quests:
@@ -28,11 +29,12 @@ quests:
       - {credits: 2}
 
   - id: catcher
+    shape: octagon
+    size: 1.5
     dependencies: [intro]
     title: {fr: "L'attrape-poulet", en: "The chicken catcher"}
     subtitle: {fr: "Fabriquer l'attrape-poulet", en: "Craft the chicken catcher"}
     icon: chickens:catcher
-    shape: gear
     description:
       fr:
         - "L'&eattrape-poulet&r transforme un poulet du mod en objet : clic droit sur le poulet pour le ranger, clic droit sur un bloc pour le reposer. Il ne marche pas sur les poules ordinaires."
@@ -116,12 +118,11 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: oeuf
+    shape: square
     dependencies: [premiers]
     title: {fr: "Oeufs d'élevage", en: "Breeding eggs"}
     subtitle: {fr: "Autre façon d'obtenir un poulet de départ", en: "Another way to get a starting chicken"}
     icon: chickens:colored_egg
-    shape: diamond
-    size: 0.75
     optional: true
     description:
       fr:
@@ -228,6 +229,7 @@ quests:
       - {type: xp, amount: 30}
 
   - id: conseil_air
+    dependencies: []
     title: {fr: "Poulets et air respirable", en: "Chickens and breathable air"}
     subtitle: {fr: "Conseil : élevage sous bulle", en: "Tip: farming under a bubble"}
     icon: minecraft:glass
@@ -249,6 +251,7 @@ quests:
       - {credits: 1}
 
   - id: conseil_tamis
+    dependencies: []
     title: {fr: "Le tamis d'abord", en: "The sieve first"}
     subtitle: {fr: "Conseil : les métaux de base viennent du tamis", en: "Tip: base metals come from the sieve"}
     icon: exdeorum:iron_mesh
@@ -270,6 +273,7 @@ quests:
       - {credits: 1}
 
   - id: conseil_jei
+    dependencies: []
     title: {fr: "L'arbre dans JEI", en: "The tree in JEI"}
     subtitle: {fr: "Conseil : touche U sur un poulet", en: "Tip: press U on a chicken"}
     icon: minecraft:book
@@ -291,6 +295,7 @@ quests:
       - {credits: 1}
 
   - id: conseil_noms
+    dependencies: []
     title: {fr: "Noms des poulets", en: "Chicken names"}
     subtitle: {fr: "Conseil : les noms suivent votre langue", en: "Tip: names follow your language"}
     icon: minecraft:name_tag
@@ -312,6 +317,7 @@ quests:
       - {credits: 1}
 
   - id: conseil_perchoirs
+    dependencies: []
     title: {fr: "Une ferme de base", en: "A basic farm"}
     subtitle: {fr: "Conseil : perchoirs autour d'un collecteur", en: "Tip: roosts around a collector"}
     icon: minecraft:chest
@@ -574,6 +580,26 @@ quests:
       - {credits: 3}
       - {type: loot, reward_table: caisse_ere4}
 
+  - id: convertisseur_fluide
+    dependencies: [ere4]
+    title: {fr: "Le convertisseur de fluides", en: "The fluid converter"}
+    icon: chickens:avian_fluid_converter
+    shape: gear
+    description:
+      fr:
+        - "Le &econvertisseur aviaire de fluides&r se fabrique avec un collecteur, un bloc de fer, du verre, un seau d'eau, un seau de lave, deux seaux vides et un processeur ionique. La machine du bain aviaire en réclame un : fabriquez-le avant elle."
+        - ""
+        - "Posez-le près du bain, pour éviter de longs tuyaux."
+      en:
+        - "The &eavian fluid converter&r is made with a collector, an iron block, glass, a water bucket, a lava bucket, two empty buckets and an ionic processor. The avian bath machine calls for one: make it before the machine."
+        - ""
+        - "Place it near the bath, to avoid long pipes."
+    tasks:
+      - {type: item, item: chickens:avian_fluid_converter}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 2}
+
   - id: bain
     dependencies: [ere4, magnetosphere:bobine]
     title: {fr: "Le bain aviaire", en: "The avian bath"}
@@ -744,6 +770,23 @@ quests:
       - {type: item, item: minecraft:egg, count: 16}
       - {credits: 3}
 
+  - id: configurateur
+    dependencies: [incubateur]
+    optional: true
+    title: {fr: "Le configurateur", en: "The configurator"}
+    icon: chickens:configurator
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le &econfigurateur&r règle les faces d'entrée et de sortie des machines de la basse-cour. Avec lui, un perchoir mécanique vide ses œufs dans le bon coffre au lieu du mauvais."
+      en:
+        - "The &econfigurator&r sets the input and output sides of the henhouse machines. With it, a mechanical roost empties its eggs into the right chest instead of the wrong one."
+    tasks:
+      - {type: item, item: chickens:configurator}
+    rewards:
+      - {type: xp, amount: 40}
+
   - id: perchoir_meca
     dependencies: [flux]
     title: {fr: "Le perchoir mécanique", en: "The mechanical roost"}
@@ -764,6 +807,28 @@ quests:
     rewards:
       - {type: item, item: minecraft:iron_ingot, count: 16}
       - {credits: 3}
+
+  - id: ameliorations
+    dependencies: [perchoir_meca]
+    optional: true
+    title: {fr: "Les améliorations du perchoir", en: "Roost upgrades"}
+    icon: chickens:speedupgrade
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le perchoir mécanique accepte des &eaméliorations&r : vitesse, taille de pile, portée. Elles se fabriquent à l'établi et se glissent dans la machine."
+        - ""
+        - "Commencez par la vitesse : une ponte plus rapide rembourse l'amélioration en quelques heures."
+      en:
+        - "The mechanical roost accepts &eupgrades&r: speed, stack size, range. They are crafted at the workbench and slid into the machine."
+        - ""
+        - "Start with speed: faster laying repays the upgrade in a few hours."
+    tasks:
+      - {type: item, item: chickens:speedupgrade}
+      - {type: item, item: chickens:stackupgrade}
+    rewards:
+      - {type: xp, amount: 40}
 
   - id: nid_meca
     dependencies: [perchoir_meca]
@@ -946,6 +1011,26 @@ quests:
       - {type: item, item: gscore:architect_fragment, count: 2}
       - {credits: 5}
 
+  - id: capture_architecte
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [architecte]
+    title: {fr: "Un poulet de l'Architecte en réserve", en: "An Architect Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000024}, "minecraft:custom_model_data": 9000024}}
+    description:
+      fr:
+        - "Le &ePoulet de l'Architecte&r est la base du bain du poulet de synthèse : il y est consommé, avec quatre noyaux de synthèse. Capturez-en un et gardez-le sous une bulle d'air jusqu'à l'ère 6."
+      en:
+        - "The &eArchitect Chicken&r is the base of the synthesis chicken's bath: it is consumed there, with four synthesis cores. Capture one and keep it under an air bubble until era 6."
+    tasks:
+      - type: item
+        item: chickens:chicken
+        components: {"minecraft:custom_data": {ChickenType: 9000024}, "minecraft:custom_model_data": 9000024}
+    rewards:
+      - {type: xp, amount: 50}
+      - {credits: 2}
+
   - id: generateur
     dependencies: [perchoir_meca, ere5]
     title: {fr: "Le générateur à perchoirs", en: "The roost generator"}
@@ -1062,3 +1147,261 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 2}
       - {credits: 5}
       - {type: loot, reward_table: caisse_ere6}
+
+  - id: capture_glass
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [glass]
+    title: {fr: "Un poulet de verre en réserve", en: "A Glass Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000011}, "minecraft:custom_model_data": 9000011}}
+    description:
+      fr:
+        - "Le &ePoulet de verre&r est la base du premier bain aviaire : il y est consommé pour devenir un poulet de quartz. Capturez-en un et mettez-le de côté."
+      en:
+        - "The &eGlass Chicken&r is the base of the first avian bath: it is consumed there to become a quartz chicken. Capture one and set it aside."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000011}, "minecraft:custom_model_data": 9000011}}
+    rewards:
+      - {type: item, item: minecraft:glass, count: 64}
+
+  - id: capture_gunpowder
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [poudre]
+    title: {fr: "Un poulet à poudre en réserve", en: "A Gunpowder Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000006}, "minecraft:custom_model_data": 9000006}}
+    description:
+      fr:
+        - "Le &ePoulet à poudre&r ne sert pas de parent : il pond. Capturez-en un pour le garder en sécurité quand vous changez de perchoir, ou pour l'emmener loin des creepers."
+      en:
+        - "The &eGunpowder Chicken&r is not a parent: it lays. Capture one to keep it safe when you change roosts, or to take it far from creepers."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000006}, "minecraft:custom_model_data": 9000006}}
+    rewards:
+      - {type: item, item: quark:gunpowder_sack, random_bonus: 15}
+
+  - id: capture_brass
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [brass]
+    title: {fr: "Un poulet de laiton en réserve", en: "A Brass Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000015}, "minecraft:custom_model_data": 9000015}}
+    description:
+      fr:
+        - "Le &ePoulet de laiton&r pond des lingots de laiton, que Create consomme par piles. Capturez-en un en réserve avant de remplir une ligne de perchoirs."
+      en:
+        - "The &eBrass Chicken&r lays brass ingots, which Create consumes by the stack. Capture a spare one before filling a line of roosts."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000015}, "minecraft:custom_model_data": 9000015}}
+    rewards:
+      - {type: item, item: create:brass_block, random_bonus: 7}
+
+  - id: capture_uranium
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [uranium]
+    title: {fr: "Un poulet d'uranium en réserve", en: "An Uranium Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000017}, "minecraft:custom_model_data": 9000017}}
+    description:
+      fr:
+        - "Le &ePoulet d'uranium&r est parent du thorium et la base du bain qui donne le poulet draconique : il y est consommé. Capturez-en un par bain prévu."
+      en:
+        - "The &eUranium Chicken&r is a parent of thorium and the base of the bath that gives the draconic chicken: it is consumed there. Capture one per planned bath."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000017}, "minecraft:custom_model_data": 9000017}}
+    rewards:
+      - {type: item, item: mekanism:block_uranium, random_bonus: 7}
+
+  - id: capture_log
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [log]
+    title: {fr: "Un poulet de bois en réserve", en: "A Wood Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000008}, "minecraft:custom_model_data": 9000008}}
+    description:
+      fr:
+        - "Le &ePoulet de bois&r pond des bûches de chêne et sert de parent au poulet charbon. Un exemplaire capturé suffit à relancer la lignée si un perchoir se vide."
+      en:
+        - "The &eWood Chicken&r lays oak logs and is a parent of the coal chicken. One captured specimen is enough to restart the line if a roost empties."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000008}, "minecraft:custom_model_data": 9000008}}
+    rewards:
+      - {type: item, item: minecraft:oak_log, random_bonus: 63}
+
+  - id: capture_quartz
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [quartz]
+    title: {fr: "Un poulet de quartz en réserve", en: "A Quartz Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000013}, "minecraft:custom_model_data": 9000013}}
+    description:
+      fr:
+        - "Le &ePoulet de quartz&r est le parent du silicium et du laiton. Il sort du bain aviaire : capturez-en un avant de le mettre au perchoir, car il ne se croise pas."
+      en:
+        - "The &eQuartz Chicken&r is the parent of silicon and brass. It comes out of the avian bath: capture one before putting it on a roost, since it cannot be bred."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000013}, "minecraft:custom_model_data": 9000013}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: capture_osmium
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [osmium]
+    title: {fr: "Un poulet d'osmium en réserve", en: "An Osmium Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000016}, "minecraft:custom_model_data": 9000016}}
+    description:
+      fr:
+        - "Le &ePoulet d'osmium&r est le parent de l'uranium et du poulet à bobines. Un exemplaire dans l'attrape-poulet ouvre deux branches d'un coup."
+      en:
+        - "The &eOsmium Chicken&r is the parent of uranium and coil chickens. One specimen in the catcher opens two branches at once."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000016}, "minecraft:custom_model_data": 9000016}}
+    rewards:
+      - {type: item, item: mekanism:block_osmium, random_bonus: 7}
+
+  - id: capture_sand
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [sand]
+    title: {fr: "Un poulet des sables en réserve", en: "A Sand Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000003}, "minecraft:custom_model_data": 9000003}}
+    description:
+      fr:
+        - "Le &ePoulet des sables&r est parent de presque tout le reste : silex, argile, redstone, verre, silicium. Capturez-en un avec l'attrape-poulet et gardez-le à part pour relancer la lignée."
+      en:
+        - "The &eSand Chicken&r is a parent of almost everything else: flint, clay, redstone, glass, silicon. Capture one with the catcher and keep it apart to restart the line."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000003}, "minecraft:custom_model_data": 9000003}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: capture_coal
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [coal]
+    title: {fr: "Un poulet charbon en réserve", en: "A Coal Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000010}, "minecraft:custom_model_data": 9000010}}
+    description:
+      fr:
+        - "Le &ePoulet charbon&r est parent de la lueur, du laiton, de l'osmium et de l'uranium. C'est un nœud de la lignée : ne le perdez pas, il est long à refaire."
+      en:
+        - "The &eCoal Chicken&r is a parent of glow, brass, osmium and uranium. It is a knot of the line: do not lose it, it is long to redo."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000010}, "minecraft:custom_model_data": 9000010}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: capture_silicon
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [silicium]
+    title: {fr: "Un poulet de silicium en réserve", en: "A Silicon Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000014}, "minecraft:custom_model_data": 9000014}}
+    description:
+      fr:
+        - "Le &ePoulet de silicium&r est parent de l'osmium et du poulet ionique. Un exemplaire en réserve vous évite de refaire un bain si une couvée tourne mal."
+      en:
+        - "The &eSilicon Chicken&r is a parent of osmium and the ionic chicken. A spare specimen saves you redoing a bath if a brood goes wrong."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000014}, "minecraft:custom_model_data": 9000014}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: capture_redstone
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [redstone]
+    title: {fr: "Un poulet redstone en réserve", en: "A Redstone Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000009}, "minecraft:custom_model_data": 9000009}}
+    description:
+      fr:
+        - "Le &ePoulet redstone&r est le parent du verre, de la lueur, du flux et des bobines : quatre branches en dépendent. Gardez deux exemplaires, un en perchoir, un dans l'attrape-poulet."
+      en:
+        - "The &eRedstone Chicken&r is the parent of glass, glow, flux and coils: four branches depend on it. Keep two specimens, one in a roost, one in the catcher."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000009}, "minecraft:custom_model_data": 9000009}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: capture_slime
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [slime]
+    title: {fr: "Un poulet gélatineux en réserve", en: "A Slime Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000007}, "minecraft:custom_model_data": 9000007}}
+    description:
+      fr:
+        - "Le &ePoulet gélatineux&r pond des boules de slime, utiles aux pistons collants et aux pistons de vos usines. Capturez-en un : sa ponte est lente, ménagez-le."
+      en:
+        - "The &eSlime Chicken&r lays slime balls, useful for sticky pistons and your factories' pistons. Capture one: its laying is slow, go easy on it."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000007}, "minecraft:custom_model_data": 9000007}}
+    rewards:
+      - {type: item, item: minecraft:slime_block, random_bonus: 15}
+
+  - id: capture_clay
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [clay]
+    title: {fr: "Un poulet d'argile en réserve", en: "A Clay Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000005}, "minecraft:custom_model_data": 9000005}}
+    description:
+      fr:
+        - "Le &ePoulet d'argile&r sert de parent au poulet à poudre, au poulet gélatineux, au poulet de bois et au thorium. Gardez-en un à part, loin de la ponte."
+      en:
+        - "The &eClay Chicken&r is a parent of the gunpowder, slime, wood and thorium chickens. Keep one aside, away from laying."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000005}, "minecraft:custom_model_data": 9000005}}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: capture_draconium
+    shape: diamond
+    size: 0.75
+    optional: true
+    dependencies: [draconium]
+    title: {fr: "Un poulet draconique en réserve", en: "A Draconic Chicken in reserve"}
+    icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000023}, "minecraft:custom_model_data": 9000023}}
+    description:
+      fr:
+        - "Le &ePoulet draconique&r est la base du bain du poulet suprême, qui demande des noyaux de synthèse. Gardez-en un à l'abri : c'est un investissement de l'Éveil."
+      en:
+        - "The &eDraconic Chicken&r is the base of the supreme chicken's bath, which asks for synthesis cores. Keep one safe: it is an Awakening investment."
+    tasks:
+      - {type: item, item: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000023}, "minecraft:custom_model_data": 9000023}}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_block, random_bonus: 7}
+
+  - id: convertisseur_flux
+    dependencies: [flux]
+    title: {fr: "Le convertisseur de flux", en: "The flux converter"}
+    icon: chickens:avian_flux_converter
+    shape: gear
+    description:
+      fr:
+        - "Le &econvertisseur aviaire de flux&r se fabrique autour d'un collecteur, avec de la redstone, de la poussière de glowstone et un processeur ionique. Il pose le poulet à flux sur la voie de l'énergie."
+        - ""
+        - "Pas une centrale : une pièce de plus dans la basse-cour pour qui veut du courant tiré des œufs."
+      en:
+        - "The &eavian flux converter&r is made around a collector, with redstone, glowstone dust and an ionic processor. It puts the flux chicken on the road to energy."
+        - ""
+        - "Not a power plant: one more piece in the henhouse for whoever wants power drawn from eggs."
+    tasks:
+      - {type: item, item: chickens:avian_flux_converter}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 2}

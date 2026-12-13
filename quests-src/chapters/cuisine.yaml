@@ -2,6 +2,7 @@ id: cuisine
 group: vie
 icon: cookingforblockheads:cooking_table
 order: 1
+layout: dense
 title: {fr: "Cuisine et marché", en: "Cooking and market"}
 subtitle: {fr: "Cooking for Blockheads, Croptopia, Cultural Delights, Farming for Blockheads", en: "Cooking for Blockheads, Croptopia, Cultural Delights, Farming for Blockheads"}
 quests:
@@ -73,6 +74,28 @@ quests:
     rewards:
       - {type: xp, amount: 40}
 
+  - id: engrais
+    dependencies: [marche]
+    title: {fr: "Les engrais du marché", en: "Market fertilizers"}
+    subtitle: {fr: "Farming for Blockheads", en: "Farming for Blockheads"}
+    icon: farmingforblockheads:green_fertilizer
+    description:
+      fr:
+        - "Le marché vend trois engrais, rouge, jaune et vert. Chacun donne à la terre labourée une qualité : plus de récolte, plus de vitesse ou plus de tenue. La couleur et l'infobulle disent laquelle."
+        - ""
+        - "Épandez-les sur la serre de la Biosphère avant de planter : une terre améliorée vaut mieux qu'un champ de plus."
+      en:
+        - "The market sells three fertilizers, red, yellow and green. Each gives tilled soil a quality: more harvest, more speed or more durability. The color and the tooltip tell which."
+        - ""
+        - "Spread them over the Biosphere greenhouse before planting: improved soil is worth more than one more field."
+    tasks:
+      - {type: item, item: farmingforblockheads:red_fertilizer}
+      - {type: item, item: farmingforblockheads:yellow_fertilizer}
+      - {type: item, item: farmingforblockheads:green_fertilizer}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:bone_meal, count: 16}
+
   - id: croptopia
     dependencies: [table]
     title: {fr: "Les plats de Croptopia", en: "Croptopia dishes"}
@@ -93,6 +116,53 @@ quests:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere3}
 
+  - id: boulange
+    dependencies: [croptopia]
+    title: {fr: "De la farine au pain", en: "From flour to bread"}
+    subtitle: {fr: "Croptopia", en: "Croptopia"}
+    icon: croptopia:dough
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Le blé ne se mange pas cru. Le &emortier&r fait la farine, la farine fait la &epâte&r, et la pâte cuite à la poêle ou au four devient pizza, pain ou beignet."
+        - ""
+        - "Tenez la farine au frais dans le frigo de la cuisine : la table la verra et vous proposera ce qu'on peut en tirer."
+      en:
+        - "Wheat is not eaten raw. The &emortar&r makes flour, flour makes &edough&r, and dough cooked in a pan or an oven becomes pizza, bread or doughnuts."
+        - ""
+        - "Keep the flour cool in the kitchen fridge: the table will see it and offer what can be made from it."
+    tasks:
+      - {type: item, item: croptopia:flour}
+      - {type: item, item: croptopia:dough}
+      - {type: item, item: croptopia:pizza}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: cafe
+    dependencies: [boulange]
+    optional: true
+    title: {fr: "Un café pour la veille", en: "A coffee for the night watch"}
+    icon: croptopia:coffee
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Les quarts de nuit sont longs sous les étoiles d'Ysora. Le &ecafé&r et le &ethé&r de Croptopia demandent des graines, de la patience et une marmite : de quoi occuper une serre."
+        - ""
+        - "Ça ne guérit rien, mais l'équipage vous en sera reconnaissant."
+      en:
+        - "Night watches are long under Ysora's stars. Croptopia's &ecoffee&r and &etea&r need seeds, patience and a cooking pot: enough to keep a greenhouse busy."
+        - ""
+        - "It cures nothing, but the crew will be grateful."
+    tasks:
+      - {type: item, item: croptopia:coffee}
+      - {type: item, item: croptopia:tea}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: croptopia:cheese_cake, count: 2}
+
   - id: livre
     dependencies: [croptopia]
     optional: true
@@ -107,6 +177,28 @@ quests:
       - {type: item, item: solcarrot:food_book}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: cuisine_reseau
+    dependencies: [livre, stockage:interface_ae]
+    title: {fr: "La cuisine en réseau", en: "The networked kitchen"}
+    subtitle: {fr: "Applied Cooking", en: "Applied Cooking"}
+    icon: appliedcooking:kitchen_station
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Quand les vivres dorment dans un réseau AE2, la &estation de cuisine&r d'Applied Cooking cuisine avec ce qu'il contient, sans qu'on sorte rien à la main. Le frigo devient un détail."
+        - ""
+        - "Branchez-la sur le réseau et ouvrez le guide : il liste les recettes que votre stock rend possibles."
+      en:
+        - "When food sleeps in an AE2 network, Applied Cooking's &ekitchen station&r cooks with what the network holds, with no manual unloading. The fridge becomes a detail."
+        - ""
+        - "Plug it into the network and open the guide: it lists the recipes your stock makes possible."
+    tasks:
+      - {type: item, item: appliedcooking:kitchen_station}
+    rewards:
+      - {type: xp, amount: 70}
+      - {type: loot, reward_table: caisse_ere4}
 
   - id: culturel
     dependencies: [croptopia]
@@ -134,7 +226,7 @@ quests:
         - ""
         - "Une cuisine bien équipée vaut tous les menus de la serre."
       en:
-        - "The &ecooking table&r looks up recipes with what the neighbouring fridge contains. Link it to a chest or a fridge with connectors."
+        - "The &ecooking table&r looks up recipes with what the neighbouring fridge contains. Link the &efridge&r, the &eoven&r and the &esink&r with connectors."
         - ""
         - "A well-equipped kitchen is worth all the greenhouse menus."
     tasks:

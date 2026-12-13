@@ -2,6 +2,7 @@ id: botany
 group: vie
 icon: botanypots:terracotta_botany_pot
 order: 2
+layout: dense
 title: {fr: "Pots botaniques", en: "Botany pots"}
 subtitle: {fr: "Botany Pots, paliers, Mystical Agradditions", en: "Botany Pots, tiers, Mystical Agradditions"}
 quests:
@@ -66,13 +67,76 @@ quests:
     icon: botanypotstiers:elite_terracotta_botany_pot
     description:
       fr:
-        - "&eBotany Pots Tiers&r ajoute des pots plus rapides. Le palier se joue sur le temps de pousse, pas sur le rendement."
+        - "&eBotany Pots Tiers&r ajoute des pots plus rapides et plus généreux : l'infobulle d'un pot affiche son &emultiplicateur&r et sa &evitesse&r. L'amélioration élite demande un processeur ionique : montez en gamme avec la Magnétosphère."
       en:
-        - "&eBotany Pots Tiers&r adds faster pots. The tier acts on growth time, not on yield."
+        - "&eBotany Pots Tiers&r adds faster, more generous pots: a pot's tooltip shows its &emultiplier&r and its &espeed&r. The elite upgrade needs an ionic processor: scale up with the Magnetosphere."
     tasks:
       - {type: item, item: botanypotstiers:elite_terracotta_botany_pot}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: entonnoir_elite
+    dependencies: [entonnoir, paliers, magnetosphere:processeur]
+    title: {fr: "Un entonnoir de gamme élite", en: "An elite-grade hopper"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: botanypotstiers:elite_terracotta_hopper_botany_pot
+    shape: gear
+    description:
+      fr:
+        - "Le pot à entonnoir existe aussi en &eélite&r : même récolte automatique, mais un multiplicateur et une vitesse plus hauts. Quatre d'entre eux au-dessus d'un coffre remplacent une dizaine de pots simples."
+        - ""
+        - "Vérifiez l'infobulle avant de poser : le bonus dépend du pot, pas de la plante."
+      en:
+        - "The hopper pot also comes in an &eelite&r grade: same automatic harvest, but a higher multiplier and speed. Four of them over a chest replace a dozen plain pots."
+        - ""
+        - "Check the tooltip before placing: the bonus depends on the pot, not on the plant."
+    tasks:
+      - {type: item, item: botanypotstiers:elite_terracotta_hopper_botany_pot, count: 2}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: mega
+    dependencies: [paliers, eveil:decode]
+    title: {fr: "L'amélioration méga", en: "The mega upgrade"}
+    icon: botanypotstiers:mega_upgrade
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Au-dessus de l'élite, la &eamélioration méga&r : de la netherite, une pomme dorée enchantée et un &efragment décodé&r. C'est cher, c'est voulu : un pot méga est un investissement d'Éveil."
+        - ""
+        - "Posez-la sur un pot élite pour le faire changer de classe. Gardez-la pour une plante qui rapporte, pas pour du blé."
+      en:
+        - "Above elite, the &emega upgrade&r: netherite, an enchanted golden apple and a &edecoded fragment&r. It is expensive on purpose: a mega pot is an Awakening investment."
+        - ""
+        - "Apply it to an elite pot to change its class. Keep it for a plant that pays, not for wheat."
+    tasks:
+      - {type: item, item: botanypotstiers:mega_upgrade}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: cire
+    dependencies: [paliers]
+    optional: true
+    title: {fr: "Un pot ciré", en: "A waxed pot"}
+    icon: botanypotstiers:elite_terracotta_waxed_botany_pot
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Un rayon de miel et un pot élite font un &epot ciré&r. La recette est dans JEI : le cirage se fait à l'établi, sans machine."
+        - ""
+        - "Petite fantaisie d'équipage, sans conséquence pour la progression."
+      en:
+        - "A honeycomb and an elite pot make a &ewaxed pot&r. The recipe is in JEI: waxing is done at the workbench, no machine needed."
+        - ""
+        - "A small crew indulgence, with no bearing on progression."
+    tasks:
+      - {type: item, item: botanypotstiers:elite_terracotta_waxed_botany_pot}
+    rewards:
+      - {type: xp, amount: 30}
 
   - id: insanium
     dependencies: [paliers]

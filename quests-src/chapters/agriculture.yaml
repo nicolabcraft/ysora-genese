@@ -2,6 +2,7 @@ id: agriculture
 group: vie
 icon: minecraft:wheat
 order: 0
+layout: dense
 title: {fr: "Semer sur la cendre", en: "Sowing on ash"}
 subtitle: {fr: "Serres, cuisine, élevage et ressources vivantes", en: "Greenhouses, cooking, husbandry and living resources"}
 quests:
@@ -383,6 +384,7 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: ma_inferium
+    shape: circle
     dependencies: [ma_intro]
     title: {fr: "L'essence d'inferium", en: "Inferium essence"}
     icon: mysticalagriculture:inferium_essence
@@ -419,6 +421,7 @@ quests:
       - {type: xp, amount: 45}
 
   - id: ma_graine
+    shape: circle
     dependencies: [ma_inferium]
     title: {fr: "La première graine", en: "The first seed"}
     icon: mysticalagriculture:iron_seeds
@@ -516,6 +519,7 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: ma_prudentium
+    shape: circle
     dependencies: [ma_altar, biosphere:circuit_org]
     title: {fr: "Prudentium : le circuit vivant", en: "Prudentium: the living circuit"}
     subtitle: {fr: "Palier 2", en: "Tier 2"}
@@ -535,6 +539,7 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: ma_tertium
+    shape: circle
     dependencies: [ma_prudentium, magnetosphere:alliage]
     title: {fr: "Tertium : l'alliage vivant", en: "Tertium: the living alloy"}
     subtitle: {fr: "Palier 3", en: "Tier 3"}
@@ -554,6 +559,7 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: ma_imperium
+    shape: circle
     dependencies: [ma_tertium, eveil:decode]
     title: {fr: "Imperium : la mémoire des Architectes", en: "Imperium: the Architects' memory"}
     subtitle: {fr: "Palier 4", en: "Tier 4"}
@@ -573,12 +579,11 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: ma_supremium
+    shape: circle
     dependencies: [ma_imperium, synthese:synthese]
     title: {fr: "Supremium : le dernier champ", en: "Supremium: the last field"}
     subtitle: {fr: "Palier 5", en: "Tier 5"}
     icon: mysticalagriculture:supremium_essence
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le &esupremium&r est derrière la &eSynthèse&r : le noyau de synthèse qui a refermé la science et la magie en un seul objet. Les graines du palier 5 donnent les matières de fin de partie."
@@ -644,3 +649,328 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: prosperity_shard
+    shape: circle
+    size: 1.5
+    dependencies: [ma_intro]
+    title: {fr: "Les éclats de prospérité", en: "Prosperity shards"}
+    icon: mysticalagriculture:prosperity_shard
+    description:
+      fr:
+        - "Avant toute graine, il faut de la &eprospérité&r. Son minerai se creuse en profondeur, entre les couches -60 et -8, et laisse des &eéclats&r. Les mineurs de la Méridienne en parlaient comme d'une &epoussière de chance&r."
+        - ""
+        - "Cherchez-les au détecteur ou au scanneur. Quelques éclats suffisent pour lancer la chaîne, et un champ bien conduit n'en demande plus."
+      en:
+        - "Before any seed, you need &eprosperity&r. Its ore is dug deep, between layers -60 and -8, and leaves &eshards&r. The Meridian's miners called it &elucky dust&r."
+        - ""
+        - "Look for them with a detector or the scanner. A few shards are enough to start the chain, and a well-run field needs no more."
+    tasks:
+      - {type: item, item: mysticalagriculture:prosperity_shard, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: prosperity_gemstone
+    shape: circle
+    dependencies: [prosperity_shard]
+    title: {fr: "La gemme de prospérité", en: "The prosperity gemstone"}
+    icon: mysticalagriculture:prosperity_gemstone
+    description:
+      fr:
+        - "Quatre &eéclats&r autour d'un diamant font une &egemme de prospérité&r. Elle sert aux outils et aux armures de Mystical Agriculture, et dans ce pack à certaines graines."
+        - ""
+        - "Un diamant est cher sur Ysora : ne gaspillez pas la gemme en plastron avant d'avoir un champ qui tourne."
+      en:
+        - "Four &eshards&r around a diamond make a &eprosperity gemstone&r. It serves Mystical Agriculture's tools and armor, and in this pack some seeds."
+        - ""
+        - "A diamond is expensive on Ysora: do not waste the gemstone on a chestplate before a field is running."
+    tasks:
+      - {type: item, item: mysticalagriculture:prosperity_gemstone}
+    rewards:
+      - {type: item, item: mysticalagriculture:prosperity_gemstone}
+
+  - id: prosperity_seed_base
+    shape: circle
+    dependencies: [prosperity_gemstone]
+    title: {fr: "La base de graines", en: "The seed base"}
+    icon: mysticalagriculture:prosperity_seed_base
+    description:
+      fr:
+        - "Quatre éclats autour d'une graine de blé donnent la &ebase de graines de prospérité&r, au cœur de nombreuses recettes de graines. Elle part avec l'essence pour fabriquer ce que vous voulez planter."
+        - ""
+        - "Gardez-en quelques-unes en réserve : elle se pose à l'établi, pas au four."
+      en:
+        - "Four shards around a wheat seed give the &eprosperity seed base&r, at the heart of many seed recipes. It goes with essence to make what you want to plant."
+        - ""
+        - "Keep a few in reserve: it is made at the workbench, not in the furnace."
+    tasks:
+      - {type: item, item: mysticalagriculture:prosperity_seed_base}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: mysticalagriculture:prosperity_seed_base}
+
+  - id: graines_inferium
+    shape: circle
+    dependencies: [inferium_seeds, prosperity_seed_base]
+    title: {fr: "Les premières graines de ressource", en: "The first resource seeds"}
+    icon: mysticalagriculture:dirt_seeds
+    description:
+      fr:
+        - "Avec la base de graines et de l'essence d'inferium, vous fabriquez les graines du &epremier palier&r : terre, bois, pierre. Elles donnent des matériaux de base, sans passer par le tamis."
+        - ""
+        - "Posez-en une de chaque et regardez laquelle rapporte le plus pour sa place : un champ de pierre vaut mieux qu'un tamis qui chôme."
+      en:
+        - "With the seed base and inferium essence, you make the &efirst tier&r seeds: dirt, wood, stone. They yield basic materials, without the sieve."
+        - ""
+        - "Plant one of each and see which pays most for its space: a stone field beats an idle sieve."
+    tasks:
+      - {type: item, item: mysticalagriculture:dirt_seeds}
+      - {type: item, item: mysticalagriculture:wood_seeds}
+      - {type: item, item: mysticalagriculture:stone_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:beef_wellington, count: 8}
+
+  - id: graines_animaux
+    shape: circle
+    dependencies: [ma_prudentium]
+    title: {fr: "Un élevage de graines", en: "A herd of seeds"}
+    icon: mysticalagriculture:chicken_seeds
+    description:
+      fr:
+        - "Au palier prudentium, les graines donnent ce que fournissent les bêtes : plumes, cuir, laine, viande. Quatre graines, quatre ressources d'élevage sans une seule bête."
+        - ""
+        - "Utile pour une base sous cloche où les animaux manquent de place. Moins de bruit, moins de nourriture à fournir."
+      en:
+        - "At the prudentium tier, seeds yield what animals supply: feathers, leather, wool, meat. Four seeds, four livestock resources without a single beast."
+        - ""
+        - "Handy for a base under a dome where animals lack room. Less noise, less food to supply."
+    tasks:
+      - {type: item, item: mysticalagriculture:chicken_seeds}
+      - {type: item, item: mysticalagriculture:cow_seeds}
+      - {type: item, item: mysticalagriculture:sheep_seeds}
+      - {type: item, item: mysticalagriculture:pig_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:scones, count: 8}
+
+  - id: graines_nature
+    shape: circle
+    dependencies: [ma_prudentium]
+    title: {fr: "Les graines de la nature", en: "Nature seeds"}
+    icon: mysticalagriculture:nature_seeds
+    description:
+      fr:
+        - "Charbon, nature, apatite : des graines de palier prudentium qui remplacent trois filons. Le charbon alimente vos fours, l'apatite vos engrais, la nature le reste."
+        - ""
+        - "Vérifiez dans JEI ce que chaque graine pond : leurs noms ne disent pas tout."
+      en:
+        - "Coal, nature, apatite: prudentium-tier seeds that replace three veins. Coal feeds your furnaces, apatite your fertilizers, nature the rest."
+        - ""
+        - "Check in JEI what each seed lays: their names do not say everything."
+    tasks:
+      - {type: item, item: mysticalagriculture:coal_seeds}
+      - {type: item, item: mysticalagriculture:nature_seeds}
+      - {type: item, item: mysticalagriculture:apatite_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:stir_fry, count: 8}
+
+  - id: graines_industrie
+    shape: circle
+    dependencies: [ma_prudentium]
+    title: {fr: "Les graines de l'industrie", en: "Industrial seeds"}
+    icon: mysticalagriculture:silicon_seeds
+    description:
+      fr:
+        - "Salpêtre, soufre, silicium, aluminium : de la matière que la chimie réclame. Les quatre graines tiennent sur un seul rang de terre enrichie."
+        - ""
+        - "Le silicium sert partout dans l'électronique : cultivez-le avant d'en avoir besoin pour vos circuits."
+      en:
+        - "Saltpeter, sulfur, silicon, aluminum: material chemistry asks for. The four seeds fit on a single row of enriched soil."
+        - ""
+        - "Silicon goes into all electronics: grow it before you need it for your circuits."
+    tasks:
+      - {type: item, item: mysticalagriculture:saltpeter_seeds}
+      - {type: item, item: mysticalagriculture:sulfur_seeds}
+      - {type: item, item: mysticalagriculture:silicon_seeds}
+      - {type: item, item: mysticalagriculture:aluminum_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:nether_wart_stew, count: 8}
+
+  - id: graines_monstres
+    shape: circle
+    dependencies: [ma_tertium]
+    title: {fr: "Des monstres sans combat", en: "Monsters without a fight"}
+    icon: mysticalagriculture:creeper_seeds
+    description:
+      fr:
+        - "Araignée, creeper, squelette, zombie : les graines du palier tertium rendent ce que laissent les monstres, sans que vous les affrontiez. Poudre, fil, os, chair pourrie."
+        - ""
+        - "Pour les nuits d'Ysora, c'est une assurance : la ferme ne s'arrête pas quand le jour manque."
+      en:
+        - "Spider, creeper, skeleton, zombie: tertium-tier seeds return what monsters leave, with no need to fight them. Powder, string, bone, rotten flesh."
+        - ""
+        - "For Ysora's nights it is insurance: the farm does not stop when day runs out."
+    tasks:
+      - {type: item, item: mysticalagriculture:spider_seeds}
+      - {type: item, item: mysticalagriculture:creeper_seeds}
+      - {type: item, item: mysticalagriculture:skeleton_seeds}
+      - {type: item, item: mysticalagriculture:zombie_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:roasted_turnips, count: 8}
+
+  - id: graines_metaux
+    shape: circle
+    dependencies: [ma_tertium]
+    title: {fr: "Les métaux qui poussent", en: "Metals that grow"}
+    icon: mysticalagriculture:lead_seeds
+    description:
+      fr:
+        - "Plomb, argent, zinc, bronze : au palier tertium, vos filons se plantent en rang. Ce sont les métaux de base de vos usines, que le tamis vous donnait au compte-gouttes."
+        - ""
+        - "Branchez le moissonneur d'essences et un coffre : c'est une chaîne sans geste à faire."
+      en:
+        - "Lead, silver, zinc, bronze: at the tertium tier your veins are planted in rows. They are your factories' base metals, which the sieve gave by the drop."
+        - ""
+        - "Hook up the essence harvester and a chest: a chain with no gesture to make."
+    tasks:
+      - {type: item, item: mysticalagriculture:lead_seeds}
+      - {type: item, item: mysticalagriculture:silver_seeds}
+      - {type: item, item: mysticalagriculture:zinc_seeds}
+      - {type: item, item: mysticalagriculture:bronze_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:the_big_breakfast, count: 8}
+
+  - id: graines_or
+    shape: circle
+    dependencies: [ma_imperium]
+    title: {fr: "Des gisements qui poussent", en: "Deposits that grow"}
+    icon: mysticalagriculture:gold_seeds
+    description:
+      fr:
+        - "Or, lapis, acier, nickel : les graines du palier imperium rendent le fruit des mines profondes. Elles coûtent un fragment décodé en essence, et c'est un investissement."
+        - ""
+        - "Choisissez d'abord celles dont votre usine a besoin. Un champ d'or sans usage est un trophée."
+      en:
+        - "Gold, lapis, steel, nickel: imperium-tier seeds yield the fruit of deep mines. They cost a decoded fragment in essence, an investment."
+        - ""
+        - "Pick first the ones your factory needs. A gold field with no use is a trophy."
+    tasks:
+      - {type: item, item: mysticalagriculture:gold_seeds}
+      - {type: item, item: mysticalagriculture:lapis_lazuli_seeds}
+      - {type: item, item: mysticalagriculture:steel_seeds}
+      - {type: item, item: mysticalagriculture:nickel_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:trifle, count: 8}
+
+  - id: graines_alliages
+    shape: circle
+    dependencies: [ma_imperium]
+    title: {fr: "Des alliages en graine", en: "Alloys as seeds"}
+    icon: mysticalagriculture:uranium_seeds
+    description:
+      fr:
+        - "Uranium, invar, cobalt : des matériaux d'alliage et d'énergie qui se plantent. L'uranium alimente le réacteur et le chapitre nucléaire, l'invar et le cobalt les alliages."
+        - ""
+        - "Mettez les graines sur des terres séparées : un champ mélangé complique la récolte et le tri."
+      en:
+        - "Uranium, invar, cobalt: alloy and energy materials that you plant. Uranium feeds the reactor and the nuclear chapter, invar and cobalt the alloys."
+        - ""
+        - "Put the seeds on separate plots: a mixed field complicates harvest and sorting."
+    tasks:
+      - {type: item, item: mysticalagriculture:uranium_seeds}
+      - {type: item, item: mysticalagriculture:invar_seeds}
+      - {type: item, item: mysticalagriculture:cobalt_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:toast_sandwich, count: 8}
+
+  - id: graines_reseau
+    shape: circle
+    dependencies: [ma_imperium]
+    title: {fr: "Les graines du réseau", en: "Network seeds"}
+    icon: mysticalagriculture:fluix_seeds
+    description:
+      fr:
+        - "Fluix pour le réseau AE2, osmium pour Mekanism, obsidienne raffinée pour ses blindages : trois graines qui alimentent les grandes usines."
+        - ""
+        - "À planter une fois le réseau en place : la récolte atterrit dans un coffre, puis dans l'interface."
+      en:
+        - "Fluix for the AE2 network, osmium for Mekanism, refined obsidian for its shielding: three seeds that feed the big factories."
+        - ""
+        - "Plant them once the network is up: the harvest lands in a chest, then in the interface."
+    tasks:
+      - {type: item, item: mysticalagriculture:fluix_seeds}
+      - {type: item, item: mysticalagriculture:osmium_seeds}
+      - {type: item, item: mysticalagriculture:refined_obsidian_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:quiche, count: 8}
+
+  - id: graines_ender
+    shape: circle
+    dependencies: [ma_imperium]
+    title: {fr: "Le Manteau et le Vide en pot", en: "The Mantle and the Void in a pot"}
+    icon: mysticalagriculture:blaze_seeds
+    description:
+      fr:
+        - "Blaze, ghast, enderman : les graines qui rendent le butin des dimensions lointaines sans passer la Porte. Poudre de blaze, larmes, perles d'ender."
+        - ""
+        - "Cela ne remplace pas l'exploration, mais cela évite d'y retourner pour des perles."
+      en:
+        - "Blaze, ghast, enderman: seeds that return distant dimensions' loot without passing through the Gate. Blaze powder, tears, ender pearls."
+        - ""
+        - "It does not replace exploration, but it spares you the trip back for pearls."
+    tasks:
+      - {type: item, item: mysticalagriculture:blaze_seeds}
+      - {type: item, item: mysticalagriculture:ghast_seeds}
+      - {type: item, item: mysticalagriculture:enderman_seeds}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: croptopia:tofuburger, count: 8}
+
+  - id: cloche
+    shape: octagon
+    size: 1.5
+    dependencies: [recolte_if]
+    title: {fr: "La cloche de jardin", en: "The garden cloche"}
+    subtitle: {fr: "Cultiver sous verre", en: "Growing under glass"}
+    icon: immersiveengineering:cloche
+    description:
+      fr:
+        - "Les pots botaniques cultivent bien, mais pour des graines précieuses, la &ecloche de jardin&r d'Immersive Engineering reste l'outil le plus efficace : une plante, sa terre, un engrais, et la cloche pousse à une vitesse qu'aucun pot ne suit."
+        - ""
+        - "Elle consomme du courant et de l'engrais. Voyez la recette et l'engrais accepté dans JEI avant de la poser."
+      en:
+        - "Botany pots grow well, but for precious seeds, Immersive Engineering's &egarden cloche&r remains the most effective tool: a plant, its soil, a fertilizer, and the cloche grows at a speed no pot matches."
+        - ""
+        - "It uses power and fertilizer. See the recipe and accepted fertilizer in JEI before placing it."
+    tasks:
+      - {type: item, item: immersiveengineering:cloche}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: inferium_seeds
+    shape: diamond
+    dependencies: [ma_inferium]
+    title: {fr: "La graine d'inferium", en: "The inferium seed"}
+    icon: mysticalagriculture:inferium_seeds
+    description:
+      fr:
+        - "Huit essences d'inferium autour d'une graine de blé : une &egraine d'inferium&r, qui pousse sur de la terre labourée et donne... de l'essence d'inferium. Le cycle se nourrit lui-même."
+        - ""
+        - "Plantez-la sur la terre enrichie, au-dessous de l'accélérateur de croissance. C'est elle qui vous rend indépendant des filons."
+      en:
+        - "Eight inferium essences around a wheat seed: an &einferium seed&r, which grows on tilled soil and gives... inferium essence. The cycle feeds itself."
+        - ""
+        - "Plant it on enriched soil, under the growth accelerator. It is what frees you from veins."
+    tasks:
+      - {type: item, item: mysticalagriculture:inferium_seeds}
+    rewards:
+      - {type: item, item: mysticalagriculture:inferium_essence, random_bonus: 7}

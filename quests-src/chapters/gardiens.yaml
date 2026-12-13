@@ -2,6 +2,7 @@ id: gardiens
 group: combat
 icon: cataclysm:ignis_spawn_egg
 order: 1
+layout: dense
 title: {fr: "Gardiens", en: "Guardians"}
 subtitle: {fr: "Assauts, boss, Fragments d'Architecte", en: "Assaults, bosses, Architect Fragments"}
 quests:
@@ -385,3 +386,48 @@ quests:
       - {type: "item", item: "gscore:survival_ration", count: 8}
       - {type: "xp_levels", amount: 12}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: witherite
+    dependencies: [monstrosity]
+    title: {fr: "La forge infernale", en: "The infernal forge"}
+    subtitle: {fr: "Butin de la Monstruosité", en: "The Monstrosity's loot"}
+    icon: cataclysm:witherite_ingot
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "La Monstruosité de netherite laisse derrière elle une &ecorne monstrueuse&r. Elle ouvre la voie à la &eforge infernale&r, et la forge livre la &ewitherite&r, un métal noir propre à Cataclysm."
+        - ""
+        - "La recette de chaque pièce est dans JEI. N'engagez pas la corne dans autre chose : sans elle, pas de forge."
+      en:
+        - "The Netherite Monstrosity leaves behind a &emonstrous horn&r. It opens the way to the &einfernal forge&r, and the forge delivers &ewitherite&r, a black metal unique to Cataclysm."
+        - ""
+        - "Each piece's recipe is in JEI. Do not use the horn for anything else: without it, no forge."
+    tasks:
+      - {type: item, item: cataclysm:monstrous_horn}
+      - {type: item, item: cataclysm:infernal_forge}
+      - {type: item, item: cataclysm:witherite_ingot}
+    rewards:
+      - {type: item, item: cataclysm:witherite_ingot, random_bonus: 3}
+      - {type: xp_levels, amount: 6}
+
+  - id: cendres
+    dependencies: [oeil_feu]
+    optional: true
+    title: {fr: "Les cendres ardentes", en: "Burning ashes"}
+    icon: cataclysm:burning_ashes
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Un revenant embrasé du Manteau laisse parfois des &ecendres ardentes&r. À défaut, quatre &ebraises mourantes&r se tassent en une cendre, à l'établi."
+        - ""
+        - "Pas indispensable pour vaincre Ignis, mais Cataclysm en a l'usage : gardez-en en réserve avec le butin des gardiens."
+      en:
+        - "An ignited revenant in the Mantle sometimes drops &eburning ashes&r. Failing that, four &edying embers&r pack into one ash at the workbench."
+        - ""
+        - "Not essential to beat Ignis, but Cataclysm has a use for them: keep some in reserve with the guardians' loot."
+    tasks:
+      - {type: item, item: cataclysm:burning_ashes}
+    rewards:
+      - {type: xp, amount: 60}

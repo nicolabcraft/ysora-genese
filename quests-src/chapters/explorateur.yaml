@@ -2,6 +2,7 @@ id: explorateur
 group: exploration
 icon: explorerscompass:explorerscompass
 order: 6
+layout: dense
 title: {fr: "Outils d'explorateur", en: "Explorer's tools"}
 subtitle: {fr: "Boussoles, balise de retour, scanneur, tombes", en: "Compasses, return beacon, scanner, graves"}
 quests:
@@ -42,6 +43,29 @@ quests:
     rewards:
       - {type: xp, amount: 30}
 
+  - id: caveau
+    dependencies: [boussole]
+    title: {fr: "Le caveau des Architectes", en: "The Architects' vault"}
+    subtitle: {fr: "Un Gardien sous la roche", en: "A Warden under the rock"}
+    icon: gscore:silent_glyph
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Réglez la &eboussole des structures&r sur le &eCaveau scellé&r : il y en a un tous les 2 500 blocs environ, sous un bouchon d'obsidienne de trois blocs. Il faut une pioche en diamant pour l'ouvrir."
+        - ""
+        - "Au fond, pas d'air, un piège à flèches, un sol de magma et le &eGardien du Caveau&r, qui réveille des Échos à deux tiers puis à un tiers de sa vie. Sautez quand l'anneau de fumée grandit."
+      en:
+        - "Set the &estructure compass&r to the &eSealed Vault&r: there is one about every 2,500 blocks, under a three-block obsidian plug. You need a diamond pickaxe to open it."
+        - ""
+        - "Down there, no air, an arrow trap, a magma floor and the &eVault Warden&r, who wakes Echoes at two thirds then one third of his health. Jump when the smoke ring grows."
+    tasks:
+      - {type: structure, structure: "ysora:sealed_vault"}
+      - {type: kill, entity: "gscore:vault_warden"}
+    rewards:
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+
   - id: nature
     dependencies: [intro]
     title: {fr: "La boussole des biomes", en: "The biome compass"}
@@ -70,6 +94,29 @@ quests:
       - {type: item, item: scannable:common_ores_module}
     rewards:
       - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: modules
+    dependencies: [scanneur]
+    title: {fr: "Un module par cible", en: "One module per target"}
+    icon: scannable:rare_ores_module
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Le scanneur ne voit que ce que ses &emodules&r savent chercher : minerais rares, coffres, créatures hostiles. Un module se glisse dans le scanneur, on active et on garde le bouton enfoncé."
+        - ""
+        - "Prenez les trois qui servent vraiment sur Ysora : le module de minerais rares pour les filons, celui des coffres pour les ruines, celui des hostiles avant de descendre dans un puits."
+      en:
+        - "The scanner only sees what its &emodules&r know how to look for: rare ores, chests, hostile creatures. A module slots into the scanner, you activate it and hold the button."
+        - ""
+        - "Take the three that really matter on Ysora: the rare ore module for veins, the chest module for ruins, the hostile module before going down a shaft."
+    tasks:
+      - {type: item, item: scannable:rare_ores_module}
+      - {type: item, item: scannable:chest_module}
+      - {type: item, item: scannable:hostile_entity_module}
+    rewards:
+      - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tombe
@@ -101,3 +148,25 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: chronon
+    dependencies: [tempad]
+    optional: true
+    title: {fr: "Les batteries du temps", en: "Time batteries"}
+    icon: tempad:chronon_battery
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le Tempad se recharge en &echronons&r. La &ebatterie de chronons&r tient plus de réserve, et l'amélioration de téléportation permet d'emmener un autre joueur avec vous."
+        - ""
+        - "Rien d'indispensable : mais une expédition sans retour est une mauvaise idée."
+      en:
+        - "The Tempad recharges with &echronons&r. The &echronon battery&r holds a bigger reserve, and the teleport upgrade lets you bring another player along."
+        - ""
+        - "Nothing essential: but an expedition with no way back is a bad idea."
+    tasks:
+      - {type: item, item: tempad:chronon_battery}
+      - {type: item, item: tempad:player_teleport_upgrade}
+    rewards:
+      - {type: xp, amount: 50}

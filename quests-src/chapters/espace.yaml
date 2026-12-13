@@ -2,6 +2,7 @@ id: espace
 group: exploration
 icon: ad_astra:tier_1_rocket
 order: 1
+layout: dense
 title: {fr: "L'Espace", en: "Space"}
 subtitle: {fr: "Fusées, oxygène, métaux d'ailleurs", en: "Rockets, oxygen, metals from elsewhere"}
 quests:
@@ -68,6 +69,23 @@ quests:
     rewards:
       - {type: "xp", amount: 70}
 
+  - id: capteur
+    dependencies: [distributeur]
+    optional: true
+    title: {fr: "Un capteur d'air", en: "An air sensor"}
+    icon: ad_astra:oxygen_sensor
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le &ecapteur d'oxygène&r vérifie qu'il reste de l'air là où il est posé et le dit au redstone. Reliez-le à une alarme ou à une porte : une fuite se voit avant qu'on étouffe."
+      en:
+        - "The &eoxygen sensor&r checks that air remains where it stands and tells redstone. Link it to an alarm or a door: a leak shows before anyone suffocates."
+    tasks:
+      - {type: item, item: ad_astra:oxygen_sensor}
+    rewards:
+      - {type: xp, amount: 40}
+
   - id: gravite
     dependencies: [distributeur]
     title: {fr: "Peser comme chez soi", en: "Weighing like home"}
@@ -105,6 +123,63 @@ quests:
       - {type: "item", item: "ad_astra:steel_ingot", count: 4}
       - {type: "xp", amount: 60}
 
+  - id: compresseur
+    dependencies: [carburant]
+    title: {fr: "Le compresseur", en: "The compressor"}
+    icon: ad_astra:compressor
+    shape: gear
+    description:
+      fr:
+        - "Les lingots ne vont pas dans une fusée tels quels : le &ecompresseur&r les presse en plaques, et ce sont les plaques d'acier, de desh, d'ostrum puis de calorite qui forment coque et moteurs."
+        - ""
+        - "Posez-le tôt : toute la route des fusées passe par lui."
+      en:
+        - "Ingots do not go into a rocket as they are: the &ecompressor&r presses them into plates, and plates of steel, desh, ostrum then calorite make hulls and engines."
+        - ""
+        - "Place it early: the whole rocket road passes through it."
+    tasks:
+      - {type: item, item: ad_astra:compressor}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: raffinerie
+    dependencies: [carburant]
+    title: {fr: "Un raffineur de carburant", en: "A fuel refinery"}
+    icon: ad_astra:fuel_refinery
+    shape: gear
+    description:
+      fr:
+        - "Un seau de carburant prouve que la chaîne marche, mais une fusée en réclame des centaines. Le &eraffineur&r tourne en continu : pétrole en entrée, carburant en sortie, du courant pour l'alimenter."
+        - ""
+        - "Branchez-le sur un tuyau et une cuve, jamais à la main. Votre prochain voyage commence ici."
+      en:
+        - "A bucket of fuel proves the chain works, but a rocket asks for hundreds. The &erefinery&r runs continuously: oil in, fuel out, power to feed it."
+        - ""
+        - "Hook it to a pipe and a tank, never by hand. Your next trip starts here."
+    tasks:
+      - {type: item, item: ad_astra:fuel_refinery}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: lanceur
+    dependencies: [raffinerie]
+    title: {fr: "La rampe de lancement", en: "The launch pad"}
+    icon: ad_astra:launch_pad
+    description:
+      fr:
+        - "La &erampe de lancement&r est la plateforme où la fusée attend son décollage. Posez-la sur un sol dégagé, loin des cuves et de la base : un départ ne pardonne pas les voisins."
+        - ""
+        - "Prévoyez un tuyau de carburant jusqu'à elle. Le remplissage à la main, c'est bon pour la première fois."
+      en:
+        - "The &elaunch pad&r is the platform where the rocket waits for liftoff. Place it on clear ground, away from tanks and the base: a launch forgives no neighbors."
+        - ""
+        - "Plan a fuel pipe to it. Hand-filling is fine for the first time."
+    tasks:
+      - {type: item, item: ad_astra:launch_pad}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
   - id: astrodux
     dependencies: [intro]
     title: {fr: "L'Astrodux", en: "The Astrodux"}
@@ -122,6 +197,23 @@ quests:
       - {type: "item", item: "patchouli:guide_book", components: {"patchouli:book": "ad_astra:astrodux"}}
     rewards:
       - {type: "xp", amount: 40}
+
+  - id: cle
+    dependencies: [astrodux]
+    optional: true
+    title: {fr: "La clé de l'ingénieur", en: "The engineer's wrench"}
+    icon: ad_astra:wrench
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "La &eclé&r d'Ad Astra règle les côtés d'entrée et de sortie d'une machine et la ramasse sans la casser. Utile dès que vous alignez trois machines sur la même rangée."
+      en:
+        - "Ad Astra's &ewrench&r sets a machine's input and output sides and picks it up without breaking it. Useful as soon as you line up three machines in a row."
+    tasks:
+      - {type: item, item: ad_astra:wrench}
+    rewards:
+      - {type: xp, amount: 40}
 
   - id: rover
     dependencies: [eveil:lune]
@@ -221,6 +313,25 @@ quests:
       - {type: "xp_levels", amount: 8}
       - {type: loot, reward_table: caisse_ere5}
       - {type: choice, reward_table: choix_lingots}
+
+  - id: moteur_desh
+    dependencies: [desh_usine]
+    title: {fr: "Le moteur de desh", en: "The desh engine"}
+    icon: ad_astra:desh_engine
+    shape: gear
+    description:
+      fr:
+        - "Chaque rang de fusée a son moteur. Celui du rang 2 se forge en &edesh&r : plaques, un cadre de moteur et du courant dans la chaîne. Le compresseur fait les plaques, le moteur les assemble."
+        - ""
+        - "Faites-en deux d'avance : un moteur qui explose au sol vous coûte une semaine de desh."
+      en:
+        - "Each rocket tier has its engine. Tier 2's is forged from &edesh&r: plates, an engine frame and power in the chain. The compressor makes the plates, the engine assembles them."
+        - ""
+        - "Make two ahead: an engine that explodes on the ground costs you a week of desh."
+    tasks:
+      - {type: item, item: ad_astra:desh_engine}
+    rewards:
+      - {type: xp, amount: 60}
 
   - id: tier2
     dependencies: [desh_usine, carburant]
@@ -327,6 +438,26 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
       - {type: choice, reward_table: choix_lingots}
 
+  - id: moteur_ostrum
+    dependencies: [ostrum_usine]
+    title: {fr: "Le moteur d'ostrum", en: "The ostrum engine"}
+    icon: ad_astra:ostrum_engine
+    shape: gear
+    description:
+      fr:
+        - "L'&eostrum&r de Mars forme le moteur du rang 3. Les plaques demandent du courant, le cadre de la patience : comptez plusieurs lingots par pièce."
+        - ""
+        - "Avant de partir, vérifiez que votre combinaison tient l'acide : Vénus ne pardonne pas."
+      en:
+        - "Mars' &eostrum&r makes the tier 3 engine. The plates need power, the frame patience: count several ingots per part."
+        - ""
+        - "Before leaving, check your suit holds against acid: Venus does not forgive."
+    tasks:
+      - {type: item, item: ad_astra:ostrum_engine}
+    rewards:
+      - {type: xp, amount: 70}
+      - {type: loot, reward_table: caisse_ere5}
+
   - id: tier3
     dependencies: [ostrum_usine]
     title: {fr: "Fusée de rang 3", en: "Tier 3 rocket"}
@@ -412,6 +543,26 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
       - {type: choice, reward_table: choix_lingots}
 
+  - id: moteur_calorite
+    dependencies: [calorite_usine]
+    title: {fr: "Le moteur de calorite", en: "The calorite engine"}
+    icon: ad_astra:calorite_engine
+    shape: gear
+    description:
+      fr:
+        - "Le dernier moteur est en &ecalorite&r, né sur Vénus. Il demande le carburant cryogénique pour fonctionner : le chapitre vous donne les deux côtés de la chaîne, la glace et le froid."
+        - ""
+        - "Au-delà, il n'y a plus de rang. Le reste, c'est le Moteur Stellaire."
+      en:
+        - "The last engine is made of &ecalorite&r, born on Venus. It needs cryogenic fuel to run: the chapter gives you both ends of the chain, ice and cold."
+        - ""
+        - "Beyond, there is no more tier. The rest is the Stellar Engine."
+    tasks:
+      - {type: item, item: ad_astra:calorite_engine}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}
+
   - id: tier4
     dependencies: [calorite_usine]
     title: {fr: "Fusée de rang 4", en: "Tier 4 rocket"}
@@ -471,6 +622,46 @@ quests:
     rewards:
       - {type: "xp_levels", amount: 10}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: glace
+    dependencies: [glacio]
+    optional: true
+    title: {fr: "Des éclats de glace", en: "Ice shards"}
+    icon: ad_astra:ice_shard
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Sur Glacio, la glace se brise en &eéclats&r. Ce sont eux qu'on met dans le congélateur cryogénique : le froid se fabrique, il ne se trouve pas."
+        - ""
+        - "Prenez-en de quoi remplir un coffre : le retour coûte plus cher que l'aller."
+      en:
+        - "On Glacio, ice breaks into &eshards&r. They go into the cryo freezer: cold is made, not found."
+        - ""
+        - "Take enough to fill a chest: the way back costs more than the way there."
+    tasks:
+      - {type: item, item: ad_astra:ice_shard, count: 8}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: congelateur
+    dependencies: [cryo, glace]
+    title: {fr: "Le congélateur cryogénique", en: "The cryo freezer"}
+    icon: ad_astra:cryo_freezer
+    shape: gear
+    description:
+      fr:
+        - "Le &econgélateur cryogénique&r transforme les éclats en carburant glacial, celui du rang 4. Il tourne lentement et demande du courant : installez-en plusieurs en parallèle."
+        - ""
+        - "Le carburant ordinaire n'allume pas les moteurs de calorite. Le froid, si."
+      en:
+        - "The &ecryo freezer&r turns shards into icy fuel, tier 4's. It runs slowly and needs power: install several in parallel."
+        - ""
+        - "Ordinary fuel does not light calorite engines. Cold does."
+    tasks:
+      - {type: item, item: ad_astra:cryo_freezer}
+    rewards:
+      - {type: xp, amount: 70}
 
   - id: systeme
     dependencies: [mars, venus, glacio]
