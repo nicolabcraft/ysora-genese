@@ -26,6 +26,12 @@ const GS_FORBID = [
   ['createoreexcavation:raw_emerald', 'createoreexcavation:drilling'],
   ['minecraft:ancient_debris', 'createoreexcavation:drilling'],
   ['minecraft:water', 'createoreexcavation:extracting'],
+  // Foreuse laser d'Industrial Foregoing (recipes/mods/industrialforegoing_laser.js) : ni diamant, ni émeraude, ni débris antique, ni draconium, ni iridium.
+  ['minecraft:ancient_debris', 'industrialforegoing:laser_drill_ore'],
+  ['minecraft:diamond_ore', 'industrialforegoing:laser_drill_ore'],
+  ['minecraft:emerald_ore', 'industrialforegoing:laser_drill_ore'],
+  ['c:ores/draconium', 'industrialforegoing:laser_drill_ore'],
+  ['c:raw_materials/iridium', 'industrialforegoing:laser_drill_ore'],
 ]
 
 ServerEvents.loaded(event => {
