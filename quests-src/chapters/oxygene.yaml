@@ -2,6 +2,7 @@ id: oxygene
 group: histoire
 icon: gscore:oxygen_collector
 order: 1
+layout: dense
 title: {fr: "Ère 0 : Respirer", en: "Era 0: Breathing"}
 subtitle: {fr: "Deuxième chapitre de l'ère 0 : l'air, l'arbre, la combinaison", en: "Second chapter of era 0: the air, the tree, the suit"}
 quests:
@@ -139,6 +140,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 8}
 
   - id: second_distributeur
+    shape: hexagon
+    size: 1.5
     dependencies: [energie_durable]
     title: {fr: "Un second distributeur", en: "A second distributor"}
     subtitle: {fr: "Une pièce close, un air à vous", en: "A closed room, air of your own"}
@@ -212,3 +215,43 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 4}
       - {type: xp_levels, amount: 3}
       - {type: loot, reward_table: caisse_ere0}
+
+  - id: ecran
+    dependencies: [second_distributeur]
+    title: {fr: "Un écran d'oxygène", en: "An oxygen screen"}
+    icon: gscore:oxygen_screen
+    description:
+      fr:
+        - "Le distributeur fait respirer toute une pièce, mais il ne dit rien de l'air qui reste. L'&eécran d'oxygène&r se pose au mur et l'affiche : vert quand tout va bien, orange quand le niveau baisse, rouge clignotant en cas de fuite ou de réserve vide."
+        - ""
+        - "Placez-le face à votre poste de travail : un coup d'œil suffit."
+      en:
+        - "The distributor lets a whole room breathe, but says nothing of the air that is left. The &eoxygen screen&r goes on a wall and shows it: green when all is well, orange when the level drops, flashing red on a leak or an empty reserve."
+        - ""
+        - "Put it facing your workstation: one glance is enough."
+    tasks:
+      - {type: item, item: gscore:oxygen_screen}
+    rewards:
+      - {type: xp, amount: 20}
+      - {type: item, item: gscore:regolith_glass, count: 4}
+
+  - id: alarme
+    size: 0.5
+    dependencies: [second_distributeur]
+    title: {fr: "Une lampe d'alarme", en: "An alarm lamp"}
+    icon: gscore:alarm_lamp
+    optional: true
+    description:
+      fr:
+        - "Une balise vitrée qui clignote en rouge ou en orange quand la pièce d'un distributeur fuit, manque d'air ou en a trop peu. Posez-la là où vous la verrez depuis l'atelier."
+        - ""
+        - "C'est la sentinelle de votre bulle : elle prévient avant que la jauge ne descende."
+      en:
+        - "A glazed beacon that flashes red or orange when a distributor's room leaks, lacks air or has too little. Place it where you can see it from the workshop."
+        - ""
+        - "It is your bubble's sentinel: it warns you before the gauge drops."
+    tasks:
+      - {type: item, item: gscore:alarm_lamp}
+    rewards:
+      - {type: xp, amount: 15}
+      - {type: item, item: minecraft:redstone, count: 8}

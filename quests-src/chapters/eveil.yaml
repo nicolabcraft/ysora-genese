@@ -2,6 +2,7 @@ id: eveil
 group: histoire
 icon: gscore:gate_key
 order: 6
+layout: dense
 title: {fr: "Ère 5 : Éveil", en: "Era 5: Awakening"}
 subtitle: {fr: "Quitter Ysora, réveiller les Portes", en: "Leaving Ysora, waking the Gates"}
 quests:
@@ -36,6 +37,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: nasa
+    shape: hexagon
+    size: 1.5
     dependencies: [calme]
     title: {fr: "La table de la NASA", en: "The NASA workbench"}
     icon: ad_astra:nasa_workbench
@@ -75,6 +78,7 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: combinaison
+    shape: octagon
     dependencies: [nasa]
     title: {fr: "Respirer ailleurs", en: "Breathing elsewhere"}
     icon: ad_astra:space_suit
@@ -135,6 +139,8 @@ quests:
       - {type: xp, amount: 70}
 
   - id: orbe
+    shape: hexagon
+    size: 1.5
     dependencies: [calme]
     title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
     icon: powah:energizing_orb
@@ -353,6 +359,7 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: ext_ordinateurs
+    shape: gear
     dependencies: [decode]
     optional: true
     title: {fr: "Pour aller plus loin : Ordinateurs", en: "Going further: Computers"}
@@ -369,6 +376,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_reacteurs
+    shape: gear
     dependencies: [orbe]
     optional: true
     title: {fr: "Pour aller plus loin : Réacteurs d'Extreme", en: "Going further: Extreme reactors"}
@@ -383,3 +391,100 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: raffinerie
+    dependencies: [nasa]
+    title: {fr: "La raffinerie de carburant", en: "The fuel refinery"}
+    icon: ad_astra:fuel_refinery
+    description:
+      fr:
+        - "Une fusée ne vole pas à l'air. La &eraffinerie de carburant&r d'&eAd Astra&r transforme un fluide brut en carburant de fusée ; sans elle, votre fusée de rang 1 reste au sol."
+        - ""
+        - "Prévoyez des réservoirs : le plein d'une fusée est un gros volume."
+      en:
+        - "A rocket does not fly on air. &eAd Astra&r's &efuel refinery&r turns a raw fluid into rocket fuel; without it, your tier 1 rocket stays on the ground."
+        - ""
+        - "Plan some tanks: a rocket's full tank is a big volume."
+    tasks:
+      - {type: item, item: ad_astra:fuel_refinery}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 1}
+
+  - id: chargeur
+    dependencies: [combinaison]
+    title: {fr: "Le chargeur d'oxygène", en: "The oxygen loader"}
+    icon: ad_astra:oxygen_loader
+    description:
+      fr:
+        - "Le &echargeur d'oxygène&r remplit vos combinaisons et vos réservoirs : branché à une réserve, il vous évite de remonter à la base à chaque sortie."
+        - ""
+        - "Remplissez avant de partir. Une combinaison à moitié vide est une combinaison qui ne reviendra pas."
+      en:
+        - "The &eoxygen loader&r fills your suits and tanks: plugged into a supply, it saves you from climbing back to the base on every trip."
+        - ""
+        - "Fill up before leaving. A half-empty suit is a suit that will not come back."
+    tasks:
+      - {type: item, item: ad_astra:oxygen_loader}
+    rewards:
+      - {type: xp, amount: 50}
+      - {credits: 1}
+
+  - id: tiges
+    dependencies: [orbe]
+    title: {fr: "Les tiges d'énergisation", en: "The energizing rods"}
+    icon: powah:energizing_rod_basic
+    description:
+      fr:
+        - "Décoder un fragment demande &e2 000 000 FE&r à l'orbe d'énergie, en une fois. Ce sont les &etiges d'énergisation&r, posées autour de l'orbe et alimentées en courant, qui le lui apportent."
+        - ""
+        - "Quatre tiges au tout début. Si le fragment attend trop longtemps, ajoutez-en ou renforcez votre alimentation."
+      en:
+        - "Decoding a fragment asks the energizing orb for &e2,000,000 FE&r in one go. It is the &eenergizing rods&r, placed around the orb and fed with power, that bring it."
+        - ""
+        - "Four rods to begin with. If the fragment waits too long, add more or reinforce your supply."
+    tasks:
+      - {type: item, item: powah:energizing_rod_basic, count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 1}
+
+  - id: cellule_powah
+    dependencies: [tiges]
+    title: {fr: "Une cellule d'énergie", en: "An energy cell"}
+    icon: powah:energy_cell_basic
+    description:
+      fr:
+        - "Une &ecellule d'énergie&r de Powah stocke ce que vos générateurs produisent. Placez-la entre la production et l'orbe : elle lisse les pics, et c'est elle qui tient la charge quand l'orbe tire fort."
+        - ""
+        - "Les tiers montent avec le matériau de la cellule : commencez par la base."
+      en:
+        - "A Powah &eenergy cell&r stores what your generators produce. Put it between production and the orb: it smooths the peaks, and it is the one that holds the charge when the orb draws hard."
+        - ""
+        - "Tiers go up with the cell's material: start with the basic one."
+    tasks:
+      - {type: item, item: powah:energy_cell_basic}
+    rewards:
+      - {type: xp, amount: 60}
+      - {credits: 1}
+
+  - id: rover
+    size: 0.5
+    dependencies: [lune]
+    title: {fr: "Un rover pour la Lune", en: "A rover for the Moon"}
+    icon: ad_astra:tier_1_rover
+    optional: true
+    description:
+      fr:
+        - "Un &erover&r d'&eAd Astra&r : un petit véhicule à roues pour parcourir la Lune sans user vos jambes, avec un coffre et une jauge de carburant."
+        - ""
+        - "Pratique pour rapporter le desh sans faire dix aller-retours."
+      en:
+        - "An &eAd Astra&r &erover&r: a small wheeled vehicle to cross the Moon without wearing out your legs, with a chest and a fuel gauge."
+        - ""
+        - "Handy for bringing back the desh without ten round trips."
+    tasks:
+      - {type: item, item: ad_astra:tier_1_rover}
+    rewards:
+      - {type: xp, amount: 40}
+      - {credits: 1}

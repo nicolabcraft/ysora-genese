@@ -2,6 +2,7 @@ id: oeuvre_reacteur
 group: oeuvres
 icon: gscore:heart_reactor
 order: 6
+layout: dense
 title: {fr: "Le Réacteur-Cœur", en: "The Heart Reactor"}
 subtitle: {fr: "Un noyau forgé pour que le noyau d'Ysora réponde", en: "A core forged so that Ysora's core answers"}
 quests:
@@ -34,6 +35,8 @@ quests:
       - {credits: 3}
 
   - id: plan
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le plan du Réacteur-Cœur", en: "The Heart Reactor's plan"}
     subtitle: {fr: "Noyaux, induction, fusion", en: "Cores, induction, fusion"}
@@ -70,6 +73,8 @@ quests:
       - {type: xp_levels, amount: 12}
 
   - id: reacteur
+    shape: hexagon
+    size: 1.5
     dependencies: [plan]
     title: {fr: "Un noyau de réacteur", en: "A reactor core"}
     subtitle: {fr: "Le cœur de la machine", en: "The heart of the machine"}
@@ -86,6 +91,7 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: induction
+    shape: octagon
     dependencies: [plan]
     title: {fr: "La matrice d'induction", en: "The induction matrix"}
     subtitle: {fr: "Encaisser les pics", en: "Absorbing the peaks"}
@@ -219,3 +225,62 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 15}
+
+  - id: injecteur
+    dependencies: [reacteur]
+    title: {fr: "L'injecteur de réacteur", en: "The reactor injector"}
+    icon: draconicevolution:reactor_injector
+    description:
+      fr:
+        - "Un réacteur draconique ne se nourrit pas seul : l'&einjecteur&r lui apporte son combustible. Il se pose contre le noyau, selon la disposition que JEI donne pour le multibloc."
+        - ""
+        - "Sans injecteur, le noyau reste un caillou précieux."
+      en:
+        - "A draconic reactor does not feed itself: the &einjector&r brings its fuel. It goes against the core, in the layout JEI gives for the multiblock."
+        - ""
+        - "Without an injector, the core remains a precious rock."
+    tasks:
+      - {type: item, item: draconicevolution:reactor_injector}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 8}
+
+  - id: stabilisateurs
+    dependencies: [reacteur]
+    title: {fr: "Quatre stabilisateurs", en: "Four stabilizers"}
+    icon: draconicevolution:reactor_stabilizer
+    description:
+      fr:
+        - "Les &estabilisateurs&r encadrent le noyau et tiennent sa réaction. Sans eux, la montée en puissance échappe à tout contrôle."
+        - ""
+        - "Quatre autour du noyau : posez-les d'abord, vérifiez-les, puis seulement lancez le combustible."
+      en:
+        - "The &estabilizers&r frame the core and hold its reaction. Without them, the power build-up escapes all control."
+        - ""
+        - "Four around the core: place them first, check them, only then start the fuel."
+    tasks:
+      - {type: item, item: draconicevolution:reactor_stabilizer, count: 4}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 8}
+
+  - id: coeur_energie
+    size: 0.5
+    dependencies: [induction]
+    title: {fr: "Un cœur d'énergie", en: "An energy core"}
+    icon: draconicevolution:energy_core
+    optional: true
+    description:
+      fr:
+        - "Un réacteur produit plus vite que vos câbles n'avalent. Un &ecœur d'énergie&r, multibloc de stockage massif de Draconic Evolution, encaisse le surplus et le rend quand la demande monte."
+        - ""
+        - "Placez-le entre le Réacteur-Cœur et tout ce qui tire de l'énergie."
+      en:
+        - "A reactor produces faster than your cables can swallow. An &eenergy core&r, Draconic Evolution's massive storage multiblock, takes the surplus and gives it back when demand rises."
+        - ""
+        - "Place it between the Heart Reactor and everything that draws power."
+    tasks:
+      - {type: item, item: draconicevolution:energy_core}
+    rewards:
+      - {credits: 8}
+      - {type: xp_levels, amount: 8}

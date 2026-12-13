@@ -1,0 +1,681 @@
+id: feuille_de_route
+group: depart
+icon: minecraft:map
+order: 1
+title: {fr: "Feuille de route", en: "Roadmap"}
+subtitle: {fr: "Une porte par chapitre, un trophée quand il est terminé", en: "One gate per chapter, a trophy once it is done"}
+quests:
+  - id: porte_mecanique
+    x: 0
+    y: 0
+    shape: gear
+    dependencies: [mecanique:intro]
+    title: {fr: "Mécanique", en: Mechanics}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: create:large_cogwheel
+    description:
+      fr:
+        - "Porte de la branche &eMécanique&r : Create : la force qui tourne."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eMechanics&r branch: Create: the force that turns."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_mecanique
+    x: 0
+    y: 1
+    shape: diamond
+    dependencies: [porte_mecanique]
+    title: {fr: "Terminé : Mécanique", en: "Done: Mechanics"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: create:large_cogwheel
+    description:
+      fr:
+        - "Le chapitre &eMécanique&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eMechanics&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_industrie
+    x: 1
+    y: 0
+    shape: gear
+    dependencies: [industrie:intro]
+    title: {fr: Industrie, en: Industry}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: immersiveengineering:ingot_steel
+    description:
+      fr:
+        - "Porte de la branche &eIndustrie&r : Immersive Engineering et PneumaticCraft : l'acier et la pression."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eIndustry&r branch: Immersive Engineering and PneumaticCraft: steel and pressure."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_industrie
+    x: 1
+    y: 1
+    shape: diamond
+    dependencies: [porte_industrie]
+    title: {fr: "Terminé : Industrie", en: "Done: Industry"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: immersiveengineering:ingot_steel
+    description:
+      fr:
+        - "Le chapitre &eIndustrie&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eIndustry&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_stockage
+    x: 2
+    y: 0
+    shape: gear
+    dependencies: [stockage:intro]
+    title: {fr: Stockage, en: Storage}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: ae2:drive
+    description:
+      fr:
+        - "Porte de la branche &eStockage&r : Du coffre à la cellule quantique : ranger, trier, automatiser."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eStorage&r branch: From chests to quantum cells: storing, sorting, automating."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_stockage
+    x: 2
+    y: 1
+    shape: diamond
+    dependencies: [porte_stockage]
+    title: {fr: "Terminé : Stockage", en: "Done: Storage"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: ae2:drive
+    description:
+      fr:
+        - "Le chapitre &eStockage&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eStorage&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_powah
+    x: 3
+    y: 0
+    shape: gear
+    dependencies: [powah:intro]
+    title: {fr: "Énergie en cristaux", en: "Crystal power"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: powah:energizing_rod_nitro
+    description:
+      fr:
+        - "Porte de la branche &eÉnergie en cristaux&r : Powah : panneaux, générateurs, cellules, câbles et réacteur."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eCrystal power&r branch: Powah: panels, generators, cells, cables and reactor."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_powah
+    x: 3
+    y: 1
+    shape: diamond
+    dependencies: [porte_powah]
+    title: {fr: "Terminé : Énergie en cristaux", en: "Done: Crystal power"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: powah:energizing_rod_nitro
+    description:
+      fr:
+        - "Le chapitre &eÉnergie en cristaux&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eCrystal power&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_industrial_foregoing
+    x: 4
+    y: 0
+    shape: gear
+    dependencies: [industrial_foregoing:intro]
+    title: {fr: "Usine végétale", en: "The living factory"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: industrialforegoing:machine_frame_simple
+    description:
+      fr:
+        - "Porte de la branche &eUsine végétale&r : Industrial Foregoing : cadres, champs, élevages, et foreuse laser."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eThe living factory&r branch: Industrial Foregoing: frames, fields, ranches and laser drill."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_industrial_foregoing
+    x: 4
+    y: 1
+    shape: diamond
+    dependencies: [porte_industrial_foregoing]
+    title: {fr: "Terminé : Usine végétale", en: "Done: The living factory"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: industrialforegoing:machine_frame_simple
+    description:
+      fr:
+        - "Le chapitre &eUsine végétale&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eThe living factory&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_haute_technologie
+    x: 5
+    y: 0
+    shape: gear
+    dependencies: [haute_technologie:intro]
+    title: {fr: "Haute technologie", en: "High technology"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: oritech:atomic_forge_block
+    description:
+      fr:
+        - "Porte de la branche &eHaute technologie&r : Oritech, Alchemistry, NuclearCraft, réseaux neuronaux, Draconic Evolution."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eHigh technology&r branch: Oritech, Alchemistry, NuclearCraft, neural networks, Draconic Evolution."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_haute_technologie
+    x: 5
+    y: 1
+    shape: diamond
+    dependencies: [porte_haute_technologie]
+    title: {fr: "Terminé : Haute technologie", en: "Done: High technology"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: oritech:atomic_forge_block
+    description:
+      fr:
+        - "Le chapitre &eHaute technologie&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eHigh technology&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_alchimie
+    x: 6
+    y: 0
+    shape: gear
+    dependencies: [alchimie:intro]
+    title: {fr: "L'atome en main", en: "The atom in hand"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: alchemistry:dissolver
+    description:
+      fr:
+        - "Porte de la branche &eL'atome en main&r : Alchemistry : dissolveur, combineur, compacteur, fission et fusion."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eThe atom in hand&r branch: Alchemistry: dissolver, combiner, compactor, fission and fusion."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_alchimie
+    x: 6
+    y: 1
+    shape: diamond
+    dependencies: [porte_alchimie]
+    title: {fr: "Terminé : L'atome en main", en: "Done: The atom in hand"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: alchemistry:dissolver
+    description:
+      fr:
+        - "Le chapitre &eL'atome en main&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eThe atom in hand&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_source
+    x: 0
+    y: 2
+    shape: gear
+    dependencies: [source:intro]
+    title: {fr: "Le Chant de la Source", en: "The Song of the Source"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: ars_nouveau:source_gem
+    description:
+      fr:
+        - "Porte de la branche &eLe Chant de la Source&r : Ars Nouveau, la voix des Architectes."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eThe Song of the Source&r branch: Ars Nouveau, the voice of the Architects."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_source
+    x: 0
+    y: 3
+    shape: diamond
+    dependencies: [porte_source]
+    title: {fr: "Terminé : Le Chant de la Source", en: "Done: The Song of the Source"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: ars_nouveau:source_gem
+    description:
+      fr:
+        - "Le chapitre &eLe Chant de la Source&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eThe Song of the Source&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_botania
+    x: 1
+    y: 2
+    shape: gear
+    dependencies: [botania:intro]
+    title: {fr: "Fleurs et mana", en: "Flowers and mana"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: botania:lexicon
+    description:
+      fr:
+        - "Porte de la branche &eFleurs et mana&r : Botania : fleurs magiques, mana, manasteel et terrasteel."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eFlowers and mana&r branch: Botania: magic flowers, mana, manasteel and terrasteel."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_botania
+    x: 1
+    y: 3
+    shape: diamond
+    dependencies: [porte_botania]
+    title: {fr: "Terminé : Fleurs et mana", en: "Done: Flowers and mana"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: botania:lexicon
+    description:
+      fr:
+        - "Le chapitre &eFleurs et mana&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eFlowers and mana&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_esprits
+    x: 2
+    y: 2
+    shape: gear
+    dependencies: [esprits:intro]
+    title: {fr: "Les Veilleurs", en: "The Watchers"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: occultism:dictionary_of_spirits
+    description:
+      fr:
+        - "Porte de la branche &eLes Veilleurs&r : Occultism, les esprits qui travaillent pour vous."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eThe Watchers&r branch: Occultism, the spirits that work for you."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_esprits
+    x: 2
+    y: 3
+    shape: diamond
+    dependencies: [porte_esprits]
+    title: {fr: "Terminé : Les Veilleurs", en: "Done: The Watchers"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: occultism:dictionary_of_spirits
+    description:
+      fr:
+        - "Le chapitre &eLes Veilleurs&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eThe Watchers&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_arcanus
+    x: 3
+    y: 2
+    shape: gear
+    dependencies: [arcanus:intro]
+    title: {fr: "Arcanes interdites", en: "Forbidden arcana"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: forbidden_arcanus:rune_block
+    description:
+      fr:
+        - "Porte de la branche &eArcanes interdites&r : Forbidden and Arcanus, Apothic Enchanting."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eForbidden arcana&r branch: Forbidden and Arcanus, Apothic Enchanting."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_arcanus
+    x: 3
+    y: 3
+    shape: diamond
+    dependencies: [porte_arcanus]
+    title: {fr: "Terminé : Arcanes interdites", en: "Done: Forbidden arcana"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: forbidden_arcanus:rune_block
+    description:
+      fr:
+        - "Le chapitre &eArcanes interdites&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eForbidden arcana&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_ames_sorts
+    x: 4
+    y: 2
+    shape: gear
+    dependencies: [ames_sorts:intro]
+    title: {fr: "Âmes et sortilèges", en: "Souls and Spells"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: malum:soul_stained_steel_ingot
+    description:
+      fr:
+        - "Porte de la branche &eÂmes et sortilèges&r : Malum et Iron's Spells, la Résonance de combat."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eSouls and Spells&r branch: Malum and Iron's Spells, the Resonance of battle."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_ames_sorts
+    x: 4
+    y: 3
+    shape: diamond
+    dependencies: [porte_ames_sorts]
+    title: {fr: "Terminé : Âmes et sortilèges", en: "Done: Souls and Spells"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: malum:soul_stained_steel_ingot
+    description:
+      fr:
+        - "Le chapitre &eÂmes et sortilèges&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eSouls and Spells&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_poulets
+    x: 5
+    y: 2
+    shape: gear
+    dependencies: [poulets:intro]
+    title: {fr: "Poulets d'Ysora", en: "Ysora's Chickens"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: chickens:roost
+    description:
+      fr:
+        - "Porte de la branche &ePoulets d'Ysora&r : Une basse-cour qui pond des ressources."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eYsora's Chickens&r branch: A henhouse that lays resources."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_poulets
+    x: 5
+    y: 3
+    shape: diamond
+    dependencies: [porte_poulets]
+    title: {fr: "Terminé : Poulets d'Ysora", en: "Done: Ysora's Chickens"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: chickens:roost
+    description:
+      fr:
+        - "Le chapitre &ePoulets d'Ysora&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eYsora's Chickens&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_agriculture
+    x: 6
+    y: 2
+    shape: gear
+    dependencies: [agriculture:intro]
+    title: {fr: "Semer sur la cendre", en: "Sowing on ash"}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: minecraft:wheat
+    description:
+      fr:
+        - "Porte de la branche &eSemer sur la cendre&r : Serres, cuisine, élevage et ressources vivantes."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eSowing on ash&r branch: Greenhouses, cooking, husbandry and living resources."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_agriculture
+    x: 6
+    y: 3
+    shape: diamond
+    dependencies: [porte_agriculture]
+    title: {fr: "Terminé : Semer sur la cendre", en: "Done: Sowing on ash"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: minecraft:wheat
+    description:
+      fr:
+        - "Le chapitre &eSemer sur la cendre&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eSowing on ash&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: porte_espace
+    x: 7
+    y: 2
+    shape: gear
+    dependencies: [espace:intro]
+    title: {fr: "L'Espace", en: Space}
+    subtitle: {fr: "Ouvrir la branche", en: "Open the branch"}
+    icon: ad_astra:tier_1_rocket
+    description:
+      fr:
+        - "Porte de la branche &eL'Espace&r : Fusées, oxygène, métaux d'ailleurs."
+        - ""
+        - "Cochez-la une fois l'entrée du chapitre franchie. La feuille de route garde ainsi la trace des branches que vous avez ouvertes."
+      en:
+        - "Gate of the &eSpace&r branch: Rockets, oxygen, metals from elsewhere."
+        - ""
+        - "Tick it once you have gone through the chapter's entrance. The roadmap keeps track of the branches you have opened this way."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 10}
+
+  - id: trophee_espace
+    x: 7
+    y: 3
+    shape: diamond
+    dependencies: [porte_espace]
+    title: {fr: "Terminé : L'Espace", en: "Done: Space"}
+    subtitle: {fr: "Branche terminée", en: "Branch completed"}
+    icon: ad_astra:tier_1_rocket
+    description:
+      fr:
+        - "Le chapitre &eL'Espace&r est terminé."
+        - ""
+        - "Cochez ce trophée quand sa dernière quête est faite. Il ne débloque rien : c'est la trace de votre travail."
+      en:
+        - "The &eSpace&r chapter is done."
+        - ""
+        - "Tick this trophy when its last quest is done. It unlocks nothing: it is the mark of your work."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {credits: 2}
+      - {type: xp_levels, amount: 1}

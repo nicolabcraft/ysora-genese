@@ -2,6 +2,7 @@ id: oeuvre_archive
 group: oeuvres
 icon: gscore:open_archive
 order: 5
+layout: dense
 title: {fr: "L'Archive ouverte", en: "The Open Archive"}
 subtitle: {fr: "Lire enfin ce que les Architectes ont écrit", en: "Finally reading what the Architects wrote"}
 quests:
@@ -34,6 +35,8 @@ quests:
       - {credits: 2}
 
   - id: plan
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le plan de l'archive", en: "The archive's plan"}
     subtitle: {fr: "Décoder, graver, calculer", en: "Decode, engrave, compute"}
@@ -73,6 +76,7 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: impressions
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Imprimés de l'inscripteur", en: "Inscriber prints"}
     subtitle: {fr: "Quatre et quatre", en: "Four and four"}
@@ -122,6 +126,8 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: ordinateurs
+    shape: hexagon
+    size: 1.5
     dependencies: [plan]
     title: {fr: "Deux ordinateurs avancés", en: "Two advanced computers"}
     subtitle: {fr: "CC: Tweaked", en: "CC: Tweaked"}
@@ -223,3 +229,63 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 10}
+
+  - id: ecran
+    dependencies: [ordinateurs]
+    title: {fr: "Un mur d'écrans", en: "A wall of screens"}
+    icon: computercraft:monitor_advanced
+    description:
+      fr:
+        - "Des &emoniteurs avancés&r, assemblés en mur, affichent ce qu'un ordinateur leur envoie : couleurs, touches tactiles, tout y passe. L'archive y lira ses fragments."
+        - ""
+        - "Quatre moniteurs forment déjà un petit tableau de bord."
+      en:
+        - "&eAdvanced monitors&r, assembled into a wall, display what a computer sends them: colours, touch keys, everything. The archive will read its fragments there."
+        - ""
+        - "Four monitors already make a small dashboard."
+    tasks:
+      - {type: item, item: computercraft:monitor_advanced, count: 4}
+    rewards:
+      - {credits: 3}
+      - {type: xp, amount: 40}
+
+  - id: lecteur
+    size: 0.5
+    dependencies: [ordinateurs]
+    title: {fr: "Un lecteur de disquettes", en: "A disk drive"}
+    icon: computercraft:disk_drive
+    optional: true
+    description:
+      fr:
+        - "Un &electeur de disquettes&r et une &edisquette&r : le moyen le plus simple de porter un programme d'un ordinateur à l'autre. Écrivez le script de lecture de l'archive une fois, copiez-le partout."
+        - ""
+        - "Les ordinateurs avancés ne manquent jamais de place pour ça."
+      en:
+        - "A &edisk drive&r and a &efloppy disk&r: the simplest way to carry a program from one computer to another. Write the archive's reading script once, copy it everywhere."
+        - ""
+        - "Advanced computers never lack room for it."
+    tasks:
+      - {type: item, item: computercraft:disk_drive}
+      - {type: item, item: computercraft:disk}
+    rewards:
+      - {credits: 3}
+      - {type: xp, amount: 40}
+
+  - id: logique
+    dependencies: [impressions]
+    title: {fr: "Les processeurs logiques", en: "The logic processors"}
+    icon: ae2:logic_processor
+    description:
+      fr:
+        - "Le &eprocesseur logique&r d'AE2 assemble un circuit imprimé de logique, du silicium et de la redstone. Il entre dans bien des machines du réseau, et dans l'inscripteur qui grave vos plaques."
+        - ""
+        - "Quelques-uns d'avance, car l'inscripteur n'en finit pas."
+      en:
+        - "AE2's &elogic processor&r assembles a printed logic circuit, silicon and redstone. It goes into many network machines, and into the inscriber that engraves your plates."
+        - ""
+        - "A few ahead of time, as the inscriber never stops."
+    tasks:
+      - {type: item, item: ae2:logic_processor, count: 4}
+    rewards:
+      - {credits: 3}
+      - {type: xp, amount: 40}

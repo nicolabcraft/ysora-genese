@@ -2,6 +2,7 @@ id: hydrosphere
 group: histoire
 icon: immersiveengineering:ingot_steel
 order: 3
+layout: dense
 title: {fr: "Ère 2 : Hydrosphère", en: "Era 2: Hydrosphere"}
 subtitle: {fr: "Acier, courant et pression", en: "Steel, current and pressure"}
 quests:
@@ -51,6 +52,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: courant
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le premier courant", en: "The first current"}
     icon: createaddition:alternator
@@ -144,6 +147,8 @@ quests:
       - {type: xp, amount: 30}
 
   - id: acier
+    shape: hexagon
+    size: 1.5
     dependencies: [haut_fourneau]
     title: {fr: "L'acier", en: "Steel"}
     icon: immersiveengineering:ingot_steel
@@ -163,6 +168,7 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: marteau_ie
+    shape: octagon
     dependencies: [acier]
     title: {fr: "Le marteau d'ingénieur", en: "The engineer's hammer"}
     icon: immersiveengineering:hammer
@@ -382,6 +388,7 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: ext_logistique
+    shape: gear
     dependencies: [circuit]
     optional: true
     title: {fr: "Pour aller plus loin : Réseaux et routeurs", en: "Going further: Networks and routers"}
@@ -398,6 +405,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_undergarden
+    shape: gear
     dependencies: [circuit]
     optional: true
     title: {fr: "Pour aller plus loin : Le Sous-Jardin", en: "Going further: The Undergarden"}
@@ -412,3 +420,118 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: createaddition_iron_wire
+    dependencies: [courant]
+    title: {fr: "Fil de fer", en: "Iron wire"}
+    icon: createaddition:iron_wire
+    description:
+      fr:
+        - "Le &elaminoir&r de Create Addition étire un lingot en fil. Donnez-lui de la rotation, un lingot de fer : le premier &efil de fer&r sort, maillon des bobines, des connecteurs et des câbles."
+        - ""
+        - "Sans lui, pas d'électricité maîtrisée : l'alternateur de cette ère en a besoin."
+      en:
+        - "Create Addition's &erolling mill&r stretches an ingot into wire. Give it rotation and an iron ingot: the first &eiron wire&r comes out, link of coils, connectors and cables."
+        - ""
+        - "Without it, no controlled electricity: this era's alternator needs it."
+    tasks:
+      - {type: item, item: createaddition:iron_wire}
+    rewards:
+      - {type: item, item: minecraft:iron_ingot, count: 2}
+
+  - id: immersiveengineering_alloybrick
+    dependencies: [marteau_ie]
+    title: {fr: "Le four à alliages", en: "The alloy kiln"}
+    icon: immersiveengineering:alloy_smelter
+    description:
+      fr:
+        - "Un multibloc d'&eImmersive Engineering&r qui fond deux métaux en un alliage, comme l'électrum ou le constantan. On le construit avec des &ebriques d'alliage&r et se referme d'un coup de &emarteau d'ingénieur&r sur la structure."
+        - ""
+        - "Huit briques suffisent pour la structure. La recette des briques est dans JEI."
+      en:
+        - "An &eImmersive Engineering&r multiblock that melts two metals into an alloy, such as electrum or constantan. It is built with &ealloy bricks&r and sealed with a stroke of the &eengineer's hammer&r on the structure."
+        - ""
+        - "Eight bricks are enough for the structure. The brick recipe is in JEI."
+    tasks:
+      - {type: item, item: immersiveengineering:alloybrick, count: 8}
+    rewards:
+      - {type: item, item: minecraft:coal_block, count: 1}
+
+  - id: roulement
+    dependencies: [acier, atmosphere:toles]
+    title: {fr: "Roulements de précision", en: "Precision bearings"}
+    icon: gscore:precision_bearing
+    description:
+      fr:
+        - "Quatre pépites d'acier autour d'une tôle de laiton : deux &eroulements de précision&r. Rien de spectaculaire, mais le servo-actionneur ne tourne pas sans eux."
+        - ""
+        - "Le laiton vient du chapitre précédent, l'acier de votre haut fourneau."
+      en:
+        - "Four steel nuggets around a brass sheet: two &eprecision bearings&r. Nothing spectacular, but the servo actuator does not turn without them."
+        - ""
+        - "The brass comes from the previous chapter, the steel from your blast furnace."
+    tasks:
+      - {type: item, item: gscore:precision_bearing, count: 2}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}
+
+  - id: bobine
+    dependencies: [courant]
+    title: {fr: "Bobine de cuivre", en: "Copper spool"}
+    icon: createaddition:copper_spool
+    description:
+      fr:
+        - "Du fil de cuivre enroulé serré : la &ebobine de cuivre&r de Create Addition. Elle entre dans les moteurs électriques et dans l'assemblage du servo-actionneur."
+        - ""
+        - "Le laminoir fait le fil, vos mains font le reste."
+      en:
+        - "Copper wire wound tight: Create Addition's &ecopper spool&r. It goes into electric motors and into the servo actuator's assembly."
+        - ""
+        - "The rolling mill makes the wire, your hands do the rest."
+    tasks:
+      - {type: item, item: createaddition:copper_spool}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}
+
+  - id: servo
+    shape: hexagon
+    size: 1.5
+    dependencies: [roulement, bobine, circuit]
+    title: {fr: "Le servo-actionneur", en: "The servo actuator"}
+    subtitle: {fr: "Assemblage séquencé", en: "Sequenced assembly"}
+    icon: gscore:servo_actuator
+    description:
+      fr:
+        - "Un composant que le Cœur n'exige pas, mais que tout le reste réclame : une &eplaque d'acier&r, un &eroulement de précision&r, une &ebobine de cuivre&r et un &ecircuit à lampes&r, assemblés en séquence sur un tapis Create, puis un coup de presse."
+        - ""
+        - "Le &ebras mécanique&r de Create et le &eRobit&r de Mekanism l'exigent à la place d'un composant plus simple. Fabriquez-en d'avance."
+      en:
+        - "A component the Core does not demand, but everything else asks for: a &esteel plate&r, a &eprecision bearing&r, a &ecopper spool&r and a &evalve circuit&r, assembled in sequence on a Create belt, then a stroke of the press."
+        - ""
+        - "Create's &emechanical arm&r and Mekanism's &eRobit&r demand it in place of a simpler part. Make some ahead of time."
+    tasks:
+      - {type: item, item: gscore:servo_actuator}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: bras
+    dependencies: [servo]
+    title: {fr: "Le bras mécanique", en: "The mechanical arm"}
+    icon: create:mechanical_arm
+    description:
+      fr:
+        - "Le &ebras mécanique&r de Create prend un objet ici, le pose là. Reliez-le à une rotation, réglez ses points de départ et d'arrivée avec la clé, et il alimente un coffre, une machine, un tapis."
+        - ""
+        - "C'est lui qui transforme une suite de machines en vraie chaîne de production."
+      en:
+        - "Create's &emechanical arm&r takes an item here, puts it there. Link it to a rotation, set its start and end points with the wrench, and it feeds a chest, a machine, a belt."
+        - ""
+        - "It is what turns a row of machines into a real production line."
+    tasks:
+      - {type: item, item: create:mechanical_arm}
+    rewards:
+      - {type: xp, amount: 35}
+      - {credits: 1}

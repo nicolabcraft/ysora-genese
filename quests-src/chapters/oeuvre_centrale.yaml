@@ -2,6 +2,7 @@ id: oeuvre_centrale
 group: oeuvres
 icon: gscore:magnetosphere_plant
 order: 4
+layout: dense
 title: {fr: "La Centrale", en: "The Power Plant"}
 subtitle: {fr: "Quatre stabilisateurs pour retenir les tempêtes", en: "Four stabilizers to hold back the storms"}
 quests:
@@ -34,6 +35,8 @@ quests:
       - {credits: 1}
 
   - id: plan
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le plan de la centrale", en: "The plant's plan"}
     subtitle: {fr: "Stabiliser, alimenter, charger", en: "Stabilize, fuel, charge"}
@@ -106,6 +109,7 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: reacteur
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Le multibloc de fission", en: "The fission multiblock"}
     subtitle: {fr: "De la chaleur sans fin", en: "Heat without end"}
@@ -225,3 +229,63 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 8}
+
+  - id: carcasse
+    shape: octagon
+    dependencies: [reacteur]
+    title: {fr: "La carcasse du réacteur", en: "The reactor shell"}
+    icon: mekanismgenerators:fission_reactor_casing
+    description:
+      fr:
+        - "Le réacteur de fission de &eMekanism Generators&r est un multibloc creux : une &ecarcasse&r de blocs fermée, des ports aux endroits voulus, du combustible dedans. Une fuite, et il ne démarre pas."
+        - ""
+        - "Seize blocs de carcasse de plus pour commencer le gros œuvre."
+      en:
+        - "The &eMekanism Generators&r fission reactor is a hollow multiblock: a closed &eshell&r of blocks, ports where needed, fuel inside. One gap, and it will not start."
+        - ""
+        - "Sixteen more shell blocks to start the main structure."
+    tasks:
+      - {type: item, item: mekanismgenerators:fission_reactor_casing, count: 16}
+    rewards:
+      - {credits: 3}
+      - {type: xp, amount: 40}
+
+  - id: barres
+    dependencies: [carcasse]
+    title: {fr: "Les barres de contrôle", en: "The control rods"}
+    icon: mekanismgenerators:control_rod_assembly
+    description:
+      fr:
+        - "Les &ebarres de contrôle&r descendent dans le cœur du réacteur et freinent la réaction. Plus elles sont enfoncées, plus le réacteur tourne bas."
+        - ""
+        - "Une centrale sans barres n'est pas une centrale : c'est une bombe. Placez-en avant de charger le combustible."
+      en:
+        - "&eControl rods&r descend into the reactor core and slow the reaction. The further in they go, the lower the reactor runs."
+        - ""
+        - "A plant with no rods is no plant: it is a bomb. Place them before loading the fuel."
+    tasks:
+      - {type: item, item: mekanismgenerators:control_rod_assembly}
+    rewards:
+      - {credits: 3}
+      - {type: xp, amount: 40}
+
+  - id: adaptateur
+    size: 0.5
+    dependencies: [carcasse]
+    title: {fr: "L'arrêt d'urgence", en: "The emergency stop"}
+    icon: mekanismgenerators:fission_reactor_logic_adapter
+    optional: true
+    description:
+      fr:
+        - "L'&eadaptateur logique&r relie le réacteur à la redstone : il peut couper la réaction sur un signal de température, de déchets ou de combustible. Un réacteur sans lui est un pari."
+        - ""
+        - "Câblez-le à un levier d'arrêt d'urgence, à portée de main du poste de contrôle."
+      en:
+        - "The &elogic adapter&r links the reactor to redstone: it can cut the reaction on a temperature, waste or fuel signal. A reactor without one is a gamble."
+        - ""
+        - "Wire it to an emergency-stop lever, within reach of the control station."
+    tasks:
+      - {type: item, item: mekanismgenerators:fission_reactor_logic_adapter}
+    rewards:
+      - {credits: 3}
+      - {type: xp, amount: 40}

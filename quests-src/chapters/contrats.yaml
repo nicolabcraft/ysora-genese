@@ -2,6 +2,7 @@ id: contrats
 group: helion
 icon: gscore:helion_credit
 order: 0
+layout: dense
 title: {fr: "Contrats Hélion", en: "Helion Contracts"}
 subtitle: {fr: "Livrer, être payé, ne pas poser de questions", en: "Deliver, get paid, ask no questions"}
 quests:
@@ -32,6 +33,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: reglement
+    shape: hexagon
+    size: 1.5
     dependencies: [balise]
     title: {fr: "Règlement des contrats", en: "Contract rules"}
     icon: minecraft:writable_book
@@ -419,6 +422,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: boutique
+    shape: hexagon
+    size: 1.5
     dependencies: [reglement]
     title: {fr: "La boutique du Consortium", en: "The Consortium shop"}
     icon: minecraft:chest
@@ -540,3 +545,162 @@ quests:
       - {type: "item", item: "gscore:helion_credit", count: 30, consume: true}
     rewards:
       - {type: "item", item: "apotheosis:gem_dust", count: 16}
+
+  - id: c_zinc
+    dependencies: [rep_bronze]
+    title: {fr: "Contrat : zinc", en: "Contract: zinc"}
+    icon: create:zinc_ingot
+    repeatable: true
+    description:
+      fr:
+        - "Le &ezinc&r, discret, indispensable : il dore le laiton et protège l'acier. Le Consortium en prend &e64 lingots&r par lot."
+        - ""
+        - "Une chaîne de broyage et de four suffit, branchée sur le tamis de fer."
+      en:
+        - "&eZinc&r, discreet and indispensable: it gilds brass and protects steel. The Consortium takes &e64 ingots&r per lot."
+        - ""
+        - "A crushing and furnace line is enough, hooked to the iron sieve."
+    tasks:
+      - {type: item, item: "#c:ingots/zinc", count: 64, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 6}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: c_roulements
+    dependencies: [rep_bronze, hydrosphere:roulement]
+    title: {fr: "Contrat : roulements de précision", en: "Contract: precision bearings"}
+    icon: gscore:precision_bearing
+    repeatable: true
+    description:
+      fr:
+        - "Le Consortium achète des &eroulements de précision&r : &e32 pièces&r par lot, pour ses ateliers d'orbite. Il ne dit pas ce qu'il en fait."
+        - ""
+        - "Quatre pépites d'acier et une tôle de laiton en donnent deux. Une presse et un tapis alimentent la série."
+      en:
+        - "The Consortium buys &eprecision bearings&r: &e32 pieces&r per lot, for its orbital workshops. It does not say what it does with them."
+        - ""
+        - "Four steel nuggets and a brass sheet make two. A press and a belt feed the run."
+    tasks:
+      - {type: item, item: gscore:precision_bearing, count: 32, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 8}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: c_osmium
+    dependencies: [rep_argent, biosphere:osmium]
+    title: {fr: "Contrat : osmium", en: "Contract: osmium"}
+    icon: mekanism:ingot_osmium
+    repeatable: true
+    description:
+      fr:
+        - "L'&eosmium&r est plus lourd que l'acier et bien moins courant. Le Consortium en prend &e64 lingots&r par lot, à un tarif qui monte."
+        - ""
+        - "La chambre de purification multiplie le minerai : voyez le chapitre Biosphère."
+      en:
+        - "&eOsmium&r is heavier than steel and far less common. The Consortium takes &e64 ingots&r per lot, at a rising rate."
+        - ""
+        - "The purification chamber multiplies the ore: see the Biosphere chapter."
+    tasks:
+      - {type: item, item: "#c:ingots/osmium", count: 64, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 12}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: c_servo
+    dependencies: [rep_argent, hydrosphere:servo]
+    title: {fr: "Contrat : servo-actionneurs", en: "Contract: servo actuators"}
+    icon: gscore:servo_actuator
+    repeatable: true
+    description:
+      fr:
+        - "Le Consortium veut &e8 servo-actionneurs&r par lot. Il n'en saura rien de plus : il vous dit qu'il les revend à des gens qui construisent des bras mécaniques."
+        - ""
+        - "Une ligne d'assemblage séquencé Create tient la cadence sans surveillance."
+      en:
+        - "The Consortium wants &e8 servo actuators&r per lot. It will tell you nothing more: it says it resells them to people who build mechanical arms."
+        - ""
+        - "A Create sequenced assembly line keeps the pace unattended."
+    tasks:
+      - {type: item, item: gscore:servo_actuator, count: 8, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 16}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: c_ysorite
+    dependencies: [rep_argent, oeuvre_mine:ysorite]
+    title: {fr: "Contrat : ysorite", en: "Contract: ysorite"}
+    icon: gscore:ysorite_ingot
+    repeatable: true
+    description:
+      fr:
+        - "Un lingot d'&eysorite&r vaut son pesant de crédits : le Consortium en veut &e16&r par lot. Forgez-les au four à arc, avec du nickel et du coke en poudre."
+        - ""
+        - "La grande mine d'ysorite a son chapitre : tout le procédé y est."
+      en:
+        - "An &eysorite&r ingot is worth its weight in credits: the Consortium wants &e16&r per lot. Forge them in the arc furnace, with nickel and coke powder."
+        - ""
+        - "The great ysorite mine has its chapter: the whole process is there."
+    tasks:
+      - {type: item, item: gscore:ysorite_ingot, count: 16, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 14}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: c_graine
+    dependencies: [rep_or, biosphere:graine]
+    title: {fr: "Contrat : graines de biosphère", en: "Contract: biosphere seeds"}
+    icon: gscore:biosphere_seed
+    repeatable: true
+    description:
+      fr:
+        - "Le Consortium s'intéresse à vos &egraines de biosphère&r : &e8 pièces&r par lot. Il appelle cela « matériel agricole expérimental »."
+        - ""
+        - "Chaque graine demande du travail d'Ars Nouveau et de Mekanism : une chaîne automatisée en vaut la peine."
+      en:
+        - "The Consortium is interested in your &ebiosphere seeds&r: &e8 pieces&r per lot. It calls this \"experimental agricultural equipment\"."
+        - ""
+        - "Each seed needs Ars Nouveau and Mekanism work: an automated line is worth it."
+    tasks:
+      - {type: item, item: gscore:biosphere_seed, count: 8, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 20}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: c_bobine
+    dependencies: [rep_or, magnetosphere:bobine]
+    title: {fr: "Contrat : bobines magnétiques", en: "Contract: magnetic coils"}
+    icon: gscore:magnetic_coil
+    repeatable: true
+    description:
+      fr:
+        - "&e8 bobines magnétiques&r par lot : le Consortium les place dans ses stations d'orbite, là où les tempêtes solaires frappent."
+        - ""
+        - "Le prix est à la hauteur du travail : processeurs ioniques, alliage de Résonance, électroaimants."
+      en:
+        - "&e8 magnetic coils&r per lot: the Consortium places them in its orbital stations, where solar storms strike."
+        - ""
+        - "The price matches the work: ionic processors, Resonance alloy, electromagnets."
+    tasks:
+      - {type: item, item: gscore:magnetic_coil, count: 8, consume: true}
+    rewards:
+      - {type: item, item: gscore:helion_credit, count: 24}
+      - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
+
+  - id: achat_diamant
+    dependencies: [rep_argent, boutique]
+    title: {fr: "Achat : diamants", en: "Purchase: diamonds"}
+    icon: minecraft:diamond
+    repeatable: true
+    description:
+      fr:
+        - "Deux &ediamants&r, pour ceux qui n'ont pas trouvé la veine. Le Consortium les vend sans commentaire, au prix de &e40 crédits&r."
+        - ""
+        - "Ce n'est pas un composant d'ère : le règlement l'interdit. C'est un luxe."
+      en:
+        - "Two &ediamonds&r, for those who have not found the vein. The Consortium sells them without comment, at a price of &e40 credits&r."
+        - ""
+        - "It is no era component: the rules forbid it. It is a luxury."
+    tasks:
+      - {type: item, item: gscore:helion_credit, count: 40, consume: true}
+    rewards:
+      - {type: item, item: minecraft:diamond, count: 2}

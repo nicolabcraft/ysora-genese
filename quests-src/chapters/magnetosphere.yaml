@@ -2,6 +2,7 @@ id: magnetosphere
 group: histoire
 icon: gscore:magnetic_coil
 order: 5
+layout: dense
 title: {fr: "Ère 4 : Magnétosphère", en: "Era 4: Magnetosphere"}
 subtitle: {fr: "Arrêter les tempêtes solaires", en: "Stopping the solar storms"}
 quests:
@@ -55,6 +56,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: quartz
+    shape: octagon
     dependencies: [meteorite]
     title: {fr: "Quartz certus", en: "Certus quartz"}
     icon: ae2:certus_quartz_crystal
@@ -135,6 +137,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reseau
+    shape: hexagon
+    size: 1.5
     dependencies: [processeur]
     title: {fr: "Le réseau ME", en: "The ME network"}
     icon: ae2:controller
@@ -172,6 +176,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: nether
+    shape: hexagon
+    size: 1.5
     dependencies: [tempetes]
     title: {fr: "Le Manteau d'Ysora", en: "Ysora's Mantle"}
     icon: minecraft:netherrack
@@ -210,6 +216,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ames
+    shape: octagon
     dependencies: [nether]
     title: {fr: "Acier d'âme", en: "Soul steel"}
     icon: malum:soul_stained_steel_ingot
@@ -228,6 +235,8 @@ quests:
       - {type: xp, amount: 70}
 
   - id: arcane
+    shape: hexagon
+    size: 1.5
     dependencies: [tempetes]
     title: {fr: "Essence arcanique", en: "Arcane essence"}
     icon: irons_spellbooks:arcane_essence
@@ -296,6 +305,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: circuits_av
+    shape: octagon
     dependencies: [tempetes]
     title: {fr: "Circuits avancés", en: "Advanced circuits"}
     icon: mekanism:advanced_control_circuit
@@ -356,7 +366,7 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: palier4
-    dependencies: [bobine, circuits_av, reseau, gardien_cratere, oeuvre_arche:oeuvre]
+    dependencies: [bobine, circuits_av, reseau, gardien_cratere, oeuvre_arche:oeuvre, coeur_gardien]
     title: {fr: "Magnétosphère", en: "Magnetosphere"}
     subtitle: {fr: "Palier 4 du Cœur", en: "Core stage 4"}
     icon: gscore:genesis_core
@@ -384,6 +394,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ext_stockage
+    shape: gear
     dependencies: [reseau]
     optional: true
     title: {fr: "Pour aller plus loin : Stockage, les extensions", en: "Going further: Storage, the extensions"}
@@ -400,6 +411,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_integrated
+    shape: gear
     dependencies: [circuits_av]
     optional: true
     title: {fr: "Pour aller plus loin : Réseau logique", en: "Going further: Logic network"}
@@ -416,6 +428,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_arcanus
+    shape: gear
     dependencies: [arcane]
     optional: true
     title: {fr: "Pour aller plus loin : Arcanes interdites", en: "Going further: Forbidden arcana"}
@@ -432,6 +445,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_psi
+    shape: gear
     dependencies: [alliage]
     optional: true
     title: {fr: "Pour aller plus loin : Sorts programmés", en: "Going further: Programmed spells"}
@@ -448,6 +462,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_sang
+    shape: gear
     dependencies: [nether]
     optional: true
     title: {fr: "Pour aller plus loin : Sang et reliques", en: "Going further: Blood and relics"}
@@ -464,6 +479,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_manteau
+    shape: gear
     dependencies: [nether]
     optional: true
     title: {fr: "Pour aller plus loin : Le Manteau, enrichi", en: "Going further: The enriched Mantle"}
@@ -480,6 +496,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_explorateur
+    shape: gear
     dependencies: [tempetes]
     optional: true
     title: {fr: "Pour aller plus loin : Outils d'explorateur", en: "Going further: Explorer's tools"}
@@ -496,6 +513,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_powah
+    shape: gear
     dependencies: [processeur]
     optional: true
     title: {fr: "Pour aller plus loin : Énergie en cristaux", en: "Going further: Crystal power"}
@@ -512,6 +530,7 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_alchimie
+    shape: gear
     dependencies: [processeur]
     optional: true
     title: {fr: "Pour aller plus loin : L'atome en main", en: "Going further: The atom in hand"}
@@ -526,3 +545,161 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
+
+  - id: charger
+    dependencies: [quartz]
+    title: {fr: "Le chargeur", en: "The charger"}
+    icon: ae2:charger
+    description:
+      fr:
+        - "Le &echargeur&r d'AE2 électrise un cristal de quartz certus : il devient un &equartz certus chargé&r, plus riche en énergie. Il lui faut du courant et un peu de patience."
+        - ""
+        - "Ce quartz chargé est la base du fluix, et de bien des composants du réseau."
+      en:
+        - "AE2's &echarger&r energises a certus quartz crystal: it becomes &echarged certus quartz&r, richer in energy. It needs power and a little patience."
+        - ""
+        - "This charged quartz is the base of fluix, and of many network components."
+    tasks:
+      - {type: item, item: ae2:charger}
+    rewards:
+      - {type: xp, amount: 40}
+      - {credits: 1}
+
+  - id: fluix
+    dependencies: [charger, nether]
+    title: {fr: "Le cristal de fluix", en: "Fluix crystal"}
+    icon: ae2:fluix_crystal
+    description:
+      fr:
+        - "Un &equartz chargé&r, de la &eredstone&r et du &equartz du Nether&r jetés ensemble dans l'eau : le liquide les lie en &efluix&r. C'est le matériau des câbles et des composants avancés d'AE2."
+        - ""
+        - "Le quartz du Nether vient du Manteau d'Ysora : voir la quête du même nom."
+      en:
+        - "A &echarged quartz&r, &eredstone&r and &enether quartz&r thrown into water together: the liquid binds them into &efluix&r. It is the material of AE2's cables and advanced components."
+        - ""
+        - "Nether quartz comes from Ysora's Mantle: see the quest of the same name."
+    tasks:
+      - {type: item, item: ae2:fluix_crystal}
+    rewards:
+      - {type: xp, amount: 45}
+      - {credits: 1}
+
+  - id: disque
+    dependencies: [reseau]
+    title: {fr: "Un disque pour le réseau", en: "A disk for the network"}
+    icon: ae2:drive
+    description:
+      fr:
+        - "Le contrôleur fait le réseau ; le &electeur de disque&r en donne la capacité. Glissez-y une &ecellule de stockage 1k&r, et votre réseau garde enfin des objets."
+        - ""
+        - "Les cellules grandissent avec les composants que vous maîtrisez : commencez petit."
+      en:
+        - "The controller makes the network; the &edrive&r gives it capacity. Slide a &e1k storage cell&r into it, and your network finally keeps items."
+        - ""
+        - "Cells grow with the components you master: start small."
+    tasks:
+      - {type: item, item: ae2:drive}
+      - {type: item, item: ae2:item_storage_cell_1k}
+    rewards:
+      - {type: xp, amount: 45}
+      - {credits: 1}
+
+  - id: terminal
+    size: 0.5
+    dependencies: [disque]
+    title: {fr: "Le terminal", en: "The terminal"}
+    icon: ae2:terminal
+    optional: true
+    description:
+      fr:
+        - "Le &eterminal&r est la fenêtre du réseau : tout ce qu'il garde y est listé, triable, récupérable d'un clic. Raccordez-le au câble, et votre entrepôt tient dans une seule interface."
+        - ""
+        - "&6Astuce&r : posez-en un près de chaque atelier."
+      en:
+        - "The &eterminal&r is the network's window: everything it holds is listed there, sortable, retrievable in one click. Connect it to the cable, and your warehouse fits in a single interface."
+        - ""
+        - "&6Tip&r: put one near each workshop."
+    tasks:
+      - {type: item, item: ae2:terminal}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}
+
+  - id: autel_esprits
+    dependencies: [ames]
+    title: {fr: "L'autel d'esprits", en: "The spirit altar"}
+    icon: malum:spirit_altar
+    description:
+      fr:
+        - "L'&eautel d'esprits&r est le cœur de &eMalum&r : il infuse des objets avec les esprits que vous récoltez sur les créatures vaincues. Sans lui, l'acier d'âme n'est qu'un début."
+        - ""
+        - "Les esprits ne se gardent pas à main nue : rangez-les dans des supports prévus pour cela."
+      en:
+        - "The &espirit altar&r is the heart of &eMalum&r: it infuses items with the spirits you harvest from defeated creatures. Without it, soul-stained steel is only a start."
+        - ""
+        - "Spirits are not kept bare-handed: store them in supports meant for it."
+    tasks:
+      - {type: item, item: malum:spirit_altar}
+    rewards:
+      - {type: xp, amount: 45}
+      - {credits: 1}
+
+  - id: enclume
+    dependencies: [arcane]
+    title: {fr: "L'enclume arcanique", en: "The arcane anvil"}
+    icon: irons_spellbooks:arcane_anvil
+    description:
+      fr:
+        - "L'&eenclume arcanique&r d'&eIron's Spells&r répare et améliore les armes et les livres de sorts, avec de l'&eessence arcanique&r. C'est le lieu où l'on passe de la curiosité à l'arme."
+        - ""
+        - "L'essence que vous avez récoltée pour l'alliage de Résonance a donc un second usage."
+      en:
+        - "The &earcane anvil&r from &eIron's Spells&r repairs and upgrades weapons and spell books, with &earcane essence&r. It is where curiosity becomes a weapon."
+        - ""
+        - "The essence you harvested for the Resonance alloy therefore has a second use."
+    tasks:
+      - {type: item, item: irons_spellbooks:arcane_anvil}
+    rewards:
+      - {type: xp, amount: 45}
+      - {credits: 1}
+
+  - id: table_inscription
+    size: 0.5
+    dependencies: [enclume]
+    title: {fr: "La table d'inscription", en: "The inscription table"}
+    icon: irons_spellbooks:inscription_table
+    optional: true
+    description:
+      fr:
+        - "La &etable d'inscription&r grave des parchemins de sorts dans un livre de sorts. Un livre vide ne sert à rien : c'est ici qu'il prend ses pouvoirs."
+        - ""
+        - "Choisissez peu de sorts, mais bien : la place est comptée."
+      en:
+        - "The &einscription table&r engraves spell scrolls into a spell book. An empty book is useless: here it gains its powers."
+        - ""
+        - "Pick few spells, but pick well: room is limited."
+    tasks:
+      - {type: item, item: irons_spellbooks:inscription_table}
+    rewards:
+      - {type: xp, amount: 30}
+      - {credits: 1}
+
+  - id: coeur_gardien
+    dependencies: [gardien_cratere]
+    title: {fr: "Le Cœur de Gardien", en: "The Guardian Core"}
+    subtitle: {fr: "Butin de boss", en: "Boss loot"}
+    icon: gscore:guardian_core
+    description:
+      fr:
+        - "Le Gardien tombé, un noyau de régolithe reste sur l'arène, encore tiède. C'est lui que le &eCœur de Genèse&r réclame pour tenir son champ magnétique."
+        - ""
+        - "Gardez-le précieusement : un seul exemplaire est demandé, mais vous ne le tirerez que du combat."
+      en:
+        - "With the Guardian down, a regolith core lies on the arena, still warm. It is what the &eGenesis Core&r asks for to hold its magnetic field."
+        - ""
+        - "Keep it safe: only one is required, but you will only get it from the fight."
+    tasks:
+      - {type: item, item: gscore:guardian_core}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}

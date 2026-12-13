@@ -2,6 +2,7 @@ id: oeuvre_mine
 group: oeuvres
 icon: gscore:ysorite_drillhead
 order: 2
+layout: dense
 title: {fr: "La Mine d'ysorite", en: "The Ysorite Mine"}
 subtitle: {fr: "L'alliage d'Ysora, fondu au four à arc", en: "Ysora's alloy, melted in the arc furnace"}
 quests:
@@ -34,6 +35,8 @@ quests:
       - {credits: 1}
 
   - id: plan
+    shape: hexagon
+    size: 1.5
     dependencies: [annonce]
     title: {fr: "Le plan de la mine", en: "The mine's plan"}
     subtitle: {fr: "Acier, fours, ysorite, ingénierie", en: "Steel, furnaces, ysorite, engineering"}
@@ -238,3 +241,63 @@ quests:
       - {type: checkmark}
     rewards:
       - {type: xp_levels, amount: 5}
+
+  - id: foret
+    dependencies: [plan]
+    title: {fr: "Le foret d'ingénieur", en: "The engineer's drill"}
+    icon: immersiveengineering:drill
+    description:
+      fr:
+        - "Avant l'excavatrice, la perceuse à la main : le &eforet d'ingénieur&r d'Immersive Engineering, une perceuse portative qui carbure au liquide et se munit d'une &etête en acier&r."
+        - ""
+        - "Elle perce la roche plus vite qu'une pioche et sert à ouvrir le chantier : accès, galeries, ancrages de l'excavatrice."
+      en:
+        - "Before the excavator, the hand drill: Immersive Engineering's &eengineer's drill&r, a portable drill that runs on liquid fuel and takes a &esteel head&r."
+        - ""
+        - "It bores through rock faster than a pickaxe and opens the site: access, galleries, anchors for the excavator."
+    tasks:
+      - {type: item, item: immersiveengineering:drill}
+      - {type: item, item: immersiveengineering:drillhead_steel}
+    rewards:
+      - {credits: 2}
+      - {type: xp, amount: 40}
+
+  - id: roue_pelle
+    dependencies: [foret]
+    title: {fr: "La roue-pelle", en: "The bucket wheel"}
+    icon: immersiveengineering:bucket_wheel
+    description:
+      fr:
+        - "L'excavatrice ne creuse pas avec son bâti : c'est sa &eroue-pelle&r qui mord dans la roche, godet après godet. Elle se construit à part, puis se pose sur l'excavatrice."
+        - ""
+        - "Une roue bien alimentée en rotation avale une veine en quelques minutes."
+      en:
+        - "The excavator does not dig with its frame: it is its &ebucket wheel&r that bites into the rock, bucket after bucket. It is built separately, then placed on the excavator."
+        - ""
+        - "A wheel well fed with rotation swallows a vein in a few minutes."
+    tasks:
+      - {type: item, item: immersiveengineering:bucket_wheel}
+    rewards:
+      - {credits: 3}
+      - {type: xp_levels, amount: 3}
+
+  - id: concasseur
+    size: 0.5
+    dependencies: [plan]
+    title: {fr: "Le concasseur", en: "The crusher"}
+    icon: immersiveengineering:crusher
+    optional: true
+    description:
+      fr:
+        - "Le &econcasseur&r d'Immersive Engineering écrase lingots, minerais et charbon en poudre. C'est lui qui prépare les poudres de nickel et de coke que le four à arc réclame pour forger l'ysorite."
+        - ""
+        - "Il demande du courant et un peu de place : prévoyez un coffre en sortie."
+      en:
+        - "Immersive Engineering's &ecrusher&r grinds ingots, ores and coal into powder. It is the one that prepares the nickel and coke powders the arc furnace asks for to forge ysorite."
+        - ""
+        - "It needs power and a little room: plan a chest at the output."
+    tasks:
+      - {type: item, item: immersiveengineering:crusher}
+    rewards:
+      - {credits: 2}
+      - {type: xp, amount: 30}
