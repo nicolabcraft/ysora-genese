@@ -1,0 +1,145 @@
+{
+  "type": "gateways:normal",
+  "size": "large",
+  "color": "#8C3CC8",
+  "waves": [
+    {
+      "max_wave_time": 1200,
+      "setup_time": 200,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "count": 4,
+          "entity": "cataclysm:draugr"
+        },
+        {
+          "type": "gateways:standard",
+          "count": 2,
+          "entity": "cataclysm:royal_draugr"
+        }
+      ],
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.4
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "add_multiplied_total",
+          "value": 0.32
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.armor",
+          "operation": "add_value",
+          "value": 4
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.knockback_resistance",
+          "operation": "add_value",
+          "value": 0.15
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "add_multiplied_total",
+          "value": 0.06
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:entity_loot",
+          "entity": "cataclysm:draugr",
+          "rolls": 10
+        }
+      ]
+    },
+    {
+      "max_wave_time": 4800,
+      "setup_time": 300,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "count": 1,
+          "entity": "cataclysm:maledictus"
+        },
+        {
+          "type": "gateways:standard",
+          "count": 2,
+          "entity": "cataclysm:royal_draugr"
+        }
+      ],
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.2
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "add_multiplied_total",
+          "value": 0.16
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.armor",
+          "operation": "add_value",
+          "value": 3
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.knockback_resistance",
+          "operation": "add_value",
+          "value": 0.1
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "add_multiplied_total",
+          "value": 0.04
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:entity_loot",
+          "entity": "cataclysm:royal_draugr",
+          "rolls": 14
+        },
+        {
+          "type": "gateways:experience",
+          "experience": 1500,
+          "orb_size": 40
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:bone_block",
+        "count": 8
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:soul_sand",
+        "count": 16
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:experience_bottle",
+        "count": 16
+      }
+    }
+  ]
+}

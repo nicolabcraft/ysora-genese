@@ -36,6 +36,12 @@ Les chapitres des ères pointent vers l'œuvre qu'ils exigent : leur quête de p
 
 Chaque quête `oeuvre` donne une caisse du butin de l'ère (`caisse_ere<n>`), des Crédits Hélion, des niveaux d'expérience et un petit lot d'objets de l'ère (matériau de l'étape suivante). Les autres quêtes donnent des crédits, de l'expérience ou quelques objets courants, jamais d'objet d'une ère future.
 
+## Trophées et veines (lot K2)
+
+Les trophées sont des trophées du mod **Trofers** (NeoForge 1.21.1, ajouté pour le lot K2), définis en données dans `data/gscore/trofers/trophies/<nom>.json` ; aucun bloc KubeJS. Un trophée est un pilier ou une plaque Trofers qui porte le composant `trofers:trophy` (par exemple `trofers:medium_pillar[trofers:trophy="gscore:cuve"]`). Chaque grande œuvre a le sien (`gscore:cuve`, `moulin`, `mine`, `arche`, `centrale`, `archive`, `reacteur` ; pilier moyen, l'objet de l'œuvre posé dessus) : récompense de la quête `oeuvre` de son chapitre, il ne sert à aucune recette, donc il n'ouvre rien. Les sept paliers du Cœur ont le leur (`gscore:naufrage` à `gscore:synthese`, petite plaque), de même, ainsi que le Gardien du Cratère (butin garanti, `data/gscore/trofers/entity_drops/crater_guardian.json`) et six boss de Cataclysm (grand pilier fabriqué avec l'âme du boss, `recipes/k2_trophees_familles.js`). Pour une quête, l'objet à donner s'écrit `trofers:medium_pillar[trofers:trophy="gscore:<nom>"]` (grand pilier pour les boss, petite plaque pour les paliers). Les butins et effets au clic droit des trophées d'origine de Trofers sont coupés (`config/trofers/general.json5`) : un trophée ne donne aucune matière.
+
+La grande mine d'ysorite (ère 2) dispose de la veine `ysoritic_seam` d'Immersive Engineering (nickel, fer, cuivre ; `data/immersiveengineering/recipe/mineral/gscore/`) : de quoi alimenter le four à arc sans sortir de l'ère. Les veines d'origine qui donnaient diamant, émeraude et débris antiques (`alluvial_sift`, `beryl`, `super_mineral_vein`, `ancient_debris`) sont réécrites sans ces matières, pour qu'aucune ère ne soit contournée.
+
 ## Limites connues
 
 - GS-CHECK lit les recettes par leur sérialisation JSON : une recette qui ne se sérialise pas (assemblage séquencé, assembleur mécanique, fusion draconique) peut sortir en `FAIL aucune recette` sans être fausse. Le résultat du démarrage est dans le rapport de lot.
