@@ -1,0 +1,263 @@
+id: draconic_evolution
+group: technologie
+icon: draconicevolution:chaotic_staff
+order: 17
+title: {fr: "Draconic Evolution", en: "Draconic Evolution"}
+subtitle: {fr: "L'énergie des dragons", en: "Draconic power"}
+quests:
+  - id: draconicevolution_draconium_dust
+    dependencies: [eveil:decode]
+    title: {fr: "Poussière de draconium", en: "Draconium dust"}
+    subtitle: {fr: "Départ", en: "Start"}
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Le &edraconium&r se tire d'un minerai présent dans le Monde, le Nether et l'End. Réduit en poussière, il sert de base à tout ce chapitre : outils, noyaux, modules."
+        - "Rassemblez-en quatre portions avant de vous lancer dans les recettes."
+      en:
+        - "&eDraconium&r comes from an ore found in the Overworld, the Nether and the End. Ground into dust, it is the base of this whole chapter: tools, cores, modules."
+        - "Gather four portions before starting on the recipes."
+    tasks:
+      - {type: item, item: draconicevolution:draconium_dust, count: 4}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core, count: 2}
+
+  - id: draconicevolution_dislocator
+    dependencies: [draconicevolution_draconium_dust]
+    title: {fr: "Le dislocateur", en: "The dislocator"}
+    shape: octagon
+    description:
+      fr:
+        - "Le &edislocateur&r garde une liste de positions et vous y renvoie : il consomme des &eperles d'Ender&r comme carburant et se règle en téléportation ou en saut court."
+        - "Notez vos points importants avant de vous éloigner de la base."
+      en:
+        - "The &edislocator&r keeps a list of positions and sends you back to them: it burns &eender pearls&r as fuel and can be set to teleport or to blink."
+        - "Record your key places before you wander away from base."
+    tasks:
+      - {type: item, item: draconicevolution:dislocator}
+    rewards:
+      - {type: item, item: draconicevolution:dislocator_pedestal}
+
+  - id: draconicevolution_crystal_binder
+    dependencies: [draconicevolution_draconium_dust]
+    title: {fr: "Le lieur de cristaux", en: "The crystal binder"}
+    description:
+      fr:
+        - "Le &elieur de cristaux&r relie les cristaux d'énergie entre eux : un clic sur la source, un clic sur la cible. Gardez-le sur vous, il servira à chaque extension du réseau."
+      en:
+        - "The &ecrystal binder&r links energy crystals together: one click on the source, one on the target. Keep it on you, it serves for every extension of the network."
+    tasks:
+      - {type: item, item: draconicevolution:crystal_binder}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core}
+
+  - id: draconicevolution_module_core
+    dependencies: [draconicevolution_draconium_dust]
+    title: {fr: "Le noyau de module", en: "The module core"}
+    shape: octagon
+    description:
+      fr:
+        - "Le &enoyau de module&r est la pièce de base de tous les modules d'équipement : fer, or, redstone et un lingot de draconium. Faites-en plusieurs d'avance, chaque module en consomme un."
+      en:
+        - "The &emodule core&r is the base part of every equipment module: iron, gold, redstone and one draconium ingot. Make several ahead of time, each module uses one."
+    tasks:
+      - {type: item, item: draconicevolution:module_core}
+    rewards:
+      - {type: item, item: draconicevolution:module_core, count: 8}
+
+  - id: draconicevolution_dragon_heart
+    dependencies: [draconicevolution_draconium_dust]
+    title: {fr: "Le cœur de dragon", en: "The dragon heart"}
+    shape: octagon
+    description:
+      fr:
+        - "Le &ecœur de dragon&r tombe de l'Ender Dragon et sert de pivot aux fusions éveillées. Gardez-en un avant d'attaquer les fusions suivantes."
+      en:
+        - "The &edragon heart&r drops from the Ender Dragon and anchors the awakened fusions. Keep one before you attack the next ones."
+    tasks:
+      - {type: item, item: draconicevolution:dragon_heart}
+    rewards:
+      - {type: item, item: draconicevolution:dragon_heart}
+
+  - id: draconicevolution_end_draconium_ore
+    dependencies: [draconicevolution_draconium_dust]
+    title: {fr: "Le minerai de l'End", en: "End draconium ore"}
+    shape: diamond
+    description:
+      fr:
+        - "L'End cache sa propre veine de draconium, en plus de celles du Monde et du Nether. Elle est plus riche, et vous évite de fouiller les profondeurs. Prenez des perles et un casque, ne vous attardez pas."
+      en:
+        - "The End hides its own draconium vein, besides those of the Overworld and the Nether. It is richer, and spares you digging through the depths. Bring pearls and a helmet, do not linger."
+    tasks:
+      - {type: item, item: draconicevolution:end_draconium_ore}
+    rewards:
+      - {type: item, item: draconicevolution:end_draconium_ore, random_bonus: 7}
+
+  - id: draconicevolution_small_chaos_frag
+    dependencies: [draconicevolution_end_draconium_ore]
+    title: {fr: "Les fragments du chaos", en: "Chaos fragments"}
+    shape: octagon
+    description:
+      fr:
+        - "Un &epetit fragment de chaos&r s'obtient en décompressant un fragment plus gros. C'est la matière brute du chaos : fastidieuse à réunir, mais elle se compresse ensuite en éclats."
+      en:
+        - "A &etiny chaos fragment&r comes from decompressing a bigger one. It is the raw stuff of chaos: tedious to gather, but it compresses back into shards."
+    tasks:
+      - {type: item, item: draconicevolution:small_chaos_frag}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core, count: 2}
+
+  - id: draconicevolution_chaos_shard
+    dependencies: [draconicevolution_small_chaos_frag]
+    title: {fr: "L'éclat du chaos", en: "The chaos shard"}
+    shape: diamond
+    size: 1.5
+    description:
+      fr:
+        - "L'&eéclat du chaos&r se compresse à partir de neuf grands fragments, ou se prend sur l'île du chaos, tenue par le gardien du chaos. C'est l'ingrédient clé du noyau de réacteur : gardez-en une réserve."
+      en:
+        - "The &echaos shard&r compresses from nine large fragments, or is taken from the chaos island, held by the chaos guardian. It is the key ingredient of the reactor core: keep a stock."
+    tasks:
+      - {type: item, item: draconicevolution:chaos_shard, count: 5}
+    rewards:
+      - {type: item, item: draconicevolution:large_chaos_frag, count: 5}
+
+  - id: draconicevolution_awakened_draconium_block
+    dependencies: [draconicevolution_dragon_heart]
+    title: {fr: "Le bloc de draconium éveillé", en: "Awakened draconium block"}
+    description:
+      fr:
+        - "Neuf lingots de draconium éveillé se compressent en un &ebloc éveillé&r ; la fusion en fabrique aussi, à partir de noyaux et de blocs de draconium. Quatre blocs ouvrent la suite de l'énergie draconique."
+      en:
+        - "Nine awakened draconium ingots compress into an &eawakened block&r; fusion makes them too, from cores and draconium blocks. Four blocks open the rest of draconic power."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_draconium_block, count: 4}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_draconium_block}
+
+  - id: draconicevolution_wyvern_crafting_injector
+    dependencies: [draconicevolution_dragon_heart]
+    title: {fr: "L'injecteur wyvern", en: "The wyvern injector"}
+    description:
+      fr:
+        - "L'&einjecteur wyvern&r est le deuxième palier d'injecteur de fusion : il charge le noyau plus vite que l'injecteur de base. Posez-en plusieurs autour du noyau, en cercle, au même niveau."
+      en:
+        - "The &ewyvern injector&r is the second fusion injector tier: it charges the core faster than the basic injector. Place several around the core, in a circle, at the same level."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_crafting_injector, count: 10}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_crafting_injector, count: 2}
+
+  - id: draconicevolution_grinder
+    dependencies: [draconicevolution_wyvern_crafting_injector]
+    title: {fr: "Le broyeur de monstres", en: "The mob grinder"}
+    description:
+      fr:
+        - "Le &ebroyeur&r tue les monstres qui passent à portée, avec un filtre pour choisir qui. Il consomme l'énergie du réseau et la durabilité de l'épée qu'on lui donne."
+      en:
+        - "The &egrinder&r kills mobs that wander in range, with a filter to choose which. It draws power from the network and durability from the sword you give it."
+    tasks:
+      - {type: item, item: draconicevolution:grinder}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core, count: 4}
+
+  - id: draconicevolution_item_draconium_energy
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "Les modules d'énergie", en: "Energy modules"}
+    description:
+      fr:
+        - "Les &emodules d'énergie&r augmentent la réserve de votre équipement. Le premier se fait avec un noyau et de la redstone ; les paliers suivants montent en puissance avec le niveau de draconium."
+      en:
+        - "&eEnergy modules&r increase the reserve of your equipment. The first is made from a core and redstone; later tiers scale with the draconium level."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconium_energy}
+      - {type: item, item: draconicevolution:item_wyvern_energy}
+      - {type: item, item: draconicevolution:item_draconic_energy}
+      - {type: item, item: draconicevolution:item_chaotic_energy}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_draconium_speed
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "Les modules de vitesse", en: "Speed modules"}
+    description:
+      fr:
+        - "Les &emodules de vitesse&r accélèrent votre déplacement une fois installés dans une pièce d'armure. Comptez avec leur consommation d'énergie : un module affamé s'éteint seul."
+      en:
+        - "&eSpeed modules&r make you move faster once fitted in an armor piece. Mind their energy use: a starved module switches itself off."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconium_speed}
+      - {type: item, item: draconicevolution:item_wyvern_speed}
+      - {type: item, item: draconicevolution:item_draconic_speed}
+      - {type: item, item: draconicevolution:item_chaotic_speed}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_hill_step
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "Le module de marche", en: "The step module"}
+    description:
+      fr:
+        - "Le &emodule de marche&r vous fait monter les blocs sans sauter, comme sur un escalier. Idéal pour une base en terrasses ou une mine aux parois irrégulières."
+      en:
+        - "The &estep module&r lets you walk up blocks without jumping, like on stairs. Ideal for a terraced base or a mine with uneven walls."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_hill_step}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core}
+
+  - id: draconicevolution_item_wyvern_auto_fire
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "Le module de tir automatique", en: "The auto fire module"}
+    size: 0.5
+    description:
+      fr:
+        - "Le &emodule de tir automatique&r décoche votre arc à votre place tant que vous le tenez bandé. Un petit confort pour les longs affrontements à distance."
+      en:
+        - "The &eauto fire module&r looses your bow for you as long as you hold it drawn. A small comfort for long ranged fights."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_auto_fire}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core}
+
+  - id: draconicevolution_item_draconic_proj_anti_immune
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "Le module anti-esquive", en: "The anti-dodge module"}
+    size: 0.5
+    description:
+      fr:
+        - "Le &emodule d'annulation d'immunité aux projectiles&r empêche l'Enderman de se téléporter quand vous le visez. Utile pour la chasse aux perles, bien moins pour la discrétion."
+      en:
+        - "The &eprojectile immunity cancellation module&r stops the Enderman from teleporting when you aim at it. Useful for pearl hunting, much less for stealth."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconic_proj_anti_immune}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_core}
+
+  - id: draconicevolution_magnet
+    dependencies: [draconicevolution_dislocator]
+    title: {fr: "L'aimant à objets", en: "The item magnet"}
+    description:
+      fr:
+        - "Fabriqué à partir d'un dislocateur, l'&eaimant&r attire les objets tombés dans un rayon de huit blocs. Fini les allers-retours après un combat ou un abattage de masse."
+      en:
+        - "Built from a dislocator, the &emagnet&r pulls dropped items from eight blocks around. No more running back after a fight or a mass chop."
+    tasks:
+      - {type: item, item: draconicevolution:magnet}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_ingot}
+
+  - id: draconicevolution_advanced_magnet
+    dependencies: [draconicevolution_magnet]
+    title: {fr: "L'aimant éveillé", en: "The awakened magnet"}
+    size: 0.5
+    description:
+      fr:
+        - "La version éveillée du même aimant : le rayon passe à trente-deux blocs. Pratique au-dessus d'un champ de loot, moins quand un coffre trop proche vous perd vos objets."
+      en:
+        - "The awakened version of the same magnet: the range grows to thirty-two blocks. Handy over a field of loot, less so when a nearby chest loses your items."
+    tasks:
+      - {type: item, item: draconicevolution:advanced_magnet}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_draconium_ingot}

@@ -10,8 +10,8 @@ quests:
     title: {fr: "Nous chantions", en: "We used to sing"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: ars_nouveau:source_gem
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Vous m'entendez, n'est-ce pas ? Ne cherchez pas d'émetteur : je suis un &eÉcho&r, ce qu'un chant laisse dans la pierre quand la bouche s'est tue. Nous étions les Architectes, et nous chantions. Ce n'est pas une image."
@@ -30,6 +30,24 @@ quests:
     rewards:
       - {type: item, item: ars_nouveau:source_gem, count: 4}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: tag_c_logs_archwood
+    dependencies: [intro]
+    title: {fr: "Du bois d'archwood", en: "Archwood logs"}
+    subtitle: {fr: "Premier matériau", en: "First material"}
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "L'&earchwood&r pousse sur les arbres magiques au feuillage coloré qui parsèment le monde. Ses bûches, de n'importe quelle teinte, servent aux piédestaux, aux meubles et à beaucoup d'objets d'Ars Nouveau."
+        - "Ramenez-en une pile avant de vous lancer dans les constructions."
+      en:
+        - "&eArchwood&r grows on the colourful magical trees scattered across the world. Its logs, of any hue, go into pedestals, furniture and many Ars Nouveau items."
+        - "Bring back a stack before starting on the builds."
+    tasks:
+      - {type: filter, tag: c:logs/archwood}
+    rewards:
+      - {type: item, item: ars_nouveau:red_archwood_sapling}
 
   - id: livre_sorts
     dependencies: [intro]
@@ -54,6 +72,8 @@ quests:
     dependencies: [livre_sorts]
     title: {fr: "La table du scribe", en: "The scribe's table"}
     icon: ars_nouveau:scribes_table
+    shape: octagon
+    size: 1
     description:
       fr:
         - "On ne trouve pas les glyphes, on les &eapprend&r. La &etable du scribe&r se fait avec des dalles d'archibois, des pépites d'or et des bûches d'archibois."
@@ -144,12 +164,27 @@ quests:
     rewards:
       - {type: xp, amount: 40}
 
+  - id: ars_nouveau_magebloom_crop
+    dependencies: [agronomique]
+    title: {fr: "Des graines de magebloom", en: "Magebloom seeds"}
+    description:
+      fr:
+        - "La &emagebloom&r donne la fibre dont on fait les tissus d'Ars Nouveau. Les graines se plantent et se récoltent comme du blé : prévoyez une rangée entière, la plantation de fibres vous en demandera beaucoup."
+      en:
+        - "&eMagebloom&r gives the fibre that Ars Nouveau fabrics are made of. Seeds are planted and harvested like wheat: plan a whole row, the fibre farm will ask for a lot."
+    tasks:
+      - {type: item, item: ars_nouveau:magebloom_crop}
+    rewards:
+      - {type: item, item: ars_nouveau:magebloom_crop, random_bonus: 3}
+
   - id: reseau_source
     dependencies: [volcanique, agronomique]
     dependency_requirement: one
     title: {fr: "L'un ou l'autre", en: "One or the other"}
     subtitle: {fr: "Choix : brûler ou cultiver", en: "Choice: burn or grow"}
     icon: ars_nouveau:source_jar
+    shape: octagon
+    size: 1
     description:
       fr:
         - "Deux manières de produire la Source, et vous n'avez besoin que d'une pour continuer. Le &evolcanique&r est brutal et rapide, il se nourrit de bois. L'&eagronomique&r est lent et vivant, il se nourrit de champs que vous entretiendrez de toute façon."
@@ -168,6 +203,8 @@ quests:
     dependencies: [reseau_source]
     title: {fr: "Le relais et la baguette", en: "The relay and the wand"}
     icon: ars_nouveau:relay
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "La Source ne marche pas toute seule. Un &erelais&r (quatre coins d'or autour d'un bloc de gemmes de Source) la porte d'un pot à un autre, jusqu'à &e30 blocs&r."
@@ -189,8 +226,8 @@ quests:
     title: {fr: "Une mare de gemmes", en: "A pool of gems"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: ars_nouveau:source_gem_block
-    shape: gear
-    size: 1.5
+    shape: octagon
+    size: 1
     description:
       fr:
         - "Une gemme de Source naît dans la &echambre d'imprégnation&r : une améthyste ou un lapis au centre, &e500 de Source&r, et c'est tout. Il en faut une par lingot d'alliage de Résonance, et le Cœur vous demandera de l'alliage par dizaines."
@@ -231,6 +268,7 @@ quests:
     dependencies: [relais]
     title: {fr: "Le brasier des rituels", en: "The ritual brazier"}
     icon: ars_nouveau:ritual_brazier
+    shape: octagon
     description:
       fr:
         - "Un rituel se fait dans un &ebrasier&r : un piédestal d'arcane, un bloc de gemmes de Source et trois lingots d'or, sans forme."
@@ -287,6 +325,7 @@ quests:
     dependencies: [brasier]
     title: {fr: "Un compagnon lié", en: "A bound companion"}
     icon: ars_nouveau:ritual_binding
+    shape: octagon
     description:
       fr:
         - "Le rituel de &eliaison&r transforme une créature proche en &escript lié&r. Lancez-le près d'un &eStarbuncle&r : ils rôdent dans les bois en quête de pépites d'or, et approchent de qui tient une pépite en main."
@@ -345,6 +384,7 @@ quests:
     dependencies: [premier_sort]
     title: {fr: "Le livre de l'apprenti", en: "The apprentice's book"}
     icon: ars_nouveau:apprentice_spell_book
+    shape: octagon
     description:
       fr:
         - "Le livre de novice est étroit. À l'&eappareil d'enchantement&r, posez-le au centre, et sur les piédestaux : &eune obsidienne&r, &etrois diamants&r, &edeux blocs de quartz&r et &edeux bâtons de blaze&r."
@@ -444,6 +484,7 @@ quests:
     title: {fr: "Une école maîtrisée", en: "A mastered school"}
     subtitle: {fr: "Choix : une école suffit", en: "Choice: one school is enough"}
     icon: ars_elemental:mark_of_mastery
+    shape: octagon
     description:
       fr:
         - "Les Architectes ne maîtrisaient pas tout : ils choisissaient une voix et la perfectionnaient jusqu'au silence. Faites de même avec la &emarque de maîtrise&r d'Ars Elemental."
@@ -529,6 +570,7 @@ quests:
     title: {fr: "Pour aller plus loin : Source, les extensions", en: "Going further: Source, the extensions"}
     subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
     icon: ars_elemancy:elemancer_focus
+    size: 0.5
     description:
       fr:
         - ["Élémancie, outils de voyage, glyphes de contrôle. ", {text: "Ouvrir le chapitre", quest: "ars_ext:intro", color: "aqua", underlined: true}]
@@ -565,6 +607,7 @@ quests:
     optional: true
     title: {fr: "Drygmy et golem", en: "Drygmy and golem"}
     icon: ars_nouveau:drygmy_charm
+    size: 0.5
     description:
       fr:
         - "Le &eDrygmy&r produit des gemmes de source à partir de la source ambiante, le &egolem d'améthyste&r protège votre base et récolte les amas d'améthyste."
@@ -606,6 +649,8 @@ quests:
     dependencies: [biosphere:appareil]
     title: {fr: "Le cœur arcanique", en: "The arcane core"}
     icon: ars_nouveau:arcane_core
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "Le &ecœur arcanique&r est un composant de l'appareil d'enchantement et de la chambre d'imprégnation. Il vous en faut un par machine."
@@ -619,6 +664,37 @@ quests:
       - {type: item, item: "ars_nouveau:arcane_core"}
     rewards:
       - {type: xp, amount: 40}
+
+  - id: ars_nouveau_enchanting_apparatus
+    dependencies: [apparatus_coeur]
+    title: {fr: "L'appareil d'enchantement", en: "The enchanting apparatus"}
+    description:
+      fr:
+        - "L'&eappareil d'enchantement&r se pose au centre ; l'objet à transformer va dessus, les ingrédients sur les &epiédestaux arcaniques&r voisins. La Source circule dans le réseau pendant le travail."
+        - "Quatre piédestaux, en carré, suffisent pour commencer."
+      en:
+        - "The &eenchanting apparatus&r sits in the middle; the item to transform goes on it, the ingredients on the nearby &earcane pedestals&r. Source flows through the network during the work."
+        - "Four pedestals in a square are enough to start."
+    tasks:
+      - {type: item, item: ars_nouveau:enchanting_apparatus}
+      - {type: item, item: ars_nouveau:arcane_pedestal, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: ars_nouveau:source_gem, count: 8}
+
+  - id: ars_nouveau_alteration_table
+    dependencies: [ars_nouveau_enchanting_apparatus]
+    title: {fr: "La table d'altération", en: "The alteration table"}
+    size: 0.5
+    description:
+      fr:
+        - "La &etable d'altération&r grave des améliorations sur une tenue d'Ars Nouveau, à l'aide de fils spéciaux. Ce n'est pas indispensable, mais elle fait d'une robe ordinaire une tenue à votre main."
+      en:
+        - "The &ealteration table&r engraves upgrades on an Ars Nouveau outfit, using special threads. Not essential, but it turns an ordinary robe into an outfit made for you."
+    tasks:
+      - {type: item, item: ars_nouveau:alteration_table}
+    rewards:
+      - {type: item, item: ars_nouveau:source_gem, count: 8}
 
   - id: essences
     dependencies: [biosphere:appareil]
@@ -647,6 +723,7 @@ quests:
     optional: true
     title: {fr: "Essences supérieures", en: "Higher essences"}
     icon: ars_nouveau:manipulation_essence
+    size: 0.5
     description:
       fr:
         - "Les &eessences de manipulation, de conjuration et d'abjuration&r servent aux glyphes puissants et aux charmes avancés."
@@ -690,6 +767,7 @@ quests:
     optional: true
     title: {fr: "Anneaux supérieurs", en: "Greater rings"}
     icon: ars_nouveau:ring_of_greater_discount
+    size: 0.5
     description:
       fr:
         - "Les &eanneaux supérieurs&r demandent des essences et un anneau de base. Ils font baisser le coût d'un sort de moitié, ce qui compte pour les rituels de longue durée."
@@ -711,6 +789,7 @@ quests:
     optional: true
     title: {fr: "La baguette du sourcier", en: "The dowsing rod"}
     icon: ars_nouveau:dowsing_rod
+    size: 0.5
     description:
       fr:
         - "La &ebaguette du sourcier&r repère des blocs sous terre selon le glyphe gravé. Aucun détecteur n'est aussi discret."
@@ -731,6 +810,7 @@ quests:
     optional: true
     title: {fr: "Les gemmes d'expérience", en: "Experience gems"}
     icon: ars_nouveau:experience_gem
+    size: 0.5
     description:
       fr:
         - "La &egemme d'expérience&r stocke des niveaux sous forme d'objet : elle se plie en poche et se rend à la demande. Pratique pour déplacer ses niveaux entre deux mondes."
@@ -751,6 +831,7 @@ quests:
     optional: true
     title: {fr: "Le ver de bibliothèque", en: "The bookwyrm"}
     icon: ars_nouveau:bookwyrm_charm
+    size: 0.5
     description:
       fr:
         - "Le &ever de bibliothèque&r organise un entrepôt de source : il trie les coffres liés au dépôt. Sa gemme se trouve dans la bibliothèque arcanique."

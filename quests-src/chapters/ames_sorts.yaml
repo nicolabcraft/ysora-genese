@@ -10,8 +10,8 @@ quests:
     title: {fr: "Ce qui reste d'un souffle", en: "What remains of a breath"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: malum:soul_stained_steel_ingot
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Frères et sœurs des étoiles, écoutez le &eDernier Sermon&r. Je suis ce qui reste d'une prière dite deux fois : par celui qui la prononçait, puis par la pierre qui l'a retenue. Les Architectes n'ont pas voulu mourir sans laisser de trace."
@@ -76,6 +76,8 @@ quests:
     title: {fr: "L'Encyclopédie des arcanes", en: "The Encyclopedia Arcana"}
     subtitle: {fr: "Choix : four ou roue", en: "Choice: furnace or wheel"}
     icon: malum:encyclopedia_arcana
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "Sans forme : un &elivre&r et une &epierre d'âme raffinée&r. L'&eEncyclopédie des arcanes&r est le carnet d'un mage qui voulait tout noter de la magie des âmes, et qui n'y est pas tout à fait arrivé."
@@ -90,6 +92,19 @@ quests:
     rewards:
       - {type: xp, amount: 45}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: malum_runewood_sapling
+    dependencies: [encyclopedie]
+    title: {fr: "Une pousse de bois de rune", en: "A runewood sapling"}
+    description:
+      fr:
+        - "Le &ebois de rune&r ne se trouve pas partout : plantez une pousse dans un coin dégagé et laissez-la grandir. Ses bûches servent aux autels, aux piédestaux et au charbon arcanique."
+      en:
+        - "&eRunewood&r is not found everywhere: plant a sapling in a clear corner and let it grow. Its logs go into altars, pedestals and arcane charcoal."
+    tasks:
+      - {type: item, item: malum:runewood_sapling}
+    rewards:
+      - {type: item, item: malum:runewood_log, count: 4}
 
   - id: runebois
     dependencies: [encyclopedie]
@@ -108,6 +123,20 @@ quests:
       - {type: item, item: malum:runewood_log, count: 16}
     rewards:
       - {type: xp, amount: 40}
+
+  - id: malum_block_of_arcane_charcoal
+    dependencies: [runebois]
+    title: {fr: "Le bloc de charbon arcanique", en: "The block of arcane charcoal"}
+    size: 0.5
+    description:
+      fr:
+        - "Cuites au four, les bûches de bois de rune donnent du &echarbon arcanique&r ; neuf morceaux se compressent en un bloc. C'est un combustible qui tient longtemps : un bon début pour alimenter vos fours d'âme."
+      en:
+        - "Smelted, runewood logs give &earcane charcoal&r; nine pieces compress into a block. A fuel that lasts: a good start to feed your soul furnaces."
+    tasks:
+      - {type: item, item: malum:block_of_arcane_charcoal}
+    rewards:
+      - {type: item, item: malum:arcane_charcoal, count: 4, random_bonus: 8}
 
   - id: faux
     dependencies: [encyclopedie]
@@ -152,6 +181,7 @@ quests:
     dependencies: [runebois, encyclopedie]
     title: {fr: "L'autel des esprits", en: "The spirit altar"}
     icon: malum:spirit_altar
+    shape: octagon
     description:
       fr:
         - "En haut, une &epierre d'âme raffinée&r ; au milieu, une planche de rune entre deux lingots d'or ; en bas, trois planches de rune. L'&eautel des esprits&r est la base de la magie de Malum."
@@ -167,6 +197,20 @@ quests:
     rewards:
       - {type: xp_levels, amount: 3}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: malum_blighted_gunk
+    dependencies: [autel]
+    title: {fr: "La gangue de souillure", en: "Blighted gunk"}
+    size: 0.5
+    description:
+      fr:
+        - "La &egangue de souillure&r est une matière de Malum. Une masse se décompresse en neuf morceaux ; gardez-en pour les recettes qui la demandent, elle ne se fabrique pas à partir de rien."
+      en:
+        - "&eBlighted gunk&r is a Malum material. A mass decompresses into nine pieces; keep some for the recipes that ask for it, it is not made from nothing."
+    tasks:
+      - {type: item, item: malum:blighted_gunk, count: 4}
+    rewards:
+      - {type: item, item: malum:blighted_gunk, count: 8}
 
   - id: cendres
     dependencies: [autel, chasse]
@@ -250,6 +294,7 @@ quests:
     dependencies: [cendres]
     title: {fr: "Le creuset des esprits", en: "The spirit crucible"}
     icon: malum:spirit_crucible
+    shape: octagon
     description:
       fr:
         - "Le &ecreuset&r s'infuse à l'autel depuis un four, avec de la cendre et de la roche de deux espèces. Il concentre les esprits dans un &ecatalyseur&r pour en tirer des matières nouvelles : quartz ardent, noyaux de vent, nœuds de métal."
@@ -305,11 +350,27 @@ quests:
       - {type: xp_levels, amount: 4}
       - {type: loot, reward_table: caisse_ere4}
 
+  - id: obs_malum_soulwood_totem_base
+    dependencies: [totems]
+    title: {fr: "Un totem de bois d'âme", en: "A soulwood totem"}
+    size: 0.5
+    description:
+      fr:
+        - "Posez une base de totem en &ebois d'âme&r et regardez-la de près. Le bois d'âme est le cousin du bois de rune : il se cuit aussi en charbon arcanique, et les totems se montent en colonne à partir d'une base."
+      en:
+        - "Place a &esoulwood&r totem base and look at it closely. Soulwood is the cousin of runewood: it also smelts into arcane charcoal, and totems are stacked in a column from a base."
+    tasks:
+      - {type: observation, to_observe: malum:soulwood_totem_base}
+    rewards:
+      - {type: item, item: malum:runewood_totem_base}
+
   - id: livre_fer
     dependencies: [intro]
     title: {fr: "Le livre de fer", en: "The iron book"}
     subtitle: {fr: "Iron's Spells", en: "Iron's Spells"}
     icon: irons_spellbooks:iron_spell_book
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "Le premier livre de sorts d'&eIron's Spells&r se fait avec trois &echaînes&r, quatre &ecuirs&r et deux &epapiers&r. Il tient quelques sorts, s'équipe à l'emplacement d'accessoire dédié, et ouvre l'interface de lancer."
@@ -328,6 +389,7 @@ quests:
     dependencies: [livre_fer]
     title: {fr: "La table d'inscription", en: "The inscription table"}
     icon: irons_spellbooks:inscription_table
+    shape: octagon
     description:
       fr:
         - "Sur la grille : un &elivre&r à droite en haut, trois &edalles en bois&r au milieu, deux &eclôtures&r en bas. La table d'inscription grave les sorts d'un parchemin dans les emplacements du livre."
@@ -403,6 +465,7 @@ quests:
     dependencies: [encres, enclume]
     title: {fr: "L'essence arcanique", en: "Arcane essence"}
     icon: irons_spellbooks:arcane_essence
+    shape: octagon
     description:
       fr:
         - "L'&eessence arcanique&r est de la magie brute, solidifiée. Elle tombe des mages hostiles, des donjons, des ruines de la Résonance. Le Cœur vous en a déjà demandé seize ; l'enclume et l'alliage en voudront bien plus."
@@ -486,7 +549,7 @@ quests:
     title: {fr: "Le Roi Mort", en: "The Dead King"}
     subtitle: {fr: "Boss d'Iron's Spells", en: "Iron's Spells boss"}
     icon: irons_spellbooks:dead_king_phylactery
-    shape: ysora_console_hex
+    shape: diamond
     size: 1.5
     description:
       fr:

@@ -9,8 +9,8 @@ quests:
     dependencies: [biosphere:circuit_org]
     title: {fr: "L'aura des choses vivantes", en: "The aura of living things"}
     icon: naturesaura:nature_altar
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Nature's Aura puise la force latente de la nature : l'&eaura&r de la terre, des plantes, de l'eau. Elle se capte avec des générateurs, se stocke dans des bouteilles, des caches et des troves, et alimente des machines douces."
@@ -25,6 +25,20 @@ quests:
     rewards:
       - {type: xp, amount: 30}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: naturesaura_gold_fiber
+    dependencies: [intro]
+    title: {fr: "La fibre d'or", en: "Gold fiber"}
+    shape: octagon
+    description:
+      fr:
+        - "Des pépites d'or, de l'herbe et des feuilles : la &efibre d'or&r est la première matière de la nature, et celle qui ouvre les fabrications de l'autel. Elle se tresse à l'établi, quatre à la fois."
+      en:
+        - "Gold nuggets, grass and leaves: &egold fiber&r is the first matter of nature, and the one that opens the altar crafts. It is woven at the crafting table, four at a time."
+    tasks:
+      - {type: item, item: naturesaura:gold_fiber, count: 4}
+    rewards:
+      - {type: item, item: naturesaura:gold_fiber, random_bonus: 7}
 
   - id: feuille
     dependencies: [intro]
@@ -50,6 +64,8 @@ quests:
     dependencies: [feuille]
     title: {fr: "L'autel de la nature", en: "The nature altar"}
     icon: naturesaura:nature_altar
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "L'&eautel&r est la machine centrale : il transforme des objets avec l'aura environnante. Posez les briques d'or en cercle, une pierre taillée au centre, et alimentez-le d'aura avec des bouteilles."
@@ -148,6 +164,7 @@ quests:
     dependencies: [bouteille]
     title: {fr: "L'arbre ancien", en: "The ancient tree"}
     icon: naturesaura:ancient_sapling
+    shape: octagon
     description:
       fr:
         - "Le rituel de la forêt transforme une pousse de chêne en &epousse ancienne&r. L'arbre ancien est la source d'aura la plus stable et fournit un bois spécial."
@@ -188,6 +205,7 @@ quests:
     dependencies: [bouteille]
     title: {fr: "Caches d'aura", en: "Aura caches"}
     icon: naturesaura:aura_cache
+    shape: octagon
     description:
       fr:
         - "Le &ecache d'aura&r stocke l'aura environnante et la restitue aux machines voisines ; le &etrove&r en stocke beaucoup plus."
@@ -209,6 +227,7 @@ quests:
     optional: true
     title: {fr: "Les jetons d'émotion", en: "Emotion tokens"}
     icon: naturesaura:token_joy
+    size: 0.5
     description:
       fr:
         - "Le &ejeton de joie&r, de colère, de peur ou de tristesse se fait au rituel de la forêt : il donne à un objet une émotion précise utile dans d'autres recettes."
@@ -229,6 +248,7 @@ quests:
     optional: true
     title: {fr: "L'œil de la nature", en: "The nature eye"}
     icon: naturesaura:eye
+    size: 0.5
     description:
       fr:
         - "L'&eœil&r vous guide vers la structure demandée, l'&eœil amélioré&r repère des structures dans les autres dimensions. Pratique pour trouver des ruines, des forteresses ou des avant-postes."
@@ -250,6 +270,7 @@ quests:
     optional: true
     title: {fr: "Catalyseurs d'aura", en: "Aura catalysts"}
     icon: naturesaura:conversion_catalyst
+    size: 0.5
     description:
       fr:
         - "Le &ecatalyseur de conversion&r change le sable en grès, la pierre en minerais... avec de l'aura. Le &ecatalyseur de broyage&r double certains minerais."
@@ -271,6 +292,7 @@ quests:
     optional: true
     title: {fr: "Poudres d'effet", en: "Effect powders"}
     icon: naturesaura:effect_powder
+    size: 0.5
     description:
       fr:
         - "La &epoudre d'effet&r s'étale sur le sol pour étendre un effet : protection des cultures, anti-feu, anti-mobs. Le &eposeur de poudre&r l'étale automatiquement."
@@ -292,6 +314,7 @@ quests:
     optional: true
     title: {fr: "Chargeur de chunks et convertisseur RF", en: "Chunk loader and RF converter"}
     icon: naturesaura:chunk_loader
+    size: 0.5
     description:
       fr:
         - "Le &echargeur de chunks&r garde une zone chargée sans joueur, le &econvertisseur RF&r change l'aura en énergie. Les deux demandent un composant avancé dans notre pack."
@@ -328,11 +351,26 @@ quests:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_ere3}
 
+  - id: naturesaura_birth_spirit
+    dependencies: [animaux]
+    title: {fr: "L'esprit de naissance", en: "Birth spirit"}
+    size: 0.5
+    description:
+      fr:
+        - "Faire se reproduire des animaux dans un chunk saturé d'aura peut laisser un &eesprit de naissance&r. La chance décide : installez un enclos soigné et patientez, plutôt que de forcer la main."
+      en:
+        - "Breeding animals in a chunk saturated with aura can leave a &ebirth spirit&r. Luck decides: set up a tidy pen and wait, rather than forcing it."
+    tasks:
+      - {type: item, item: naturesaura:birth_spirit}
+    rewards:
+      - {type: item, item: naturesaura:birth_spirit, random_bonus: 7}
+
   - id: meteo
     dependencies: [cache, magnetosphere:processeur]
     optional: true
     title: {fr: "Maîtres du temps et de la météo", en: "Masters of time and weather"}
     icon: naturesaura:weather_changer
+    size: 0.5
     description:
       fr:
         - "Le &emodificateur de météo&r fait pleuvoir ou clair, le &emodificateur de temps&r accélère ou ralentit le jour. Ils demandent un processeur ionique."

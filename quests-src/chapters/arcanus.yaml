@@ -10,8 +10,8 @@ quests:
     title: {fr: "Ce qu'on ne devrait pas savoir", en: "What we should not know"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: forbidden_arcanus:rune_block
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Un Écho murmure : &e« Il y a des savoirs qu'on a cachés pour de bonnes raisons. »&r Forbidden and Arcanus ouvre la &eforge d'Héphaïstos&r, les cristaux arcaniques et le bois d'edelwood."
@@ -32,6 +32,8 @@ quests:
     title: {fr: "Les cristaux arcaniques", en: "Arcane crystals"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
     icon: forbidden_arcanus:arcane_crystal_ore
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "Le &eminerai de cristal arcanique&r se trouve en profondeur. Sa poudre alimente la forge et les rituels."
@@ -56,12 +58,25 @@ quests:
     rewards:
       - {type: xp, amount: 40}
 
+  - id: forbidden_arcanus_dark_matter
+    dependencies: [edelwood]
+    title: {fr: "La matière noire", en: "Dark matter"}
+    description:
+      fr:
+        - "Une bûche d'edelwood cuite longuement au four devient de la &ematière noire&r. C'est une matière rare des rituels, peu chère en ressources : lancez la cuisson et passez à autre chose."
+      en:
+        - "An edelwood log cooked long in a furnace becomes &edark matter&r. A rare ritual material, cheap in resources: start the smelt and move on."
+    tasks:
+      - {type: item, item: forbidden_arcanus:dark_matter}
+    rewards:
+      - {type: item, item: forbidden_arcanus:arcane_crystal_dust, count: 4}
+
   - id: forge
     dependencies: [cristaux]
     title: {fr: "La forge d'Héphaïstos", en: "The Hephaestus forge"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: forbidden_arcanus:rune_block
-    shape: gear
+    shape: octagon
     size: 1.5
     description:
       fr:
@@ -73,6 +88,34 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: forbidden_arcanus_obsidian_skull
+    dependencies: [forge]
+    title: {fr: "Le crâne d'obsidienne", en: "The obsidian skull"}
+    size: 0.5
+    description:
+      fr:
+        - "Huit lingots d'obsidianacier autour d'un crâne de squelette font un &ecrâne d'obsidienne&r, qui se pose comme un bloc. Sa version fissurée se répare avec deux lingots : gardez-en d'avance."
+      en:
+        - "Eight obsidiansteel ingots around a skeleton skull make an &eobsidian skull&r, which is placed like a block. Its cracked version is mended with two ingots: keep some ready."
+    tasks:
+      - {type: item, item: forbidden_arcanus:obsidian_skull}
+    rewards:
+      - {type: item, item: forbidden_arcanus:obsidiansteel_ingot, count: 2}
+
+  - id: forbidden_arcanus_quantum_catcher
+    dependencies: [forge]
+    title: {fr: "Le receveur quantique", en: "The quantum catcher"}
+    size: 0.5
+    description:
+      fr:
+        - "Un noyau quantique et quatre débris de spawner, passés à la forge d'Héphaïstos : voici le &ereceveur quantique&r, qui capture une créature pour la déplacer. Pratique pour déménager un animal ou un villageois sans le perdre."
+      en:
+        - "A quantum core and four spawner scraps, put through the Hephaestus forge: this is the &equantum catcher&r, which captures a creature so you can move it. Handy to relocate an animal or a villager without losing it."
+    tasks:
+      - {type: item, item: forbidden_arcanus:quantum_catcher}
+    rewards:
+      - {type: item, item: forbidden_arcanus:quantum_catcher}
 
   - id: deorum
     dependencies: [forge]
@@ -93,6 +136,7 @@ quests:
     optional: true
     title: {fr: "La bibliothèque", en: "The library"}
     icon: apothic_enchanting:library
+    size: 0.5
     description:
       fr:
         - "La &ebibliothèque&r d'Apothic Enchanting range les enchantements et les monte au-delà du niveau 5. Les &etomes&r transmettent un enchantement précis à une pièce."
@@ -125,10 +169,24 @@ quests:
       - {type: xp, amount: 40}
       - {type: item, item: "forbidden_arcanus:arcane_crystal_dust", count: 4}
 
+  - id: forbidden_arcanus_mundabitur_dust
+    dependencies: [poussiere]
+    title: {fr: "La poudre de Mundabitur", en: "Mundabitur dust"}
+    description:
+      fr:
+        - "Poudre de cristal, redstone, poudre de blaze, farine d'os, membrane de phantom et poudre à canon : une recette sans forme qui donne quatre doses de &epoudre de Mundabitur&r. Elle sert à tracer et à alimenter des rituels."
+      en:
+        - "Crystal dust, redstone, blaze powder, bone meal, phantom membrane and gunpowder: a shapeless recipe that gives four doses of &eMundabitur dust&r. It is used to draw and feed rituals."
+    tasks:
+      - {type: item, item: forbidden_arcanus:mundabitur_dust}
+    rewards:
+      - {type: item, item: minecraft:phantom_membrane, count: 4}
+
   - id: rune
     dependencies: [cristaux]
     title: {fr: "Les runes", en: "Runes"}
     icon: forbidden_arcanus:rune
+    shape: octagon
     description:
       fr:
         - "La &erune&r est l'ingrédient qui structure la forge : chaque palier de forge compte les runes autour de l'enclume. Faites-en une réserve."
@@ -149,6 +207,7 @@ quests:
     dependencies: [rune]
     title: {fr: "Piédestaux et rituels", en: "Pedestals and rituals"}
     icon: forbidden_arcanus:darkstone_pedestal
+    size: 1
     description:
       fr:
         - "Les &epiédestaux de pierre sombre&r entourent le cercle du rituel. Placez les objets sur eux, posez au centre l'objet à transformer, et jetez la poussière : le rituel se déclenche si tout est exact."
@@ -190,6 +249,7 @@ quests:
     optional: true
     title: {fr: "L'étoile éternelle", en: "The eternal stella"}
     icon: forbidden_arcanus:eternal_stella
+    size: 0.5
     description:
       fr:
         - "L'&eétoile éternelle&r est un objet rare qui se forge sans être consommé : elle sert de catalyseur à des recettes spéciales. Une seule pour toute la partie."
@@ -210,6 +270,7 @@ quests:
     optional: true
     title: {fr: "L'orbe d'expérience pétrifiée", en: "The xpetrified orb"}
     icon: forbidden_arcanus:xpetrified_orb
+    size: 0.5
     description:
       fr:
         - "L'&eorbe d'expérience pétrifiée&r stocke vos niveaux : sacrifiez-les à la forge, récupérez-les plus tard. Pratique pour garder des niveaux entre deux séances d'enchantement."
@@ -253,6 +314,7 @@ quests:
     optional: true
     title: {fr: "Armure draco-arcanique", en: "Draco Arcanus armour"}
     icon: forbidden_arcanus:draco_arcanus_chestplate
+    size: 0.5
     description:
       fr:
         - "L'&earmure draco-arcanique&r vient après celle de Tyr : écailles de dragon et cristaux de qualité. Elle accorde une résistance au feu et un bonus de santé."
@@ -276,6 +338,7 @@ quests:
     optional: true
     title: {fr: "L'orchidée jaune", en: "The yellow orchid"}
     icon: forbidden_arcanus:yellow_orchid
+    size: 0.5
     description:
       fr:
         - "L'&eorchidée jaune&r pousse dans les forêts de la bonne teinte et donne de l'or arcanique à la forge. Elle sert aussi de composant de rituel pour l'or de deorum."
@@ -310,3 +373,47 @@ quests:
     rewards:
       - {type: xp, amount: 100}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: forbidden_arcanus_dragon_scale
+    dependencies: [etoile_sombre]
+    title: {fr: "L'écaille de dragon", en: "The dragon scale"}
+    description:
+      fr:
+        - "L'&eécaille de dragon&r est la matière de l'armure draco-arcanique, et la base de plusieurs écailles plus rares. Elle se gagne face à un dragon : préparez la forge et l'équipement en conséquence."
+      en:
+        - "The &edragon scale&r is the material of draco arcanus armor, and the base of several rarer scales. It is earned against a dragon: prepare the forge and your gear accordingly."
+    tasks:
+      - {type: item, item: forbidden_arcanus:dragon_scale}
+    rewards:
+      - {type: item, item: minecraft:dragon_head}
+
+  - id: forbidden_arcanus_scale_variants
+    dependencies: [forbidden_arcanus_dragon_scale]
+    title: {fr: "Écailles dorées, aquatiques et argentées", en: "Golden, aquatic and silver scales"}
+    icon: forbidden_arcanus:golden_dragon_scale
+    description:
+      fr:
+        - "À partir d'une écaille ordinaire : l'écaille &edorée&r avec des lingots de deorum, l'&eaquatique&r avec du prismarin, l'&eargentée&r avec du fer et de la poudre de cristal. Les deux premières nourrissent l'armure de Tyr."
+      en:
+        - "From an ordinary scale: the &egolden&r one with deorum ingots, the &eaquatic&r with prismarine, the &esilver&r with iron and crystal dust. The first two feed the Tyr armor."
+    tasks:
+      - {type: item, item: forbidden_arcanus:golden_dragon_scale}
+      - {type: item, item: forbidden_arcanus:aquatic_dragon_scale}
+      - {type: item, item: forbidden_arcanus:silver_dragon_scale}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: forbidden_arcanus:deorum_ingot, count: 4}
+
+  - id: forbidden_arcanus_arcane_dragon_egg
+    dependencies: [forbidden_arcanus_dragon_scale]
+    title: {fr: "L'œuf de dragon arcanique", en: "The arcane dragon egg"}
+    size: 0.5
+    description:
+      fr:
+        - "Un œuf de dragon, entouré d'écailles dorées : voici l'&eœuf arcanique&r, trophée de fin de branche. Posez-le en vitrine, pas dans un coffre ouvert au premier venu."
+      en:
+        - "A dragon egg, ringed with golden scales: this is the &earcane dragon egg&r, a trophy at the end of the branch. Put it on display, not in a chest open to anyone."
+    tasks:
+      - {type: item, item: forbidden_arcanus:arcane_dragon_egg}
+    rewards:
+      - {type: item, item: minecraft:dragon_egg}

@@ -10,8 +10,8 @@ quests:
     title: {fr: "Des glyphes en plus", en: "More glyphs"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: ars_elemancy:elemancer_focus
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Un Écho, amusé : &e« Vous croyiez avoir tout lu. Le grimoire a des annexes. »&r Ce chapitre réunit des extensions d'Ars Nouveau : les spécialisations élémentaires, des objets pratiques, des glyphes de contrôle."
@@ -32,6 +32,8 @@ quests:
     title: {fr: "L'élémancie", en: "Elemancy"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
     icon: ars_elemancy:elemancer_focus
+    shape: octagon
+    size: 1.5
     description:
       fr:
         - "&eArs Elemancy&r ajoute des écoles élémentaires : focus, tenues et sorts de feu, de lave, d'eau, d'air. Le &efocus&r change la façon dont vos glyphes frappent."
@@ -43,10 +45,29 @@ quests:
     rewards:
       - {type: xp, amount: 50}
 
+  - id: tenues
+    dependencies: [elemancie]
+    title: {fr: "Une tenue d'élémancien", en: "An elemancer's outfit"}
+    icon: ars_elemancy:elemancer_robes
+    description:
+      fr:
+        - "Le &echapeau&r, la &erobe&r et les &echaussons&r d'élémancien renforcent vos sorts d'école. Portez la tenue complète : chaque pièce compte pour l'ensemble."
+        - "Gardez le focus dans l'autre main pour que les deux se complètent."
+      en:
+        - "The elemancer's &ehat&r, &erobe&r and &eshoes&r strengthen your school spells. Wear the full set: each piece counts toward the whole."
+        - "Keep the focus in your other hand so the two complement each other."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_hat}
+      - {type: item, item: ars_elemancy:elemancer_robes}
+      - {type: item, item: ars_elemancy:elemancer_shoes}
+    rewards:
+      - {type: item, item: ars_elemancy:elemancer_essence, count: 2}
+
   - id: pratique
     dependencies: [intro]
     title: {fr: "Outils de voyage", en: "Travel tools"}
     icon: ars_additions:handy_haversack
+    shape: octagon
     description:
       fr:
         - "&eArs Additions&r apporte des objets utiles : un &esac à dos&r qui garde ses affaires, des charmes qui protègent des chutes et du feu."
@@ -57,10 +78,27 @@ quests:
     rewards:
       - {type: xp, amount: 40}
 
+  - id: charmes
+    dependencies: [pratique]
+    title: {fr: "Des charmes contre les accidents", en: "Charms against accidents"}
+    icon: ars_additions:fall_prevention_charm
+    description:
+      fr:
+        - "Le &echarme de chute&r et le &echarme de résistance au feu&r tiennent dans l'inventaire et font leur travail sans rien demander. À glisser avant une expédition, pas après la première brûlure."
+      en:
+        - "The &efall prevention charm&r and the &efire resistance charm&r sit in your inventory and do their job unasked. Slip them in before an expedition, not after the first burn."
+    tasks:
+      - {type: item, item: ars_additions:fall_prevention_charm}
+      - {type: item, item: ars_additions:fire_resistance_charm}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: ars_additions:golden_charm}
+
   - id: controle
     dependencies: [intro]
     title: {fr: "Contrôler ses sorts", en: "Controlling spells"}
     icon: ars_controle:glyph_filter_not
+    shape: octagon
     description:
       fr:
         - "&eArs Controle&r ajoute des glyphes de filtre et de délai : un sort qui choisit sa cible, qui attend, qui hésite. Le &eparchemin&r garde un sort prêt."
@@ -73,11 +111,28 @@ quests:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
 
+  - id: delai
+    dependencies: [controle]
+    optional: true
+    title: {fr: "Un sort qui patiente", en: "A spell that waits"}
+    icon: ars_controle:glyph_precise_delay
+    description:
+      fr:
+        - "Le glyphe de &edélai précis&r laisse passer un temps réglé avant l'effet suivant, et le glyphe de &ehasard&r choisit parmi les cibles. Ensemble, ils donnent des sorts qui surprennent même leur auteur."
+      en:
+        - "The &eprecise delay&r glyph lets a set time pass before the next effect, and the &erandom&r glyph picks among the targets. Together they make spells that surprise even their caster."
+    tasks:
+      - {type: item, item: ars_controle:glyph_precise_delay}
+      - {type: item, item: ars_controle:glyph_filter_random}
+    rewards:
+      - {type: xp, amount: 50}
+
   - id: glyphes
     dependencies: [controle]
     optional: true
     title: {fr: "D'autres glyphes", en: "Other glyphs"}
     icon: toomanyglyphs:glyph_ray
+    size: 0.5
     description:
       fr:
         - "Not Enough Glyphs et Too Many Glyphs complètent la collection : glyphes de rayon, de propagation, de contingence. Chacun ouvre un sort de plus."
