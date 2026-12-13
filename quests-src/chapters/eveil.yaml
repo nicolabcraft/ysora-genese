@@ -2,7 +2,7 @@ id: eveil
 group: histoire
 icon: gscore:gate_key
 order: 6
-layout: dense
+layout: rows
 title: {fr: "Ère 5 : Éveil", en: "Era 5: Awakening"}
 subtitle: {fr: "Quitter Ysora, réveiller les Portes", en: "Leaving Ysora, waking the Gates"}
 quests:
@@ -94,12 +94,36 @@ quests:
         - "Without an oxygen tank, you will last only a few moments. Fill it before you go."
     tasks:
       - {type: item, item: ad_astra:space_helmet}
-      - {type: item, item: ad_astra:space_suit}
-      - {type: item, item: ad_astra:space_pants}
-      - {type: item, item: ad_astra:space_boots}
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 4}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: combinaison_space_suit
+    dependencies: [combinaison]
+    title: {fr: "Combinaison spatiale", en: "Space Suit"}
+    todo_text: "Combinaison spatiale : quête découpée de « Respirer ailleurs », texte à écrire"
+    tasks:
+      - {type: item, item: ad_astra:space_suit}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: combinaison_space_pants
+    dependencies: [combinaison_space_suit]
+    title: {fr: "Pantalon de l'espace", en: "Space Pants"}
+    todo_text: "Pantalon de l'espace : quête découpée de « Respirer ailleurs », texte à écrire"
+    tasks:
+      - {type: item, item: ad_astra:space_pants}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: combinaison_space_boots
+    dependencies: [combinaison_space_pants]
+    title: {fr: "Bottes spatiales", en: "Space Boots"}
+    todo_text: "Bottes spatiales : quête découpée de « Respirer ailleurs », texte à écrire"
+    tasks:
+      - {type: item, item: ad_astra:space_boots}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: lune
     dependencies: [fusee, combinaison]

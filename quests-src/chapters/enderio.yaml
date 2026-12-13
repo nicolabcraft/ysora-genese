@@ -2,6 +2,7 @@ id: enderio
 group: technologie
 icon: enderio:alloy_smelter
 order: 8
+layout: rows
 title: {fr: "Ender IO", en: "Ender IO"}
 subtitle: {fr: "Alliages, conduits, condensateurs, âmes", en: "Alloys, conduits, capacitors, souls"}
 quests:
@@ -43,9 +44,17 @@ quests:
         - "The &ealloy smelter&r fuses two metals into one. The &eenergetic alloy&r is the base of conduits and capacitors."
     tasks:
       - {type: item, item: enderio:alloy_smelter}
-      - {type: item, item: enderio:energetic_alloy_ingot}
     rewards:
       - {type: item, item: farmersdelight:rich_soil, count: 4, random_bonus: 2}
+
+  - id: alliages_energetic_alloy_ingot
+    dependencies: [alliages]
+    title: {fr: "Lingot d'alliage énergétique", en: "Energetic Alloy Ingot"}
+    todo_text: "Lingot d'alliage énergétique : quête découpée de « Le four à alliages », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:energetic_alloy_ingot}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: broyeur
     dependencies: [alliages]
@@ -77,10 +86,26 @@ quests:
         - "You tune them with the &econduit probe&r."
     tasks:
       - {type: item, item: enderio:conduit, count: 8}
-      - {type: item, item: enderio:conduit_binder}
-      - {type: item, item: enderio:conduit_probe}
     rewards:
       - {type: item, item: immersiveengineering:ingot_lead, count: 4, random_bonus: 2}
+
+  - id: conduits_conduit_binder
+    dependencies: [conduits]
+    title: {fr: "Liant pour conduits", en: "Conduit Binder"}
+    todo_text: "Liant pour conduits : quête découpée de « Les conduits », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:conduit_binder}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: conduits_conduit_probe
+    dependencies: [conduits_conduit_binder]
+    title: {fr: "Sonde de conduit", en: "Conduit Probe"}
+    todo_text: "Sonde de conduit : quête découpée de « Les conduits », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:conduit_probe}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: condensateurs
     dependencies: [conduits]
@@ -113,9 +138,17 @@ quests:
         - "The &ephotovoltaic panel&r and the &eStirling generator&r produce without fossil fuel. Ysora's solar storms work against the first."
     tasks:
       - {type: item, item: enderio:energetic_photovoltaic_module}
-      - {type: item, item: enderio:stirling_generator}
     rewards:
       - {type: item, item: mekanism:ingot_osmium, count: 6, random_bonus: 3}
+
+  - id: soleil_stirling_generator
+    dependencies: [soleil]
+    title: {fr: "Générateur Stirling", en: "Stirling Generator"}
+    todo_text: "Générateur Stirling : quête découpée de « Du soleil et du feu », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:stirling_generator}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cuve
     dependencies: [conduits]
@@ -128,9 +161,17 @@ quests:
         - "The &etank&r holds a fluid, the &evat&r ferments and mixes liquids. For brewing as for Ender IO recipes."
     tasks:
       - {type: item, item: enderio:fluid_tank}
-      - {type: item, item: enderio:vat}
     rewards:
       - {type: item, item: minecraft:bone_meal, count: 16, random_bonus: 8}
+
+  - id: cuve_vat
+    dependencies: [cuve]
+    title: {fr: "VAT", en: "VAT"}
+    todo_text: "VAT : quête découpée de « Les réservoirs et la cuve », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:vat}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ames
     dependencies: [alliages, eveil:decode]
@@ -143,10 +184,18 @@ quests:
         - "&eSoularium&r is forged with souls. The &esoul binder&r traps them; a captured creature can then be summoned in a spawner."
     tasks:
       - {type: item, item: enderio:soularium_ingot}
-      - {type: item, item: enderio:soul_binder}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: ames_soul_binder
+    dependencies: [ames]
+    title: {fr: "Lieur d'âme", en: "Soul Binder"}
+    todo_text: "Lieur d'âme : quête découpée de « Âmes et soularium », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:soul_binder}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: xp
     dependencies: [ames]
@@ -178,10 +227,18 @@ quests:
         - "Make a stock, it goes into almost every machine that follows."
     tasks:
       - {type: item, item: enderio:dark_steel_ingot, count: 4}
-      - {type: item, item: enderio:dark_steel_bars, count: 4}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: enderio:dark_steel_ingot, count: 4}
+
+  - id: acier_noir_dark_steel_bars
+    dependencies: [acier_noir]
+    title: {fr: "Barre d'acier sombre", en: "Dark Steel Bars"}
+    todo_text: "Barre d'acier sombre : quête découpée de « L'acier noir », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:dark_steel_bars, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: station_agricole
     dependencies: [conduits]
@@ -254,7 +311,15 @@ quests:
         - "Set their range and filter with care: their zone covers a large area."
     tasks:
       - {type: item, item: enderio:attractor_obelisk}
-      - {type: item, item: enderio:aversion_obelisk}
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 4}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: obelisques_aversion_obelisk
+    dependencies: [obelisques]
+    title: {fr: "Obélisque d'aversion", en: "Aversion Obelisk"}
+    todo_text: "Obélisque d'aversion : quête découpée de « Les obélisques », texte à écrire"
+    tasks:
+      - {type: item, item: enderio:aversion_obelisk}
+    rewards:
+      - {type: xp, amount: 15}

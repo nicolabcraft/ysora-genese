@@ -2,7 +2,8 @@ id: ames_sorts
 group: resonance
 icon: malum:soul_stained_steel_ingot
 order: 2
-title: {fr: "Âmes et sortilèges", en: "Souls and Spells"}
+layout: rows
+title: {fr: "Malum", en: "Malum"}
 subtitle: {fr: "Malum et Iron's Spells, la Résonance de combat", en: "Malum and Iron's Spells, the Resonance of battle"}
 quests:
   - id: intro
@@ -175,10 +176,26 @@ quests:
         - "You need &eeight earthen spirits&r, &eeight aerial spirits&r and &eeight infernal ones&r: they are the matter of the first infusions. Mantle mobs give the infernal ones, animals of the terraformed zone the earthen ones."
     tasks:
       - {type: item, item: malum:earthen_spirit, count: 8}
-      - {type: item, item: malum:aerial_spirit, count: 8}
-      - {type: item, item: malum:infernal_spirit, count: 8}
     rewards:
       - {type: item, item: psi:psidust, count: 8, random_bonus: 4}
+
+  - id: chasse_aerial_spirit
+    dependencies: [chasse]
+    title: {fr: "Aerial Spirit", en: "Aerial Spirit"}
+    todo_text: "Aerial Spirit : quête découpée de « La moisson des esprits », texte à écrire"
+    tasks:
+      - {type: item, item: malum:aerial_spirit, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: chasse_infernal_spirit
+    dependencies: [chasse_aerial_spirit]
+    title: {fr: "Infernal Spirit", en: "Infernal Spirit"}
+    todo_text: "Infernal Spirit : quête découpée de « La moisson des esprits », texte à écrire"
+    tasks:
+      - {type: item, item: malum:infernal_spirit, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: autel
     dependencies: [runebois, encyclopedie]
@@ -196,10 +213,18 @@ quests:
         - "Lay the item to infuse on the altar, and the needed spirits in the altar itself. The recipe's side items go on &erunewood pedestals&r within &efour blocks&r. When everything is there, the magic flows into the central item, slowly."
     tasks:
       - {type: item, item: malum:spirit_altar}
-      - {type: item, item: malum:runewood_item_pedestal, count: 2}
     rewards:
       - {type: xp_levels, amount: 3}
       - {type: loot, reward_table: caisse_magie_ere4}
+
+  - id: autel_runewood_item_pedestal
+    dependencies: [autel]
+    title: {fr: "Runewood Item Pedestal", en: "Runewood Item Pedestal"}
+    todo_text: "Runewood Item Pedestal : quête découpée de « L'autel des esprits », texte à écrire"
+    tasks:
+      - {type: item, item: malum:runewood_item_pedestal, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: malum_blighted_gunk
     dependencies: [autel]
@@ -310,10 +335,18 @@ quests:
         - "Place a catalyst in the crucible, add the required spirits, and watch the light rise. It is slow, and it is the only source of certain rare materials of the next era."
     tasks:
       - {type: item, item: malum:spirit_crucible}
-      - {type: item, item: malum:spirit_catalyzer}
     rewards:
       - {type: xp_levels, amount: 3}
       - {type: loot, reward_table: caisse_magie_ere4}
+
+  - id: creuset_spirit_catalyzer
+    dependencies: [creuset]
+    title: {fr: "Spirit Catalyzer", en: "Spirit Catalyzer"}
+    todo_text: "Spirit Catalyzer : quête découpée de « Le creuset des esprits », texte à écrire"
+    tasks:
+      - {type: item, item: malum:spirit_catalyzer}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: runique
     dependencies: [or_sacre]
@@ -330,9 +363,17 @@ quests:
         - "Place a blank slate on the workbench, add the rune's materials, and take it back. A rune gives a permanent effect while the brooch is worn: the price of power is a little blood, symbolically."
     tasks:
       - {type: item, item: malum:runic_workbench}
-      - {type: item, item: malum:runic_brooch}
     rewards:
       - {type: item, item: malum:runewood_log, count: 4, random_bonus: 2}
+
+  - id: runique_runic_brooch
+    dependencies: [runique]
+    title: {fr: "Runic Brooch", en: "Runic Brooch"}
+    todo_text: "Runic Brooch : quête découpée de « Les runes sur le cœur », texte à écrire"
+    tasks:
+      - {type: item, item: malum:runic_brooch}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: totems
     dependencies: [creuset, runique]
@@ -369,213 +410,8 @@ quests:
       - {type: item, item: malum:runewood_totem_base}
       - {type: loot, reward_table: caisse_magie_ere4}
 
-  - id: livre_fer
-    dependencies: [intro]
-    title: {fr: "Le livre de fer", en: "The iron book"}
-    subtitle: {fr: "Iron's Spells", en: "Iron's Spells"}
-    icon: irons_spellbooks:iron_spell_book
-    shape: hexagon
-    size: 1.5
-    description:
-      fr:
-        - "Le premier livre de sorts d'&eIron's Spells&r se fait avec trois &echaînes&r, quatre &ecuirs&r et deux &epapiers&r. Il tient quelques sorts, s'équipe à l'emplacement d'accessoire dédié, et ouvre l'interface de lancer."
-        - ""
-        - "Il ne donne pas de sort : il les &estocke&r. Les sorts viennent de parchemins, trouvés dans les donjons ou forgés, et s'inscrivent à la table dédiée."
-      en:
-        - "The first spell book of &eIron's Spells&r is made of three &echains&r, four &eleathers&r and two &epapers&r. It holds a few spells, equips in the dedicated accessory slot, and opens the casting interface."
-        - ""
-        - "It gives no spells: it &estores&r them. Spells come from scrolls, found in dungeons or forged, and are inscribed at the dedicated table."
-    tasks:
-      - {type: item, item: irons_spellbooks:iron_spell_book}
-    rewards:
-      - {type: item, item: malum:blighted_gunk, count: 8}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
-  - id: inscription
-    dependencies: [livre_fer]
-    title: {fr: "La table d'inscription", en: "The inscription table"}
-    icon: irons_spellbooks:inscription_table
-    shape: octagon
-    description:
-      fr:
-        - "Sur la grille : un &elivre&r à droite en haut, trois &edalles en bois&r au milieu, deux &eclôtures&r en bas. La table d'inscription grave les sorts d'un parchemin dans les emplacements du livre."
-        - ""
-        - "Posez le livre, puis un parchemin de sort : le sort rejoint un emplacement. Vous pouvez en changer, mais un parchemin gravé est perdu. Chaque livre a un nombre fini d'emplacements : les orbes d'amélioration les augmentent."
-      en:
-        - "In the grid: a &ebook&r top right, three &ewooden slabs&r in the middle, two &efences&r below. The inscription table engraves a scroll's spells into the book's slots."
-        - ""
-        - "Place the book, then a spell scroll: the spell joins a slot. You may swap them, but an engraved scroll is lost. Each book has a finite number of slots: upgrade orbs increase them."
-    tasks:
-      - {type: item, item: irons_spellbooks:inscription_table}
-    rewards:
-      - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
-  - id: encres
-    dependencies: [inscription]
-    title: {fr: "Le chaudron et les encres", en: "The cauldron and the inks"}
-    icon: irons_spellbooks:alchemist_cauldron
-    description:
-      fr:
-        - "Les sorts rares s'écrivent à l'&eencre&r, et l'encre se brasse. Le &echaudron d'alchimiste&r prépare les encres de raretés croissantes : commune, peu commune, rare, épique, légendaire."
-        - ""
-        - "Fabriquez-en une, de la plus simple. Plus l'encre est rare, plus le sort inscrit sera puissant : le chaudron reçoit les ingrédients, et il faudra de l'essence arcanique pour monter en gamme."
-      en:
-        - "Rare spells are written in &eink&r, and ink is brewed. The &ealchemist cauldron&r prepares inks of increasing rarity: common, uncommon, rare, epic, legendary."
-        - ""
-        - "Make one, the simplest. The rarer the ink, the more powerful the inscribed spell: the cauldron takes the ingredients, and you will need arcane essence to climb the ladder."
-    tasks:
-      - {type: item, item: irons_spellbooks:alchemist_cauldron}
-      - {type: item, item: irons_spellbooks:common_ink}
-    rewards:
-      - {type: item, item: psi:psidust, count: 8, random_bonus: 4}
-
-  - id: parchemin_forge
-    dependencies: [inscription]
-    title: {fr: "La forge à parchemins", en: "The scroll forge"}
-    icon: irons_spellbooks:scroll_forge
-    description:
-      fr:
-        - "Trois &eardoises des abîmes polies&r en haut, quatre &eobsidiennes pleureuses&r en bas et au centre. La &eforge à parchemins&r transforme un papier, une encre et un focus en parchemin d'un sort donné."
-        - ""
-        - "Les obsidiennes pleureuses se trouvent dans les ruines du Manteau, et dans les trésors des donjons. Sans la forge, vous dépendrez de ce que les coffres vous donneront."
-      en:
-        - "Three &epolished deepslate&r blocks on top, four &ecrying obsidian&r at the centre and bottom. The &escroll forge&r turns a paper, an ink and a focus into a scroll of a given spell."
-        - ""
-        - "Crying obsidian is found in the ruins of the Mantle, and in dungeon treasure. Without the forge, you will depend on what chests give you."
-    tasks:
-      - {type: item, item: irons_spellbooks:scroll_forge}
-    rewards:
-      - {type: xp, amount: 45}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
-  - id: enclume
-    dependencies: [inscription]
-    title: {fr: "L'enclume arcanique", en: "The arcane anvil"}
-    icon: irons_spellbooks:arcane_anvil
-    description:
-      fr:
-        - "Trois &eblocs d'améthyste&r en haut, un &ediamant&r au centre, une &eenclume&r et deux &eardoises des abîmes polies&r en bas. L'&eenclume arcanique&r fusionne les objets de sorts et applique les orbes d'amélioration."
-        - ""
-        - "Posez le livre ou l'arme, ajoutez l'orbe ou la matière, et récupérez le résultat. C'est ici que se règlent les raretés : une bonne enclume est le prix d'un bon équipement."
-      en:
-        - "Three &eamethyst blocks&r on top, a &ediamond&r in the centre, an &eanvil&r and two &epolished deepslate&r below. The &earcane anvil&r merges spell items and applies upgrade orbs."
-        - ""
-        - "Place the book or weapon, add the orb or material, and take the result. This is where rarity is settled: a good anvil is the price of good gear."
-    tasks:
-      - {type: item, item: irons_spellbooks:arcane_anvil}
-    rewards:
-      - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
-
-  - id: essence
-    dependencies: [encres, enclume]
-    title: {fr: "L'essence arcanique", en: "Arcane essence"}
-    icon: irons_spellbooks:arcane_essence
-    shape: octagon
-    description:
-      fr:
-        - "L'&eessence arcanique&r est de la magie brute, solidifiée. Elle tombe des mages hostiles, des donjons, des ruines de la Résonance. Le Cœur vous en a déjà demandé seize ; l'enclume et l'alliage en voudront bien plus."
-        - ""
-        - "Voici quarante essences, pour les encres de haut rang et les lingots arcaniques. Le Manteau et les structures où rôdent des mages sont vos meilleures sources."
-      en:
-        - "&eArcane essence&r is raw magic, solidified. It drops from hostile mages, dungeons, the ruins of the Resonance. The Core already asked you for sixteen; the anvil and the alloy will want far more."
-        - ""
-        - "Here are forty essences, for high-rank inks and arcane ingots. The Mantle and structures where mages roam are your best sources."
-    tasks:
-      - {type: item, item: irons_spellbooks:arcane_essence, count: 40}
-    rewards:
-      - {type: item, item: forbidden_arcanus:arcane_crystal_dust, count: 4, random_bonus: 2}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
-  - id: usine_essence
-    dependencies: [essence]
-    title: {fr: "Une fonderie d'arcanes", en: "An arcane foundry"}
-    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
-    icon: irons_spellbooks:arcane_ingot
-    shape: gear
-    size: 1.5
-    description:
-      fr:
-        - "Un &elingot arcanique&r se fabrique avec huit essences autour d'un lingot de base. C'est l'ingrédient des armes, des armures et des recettes les plus rares du pack. À la main, seize lingots coûtent cent vingt-huit essences."
-        - ""
-        - "Réunissez &e16 lingots&r. Il faut une ferme à mages : une salle avec des spawners, des pièges et des trémies, ou des raids répétés sur les donjons. Sans automatisation, vous passerez votre vie à chasser."
-      en:
-        - "An &earcane ingot&r is made with eight essences around a base ingot. It is the ingredient of the pack's rarest weapons, armour and recipes. By hand, sixteen ingots cost one hundred and twenty-eight essences."
-        - ""
-        - "Gather &e16 ingots&r. You need a mage farm: a room with spawners, traps and hoppers, or repeated raids on dungeons. Without automation, you will spend your life hunting."
-    tasks:
-      - {type: item, item: irons_spellbooks:arcane_ingot, count: 16}
-    rewards:
-      - {type: item, item: irons_spellbooks:arcane_essence, count: 32}
-      - {type: xp_levels, amount: 5}
-      - {type: choice, reward_table: choix_lingots}
-
-  - id: pyromancien
-    dependencies: [essence]
-    title: {fr: "Le duel du pyromancien", en: "The pyromancer's duel"}
-    subtitle: {fr: "Choix : feu ou glace", en: "Choice: fire or ice"}
-    icon: irons_spellbooks:pyromancer_helmet
-    description:
-      fr:
-        - "Les &emages hostiles&r d'Iron's Spells rôdent dans des tours isolées et des ruines. Le &epyromancien&r lance du feu de loin. Emportez de quoi supporter les brûlures, et une façon de fermer la distance."
-        - ""
-        - "Vaincre un mage, c'est un choix : le pyromancien ou son rival, le &ecryomancien&r. L'un des deux suffit pour la suite. Il tombe de l'essence, des parchemins, parfois une pièce de son équipement."
-      en:
-        - "Iron's Spells' &ehostile mages&r roam isolated towers and ruins. The &epyromancer&r throws fire from afar. Bring something to bear the burns, and a way to close the distance."
-        - ""
-        - "Defeating a mage is a choice: the pyromancer or his rival, the &ecryomancer&r. Either is enough to continue. It drops essence, scrolls, sometimes a piece of its gear."
-    tasks:
-      - {type: kill, entity: irons_spellbooks:pyromancer, count: 1}
-    rewards:
-      - {type: item, item: irons_spellbooks:arcane_essence, count: 8}
-      - {type: xp_levels, amount: 4}
-
-  - id: cryomancien
-    dependencies: [essence]
-    title: {fr: "Le duel du cryomancien", en: "The cryomancer's duel"}
-    subtitle: {fr: "Choix : glace ou feu", en: "Choice: ice or fire"}
-    icon: irons_spellbooks:cryomancer_helmet
-    description:
-      fr:
-        - "Le &ecryomancien&r gèle le sol, vous ralentit, et frappe de loin. Les Architectes le disaient moins cruel que son frère de feu, parce qu'il vous laisse le temps de comprendre."
-        - ""
-        - "Choisissez votre duel : l'un des deux mages suffit pour la suite. Il tombe de l'essence, des parchemins, et parfois de quoi se vêtir."
-      en:
-        - "The &ecryomancer&r freezes the ground, slows you, and strikes from afar. The Architects said it was less cruel than its fire brother, because it gives you time to understand."
-        - ""
-        - "Choose your duel: either mage is enough to continue. It drops essence, scrolls, and sometimes something to wear."
-    tasks:
-      - {type: kill, entity: irons_spellbooks:cryomancer, count: 1}
-    rewards:
-      - {type: item, item: irons_spellbooks:arcane_essence, count: 8, random_bonus: 4}
-      - {type: xp_levels, amount: 4}
-
-  - id: roi_mort
-    dependencies: [pyromancien, cryomancien]
-    dependency_requirement: one
-    title: {fr: "Le Roi Mort", en: "The Dead King"}
-    subtitle: {fr: "Boss d'Iron's Spells", en: "Iron's Spells boss"}
-    icon: irons_spellbooks:dead_king_phylactery
-    shape: diamond
-    size: 1.5
-    description:
-      fr:
-        - "Dans les catacombes, un seigneur qui n'a pas voulu partir. Le &eRoi Mort&r commande aux ossements et invoque des squelettes. Il laisse un &ephylactère&r : c'est ce qui le gardait ici."
-        - ""
-        - "Il faut un bon livre de sorts, de bonnes armures, des potions, et idéalement une équipe. Les Architectes disaient qu'on ne vainc pas un roi qui sait qu'il est mort : on le laisse enfin finir."
-      en:
-        - "In the catacombs, a lord who would not leave. The &eDead King&r commands bones and summons skeletons. He leaves a &ephylactery&r: that is what kept him here."
-        - ""
-        - "You need a good spell book, good armour, potions, and ideally a team. The Architects said you do not defeat a king who knows he is dead: you let him finally finish."
-    tasks:
-      - {type: kill, entity: irons_spellbooks:dead_king, count: 1}
-    rewards:
-      - {type: item, item: irons_spellbooks:arcane_ingot, count: 4}
-      - {type: xp_levels, amount: 8}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
   - id: couplet
-    dependencies: [roi_mort, usine_acier]
+    dependencies: [divers:roi_mort, usine_acier]
     dependency_requirement: one
     title: {fr: "Le dernier sermon", en: "The last sermon"}
     subtitle: {fr: "Un Écho se souvient", en: "An Echo remembers"}

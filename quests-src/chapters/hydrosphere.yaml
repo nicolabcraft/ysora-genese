@@ -2,7 +2,7 @@ id: hydrosphere
 group: histoire
 icon: immersiveengineering:ingot_steel
 order: 3
-layout: dense
+layout: rows
 title: {fr: "Ère 2 : Hydrosphère", en: "Era 2: Hydrosphere"}
 subtitle: {fr: "Acier, courant et pression", en: "Steel, current and pressure"}
 quests:
@@ -106,9 +106,17 @@ quests:
         - "Four chunks of each. If the sieve is stingy, add a second one: patience can be run in parallel."
     tasks:
       - {type: item, item: exdeorum:nickel_ore_chunk, count: 4}
-      - {type: item, item: exdeorum:lead_ore_chunk, count: 4}
     rewards:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
+
+  - id: nickel_lead_ore_chunk
+    dependencies: [nickel]
+    title: {fr: "Lead Ore Chunk", en: "Lead Ore Chunk"}
+    todo_text: "Lead Ore Chunk : quête découpée de « Nickel et plomb », texte à écrire"
+    tasks:
+      - {type: item, item: exdeorum:lead_ore_chunk, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: coke
     dependencies: [annonce]
@@ -203,10 +211,18 @@ quests:
         - "You want the &eComponents&r blueprint: it holds the recipe for the valve circuit, which the Core demands. Keep a copy."
     tasks:
       - {type: item, item: immersiveengineering:workbench}
-      - {type: item, item: immersiveengineering:blueprint}
     rewards:
       - {type: xp, amount: 30}
       - {type: loot, reward_table: caisse_ere2}
+
+  - id: etabli_blueprint
+    dependencies: [etabli]
+    title: {fr: "Plan de l'ingénieur", en: "Engineer's Blueprint"}
+    todo_text: "Plan de l'ingénieur : quête découpée de « L'établi d'ingénieur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:blueprint}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tubes
     dependencies: [etabli, nickel]

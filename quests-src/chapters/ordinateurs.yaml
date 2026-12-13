@@ -2,7 +2,8 @@ id: ordinateurs
 group: technologie
 icon: computercraft:computer_normal
 order: 11
-title: {fr: "Ordinateurs", en: "Computers"}
+layout: rows
+title: {fr: "CC: Tweaked", en: "CC: Tweaked"}
 subtitle: {fr: "CC: Tweaked, Advanced Peripherals, pont avec Create", en: "CC: Tweaked, Advanced Peripherals, Create bridge"}
 quests:
   - id: intro
@@ -43,9 +44,17 @@ quests:
         - "Place a &ecomputer&r and a &emonitor&r. Right click opens a terminal: you type Lua there."
     tasks:
       - {type: item, item: computercraft:computer_normal}
-      - {type: item, item: computercraft:monitor_normal}
     rewards:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+
+  - id: ordinateur_monitor_normal
+    dependencies: [ordinateur]
+    title: {fr: "Moniteur", en: "Monitor"}
+    todo_text: "Moniteur : quête découpée de « Un ordinateur », texte à écrire"
+    tasks:
+      - {type: item, item: computercraft:monitor_normal}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tortue
     dependencies: [ordinateur]
@@ -72,9 +81,17 @@ quests:
         - "A &ewired modem&r links computers and peripherals by cable. A disk and drive carry a program from one machine to another."
     tasks:
       - {type: item, item: computercraft:wired_modem, count: 2}
-      - {type: item, item: computercraft:disk_drive}
     rewards:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
+
+  - id: modem_disk_drive
+    dependencies: [modem]
+    title: {fr: "Lecteur de disque", en: "Disk Drive"}
+    todo_text: "Lecteur de disque : quête découpée de « Un réseau d'ordinateurs », texte à écrire"
+    tasks:
+      - {type: item, item: computercraft:disk_drive}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: peripheriques
     dependencies: [modem]
@@ -87,11 +104,27 @@ quests:
         - "&eAdvanced Peripherals&r adds the &eenvironment detector&r, the &einventory manager&r and the &echat box&r. Each gives a program a new sense."
     tasks:
       - {type: item, item: advancedperipherals:environment_detector}
-      - {type: item, item: advancedperipherals:inventory_manager}
-      - {type: item, item: advancedperipherals:chat_box}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: peripheriques_inventory_manager
+    dependencies: [peripheriques]
+    title: {fr: "Gestionnaire d'inventaire", en: "Inventory Manager"}
+    todo_text: "Gestionnaire d'inventaire : quête découpée de « Les périphériques », texte à écrire"
+    tasks:
+      - {type: item, item: advancedperipherals:inventory_manager}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: peripheriques_chat_box
+    dependencies: [peripheriques_inventory_manager]
+    title: {fr: "Boîte de chat", en: "Chat Box"}
+    todo_text: "Boîte de chat : quête découpée de « Les périphériques », texte à écrire"
+    tasks:
+      - {type: item, item: advancedperipherals:chat_box}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: pont
     dependencies: [peripheriques]
@@ -120,9 +153,17 @@ quests:
         - "&eCC:C Bridge&r links computers to Create: the &eredstone router&r commands machines, the &esource block&r shows text on a display board."
     tasks:
       - {type: item, item: cccbridge:redrouter_block}
-      - {type: item, item: cccbridge:source_block}
     rewards:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+
+  - id: create_source_block
+    dependencies: [create]
+    title: {fr: "Source Block", en: "Source Block"}
+    todo_text: "Source Block : quête découpée de « Create et ordinateurs », texte à écrire"
+    tasks:
+      - {type: item, item: cccbridge:source_block}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tortue_p
     dependencies: [intro]

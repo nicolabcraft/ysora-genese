@@ -2,7 +2,7 @@ id: oxygene
 group: histoire
 icon: gscore:oxygen_collector
 order: 1
-layout: dense
+layout: rows
 title: {fr: "Ère 0 : Respirer", en: "Era 0: Breathing"}
 subtitle: {fr: "Deuxième chapitre de l'ère 0 : l'air, l'arbre, la combinaison", en: "Second chapter of era 0: the air, the tree, the suit"}
 quests:
@@ -134,10 +134,18 @@ quests:
         - "Place the generator against the distributor, or link it with a cable: a distributor with a 1000 block bubble wants about twenty FE per tick."
     tasks:
       - {type: item, item: ad_astra:coal_generator}
-      - {type: item, item: ad_astra:solar_panel, optional: true}
     rewards:
       - {type: item, item: minecraft:coal, count: 16}
       - {type: item, item: minecraft:copper_ingot, count: 8}
+
+  - id: energie_durable_solar_panel
+    dependencies: [energie_durable]
+    title: {fr: "Panneau Solaire", en: "Solar Panel"}
+    todo_text: "Panneau Solaire : quête découpée de « Une énergie qui dure », texte à écrire"
+    tasks:
+      - {type: item, item: ad_astra:solar_panel, optional: true}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: second_distributeur
     shape: hexagon

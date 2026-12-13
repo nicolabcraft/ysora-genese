@@ -2,16 +2,170 @@ id: industrie
 group: technologie
 icon: immersiveengineering:ingot_steel
 order: 1
-title: {fr: "Industrie", en: "Industry"}
+title: {fr: "Immersive Engineering", en: "Immersive Engineering"}
 subtitle: {fr: "Immersive Engineering et PneumaticCraft : l'acier et la pression", en: "Immersive Engineering and PneumaticCraft: steel and pressure"}
 quests:
+  - id: acier_armure
+    x: -4.5
+    y: 0.5
+    legacy: "equipement:acier_armure"
+    dependencies: [divers:fer_armure, hydrosphere:acier]
+    title: {fr: "Armure d'acier", en: "Steel armor"}
+    subtitle: {fr: "Immersive Engineering", en: "Immersive Engineering"}
+    icon: immersiveengineering:armor_steel_chestplate
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Le fer ne tient plus longtemps face à ce qui rôde au-delà des plaines. L'&eacier&r, coulé au haut fourneau, donne une armure plus dense : casque, plastron, jambières et bottes d'&eImmersive Engineering&r."
+        - ""
+        - "Quatre pièces à lingots d'acier : le haut fourneau de l'ère d'avant s'amortit ici."
+      en:
+        - "Iron no longer holds long against what prowls beyond the plains. &eSteel&r, cast in the blast furnace, gives denser armor: &eImmersive Engineering&r helmet, chestplate, leggings and boots."
+        - ""
+        - "Four pieces made of steel ingots: the previous era's blast furnace pays for itself here."
+    tasks:
+      - {type: item, item: immersiveengineering:armor_steel_helmet}
+      - {type: item, item: immersiveengineering:armor_steel_chestplate}
+      - {type: item, item: immersiveengineering:armor_steel_leggings}
+      - {type: item, item: immersiveengineering:armor_steel_boots}
+    rewards:
+      - {type: xp_levels, amount: 4}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: revolver
+    x: -4.5
+    y: -1
+    legacy: "equipement:revolver"
+    dependencies: [hydrosphere:etabli]
+    title: {fr: "Le revolver", en: "The revolver"}
+    icon: immersiveengineering:revolver
+    description:
+      fr:
+        - "L'établi d'ingénieur d'&eImmersive Engineering&r ouvre un arsenal à part : le &erevolver&r, arme de poing à munitions fabriquées, cartouches spéciales, et recharge rapide."
+        - ""
+        - "Plus lent à produire qu'une épée, plus sûr face à ce qui vole ou rampe. Fabriquez aussi quelques balles : sans elles, c'est un bon presse-papier."
+      en:
+        - "&eImmersive Engineering&r's engineer's workbench opens a separate arsenal: the &erevolver&r, a handgun with crafted ammo, special cartridges, and quick reload."
+        - ""
+        - "Slower to produce than a sword, safer against what flies or crawls. Make a few bullets too: without them, it is a nice paperweight."
+    tasks:
+      - {type: "item", item: "immersiveengineering:revolver"}
+    rewards:
+      - {type: item, item: immersiveengineering:ingot_lead, count: 3}
+
+  - id: balles
+    x: -4.5
+    y: -2
+    legacy: "equipement:balles"
+    dependencies: [revolver]
+    title: {fr: "Cartouches du revolver", en: "Revolver cartridges"}
+    icon: immersiveengineering:bullet_casull
+    shape: gear
+    description:
+      fr:
+        - "Un revolver vide ne sert à rien. La &ecartouche Casull&r est la balle de base, forte et lente. Le &echargeur rapide&r remplit le barillet d'un seul geste : gardez-en un chargé en réserve."
+        - ""
+        - "Réservez les cartouches spéciales (chevrotine, perforante) aux ennemis blindés. Chaque type se fabrique à l'établi d'ingénieur."
+      en:
+        - "An empty revolver is useless. The &eCasull cartridge&r is the base bullet, strong and slow. The &espeedloader&r fills the cylinder in one motion: keep a loaded one in reserve."
+        - ""
+        - "Save the special cartridges (buckshot, armor-piercing) for armored enemies. Each type is made at the engineer's workbench."
+    tasks:
+      - {type: item, item: immersiveengineering:bullet_casull, count: 8}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: balles_speedloader
+    x: -4.5
+    y: -3
+    dependencies: [balles]
+    title: {fr: "Chargeur rapide de revolver", en: "Revolver Speedloader"}
+    todo_text: "Chargeur rapide de revolver : quête découpée de « Cartouches du revolver », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:speedloader}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: lance_flammes
+    x: -5.5
+    y: -2
+    legacy: "equipement:lance_flammes"
+    dependencies: [balles]
+    optional: true
+    title: {fr: "Le lanceur de fluides", en: "The fluid thrower"}
+    icon: immersiveengineering:chemthrower
+    shape: diamond
+    size: 0.75
+    description:
+      fr:
+        - "Le &elanceur de fluides&r d'Immersive Engineering projette ce qu'on met dans son réservoir : de l'eau pour éteindre un feu, une huile pour en allumer un autre."
+        - ""
+        - "Pas une arme de précision. Une arme de couloir."
+      en:
+        - "Immersive Engineering's &efluid thrower&r sprays whatever sits in its tank: water to put out a fire, oil to start another."
+        - ""
+        - "Not a precision weapon. A corridor weapon."
+    tasks:
+      - {type: item, item: immersiveengineering:chemthrower}
+    rewards:
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: faraday
+    x: -1.5
+    y: 1
+    dependencies: [intro]
+    legacy: "equipement:faraday"
+    title: {fr: "La combinaison Faraday", en: "The Faraday suit"}
+    icon: immersiveengineering:armor_faraday_chestplate
+    description:
+      fr:
+        - "Les tempêtes solaires d'Ysora vident les batteries et font grésiller les câbles. La &ecombinaison Faraday&r d'Immersive Engineering disperse l'électricité autour de vous : pas de câble qui vous électrocute, pas d'arc qui vous fauche."
+        - ""
+        - "Les quatre pièces, un plan clair, un peu d'acier. Les Architectes avaient un vêtement semblable, d'après leurs archives."
+      en:
+        - "Ysora's solar storms drain batteries and make cables sizzle. Immersive Engineering's &eFaraday suit&r scatters electricity around you: no cable to shock you, no arc to cut you down."
+        - ""
+        - "Four pieces, a clear plan, a bit of steel. The Architects wore a similar garment, according to their archives."
+    tasks:
+      - {type: "item", item: "immersiveengineering:armor_faraday_helmet"}
+      - {type: "item", item: "immersiveengineering:armor_faraday_chestplate"}
+      - {type: "item", item: "immersiveengineering:armor_faraday_leggings"}
+      - {type: "item", item: "immersiveengineering:armor_faraday_boots"}
+    rewards:
+      - {type: "xp_levels", amount: 5}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: railgun
+    x: -6
+    y: 0.5
+    legacy: "equipement:railgun"
+    dependencies: [magnetosphere:palier4]
+    title: {fr: "Le canon électrique", en: "The railgun"}
+    icon: immersiveengineering:railgun
+    description:
+      fr:
+        - "Une fois la Magnétosphère stabilisée, le &ecanon électrique&r d'Immersive Engineering devient possible : un projectile lancé par induction, sans poudre, à une vitesse que les boucliers n'arrêtent pas."
+        - ""
+        - "Il se charge sur courant. Ne tirez pas sur ce qui compte : le tir traverse les murs minces."
+      en:
+        - "Once the Magnetosphere is stable, Immersive Engineering's &erailgun&r becomes possible: a projectile launched by induction, without powder, at a speed shields cannot stop."
+        - ""
+        - "It charges from power. Do not shoot at what matters: the shot passes through thin walls."
+    tasks:
+      - {type: "item", item: "immersiveengineering:railgun"}
+    rewards:
+      - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
+
   - id: intro
+    x: 0
+    y: 1
+    size: 2
     dependencies: [hydrosphere:annonce]
     title: {fr: "L'âge de l'acier", en: "The age of steel"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: immersiveengineering:ingot_steel
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "L'eau est là, et l'eau demande des machines qui ne craignent pas la rouille. Il vous faut du métal dur, de l'électricité et de la pression. Les humains de la Méridienne appelaient cela l'&eindustrie&r, et ils en étaient assez fiers."
@@ -36,6 +190,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: manuel
+    x: -2
+    y: 0
     dependencies: [intro]
     title: {fr: "Le manuel de l'ingénieur", en: "The engineer's manual"}
     subtitle: {fr: "Tutoriel : multiblocs", en: "Tutorial: multiblocks"}
@@ -55,6 +211,8 @@ quests:
       - {type: item, item: immersiveengineering:conveyor_basic, count: 8}
 
   - id: fils
+    x: 0
+    y: -7
     dependencies: [manuel]
     title: {fr: "Fils et connecteurs", en: "Wires and connectors"}
     subtitle: {fr: "Tutoriel : réseau électrique", en: "Tutorial: electric network"}
@@ -70,13 +228,46 @@ quests:
         - "The &evoltmeter&r tells you what flows. The &ewire cutters&r cut a wire or reel it back. A copper wire carries low voltage, with loss over distance: the longer it is, the less is left."
     tasks:
       - {type: item, item: immersiveengineering:wire_copper, count: 16}
-      - {type: item, item: immersiveengineering:connector_lv, count: 4}
-      - {type: item, item: immersiveengineering:wirecutter}
-      - {type: item, item: immersiveengineering:voltmeter}
     rewards:
       - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
+  - id: fils_connector_lv
+    x: 0
+    y: -0.5
+    dependencies: [intro]
+    title: {fr: "Connecteur de fil LV", en: "LV Wire Connector"}
+    todo_text: "Connecteur de fil LV : quête découpée de « Fils et connecteurs », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:connector_lv, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: fils_wirecutter
+    x: -0.5
+    y: -1.5
+    dependencies: [fils_connector_lv]
+    title: {fr: "Coupe-fils de l'ingénieur", en: "Engineer's Wire Cutters"}
+    todo_text: "Coupe-fils de l'ingénieur : quête découpée de « Fils et connecteurs », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:wirecutter}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: fils_voltmeter
+    x: -0.5
+    y: -2.5
+    dependencies: [fils_wirecutter]
+    title: {fr: "Voltmètre de l'ingénieur", en: "Engineer's Multimeter"}
+    todo_text: "Voltmètre de l'ingénieur : quête découpée de « Fils et connecteurs », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:voltmeter}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: convoyeurs
+    x: 10.5
+    y: -3.5
+    hidden_lines: [fils]
     dependencies: [fils]
     title: {fr: "Convoyeurs d'usine", en: "Factory conveyors"}
     subtitle: {fr: "Tutoriel : convoyeurs et trieuse", en: "Tutorial: conveyors and sorter"}
@@ -92,11 +283,23 @@ quests:
         - "The &esorter&r lets an item through according to a filter, and sends the rest elsewhere. An extractor conveyor against a chest, a sorter, a row of machines: your first factory line, without Create."
     tasks:
       - {type: item, item: immersiveengineering:conveyor_basic, count: 16}
-      - {type: item, item: immersiveengineering:sorter}
     rewards:
       - {type: item, item: immersiveengineering:conveyor_basic, count: 8}
 
+  - id: convoyeurs_sorter
+    x: 10.5
+    y: -4.5
+    dependencies: [convoyeurs]
+    title: {fr: "Routeur d'objets", en: "Item Router"}
+    todo_text: "Routeur d'objets : quête découpée de « Convoyeurs d'usine », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:sorter}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: presse
+    x: 0
+    y: -8
     dependencies: [fils]
     title: {fr: "La presse à métal", en: "The metal press"}
     subtitle: {fr: "Multibloc : plaques", en: "Multiblock: plates"}
@@ -118,6 +321,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: alliages
+    x: -1
+    y: -7
     dependencies: [fils]
     title: {fr: "Le four d'alliages", en: "The alloy smelter"}
     subtitle: {fr: "Électrum et constantan", en: "Electrum and constantan"}
@@ -133,12 +338,34 @@ quests:
         - "Sixteen of each. Both go into transformer coils, medium wires and larger capacitors."
     tasks:
       - {type: item, item: immersiveengineering:alloy_smelter}
-      - {type: item, item: immersiveengineering:ingot_electrum, count: 16}
-      - {type: item, item: immersiveengineering:ingot_constantan, count: 16}
     rewards:
       - {type: item, item: immersiveengineering:wire_electrum, count: 8, random_bonus: 4}
 
+  - id: alliages_ingot_electrum
+    x: -1
+    y: -8
+    dependencies: [alliages]
+    title: {fr: "Lingot d'électrum", en: "Electrum Ingot"}
+    todo_text: "Lingot d'électrum : quête découpée de « Le four d'alliages », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:ingot_electrum, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: alliages_ingot_constantan
+    x: -1
+    y: -9
+    dependencies: [alliages_ingot_electrum]
+    title: {fr: "Lingot de constantan", en: "Constantan Ingot"}
+    todo_text: "Lingot de constantan : quête découpée de « Le four d'alliages », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:ingot_constantan, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: arc
+    x: 0
+    y: -9
     dependencies: [presse]
     title: {fr: "Le four à arc", en: "The arc furnace"}
     subtitle: {fr: "Multibloc : fonte électrique", en: "Multiblock: electric smelting"}
@@ -158,6 +385,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: acier_usine
+    x: 1
+    y: -8
     dependencies: [presse, arc]
     title: {fr: "Aciérie", en: "Steelworks"}
     subtitle: {fr: "Usine : acier", en: "Factory: steel"}
@@ -180,6 +409,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: assembleur
+    x: -1
+    y: -6
     dependencies: [alliages, fils]
     dependency_requirement: one
     title: {fr: "L'électronique d'IE", en: "IE electronics"}
@@ -200,6 +431,8 @@ quests:
       - {type: item, item: immersiveengineering:electron_tube, count: 8}
 
   - id: carburant
+    x: 1
+    y: -9
     dependencies: [acier_usine]
     title: {fr: "Huile et éthanol", en: "Oil and ethanol"}
     subtitle: {fr: "Multiblocs : pressoir et fermenteur", en: "Multiblocks: squeezer and fermenter"}
@@ -220,6 +453,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: raffinerie_ie
+    x: 1
+    y: -10
     dependencies: [carburant]
     title: {fr: "La raffinerie d'IE", en: "IE's refinery"}
     subtitle: {fr: "Multibloc : biodiesel", en: "Multiblock: biodiesel"}
@@ -239,6 +474,8 @@ quests:
       - {type: item, item: immersiveengineering:fluid_pipe, count: 8}
 
   - id: reservoirs
+    x: 2
+    y: -9
     dependencies: [carburant]
     title: {fr: "Silos et réservoirs", en: "Silos and tanks"}
     subtitle: {fr: "Multiblocs : stockage", en: "Multiblocks: storage"}
@@ -259,6 +496,8 @@ quests:
       - {type: item, item: immersiveengineering:component_steel, count: 4}
 
   - id: diesel
+    x: 1
+    y: -11
     dependencies: [raffinerie_ie]
     title: {fr: "Le générateur diesel", en: "The diesel generator"}
     subtitle: {fr: "L'un ou l'autre : courant", en: "One or the other: power"}
@@ -277,28 +516,11 @@ quests:
     rewards:
       - {type: item, item: immersiveengineering:capacitor_lv, count: 2}
 
-  - id: dynamo_pneu
-    dependencies: [compresseur_av]
-    title: {fr: "La dynamo pneumatique", en: "The pneumatic dynamo"}
-    subtitle: {fr: "L'un ou l'autre : courant", en: "One or the other: power"}
-    icon: pneumaticcraft:pneumatic_dynamo
-    description:
-      fr:
-        - "La &edynamo pneumatique&r transforme la pression en électricité. Reliée par tuyau à vos compresseurs, elle est silencieuse, propre, et vit de l'air plus que du carburant."
-        - ""
-        - "Elle ne produit pas autant qu'un générateur diesel, mais il n'y a ni pétrole ni biodiesel à ramener. Une dynamo, un peu de tuyau avancé, et votre usine a du courant même loin d'une raffinerie."
-      en:
-        - "The &epneumatic dynamo&r turns pressure into electricity. Connected by pipe to your compressors, it is silent, clean, and lives on air more than on fuel."
-        - ""
-        - "It does not produce as much as a diesel generator, but there is no oil or biodiesel to bring back. A dynamo, some advanced pipe, and your factory has power even far from a refinery."
-    tasks:
-      - {type: item, item: pneumaticcraft:pneumatic_dynamo}
-      - {type: item, item: pneumaticcraft:advanced_pressure_tube, count: 8}
-    rewards:
-      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 8}
-
   - id: centrale
-    dependencies: [diesel, dynamo_pneu]
+    x: 0.5
+    y: -1.5
+    hidden_lines: [diesel]
+    dependencies: [diesel, pneumaticcraft:dynamo_pneu]
     dependency_requirement: one
     title: {fr: "Transporter le courant", en: "Moving the power"}
     subtitle: {fr: "Tutoriel : transformateur", en: "Tutorial: transformer"}
@@ -321,6 +543,9 @@ quests:
       - {type: xp, amount: 50}
 
   - id: excavatrice
+    x: 0.5
+    y: -4
+    hidden_lines: [centrale]
     dependencies: [centrale, magnetosphere:processeur]
     title: {fr: "L'excavatrice", en: "The excavator"}
     subtitle: {fr: "Multibloc : la grande mine", en: "Multiblock: the great mine"}
@@ -343,172 +568,10 @@ quests:
       - {type: xp_levels, amount: 8}
       - {type: loot, reward_table: caisse_ere4}
 
-  - id: pression
-    dependencies: [intro]
-    title: {fr: "Tubes et pression", en: "Tubes and pressure"}
-    subtitle: {fr: "Tutoriel : air comprimé", en: "Tutorial: compressed air"}
-    icon: pneumaticcraft:pressure_tube
-    description:
-      fr:
-        - "PneumaticCraft transporte l'air dans des &etubes de pression&r : un tube par bloc, relié aux machines et aux compresseurs. La pression se mesure en &ebars&r. Trop haute, un tube explose. Trop basse, la machine ne démarre pas."
-        - ""
-        - "Le &emanomètre&r se pose en module sur un tube et affiche la pression en continu. Le &etube avancé&r supporte plus et se pose de la même façon : prenez-en quelques-uns pour les endroits sensibles."
-      en:
-        - "PneumaticCraft carries air in &epressure tubes&r: one tube per block, connected to machines and compressors. Pressure is measured in &ebars&r. Too high, a tube bursts. Too low, the machine will not start."
-        - ""
-        - "The &epressure gauge&r is placed as a module on a tube and shows pressure continuously. The &eadvanced tube&r holds more and is placed the same way: take a few for sensitive places."
-    tasks:
-      - {type: item, item: pneumaticcraft:pressure_tube, count: 16}
-      - {type: item, item: pneumaticcraft:pressure_gauge}
-      - {type: item, item: pneumaticcraft:advanced_pressure_tube, count: 4}
-    rewards:
-      - {type: item, item: pneumaticcraft:pressure_tube, count: 8}
-
-  - id: compresseur_av
-    dependencies: [pression]
-    title: {fr: "Le compresseur avancé", en: "The advanced compressor"}
-    subtitle: {fr: "Tutoriel : compresseur électrique", en: "Tutorial: electric compressor"}
-    icon: pneumaticcraft:advanced_air_compressor
-    description:
-      fr:
-        - "Le &ecompresseur avancé&r, lui, prend de l'&eélectricité&r. Il va plus vite que son cousin à charbon, monte plus haut, et ne fume pas. Vous le branchez sur votre réseau et vous n'y pensez plus."
-        - ""
-        - "Posez-le contre un tube, tendez un fil de courant : il gonfle seul. Une &ebouteille d'air&r stocke la pression pour les outils qui n'ont pas de tuyau."
-      en:
-        - "The &eadvanced air compressor&r takes &eelectricity&r. It is faster than its coal-burning cousin, goes higher, and does not smoke. You plug it into your network and forget it."
-        - ""
-        - "Place it against a tube, run a power wire: it inflates by itself. An &eair canister&r stores pressure for tools that have no pipe."
-    tasks:
-      - {type: item, item: pneumaticcraft:advanced_air_compressor}
-      - {type: item, item: pneumaticcraft:air_canister}
-    rewards:
-      - {type: item, item: pneumaticcraft:air_canister}
-
-  - id: chaleur
-    dependencies: [compresseur_av]
-    title: {fr: "Chaleur et thermo-usine", en: "Heat and the thermo plant"}
-    subtitle: {fr: "Tutoriel : chaleur", en: "Tutorial: heat"}
-    icon: pneumaticcraft:thermopneumatic_processing_plant
-    description:
-      fr:
-        - "La &ethermo-usine&r combine pression, chaleur et fluides pour obtenir de nouveaux produits. La pression arrive par tube, la chaleur par &etuyau de chaleur&r, depuis une source : un bloc de lave, un brûleur, un four."
-        - ""
-        - "Posez la thermo-usine, un tuyau de chaleur jusqu'à votre source, et un tube de pression. Le manuel de PneumaticCraft indique quelle température exige chaque recette. Tout se vérifie à la jauge."
-      en:
-        - "The &ethermopneumatic processing plant&r combines pressure, heat and fluids to obtain new products. Pressure arrives by tube, heat by &eheat pipe&r, from a source: a lava block, a burner, a furnace."
-        - ""
-        - "Place the plant, a heat pipe to your source, and a pressure tube. PneumaticCraft's manual states what temperature each recipe needs. Everything is checked at the gauge."
-    tasks:
-      - {type: item, item: pneumaticcraft:thermopneumatic_processing_plant}
-      - {type: item, item: pneumaticcraft:heat_pipe, count: 8}
-    rewards:
-      - {type: item, item: immersiveengineering:capacitor_mv}
-
-  - id: petrole
-    dependencies: [chaleur]
-    title: {fr: "Le pétrole d'Ysora", en: "Ysora's oil"}
-    subtitle: {fr: "Ressource", en: "Resource"}
-    icon: pneumaticcraft:oil_bucket
-    description:
-      fr:
-        - "Il y a des lacs de &epétrole&r sur Ysora, en surface et en profondeur. Les Architectes les connaissaient, évidemment, et n'y ont jamais touché. Je ne sais pas pourquoi."
-        - ""
-        - "Au seau, c'est rapide pour un premier essai. Au-delà, il vous faut une pompe et des tuyaux : un lac vidé se recharge lentement. Rapportez huit seaux, et cherchez les endroits où il y en a beaucoup."
-      en:
-        - "There are &eoil&r lakes on Ysora, on the surface and underground. The Architects knew them, of course, and never touched them. I do not know why."
-        - ""
-        - "By bucket, it is quick for a first try. Beyond that you need a pump and pipes: a drained lake refills slowly. Bring back eight buckets, and look for the places where there is a lot."
-    tasks:
-      - {type: item, item: pneumaticcraft:oil_bucket, count: 8}
-    rewards:
-      - {type: item, item: minecraft:bucket, count: 4}
-
-  - id: raffinerie
-    dependencies: [petrole]
-    title: {fr: "La raffinerie", en: "The refinery"}
-    subtitle: {fr: "Tutoriel : distillation", en: "Tutorial: distillation"}
-    icon: pneumaticcraft:refinery
-    description:
-      fr:
-        - "La &eraffinerie&r sépare le pétrole en ses fractions : gazole, kérosène, GPL, lubrifiant. On empile un contrôleur, puis &edeux à quatre sorties&r au-dessus. Chaque sortie capte une fraction."
-        - ""
-        - "Chaque étage doit être chauffé : posez des tuyaux de chaleur contre le contrôleur, et alimentez-le en pétrole et en pression. Un empilement trop court perd des fractions ; trop haut, il ne démarre pas."
-      en:
-        - "The &erefinery&r separates oil into its fractions: diesel, kerosene, LPG, lubricant. You stack a controller, then &etwo to four outputs&r above. Each output catches one fraction."
-        - ""
-        - "Each stage must be heated: place heat pipes against the controller, and feed it oil and pressure. A stack too short loses fractions; too tall, and it will not start."
-    tasks:
-      - {type: item, item: pneumaticcraft:refinery}
-      - {type: item, item: pneumaticcraft:refinery_output, count: 3}
-    rewards:
-      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 4}
-
-  - id: plastique
-    dependencies: [raffinerie]
-    title: {fr: "Une usine de plastique", en: "A plastics plant"}
-    subtitle: {fr: "Usine : plastique", en: "Factory: plastic"}
-    icon: pneumaticcraft:plastic
-    description:
-      fr:
-        - "Le plastique de PneumaticCraft sort d'une chaîne : pétrole, raffinerie, fraction de gaz, thermo-usine. JEI vous dira chaque étape, et chaque machine veut sa pression et sa chaleur."
-        - ""
-        - "&e192 plastiques&r. Chaque circuit imprimé en consomme, chaque drone aussi, et le plastique sert d'isolant à bien des choses. Quand cette chaîne tourne seule, vous pouvez arrêter de compter."
-      en:
-        - "PneumaticCraft's plastic comes out of a chain: oil, refinery, gas fraction, thermo plant. JEI will tell you each step, and each machine wants its pressure and its heat."
-        - ""
-        - "&e192 plastics&r. Every printed circuit board uses it, every drone too, and plastic serves as insulator in many things. When this chain runs by itself, you can stop counting."
-    tasks:
-      - {type: item, item: pneumaticcraft:plastic, count: 192}
-    rewards:
-      - {type: item, item: pneumaticcraft:plastic, count: 32}
-      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16, random_bonus: 8}
-      - {type: xp_levels, amount: 6}
-
-  - id: pcb
-    dependencies: [plastique]
-    title: {fr: "Gravure de circuits", en: "Circuit etching"}
-    subtitle: {fr: "Tutoriel : circuits imprimés", en: "Tutorial: printed circuits"}
-    icon: pneumaticcraft:uv_light_box
-    description:
-      fr:
-        - "Un &ecircuit imprimé&r se fait en trois temps. Un &ecircuit vierge&r d'abord. Puis la &eboîte à UV&r, qui y imprime un motif. Enfin la &ecuve de gravure&r, remplie d'&eacide de gravure&r, qui ronge ce que la lumière n'a pas protégé."
-        - ""
-        - "Le geste exact : posez le circuit dans la boîte à UV avec son plan, laissez exposer, puis jetez-le dans la cuve d'acide. Certains circuits sortent ratés : ils retournent vierges. C'est normal, et c'est pour cela qu'on en fait beaucoup."
-      en:
-        - "A &eprinted circuit board&r is made in three steps. An &eempty PCB&r first. Then the &eUV light box&r, which imprints a pattern on it. Finally the &eetching tank&r, filled with &eetching acid&r, which eats what light did not protect."
-        - ""
-        - "The exact motion: place the circuit in the UV box with its blueprint, let it expose, then drop it into the acid tank. Some circuits come out failed: they return empty. That is normal, and that is why you make many."
-    tasks:
-      - {type: item, item: pneumaticcraft:uv_light_box}
-      - {type: item, item: pneumaticcraft:etching_tank}
-      - {type: item, item: pneumaticcraft:empty_pcb, count: 4}
-    rewards:
-      - {type: item, item: pneumaticcraft:empty_pcb, count: 4}
-
-  - id: circuits
-    dependencies: [pcb]
-    title: {fr: "Circuits imprimés", en: "Printed circuits"}
-    subtitle: {fr: "Usine : circuits", en: "Factory: circuits"}
-    icon: pneumaticcraft:printed_circuit_board
-    description:
-      fr:
-        - "Un circuit imprimé n'est qu'un support. Il lui faut des &etransistors&r et des &econdensateurs&r, qui se fabriquent à la chambre de pression. Ensemble, ils sont le cœur des drones, des armures, des machines avancées."
-        - ""
-        - "&e16 circuits imprimés&r, &e32 transistors&r et &e32 condensateurs&r. Cette fois, le rendement des circuits ratés compte : une usine qui recycle ses échecs est une usine qui tient."
-      en:
-        - "A printed circuit board is only a base. It needs &etransistors&r and &ecapacitors&r, made in the pressure chamber. Together they are the heart of drones, armor, advanced machines."
-        - ""
-        - "&e16 printed circuit boards&r, &e32 transistors&r and &e32 capacitors&r. This time, the yield of failed circuits matters: a factory that recycles its failures is a factory that lasts."
-    tasks:
-      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 16}
-      - {type: item, item: pneumaticcraft:transistor, count: 32}
-      - {type: item, item: pneumaticcraft:capacitor, count: 32}
-    rewards:
-      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 4}
-      - {type: xp_levels, amount: 6}
-
   - id: usine_circuits
-    dependencies: [assembleur, circuits]
+    x: -2.5
+    y: -6
+    dependencies: [assembleur, pneumaticcraft:circuits]
     dependency_requirement: one
     title: {fr: "Circuits à lampes en série", en: "Valve circuits in series"}
     subtitle: {fr: "Usine : circuits à lampes", en: "Factory: valve circuits"}
@@ -533,56 +596,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
       - {type: choice, reward_table: choix_confort}
 
-  - id: assemblage
-    dependencies: [circuits]
-    title: {fr: "La chaîne d'assemblage", en: "The assembly line"}
-    subtitle: {fr: "Tutoriel : assemblage pneumatique", en: "Tutorial: pneumatic assembly"}
-    icon: pneumaticcraft:assembly_controller
-    description:
-      fr:
-        - "La &echaîne d'assemblage&r de PneumaticCraft est un petit atelier robotisé : un &econtrôleur&r, une &eplateforme&r où repose la pièce, et des &ebras&r (une perceuse, un laser) qui la travaillent. Des unités d'entrée et de sortie font entrer et sortir les objets."
-        - ""
-        - "On les relie côte à côte, on y fait passer de la pression, et chaque bras prend un programme. Une pièce y passe en quelques secondes : l'usine d'après sera pleine de ces mécanismes."
-      en:
-        - "PneumaticCraft's &eassembly line&r is a small robotic workshop: a &econtroller&r, a &eplatform&r where the part rests, and &earms&r (a drill, a laser) that work on it. Input and output units bring items in and out."
-        - ""
-        - "You link them side by side, send pressure through them, and each arm receives a program. A part passes in seconds: the factory after this one will be full of these mechanisms."
-    tasks:
-      - {type: item, item: pneumaticcraft:assembly_controller}
-      - {type: item, item: pneumaticcraft:assembly_platform}
-      - {type: item, item: pneumaticcraft:assembly_drill}
-      - {type: item, item: pneumaticcraft:assembly_laser}
-      - {type: item, item: pneumaticcraft:assembly_io_unit_import}
-      - {type: item, item: pneumaticcraft:assembly_io_unit_export}
-    rewards:
-      - {type: item, item: immersiveengineering:electron_tube, count: 8}
-
-  - id: drones
-    dependencies: [circuits, magnetosphere:processeur]
-    title: {fr: "Les drones", en: "Drones"}
-    subtitle: {fr: "Tutoriel : programmation", en: "Tutorial: programming"}
-    icon: pneumaticcraft:drone
-    shape: ysora_console_hex
-    size: 1.5
-    description:
-      fr:
-        - "Un &edrone&r est un petit robot volant qu'on programme avec des &epièces de puzzle&r dans le &eprogrammeur&r : « aller là », « prendre ça », « répéter ». Il porte une puce ionique et un circuit imprimé."
-        - ""
-        - "Le geste exact : posez un programmeur, insérez un drone, glissez les pièces dans la fenêtre pour les enchaîner, puis écrivez le programme sur la puce. Un drone qui vide un coffre dans un autre, vous en voudrez dix."
-      en:
-        - "A &edrone&r is a small flying robot you program with &epuzzle pieces&r in the &eprogrammer&r: 'go there', 'take that', 'repeat'. It carries an ionic chip and a printed circuit board."
-        - ""
-        - "The exact motion: place a programmer, insert a drone, slide the pieces into the window to chain them, then write the program onto the chip. A drone that empties one chest into another, you will want ten."
-    tasks:
-      - {type: item, item: pneumaticcraft:programmer}
-      - {type: item, item: pneumaticcraft:drone, count: 2}
-      - {type: item, item: pneumaticcraft:programming_puzzle, count: 16}
-    rewards:
-      - {type: item, item: pneumaticcraft:programming_puzzle, count: 8}
-      - {type: xp_levels, amount: 8}
-      - {type: loot, reward_table: caisse_ere4}
-
   - id: cables_ie
+    x: 1
+    y: -7
     dependencies: [fils]
     title: {fr: "Câbles et relais", en: "Cables and relays"}
     icon: immersiveengineering:connector_lv_relay
@@ -604,7 +620,9 @@ quests:
       - {type: item, item: "immersiveengineering:wirecoil_copper", count: 4}
 
   - id: cables_hv
-    dependencies: [cables_ie]
+    x: 1
+    y: -2.5
+    dependencies: [centrale]
     optional: true
     title: {fr: "Haute tension", en: "High voltage"}
     icon: immersiveengineering:connector_hv
@@ -626,7 +644,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: moules
-    dependencies: [presse]
+    x: 2
+    y: -3
+    dependencies: [immersiveengineering_blueprint]
     title: {fr: "Les moules", en: "Molds"}
     icon: immersiveengineering:mold_plate
     description:
@@ -648,7 +668,10 @@ quests:
       - {type: item, item: "immersiveengineering:plate_steel", count: 4}
 
   - id: cloche
-    dependencies: [centrale]
+    x: -2.5
+    y: 1
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "La cloche à culture", en: "The cloche"}
     icon: immersiveengineering:cloche
     description:
@@ -668,7 +691,9 @@ quests:
       - {type: item, item: "immersiveengineering:cloche"}
 
   - id: chargeur_ie
-    dependencies: [centrale]
+    x: -1
+    y: 2.5
+    dependencies: [intro]
     optional: true
     title: {fr: "Poste de recharge", en: "Charging station"}
     icon: immersiveengineering:charging_station
@@ -687,7 +712,9 @@ quests:
       - {type: item, item: immersiveengineering:capacitor_lv, count: 2}
 
   - id: bois_traite
-    dependencies: [manuel]
+    x: 2.5
+    y: 0
+    dependencies: [immersiveengineering_concrete]
     title: {fr: "Le bois traité", en: "Treated wood"}
     icon: immersiveengineering:treated_wood_horizontal
     description:
@@ -706,6 +733,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: marteau_tournevis
+    x: -3
+    y: 0
     dependencies: [manuel]
     title: {fr: "Tournevis et outils", en: "Screwdriver and tools"}
     icon: immersiveengineering:screwdriver
@@ -724,7 +753,9 @@ quests:
       - {type: item, item: immersiveengineering:watermill, count: 3}
 
   - id: graphite
-    dependencies: [alliages]
+    x: 13.5
+    y: 1.5
+    dependencies: [immersiveengineering_radiator_rs_engineering]
     optional: true
     title: {fr: "Graphite et lingots chauds", en: "Graphite and hot ingots"}
     icon: immersiveengineering:ingot_hop_graphite
@@ -743,132 +774,11 @@ quests:
       - {type: xp, amount: 40}
       - {type: item, item: "immersiveengineering:ingot_steel", count: 4}
 
-  - id: chargeur_pneu
-    dependencies: [dynamo_pneu]
-    title: {fr: "Station de recharge", en: "Charging station"}
-    icon: pneumaticcraft:charging_station
-    description:
-      fr:
-        - "La &estation de recharge&r remplit d'air les outils et l'armure pneumatiques. Elle se branche sur un tuyau de pression comme une machine ordinaire."
-        - ""
-        - "Posez-la près de la porte de la base."
-      en:
-        - "The &echarging station&r tops up pneumatic tools and armour with air. It plugs into a pressure pipe like an ordinary machine."
-        - ""
-        - "Place it near the base door."
-    tasks:
-      - {type: item, item: "pneumaticcraft:charging_station"}
-    rewards:
-      - {type: xp, amount: 40}
-      - {type: loot, reward_table: caisse_ere2}
-
-  - id: armure_pneu
-    dependencies: [chargeur_pneu]
-    optional: true
-    title: {fr: "L'armure pneumatique", en: "Pneumatic armour"}
-    icon: pneumaticcraft:pneumatic_chestplate
-    description:
-      fr:
-        - "L'&earmure pneumatique&r se remplit d'air et accueille des améliorations : vision nocturne, détecteurs, saut, jetpack. Chaque pièce peut recevoir un module."
-        - ""
-        - "Le casque affiche les menaces et les blocs intéressants : utile pour explorer."
-      en:
-        - "&ePneumatic armour&r is filled with air and takes upgrades: night vision, detectors, jump, jetpack. Each piece can hold a module."
-        - ""
-        - "The helmet displays threats and interesting blocks: useful for exploring."
-    tasks:
-      - {type: item, item: "pneumaticcraft:pneumatic_helmet"}
-      - {type: item, item: "pneumaticcraft:pneumatic_chestplate"}
-      - {type: item, item: "pneumaticcraft:pneumatic_leggings"}
-      - {type: item, item: "pneumaticcraft:pneumatic_boots"}
-    rewards:
-      - {type: xp, amount: 80}
-      - {type: loot, reward_table: caisse_ere2}
-
-  - id: dissipateur
-    dependencies: [chaleur]
-    title: {fr: "Dissipateurs de chaleur", en: "Heat sinks"}
-    icon: pneumaticcraft:heat_sink
-    description:
-      fr:
-        - "Le &edissipateur&r évacue la chaleur d'un tuyau vers l'air ambiant, ce qui évite qu'un processus surchauffe. Un dissipateur par processus fait déjà du bien."
-        - ""
-        - "Un climat froid dissipe plus vite."
-      en:
-        - "The &eheat sink&r vents the heat of a pipe into the ambient air, which prevents a process from overheating. One sink per process already helps."
-        - ""
-        - "A cold climate dissipates faster."
-    tasks:
-      - {type: item, item: "pneumaticcraft:heat_sink"}
-      - {type: item, item: "pneumaticcraft:liquid_hopper"}
-    rewards:
-      - {type: item, item: pneumaticcraft:pressure_gauge_module}
-
-  - id: melangeur_pneu
-    dependencies: [raffinerie]
-    optional: true
-    title: {fr: "Le mélangeur de fluides", en: "The fluid mixer"}
-    icon: pneumaticcraft:fluid_mixer
-    description:
-      fr:
-        - "Le &emélangeur de fluides&r combine deux fluides (huile, lubrifiant, etc.) en un nouveau. Il alimente la fabrication de plastique avancé."
-        - ""
-        - "Vérifiez les proportions dans JEI."
-      en:
-        - "The &efluid mixer&r combines two fluids (oil, lubricant, etc.) into a new one. It feeds advanced plastic production."
-        - ""
-        - "Check the proportions in JEI."
-    tasks:
-      - {type: item, item: "pneumaticcraft:fluid_mixer"}
-      - {type: item, item: "pneumaticcraft:vortex_tube"}
-    rewards:
-      - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere2}
-
-  - id: briques_plastique
-    dependencies: [plastique]
-    optional: true
-    title: {fr: "Briques de plastique", en: "Plastic bricks"}
-    icon: pneumaticcraft:plastic_brick_red
-    description:
-      fr:
-        - "Les &ebriques de plastique&r existent en seize couleurs, pour la décoration et pour des constructions vives. Elles se fabriquent avec du plastique et un colorant."
-        - ""
-        - "Le plastique se moule dans la presse de la raffinerie."
-      en:
-        - "&ePlastic bricks&r come in sixteen colours, for decoration and bright builds. They are made from plastic and a dye."
-        - ""
-        - "Plastic is moulded in the refinery press."
-    tasks:
-      - {type: item, item: "pneumaticcraft:plastic_brick_red"}
-      - {type: item, item: "pneumaticcraft:plastic_brick_orange"}
-      - {type: item, item: "pneumaticcraft:plastic_brick_lime"}
-    rewards:
-      - {type: xp, amount: 30}
-      - {type: item, item: "pneumaticcraft:plastic", count: 8}
-
-  - id: amadron
-    dependencies: [drones]
-    optional: true
-    title: {fr: "La tablette d'Amadron", en: "The Amadron tablet"}
-    icon: pneumaticcraft:amadron_tablet
-    description:
-      fr:
-        - "La &etablette d'Amadron&r commande des objets à distance, livrés par drone. Elle ouvre un commerce avec les autres joueurs et le marché du pack."
-        - ""
-        - "Commandez ce qui coûte trop cher à fabriquer."
-      en:
-        - "The &eAmadron tablet&r orders items remotely, delivered by drone. It opens trade with other players and the pack's market."
-        - ""
-        - "Order what is too costly to craft."
-    tasks:
-      - {type: item, item: "pneumaticcraft:amadron_tablet"}
-    rewards:
-      - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
-
   - id: immersiveengineering_windmill
-    dependencies: [marteau_tournevis, bois_traite]
+    x: 2
+    y: 3
+    dependencies: [immersiveengineering_dynamo, bois_traite]
+    hidden_lines: [bois_traite]
     title: {fr: "Le moulin à vent", en: "The windmill"}
     subtitle: {fr: "Courant : le vent", en: "Power: wind"}
     description:
@@ -882,12 +792,25 @@ quests:
         - "Build it high up, away from walls and trees."
     tasks:
       - {type: item, item: immersiveengineering:windmill}
-      - {type: item, item: immersiveengineering:windmill_sail, count: 8}
     rewards:
       - {type: item, item: immersiveengineering:seed, count: 8}
 
+  - id: immersiveengineering_windmill_windmill_sail
+    x: 2
+    y: 4
+    dependencies: [immersiveengineering_windmill]
+    title: {fr: "Voile d'éolienne", en: "Windmill Sail"}
+    todo_text: "Voile d'éolienne : quête découpée de « Le moulin à vent », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:windmill_sail, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: immersiveengineering_watermill
-    dependencies: [marteau_tournevis, bois_traite]
+    x: 3
+    y: 3.5
+    dependencies: [immersiveengineering_dynamo, bois_traite]
+    hidden_lines: [bois_traite, immersiveengineering_dynamo]
     title: {fr: "La roue à aubes", en: "The water wheel"}
     subtitle: {fr: "Courant : l'eau", en: "Power: water"}
     description:
@@ -905,7 +828,9 @@ quests:
       - {type: item, item: immersiveengineering:watermill, count: 3}
 
   - id: immersiveengineering_alloybrick
-    dependencies: [marteau_tournevis]
+    x: -2
+    y: 2
+    dependencies: [intro]
     title: {fr: "Le four d'alliages en briques", en: "The alloy kiln"}
     subtitle: {fr: "Alliages : sans courant", en: "Alloys: no power"}
     icon: immersiveengineering:alloy_smelter
@@ -924,7 +849,9 @@ quests:
       - {type: item, item: minecraft:charcoal, count: 16}
 
   - id: immersiveengineering_blastbrick_reinforced
-    dependencies: [graphite]
+    x: 4.5
+    y: -0.5
+    dependencies: [immersiveengineering_blastbrick]
     title: {fr: "Le haut-fourneau amélioré", en: "The improved blast furnace"}
     subtitle: {fr: "Acier : la vitesse", en: "Steel: speed"}
     icon: immersiveengineering:advanced_blast_furnace
@@ -943,7 +870,9 @@ quests:
       - {type: item, item: minecraft:charcoal, count: 32, random_bonus: 32}
 
   - id: immersiveengineering_wirecoil_copper_ins
-    dependencies: [fils]
+    x: 1
+    y: -0.5
+    dependencies: [fils_connector_lv]
     title: {fr: "Câbles isolés", en: "Insulated wires"}
     subtitle: {fr: "Sécurité", en: "Safety"}
     description:
@@ -957,13 +886,25 @@ quests:
         - "Prefer them as soon as your wiring runs near a path or a chest."
     tasks:
       - {type: item, item: immersiveengineering:wirecoil_copper_ins, count: 4}
-      - {type: item, item: immersiveengineering:wirecoil_electrum_ins, count: 4}
     rewards:
       - {type: item, item: immersiveengineering:wirecoil_copper_ins}
       - {type: item, item: immersiveengineering:wirecoil_electrum_ins}
 
+  - id: immersiveengineering_wirecoil_copper_ins_wirecoil_electrum_ins
+    x: 1.5
+    y: -1.5
+    dependencies: [immersiveengineering_wirecoil_copper_ins]
+    title: {fr: "Bobine de fil MV isolée", en: "Insulated MV Wire Coil"}
+    todo_text: "Bobine de fil MV isolée : quête découpée de « Câbles isolés », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:wirecoil_electrum_ins, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: immersiveengineering_sample_drill
-    dependencies: [marteau_tournevis, magnetosphere:processeur]
+    x: 5
+    y: 1
+    dependencies: [magnetosphere:processeur, immersiveengineering_blastbrick]
     title: {fr: "Le foreur d'échantillons", en: "The core sample drill"}
     subtitle: {fr: "Prospection", en: "Prospecting"}
     description:
@@ -982,7 +923,10 @@ quests:
       - {type: item, item: minecraft:copper_ore, count: 8}
 
   - id: immersiveengineering_craftingtable
+    x: 3.5
+    y: -2
     dependencies: [bois_traite]
+    hidden_lines: [bois_traite]
     title: {fr: "L'établi d'ingénieur", en: "The engineer's workbench"}
     subtitle: {fr: "Atelier", en: "Workshop"}
     description:
@@ -1000,6 +944,9 @@ quests:
       - {type: item, item: immersiveengineering:reinforced_crate}
 
   - id: immersiveengineering_radiator
+    x: 18.5
+    y: -3.5
+    hidden_lines: [immersiveengineering_heavy_engineering]
     dependencies: [diesel, immersiveengineering_heavy_engineering]
     title: {fr: "La structure du groupe diesel", en: "The diesel generator structure"}
     subtitle: {fr: "Multibloc : générateur", en: "Multiblock: generator"}
@@ -1015,16 +962,73 @@ quests:
         - "The Engineer's Manual shows the plan, the hammer does the rest."
     tasks:
       - {type: item, item: immersiveengineering:radiator, count: 9}
-      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 6}
-      - {type: item, item: immersiveengineering:generator, count: 4}
-      - {type: item, item: immersiveengineering:heavy_engineering, count: 13}
-      - {type: item, item: immersiveengineering:rs_engineering}
-      - {type: item, item: immersiveengineering:fluid_pipe, count: 5}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: immersiveengineering:fluid_pipe, count: 4}
 
+  - id: immersiveengineering_radiator_steel_scaffolding_standard
+    x: 12.5
+    y: -3.5
+    hidden_lines: [immersiveengineering_radiator]
+    dependencies: [immersiveengineering_radiator]
+    title: {fr: "Échaffaudage en acier", en: "Steel Scaffolding"}
+    todo_text: "Échaffaudage en acier : quête découpée de « La structure du groupe diesel », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 6}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_radiator_generator
+    x: 12.5
+    y: -4.5
+    dependencies: [immersiveengineering_radiator_steel_scaffolding_standard]
+    title: {fr: "Bloc générateur", en: "Generator Block"}
+    todo_text: "Bloc générateur : quête découpée de « La structure du groupe diesel », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:generator, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_radiator_heavy_engineering
+    x: 6.5
+    y: 2.5
+    dependencies: [immersiveengineering_blastbrick]
+    hidden_lines: [immersiveengineering_blastbrick]
+    title: {fr: "Bloc d'ingénierie lourd", en: "Heavy Engineering Block"}
+    todo_text: "Bloc d'ingénierie lourd : quête découpée de « La structure du groupe diesel », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:heavy_engineering, count: 13}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_radiator_rs_engineering
+    x: 14.5
+    y: 2.5
+    hidden_lines: [immersiveengineering_radiator_heavy_engineering]
+    dependencies: [immersiveengineering_radiator_heavy_engineering]
+    title: {fr: "Bloc d'ingénierie à redstone", en: "Redstone Engineering Block"}
+    todo_text: "Bloc d'ingénierie à redstone : quête découpée de « La structure du groupe diesel », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:rs_engineering}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_radiator_fluid_pipe
+    x: 20.5
+    y: 2.5
+    hidden_lines: [immersiveengineering_radiator_rs_engineering]
+    dependencies: [immersiveengineering_radiator_rs_engineering]
+    title: {fr: "Tuyau à liquide", en: "Fluid Pipe"}
+    todo_text: "Tuyau à liquide : quête découpée de « La structure du groupe diesel », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:fluid_pipe, count: 5}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: immersiveengineering_steel_scaffolding_standard
+    x: 16.5
+    y: -3.5
+    hidden_lines: [carburant, immersiveengineering_heavy_engineering]
     dependencies: [carburant, immersiveengineering_heavy_engineering]
     title: {fr: "La structure du fermenteur", en: "The fermenter structure"}
     subtitle: {fr: "Multibloc : éthanol", en: "Multiblock: ethanol"}
@@ -1040,17 +1044,71 @@ quests:
         - "Sugary plants and wheat give the best yield."
     tasks:
       - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 6}
-      - {type: item, item: immersiveengineering:light_engineering, count: 2}
-      - {type: item, item: minecraft:cauldron, count: 4}
-      - {type: item, item: immersiveengineering:rs_engineering}
-      - {type: item, item: immersiveengineering:sheetmetal_iron, count: 4}
-      - {type: item, item: immersiveengineering:fluid_pipe, count: 2}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: minecraft:sugar_cane, count: 16}
 
+  - id: immersiveengineering_steel_scaffolding_standard_light_engineering
+    x: 6.5
+    y: -3.5
+    dependencies: [immersiveengineering_workbench]
+    title: {fr: "Bloc d'ingénierie léger", en: "Light Engineering Block"}
+    todo_text: "Bloc d'ingénierie léger : quête découpée de « La structure du fermenteur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:light_engineering, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_steel_scaffolding_standard_cauldron
+    x: 6.5
+    y: -4.5
+    dependencies: [immersiveengineering_steel_scaffolding_standard_light_engineering]
+    title: {fr: "Cauldron", en: "Cauldron"}
+    todo_text: "Cauldron : quête découpée de « La structure du fermenteur », texte à écrire"
+    tasks:
+      - {type: item, item: minecraft:cauldron, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_steel_scaffolding_standard_rs_engineering
+    x: 4.5
+    y: 2.5
+    dependencies: [immersiveengineering_sample_drill]
+    title: {fr: "Bloc d'ingénierie à redstone", en: "Redstone Engineering Block"}
+    todo_text: "Bloc d'ingénierie à redstone : quête découpée de « La structure du fermenteur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:rs_engineering}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_steel_scaffolding_standard_sheetmetal_iron
+    x: 14.5
+    y: -3.5
+    hidden_lines: [immersiveengineering_steel_scaffolding_standard_rs_engineering]
+    dependencies: [immersiveengineering_steel_scaffolding_standard_rs_engineering]
+    title: {fr: "Tôle en fer", en: "Iron Sheetmetal"}
+    todo_text: "Tôle en fer : quête découpée de « La structure du fermenteur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:sheetmetal_iron, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_steel_scaffolding_standard_fluid_pipe
+    x: 8.5
+    y: -3.5
+    hidden_lines: [immersiveengineering_steel_scaffolding_standard_sheetmetal_iron]
+    dependencies: [immersiveengineering_steel_scaffolding_standard_sheetmetal_iron]
+    title: {fr: "Tuyau à liquide", en: "Fluid Pipe"}
+    todo_text: "Tuyau à liquide : quête découpée de « La structure du fermenteur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:fluid_pipe, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: immersiveengineering_sheetmetal_iron
-    dependencies: [carburant, immersiveengineering_heavy_engineering]
+    x: 8.5
+    y: 2.5
+    dependencies: [immersiveengineering_radiator_heavy_engineering]
     title: {fr: "La structure de la mise en bouteille", en: "The bottling machine structure"}
     subtitle: {fr: "Multibloc : remplissage", en: "Multiblock: filling"}
     icon: immersiveengineering:bottling_machine
@@ -1065,17 +1123,70 @@ quests:
         - "One conveyor in, one out: everything sorts itself."
     tasks:
       - {type: item, item: immersiveengineering:sheetmetal_iron, count: 2}
-      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 3}
-      - {type: item, item: immersiveengineering:rs_engineering}
-      - {type: item, item: immersiveengineering:light_engineering, count: 2}
-      - {type: item, item: immersiveengineering:conveyor_basic, count: 3}
-      - {type: item, item: immersiveengineering:fluid_pump}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: minecraft:glass_bottle, count: 8}
 
+  - id: immersiveengineering_sheetmetal_iron_steel_scaffolding_standard
+    x: 20.5
+    y: -3.5
+    hidden_lines: [immersiveengineering_sheetmetal_iron]
+    dependencies: [immersiveengineering_sheetmetal_iron]
+    title: {fr: "Échaffaudage en acier", en: "Steel Scaffolding"}
+    todo_text: "Échaffaudage en acier : quête découpée de « La structure de la mise en bouteille », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 3}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_iron_rs_engineering
+    x: 10.5
+    y: 2.5
+    dependencies: [immersiveengineering_sheetmetal_iron]
+    title: {fr: "Bloc d'ingénierie à redstone", en: "Redstone Engineering Block"}
+    todo_text: "Bloc d'ingénierie à redstone : quête découpée de « La structure de la mise en bouteille », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:rs_engineering}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_iron_light_engineering
+    x: 10.5
+    y: 1.5
+    dependencies: [immersiveengineering_sheetmetal_iron_rs_engineering]
+    title: {fr: "Bloc d'ingénierie léger", en: "Light Engineering Block"}
+    todo_text: "Bloc d'ingénierie léger : quête découpée de « La structure de la mise en bouteille », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:light_engineering, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_iron_conveyor_basic
+    x: 10.5
+    y: 0.5
+    dependencies: [immersiveengineering_sheetmetal_iron_light_engineering]
+    title: {fr: "Tapis roulant", en: "Conveyor Belt"}
+    todo_text: "Tapis roulant : quête découpée de « La structure de la mise en bouteille », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:conveyor_basic, count: 3}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_iron_fluid_pump
+    x: 9.5
+    y: 0.5
+    dependencies: [immersiveengineering_sheetmetal_iron_conveyor_basic]
+    title: {fr: "Pompe à fluide", en: "Fluid Pump"}
+    todo_text: "Pompe à fluide : quête découpée de « La structure de la mise en bouteille », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:fluid_pump}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: immersiveengineering_sheetmetal_steel
-    dependencies: [arc, immersiveengineering_heavy_engineering]
+    x: 12.5
+    y: 2.5
+    dependencies: [immersiveengineering_graphite_electrode]
     title: {fr: "La structure du four à arc", en: "The arc furnace structure"}
     subtitle: {fr: "Multibloc : fonderie", en: "Multiblock: smelter"}
     icon: immersiveengineering:arc_furnace
@@ -1090,19 +1201,102 @@ quests:
         - "Plan for plenty of sheet metal and steel, and a power supply that never falters."
     tasks:
       - {type: item, item: immersiveengineering:sheetmetal_steel, count: 8}
-      - {type: item, item: immersiveengineering:storage_steel, count: 6}
-      - {type: item, item: immersiveengineering:slab_sheetmetal_steel, count: 14}
-      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 5}
-      - {type: item, item: immersiveengineering:heavy_engineering, count: 5}
-      - {type: item, item: minecraft:cauldron}
-      - {type: item, item: immersiveengineering:rs_engineering}
-      - {type: item, item: immersiveengineering:light_engineering, count: 10}
-      - {type: item, item: immersiveengineering:blastbrick_reinforced, count: 16}
     rewards:
       - {type: xp, amount: 60}
       - {type: item, item: immersiveengineering:ingot_steel, count: 8}
 
+  - id: immersiveengineering_sheetmetal_steel_storage_steel
+    x: 11.5
+    y: 2.5
+    dependencies: [immersiveengineering_sheetmetal_steel]
+    title: {fr: "Bloc d'acier", en: "Block of Steel"}
+    todo_text: "Bloc d'acier : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:storage_steel, count: 6}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_slab_sheetmetal_steel
+    x: 12
+    y: 4
+    dependencies: [immersiveengineering_sheetmetal_steel_storage_steel]
+    title: {fr: "Dalle de tôle en acier", en: "Steel Sheetmetal Slab"}
+    todo_text: "Dalle de tôle en acier : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:slab_sheetmetal_steel, count: 14}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_steel_scaffolding_standard
+    x: 16.5
+    y: 2.5
+    hidden_lines: [immersiveengineering_sheetmetal_steel_slab_sheetmetal_steel]
+    dependencies: [immersiveengineering_sheetmetal_steel_slab_sheetmetal_steel]
+    title: {fr: "Échaffaudage en acier", en: "Steel Scaffolding"}
+    todo_text: "Échaffaudage en acier : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 5}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_heavy_engineering
+    x: 15.5
+    y: 2.5
+    dependencies: [immersiveengineering_sheetmetal_steel_steel_scaffolding_standard]
+    title: {fr: "Bloc d'ingénierie lourd", en: "Heavy Engineering Block"}
+    todo_text: "Bloc d'ingénierie lourd : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:heavy_engineering, count: 5}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_cauldron
+    x: 15.5
+    y: 1.5
+    dependencies: [immersiveengineering_sheetmetal_steel_heavy_engineering]
+    title: {fr: "Cauldron", en: "Cauldron"}
+    todo_text: "Cauldron : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: minecraft:cauldron}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_rs_engineering
+    x: 15.5
+    y: 0.5
+    dependencies: [immersiveengineering_sheetmetal_steel_cauldron]
+    title: {fr: "Bloc d'ingénierie à redstone", en: "Redstone Engineering Block"}
+    todo_text: "Bloc d'ingénierie à redstone : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:rs_engineering}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_light_engineering
+    x: 15.5
+    y: -0.5
+    dependencies: [immersiveengineering_sheetmetal_steel_rs_engineering]
+    title: {fr: "Bloc d'ingénierie léger", en: "Light Engineering Block"}
+    todo_text: "Bloc d'ingénierie léger : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:light_engineering, count: 10}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_sheetmetal_steel_blastbrick_reinforced
+    x: 15.5
+    y: -1.5
+    dependencies: [immersiveengineering_sheetmetal_steel_light_engineering]
+    title: {fr: "Brique du haut fourneau renforcé", en: "Reinforced Blast Brick"}
+    todo_text: "Brique du haut fourneau renforcé : quête découpée de « La structure du four à arc », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:blastbrick_reinforced, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: quest_000765
+    x: 2.5
+    y: -2
     dependencies: [immersiveengineering_craftingtable]
     title: {fr: "Les caisses d'ingénieur", en: "Engineer's crates"}
     subtitle: {fr: "Rangement", en: "Storage"}
@@ -1115,12 +1309,25 @@ quests:
         - "The &ecrate&r and its &ereinforced&r version keep their contents when broken. Ideal for moving a whole workshop without emptying anything."
     tasks:
       - {type: item, item: immersiveengineering:crate}
-      - {type: item, item: immersiveengineering:reinforced_crate}
     rewards:
       - {type: item, item: immersiveengineering:reinforced_crate}
       - {type: loot, reward_table: caisse_ere2}
 
+  - id: quest_000765_reinforced_crate
+    x: 2.5
+    y: -1
+    dependencies: [quest_000765]
+    title: {fr: "Caisse de rangement renforcée", en: "Reinforced Storage Crate"}
+    todo_text: "Caisse de rangement renforcée : quête découpée de « Les caisses d'ingénieur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:reinforced_crate}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: assembler_quest
+    x: 0
+    y: -10
+    hidden_lines: [presse]
     dependencies: [presse]
     title: {fr: "Le foret d'ingénieur", en: "The engineer's drill"}
     subtitle: {fr: "Outil à moteur", en: "Powered tool"}
@@ -1137,13 +1344,25 @@ quests:
         - "Swap the head to suit the rock: the hardest stone needs the toughest head."
     tasks:
       - {type: item, item: immersiveengineering:drill}
-      - {type: item, item: immersiveengineering:drillhead_iron}
     rewards:
       - {type: item, item: immersiveengineering:concrete_bucket}
       - {type: loot, reward_table: caisse_ere2}
 
+  - id: assembler_quest_drillhead_iron
+    x: 0
+    y: -11
+    dependencies: [assembler_quest]
+    title: {fr: "Tête de foreuse en fer", en: "Iron Drill Head"}
+    todo_text: "Tête de foreuse en fer : quête découpée de « Le foret d'ingénieur », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:drillhead_iron}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: immersiveengineering_concrete
-    dependencies: [graphite]
+    x: 1.5
+    y: 1
+    dependencies: [intro]
     title: {fr: "Le four à coke", en: "The coke oven"}
     subtitle: {fr: "Multibloc : carbone", en: "Multiblock: carbon"}
     description:
@@ -1161,6 +1380,9 @@ quests:
       - {type: item, item: immersiveengineering:coke, count: 8}
 
   - id: immersiveengineering_heavy_engineering
+    x: -2.5
+    y: -8
+    hidden_lines: [presse]
     dependencies: [presse]
     title: {fr: "Ingénierie lourde", en: "Heavy engineering"}
     subtitle: {fr: "Les briques des multiblocs", en: "The bricks of multiblocks"}
@@ -1177,19 +1399,51 @@ quests:
         - "The quests that follow detail each structure."
     tasks:
       - {type: item, item: immersiveengineering:heavy_engineering, count: 2}
-      - {type: item, item: immersiveengineering:light_engineering, count: 4}
-      - {type: item, item: immersiveengineering:rs_engineering, count: 2}
-      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 8}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: immersiveengineering:steel_fence, count: 8}
       - {type: loot, reward_table: caisse_ere2}
 
-  - id: immersiveengineering_concrete_bucket
+  - id: immersiveengineering_heavy_engineering_light_engineering
+    x: -2.5
+    y: -9.5
     dependencies: [immersiveengineering_heavy_engineering]
+    title: {fr: "Bloc d'ingénierie léger", en: "Light Engineering Block"}
+    todo_text: "Bloc d'ingénierie léger : quête découpée de « Ingénierie lourde », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:light_engineering, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_heavy_engineering_rs_engineering
+    x: -2.5
+    y: -10.5
+    dependencies: [immersiveengineering_heavy_engineering_light_engineering]
+    title: {fr: "Bloc d'ingénierie à redstone", en: "Redstone Engineering Block"}
+    todo_text: "Bloc d'ingénierie à redstone : quête découpée de « Ingénierie lourde », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:rs_engineering, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_heavy_engineering_steel_scaffolding_standard
+    x: 18.5
+    y: 2.5
+    hidden_lines: [immersiveengineering_heavy_engineering_rs_engineering]
+    dependencies: [immersiveengineering_heavy_engineering_rs_engineering]
+    title: {fr: "Échaffaudage en acier", en: "Steel Scaffolding"}
+    todo_text: "Échaffaudage en acier : quête découpée de « Ingénierie lourde », texte à écrire"
+    tasks:
+      - {type: item, item: immersiveengineering:steel_scaffolding_standard, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: immersiveengineering_concrete_bucket
+    x: 20.5
+    y: 1
+    dependencies: [immersiveengineering_radiator_fluid_pipe]
     title: {fr: "Un seau de béton", en: "A bucket of concrete"}
     subtitle: {fr: "Fluide : béton", en: "Fluid: concrete"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -1203,10 +1457,12 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_biodiesel_bucket
-    dependencies: [immersiveengineering_ethanol_bucket, immersiveengineering_plantoil_bucket]
+    x: 18.5
+    y: 1
+    dependencies: [immersiveengineering_heavy_engineering_steel_scaffolding_standard, immersiveengineering_ethanol_bucket, immersiveengineering_plantoil_bucket]
+    hidden_lines: [immersiveengineering_plantoil_bucket]
     title: {fr: "Un seau de biodiesel", en: "A bucket of biodiesel"}
     subtitle: {fr: "Fluide : carburant", en: "Fluid: fuel"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -1220,7 +1476,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_plantoil_bucket
-    dependencies: [carburant]
+    x: 14.5
+    y: 1
+    dependencies: [immersiveengineering_radiator_rs_engineering]
     title: {fr: "Un seau d'huile végétale", en: "A bucket of plant oil"}
     subtitle: {fr: "Fluide : huile", en: "Fluid: oil"}
     description:
@@ -1238,7 +1496,9 @@ quests:
       - {type: item, item: immersiveengineering:plantoil_bucket}
 
   - id: immersiveengineering_ethanol_bucket
-    dependencies: [immersiveengineering_steel_scaffolding_standard]
+    x: 16.5
+    y: 1
+    dependencies: [immersiveengineering_sheetmetal_steel_steel_scaffolding_standard]
     title: {fr: "Un seau d'éthanol", en: "A bucket of ethanol"}
     subtitle: {fr: "Fluide : alcool", en: "Fluid: alcohol"}
     description:
@@ -1251,114 +1511,267 @@ quests:
     rewards:
       - {type: item, item: immersiveengineering:ethanol_bucket}
 
-  - id: pneumaticcraft_pressure_chamber_wall
-    dependencies: [pression]
-    title: {fr: "La chambre de pression", en: "The pressure chamber"}
-    subtitle: {fr: "Multibloc : compression", en: "Multiblock: compression"}
-    shape: hexagon
-    size: 1.5
-    description:
-      fr:
-        - "La &echambre de pression&r est un cube creux de parois et de vitres, de trois à cinq blocs de côté. Une soupape la relie à l'air comprimé : à l'intérieur, objets et matériaux se compressent en autre chose."
-        - ""
-        - "Plus la chambre est grande, plus elle traite de recettes à la fois."
-      en:
-        - "The &epressure chamber&r is a hollow cube of walls and glass, three to five blocks on a side. A valve links it to compressed air: inside, items and materials are compressed into something else."
-        - ""
-        - "The bigger the chamber, the more recipes it handles at once."
+  - id: immersiveengineering_dynamo
+    x: 1
+    y: 2.5
+    dependencies: [intro]
+    title: {fr: "Dynamo", en: "Dynamo"}
+    todo_text: "Dynamo: The Kinetic Dynamo passively generates RF with Water Wheels or Windmill."
     tasks:
-      - {type: item, item: pneumaticcraft:pressure_chamber_wall, count: 16}
-      - {type: item, item: pneumaticcraft:pressure_chamber_glass}
-      - {type: item, item: pneumaticcraft:pressure_chamber_valve}
-      - {type: item, item: pneumaticcraft:pressure_chamber_interface, count: 2}
-    rewards:
-      - {type: item, item: pneumaticcraft:pressure_chamber_wall, count: 32, random_bonus: 32}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: item, item: immersiveengineering:dynamo}
 
-  - id: pneumaticcraft_pneumatic_wrench
-    dependencies: [pression]
-    title: {fr: "La clé pneumatique", en: "The pneumatic wrench"}
-    subtitle: {fr: "Outil", en: "Tool"}
-    description:
-      fr:
-        - "La &eclé pneumatique&r tourne les machines, ouvre ou ferme une face de tube, et démonte une machine d'un clic accroupi pour la récupérer entière."
-        - ""
-        - "Garde-la toujours sur toi : elle remplace toute casse et tout regret."
-      en:
-        - "The &epneumatic wrench&r rotates machines, opens or closes a tube face, and dismantles a machine in one sneak-click so you get it back whole."
-        - ""
-        - "Keep it on you at all times: it spares you every broken block and every regret."
+  - id: immersiveengineering_workbench
+    x: 4.5
+    y: -3.5
+    dependencies: [immersiveengineering_craftingtable]
+    title: {fr: "Workbench", en: "Workbench"}
+    todo_text: "Workbench: The Engineer's Workbench is used to craft items from blueprint and materials."
     tasks:
-      - {type: item, item: pneumaticcraft:pneumatic_wrench}
+      - {type: item, item: immersiveengineering:workbench}
     rewards:
-      - {type: item, item: pneumaticcraft:air_canister}
+      - {type: item, item: immersiveengineering:treated_wood_horizontal, count: 16, random_bonus: 16}
 
-  - id: pneumaticcraft_pressure_gauge_module
-    dependencies: [pression]
-    title: {fr: "Le module manomètre", en: "The pressure gauge module"}
-    subtitle: {fr: "Mesure", en: "Measuring"}
-    description:
-      fr:
-        - "Ce module se fixe sur un tube et affiche la pression qui y règne. Il peut aussi émettre un signal de redstone selon un seuil que vous réglez."
-        - ""
-        - "Placez-en un à chaque bout d'une longue ligne : vous verrez où l'air se perd."
-      en:
-        - "This module clips onto a tube and shows the pressure inside. It can also output a redstone signal at a threshold you set."
-        - ""
-        - "Put one at each end of a long line and you will see where air is leaking."
+  - id: immersiveengineering_blueprint
+    x: 3
+    y: -3.5
+    dependencies: [immersiveengineering_workbench]
+    title: {fr: "Blueprint", en: "Blueprint"}
+    todo_text: "Blueprint: The Engineer's Blueprint is used in the Engineer's Workbench to be able to craft certain items."
     tasks:
-      - {type: item, item: pneumaticcraft:pressure_gauge_module}
+      - {type: item, item: immersiveengineering:blueprint}
     rewards:
-      - {type: item, item: pneumaticcraft:pressure_gauge_module}
+      - {type: item, item: immersiveengineering:blueprint}
 
-  - id: pneumaticcraft_speed_upgrade
-    dependencies: [pneumaticcraft_security_upgrade]
-    title: {fr: "L'amélioration de vitesse", en: "The speed upgrade"}
-    subtitle: {fr: "Amélioration", en: "Upgrade"}
+  - id: immersiveengineering_capacitor_lv
+    x: 0
+    y: 2.5
+    dependencies: [intro]
+    title: {fr: "Capacitor Lv", en: "Capacitor Lv"}
+    todo_text: "Capacitor Lv: The LV Capacitor can store 100k RF and can transfer I/O 256 RF/t"
+    tasks:
+      - {type: item, item: immersiveengineering:capacitor_lv}
+    rewards:
+      - {type: item, item: minecraft:redstone, count: 8}
+
+  - id: immersiveengineering_capacitor_mv
+    x: 0.5
+    y: 3.5
+    dependencies: [immersiveengineering_capacitor_lv]
+    title: {fr: "Capacitor Mv", en: "Capacitor Mv"}
+    todo_text: "Capacitor Mv: The MV Capacitor can store 1M RF and can transfer I/O 1024 RF/t"
+    tasks:
+      - {type: item, item: immersiveengineering:capacitor_mv}
+    rewards:
+      - {type: item, item: minecraft:redstone, count: 16}
+
+  - id: immersiveengineering_graphite_electrode
+    x: 12.5
+    y: 0.5
+    dependencies: [graphite]
+    title: {fr: "Graphite Electrode", en: "Graphite Electrode"}
+    todo_text: "Graphite Electrode: The Graphite Electrode is needed to properly function the Arc Furnace."
+    tasks:
+      - {type: item, item: immersiveengineering:graphite_electrode, count: 3}
+    rewards:
+      - {type: item, item: immersiveengineering:graphite_electrode, count: 3}
+
+  - id: immersiveengineering_thermoelectric_generator
+    x: -1
+    y: -0.5
+    dependencies: [intro]
+    title: {fr: "Thermoelectric Generator", en: "Thermoelectric Generator"}
+    todo_text: "Thermoelectric Generator: The Thermoelectric Generator can generate RF based on the temperature difference of the blocks surrounding it. Like Lava and Blue Ice. The high-temperature and low-temperature blocks need to be across from each other."
+    tasks:
+      - {type: item, item: immersiveengineering:thermoelectric_generator}
+    rewards:
+      - {type: item, item: immersiveengineering:thermoelectric_generator, random_bonus: 3}
+
+  - id: assembler_quest_2
+    x: 20.5
+    y: -1
     size: 0.5
-    optional: true
-    description:
-      fr:
-        - "L'amélioration de &evitesse&r accélère les machines qui l'acceptent, au prix d'une consommation d'air plus forte. Posez-la avec un compresseur costaud derrière."
-      en:
-        - "The &espeed upgrade&r makes machines that accept it run faster, at the cost of heavier air use. Fit it with a hefty compressor behind it."
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Assembler Quest", en: "Assembler Quest"}
+    todo_text: "Assembler Quest"
     tasks:
-      - {type: item, item: pneumaticcraft:speed_upgrade}
-    rewards:
-      - {type: item, item: pneumaticcraft:speed_upgrade, random_bonus: 3}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: checkmark}
 
-  - id: pneumaticcraft_security_upgrade
-    dependencies: [compresseur_av]
-    title: {fr: "L'amélioration de sécurité", en: "The security upgrade"}
-    subtitle: {fr: "Amélioration", en: "Upgrade"}
-    description:
-      fr:
-        - "L'amélioration de &esécurité&r empêche une machine d'exploser quand la pression devient trop forte. C'est la première amélioration à mettre, sur toute machine à air comprimé."
-        - ""
-        - "Une machine qui explose emporte aussi vos tubes : ne la sautez jamais."
-      en:
-        - "The &esecurity upgrade&r stops a machine from blowing up when pressure runs too high. It is the first upgrade to fit on any compressed-air machine."
-        - ""
-        - "A machine that blows takes your tubes with it: never skip it."
-    tasks:
-      - {type: item, item: pneumaticcraft:security_upgrade}
-    rewards:
-      - {type: item, item: pneumaticcraft:security_upgrade}
-
-  - id: pneumaticcraft_camo_applicator
-    dependencies: [pression]
-    title: {fr: "L'applicateur de camouflage", en: "The camo applicator"}
-    subtitle: {fr: "Discrétion", en: "Discretion"}
+  - id: automated_workbench_quest
+    x: 6.5
+    y: -1
     size: 0.5
-    optional: true
-    description:
-      fr:
-        - "Cliquez un bloc pour en copier l'aspect, puis un tube sous pression pour l'en revêtir, au prix d'un bloc. Vos tubes se fondent dans le mur."
-      en:
-        - "Click a block to copy its look, then a pressurised tube to cover it, at the cost of one block. Your tubes blend into the wall."
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Automated Workbench Quest", en: "Automated Workbench Quest"}
+    todo_text: "Automated Workbench Quest"
     tasks:
-      - {type: item, item: pneumaticcraft:camo_applicator}
+      - {type: checkmark}
+
+  - id: bottling_machine_quest
+    x: 14.5
+    y: -1
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Bottling Machine Quest", en: "Bottling Machine Quest"}
+    todo_text: "Bottling Machine Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: crusher_quest
+    x: 12.5
+    y: -1
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Crusher Quest", en: "Crusher Quest"}
+    todo_text: "Crusher Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: diesel_generator_quest
+    x: 18.5
+    y: -1
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Diesel Generator Quest", en: "Diesel Generator Quest"}
+    todo_text: "Diesel Generator Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: distillation_tower_quest
+    x: 8.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Distillation Tower Quest", en: "Distillation Tower Quest"}
+    todo_text: "Distillation Tower Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: excavator_quest
+    x: 4.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Excavator Quest", en: "Excavator Quest"}
+    todo_text: "Excavator Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: fermenter_quest
+    x: 16.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Fermenter Quest", en: "Fermenter Quest"}
+    todo_text: "Fermenter Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: metal_press_quest
+    x: 10.5
+    y: -1
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Metal Press Quest", en: "Metal Press Quest"}
+    todo_text: "Metal Press Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: mixer_quest
+    x: 20.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Mixer Quest", en: "Mixer Quest"}
+    todo_text: "Mixer Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: pumpjack_quest
+    x: 8.5
+    y: -1
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Pumpjack Quest", en: "Pumpjack Quest"}
+    todo_text: "Pumpjack Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: refinery_quest
+    x: 18.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Refinery Quest", en: "Refinery Quest"}
+    todo_text: "Refinery Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: squeezer_quest
+    x: 14.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Squeezer Quest", en: "Squeezer Quest"}
+    todo_text: "Squeezer Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: sawmill_quest
+    x: 16.5
+    y: -1
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Sawmill Quest", en: "Sawmill Quest"}
+    todo_text: "Sawmill Quest"
+    tasks:
+      - {type: checkmark}
+
+  - id: coker
+    x: 10.5
+    y: 5
+    size: 0.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Coker", en: "Coker"}
+    todo_text: "Coker"
+    tasks:
+      - {type: checkmark}
+
+  - id: immersiveengineering_blastbrick
+    x: 2.5
+    y: 1.5
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Blast Furnace", en: "Blast Furnace"}
+    icon: immersiveengineering:blast_furnace
+    todo_text: "Blast Furnace: To get Steel, you're going to need to make a Blast Furnace. It's a 3x3x3 multiblock that alloys Ironwood (in this pack) with CharCoal, Coal Cokes or Pet Cokes to produce Steel. You can use a Hexerei Cauldron to get one in the Twilight Forest."
+    tasks:
+      - {type: item, item: immersiveengineering:blastbrick, count: 16}
     rewards:
-      - {type: item, item: pneumaticcraft:air_canister}
-      - {type: loot, reward_table: caisse_ere2}
+      - {type: item, item: minecraft:charcoal, count: 64}
+
+  - id: caution
+    x: 5.5
+    y: 0
+    dependencies: [acier_armure]
+    hidden_lines: [acier_armure]
+    title: {fr: "Caution", en: "Caution"}
+    todo_text: "Caution: Be careful when building your multiblocks, make sure they stay in a single chunk. This is strongly not recommended, as there may be problems, such as crashes or disconnection of your cables on the structures."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: croptopia:coffee}

@@ -2,15 +2,17 @@ id: industrial_foregoing
 group: technologie
 icon: industrialforegoing:machine_frame_simple
 order: 14
-title: {fr: "Usine végétale", en: "The living factory"}
+title: {fr: "Industrial Foregoing", en: "Industrial Foregoing"}
 subtitle: {fr: "Industrial Foregoing : cadres, champs, élevages, et foreuse laser", en: "Industrial Foregoing: frames, fields, ranches and laser drill"}
 quests:
   - id: intro
+    x: 0
+    y: 0
+    shape: ysora_console_hex
+    size: 1.5
     dependencies: [biosphere:plastique]
     title: {fr: "Une usine qui se débrouille", en: "A factory that manages itself"}
     icon: industrialforegoing:machine_frame_simple
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Industrial Foregoing est l'usine de la biosphère : des machines qui coupent, plantent, élèvent et trient à votre place. VESTA les appelle « le potager mécanique »."
@@ -35,6 +37,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: cadres
+    x: 7.5
+    y: 0
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Cadres de machine", en: "Machine frames"}
     icon: industrialforegoing:machine_frame_simple
@@ -54,7 +59,9 @@ quests:
       - {type: item, item: "industrialforegoing:plastic", count: 8}
 
   - id: cadres_hauts
-    dependencies: [cadres, magnetosphere:processeur]
+    x: 8.5
+    y: 0
+    dependencies: [magnetosphere:processeur, cadres]
     title: {fr: "Cadres avancé et suprême", en: "Advanced and supreme frames"}
     icon: industrialforegoing:machine_frame_advanced
     description:
@@ -74,6 +81,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ameliorations
+    x: 7.5
+    y: 1
     dependencies: [cadres]
     title: {fr: "Les améliorations", en: "Upgrades"}
     icon: industrialforegoing:speed_addon_tier_1
@@ -95,6 +104,8 @@ quests:
       - {type: item, item: "industrialforegoing:speed_addon_tier_1"}
 
   - id: generateurs
+    x: 6.5
+    y: -1
     dependencies: [cadres]
     title: {fr: "Générateurs de départ", en: "Starter generators"}
     icon: industrialforegoing:pitiful_generator
@@ -115,7 +126,9 @@ quests:
       - {type: item, item: "minecraft:coal", count: 8}
 
   - id: plantes
-    dependencies: [cadres]
+    x: -2
+    y: -2
+    dependencies: [intro]
     title: {fr: "Semer et récolter", en: "Sow and harvest"}
     icon: industrialforegoing:plant_sower
     description:
@@ -136,6 +149,8 @@ quests:
       - {type: item, item: "industrialforegoing:fertilizer", count: 8}
 
   - id: hydroponie
+    x: -2
+    y: -3
     dependencies: [plantes]
     optional: true
     title: {fr: "Lits hydroponiques", en: "Hydroponic beds"}
@@ -156,7 +171,9 @@ quests:
       - {type: item, item: "industrialforegoing:fertilizer", count: 8}
 
   - id: eleveur
-    dependencies: [cadres]
+    x: 2
+    y: 2
+    dependencies: [intro]
     title: {fr: "L'éleveur", en: "The rancher"}
     icon: industrialforegoing:animal_rancher
     description:
@@ -177,7 +194,9 @@ quests:
       - {type: item, item: "minecraft:wheat", count: 16}
 
   - id: latex_chaine
-    dependencies: [intro]
+    x: 3.5
+    y: 0
+    dependencies: [industrialforegoing_fluid_extractor]
     title: {fr: "La chaîne du latex", en: "The latex chain"}
     icon: industrialforegoing:latex_processing_unit
     description:
@@ -197,7 +216,9 @@ quests:
       - {type: item, item: "industrialforegoing:plastic", count: 8, random_bonus: 4}
 
   - id: tueur
-    dependencies: [cadres]
+    x: 0
+    y: 1.5
+    dependencies: [intro]
     title: {fr: "L'usine à tuer", en: "The slaughter factory"}
     icon: industrialforegoing:mob_slaughter_factory
     description:
@@ -217,6 +238,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: viande_rose
+    x: 0
+    y: 2.5
     dependencies: [tueur]
     title: {fr: "Viande liquide et limon rose", en: "Liquid meat and pink slime"}
     icon: industrialforegoing:pink_slime_bucket
@@ -238,7 +261,9 @@ quests:
       - {type: item, item: "industrialforegoing:pink_slime_ingot", count: 2}
 
   - id: bioreaction
-    dependencies: [generateurs]
+    x: 0
+    y: -1.5
+    dependencies: [intro]
     title: {fr: "La bioréaction", en: "Bioreaction"}
     icon: industrialforegoing:bioreactor
     description:
@@ -258,7 +283,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: egouts
-    dependencies: [bioreaction]
+    x: -1.5
+    y: 0
+    dependencies: [intro]
     optional: true
     title: {fr: "Égouts et compost", en: "Sewers and compost"}
     icon: industrialforegoing:sewage_composter
@@ -279,7 +306,9 @@ quests:
       - {type: item, item: "industrialforegoing:fertilizer", count: 8}
 
   - id: pierre
-    dependencies: [cadres]
+    x: 9.5
+    y: 1
+    dependencies: [cadres_hauts]
     title: {fr: "L'usine de pierre", en: "The stonework factory"}
     icon: industrialforegoing:material_stonework_factory
     description:
@@ -298,6 +327,9 @@ quests:
       - {type: item, item: "minecraft:cobblestone", count: 32}
 
   - id: fluides
+    x: 7.5
+    y: -2
+    hidden_lines: [cadres]
     dependencies: [cadres]
     title: {fr: "Gestion des fluides", en: "Fluid management"}
     icon: industrialforegoing:fluid_collector
@@ -318,7 +350,9 @@ quests:
       - {type: item, item: "minecraft:bucket", count: 2}
 
   - id: blocs
-    dependencies: [cadres]
+    x: 2
+    y: -2
+    dependencies: [intro]
     optional: true
     title: {fr: "Placer et casser", en: "Place and break"}
     icon: industrialforegoing:block_placer
@@ -339,6 +373,8 @@ quests:
       - {type: item, item: "minecraft:iron_ingot", count: 8}
 
   - id: enchantement
+    x: 8.5
+    y: 1
     dependencies: [cadres_hauts]
     title: {fr: "L'enchantement industriel", en: "Industrial enchantment"}
     icon: industrialforegoing:enchantment_applicator
@@ -359,7 +395,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: dissolution
-    dependencies: [cadres_hauts]
+    x: 6.5
+    y: 0
+    dependencies: [industrialforegoing_plastic]
     title: {fr: "La chambre de dissolution", en: "The dissolution chamber"}
     icon: industrialforegoing:dissolution_chamber
     description:
@@ -378,9 +416,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: foreuse_laser
-    shape: gear
-    size: 1.5
-    dependencies: [dissolution, magnetosphere:processeur]
+    x: 7.5
+    y: -1
+    dependencies: [magnetosphere:processeur, cadres_hauts]
     title: {fr: "La foreuse laser", en: "The laser drill"}
     icon: industrialforegoing:laser_drill
     description:
@@ -399,6 +437,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: laser_base
+    x: 6
+    y: -2.5
     dependencies: [foreuse_laser, magnetosphere:alliage]
     title: {fr: "La base laser", en: "The laser base"}
     icon: industrialforegoing:ore_laser_base
@@ -422,7 +462,12 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: mycelial
-    dependencies: [bioreaction, magnetosphere:processeur]
+    x: 12.5
+    y: 0
+    shape: ysora_console_hex
+    size: 1.5
+    dependencies: [magnetosphere:processeur, cadres, cadres_hauts, industrialforegoing_mycelial_disenchantment, industrialforegoing_mycelial_halitosis, industrialforegoing_mycelial_meatallurgic, industrialforegoing_mycelial_netherstar, industrialforegoing_mycelial_potion, industrialforegoing_ether_gas_bucket]
+    hidden_lines: [cadres, cadres_hauts, industrialforegoing_mycelial_halitosis, industrialforegoing_mycelial_meatallurgic, industrialforegoing_mycelial_netherstar, industrialforegoing_mycelial_potion]
     optional: true
     title: {fr: "Les générateurs mycéliens", en: "Mycelial generators"}
     icon: industrialforegoing:mycelial_reactor
@@ -444,7 +489,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: marin
-    dependencies: [fluides]
+    x: 6.5
+    y: 1
+    dependencies: [cadres]
     optional: true
     title: {fr: "Le pêcheur marin", en: "The marine fisher"}
     icon: industrialforegoing:marine_fisher
@@ -464,7 +511,9 @@ quests:
       - {type: item, item: "minecraft:cooked_cod", count: 8}
 
   - id: duplicateur
-    dependencies: [tueur, cadres_hauts]
+    x: 8.5
+    y: -1
+    dependencies: [cadres_hauts]
     optional: true
     title: {fr: "Le duplicateur de créatures", en: "The mob duplicator"}
     icon: industrialforegoing:mob_duplicator
@@ -485,7 +534,10 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: industrialforegoing_mycelial_crimed
-    dependencies: [mycelial]
+    x: 12.5
+    y: -2.5
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
     title: {fr: "Le générateur mycélien carmin", en: "The crimson mycelial generator"}
     subtitle: {fr: "Courant : champignons du Nether", en: "Power: Nether fungi"}
     description:
@@ -504,7 +556,10 @@ quests:
       - {type: item, item: minecraft:warped_wart_block, count: 32}
 
   - id: industrialforegoing_mycelial_rocket
-    dependencies: [industrialforegoing_mycelial_explosive]
+    x: 12.5
+    y: -1.5
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
     title: {fr: "Le générateur mycélien à fusées", en: "The rocket mycelial generator"}
     subtitle: {fr: "Courant : les feux d'artifice", en: "Power: fireworks"}
     description:
@@ -518,7 +573,10 @@ quests:
       - {type: item, item: minecraft:firework_rocket, count: 64}
 
   - id: industrialforegoing_mycelial_magma
-    dependencies: [mycelial]
+    x: 14.5
+    y: -2
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
     title: {fr: "Le générateur mycélien de magma", en: "The magma mycelial generator"}
     subtitle: {fr: "Courant : la lave", en: "Power: lava"}
     description:
@@ -536,7 +594,10 @@ quests:
       - {type: item, item: minecraft:lava_bucket}
 
   - id: industrialforegoing_mycelial_frosty
-    dependencies: [mycelial]
+    x: 10.5
+    y: 2
+    dependencies: [cadres]
+    hidden_lines: [cadres]
     title: {fr: "Le générateur mycélien givré", en: "The frosty mycelial generator"}
     subtitle: {fr: "Courant : le froid", en: "Power: cold"}
     description:
@@ -550,7 +611,10 @@ quests:
       - {type: item, item: minecraft:blue_ice, count: 8}
 
   - id: industrialforegoing_mycelial_explosive
-    dependencies: [mycelial]
+    x: 14
+    y: 0
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
     title: {fr: "Le générateur mycélien explosif", en: "The explosive mycelial generator"}
     subtitle: {fr: "Courant : la poudre", en: "Power: gunpowder"}
     description:
@@ -568,7 +632,10 @@ quests:
       - {type: item, item: minecraft:tnt, count: 8}
 
   - id: industrialforegoing_mycelial_ender
-    dependencies: [industrialforegoing_mycelial_rocket]
+    x: 14.5
+    y: 2
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
     title: {fr: "Le générateur mycélien d'Ender", en: "The Ender mycelial generator"}
     subtitle: {fr: "Courant : les perles", en: "Power: pearls"}
     description:
@@ -582,10 +649,11 @@ quests:
       - {type: item, item: minecraft:ender_eye, count: 16}
 
   - id: industrialforegoing_sewage_bucket
+    x: -2.5
+    y: 0
     dependencies: [egouts]
     title: {fr: "Un seau d'eaux usées", en: "A bucket of sewage"}
     subtitle: {fr: "Fluide : égouts", en: "Fluid: sewer"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -597,3 +665,109 @@ quests:
     rewards:
       - {type: item, item: industrialforegoing:sewage_bucket}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: industrialforegoing_mycelial_meatallurgic
+    x: 15.5
+    y: 0
+    dependencies: [cadres_hauts, industrialforegoing_ether_gas_bucket]
+    hidden_lines: [cadres_hauts, industrialforegoing_ether_gas_bucket]
+    title: {fr: "Mycelial Meatallurgic", en: "Mycelial Meatallurgic"}
+    todo_text: "Mycelial Meatallurgic: Meatallurgic Mycelial Generator, generate power with Liquid Meat and any kind of metal."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_meatallurgic}
+    rewards:
+      - {type: item, item: minecraft:iron_ingot, count: 64}
+
+  - id: industrialforegoing_mycelial_netherstar
+    x: 15
+    y: 1
+    dependencies: [cadres_hauts, industrialforegoing_ether_gas_bucket]
+    hidden_lines: [cadres_hauts, industrialforegoing_ether_gas_bucket]
+    title: {fr: "Mycelial Netherstar", en: "Mycelial Netherstar"}
+    todo_text: "Mycelial Netherstar: Netherstar Mycelial Generator, generate power with Nether Star."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_netherstar}
+    rewards:
+      - {type: item, item: minecraft:nether_star}
+
+  - id: industrialforegoing_mycelial_halitosis
+    x: 15
+    y: -1
+    dependencies: [cadres_hauts, industrialforegoing_ether_gas_bucket]
+    hidden_lines: [cadres_hauts, industrialforegoing_ether_gas_bucket]
+    title: {fr: "Mycelial Halitosis", en: "Mycelial Halitosis"}
+    todo_text: "Mycelial Halitosis: Halitosis Mycelial Generator, generate power with Dragon Breath."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_halitosis}
+    rewards:
+      - {type: item, item: minecraft:dragon_breath, count: 8}
+
+  - id: industrialforegoing_mycelial_disenchantment
+    x: 12.5
+    y: 1.5
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
+    title: {fr: "Mycelial Disenchantment", en: "Mycelial Disenchantment"}
+    todo_text: "Mycelial Disenchantment: Disenchantement Mycelial Generator, generate power with enchanted book."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_disenchantment}
+    rewards:
+      - {type: item, item: minecraft:enchanted_book, count: 3}
+
+  - id: industrialforegoing_mycelial_potion
+    x: 12.5
+    y: 2.5
+    dependencies: [cadres_hauts]
+    hidden_lines: [cadres_hauts]
+    title: {fr: "Mycelial Potion", en: "Mycelial Potion"}
+    todo_text: "Mycelial Potion: Potion Mycelial Generator, generate power with Potion."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_potion}
+    rewards:
+      - {type: item, item: minecraft:potion}
+
+  - id: industrialforegoing_plastic
+    x: 5
+    y: 0
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [latex_chaine]
+    title: {fr: "Plastic", en: "Plastic"}
+    todo_text: "Plastic: Collect Plastics."
+    tasks:
+      - {type: item, item: industrialforegoing:plastic, count: 8}
+    rewards:
+      - {type: item, item: industrialforegoing:plastic, count: 8, random_bonus: 8}
+
+  - id: industrialforegoing_fluid_extractor
+    x: 1.5
+    y: 0
+    dependencies: [intro]
+    title: {fr: "Fluid Extractor", en: "Fluid Extractor"}
+    todo_text: "Fluid Extractor: The Fluid Extractor slowly break the log in front of it and generate Latex."
+    tasks:
+      - {type: item, item: industrialforegoing:fluid_extractor}
+    rewards:
+      - {type: item, item: industrialforegoing:fluid_extractor}
+
+  - id: industrialforegoing_stasis_chamber
+    x: 9.5
+    y: -1
+    dependencies: [cadres_hauts]
+    title: {fr: "Stasis Chamber", en: "Stasis Chamber"}
+    todo_text: "Stasis Chamber: The Stasis Chamber is a machine who freeze any mob on top of it."
+    tasks:
+      - {type: item, item: industrialforegoing:stasis_chamber}
+    rewards:
+      - {type: item, item: minecraft:ghast_tear, count: 2}
+
+  - id: industrialforegoing_ether_gas_bucket
+    x: 10.5
+    y: -0.5
+    dependencies: [industrialforegoing_stasis_chamber]
+    title: {fr: "Ether Gas Bucket", en: "Ether Gas Bucket"}
+    todo_text: "Ether Gas Bucket: This is how you can get Ether Gas easily. Power your Stasis Chamber to freeze the Wither Boss and build, on top, your Miner Fluid Laser with your purple Laser Lens to obtain Ether Gas. Don't forget to power your Laser Drill. {image:ftbquests:textures/quests/if_ether.png width:150 height:100 align:1} Collect a bucket of Ether Gas."
+    tasks:
+      - {type: item, item: industrialforegoing:ether_gas_bucket}
+    rewards:
+      - {type: item, item: industrialforegoing:ether_gas_bucket}

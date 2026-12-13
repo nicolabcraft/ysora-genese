@@ -2,10 +2,12 @@ id: logistique
 group: technologie
 icon: xnet:controller
 order: 7
-title: {fr: "Réseaux et routeurs", en: "Networks and routers"}
+title: {fr: "RFTools et XNet", en: "RFTools and XNet"}
 subtitle: {fr: "XNet, Modular Routers, Entangled", en: "XNet, Modular Routers, Entangled"}
 quests:
   - id: intro
+    x: -4
+    y: 2
     dependencies: [hydrosphere:circuit]
     title: {fr: "Faire circuler", en: "Keep it moving"}
     subtitle: {fr: "Introduction", en: "Introduction"}
@@ -32,7 +34,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: xnet
-    dependencies: [intro]
+    x: 0.5
+    y: 1.5
+    dependencies: [rftoolsbase_machine_frame]
     title: {fr: "Le contrôleur XNet", en: "The XNet controller"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
     icon: xnet:controller
@@ -43,12 +47,34 @@ quests:
         - "A &econtroller&r links &econnectors&r by &ecoloured cables&r. Each colour is a channel the controller configures: items, fluids, energy, signals."
     tasks:
       - {type: item, item: xnet:controller}
-      - {type: item, item: xnet:netcable_blue, count: 8}
-      - {type: item, item: xnet:connector_blue, count: 2}
     rewards:
       - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
+  - id: xnet_netcable_blue
+    x: 0.5
+    y: 2.5
+    dependencies: [xnet]
+    title: {fr: "Blue Network Cable", en: "Blue Network Cable"}
+    todo_text: "Blue Network Cable : quête découpée de « Le contrôleur XNet », texte à écrire"
+    tasks:
+      - {type: item, item: xnet:netcable_blue, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: xnet_connector_blue
+    x: 0.5
+    y: 3.5
+    dependencies: [xnet_netcable_blue]
+    title: {fr: "Blue Connector", en: "Blue Connector"}
+    todo_text: "Blue Connector : quête découpée de « Le contrôleur XNet », texte à écrire"
+    tasks:
+      - {type: item, item: xnet:connector_blue, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: xnet_adv
+    x: 1.5
+    y: 1
     dependencies: [xnet, biosphere:circuit_org]
     title: {fr: "Connecteurs avancés", en: "Advanced connectors"}
     icon: xnet:advanced_connector_blue
@@ -59,93 +85,28 @@ quests:
         - "The &eadvanced connector&r adds filters, priorities and rate limits. The XNet &erouter&r sends items between channels over long distances."
     tasks:
       - {type: item, item: xnet:advanced_connector_blue, count: 2}
-      - {type: item, item: xnet:router}
     rewards:
       - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
 
-  - id: routeur
-    dependencies: [intro]
-    title: {fr: "Le routeur modulaire", en: "The modular router"}
-    subtitle: {fr: "Tutoriel", en: "Tutorial"}
-    icon: modularrouters:modular_router
-    description:
-      fr:
-        - "Le &erouteur&r reçoit des &emodules&r : un qui tire, un qui envoie. Il agit sur ses voisins directs, sans câbles."
-        - ""
-        - "Un routeur et deux modules suffisent : tirer d'un coffre, pousser dans un autre."
-      en:
-        - "The &erouter&r takes &emodules&r: one pulls, one sends. It acts on direct neighbours, no cables."
-        - ""
-        - "One router and two modules are enough: pull from one chest, push into another."
+  - id: xnet_adv_router
+    x: 1.5
+    y: 0
+    dependencies: [xnet_adv]
+    title: {fr: "Router", en: "Router"}
+    todo_text: "Router : quête découpée de « Connecteurs avancés », texte à écrire"
     tasks:
-      - {type: item, item: modularrouters:modular_router}
-      - {type: item, item: modularrouters:puller_module_1}
-      - {type: item, item: modularrouters:sender_module_1}
+      - {type: item, item: xnet:router}
     rewards:
-      - {type: item, item: pneumaticcraft:plastic, count: 4}
-
-  - id: ameliorations
-    dependencies: [routeur]
-    optional: true
-    title: {fr: "Régler un routeur", en: "Tuning a router"}
-    icon: modularrouters:speed_upgrade
-    description:
-      fr:
-        - "Les améliorations de &evitesse&r et de &epile&r font passer un routeur du goutte-à-goutte au robinet. Le &emodule de vide&r détruit le trop-plein : il ne rend rien."
-      en:
-        - "&eSpeed&r and &estack&r upgrades turn a router from a trickle into a tap. The &evoid module&r destroys overflow: it returns nothing."
-    tasks:
-      - {type: item, item: modularrouters:speed_upgrade}
-      - {type: item, item: modularrouters:stack_upgrade}
-      - {type: item, item: modularrouters:void_module}
-    rewards:
-      - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
-
-  - id: choix
-    dependencies: [xnet, routeur]
-    dependency_requirement: one
-    title: {fr: "XNet ou routeur", en: "XNet or router"}
-    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
-    icon: modularrouters:modular_router
-    shape: ysora_console_hex
-    size: 1.5
-    description:
-      fr:
-        - "Les câbles XNet portent loin et trient bien ; les routeurs s'installent en deux gestes. Un seul chemin suffit pour continuer."
-      en:
-        - "XNet cables carry far and sort well; routers go in with two clicks. One path is enough to continue."
-    tasks:
-      - {type: checkmark}
-    rewards:
-      - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere2}
-
-  - id: lien
-    dependencies: [choix, magnetosphere:bobine]
-    title: {fr: "Deux blocs, un inventaire", en: "Two blocks, one inventory"}
-    subtitle: {fr: "Liaison à distance", en: "Remote linking"}
-    icon: entangled:block
-    description:
-      fr:
-        - "&eEntangled&r relie deux blocs éloignés comme s'ils se touchaient : ce qu'on fait sur l'un se retrouve sur l'autre, d'une dimension à l'autre."
-        - ""
-        - "Une usine qui dépend d'un lien rompu est une usine arrêtée."
-      en:
-        - "&eEntangled&r links two distant blocks as if they touched: what you do on one appears on the other, across dimensions."
-        - ""
-        - "A factory that depends on a broken link is a stopped factory."
-    tasks:
-      - {type: item, item: entangled:block}
-    rewards:
-      - {type: xp, amount: 50}
-      - {type: loot, reward_table: caisse_ere4}
+      - {type: xp, amount: 15}
 
   - id: rftoolsbase_machine_frame
+    x: 0
+    y: 0
+    shape: ysora_console_hex
+    size: 2
     dependencies: [intro]
     title: {fr: "Le cadre de machine RFTools", en: "The RFTools machine frame"}
     subtitle: {fr: "RFTools : la base", en: "RFTools: the foundation"}
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &ecadre de machine&r est la base de toutes les machines de la famille RFTools. Il ne fait rien seul, mais rien d'autre ne se construit sans lui."
@@ -162,6 +123,11 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: rftoolsbase_dimensionalshard
+    x: -3
+    y: 0
+    shape: ysora_console_hex
+    size: 1.5
+    hidden_lines: [rftoolsbase_machine_frame]
     dependencies: [rftoolsbase_machine_frame]
     title: {fr: "Les éclats dimensionnels", en: "Dimensional shards"}
     subtitle: {fr: "RFTools : la matière", en: "RFTools: the material"}
@@ -180,7 +146,9 @@ quests:
       - {type: item, item: rftoolsbase:dimensionalshard, count: 8, random_bonus: 4}
 
   - id: rftoolsbuilder_builder
-    dependencies: [rftoolsbase_machine_frame, magnetosphere:processeur]
+    x: -0.5
+    y: 1.5
+    dependencies: [magnetosphere:processeur, rftoolsbase_machine_frame]
     title: {fr: "Le bâtisseur", en: "The builder"}
     subtitle: {fr: "RFTools : chantier automatique", en: "RFTools: automated building"}
     description:
@@ -196,3 +164,72 @@ quests:
       - {type: item, item: rftoolsbuilder:builder}
     rewards:
       - {type: item, item: rftoolsbuilder:builder}
+
+  - id: rftoolsbase_machine_infuser
+    x: -1.5
+    y: 0
+    dependencies: [rftoolsbase_machine_frame, rftoolsbase_dimensionalshard]
+    title: {fr: "Machine Infuser", en: "Machine Infuser"}
+    todo_text: "Machine Infuser: The Machine Infuser is used to improve the efficiency of lot of machines using Dimensional Shards."
+    tasks:
+      - {type: item, item: rftoolsbase:machine_infuser}
+    rewards:
+      - {type: item, item: rftoolsbase:machine_infuser}
+
+  - id: rftoolsbuilder_shape_card_def
+    x: -0.5
+    y: 2.5
+    dependencies: [rftoolsbuilder_builder]
+    title: {fr: "Shape Card Def", en: "Shape Card Def"}
+    todo_text: "Shape Card Def: Every card is used in a Builder. The Sharp card is used to build. The Quarry card is used to quarry areas. The Pump card is used to pump areas. The Void card is used to void areas."
+    tasks:
+      - {type: item, item: rftoolsbuilder:shape_card_def}
+      - {type: item, item: rftoolsbuilder:shape_card_quarry}
+      - {type: item, item: rftoolsbuilder:shape_card_pump}
+      - {type: item, item: rftoolsbuilder:shape_card_void}
+    rewards:
+      - {type: item, item: rftoolsbuilder:shape_card_quarry_clear}
+
+  - id: xnet_netcable_red
+    x: 1.5
+    y: 2
+    dependencies: [xnet]
+    title: {fr: "Network Cables", en: "Network Cables"}
+    todo_text: "Network Cables: The Network Cables are used to link your connectors together in your Xnet Network."
+    tasks:
+      - {type: item, item: xnet:netcable_red, count: 16}
+    rewards:
+      - {type: item, item: xnet:netcable_blue, count: 16, random_bonus: 16}
+
+  - id: xnet_connector_red
+    x: 2.5
+    y: 2
+    dependencies: [xnet_netcable_red]
+    title: {fr: "Connectors", en: "Connectors"}
+    todo_text: "Connectors: The Connectors ares used to link, in your Xnet Network, your machines, storages, tank etc..."
+    tasks:
+      - {type: item, item: xnet:connector_red, count: 16}
+    rewards:
+      - {type: item, item: xnet:connector_blue, count: 16, random_bonus: 16}
+
+  - id: xnet_advanced_connector_red
+    x: 3.5
+    y: 2
+    dependencies: [xnet_connector_red, biosphere:circuit_org]
+    title: {fr: "Advanced Connectors", en: "Advanced Connectors"}
+    todo_text: "Advanced Connectors: Advanced connectors are used in the same way as connectors, but the advanced version can control all sides of all machines, storages, tanks to which it's connected."
+    tasks:
+      - {type: item, item: xnet:advanced_connector_red, count: 16}
+    rewards:
+      - {type: item, item: xnet:advanced_connector_blue, count: 16, random_bonus: 16}
+
+  - id: rftoolsbase_tablet
+    x: -0.5
+    y: -2.5
+    dependencies: [rftoolsbase_machine_frame]
+    title: {fr: "Remote Storage", en: "Remote Storage"}
+    todo_text: "Remote Storage: The Storage Control Screen Module is used to register a Storage Scanner and when it's in a Tablet, you can access your Modular Scanner from anywhere (of course if your Modular Scanner is in a loaded chunk)."
+    tasks:
+      - {type: item, item: rftoolsbase:tablet}
+    rewards:
+      - {type: item, item: minecraft:gold_ingot, count: 16}

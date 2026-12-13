@@ -2,15 +2,17 @@ id: powah
 group: technologie
 icon: powah:energizing_rod_nitro
 order: 15
-title: {fr: "Énergie en cristaux", en: "Crystal power"}
+title: {fr: "Powah", en: "Powah"}
 subtitle: {fr: "Powah : panneaux, générateurs, cellules, câbles et réacteur", en: "Powah: panels, generators, cells, cables and reactor"}
 quests:
   - id: intro
+    x: 0
+    y: 0
+    shape: ysora_console_hex
+    size: 2
     dependencies: [magnetosphere:processeur]
     title: {fr: "L'énergie en cristaux", en: "Energy in crystals"}
     icon: powah:energizing_rod_starter
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Powah produit de l'énergie sans fil ni mécanique : panneaux, générateurs, réacteur, cellules, câbles. Tout part d'une &eorbe d'énergie&r et de &ebâtons d'énergisation&r qui fabriquent les composants des paliers supérieurs."
@@ -29,11 +31,11 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: pate
+    x: 1.5
+    y: 0
     dependencies: [intro]
     title: {fr: "Pâte diélectrique", en: "Dielectric paste"}
     icon: powah:dielectric_paste
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "La &epâte diélectrique&r est la colle de Powah : chaque bloc de l'énergie en contient. Elle se fabrique avec du charbon, de la poudre de redstone et de la boue."
@@ -52,6 +54,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: uraninite
+    x: 3
+    y: -1.5
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "L'uraninite", en: "Uraninite"}
     icon: powah:uraninite
@@ -71,7 +76,10 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: acier_energise
-    dependencies: [pate]
+    x: 5.5
+    y: 0
+    dependencies: [baton]
+    hidden_lines: [baton]
     title: {fr: "L'acier énergisé", en: "Energized steel"}
     icon: powah:steel_energized
     description:
@@ -89,11 +97,14 @@ quests:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
 
   - id: baton
-    dependencies: [pate]
+    x: 3
+    y: 0
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le bâton d'énergisation", en: "The energizing rod"}
     icon: powah:energizing_rod_starter
-    shape: octagon
-    size: 1
     description:
       fr:
         - "Le &ebâton d'énergisation&r envoie de l'énergie à l'&eorbe&r pour fabriquer les composants. Plus le palier est haut, plus il est rapide. Reliez-le à un câble d'énergie."
@@ -112,7 +123,10 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: cristaux_p
-    dependencies: [acier_energise]
+    x: 6.5
+    y: 0
+    dependencies: [baton]
+    hidden_lines: [baton]
     title: {fr: "Les quatre cristaux", en: "The four crystals"}
     icon: powah:crystal_blazing
     description:
@@ -134,6 +148,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: solaire
+    x: 5.5
+    y: 4.5
+    hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Panneaux solaires", en: "Solar panels"}
     icon: powah:solar_panel_starter
@@ -156,7 +173,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: powah_photoelectric_pane
-    dependencies: [solaire]
+    x: 1
+    y: 1.5
+    dependencies: [intro]
     title: {fr: "Le panneau photoélectrique", en: "The photoelectric pane"}
     description:
       fr:
@@ -169,6 +188,8 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8}
 
   - id: tag_powah_solar_panels
+    x: 5.5
+    y: 3.5
     dependencies: [solaire]
     title: {fr: "N'importe quel panneau solaire", en: "Any solar panel"}
     size: 0.5
@@ -184,6 +205,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: thermo
+    x: 0
+    y: -1.5
+    hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Le thermo-générateur", en: "The thermo generator"}
     icon: powah:thermo_generator_starter
@@ -203,6 +227,9 @@ quests:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: magmator
+    x: 0
+    y: 1.5
+    hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Magmator et fournateur", en: "Magmator and furnator"}
     icon: powah:magmator_starter
@@ -223,6 +250,9 @@ quests:
       - {type: item, item: "minecraft:coal", count: 16}
 
   - id: cellules
+    x: 3
+    y: 1.5
+    hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Les cellules d'énergie", en: "Energy cells"}
     icon: powah:energy_cell_starter
@@ -245,6 +275,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_energy_cells
+    x: 4
+    y: 1.5
     dependencies: [cellules]
     title: {fr: "Une cellule d'énergie, quel que soit le palier", en: "Any energy cell"}
     size: 0.5
@@ -260,6 +292,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: cables
+    x: 1.5
+    y: -2.5
+    hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Les câbles d'énergie", en: "Energy cables"}
     icon: powah:energy_cable_starter
@@ -279,6 +314,8 @@ quests:
       - {type: item, item: ae2:printed_silicon, count: 3}
 
   - id: tag_powah_energy_cables
+    x: 1.5
+    y: -3.5
     dependencies: [cables]
     title: {fr: "Un câble d'énergie, quel que soit le palier", en: "Any energy cable"}
     size: 0.5
@@ -294,6 +331,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ender_cell
+    x: 5
+    y: 2.5
+    hidden_lines: [cellules]
     dependencies: [cellules]
     title: {fr: "La cellule de l'Ender", en: "The Ender cell"}
     icon: powah:ender_cell_starter
@@ -314,6 +354,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_ender_cells
+    x: 6
+    y: 2.5
     dependencies: [ender_cell]
     title: {fr: "Une cellule de l'Ender, quel que soit le palier", en: "Any ender cell"}
     size: 0.5
@@ -329,7 +371,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: powah_binding_card
-    dependencies: [ender_cell]
+    x: 1
+    y: -1.5
+    dependencies: [intro]
     title: {fr: "La carte de liaison", en: "The binding card"}
     description:
       fr:
@@ -342,6 +386,8 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 16}
 
   - id: emetteur
+    x: 6
+    y: 2
     dependencies: [ender_cell]
     optional: true
     title: {fr: "Émetteur de joueur", en: "Player transmitter"}
@@ -364,6 +410,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur
+    x: 3
+    y: -3
+    hidden_lines: [cristaux_p]
     dependencies: [uraninite, cristaux_p]
     title: {fr: "Le réacteur Powah", en: "The Powah reactor"}
     icon: powah:reactor_starter
@@ -386,6 +435,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_reactors
+    x: 3
+    y: -4
     dependencies: [reacteur]
     title: {fr: "Un réacteur Powah, quel que soit le palier", en: "Any Powah reactor"}
     size: 0.5
@@ -401,6 +452,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur_haut
+    x: 4
+    y: -3
     dependencies: [reacteur]
     optional: true
     title: {fr: "Réacteurs de haut palier", en: "High-tier reactors"}
@@ -423,6 +476,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: batteries_p
+    x: 3
+    y: 2.5
     dependencies: [cellules]
     optional: true
     title: {fr: "Batteries Powah", en: "Powah batteries"}
@@ -445,6 +500,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: condensateurs
+    x: 4
+    y: 2
     dependencies: [cellules]
     optional: true
     title: {fr: "Condensateurs", en: "Capacitors"}
@@ -465,3 +522,181 @@ quests:
     rewards:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: tag_powah_solar_panels_2
+    x: 8
+    y: -1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Solar Panel", en: "Solar Panel"}
+    todo_text: "Solar Panel: Solar Panel generate RF with the sun, you can use on it a Lens Of Ender to see through blocks."
+    tasks:
+      - {type: filter, tag: powah:solar_panels}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_reactors_2
+    x: 9
+    y: -1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Reactor", en: "Reactor"}
+    todo_text: "Reactor: The Reactor is a multiblock generator that use Uraninite, fuel like coal, solid coolant like Dry Ice and liquid coolant like water to generate RF. You just need to right-click on the ground with your 36 blocks in your inventory for the multiblock to form by itself."
+    tasks:
+      - {type: filter, tag: powah:reactors, count: 16}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_energy_cells_2
+    x: 7
+    y: -1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Energy Cell", en: "Energy Cell"}
+    todo_text: "Energy Cell: The Energy Cell is used to store RF."
+    tasks:
+      - {type: filter, tag: powah:energy_cells}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_ender_cells_2
+    x: 6
+    y: 1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Ender Cell", en: "Ender Cell"}
+    todo_text: "Ender Cell: The Ender Cell is a block used to store energy to a specific channel of the Ender Network of the owner."
+    tasks:
+      - {type: filter, tag: powah:ender_cells}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_energy_cables_2
+    x: 7
+    y: 1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Energy Cables", en: "Energy Cables"}
+    todo_text: "Energy Cables: Energy Cables are used to transfer energy."
+    tasks:
+      - {type: filter, tag: powah:energy_cables, count: 12}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_energizing_rods
+    x: 4.5
+    y: 0
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Energizing Rod", en: "Energizing Rod"}
+    todo_text: "Energizing Rod: Energizing Rods are used to provide energy to the Orb for crafting various things."
+    tasks:
+      - {type: filter, tag: powah:energizing_rods}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_thermo_generators
+    x: 5
+    y: 1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Thermo Generator", en: "Thermo Generator"}
+    todo_text: "Thermo Generator: The Thermo Generator can generate power using a liquid coolant and by sitting on top of a heat source."
+    tasks:
+      - {type: filter, tag: powah:thermo_generators}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_magmators
+    x: 9
+    y: 1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Magmator", en: "Magmator"}
+    todo_text: "Magmator: The Magmator generate RF with Lava."
+    tasks:
+      - {type: filter, tag: powah:magmators}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_furnators
+    x: 5
+    y: -1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Furnator", en: "Furnator"}
+    todo_text: "Furnator: The Furnator generate RF with furnace fuel."
+    tasks:
+      - {type: filter, tag: powah:furnators}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: powah_binding_card_dim
+    x: 2
+    y: -1.5
+    dependencies: [powah_binding_card]
+    title: {fr: "Binding Card Dim", en: "Binding Card Dim"}
+    todo_text: "Binding Card Dim: The Dimensional Binding Card is used like the Binding Card, but it's interdimensional."
+    tasks:
+      - {type: item, item: powah:binding_card_dim}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 16}
+
+  - id: tag_powah_ender_gates
+    x: 8
+    y: 1
+    dependencies: [tag_powah_energy_cables_2, intro]
+    hidden_lines: [intro]
+    title: {fr: "Ender Gate", en: "Ender Gate"}
+    todo_text: "Ender Gate: Ender Gate can transfer energy between the adjacent block from the Ender Network."
+    tasks:
+      - {type: filter, tag: powah:ender_gates}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_player_transmitters
+    x: 6
+    y: -1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Player Transmitter", en: "Player Transmitter"}
+    todo_text: "Player Transmitter: The Player Transmitter is used to charge items wirelessly in linked player inventory, including armor slots and off-hand anywhere."
+    tasks:
+      - {type: filter, tag: powah:player_transmitters}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: powah_lens_of_ender
+    x: 2
+    y: 1.5
+    dependencies: [powah_photoelectric_pane]
+    title: {fr: "Lens Of Ender", en: "Lens Of Ender"}
+    todo_text: "Lens Of Ender: Use a Photoelectric Pane on Enderman or Endermite to get this item. When applied on a Solar Panel, it will make the panel see through blocks."
+    tasks:
+      - {type: item, item: powah:lens_of_ender}
+    rewards:
+      - {type: item, item: powah:lens_of_ender}
+
+  - id: tag_powah_energy_hoppers
+    x: 10
+    y: -1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Energy Hopper", en: "Energy Hopper"}
+    todo_text: "Energy Hopper: The Energy Hopper is used to charge chargeable items inside an adjacent inventory, like a chest. For example, connect your hopper (facing a chest) with energy and every item in your chest that can be charge, will be charge."
+    tasks:
+      - {type: filter, tag: powah:energy_hoppers}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
+
+  - id: tag_powah_energy_dischargers
+    x: 10
+    y: 1
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Energy Discharger", en: "Energy Discharger"}
+    todo_text: "Energy Discharger: The Energy Discharger is used to drain RF out of items."
+    tasks:
+      - {type: filter, tag: powah:energy_dischargers}
+    rewards:
+      - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}

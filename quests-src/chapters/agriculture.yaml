@@ -2,11 +2,12 @@ id: agriculture
 group: vie
 icon: minecraft:wheat
 order: 0
-layout: dense
-title: {fr: "Semer sur la cendre", en: "Sowing on ash"}
+title: {fr: "Mystical Agriculture", en: "Mystical Agriculture"}
 subtitle: {fr: "Serres, cuisine, élevage et ressources vivantes", en: "Greenhouses, cooking, husbandry and living resources"}
 quests:
   - id: intro
+    x: -3
+    y: 1
     dependencies: [naufrage:spiruline]
     title: {fr: "La vie, patiemment", en: "Life, patiently"}
     subtitle: {fr: "Introduction", en: "Introduction"}
@@ -36,27 +37,10 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 2}
       - {type: loot, reward_table: caisse_ere0}
 
-  - id: batterie
-    dependencies: [intro]
-    title: {fr: "Une batterie de tonneaux", en: "A battery of barrels"}
-    icon: exdeorum:oak_barrel
-    description:
-      fr:
-        - "Un tonneau donne un tapis de spiruline à chaque cycle, et un seul tonneau ne tient pas la cadence d'une équipe. &eQuatre tonneaux&r côte à côte, c'est le début d'une chaîne."
-        - ""
-        - "Alignez-les, et trouvez comment les remplir d'eau et de spores sans y retourner chaque heure. Sur Ysora, l'eau se garde en tonneau ou en creuset : le tonneau est l'endroit rêvé pour elle."
-      en:
-        - "A barrel gives a spirulina mat each cycle, and a single barrel can't keep up with a crew. &eFour barrels&r side by side are the start of a line."
-        - ""
-        - "Line them up, and find how to fill them with water and spores without returning every hour. On Ysora, water is kept in barrels or crucibles: the barrel is the ideal place for it."
-    tasks:
-      - {type: item, item: exdeorum:oak_barrel, count: 4}
-    rewards:
-      - {type: xp, amount: 30}
-      - {type: loot, reward_table: caisse_ere0}
-
   - id: usine_spiruline
-    dependencies: [batterie]
+    x: -3
+    y: -1
+    dependencies: [divers:batterie]
     title: {fr: "La ration sans corvée", en: "Rations without chores"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: gscore:nutrient_bar
@@ -79,6 +63,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: serre
+    x: -4.5
+    y: 1
     dependencies: [intro, atmosphere:palier1]
     title: {fr: "Une serre contre les tempêtes", en: "A greenhouse against the storms"}
     icon: gscore:regolith_glass
@@ -97,6 +83,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 8, random_bonus: 4}
 
   - id: premier_semis
+    x: -4.5
+    y: 0
     dependencies: [serre, hydrosphere:palier2]
     title: {fr: "Le premier semis", en: "The first sowing"}
     icon: minecraft:wheat_seeds
@@ -115,6 +103,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 8}
 
   - id: moissonneuse
+    x: -4.5
+    y: -1
     dependencies: [premier_semis, atmosphere:andesite]
     title: {fr: "La moissonneuse de Create", en: "Create's harvester"}
     subtitle: {fr: "Automatisation, voie 1", en: "Automation, path 1"}
@@ -130,12 +120,24 @@ quests:
         - "Have it advance through your field, and drop what it harvests on a belt or into a hopper. A rolling harvester is a wheat field that empties itself."
     tasks:
       - {type: item, item: create:mechanical_harvester}
-      - {type: item, item: create:mechanical_plough}
     rewards:
       - {type: item, item: create:super_glue}
       - {type: xp, amount: 50}
 
+  - id: moissonneuse_mechanical_plough
+    x: -4.5
+    y: -2
+    dependencies: [moissonneuse]
+    title: {fr: "Charrue mécanique", en: "Mechanical Plough"}
+    todo_text: "Charrue mécanique : quête découpée de « La moissonneuse de Create », texte à écrire"
+    tasks:
+      - {type: item, item: create:mechanical_plough}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: recolte_if
+    x: -5.5
+    y: 0
     dependencies: [premier_semis, biosphere:cadre]
     title: {fr: "Semeur et cueilleur", en: "Sower and gatherer"}
     subtitle: {fr: "Automatisation, voie 2", en: "Automation, path 2"}
@@ -151,13 +153,36 @@ quests:
         - "They use energy, and their range grows with range addons. The machines accept filters: place a sower, a gatherer, a chest behind, and a whole field manages itself."
     tasks:
       - {type: item, item: industrialforegoing:plant_sower}
-      - {type: item, item: industrialforegoing:plant_gatherer}
-      - {type: item, item: industrialforegoing:plant_fertilizer}
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_nature_ere3}
 
+  - id: recolte_if_plant_gatherer
+    x: -5.5
+    y: -1
+    dependencies: [recolte_if]
+    title: {fr: "Récolteur de plantes", en: "Plant Gatherer"}
+    todo_text: "Récolteur de plantes : quête découpée de « Semeur et cueilleur », texte à écrire"
+    tasks:
+      - {type: item, item: industrialforegoing:plant_gatherer}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: recolte_if_plant_fertilizer
+    x: -5.5
+    y: -2
+    dependencies: [recolte_if_plant_gatherer]
+    title: {fr: "Fertiliseur de plantes", en: "Plant Fertilizer"}
+    todo_text: "Fertiliseur de plantes : quête découpée de « Semeur et cueilleur », texte à écrire"
+    tasks:
+      - {type: item, item: industrialforegoing:plant_fertilizer}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: usine_ble
+    x: -3
+    y: -2.5
+    hidden_lines: [recolte_if]
     dependencies: [moissonneuse, recolte_if, source:rituel_recolte, esprits:foliot_fermier]
     dependency_requirement: one
     title: {fr: "Un champ qui se moissonne seul", en: "A field that harvests itself"}
@@ -182,6 +207,8 @@ quests:
       - {type: choice, reward_table: choix_lingots_base}
 
   - id: usine_bio
+    x: -3
+    y: -4
     dependencies: [usine_ble, biosphere:bio]
     title: {fr: "Un réacteur de feuilles", en: "A leaf reactor"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -205,108 +232,9 @@ quests:
       - {type: xp_levels, amount: 4}
       - {type: choice, reward_table: choix_lingots}
 
-  - id: terre_riche
-    dependencies: [premier_semis, biosphere:sol_riche]
-    title: {fr: "Le compost avancé", en: "Advanced composting"}
-    icon: farmersdelight:organic_compost
-    description:
-      fr:
-        - "Le &ecompost organique&r de &eFarmer's Delight&r se pose au sol et se remplit de déchets organiques. Il se transforme en &eterre riche&r, qui nourrit tout. Il composte mieux avec du soleil, de l'eau et des champignons."
-        - ""
-        - "Huit blocs de compost, posés quelque part avec une trémie au-dessus, et vous aurez de la terre riche sans y penser. La graine de biosphère en consomme un bloc chacune, huit graines pour le Cœur : voici comment les produire sans pelle."
-      en:
-        - "&eFarmer's Delight&r's &eorganic compost&r is placed on the ground and filled with organic waste. It turns into &erich soil&r, which feeds everything. It composts better with sun, water and mushrooms."
-        - ""
-        - "Eight compost blocks, set somewhere with a hopper above, and you will have rich soil without thinking about it. Each biosphere seed consumes one block, eight seeds for the Core: here is how to produce them without a shovel."
-    tasks:
-      - {type: item, item: farmersdelight:organic_compost, count: 8}
-    rewards:
-      - {type: item, item: farmersdelight:rich_soil, count: 8, random_bonus: 4}
-
-  - id: cuisine
-    dependencies: [terre_riche]
-    title: {fr: "La marmite et le fourneau", en: "The pot and the stove"}
-    icon: farmersdelight:cooking_pot
-    description:
-      fr:
-        - "Un repas de &eFarmer's Delight&r se prépare dans la &emarmite&r. Elle exige de la chaleur par en dessous : posez-la sur un &efourneau&r ou un feu de camp, ajoutez les ingrédients, et laissez cuire."
-        - ""
-        - "La &eplanche à découper&r et un &ecouteau&r s'occupent de la découpe. Vous en tirerez des plats qui nourrissent beaucoup mieux que la spiruline, avec des effets durables."
-      en:
-        - "A &eFarmer's Delight&r meal is prepared in the &ecooking pot&r. It needs heat from below: place it on a &estove&r or a campfire, add the ingredients, and let it cook."
-        - ""
-        - "The &ecutting board&r and a &eknife&r handle the cutting. You will get dishes that feed far better than spirulina, with lasting effects."
-    tasks:
-      - {type: item, item: farmersdelight:cooking_pot}
-      - {type: item, item: farmersdelight:stove}
-    rewards:
-      - {type: item, item: minecraft:egg, count: 16}
-
-  - id: riz_tomate
-    dependencies: [cuisine]
-    title: {fr: "Du riz, des tomates", en: "Rice and tomatoes"}
-    icon: farmersdelight:tomato
-    description:
-      fr:
-        - "Le &eriz&r pousse dans l'eau, les pieds dans une eau peu profonde. La &etomate&r grimpe sur une corde et se cueille d'en haut. Les deux ont besoin de la pluie, et de la terre riche pour bien pousser."
-        - ""
-        - "Plantez du riz, puis réunissez huit tomates. Les deux sont l'ossature des meilleurs plats du pack."
-      en:
-        - "&eRice&r grows in shallow water, feet in the wet. The &etomato&r climbs a rope and is picked from above. Both need rain, and rich soil to grow well."
-        - ""
-        - "Plant rice, then gather eight tomatoes. Both are the backbone of the pack's best dishes."
-    tasks:
-      - {type: advancement, advancement: "farmersdelight:main/plant_rice", title: {fr: "Planter du riz", en: "Plant rice"}}
-      - {type: item, item: farmersdelight:tomato, count: 8}
-    rewards:
-      - {type: item, item: minecraft:wheat_seeds, count: 16, random_bonus: 8}
-
-  - id: repas
-    dependencies: [riz_tomate]
-    title: {fr: "Un vrai repas", en: "A proper meal"}
-    icon: farmersdelight:fried_rice
-    description:
-      fr:
-        - "Une soupe de légumes, puis du riz sauté. Ces deux plats sont dans la marmite : l'un avec des légumes, l'autre avec du riz cuit, des œufs et des légumes coupés."
-        - ""
-        - "Je vous laisse découvrir les proportions par vous-même, JEI vous les dira. Je note simplement que le Consortium Hélion, selon mes interceptions, paye volontiers un repas chaud."
-      en:
-        - "A vegetable soup, then fried rice. Both go in the pot: one with vegetables, the other with cooked rice, eggs and cut vegetables."
-        - ""
-        - "I will let you discover the proportions yourself, JEI will tell you. I simply note that the Helion Consortium, according to my interceptions, gladly pays for a hot meal."
-    tasks:
-      - {type: item, item: farmersdelight:vegetable_soup}
-      - {type: item, item: farmersdelight:fried_rice}
-    rewards:
-      - {type: item, item: minecraft:golden_carrot, count: 8}
-      - {type: xp, amount: 60}
-
-  - id: usine_cuisine
-    dependencies: [repas, usine_ble]
-    title: {fr: "Une cantine automatique", en: "An automatic canteen"}
-    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
-    icon: farmersdelight:stove
-    shape: gear
-    size: 1.5
-    optional: true
-    description:
-      fr:
-        - "Chaque expédition vers le Manteau et les lunes emporte au moins deux piles de plats. Les cuire à la main est un gâchis : une marmite par fourneau, avec des trémies d'ingrédients, vaut mieux."
-        - ""
-        - "Réunissez &e128 riz sautés&r. Un champ de riz qui se moissonne seul, des trémies vers une marmite par fourneau, un coffre à la sortie. Quand vous partez, vous prenez un sac plein, et vous revenez avec le coffre rempli."
-      en:
-        - "Every expedition to the Mantle and the moons carries at least two stacks of dishes. Cooking them by hand is a waste: a pot per stove, with ingredient hoppers, is better."
-        - ""
-        - "Gather &e128 fried rice&r. A rice field that harvests itself, hoppers into one pot per stove, a chest at the output. When you leave, take a full bag, and come back to a refilled chest."
-    tasks:
-      - {type: item, item: farmersdelight:fried_rice, count: 128}
-    rewards:
-      - {type: item, item: farmersdelight:rich_soil, count: 16}
-      - {type: item, item: minecraft:golden_carrot, count: 16}
-      - {type: xp_levels, amount: 4}
-      - {type: choice, reward_table: choix_lingots}
-
   - id: elevage
+    x: -5.5
+    y: 1
     dependencies: [biosphere:palier3, premier_semis]
     title: {fr: "Les bêtes reviennent", en: "The animals return"}
     icon: minecraft:wheat
@@ -326,6 +254,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: enclos_auto
+    x: -6.5
+    y: 1
     dependencies: [elevage, biosphere:cadre]
     title: {fr: "L'éleveur et le nourrisseur", en: "The rancher and the feeder"}
     icon: industrialforegoing:animal_rancher
@@ -340,11 +270,23 @@ quests:
         - "Place them around a pen, add a chest behind, and a bit of energy. Check each machine's range: it only works on what it sees."
     tasks:
       - {type: item, item: industrialforegoing:animal_rancher}
-      - {type: item, item: industrialforegoing:animal_feeder}
     rewards:
       - {type: item, item: minecraft:bone_meal, count: 8, random_bonus: 4}
 
+  - id: enclos_auto_animal_feeder
+    x: -6.5
+    y: 0
+    dependencies: [enclos_auto]
+    title: {fr: "Nourrisseur d'animaux", en: "Animal Feeder"}
+    todo_text: "Nourrisseur d'animaux : quête découpée de « L'éleveur et le nourrisseur », texte à écrire"
+    tasks:
+      - {type: item, item: industrialforegoing:animal_feeder}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: usine_laine
+    x: -8
+    y: 1
     dependencies: [enclos_auto]
     title: {fr: "Des lits pour la flotte", en: "Beds for the fleet"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -369,6 +311,9 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: ma_intro
+    x: -5
+    y: 2.5
+    hidden_lines: [premier_semis]
     dependencies: [biosphere:graine, premier_semis]
     title: {fr: "Des champs qui rendent du métal", en: "Fields that yield metal"}
     subtitle: {fr: "Mystical Agriculture", en: "Mystical Agriculture"}
@@ -391,7 +336,9 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: ma_inferium
-    shape: circle
+    x: 2.5
+    y: -2
+    hidden_lines: [ma_intro]
     dependencies: [ma_intro]
     title: {fr: "L'essence d'inferium", en: "Inferium essence"}
     icon: mysticalagriculture:inferium_essence
@@ -410,6 +357,8 @@ quests:
       - {type: item, item: croptopia:beef_wellington, count: 8}
 
   - id: ma_terre
+    x: 2.5
+    y: -3
     dependencies: [ma_inferium]
     title: {fr: "Une terre qui donne", en: "Soil that gives"}
     icon: mysticalagriculture:inferium_farmland
@@ -428,8 +377,10 @@ quests:
       - {type: item, item: mysticalagriculture:prosperity_seed_base}
 
   - id: ma_graine
-    shape: circle
-    dependencies: [ma_inferium]
+    x: 7
+    y: 1.5
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
     title: {fr: "La première graine", en: "The first seed"}
     icon: mysticalagriculture:iron_seeds
     description:
@@ -447,6 +398,9 @@ quests:
       - {type: item, item: croptopia:stir_fry, count: 8}
 
   - id: ma_acceleration
+    x: 2.5
+    y: -4
+    hidden_lines: [ma_graine]
     dependencies: [ma_terre, ma_graine]
     title: {fr: "L'accélérateur de croissance", en: "The growth accelerator"}
     icon: mysticalagriculture:inferium_growth_accelerator
@@ -465,6 +419,8 @@ quests:
       - {type: item, item: croptopia:nether_wart_stew, count: 8}
 
   - id: ma_harvester
+    x: 6
+    y: 2.5
     dependencies: [ma_graine]
     title: {fr: "Le moissonneur d'essences", en: "The essence harvester"}
     icon: mysticalagriculture:harvester
@@ -483,6 +439,9 @@ quests:
       - {type: item, item: croptopia:scones, count: 8}
 
   - id: ma_usine_t1
+    x: 2.5
+    y: -5.5
+    hidden_lines: [ma_harvester]
     dependencies: [ma_acceleration, ma_harvester]
     title: {fr: "Une rivière d'essence de fer", en: "A river of iron essence"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -507,6 +466,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: ma_altar
+    x: 1.5
+    y: -2
     dependencies: [ma_inferium]
     title: {fr: "L'autel d'infusion", en: "The infusion altar"}
     icon: mysticalagriculture:infusion_altar
@@ -521,14 +482,36 @@ quests:
         - "Four pedestals, the altar and a crystal. It is the machine that separates a garden from a factory, and it demands time and patience."
     tasks:
       - {type: item, item: mysticalagriculture:infusion_altar}
-      - {type: item, item: mysticalagriculture:infusion_pedestal, count: 4}
-      - {type: item, item: mysticalagriculture:infusion_crystal}
     rewards:
       - {type: item, item: mysticalagriculture:inferium_essence}
 
+  - id: ma_altar_infusion_pedestal
+    x: 1.5
+    y: -3
+    dependencies: [ma_altar]
+    title: {fr: "Piédestal d'infusion", en: "Infusion Pedestal"}
+    todo_text: "Piédestal d'infusion : quête découpée de « L'autel d'infusion », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:infusion_pedestal, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: ma_altar_infusion_crystal
+    x: 1.5
+    y: -4
+    dependencies: [ma_altar_infusion_pedestal]
+    title: {fr: "Crystal d'infusion", en: "Infusion Crystal"}
+    todo_text: "Crystal d'infusion : quête découpée de « L'autel d'infusion », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:infusion_crystal}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: ma_prudentium
-    shape: circle
-    dependencies: [ma_altar, biosphere:circuit_org]
+    x: 5
+    y: -2
+    dependencies: [biosphere:circuit_org, ma_inferium, prosperity_gemstone]
+    hidden_lines: [ma_inferium, prosperity_gemstone]
     title: {fr: "Prudentium : le circuit vivant", en: "Prudentium: the living circuit"}
     subtitle: {fr: "Palier 2", en: "Tier 2"}
     icon: mysticalagriculture:prudentium_essence
@@ -547,8 +530,9 @@ quests:
       - {type: item, item: croptopia:scones, count: 8}
 
   - id: ma_tertium
-    shape: circle
-    dependencies: [ma_prudentium, magnetosphere:alliage]
+    x: 7.5
+    y: -2
+    dependencies: [magnetosphere:alliage, ma_prudentium]
     title: {fr: "Tertium : l'alliage vivant", en: "Tertium: the living alloy"}
     subtitle: {fr: "Palier 3", en: "Tier 3"}
     icon: mysticalagriculture:tertium_essence
@@ -567,8 +551,9 @@ quests:
       - {type: item, item: croptopia:roasted_turnips, count: 8}
 
   - id: ma_imperium
-    shape: circle
-    dependencies: [ma_tertium, eveil:decode]
+    x: 10
+    y: -2
+    dependencies: [eveil:decode, ma_tertium]
     title: {fr: "Imperium : la mémoire des Architectes", en: "Imperium: the Architects' memory"}
     subtitle: {fr: "Palier 4", en: "Tier 4"}
     icon: mysticalagriculture:imperium_essence
@@ -587,8 +572,9 @@ quests:
       - {type: item, item: croptopia:tofuburger, count: 8}
 
   - id: ma_supremium
-    shape: circle
-    dependencies: [ma_imperium, synthese:synthese]
+    x: 12.5
+    y: -2
+    dependencies: [synthese:synthese, ma_imperium]
     title: {fr: "Supremium : le dernier champ", en: "Supremium: the last field"}
     subtitle: {fr: "Palier 5", en: "Tier 5"}
     icon: mysticalagriculture:supremium_essence
@@ -607,39 +593,10 @@ quests:
       - {type: xp_levels, amount: 8}
       - {type: loot, reward_table: caisse_nature_ere4}
 
-  - id: ext_cuisine
-    dependencies: [cuisine]
-    optional: true
-    title: {fr: "Pour aller plus loin : Cuisine et marché", en: "Going further: Cooking and market"}
-    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
-    icon: cookingforblockheads:cooking_table
-    description:
-      fr:
-        - ["Tables de cuisine, marché, Croptopia et variété de nourriture. ", {text: "Ouvrir le chapitre", quest: "cuisine:intro", color: "aqua", underlined: true}]
-      en:
-        - ["Cooking tables, market, Croptopia and food variety. ", {text: "Open the chapter", quest: "cuisine:intro", color: "aqua", underlined: true}]
-    tasks:
-      - {type: checkmark}
-    rewards:
-      - {type: xp, amount: 20}
-
-  - id: ext_botany
-    dependencies: [serre]
-    optional: true
-    title: {fr: "Pour aller plus loin : Pots botaniques", en: "Going further: Botany pots"}
-    subtitle: {fr: "Chapitre facultatif", en: "Optional chapter"}
-    icon: botanypots:terracotta_botany_pot
-    description:
-      fr:
-        - ["Un champ dans un pot, ses paliers, et la fin de la voie mystique. ", {text: "Ouvrir le chapitre", quest: "botany:intro", color: "aqua", underlined: true}]
-      en:
-        - ["A field in a pot, its tiers, and the end of the mystical path. ", {text: "Open the chapter", quest: "botany:intro", color: "aqua", underlined: true}]
-    tasks:
-      - {type: checkmark}
-    rewards:
-      - {type: xp, amount: 20}
-
   - id: accroupi
+    x: -6.5
+    y: -1
+    hidden_lines: [premier_semis]
     dependencies: [premier_semis]
     optional: true
     title: {fr: "Se baisser pour que ça pousse", en: "Crouch to make it grow"}
@@ -659,8 +616,10 @@ quests:
       - {type: xp, amount: 20}
 
   - id: prosperity_shard
-    shape: circle
-    size: 1.5
+    x: -1
+    y: 0
+    size: 2
+    hidden_lines: [ma_intro]
     dependencies: [ma_intro]
     title: {fr: "Les éclats de prospérité", en: "Prosperity shards"}
     icon: mysticalagriculture:prosperity_shard
@@ -680,7 +639,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: prosperity_gemstone
-    shape: circle
+    x: 0.5
+    y: -2
     dependencies: [prosperity_shard]
     title: {fr: "La gemme de prospérité", en: "The prosperity gemstone"}
     icon: mysticalagriculture:prosperity_gemstone
@@ -699,7 +659,8 @@ quests:
       - {type: item, item: mysticalagriculture:prosperity_gemstone}
 
   - id: prosperity_seed_base
-    shape: circle
+    x: 0.5
+    y: 0
     dependencies: [prosperity_gemstone]
     title: {fr: "La base de graines", en: "The seed base"}
     icon: mysticalagriculture:prosperity_seed_base
@@ -719,8 +680,9 @@ quests:
       - {type: item, item: mysticalagriculture:prosperity_seed_base}
 
   - id: graines_inferium
-    shape: circle
-    dependencies: [inferium_seeds, prosperity_seed_base]
+    x: 2.5
+    y: 1.5
+    dependencies: [ma_inferium, prosperity_seed_base]
     title: {fr: "Les premières graines de ressource", en: "The first resource seeds"}
     icon: mysticalagriculture:dirt_seeds
     description:
@@ -734,15 +696,37 @@ quests:
         - "Plant one of each and see which pays most for its space: a stone field beats an idle sieve."
     tasks:
       - {type: item, item: mysticalagriculture:dirt_seeds}
-      - {type: item, item: mysticalagriculture:wood_seeds}
-      - {type: item, item: mysticalagriculture:stone_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:beef_wellington, count: 8}
 
+  - id: graines_inferium_wood_seeds
+    x: 3.5
+    y: 1.5
+    dependencies: [graines_inferium]
+    title: {fr: "Wood Seeds", en: "Wood Seeds"}
+    todo_text: "Wood Seeds : quête découpée de « Les premières graines de ressource », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:wood_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_inferium_stone_seeds
+    x: 3.5
+    y: 2.5
+    dependencies: [graines_inferium_wood_seeds]
+    title: {fr: "Stone Seeds", en: "Stone Seeds"}
+    todo_text: "Stone Seeds : quête découpée de « Les premières graines de ressource », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:stone_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_animaux
-    shape: circle
-    dependencies: [ma_prudentium]
+    x: 4.5
+    y: 1.5
+    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [prosperity_seed_base]
     title: {fr: "Un élevage de graines", en: "A herd of seeds"}
     icon: mysticalagriculture:chicken_seeds
     description:
@@ -756,16 +740,48 @@ quests:
         - "Handy for a base under a dome where animals lack room. Less noise, less food to supply."
     tasks:
       - {type: item, item: mysticalagriculture:chicken_seeds}
-      - {type: item, item: mysticalagriculture:cow_seeds}
-      - {type: item, item: mysticalagriculture:sheep_seeds}
-      - {type: item, item: mysticalagriculture:pig_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:scones, count: 8}
 
+  - id: graines_animaux_cow_seeds
+    x: 4
+    y: 3.5
+    dependencies: [graines_animaux]
+    title: {fr: "Cow Seeds", en: "Cow Seeds"}
+    todo_text: "Cow Seeds : quête découpée de « Un élevage de graines », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:cow_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_animaux_sheep_seeds
+    x: 3
+    y: 3.5
+    dependencies: [graines_animaux_cow_seeds]
+    title: {fr: "Sheep Seeds", en: "Sheep Seeds"}
+    todo_text: "Sheep Seeds : quête découpée de « Un élevage de graines », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:sheep_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_animaux_pig_seeds
+    x: 2
+    y: 3.5
+    dependencies: [graines_animaux_sheep_seeds]
+    title: {fr: "Pig Seeds", en: "Pig Seeds"}
+    todo_text: "Pig Seeds : quête découpée de « Un élevage de graines », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:pig_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_nature
-    shape: circle
-    dependencies: [ma_prudentium]
+    x: 5.5
+    y: 1.5
+    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
     title: {fr: "Les graines de la nature", en: "Nature seeds"}
     icon: mysticalagriculture:nature_seeds
     description:
@@ -779,15 +795,37 @@ quests:
         - "Check in JEI what each seed lays: their names do not say everything."
     tasks:
       - {type: item, item: mysticalagriculture:coal_seeds}
-      - {type: item, item: mysticalagriculture:nature_seeds}
-      - {type: item, item: mysticalagriculture:apatite_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:stir_fry, count: 8}
 
+  - id: graines_nature_nature_seeds
+    x: 5.5
+    y: 0.5
+    dependencies: [graines_nature]
+    title: {fr: "Nature Seeds", en: "Nature Seeds"}
+    todo_text: "Nature Seeds : quête découpée de « Les graines de la nature », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:nature_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_nature_apatite_seeds
+    x: 5.5
+    y: -0.5
+    dependencies: [graines_nature_nature_seeds]
+    title: {fr: "Apatite Seeds", en: "Apatite Seeds"}
+    todo_text: "Apatite Seeds : quête découpée de « Les graines de la nature », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:apatite_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_industrie
-    shape: circle
-    dependencies: [ma_prudentium]
+    x: 5
+    y: 2.5
+    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
     title: {fr: "Les graines de l'industrie", en: "Industrial seeds"}
     icon: mysticalagriculture:silicon_seeds
     description:
@@ -801,16 +839,48 @@ quests:
         - "Silicon goes into all electronics: grow it before you need it for your circuits."
     tasks:
       - {type: item, item: mysticalagriculture:saltpeter_seeds}
-      - {type: item, item: mysticalagriculture:sulfur_seeds}
-      - {type: item, item: mysticalagriculture:silicon_seeds}
-      - {type: item, item: mysticalagriculture:aluminum_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:nether_wart_stew, count: 8}
 
+  - id: graines_industrie_sulfur_seeds
+    x: 5
+    y: 3.5
+    dependencies: [graines_industrie]
+    title: {fr: "Sulfur Seeds", en: "Sulfur Seeds"}
+    todo_text: "Sulfur Seeds : quête découpée de « Les graines de l'industrie », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:sulfur_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_industrie_silicon_seeds
+    x: 6
+    y: 3.5
+    dependencies: [graines_industrie_sulfur_seeds]
+    title: {fr: "Silicon Seeds", en: "Silicon Seeds"}
+    todo_text: "Silicon Seeds : quête découpée de « Les graines de l'industrie », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:silicon_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_industrie_aluminum_seeds
+    x: 7
+    y: 3.5
+    dependencies: [graines_industrie_silicon_seeds]
+    title: {fr: "Aluminum Seeds", en: "Aluminum Seeds"}
+    todo_text: "Aluminum Seeds : quête découpée de « Les graines de l'industrie », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:aluminum_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_monstres
-    shape: circle
-    dependencies: [ma_tertium]
+    x: 7.5
+    y: 5.5
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     title: {fr: "Des monstres sans combat", en: "Monsters without a fight"}
     icon: mysticalagriculture:creeper_seeds
     description:
@@ -824,16 +894,48 @@ quests:
         - "For Ysora's nights it is insurance: the farm does not stop when day runs out."
     tasks:
       - {type: item, item: mysticalagriculture:spider_seeds}
-      - {type: item, item: mysticalagriculture:creeper_seeds}
-      - {type: item, item: mysticalagriculture:skeleton_seeds}
-      - {type: item, item: mysticalagriculture:zombie_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:roasted_turnips, count: 8}
 
+  - id: graines_monstres_creeper_seeds
+    x: 7.5
+    y: 4.5
+    dependencies: [graines_monstres]
+    title: {fr: "Creeper Seeds", en: "Creeper Seeds"}
+    todo_text: "Creeper Seeds : quête découpée de « Des monstres sans combat », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:creeper_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_monstres_skeleton_seeds
+    x: 6.5
+    y: 4.5
+    dependencies: [graines_monstres_creeper_seeds]
+    title: {fr: "Skeleton Seeds", en: "Skeleton Seeds"}
+    todo_text: "Skeleton Seeds : quête découpée de « Des monstres sans combat », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:skeleton_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_monstres_zombie_seeds
+    x: 5.5
+    y: 4.5
+    dependencies: [graines_monstres_skeleton_seeds]
+    title: {fr: "Zombie Seeds", en: "Zombie Seeds"}
+    todo_text: "Zombie Seeds : quête découpée de « Des monstres sans combat », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:zombie_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_metaux
-    shape: circle
-    dependencies: [ma_tertium]
+    x: 8
+    y: 1.5
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
     title: {fr: "Les métaux qui poussent", en: "Metals that grow"}
     icon: mysticalagriculture:lead_seeds
     description:
@@ -847,16 +949,48 @@ quests:
         - "Hook up the essence harvester and a chest: a chain with no gesture to make."
     tasks:
       - {type: item, item: mysticalagriculture:lead_seeds}
-      - {type: item, item: mysticalagriculture:silver_seeds}
-      - {type: item, item: mysticalagriculture:zinc_seeds}
-      - {type: item, item: mysticalagriculture:bronze_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:the_big_breakfast, count: 8}
 
+  - id: graines_metaux_silver_seeds
+    x: 8
+    y: 2.5
+    dependencies: [graines_metaux]
+    title: {fr: "Silver Seeds", en: "Silver Seeds"}
+    todo_text: "Silver Seeds : quête découpée de « Les métaux qui poussent », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:silver_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_metaux_zinc_seeds
+    x: 8
+    y: 3.5
+    dependencies: [graines_metaux_silver_seeds]
+    title: {fr: "Zinc Seeds", en: "Zinc Seeds"}
+    todo_text: "Zinc Seeds : quête découpée de « Les métaux qui poussent », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:zinc_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_metaux_bronze_seeds
+    x: 9
+    y: 3.5
+    dependencies: [graines_metaux_zinc_seeds]
+    title: {fr: "Bronze Seeds", en: "Bronze Seeds"}
+    todo_text: "Bronze Seeds : quête découpée de « Les métaux qui poussent », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:bronze_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_or
-    shape: circle
-    dependencies: [ma_imperium]
+    x: 9.5
+    y: 1.5
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, prosperity_seed_base]
     title: {fr: "Des gisements qui poussent", en: "Deposits that grow"}
     icon: mysticalagriculture:gold_seeds
     description:
@@ -870,16 +1004,48 @@ quests:
         - "Pick first the ones your factory needs. A gold field with no use is a trophy."
     tasks:
       - {type: item, item: mysticalagriculture:gold_seeds}
-      - {type: item, item: mysticalagriculture:lapis_lazuli_seeds}
-      - {type: item, item: mysticalagriculture:steel_seeds}
-      - {type: item, item: mysticalagriculture:nickel_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:trifle, count: 8}
 
+  - id: graines_or_lapis_lazuli_seeds
+    x: 10.5
+    y: 2.5
+    dependencies: [graines_or]
+    title: {fr: "Lapis Lazuli Seeds", en: "Lapis Lazuli Seeds"}
+    todo_text: "Lapis Lazuli Seeds : quête découpée de « Des gisements qui poussent », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:lapis_lazuli_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_or_steel_seeds
+    x: 11.5
+    y: 2.5
+    dependencies: [graines_or_lapis_lazuli_seeds]
+    title: {fr: "Steel Seeds", en: "Steel Seeds"}
+    todo_text: "Steel Seeds : quête découpée de « Des gisements qui poussent », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:steel_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_or_nickel_seeds
+    x: 12.5
+    y: 2.5
+    dependencies: [graines_or_steel_seeds]
+    title: {fr: "Nickel Seeds", en: "Nickel Seeds"}
+    todo_text: "Nickel Seeds : quête découpée de « Des gisements qui poussent », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:nickel_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_alliages
-    shape: circle
-    dependencies: [ma_imperium]
+    x: 10.5
+    y: 1.5
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, prosperity_seed_base]
     title: {fr: "Des alliages en graine", en: "Alloys as seeds"}
     icon: mysticalagriculture:uranium_seeds
     description:
@@ -893,15 +1059,37 @@ quests:
         - "Put the seeds on separate plots: a mixed field complicates harvest and sorting."
     tasks:
       - {type: item, item: mysticalagriculture:uranium_seeds}
-      - {type: item, item: mysticalagriculture:invar_seeds}
-      - {type: item, item: mysticalagriculture:cobalt_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:toast_sandwich, count: 8}
 
+  - id: graines_alliages_invar_seeds
+    x: 10.5
+    y: 0.5
+    dependencies: [graines_alliages]
+    title: {fr: "Invar Seeds", en: "Invar Seeds"}
+    todo_text: "Invar Seeds : quête découpée de « Des alliages en graine », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:invar_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_alliages_cobalt_seeds
+    x: 10.5
+    y: -0.5
+    dependencies: [graines_alliages_invar_seeds]
+    title: {fr: "Cobalt Seeds", en: "Cobalt Seeds"}
+    todo_text: "Cobalt Seeds : quête découpée de « Des alliages en graine », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:cobalt_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_reseau
-    shape: circle
-    dependencies: [ma_imperium]
+    x: 9.5
+    y: 2.5
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     title: {fr: "Les graines du réseau", en: "Network seeds"}
     icon: mysticalagriculture:fluix_seeds
     description:
@@ -915,15 +1103,37 @@ quests:
         - "Plant them once the network is up: the harvest lands in a chest, then in the interface."
     tasks:
       - {type: item, item: mysticalagriculture:fluix_seeds}
-      - {type: item, item: mysticalagriculture:osmium_seeds}
-      - {type: item, item: mysticalagriculture:refined_obsidian_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:quiche, count: 8}
 
+  - id: graines_reseau_osmium_seeds
+    x: 10
+    y: 4.5
+    dependencies: [graines_reseau]
+    title: {fr: "Osmium Seeds", en: "Osmium Seeds"}
+    todo_text: "Osmium Seeds : quête découpée de « Les graines du réseau », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:osmium_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_reseau_refined_obsidian_seeds
+    x: 9
+    y: 4.5
+    dependencies: [graines_reseau_osmium_seeds]
+    title: {fr: "Refined Obsidian Seeds", en: "Refined Obsidian Seeds"}
+    todo_text: "Refined Obsidian Seeds : quête découpée de « Les graines du réseau », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:refined_obsidian_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: graines_ender
-    shape: circle
-    dependencies: [ma_imperium]
+    x: 10.5
+    y: 3.5
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     title: {fr: "Le Manteau et le Vide en pot", en: "The Mantle and the Void in a pot"}
     icon: mysticalagriculture:blaze_seeds
     description:
@@ -937,13 +1147,36 @@ quests:
         - "It does not replace exploration, but it spares you the trip back for pearls."
     tasks:
       - {type: item, item: mysticalagriculture:blaze_seeds}
-      - {type: item, item: mysticalagriculture:ghast_seeds}
-      - {type: item, item: mysticalagriculture:enderman_seeds}
     rewards:
       - {type: xp, amount: 50}
       - {type: item, item: croptopia:tofuburger, count: 8}
 
+  - id: graines_ender_ghast_seeds
+    x: 11.5
+    y: 3.5
+    dependencies: [graines_ender]
+    title: {fr: "Ghast Seeds", en: "Ghast Seeds"}
+    todo_text: "Ghast Seeds : quête découpée de « Le Manteau et le Vide en pot », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:ghast_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: graines_ender_enderman_seeds
+    x: 12.5
+    y: 3.5
+    dependencies: [graines_ender_ghast_seeds]
+    title: {fr: "Enderman Seeds", en: "Enderman Seeds"}
+    todo_text: "Enderman Seeds : quête découpée de « Le Manteau et le Vide en pot », texte à écrire"
+    tasks:
+      - {type: item, item: mysticalagriculture:enderman_seeds}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: cloche
+    x: -8
+    y: -0.5
+    hidden_lines: [recolte_if]
     shape: octagon
     size: 1.5
     dependencies: [recolte_if]
@@ -966,7 +1199,9 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: inferium_seeds
-    shape: diamond
+    x: 3.5
+    y: -1.5
+    shape: ysora_console_hex
     dependencies: [ma_inferium]
     title: {fr: "La graine d'inferium", en: "The inferium seed"}
     icon: mysticalagriculture:inferium_seeds
@@ -983,3 +1218,165 @@ quests:
       - {type: item, item: mysticalagriculture:inferium_seeds}
     rewards:
       - {type: item, item: mysticalagriculture:inferium_essence, random_bonus: 7}
+
+  - id: insanium
+    x: 15
+    y: -2
+    dependencies: [divers:paliers, ma_supremium]
+    legacy: "botany:insanium"
+    optional: true
+    title: {fr: "Au-delà du supremium", en: "Beyond supremium"}
+    icon: mysticalagradditions:insanium_essence
+    description:
+      fr:
+        - "&eMystical Agradditions&r prolonge l'agriculture mystique : essence d'&einsanium&r, charbon et lingots. Le dernier palier avant le sommet."
+      en:
+        - "&eMystical Agradditions&r extends mystical agriculture: &einsanium&r essence, coal and ingots. The last tier before the top."
+    tasks:
+      - {type: item, item: mysticalagradditions:insanium_essence, count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere1}
+
+  - id: mysticalagriculture_manasteel_seeds
+    x: 7
+    y: 2.5
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Seeds Tier Tertium", en: "Seeds Tier Tertium"}
+    todo_text: "Seeds Tier Tertium: Craft some tier Tertium seeds."
+    tasks:
+      - {type: item, item: mysticalagriculture:manasteel_seeds}
+      - {type: item, item: mysticalagriculture:steeleaf_seeds}
+      - {type: item, item: mysticalagriculture:ironwood_seeds}
+      - {type: item, item: mysticalagriculture:sky_stone_seeds}
+      - {type: item, item: mysticalagriculture:certus_quartz_seeds}
+    rewards:
+      - {type: item, item: croptopia:cinnamon_roll, count: 8}
+
+  - id: mysticalagriculture_diamond_seeds
+    x: 12
+    y: 1.5
+    dependencies: [ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Seeds Tier Supremium", en: "Seeds Tier Supremium"}
+    todo_text: "Seeds Tier Supremium: Craft some tier Supremium seeds."
+    tasks:
+      - {type: item, item: mysticalagriculture:diamond_seeds}
+      - {type: item, item: mysticalagriculture:emerald_seeds}
+      - {type: item, item: mysticalagriculture:netherite_seeds}
+      - {type: item, item: mysticalagriculture:iridium_seeds}
+      - {type: item, item: mysticalagriculture:enderium_seeds}
+      - {type: item, item: mysticalagriculture:manyullyn_seeds}
+      - {type: item, item: mysticalagriculture:queens_slime_seeds}
+      - {type: item, item: mysticalagriculture:hepatizon_seeds}
+    rewards:
+      - {type: item, item: croptopia:tostada, count: 8}
+
+  - id: mysticalagriculture_terrasteel_seeds
+    x: 13
+    y: 1.5
+    dependencies: [ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Seeds Tier Supremium", en: "Seeds Tier Supremium"}
+    todo_text: "Seeds Tier Supremium: Craft some tier Supremium seeds."
+    tasks:
+      - {type: item, item: mysticalagriculture:terrasteel_seeds}
+      - {type: item, item: mysticalagriculture:draconium_seeds}
+      - {type: item, item: mysticalagriculture:niotic_crystal_seeds}
+      - {type: item, item: mysticalagriculture:spirited_crystal_seeds}
+      - {type: item, item: mysticalagriculture:uraninite_seeds}
+    rewards:
+      - {type: item, item: croptopia:chili_relleno, count: 8}
+
+  - id: mysticalagriculture_nether_star_seeds
+    x: 14.5
+    y: 3.5
+    dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Nether Star Seeds", en: "Nether Star Seeds"}
+    todo_text: "Nether Star Seeds: Craft a Nether Star Seed with his Crux."
+    tasks:
+      - {type: item, item: mysticalagriculture:nether_star_seeds}
+      - {type: item, item: mysticalagradditions:nether_star_crux}
+    rewards:
+      - {type: item, item: mysticalagriculture:nether_star_essence, count: 16}
+
+  - id: mysticalagriculture_dragon_egg_seeds
+    x: 15.5
+    y: 3.5
+    dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Dragon Egg Seeds", en: "Dragon Egg Seeds"}
+    todo_text: "Dragon Egg Seeds: Craft a Dragon Egg Seed with his Crux."
+    tasks:
+      - {type: item, item: mysticalagriculture:dragon_egg_seeds}
+      - {type: item, item: mysticalagradditions:dragon_egg_crux}
+    rewards:
+      - {type: item, item: mysticalagriculture:dragon_egg_essence, count: 16}
+
+  - id: mysticalagriculture_gaia_spirit_seeds
+    x: 14.5
+    y: 4.5
+    dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Gaia Spirit Seeds", en: "Gaia Spirit Seeds"}
+    todo_text: "Gaia Spirit Seeds: Craft a Gaia Spirit Seed with his Crux."
+    tasks:
+      - {type: item, item: mysticalagriculture:gaia_spirit_seeds}
+      - {type: item, item: mysticalagradditions:gaia_spirit_crux}
+    rewards:
+      - {type: item, item: mysticalagriculture:gaia_spirit_essence, count: 16}
+
+  - id: mysticalagriculture_awakened_draconium_seeds
+    x: 15.5
+    y: 4.5
+    dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Awakened Draconium Seeds", en: "Awakened Draconium Seeds"}
+    todo_text: "Awakened Draconium Seeds: Craft an Awakened Draconium Seed with his Crux."
+    tasks:
+      - {type: item, item: mysticalagriculture:awakened_draconium_seeds}
+      - {type: item, item: mysticalagradditions:awakened_draconium_crux}
+    rewards:
+      - {type: item, item: mysticalagriculture:awakened_draconium_essence, count: 16}
+
+  - id: mysticalagriculture_neutronium_seeds
+    x: 14.5
+    y: 5.5
+    dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Neutronium Seeds", en: "Neutronium Seeds"}
+    todo_text: "Neutronium Seeds: Craft an Neutronium Seed with his Crux."
+    tasks:
+      - {type: item, item: mysticalagriculture:neutronium_seeds}
+      - {type: item, item: mysticalagradditions:neutronium_crux}
+    rewards:
+      - {type: item, item: mysticalagriculture:neutronium_essence, count: 16}
+
+  - id: mysticalagriculture_nitro_crystal_seeds
+    x: 15.5
+    y: 5.5
+    dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
+    title: {fr: "Nitro Crystal Seeds", en: "Nitro Crystal Seeds"}
+    todo_text: "Nitro Crystal Seeds: Craft an Nitro Crystal Seed with his Crux."
+    tasks:
+      - {type: item, item: mysticalagriculture:nitro_crystal_seeds}
+      - {type: item, item: mysticalagradditions:nitro_crystal_crux}
+    rewards:
+      - {type: item, item: mysticalagriculture:nitro_crystal_essence, count: 16}
+
+  - id: you_can_use_botany_pots_to_grow_seeds_but_the
+    x: -1
+    y: -3
+    shape: ysora_console_hex
+    size: 1.5
+    dependencies: [intro]
+    title: {fr: "You can use botany pots to grow seeds but the", en: "You can use botany pots to grow seeds but the"}
+    icon: botania:cosmetic_questgiver_mark
+    todo_text: "You can use botany pots to grow seeds but the most effective are Garden Cloches with Gaia Spirit fertilizer. (ref. Project Nope Zone)"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: immersiveengineering:cloche}

@@ -2,7 +2,7 @@ id: synthese
 group: histoire
 icon: gscore:synthesis_core
 order: 7
-layout: dense
+layout: rows
 title: {fr: "Ère 6 : Synthèse", en: "Era 6: Synthesis"}
 subtitle: {fr: "Marier la science humaine et celle des Architectes", en: "Marrying human science with the Architects'"}
 quests:
@@ -76,9 +76,17 @@ quests:
         - "Their &etrophies&r are proof of your passage: one head of each, mounted for the Gate room. A long hunt, but an honest one."
     tasks:
       - {type: item, item: twilightforest:naga_trophy}
-      - {type: item, item: twilightforest:lich_trophy}
     rewards:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
+
+  - id: trophees_lich_trophy
+    dependencies: [trophees]
+    title: {fr: "Trophée de Liche", en: "Twilight Lich Trophy"}
+    todo_text: "Trophée de Liche : quête découpée de « Les gardiens de Sylve », texte à écrire"
+    tasks:
+      - {type: item, item: twilightforest:lich_trophy}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ardent
     dependencies: [trophees]
@@ -368,9 +376,17 @@ quests:
         - "The injectors must have the required tech level. JEI shows it on the recipe: read it before building."
     tasks:
       - {type: item, item: draconicevolution:crafting_core}
-      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 8}
     rewards:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
+
+  - id: injecteurs_awakened_crafting_injector
+    dependencies: [injecteurs]
+    title: {fr: "Draconic Fusion Crafting Injector", en: "Draconic Fusion Crafting Injector"}
+    todo_text: "Draconic Fusion Crafting Injector : quête découpée de « Le noyau d'assemblage et ses injecteurs », texte à écrire"
+    tasks:
+      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: nucleo
     dependencies: [antimatiere]

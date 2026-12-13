@@ -2,7 +2,7 @@ id: gardiens
 group: combat
 icon: cataclysm:ignis_spawn_egg
 order: 1
-layout: dense
+layout: rows
 title: {fr: "Gardiens", en: "Guardians"}
 subtitle: {fr: "Assauts, boss, Fragments d'Architecte", en: "Assaults, bosses, Architect Fragments"}
 quests:
@@ -409,12 +409,28 @@ quests:
         - "Each piece's recipe is in JEI. Do not use the horn for anything else: without it, no forge."
     tasks:
       - {type: item, item: cataclysm:monstrous_horn}
-      - {type: item, item: cataclysm:infernal_forge}
-      - {type: item, item: cataclysm:witherite_ingot}
     rewards:
       - {type: item, item: cataclysm:witherite_ingot, random_bonus: 3}
       - {type: xp_levels, amount: 6}
       - {type: loot, reward_table: caisse_aventure_ere4}
+
+  - id: witherite_infernal_forge
+    dependencies: [witherite]
+    title: {fr: "Infernal Forge", en: "Infernal Forge"}
+    todo_text: "Infernal Forge : quête découpée de « La forge infernale », texte à écrire"
+    tasks:
+      - {type: item, item: cataclysm:infernal_forge}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: witherite_witherite_ingot
+    dependencies: [witherite_infernal_forge]
+    title: {fr: "Witherite Ingot", en: "Witherite Ingot"}
+    todo_text: "Witherite Ingot : quête découpée de « La forge infernale », texte à écrire"
+    tasks:
+      - {type: item, item: cataclysm:witherite_ingot}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cendres
     dependencies: [oeil_feu]
@@ -582,10 +598,18 @@ quests:
         - "The assault does not give the boss loot again, only its own rewards: no endless loop."
     tasks:
       - {type: item, item: gscore:soul_ignis}
-      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_ignis"}}
     rewards:
       - {type: xp, amount: 100}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: perle_boss_ignis_gate_pearl
+    dependencies: [perle_boss_ignis]
+    title: {fr: "Gate Pearl", en: "Gate Pearl"}
+    todo_text: "Gate Pearl : quête découpée de « L'âme d'Ignis », texte à écrire"
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": gateways:gscore/boss_ignis}}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: perle_boss_monstrosity
     dependencies: [catalyseur_grand, monstrosity]
@@ -603,10 +627,18 @@ quests:
         - "Come with full armor and something to heal: the assault is a duel, but with its reinforcements."
     tasks:
       - {type: item, item: gscore:soul_monstrosity}
-      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_monstrosity"}}
     rewards:
       - {type: xp, amount: 100}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: perle_boss_monstrosity_gate_pearl
+    dependencies: [perle_boss_monstrosity]
+    title: {fr: "Gate Pearl", en: "Gate Pearl"}
+    todo_text: "Gate Pearl : quête découpée de « L'âme de la Monstruosité », texte à écrire"
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": gateways:gscore/boss_monstrosity}}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: perle_boss_harbinger
     dependencies: [catalyseur_grand, harbinger, eveil:decode]
@@ -624,10 +656,18 @@ quests:
         - "Awakening bosses call for Awakening components: the forge does not cheat."
     tasks:
       - {type: item, item: gscore:soul_harbinger}
-      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_harbinger"}}
     rewards:
       - {type: xp, amount: 120}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: perle_boss_harbinger_gate_pearl
+    dependencies: [perle_boss_harbinger]
+    title: {fr: "Gate Pearl", en: "Gate Pearl"}
+    todo_text: "Gate Pearl : quête découpée de « L'âme de l'Annonciateur », texte à écrire"
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": gateways:gscore/boss_harbinger}}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: perle_boss_ender
     dependencies: [catalyseur_grand, ender_guardian, eveil:decode]
@@ -645,10 +685,18 @@ quests:
         - "Its assault does not replace the real fight: it replays it, with other rewards."
     tasks:
       - {type: item, item: gscore:soul_ender_guardian}
-      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": "gateways:gscore/boss_ender_guardian"}}
     rewards:
       - {type: xp, amount: 120}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: perle_boss_ender_gate_pearl
+    dependencies: [perle_boss_ender]
+    title: {fr: "Gate Pearl", en: "Gate Pearl"}
+    todo_text: "Gate Pearl : quête découpée de « L'âme du gardien de l'ombre », texte à écrire"
+    tasks:
+      - {type: item, item: gateways:gate_pearl, components: {"gateways:gateway": gateways:gscore/boss_ender_guardian}}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ames_autres
     dependencies: [trio, eveil:decode]
@@ -668,7 +716,15 @@ quests:
         - "If they ever cross your path, keep their loot."
     tasks:
       - {type: item, item: gscore:soul_maledictus}
-      - {type: item, item: gscore:soul_ancient_remnant}
     rewards:
       - {type: xp, amount: 120}
       - {credits: 3}
+
+  - id: ames_autres_soul_ancient_remnant
+    dependencies: [ames_autres]
+    title: {fr: "Âme du Vestige antique", en: "Soul of the Ancient Remnant"}
+    todo_text: "Âme du Vestige antique : quête découpée de « Les deux âmes oubliées », texte à écrire"
+    tasks:
+      - {type: item, item: gscore:soul_ancient_remnant}
+    rewards:
+      - {type: xp, amount: 15}

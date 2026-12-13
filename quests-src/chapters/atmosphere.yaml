@@ -2,7 +2,7 @@ id: atmosphere
 group: histoire
 icon: create:cogwheel
 order: 2
-layout: dense
+layout: rows
 title: {fr: "Ère 1 : Atmosphère", en: "Era 1: Atmosphere"}
 subtitle: {fr: "Un premier souffle d'air", en: "A first breath of air"}
 quests:
@@ -91,10 +91,18 @@ quests:
         - "Sixteen small, four large: the start of a real factory."
     tasks:
       - {type: item, item: create:cogwheel, count: 16}
-      - {type: item, item: create:large_cogwheel, count: 4}
     rewards:
       - {type: xp, amount: 20}
       - {type: loot, reward_table: caisse_ere1}
+
+  - id: engrenages_large_cogwheel
+    dependencies: [engrenages]
+    title: {fr: "Grande roue dentée", en: "Large Cogwheel"}
+    todo_text: "Grande roue dentée : quête découpée de « Transmission », texte à écrire"
+    tasks:
+      - {type: item, item: create:large_cogwheel, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: broyeur
     shape: octagon
@@ -151,10 +159,18 @@ quests:
         - "The basin also holds fluids. You will use it more than once."
     tasks:
       - {type: item, item: create:mechanical_mixer}
-      - {type: item, item: create:basin}
     rewards:
       - {type: item, item: create:andesite_casing, count: 2}
       - {type: loot, reward_table: caisse_ere1}
+
+  - id: melangeur_basin
+    dependencies: [melangeur]
+    title: {fr: "Bassin", en: "Basin"}
+    todo_text: "Bassin : quête découpée de « Le mélangeur », texte à écrire"
+    tasks:
+      - {type: item, item: create:basin}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: laiton
     dependencies: [melangeur, zinc]
@@ -306,9 +322,9 @@ quests:
     icon: createoreexcavation:drilling_machine
     description:
       fr:
-        - ["Veines, carters, trancheuse, enchantement : le chapitre facultatif des extensions de Create. ", {text: "Ouvrir le chapitre", quest: "create_extra:intro", color: "aqua", underlined: true}]
+        - ["Veines, carters, trancheuse, enchantement : le chapitre facultatif des extensions de Create. ", {text: "Ouvrir le chapitre", quest: "mecanique:create_extra_intro", color: "aqua", underlined: true}]
       en:
-        - ["Veins, casings, slicer, enchanting: the optional chapter on Create extensions. ", {text: "Open the chapter", quest: "create_extra:intro", color: "aqua", underlined: true}]
+        - ["Veins, casings, slicer, enchanting: the optional chapter on Create extensions. ", {text: "Open the chapter", quest: "mecanique:create_extra_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -390,10 +406,18 @@ quests:
         - "Bring the water from your crucibles to the mixer's basin, without carrying a bucket by hand."
     tasks:
       - {type: item, item: create:mechanical_pump}
-      - {type: item, item: create:fluid_pipe, count: 8}
     rewards:
       - {type: xp, amount: 25}
       - {credits: 1}
+
+  - id: pompe_fluid_pipe
+    dependencies: [pompe]
+    title: {fr: "Tuyau à fluide", en: "Fluid Pipe"}
+    todo_text: "Tuyau à fluide : quête découpée de « Tuyaux et pompe », texte à écrire"
+    tasks:
+      - {type: item, item: create:fluid_pipe, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: foreuse
     size: 0.5

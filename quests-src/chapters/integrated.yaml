@@ -2,7 +2,8 @@ id: integrated
 group: technologie
 icon: integrateddynamics:logic_programmer
 order: 9
-title: {fr: "Réseau logique", en: "Logic network"}
+layout: rows
+title: {fr: "Integrated Dynamics", en: "Integrated Dynamics"}
 subtitle: {fr: "Integrated Dynamics, tunnels, terminaux, scripts", en: "Integrated Dynamics, tunnels, terminals, scripts"}
 quests:
   - id: intro
@@ -43,9 +44,17 @@ quests:
         - "Lay &elogic cables&r, then a &elogic programmer&r: the screen where variables are composed."
     tasks:
       - {type: item, item: integrateddynamics:cable, count: 8}
-      - {type: item, item: integrateddynamics:logic_programmer}
     rewards:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
+
+  - id: cable_logic_programmer
+    dependencies: [cable]
+    title: {fr: "Logic Programmer", en: "Logic Programmer"}
+    todo_text: "Logic Programmer : quête découpée de « Le câble logique », texte à écrire"
+    tasks:
+      - {type: item, item: integrateddynamics:logic_programmer}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: lecteur
     dependencies: [cable]
@@ -58,9 +67,17 @@ quests:
         - "An &einventory reader&r and a &eblock reader&r expose what they see: item count, machine state, the block in front."
     tasks:
       - {type: item, item: integrateddynamics:part_inventory_reader}
-      - {type: item, item: integrateddynamics:part_block_reader}
     rewards:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
+
+  - id: lecteur_part_block_reader
+    dependencies: [lecteur]
+    title: {fr: "Part Block Reader", en: "Part Block Reader"}
+    todo_text: "Part Block Reader : quête découpée de « Lire le monde », texte à écrire"
+    tasks:
+      - {type: item, item: integrateddynamics:part_block_reader}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: variable
     dependencies: [lecteur]
@@ -74,9 +91,17 @@ quests:
         - "A &evariable card&r stores the result of a reader or a calculation. File it in a &evariable store&r for reuse."
     tasks:
       - {type: item, item: integrateddynamics:variable}
-      - {type: item, item: integrateddynamics:variablestore}
     rewards:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
+
+  - id: variable_variablestore
+    dependencies: [variable]
+    title: {fr: "Variable Store", en: "Variable Store"}
+    todo_text: "Variable Store : quête découpée de « Une variable », texte à écrire"
+    tasks:
+      - {type: item, item: integrateddynamics:variablestore}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tunnels
     dependencies: [variable]
@@ -92,10 +117,18 @@ quests:
         - "&eIntegrated Tunnels&r adds the importer and exporter: they move items when the variable says yes. That is where logic becomes transport."
     tasks:
       - {type: item, item: integratedtunnels:part_importer_item}
-      - {type: item, item: integratedtunnels:part_exporter_item}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: tunnels_part_exporter_item
+    dependencies: [tunnels]
+    title: {fr: "Part Exporter Item", en: "Part Exporter Item"}
+    todo_text: "Part Exporter Item : quête découpée de « Les tunnels », texte à écrire"
+    tasks:
+      - {type: item, item: integratedtunnels:part_exporter_item}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: craft
     dependencies: [tunnels]
@@ -124,9 +157,17 @@ quests:
         - "A &escripting disk&r stores code a scripting terminal edits and runs. For those who like programming."
     tasks:
       - {type: item, item: integratedscripting:scripting_disk}
-      - {type: item, item: integratedscripting:part_terminal_scripting}
     rewards:
       - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
+
+  - id: scripts_part_terminal_scripting
+    dependencies: [scripts]
+    title: {fr: "Part Terminal Scripting", en: "Part Terminal Scripting"}
+    todo_text: "Part Terminal Scripting : quête découpée de « Des scripts », texte à écrire"
+    tasks:
+      - {type: item, item: integratedscripting:part_terminal_scripting}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: terminal_stockage
     dependencies: [tunnels]
@@ -162,9 +203,17 @@ quests:
         - "One logic for everything: that is what makes this network so powerful."
     tasks:
       - {type: item, item: integratedtunnels:part_importer_fluid}
-      - {type: item, item: integratedtunnels:part_exporter_energy}
     rewards:
       - {type: item, item: ae2:printed_silicon, count: 3}
+
+  - id: fluides_energie_part_exporter_energy
+    dependencies: [fluides_energie]
+    title: {fr: "Part Exporter Energy", en: "Part Exporter Energy"}
+    todo_text: "Part Exporter Energy : quête découpée de « Fluides et énergie », texte à écrire"
+    tasks:
+      - {type: item, item: integratedtunnels:part_exporter_energy}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: generateur_charbon
     dependencies: [cable]
@@ -179,7 +228,15 @@ quests:
         - "The &ecoal generator&r feeds the cable network with power, and the &ebattery&r stores it. A small setup so your readers and tunnels never run flat."
     tasks:
       - {type: item, item: integrateddynamics:coal_generator}
-      - {type: item, item: integrateddynamics:energy_battery}
     rewards:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: generateur_charbon_energy_battery
+    dependencies: [generateur_charbon]
+    title: {fr: "Energy Battery", en: "Energy Battery"}
+    todo_text: "Energy Battery : quête découpée de « Le générateur au charbon », texte à écrire"
+    tasks:
+      - {type: item, item: integrateddynamics:energy_battery}
+    rewards:
+      - {type: xp, amount: 15}

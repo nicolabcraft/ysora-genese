@@ -2,7 +2,7 @@ id: biosphere
 group: histoire
 icon: farmersdelight:rich_soil
 order: 4
-layout: dense
+layout: rows
 title: {fr: "Ère 3 : Biosphère", en: "Era 3: Biosphere"}
 subtitle: {fr: "Faire naître la vie", en: "Bringing life into being"}
 quests:
@@ -268,10 +268,18 @@ quests:
         - "Place the jar near a Source spot. It fills slowly: it is time you are buying, not watts."
     tasks:
       - {type: item, item: ars_nouveau:source_jar}
-      - {type: item, item: ars_nouveau:source_gem}
     rewards:
       - {type: item, item: immersiveengineering:ingot_lead, count: 4, random_bonus: 2}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: source_source_gem
+    dependencies: [source]
+    title: {fr: "Gemme source", en: "Source Gem"}
+    todo_text: "Gemme source : quête découpée de « La source », texte à écrire"
+    tasks:
+      - {type: item, item: ars_nouveau:source_gem}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: echo
     dependencies: [source]
@@ -447,9 +455,9 @@ quests:
     icon: mob_grinding_utils:spikes
     description:
       fr:
-        - ["Quand les animaux reviennent, apprenez à les récolter sans courir. ", {text: "Ouvrir le chapitre", quest: "fermes:intro", color: "aqua", underlined: true}]
+        - ["Quand les animaux reviennent, apprenez à les récolter sans courir. ", {text: "Ouvrir le chapitre", quest: "divers:fermes_intro", color: "aqua", underlined: true}]
       en:
-        - ["When animals return, learn to harvest them without running. ", {text: "Open the chapter", quest: "fermes:intro", color: "aqua", underlined: true}]
+        - ["When animals return, learn to harvest them without running. ", {text: "Open the chapter", quest: "divers:fermes_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -561,10 +569,18 @@ quests:
         - "They sit on a &emachine frame&r and need power. A chest at the end of the field receives the harvest."
     tasks:
       - {type: item, item: industrialforegoing:plant_sower}
-      - {type: item, item: industrialforegoing:plant_gatherer}
     rewards:
       - {type: xp, amount: 40}
       - {credits: 1}
+
+  - id: ferme_auto_plant_gatherer
+    dependencies: [ferme_auto]
+    title: {fr: "Récolteur de plantes", en: "Plant Gatherer"}
+    todo_text: "Récolteur de plantes : quête découpée de « La ferme sans les mains », texte à écrire"
+    tasks:
+      - {type: item, item: industrialforegoing:plant_gatherer}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: livre_sorts
     dependencies: [livre]

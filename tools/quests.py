@@ -210,7 +210,7 @@ QUEST_KEYS = {
     "id", "title", "subtitle", "description", "icon", "x", "y", "shape", "size",
     "dependencies", "dependency_requirement", "optional", "hide_until_deps_visible",
     "repeatable", "tasks", "rewards", "hide_until_deps_complete", "invisible", "invisible_until_tasks",
-    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown", "todo_text",
+    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown", "todo_text", "legacy",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
                 "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background", "layout"}
@@ -1122,16 +1122,18 @@ def assign_ids(book: Book) -> dict[str, str]:
             paths[f"@chapter:{c['id']}:image:{i}"] = ""
         for q in c["quests"]:
             base = f"{c['id']}:{q['id']}"
-            paths[base] = ""
+            # a quest moved from another chapter keeps the ids of its old path (`legacy`): saves stay valid
+            src = q["raw"].get("legacy") or base
+            paths[base] = src
             for i in range(len(q["tasks"])):
-                paths[f"{base}:task:{i}"] = ""
+                paths[f"{base}:task:{i}"] = f"{src}:task:{i}"
             for i in range(len(q["rewards"])):
-                paths[f"{base}:reward:{i}"] = ""
+                paths[f"{base}:reward:{i}"] = f"{src}:reward:{i}"
     for tid, t in book.tables.items():
         paths[f"@table:{tid}"] = ""
         for i in range(len(t["rewards"])):
             paths[f"@table:{tid}:reward:{i}"] = ""
-    return {p: hex_id(stable_id(p)) for p in paths}
+    return {p: hex_id(stable_id(src or p)) for p, src in paths.items()}
 
 
 def _check_id_collisions(book: Book, errs: Errors) -> None:

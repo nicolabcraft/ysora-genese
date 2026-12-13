@@ -2,7 +2,8 @@ id: reacteurs
 group: technologie
 icon: bigreactors:basic_reactorcontroller
 order: 10
-title: {fr: "Réacteurs d'Extreme", en: "Extreme reactors"}
+layout: rows
+title: {fr: "Extreme Reactors", en: "Extreme Reactors"}
 subtitle: {fr: "Réacteur modulaire, turbine, accumulateur", en: "Modular reactor, turbine, energizer"}
 quests:
   - id: intro
@@ -42,9 +43,17 @@ quests:
         - "&eUranium ore&r is mined deep (Big Reactors' yellorite counts too). Processed, it yields the reactor's &efuel&r and &ecyanite&r, a waste to watch."
     tasks:
       - {type: item, item: "#c:ores/uranium"}
-      - {type: item, item: bigreactors:cyanite_ingot}
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 4}
+
+  - id: combustible_cyanite_ingot
+    dependencies: [combustible]
+    title: {fr: "Cyanite Ingot", en: "Cyanite Ingot"}
+    todo_text: "Cyanite Ingot : quête découpée de « Du combustible », texte à écrire"
+    tasks:
+      - {type: item, item: bigreactors:cyanite_ingot}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: reacteur
     dependencies: [combustible]
@@ -111,9 +120,17 @@ quests:
         - "The &eenergizer&r is a multiblock that stores the turbines' energy. Measure the flow with an &eenergy meter&r."
     tasks:
       - {type: item, item: bigreactors:energizercontroller}
-      - {type: item, item: energymeter:meter}
     rewards:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
+
+  - id: accumulateur_meter
+    dependencies: [accumulateur]
+    title: {fr: "Compteur d'énergie", en: "Energy Meter"}
+    todo_text: "Compteur d'énergie : quête découpée de « L'accumulateur », texte à écrire"
+    tasks:
+      - {type: item, item: energymeter:meter}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: refroidissement_p
     dependencies: [intro]
@@ -214,9 +231,17 @@ quests:
         - "A small structure is enough for a first try."
     tasks:
       - {type: item, item: bigreactors:fluidizercontroller}
-      - {type: item, item: bigreactors:fluidizercasing, count: 8}
     rewards:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+
+  - id: fluidiseur_fluidizercasing
+    dependencies: [fluidiseur]
+    title: {fr: "Fluidizer Casing", en: "Fluidizer Casing"}
+    todo_text: "Fluidizer Casing : quête découpée de « Le fluidiseur », texte à écrire"
+    tasks:
+      - {type: item, item: bigreactors:fluidizercasing, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: blutonium
     dependencies: [reacteur]

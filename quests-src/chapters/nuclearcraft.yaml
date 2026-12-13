@@ -1,0 +1,143 @@
+id: nuclearcraft
+group: technologie
+icon: nuclearcraft:linear_accelerator_controller
+order: 21
+layout: rows
+title: {fr: "NuclearCraft", en: "NuclearCraft"}
+subtitle: {fr: "Fission, fusion et accélérateurs", en: "Fission, fusion and accelerators"}
+quests:
+  - id: nc_acc
+    legacy: "haute_technologie:nc_acc"
+    dependencies: [oritech:intro]
+    title: {fr: "Les accélérateurs", en: "The accelerators"}
+    subtitle: {fr: "Tutoriel : particules de NuclearCraft", en: "Tutorial: NuclearCraft particles"}
+    icon: nuclearcraft:linear_accelerator_controller
+    description:
+      fr:
+        - "NuclearCraft sait aussi bombarder. L'&eaccélérateur linéaire&r envoie une particule en ligne droite, l'&eaccélérateur en anneau&r la fait tourner jusqu'à la vitesse voulue, puis une chambre de collision la fait heurter une cible."
+        - ""
+        - "Leurs contrôleurs demandent une bobine magnétique dans leur recette : sans champ, la particule ne suit rien. Les électroaimants du circuit se choisissent par matériau, du plus simple au supraconducteur."
+      en:
+        - "NuclearCraft also knows how to bombard. The &elinear accelerator&r fires a particle in a straight line, the &ering accelerator&r spins it up to speed, then a collision chamber smashes it into a target."
+        - ""
+        - "Their controllers need a magnetic coil in their recipe: without a field, the particle follows nothing. The circuit's electromagnets are chosen by material, from simplest to superconducting."
+    tasks:
+      - {type: item, item: nuclearcraft:linear_accelerator_controller}
+    rewards:
+      - {type: item, item: nuclearcraft:accelerator_casing, count: 16}
+      - {type: xp, amount: 50}
+
+  - id: nc_acc_ring_accelerator_controller
+    dependencies: [nc_acc]
+    title: {fr: "Ring Accelerator Controller", en: "Ring Accelerator Controller"}
+    todo_text: "Ring Accelerator Controller : quête découpée de « Les accélérateurs », texte à écrire"
+    tasks:
+      - {type: item, item: nuclearcraft:ring_accelerator_controller}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: nc_acc_basic_electromagnet
+    dependencies: [nc_acc_ring_accelerator_controller]
+    title: {fr: "Basic Electromagnet", en: "Basic Electromagnet"}
+    todo_text: "Basic Electromagnet : quête découpée de « Les accélérateurs », texte à écrire"
+    tasks:
+      - {type: item, item: nuclearcraft:basic_electromagnet, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: nc_fusion
+    legacy: "haute_technologie:nc_fusion"
+    dependencies: [nc_acc]
+    title: {fr: "Le cœur de fusion", en: "The fusion core"}
+    subtitle: {fr: "Tutoriel : réacteur de fusion", en: "Tutorial: fusion reactor"}
+    icon: nuclearcraft:fusion_reactor_core
+    description:
+      fr:
+        - "Le &eréacteur de fusion&r est un anneau : un &ecœur&r au centre de la chambre, des &econnecteurs&r qui relient l'anneau, des &eélectroaimants&r tout autour, des &eparois&r qui retiennent le plasma."
+        - ""
+        - "Il produit énormément d'énergie à condition de le nourrir de combustible. L'anneau ne démarre qu'avec un champ suffisant : ne le lancez qu'après avoir vérifié chaque aimant."
+      en:
+        - "The &efusion reactor&r is a ring: a &ecore&r in the middle of the chamber, &econnectors&r linking the ring, &eelectromagnets&r all around, &ecasing&r that holds the plasma."
+        - ""
+        - "It produces enormous energy provided you feed it fuel. The ring only starts with a strong enough field: launch it only after checking each magnet."
+    tasks:
+      - {type: item, item: nuclearcraft:fusion_reactor_core}
+    rewards:
+      - {type: item, item: nuclearcraft:fusion_reactor_glass, count: 4}
+      - {type: xp, amount: 70}
+
+  - id: nc_fusion_fusion_reactor_connector
+    dependencies: [nc_fusion]
+    title: {fr: "Fusion Reactor Connector", en: "Fusion Reactor Connector"}
+    todo_text: "Fusion Reactor Connector : quête découpée de « Le cœur de fusion », texte à écrire"
+    tasks:
+      - {type: item, item: nuclearcraft:fusion_reactor_connector, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: nc_fusion_fusion_reactor_casing
+    dependencies: [nc_fusion_fusion_reactor_connector]
+    title: {fr: "Fusion Reactor Casing", en: "Fusion Reactor Casing"}
+    todo_text: "Fusion Reactor Casing : quête découpée de « Le cœur de fusion », texte à écrire"
+    tasks:
+      - {type: item, item: nuclearcraft:fusion_reactor_casing, count: 32}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: fusion
+    legacy: "haute_technologie:fusion"
+    dependencies: [alchimie:al_fusion, nc_fusion]
+    dependency_requirement: one
+    title: {fr: "Deux fusions", en: "Two fusions"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: nuclearcraft:fusion_reactor_core
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "&eAlchemistry&r fusionne des éléments pour en produire de nouveaux. &eNuclearCraft&r fusionne des noyaux pour en tirer de l'énergie. Le mot est le même, le but est opposé."
+        - ""
+        - "Ni l'un ni l'autre n'est obligatoire. L'un nourrit votre stock, l'autre votre réseau. Une seule suffit ici."
+      en:
+        - "&eAlchemistry&r fuses elements to produce new ones. &eNuclearCraft&r fuses nuclei to draw energy from them. The word is the same, the goal is opposite."
+        - ""
+        - "Neither is mandatory. One feeds your stock, the other your network. One is enough here."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp_levels, amount: 5}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: nc_usine
+    legacy: "haute_technologie:nc_usine"
+    dependencies: [nc_fusion]
+    title: {fr: "L'usine de NuclearCraft", en: "The NuclearCraft factory"}
+    subtitle: {fr: "Usine : 32 processeurs avancés", en: "Factory: 32 advanced processors"}
+    icon: nuclearcraft:advanced_processor
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Trente-deux &eprocesseurs avancés&r de NuclearCraft, et seize &ebobines de BSCCO&r pour les aimants. Une machine par étape : l'atelier d'usinage, le fondeur d'alliages, l'assembleur."
+        - ""
+        - "Ces pièces demandent des métaux rares, des alliages et de la précision. Un atelier qui en sort trente-deux d'affilée est un atelier qui tourne seul, et c'est ce que le chapitre mesure."
+      en:
+        - "Thirty-two NuclearCraft &eadvanced processors&r, and sixteen &eBSCCO coils&r for the magnets. One machine per step: the manufactory, the alloy smelter, the assembler."
+        - ""
+        - "These parts need rare metals, alloys and precision. A workshop turning out thirty-two in a row is a workshop that runs alone, and that is what the chapter measures."
+    tasks:
+      - {type: item, item: nuclearcraft:advanced_processor, count: 32}
+    rewards:
+      - {type: item, item: nuclearcraft:bscco_electromagnet, count: 4}
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: nc_usine_coil_bscco
+    dependencies: [nc_usine]
+    title: {fr: "Coil Bscco", en: "Coil Bscco"}
+    todo_text: "Coil Bscco : quête découpée de « L'usine de NuclearCraft », texte à écrire"
+    tasks:
+      - {type: item, item: nuclearcraft:coil_bscco, count: 16}
+    rewards:
+      - {type: xp, amount: 15}

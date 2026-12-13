@@ -2,7 +2,7 @@ id: portes
 group: exploration
 icon: gscore:gate_controller
 order: 2
-layout: dense
+layout: rows
 title: {fr: "Les Portes", en: "The Gates"}
 subtitle: {fr: "Manteau, Sylve, Vide", en: "Mantle, Sylve, Void"}
 quests:
@@ -189,10 +189,26 @@ quests:
         - "Keep them in one chest near the controller: a half-charged Gate with no attunement item leads nowhere."
     tasks:
       - {type: item, item: minecraft:obsidian}
-      - {type: item, item: minecraft:diamond}
-      - {type: item, item: minecraft:ender_eye}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: accords_diamond
+    dependencies: [accords]
+    title: {fr: "Diamond", en: "Diamond"}
+    todo_text: "Diamond : quête découpée de « Trois objets d'accord », texte à écrire"
+    tasks:
+      - {type: item, item: minecraft:diamond}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: accords_ender_eye
+    dependencies: [accords_diamond]
+    title: {fr: "Ender Eye", en: "Ender Eye"}
+    todo_text: "Ender Eye : quête découpée de « Trois objets d'accord », texte à écrire"
+    tasks:
+      - {type: item, item: minecraft:ender_eye}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: manteau
     dependencies: [dresser]

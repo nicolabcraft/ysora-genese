@@ -2,16 +2,18 @@ id: psi
 group: resonance
 icon: psi:cad_assembler
 order: 5
-title: {fr: "Sorts programmés", en: "Programmed spells"}
+title: {fr: "Psi", en: "Psi"}
 subtitle: {fr: "Psi : un appareil de lancement qu'on construit et programme", en: "Psi: a casting device you build and program"}
 quests:
   - id: intro
+    x: 2
+    y: -1.5
+    shape: ysora_console_hex
+    size: 1.5
     dependencies: [magnetosphere:alliage]
     title: {fr: "Un sort est un programme", en: "A spell is a program"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: psi:cad_assembler
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Un Écho, plus sec que les autres : &e« Ici, la magie est une logique. Vous dessinez, elle exécute. »&r Psi donne un &eCAD&r (appareil de lancement) et un éditeur où l'on assemble des sorts avec des pièces."
@@ -30,6 +32,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: poussiere
+    x: 0.5
+    y: -1.5
     dependencies: [intro]
     title: {fr: "La poussière psionique", en: "Psionic dust"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
@@ -43,17 +47,31 @@ quests:
         - "&ePsidust&r and the &epsigem&r are the matter of everything else. They are forged; they are not found."
     tasks:
       - {type: item, item: psi:psidust, count: 8}
-      - {type: item, item: psi:psigem}
     rewards:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
       - {type: loot, reward_table: caisse_magie_ere4}
 
+  - id: poussiere_psigem
+    x: 8
+    y: 1.5
+    shape: ysora_console_hex
+    size: 1.5
+    dependencies: [metaux]
+    title: {fr: "Psigem", en: "Psigem"}
+    todo_text: "Psigem : quête découpée de « La poussière psionique », texte à écrire"
+    tasks:
+      - {type: item, item: psi:psigem}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: assembleur
+    x: 0
+    y: 0
+    shape: ysora_console_hex
+    size: 2
     dependencies: [poussiere]
     title: {fr: "L'assembleur de CAD", en: "The CAD assembler"}
     icon: psi:cad_assembler
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "L'&eassembleur&r monte un CAD à partir d'un cœur, d'une prise et d'une batterie. Chaque pièce change la puissance et le nombre de sorts."
@@ -61,19 +79,42 @@ quests:
         - "The &eassembler&r builds a CAD from a core, a socket and a battery. Each part changes power and spell count."
     tasks:
       - {type: item, item: psi:cad_assembler}
-      - {type: item, item: psi:cad_core_basic}
-      - {type: item, item: psi:cad_socket_basic}
     rewards:
       - {type: item, item: forbidden_arcanus:arcane_crystal_dust, count: 4, random_bonus: 2}
       - {type: loot, reward_table: caisse_magie_ere4}
 
+  - id: assembleur_cad_core_basic
+    x: 2
+    y: -3
+    dependencies: [intro]
+    title: {fr: "Basic CAD Core", en: "Basic CAD Core"}
+    todo_text: "Basic CAD Core : quête découpée de « L'assembleur de CAD », texte à écrire"
+    tasks:
+      - {type: item, item: psi:cad_core_basic}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: assembleur_cad_socket_basic
+    x: 2
+    y: -4
+    dependencies: [assembleur_cad_core_basic]
+    title: {fr: "Basic CAD Socket", en: "Basic CAD Socket"}
+    todo_text: "Basic CAD Socket : quête découpée de « L'assembleur de CAD », texte à écrire"
+    tasks:
+      - {type: item, item: psi:cad_socket_basic}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: programmeur
-    dependencies: [assembleur]
+    x: 5
+    y: 0
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le programmeur", en: "The programmer"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: psi:programmer
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &eprogrammeur&r est l'éditeur où l'on place les pièces d'un sort. Un premier sort : un projectile qui frappe où l'on regarde."
@@ -86,6 +127,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: balles
+    x: 3.5
+    y: 0.5
     dependencies: [programmeur]
     optional: true
     title: {fr: "Les balles de sort", en: "Spell bullets"}
@@ -101,11 +144,14 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
 
   - id: metaux
+    x: 2
+    y: 1.5
+    shape: ysora_console_hex
+    size: 1.5
+    hidden_lines: [poussiere]
     dependencies: [poussiere]
     title: {fr: "Psimétal et ses variantes", en: "Psimetal and its variants"}
     icon: psi:psimetal
-    shape: octagon
-    size: 1
     description:
       fr:
         - "Le &epsimétal&r se fond avec de la poussière psionique dans un cadre de fer. Les lingots d'&eivoire&r et d'&eébène&r en sont deux variantes teintées, qui servent aux cadres de CAD avancés."
@@ -125,7 +171,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: cadres
-    dependencies: [metaux]
+    x: 2
+    y: 0
+    dependencies: [assembleur]
     title: {fr: "Les cadres de CAD", en: "CAD frames"}
     icon: psi:cad_assembly_psimetal
     description:
@@ -146,9 +194,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: psi_cad_assembly_ivory_psimetal
-    dependencies: [cadres]
+    x: 0.5
+    y: 2.5
+    dependencies: [metaux]
     title: {fr: "Un cadre en psimétal d'ivoire", en: "An ivory psimetal frame"}
-    size: 0.5
     description:
       fr:
         - "Le cadre en psimétal d'ivoire reprend la forme du cadre en psimétal, avec l'alliage d'ivoire à la place. Un cadre de plus à essayer : comparez ses valeurs à celles du psimétal avant de vous décider."
@@ -161,7 +210,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: coeurs
-    dependencies: [cadres, magnetosphere:bobine]
+    x: 3
+    y: 4.5
+    dependencies: [magnetosphere:bobine, metaux]
     title: {fr: "Les cœurs de CAD", en: "CAD cores"}
     icon: psi:cad_core_overclocked
     description:
@@ -181,11 +232,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: coeurs_hyper
-    dependencies: [coeurs]
+    x: 9.5
+    y: 1.5
+    dependencies: [poussiere_psigem]
     optional: true
     title: {fr: "Cœurs hyperfréquence et radiatif", en: "Hyperclocked and radiative cores"}
     icon: psi:cad_core_hyperclocked
-    size: 0.5
     description:
       fr:
         - "Le &ecœur hyperfréquence&r et le &ecœur radiatif&r sont les plus puissants. Ils demandent une gemme psionique et l'alliage de Résonance : c'est le CAD du joueur qui lance des boules de feu à la chaîne."
@@ -203,7 +255,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: sockets
-    dependencies: [cadres]
+    x: 1.5
+    y: 3
+    dependencies: [metaux]
     title: {fr: "Les prises de CAD", en: "CAD sockets"}
     icon: psi:cad_socket_basic
     description:
@@ -224,6 +278,8 @@ quests:
       - {type: item, item: "psi:psigem", count: 2}
 
   - id: sockets_hauts
+    x: 0.5
+    y: 3.5
     dependencies: [sockets]
     optional: true
     title: {fr: "Prises haut de gamme", en: "High-end sockets"}
@@ -246,6 +302,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: batteries
+    x: 3.5
+    y: -1.5
     dependencies: [cadres]
     title: {fr: "Les batteries de CAD", en: "CAD batteries"}
     icon: psi:cad_battery_basic
@@ -266,6 +324,8 @@ quests:
       - {type: item, item: "psi:psigem", count: 2}
 
   - id: disque
+    x: 6.5
+    y: 0
     dependencies: [programmeur]
     title: {fr: "Le disque de sort", en: "The spell drive"}
     icon: psi:spell_drive
@@ -285,11 +345,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: balles_projectile
-    dependencies: [balles]
+    x: 5
+    y: -2
+    dependencies: [programmeur]
     optional: true
     title: {fr: "Balle, mine et grenade", en: "Bullet, mine and grenade"}
     icon: psi:spell_bullet_projectile
-    size: 0.5
     description:
       fr:
         - "La balle simple lance le sort sur la cible visée. La &eballe projectile&r le fait voyager, la &emine&r le dépose au sol, la &egrenade&r l'explose d'un coup."
@@ -309,11 +370,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: balles_boucle
-    dependencies: [balles]
+    x: 3.5
+    y: -0.5
+    dependencies: [programmeur]
     optional: true
     title: {fr: "Boucle, cercle et charge", en: "Loop, circle and charge"}
     icon: psi:spell_bullet_loop
-    size: 0.5
     description:
       fr:
         - "La &eballe boucle&r répète le sort plusieurs fois, la &eballe cercle&r le pose en cercle autour de vous, la &eballe charge&r le charge puis le lance. Trois formes qui changent complètement un petit sort."
@@ -333,11 +395,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: exosquelette
-    dependencies: [metaux, coeurs]
+    x: 2
+    y: 4
+    dependencies: [metaux]
+    hidden_lines: [metaux]
     title: {fr: "L'exosquelette", en: "The exosuit"}
     icon: psi:psimetal_exosuit_chestplate
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "L'&eexosquelette en psimétal&r est une armure qui stocke un sort pour chaque pièce. Un sort de vol sur les bottes, un bouclier sur le plastron : tout s'active quand vous le portez."
@@ -355,3 +418,39 @@ quests:
     rewards:
       - {type: xp, amount: 100}
       - {type: loot, reward_table: caisse_magie_ere4}
+
+  - id: psi_cad_assembly_ebony_psimetal
+    x: 3.5
+    y: 2.5
+    dependencies: [metaux]
+    title: {fr: "Cad Assembly Ebony Psimetal", en: "Cad Assembly Ebony Psimetal"}
+    todo_text: "Cad Assembly Ebony Psimetal: Craft an Ebony Psimetal Rod Frame using Ebony Psimetal Ingots."
+    tasks:
+      - {type: item, item: psi:cad_assembly_ebony_psimetal}
+    rewards:
+      - {type: item, item: psi:ebony_psimetal_block}
+
+  - id: psi_cad_battery_ultradense
+    x: 8
+    y: 3
+    dependencies: [poussiere_psigem]
+    title: {fr: "Cad Battery Ultradense", en: "Cad Battery Ultradense"}
+    todo_text: "Cad Battery Ultradense: A Rod Source is an optional attachment to a Rod, allowing it to indefinitely store a small amount of its user's Psi energy. A Battery discharges after its user's main supply of PSI energy runs out, but before the Rod taps into its user's health. The Bursting Rod Source has an overflow of 400."
+    tasks:
+      - {type: item, item: psi:cad_battery_ultradense}
+    rewards:
+      - {type: item, item: psi:cad_battery_ultradense}
+
+  - id: custommachinery_custom_machine_item
+    x: -1.5
+    y: 0
+    shape: ysora_console_hex
+    dependencies: [assembleur]
+    title: {fr: "Custom Machine Item", en: "Custom Machine Item"}
+    icon: custommachinery:custom_machine_item
+    todo_text: "Custom Machine Item: The PSI Stabilizer is a multiblock that farm for you the stuff you put inside from PSI. {image:ftbquests:textures/quests/psi_stabilizer.png width:150 height:100 align:1} §5To see how to build this multiblock, simply put your bloc where you want it and check in JEI what recipe it can do. §5In the bottom left corner, you have this icon (see below) click on it, and it will display ghost blocks. {image:ftbquests:textures/quests/multiblock_icon.png width:26 height:29 align:1}"
+    tasks:
+      - {type: item, item: custommachinery:custom_machine_item}
+      - {type: item, item: psi:psigem_block}
+    rewards:
+      - {type: item, item: psi:psigem_block}

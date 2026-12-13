@@ -2,16 +2,16 @@ id: esprits
 group: resonance
 icon: occultism:dictionary_of_spirits
 order: 1
-title: {fr: "Les Veilleurs", en: "The Watchers"}
+title: {fr: "Occultism", en: "Occultism"}
 subtitle: {fr: "Occultism, les esprits qui travaillent pour vous", en: "Occultism, the spirits that work for you"}
 quests:
   - id: intro
+    x: 0
+    y: -1.5
     dependencies: [biosphere:echo]
     title: {fr: "Ceux qui veillaient", en: "Those who kept watch"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: occultism:dictionary_of_spirits
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Nous sommes les &eVeilleurs&r. Pas ceux qui chantaient, leurs cousins moins aimés : nous avons passé un marché avec ce qui travaille sous les couches du monde. Des esprits, que vous appelez foliots, djinns, afrits, marids."
@@ -34,11 +34,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: datura
+    x: 0
+    y: 0
     dependencies: [intro]
     title: {fr: "Le rêve du démon", en: "The demon's dream"}
     icon: occultism:datura
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &edatura&r, que les anciens nommaient le rêve du démon, est la plante des Veilleurs. Elle donne le &eTroisième Œil&r, la vue de ce qui se cache dans la pierre, et ses graines ouvrent le Dictionnaire."
@@ -55,6 +55,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: obs_occultism_spirit_fire
+    x: -1
+    y: -0.5
     dependencies: [datura]
     title: {fr: "Le feu spirituel, allumé", en: "Spirit fire, lit"}
     shape: octagon
@@ -72,7 +74,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_otherworld_ashes
-    dependencies: [obs_occultism_spirit_fire]
+    x: 1
+    y: 5
+    dependencies: [obs_occultism_spirit_fire_2]
+    hidden_lines: [obs_occultism_spirit_fire_2]
     title: {fr: "Les cendres de l'autre monde", en: "Otherworld ashes"}
     description:
       fr:
@@ -85,9 +90,10 @@ quests:
       - {type: item, item: occultism:otherworld_ashes, random_bonus: 7}
 
   - id: occultism_otherworld_sapling_natural
-    dependencies: [obs_occultism_spirit_fire]
+    x: -1
+    y: 3.5
+    dependencies: [obs_occultism_spirit_fire_2]
     title: {fr: "Une pousse de l'autre monde", en: "An otherworld sapling"}
-    size: 0.5
     description:
       fr:
         - "Une pousse de chêne passée au feu spirituel devient une &epousse naturelle de l'autre monde&r : bien plus simple que de la chercher par divination. Plantez-la et récoltez le bois qui pousse."
@@ -100,6 +106,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: dictionnaire
+    x: 1
+    y: -0.5
     dependencies: [datura]
     title: {fr: "Le Dictionnaire des esprits", en: "The Dictionary of Spirits"}
     icon: occultism:dictionary_of_spirits
@@ -120,10 +128,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: feu_spirituel
-    dependencies: [dictionnaire]
+    x: 0
+    y: 4
+    dependencies: [obs_occultism_spirit_fire_2]
     title: {fr: "Le feu spirituel", en: "Spirit fire"}
     icon: occultism:spirit_fire
-    shape: octagon
     description:
       fr:
         - "Jetez du &edatura&r au sol et allumez-le au &ebriquet&r : la flamme qui naît n'est pas de ce monde. Ce &efeu spirituel&r transforme ce qu'on y laisse tomber."
@@ -140,7 +149,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_spirit_attuned_crystal
+    x: -3.5
+    y: 1.5
     dependencies: [feu_spirituel]
+    hidden_lines: [feu_spirituel]
     title: {fr: "Le cristal attaché à un esprit", en: "The spirit attuned crystal"}
     description:
       fr:
@@ -153,7 +165,10 @@ quests:
       - {type: item, item: occultism:spirit_attuned_gem, random_bonus: 3}
 
   - id: encre
-    dependencies: [feu_spirituel]
+    x: -1
+    y: 5
+    dependencies: [obs_occultism_spirit_fire_2]
+    hidden_lines: [obs_occultism_spirit_fire_2]
     title: {fr: "Encre, plume et livre interdit", en: "Ink, feather and forbidden book"}
     icon: occultism:taboo_book
     description:
@@ -167,13 +182,36 @@ quests:
         - "With four blue dyes, they form a foliot's &ebook of binding&r. Crafting layout: ink, dye, feather on the top row; dye, book, dye in the middle; one dye at the bottom centre."
     tasks:
       - {type: item, item: occultism:purified_ink}
-      - {type: item, item: occultism:awakened_feather}
-      - {type: item, item: occultism:taboo_book}
     rewards:
       - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
 
-  - id: liaison
+  - id: encre_awakened_feather
+    x: -2
+    y: 5
     dependencies: [encre]
+    title: {fr: "Plume éveillée", en: "Awakened Feather"}
+    todo_text: "Plume éveillée : quête découpée de « Encre, plume et livre interdit », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:awakened_feather}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: encre_taboo_book
+    x: -2
+    y: 4
+    dependencies: [encre_awakened_feather]
+    title: {fr: "Livre tabou", en: "Taboo Book"}
+    todo_text: "Livre tabou : quête découpée de « Encre, plume et livre interdit », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:taboo_book}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: liaison
+    x: -1.5
+    y: 8
+    dependencies: [hedyrin_s_lure]
+    hidden_lines: [hedyrin_s_lure]
     title: {fr: "Un nom dans le livre", en: "A name in the book"}
     icon: occultism:book_of_binding_bound_foliot
     description:
@@ -192,10 +230,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: craie_bols
-    dependencies: [dictionnaire]
+    x: 3
+    y: 6.5
+    dependencies: [occultism_otherworld_ashes]
     title: {fr: "Craie, bols et pentacle", en: "Chalk, bowls and pentacle"}
     icon: occultism:chalk_white
-    shape: octagon
     description:
       fr:
         - "Un rituel se prépare au sol. Dessinez le &epentacle&r à la &ecraie blanche&r : un clic droit sur un bloc trace un glyphe, la forme du signe n'a pas d'importance, seules la couleur et la position comptent. Un &epinceau&r efface la craie sans peine."
@@ -207,13 +246,35 @@ quests:
         - "Place at least &efour sacrificial bowls&r around (five blocks of otherstone in a bowl shape), and a &egolden sacrificial bowl&r at the centre: eight gold ingots around a bowl. Ingredients go in the plain bowls, the spirit is called at the golden one."
     tasks:
       - {type: item, item: occultism:chalk_white}
-      - {type: item, item: occultism:sacrificial_bowl, count: 4}
-      - {type: item, item: occultism:golden_sacrificial_bowl}
     rewards:
       - {type: item, item: occultism:chalk_purple_impure}
       - {type: loot, reward_table: caisse_magie_ere3}
 
+  - id: craie_bols_sacrificial_bowl
+    x: 3
+    y: 5.5
+    dependencies: [craie_bols]
+    title: {fr: "Bol sacrificiel", en: "Sacrificial Bowl"}
+    todo_text: "Bol sacrificiel : quête découpée de « Craie, bols et pentacle », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:sacrificial_bowl, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: craie_bols_golden_sacrificial_bowl
+    x: 2.5
+    y: 2.5
+    dependencies: [pierre_autre]
+    title: {fr: "Bol rituel doré", en: "Golden Ritual Bowl"}
+    todo_text: "Bol rituel doré : quête découpée de « Craie, bols et pentacle », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:golden_sacrificial_bowl}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: what_you_need_to_know_about_rituals
+    x: 2
+    y: 7
     dependencies: [craie_bols]
     title: {fr: "Ce qu'il faut savoir des rituels", en: "What to know about rituals"}
     subtitle: {fr: "Information", en: "Information"}
@@ -231,6 +292,9 @@ quests:
       - {type: item, item: tombstone:lollipop, count: 8}
 
   - id: premier_rituel
+    x: -1.5
+    y: 6.5
+    hidden_lines: [craie_bols]
     dependencies: [liaison, craie_bols]
     title: {fr: "Le premier foliot", en: "The first foliot"}
     icon: occultism:golden_sacrificial_bowl
@@ -252,6 +316,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: foliot_fermier
+    x: -3
+    y: 5.5
     dependencies: [premier_rituel]
     title: {fr: "Un fermier de l'autre monde", en: "A farmer from the other world"}
     icon: occultism:book_of_calling_foliot_farmer
@@ -270,6 +336,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 16}
 
   - id: foliot_buche
+    x: 0
+    y: 5.5
     dependencies: [premier_rituel]
     title: {fr: "Un bûcheron", en: "A lumberjack"}
     icon: occultism:book_of_calling_foliot_lumberjack
@@ -288,6 +356,8 @@ quests:
       - {type: item, item: minecraft:oak_log, count: 16}
 
   - id: foliot_transport
+    x: -3
+    y: 7.5
     dependencies: [premier_rituel]
     title: {fr: "Un porteur de coffres", en: "A chest porter"}
     icon: occultism:book_of_calling_foliot_transport_items
@@ -306,6 +376,8 @@ quests:
       - {type: item, item: minecraft:hopper, count: 4}
 
   - id: lampe
+    x: -2.5
+    y: 8.5
     dependencies: [premier_rituel]
     title: {fr: "La lampe magique", en: "The magic lamp"}
     icon: occultism:magic_lamp_empty
@@ -325,6 +397,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: controleur
+    x: -3
+    y: 4.5
+    hidden_lines: [premier_rituel]
     dependencies: [premier_rituel]
     title: {fr: "L'armoire des esprits", en: "The spirit cabinet"}
     icon: occultism:storage_controller
@@ -339,11 +414,24 @@ quests:
         - "Place the controller in the world and &eright-click with an empty hand&r. The &estabilizers&r, ever larger, extend its capacity: placed within a few blocks, they add slots."
     tasks:
       - {type: item, item: occultism:storage_controller_base}
-      - {type: item, item: occultism:storage_controller}
     rewards:
       - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
 
+  - id: controleur_storage_controller
+    x: -9.5
+    y: -3
+    dependencies: [strigeor_s_higher_binding]
+    hidden_lines: [strigeor_s_higher_binding]
+    title: {fr: "Stockage dimensionnel Actionneur", en: "Dimensional Storage Actuator"}
+    todo_text: "Stockage dimensionnel Actionneur : quête découpée de « L'armoire des esprits », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:storage_controller}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: coffre_choix
+    x: -3
+    y: 3.5
     dependencies: [controleur, source:stockage]
     dependency_requirement: one
     title: {fr: "Un grand rangement", en: "A great storage"}
@@ -364,7 +452,10 @@ quests:
       - {type: item, item: sophisticatedstorage:iron_chest, count: 1}
 
   - id: lunettes
-    dependencies: [feu_spirituel]
+    x: 1.5
+    y: 0.5
+    dependencies: [datura, eziveus_spectral_compulsion]
+    hidden_lines: [eziveus_spectral_compulsion]
     title: {fr: "Les lunettes de l'autre monde", en: "The otherworld goggles"}
     icon: occultism:otherworld_goggles
     description:
@@ -383,6 +474,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: iesnium
+    x: 1.5
+    y: 1.5
     dependencies: [lunettes, magnetosphere:nether]
     title: {fr: "L'iesnium", en: "Iesnium"}
     icon: occultism:iesnium_ingot
@@ -401,7 +494,10 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
 
   - id: mineur
-    dependencies: [lampe, iesnium]
+    x: 8.5
+    y: -3
+    dependencies: [eziveus_spectral_compulsion]
+    hidden_lines: [eziveus_spectral_compulsion]
     title: {fr: "Un mineur sous contrat", en: "A miner under contract"}
     icon: occultism:miner_foliot_unspecialized
     description:
@@ -420,7 +516,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: djinn
-    dependencies: [premier_rituel]
+    x: 1.5
+    y: 8
+    dependencies: [ihagan_s_enthrallment]
     title: {fr: "Le djinn", en: "The djinni"}
     icon: occultism:book_of_binding_bound_djinni
     description:
@@ -438,7 +536,10 @@ quests:
       - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
 
   - id: occultism_soul_gem
-    dependencies: [djinn]
+    x: 8.5
+    y: -2
+    dependencies: [strigeor_s_higher_binding]
+    hidden_lines: [strigeor_s_higher_binding]
     title: {fr: "La gemme d'âme", en: "The soul gem"}
     description:
       fr:
@@ -451,6 +552,8 @@ quests:
       - {type: item, item: occultism:chalk_gold, count: 4}
 
   - id: matrice
+    x: 1
+    y: 9
     dependencies: [djinn]
     title: {fr: "La matrice dimensionnelle", en: "The dimensional matrix"}
     icon: occultism:dimensional_matrix
@@ -469,7 +572,10 @@ quests:
       - {type: item, item: occultism:chalk_gold, count: 4}
 
   - id: puits
-    dependencies: [matrice, mineur]
+    x: 9.5
+    y: -3
+    dependencies: [strigeor_s_higher_binding]
+    hidden_lines: [strigeor_s_higher_binding]
     title: {fr: "Le puits dimensionnel", en: "The dimensional mineshaft"}
     icon: occultism:dimensional_mineshaft
     description:
@@ -487,6 +593,8 @@ quests:
       - {type: item, item: psi:psidust, count: 8, random_bonus: 4}
 
   - id: usine_mineur
+    x: 9.5
+    y: -4.5
     dependencies: [puits]
     title: {fr: "Une rivière d'argent", en: "A river of silver"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -510,7 +618,9 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: familier
-    dependencies: [premier_rituel]
+    x: 7.5
+    y: -1.5
+    dependencies: [occultism_soul_gem]
     title: {fr: "Un familier à la bague", en: "A familiar on a ring"}
     icon: occultism:familiar_ring
     description:
@@ -528,11 +638,11 @@ quests:
       - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
 
   - id: marid
-    dependencies: [matrice, djinn]
+    x: -4
+    y: -6
+    dependencies: [fatma_s_incentivized_attraction]
     title: {fr: "Le marid", en: "The marid"}
     icon: occultism:book_of_binding_bound_marid
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le plus puissant des esprits liés. Son livre est le plus long à fabriquer, son pentacle le plus riche, et ses bols réclament des métaux que les mineurs rapportent déjà."
@@ -549,6 +659,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: couplet
+    x: -4
+    y: -7
+    hidden_lines: [usine_mineur]
     dependencies: [marid, usine_mineur]
     dependency_requirement: one
     title: {fr: "Ce que nous avons promis", en: "What we promised"}
@@ -573,7 +686,10 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: craies
-    dependencies: [craie_bols]
+    x: -3
+    y: 6.5
+    dependencies: [occultism_otherworld_ashes]
+    hidden_lines: [occultism_otherworld_ashes]
     title: {fr: "Les craies de rituel", en: "Ritual chalks"}
     icon: occultism:chalk_red
     description:
@@ -594,9 +710,11 @@ quests:
       - {type: item, item: "occultism:chalk_white", count: 4}
 
   - id: occultism_chalk_purple_impure
-    dependencies: [craies]
+    x: 5.5
+    y: 8
+    dependencies: [occultism_otherworld_ashes]
+    hidden_lines: [occultism_otherworld_ashes]
     title: {fr: "La craie violette impure", en: "Impure purple chalk"}
-    size: 0.5
     description:
       fr:
         - "La craie blanche impure, de la poussière d'End stone et deux poussières d'obsidienne : voilà la &ecraie violette impure&r, une étape avant la craie pure. Les pentacles les plus exigeants s'en servent."
@@ -604,15 +722,27 @@ quests:
         - "Impure white chalk, end stone dust and two obsidian dusts: this is &eimpure purple chalk&r, a step before the pure chalk. The most demanding pentacles use it."
     tasks:
       - {type: item, item: occultism:chalk_purple_impure}
-      - {type: item, item: occultism:chalk_purple}
     rewards:
       - {type: item, item: occultism:chalk_purple_impure}
       - {type: loot, reward_table: caisse_magie_ere3}
 
+  - id: occultism_chalk_purple_impure_chalk_purple
+    x: 5.5
+    y: 7
+    dependencies: [occultism_chalk_purple_impure]
+    title: {fr: "Craie violette", en: "Purple Chalk"}
+    todo_text: "Craie violette : quête découpée de « La craie violette impure », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:chalk_purple}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: occultism_chalk_red_impure
-    dependencies: [craies]
+    x: -5.5
+    y: 8
+    dependencies: [occultism_otherworld_ashes]
+    hidden_lines: [occultism_otherworld_ashes]
     title: {fr: "La craie rouge impure", en: "Impure red chalk"}
-    size: 0.5
     description:
       fr:
         - "La craie rouge impure s'obtient avec de la craie blanche impure, de l'essence d'afrit, une fleur-torche et de la redstone. Elle est plus délicate à réunir que la violette, à cause de l'essence."
@@ -620,12 +750,24 @@ quests:
         - "Impure red chalk is made from impure white chalk, afrit essence, a torchflower and redstone. It is trickier to gather than the purple one, because of the essence."
     tasks:
       - {type: item, item: occultism:chalk_red_impure}
-      - {type: item, item: occultism:chalk_red}
     rewards:
       - {type: item, item: occultism:chalk_red_impure}
       - {type: loot, reward_table: caisse_magie_ere3}
 
+  - id: occultism_chalk_red_impure_chalk_red
+    x: -5.5
+    y: 7
+    dependencies: [occultism_chalk_red_impure]
+    title: {fr: "Craie rouge", en: "Red Chalk"}
+    todo_text: "Craie rouge : quête découpée de « La craie rouge impure », texte à écrire"
+    tasks:
+      - {type: item, item: occultism:chalk_red}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: pentacles
+    x: -4
+    y: 7
     dependencies: [craies]
     title: {fr: "Lire un pentacle", en: "Reading a pentacle"}
     icon: occultism:chalk_gold
@@ -646,6 +788,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: autre_monde
+    x: -5
+    y: -5
+    hidden_lines: [dictionnaire]
     dependencies: [dictionnaire]
     title: {fr: "Le bois de l'autre monde", en: "Otherworld wood"}
     icon: occultism:otherworld_log
@@ -666,7 +811,9 @@ quests:
       - {type: item, item: "occultism:otherworld_ashes", count: 2}
 
   - id: pierre_autre
-    dependencies: [autre_monde]
+    x: 1
+    y: 3.5
+    dependencies: [obs_occultism_spirit_fire_2]
     title: {fr: "La pierre de l'autre monde", en: "Otherworld stone"}
     icon: occultism:otherstone
     description:
@@ -685,10 +832,11 @@ quests:
       - {type: item, item: naturesaura:infused_iron, count: 4}
 
   - id: stabilisateurs
-    dependencies: [controleur]
+    x: -8.5
+    y: -3
+    dependencies: [eziveus_spectral_compulsion]
     title: {fr: "Stabilisateurs de stockage", en: "Storage stabilizers"}
     icon: occultism:storage_stabilizer_tier1
-    shape: octagon
     description:
       fr:
         - "Chaque &estabilisateur&r agrandit la capacité de la matrice de stockage : quatre paliers, du plus modeste au plus grand. Posez-les contre le contrôleur d'esprits."
@@ -706,7 +854,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: occultism_storage_stabilizer_tier3
-    dependencies: [stabilisateurs]
+    x: -6.5
+    y: -3
+    dependencies: [sevira_s_permanent_confinement, strigeor_s_higher_binding, stabilisateurs]
+    hidden_lines: [sevira_s_permanent_confinement, strigeor_s_higher_binding]
     title: {fr: "Le stabilisateur de troisième palier", en: "The tier 3 stabilizer"}
     description:
       fr:
@@ -719,9 +870,11 @@ quests:
       - {type: item, item: occultism:spirit_attuned_gem, count: 4}
 
   - id: occultism_storage_stabilizer_tier4
-    dependencies: [occultism_storage_stabilizer_tier3]
+    x: -5.5
+    y: -3
+    dependencies: [uphyxes_inverted_tower, occultism_storage_stabilizer_tier3, occultism_iesnium_ore]
+    hidden_lines: [uphyxes_inverted_tower]
     title: {fr: "Le stabilisateur de quatrième palier", en: "The tier 4 stabilizer"}
-    size: 0.5
     description:
       fr:
         - "Le dernier palier réclame un rituel de &emarid&r : le stabilisateur précédent, un bloc d'iesnium, une balise et un cristal. Un investissement lourd, pour un rangement quasi sans limite."
@@ -734,7 +887,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: trou_ver
-    dependencies: [stabilisateurs]
+    x: -7.5
+    y: -1.5
+    dependencies: [eziveus_spectral_compulsion]
     title: {fr: "Le trou de ver stable", en: "The stable wormhole"}
     icon: occultism:stable_wormhole
     description:
@@ -754,7 +909,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: baguette_div
-    dependencies: [iesnium]
+    x: -1.5
+    y: 0.5
+    dependencies: [feu_spirituel]
+    hidden_lines: [feu_spirituel]
     title: {fr: "La baguette de divination", en: "The divination rod"}
     icon: occultism:divination_rod
     description:
@@ -773,7 +931,10 @@ quests:
       - {type: item, item: "occultism:iesnium_ingot", count: 2}
 
   - id: occultism_iesnium_ore
-    dependencies: [baguette_div]
+    x: 0
+    y: -3
+    dependencies: [strigeor_s_higher_binding]
+    hidden_lines: [strigeor_s_higher_binding]
     title: {fr: "Le minerai d'iesnium", en: "Iesnium ore"}
     description:
       fr:
@@ -786,11 +947,12 @@ quests:
       - {type: item, item: occultism:raw_iesnium, random_bonus: 3}
 
   - id: pioche_iesnium
-    dependencies: [iesnium]
+    x: 2
+    y: -3.5
+    dependencies: [occultism_iesnium_ore]
     optional: true
     title: {fr: "Pioche d'iesnium", en: "Iesnium pickaxe"}
     icon: occultism:iesnium_pickaxe
-    size: 0.5
     description:
       fr:
         - "La &epioche d'iesnium&r creuse plus vite que le fer et récupère du minerai d'autre-pierre sans l'abîmer. Les pioches infusées de l'esprit sont les suivantes."
@@ -808,7 +970,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: afrit
-    dependencies: [djinn]
+    x: 0
+    y: 8.5
+    dependencies: [abras_commanding_conjure]
     title: {fr: "L'afrit", en: "The afrit"}
     icon: occultism:book_of_binding_bound_afrit
     description:
@@ -827,9 +991,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: minecraft_wither_skeleton_skull
-    dependencies: [afrit]
+    x: 4
+    y: -6
+    dependencies: [osorin_s_unbound_calling]
     title: {fr: "Les crânes de wither", en: "Wither skeleton skulls"}
-    size: 0.5
     description:
       fr:
         - "Trois crânes de squelette wither, pris dans les forteresses du Nether, servent à certains rituels d'afrit, comme celui de la poussière de witherite. Un bon outil avec Pillage vous épargnera des heures."
@@ -842,11 +1007,13 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: marid_minerais
-    dependencies: [marid, magnetosphere:processeur, eveil:decode, synthese:synthese]
+    x: 7.5
+    y: -3
+    dependencies: [magnetosphere:processeur, eveil:decode, synthese:synthese, strigeor_s_higher_binding]
+    hidden_lines: [strigeor_s_higher_binding]
     optional: true
     title: {fr: "Les mineurs avancés", en: "Advanced miners"}
     icon: occultism:miner_marid_master
-    size: 0.5
     description:
       fr:
         - "Le &emineur marid&r est le plus puissant de la série : il extrait des minerais rares de la dimension miniature. Associez-le au puits dimensionnel et à un trou de ver pour un flux automatique."
@@ -865,11 +1032,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere5}
 
   - id: sac
-    dependencies: [liaison]
+    x: -8.5
+    y: 3.5
+    dependencies: [eziveus_spectral_compulsion]
     optional: true
     title: {fr: "Le sac de l'autre monde", en: "The otherworld satchel"}
     icon: occultism:satchel
-    size: 0.5
     description:
       fr:
         - "Le &esac&r est un petit coffre porté, aux cases décuplées par l'autre monde. Il remplace un sac à dos pour les premiers outils."
@@ -885,3 +1053,208 @@ quests:
       - {type: xp, amount: 40}
       - {type: item, item: "occultism:tallow", count: 4}
       - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: obs_occultism_spirit_fire_2
+    x: 0
+    y: 1.5
+    dependencies: [datura]
+    title: {fr: "Spiritfire", en: "Spiritfire"}
+    icon: occultism:spirit_fire
+    todo_text: "Spiritfire: Throw a Demon's Fruit on the ground and lit it with a flint and steel. This fire is used to transform items into another items."
+    tasks:
+      - {type: observation, to_observe: occultism:spirit_fire}
+    rewards:
+      - {type: item, item: occultism:datura, random_bonus: 3}
+
+  - id: hedyrin_s_lure
+    x: -2.5
+    y: 9.5
+    dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, craie_bols, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Hedyrin's Lure", en: "Hedyrin's Lure"}
+    todo_text: "Hedyrin's Lure: {image:ftbquests:textures/quests/occultism_hedyrin_lure.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: ihagan_s_enthrallment
+    x: 2.5
+    y: 9.5
+    dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, occultism_chalk_purple_impure, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Ihagan's Enthrallment", en: "Ihagan's Enthrallment"}
+    todo_text: "Ihagan's Enthrallment: {image:ftbquests:textures/quests/occultism_ihagan_enthrallment.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: abras_commanding_conjure
+    x: 0
+    y: 10
+    dependencies: [craie_bols_golden_sacrificial_bowl, craies, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Abras' Commanding Conjure", en: "Abras' Commanding Conjure"}
+    todo_text: "Abras' Commanding Conjure: {image:ftbquests:textures/quests/occultism_abras_commanding_conjure.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: occultism_butcher_knife
+    x: 3.5
+    y: 1.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Candles", en: "Candles"}
+    todo_text: "Candles: To craft Candles, you're going to need tallow, and to get Tallow you have to kill a cow, pig, sheep, horse or a llama with a Butcher Knife! Candles are very important for your ritual, you're gonna need those in bulk."
+    tasks:
+      - {type: item, item: occultism:butcher_knife}
+      - {type: item, item: occultism:tallow}
+
+  - id: uphyxes_inverted_tower
+    x: 7.5
+    y: 5.5
+    dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, craies, occultism_chalk_red_impure, occultism_butcher_knife, occultism_spirit_attuned_crystal, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craies, occultism_chalk_red_impure, occultism_spirit_attuned_crystal, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Uphyxes Inverted Tower", en: "Uphyxes Inverted Tower"}
+    todo_text: "Uphyxes Inverted Tower: {image:ftbquests:textures/quests/occultism_uphyxes_inverted_tower.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: strigeor_s_higher_binding
+    x: -7.5
+    y: 5.5
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_otherworld_ashes, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, occultism_spirit_attuned_crystal, craies, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_otherworld_ashes, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Strigeor's Higher Binding", en: "Strigeor's Higher Binding"}
+    todo_text: "Strigeor's Higher Binding: {image:ftbquests:textures/quests/occultism_strigeor_higher_binding.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: sevira_s_permanent_confinement
+    x: 9
+    y: 1
+    dependencies: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_chalk_purple_impure, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_chalk_purple_impure, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Sevira's Permanent Confinement", en: "Sevira's Permanent Confinement"}
+    todo_text: "Sevira's Permanent Confinement: {image:ftbquests:textures/quests/occultism_sevira_permanent_confinement.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: eziveus_spectral_compulsion
+    x: -9
+    y: 1
+    dependencies: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_butcher_knife, occultism_spirit_attuned_crystal, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, craies, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Eziveus' Spectral Compulsion", en: "Eziveus' Spectral Compulsion"}
+    todo_text: "Eziveus' Spectral Compulsion: {image:ftbquests:textures/quests/occultism_eziveu_spectral_compulsion.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: ophyx_calling
+    x: 6.5
+    y: -5.5
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_chalk_purple_impure, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_chalk_purple_impure, craie_bols, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Ophyx' Calling", en: "Ophyx' Calling"}
+    todo_text: "Ophyx' Calling: {image:ftbquests:textures/quests/occultism_ophyx_calling.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: aviar_s_circle
+    x: -6.5
+    y: -5.5
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Aviar's Circle", en: "Aviar's Circle"}
+    todo_text: "Aviar's Circle: {image:ftbquests:textures/quests/occultism_aviar_circle.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: abras_open_conjure
+    x: -3.5
+    y: -8
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols, occultism_chalk_purple_impure, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols, occultism_chalk_purple_impure]
+    title: {fr: "Abras' Open Conjure", en: "Abras' Open Conjure"}
+    todo_text: "Abras' Open Conjure: {image:ftbquests:textures/quests/occultism_abras_open_conjure.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: abras_conjure
+    x: 3.5
+    y: -8
+    dependencies: [craie_bols_golden_sacrificial_bowl, craie_bols, occultism_chalk_purple_impure, occultism_chalk_red_impure, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols, occultism_chalk_purple_impure, occultism_chalk_red_impure, occultism_butcher_knife]
+    title: {fr: "Abras' Conjure", en: "Abras' Conjure"}
+    todo_text: "Abras' Conjure: {image:ftbquests:textures/quests/occultism_abras_conjure.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: fatma_s_incentivized_attraction
+    x: -5
+    y: -7
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_chalk_red_impure, craies, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_chalk_red_impure, craies, craie_bols, occultism_butcher_knife, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Fatma's Incentivized Attraction", en: "Fatma's Incentivized Attraction"}
+    todo_text: "Fatma's Incentivized Attraction: {image:ftbquests:textures/quests/occultism_fatma_incentivized_attraction.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: osorin_s_unbound_calling
+    x: 5
+    y: -7
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_chalk_purple_impure, craie_bols, what_you_need_to_know_about_rituals_2]
+    hidden_lines: [occultism_chalk_purple_impure, craie_bols, what_you_need_to_know_about_rituals_2]
+    title: {fr: "Osorin's Unbound Calling", en: "Osorin's Unbound Calling"}
+    todo_text: "Osorin's Unbound Calling: {image:ftbquests:textures/quests/occultism_osorin_unbound_calling.png width:150 height:100 align:1}"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop}
+
+  - id: what_you_need_to_know_about_rituals_2
+    x: 0
+    y: -9
+    dependencies: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols]
+    hidden_lines: [craie_bols_golden_sacrificial_bowl, occultism_butcher_knife, craie_bols]
+    title: {fr: "What you need to know about Rituals.", en: "What you need to know about Rituals."}
+    todo_text: "What you need to know about Rituals.: In Occultism you have several types of ritual that use different materials. Depending on the rituals, you sometimes even need to make a sacrifice. In this Quest book I suggest you see, in pictures, all the available Occultism rituals, but I will not ask you to collect the materials to do so, you can see it directly in the \"Dictionary of Spirits\" which offers you to see the ghost blocks to build it, it's nice! For the placement of the bowls in your ritual, know that you can place them wherever you want provided that it is not more than 8 blocks from the golden bowl. Finally, the rituals take quite a long time to perform, so if you have a time in a bottle, don't hesitate to do some right-click shift !"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop, count: 8}
+
+  - id: here_is_the_procedure_to_follow_to_obtain_the
+    x: 0
+    y: 6.75
+    shape: ysora_console_hex
+    size: 1.5
+    dependencies: [ihagan_s_enthrallment]
+    hidden_lines: [ihagan_s_enthrallment]
+    title: {fr: "Here is the procedure to follow to obtain the", en: "Here is the procedure to follow to obtain the"}
+    todo_text: "Here is the procedure to follow to obtain the Shub Niggurath Familiar. {image:ftbquests:textures/quests/shub_niggurath.png width:150 height:100 align:1} You must first summon the Chimera Familiar. Then, you will need to detach the goat from your chimera using a golden apple. Bring the goat to a forest biome and give it the following ingredients: Black Dye, Flint and Eye of Ender. You have now a beautiful Shub Niggurath !"
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: croptopia:nougat}

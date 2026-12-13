@@ -1,0 +1,419 @@
+id: hostilenetworks
+group: technologie
+icon: hostilenetworks:sim_chamber
+order: 22
+title: {fr: "Hostile Neural Networks", en: "Hostile Neural Networks"}
+subtitle: {fr: "Simuler les créatures pour leurs butins", en: "Simulate creatures for their loot"}
+quests:
+  - id: hnn_chambre
+    x: 1.5
+    y: 0
+    legacy: "haute_technologie:hnn_chambre"
+    dependencies: [oritech:intro, eveil:decode]
+    title: {fr: "La chambre de simulation", en: "The simulation chamber"}
+    subtitle: {fr: "Tutoriel : Hostile Neural Networks", en: "Tutorial: Hostile Neural Networks"}
+    icon: hostilenetworks:sim_chamber
+    description:
+      fr:
+        - "Pourquoi chasser une créature quand on peut la simuler ? La &echambre de simulation&r fait tourner un &emodèle de données&r : un petit objet qui retient ce qu'une créature sait faire, et qui s'enrichit chaque fois que vous en tuez une, ou chaque fois qu'on la simule."
+        - ""
+        - "Le geste exact : un &emodèle vierge&r au creux de la main, tuez une créature de l'espèce voulue, et le modèle apprend. Puis il se glisse dans la chambre, avec de l'énergie, et la machine rend de quoi fabriquer des matières."
+      en:
+        - "Why hunt a creature when you can simulate it? The &esimulation chamber&r runs a &edata model&r: a small item that remembers what a creature can do, and grows each time you kill one, or each time it is simulated."
+        - ""
+        - "The exact motion: a &eblank model&r in hand, kill a creature of the wanted species, and the model learns. Then it slides into the chamber, with energy, and the machine returns what it takes to make materials."
+    tasks:
+      - {type: item, item: hostilenetworks:sim_chamber}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model, count: 2}
+      - {type: xp, amount: 60}
+
+  - id: hnn_chambre_blank_data_model
+    x: 5.5
+    y: -1
+    hidden_lines: [hnn_chambre]
+    dependencies: [hnn_chambre]
+    title: {fr: "Cadre de modèle", en: "Model Framework"}
+    todo_text: "Cadre de modèle : quête découpée de « La chambre de simulation », texte à écrire"
+    tasks:
+      - {type: item, item: hostilenetworks:blank_data_model, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: hnn_chambre_deep_learner
+    x: 6.5
+    y: -1
+    dependencies: [hnn_chambre_blank_data_model]
+    title: {fr: "Apprenant profond", en: "Deep Learner"}
+    todo_text: "Apprenant profond : quête découpée de « La chambre de simulation », texte à écrire"
+    tasks:
+      - {type: item, item: hostilenetworks:deep_learner}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: hnn_fabricateur
+    x: 0
+    y: -1.5
+    legacy: "haute_technologie:hnn_fabricateur"
+    dependencies: [hnn_chambre]
+    title: {fr: "Le fabricateur de butin", en: "The loot fabricator"}
+    subtitle: {fr: "Tutoriel : des prédictions aux objets", en: "Tutorial: from predictions to items"}
+    icon: hostilenetworks:loot_fabricator
+    description:
+      fr:
+        - "La simulation produit des &eprédictions&r : de petits cristaux d'information. Le &efabricateur de butin&r les consomme pour fabriquer les objets qu'une créature laisserait à sa mort."
+        - ""
+        - "Le geste exact : posez une &edirective&r dans le fabricateur pour choisir l'objet. Une prédiction par objet. Chaque prédiction coûte un tour de simulation, donc un peu d'énergie : prévoyez des réserves."
+      en:
+        - "Simulation produces &epredictions&r: small crystals of information. The &eloot fabricator&r consumes them to make the items a creature would leave when it dies."
+        - ""
+        - "The exact motion: place a &edirective&r in the fabricator to choose the item. One prediction per item. Each prediction costs a simulation turn, hence some energy: plan for reserves."
+    tasks:
+      - {type: item, item: hostilenetworks:loot_fabricator}
+    rewards:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 8}
+
+  - id: hnn_fabricateur_fab_directive
+    x: 0
+    y: -2.5
+    dependencies: [hnn_fabricateur]
+    title: {fr: "Directive de fabrication", en: "Fabrication Directive"}
+    todo_text: "Directive de fabrication : quête découpée de « Le fabricateur de butin », texte à écrire"
+    tasks:
+      - {type: item, item: hostilenetworks:fab_directive}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: hnn_fabricateur_overworld_prediction
+    x: 3
+    y: 1
+    dependencies: [hnn_modeles]
+    title: {fr: "Prédiction généralisée du monde supérieur", en: "Generalized Overworld Prediction"}
+    todo_text: "Prédiction généralisée du monde supérieur : quête découpée de « Le fabricateur de butin », texte à écrire"
+    tasks:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: hnn_usine
+    x: -1.5
+    y: -1.5
+    legacy: "haute_technologie:hnn_usine"
+    dependencies: [hnn_fabricateur]
+    title: {fr: "L'élevage virtuel", en: "Virtual farming"}
+    subtitle: {fr: "Usine : 128 perles d'Ender", en: "Factory: 128 ender pearls"}
+    icon: minecraft:ender_pearl
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Cent vingt-huit perles d'Ender. Le combineur d'Alchemistry n'en fabrique plus : les enderman restent sur Ysora, mais personne n'a envie d'en chasser des centaines. La simulation oui."
+        - ""
+        - "Un modèle d'enderman au niveau supérieur, une chambre, un fabricateur, des câbles. Plusieurs prédictions par perle, et un rythme qui permet de l'automatiser. C'est l'exemple de ce que la haute technologie sait faire : remplacer la chasse par une machine."
+      en:
+        - "One hundred twenty-eight ender pearls. Alchemistry's combiner no longer makes them: endermen remain on Ysora, but nobody wants to hunt hundreds. Simulation does."
+        - ""
+        - "A higher-level enderman model, a chamber, a fabricator, cables. Several predictions per pearl, and a rhythm that lets you automate it. It is the example of what high technology can do: replace hunting with a machine."
+    tasks:
+      - {type: item, item: minecraft:ender_pearl, count: 128}
+    rewards:
+      - {type: item, item: hostilenetworks:prediction_matrix}
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere5}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: hnn_matrice
+    x: 1.5
+    y: 1
+    legacy: "haute_technologie:hnn_matrice"
+    dependencies: [hnn_chambre]
+    title: {fr: "La matrice de prédiction", en: "The prediction matrix"}
+    icon: hostilenetworks:prediction_matrix
+    description:
+      fr:
+        - "La &ematrice de prédiction&r est le carburant de la chambre de simulation : chaque cycle en consomme une. Le &ecadre de machine&r en donne plusieurs avec de la poussière, de l'obsidienne et des cristaux."
+        - ""
+        - "Produisez-en une pile avant de lancer un long entraînement."
+      en:
+        - "The &eprediction matrix&r is the simulation chamber's fuel: each cycle uses one. A &emachine frame&r gives several with dust, obsidian and crystals."
+        - ""
+        - "Produce a stack before starting a long training run."
+    tasks:
+      - {type: item, item: "hostilenetworks:prediction_matrix", count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_modeles
+    x: 3
+    y: 0
+    dependencies: [hnn_chambre_blank_data_model, hnn_chambre]
+    hidden_lines: [hnn_chambre_blank_data_model]
+    legacy: "haute_technologie:hnn_modeles"
+    title: {fr: "Les modèles de données", en: "Data models"}
+    icon: hostilenetworks:data_model
+    description:
+      fr:
+        - "Un &emodèle de données&r s'entraîne sur une créature : 4 niveaux, de « faible » à « pleine précision ». Chaque niveau améliore le butin du fabricateur de loot."
+        - ""
+        - "Choisissez d'abord les créatures qui lâchent des perles ou des os : ce sont les plus rentables."
+      en:
+        - "A &edata model&r trains on a creature: 4 tiers, from \"faint\" to \"self-aware\". Each tier improves the loot fabricator's output."
+        - ""
+        - "Pick creatures that drop pearls or bones first: they pay off best."
+    tasks:
+      - {type: item, item: "hostilenetworks:data_model"}
+      - {type: item, item: "hostilenetworks:blank_data_model", count: 2}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_centre
+    x: 0
+    y: -0.5
+    legacy: "haute_technologie:hnn_centre"
+    dependencies: [hnn_fabricateur]
+    optional: true
+    title: {fr: "Le centre de données", en: "The data center"}
+    icon: hostilenetworks:data_center
+    description:
+      fr:
+        - "Le &ecentre de données&r range vos modèles et les entraîne en arrière-plan avec de l'énergie. Pas besoin de rester devant la chambre."
+        - ""
+        - "Un port d'entrée/sortie permet de l'alimenter avec un réseau."
+      en:
+        - "The &edata center&r stores your models and trains them in the background using energy. No need to stay at the chamber."
+        - ""
+        - "An I/O port lets you feed it from a network."
+    tasks:
+      - {type: item, item: "hostilenetworks:data_center"}
+      - {type: item, item: "hostilenetworks:data_center_io_port"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_predictions
+    x: 4
+    y: 1
+    dependencies: [hnn_chambre_blank_data_model, hnn_chambre]
+    hidden_lines: [hnn_chambre, hnn_chambre_blank_data_model]
+    legacy: "haute_technologie:hnn_predictions"
+    optional: true
+    title: {fr: "Prédictions de dimension", en: "Dimension predictions"}
+    icon: hostilenetworks:nether_prediction
+    description:
+      fr:
+        - "Une &eprédiction&r (surface, Nether, End, Sylve) active le butin de sa dimension dans le fabricateur. Les modèles de créatures du Nether demandent la prédiction du Nether."
+        - ""
+        - "Choisissez la prédiction selon les ressources que vous voulez."
+      en:
+        - "A &eprediction&r (overworld, Nether, End, Sylve) unlocks that dimension's loot in the fabricator. Nether creature models need the Nether prediction."
+        - ""
+        - "Pick the prediction by the resources you want."
+    tasks:
+      - {type: item, item: "hostilenetworks:overworld_prediction"}
+      - {type: item, item: "hostilenetworks:nether_prediction"}
+      - {type: item, item: "hostilenetworks:end_prediction"}
+      - {type: item, item: "hostilenetworks:twilight_prediction"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: custommachinery_custom_machine_item
+    x: 0.5
+    y: 0.5
+    legacy: "haute_technologie:custommachinery_custom_machine_item"
+    dependencies: [hnn_chambre]
+    title: {fr: "Le Deep Learner", en: "The Deep Learner"}
+    subtitle: {fr: "Réseaux neuronaux : le boîtier", en: "Neural networks: the case"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &eDeep Learner&r accueille jusqu'à quatre modèles de données. Gardez-le dans votre inventaire : chaque créature tuée y apprend un peu plus à votre modèle."
+      en:
+        - "The &eDeep Learner&r holds up to four data models. Keep it in your inventory: every creature killed teaches your model a little more."
+    tasks:
+      - {type: item, item: hostilenetworks:deep_learner}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: hnn_paisibles
+    x: 3
+    y: -1
+    legacy: "haute_technologie:hnn_paisibles"
+    dependencies: [hnn_modeles]
+    title: {fr: "Les modèles paisibles", en: "Peaceful models"}
+    subtitle: {fr: "Abeille, panda, tortue", en: "Bee, panda, turtle"}
+    description:
+      fr:
+        - "Ysora a ajouté trois modèles de données inoffensifs : l'&eabeille&r, le &epanda&r et la &etortue&r. Leur simulation rend des prédictions du monde ordinaire, et le fabricant de butin les transforme en miel, bambou ou algues."
+        - ""
+        - "Un bon entraînement pour la chambre avant de s'attaquer aux dimensions étrangères."
+      en:
+        - "Ysora added three harmless data models: the &ebee&r, the &epanda&r and the &eturtle&r. Simulating them yields overworld predictions, and the loot fabricator turns those into honey, bamboo or kelp."
+        - ""
+        - "Good practice for the chamber before tackling foreign dimensions."
+    tasks:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model}
+      - {type: xp, amount: 40}
+
+  - id: hnn_undergarden
+    x: 3
+    y: -2.5
+    hidden_lines: [hnn_modeles]
+    legacy: "haute_technologie:hnn_undergarden"
+    dependencies: [hnn_modeles]
+    title: {fr: "Les modèles de l'Undergarden", en: "Undergarden models"}
+    subtitle: {fr: "Douze créatures des profondeurs", en: "Twelve creatures of the deep"}
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "L'Undergarden compte douze modèles de données propres à Ysora : rotlings, munchers, gloompers, mogs, sploogies et leurs cousins. Leur simulation produit une &eprédiction de l'Undergarden&r, que le fabricant de butin consomme."
+        - ""
+        - "Tuez quelques-unes de ces créatures avec le Deep Learner dans l'inventaire pour monter leurs modèles."
+      en:
+        - "The Undergarden has twelve data models unique to Ysora: rotlings, munchers, gloompers, mogs, sploogies and their cousins. Simulating them produces an &eUndergarden prediction&r, which the loot fabricator consumes."
+        - ""
+        - "Kill a few of these creatures with the Deep Learner in your inventory to level their models."
+    tasks:
+      - {type: kill, entity: undergarden:rotling, count: 3}
+      - {type: kill, entity: undergarden:muncher, count: 3}
+      - {type: kill, entity: undergarden:gloomper, count: 3}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model, count: 2}
+      - {type: xp, amount: 60}
+
+  - id: hnn_undergarden_gardiens
+    x: 3
+    y: -4
+    legacy: "haute_technologie:hnn_undergarden_gardiens"
+    dependencies: [hnn_undergarden]
+    title: {fr: "Brutes et gardiens des profondeurs", en: "Brutes and guardians of the deep"}
+    subtitle: {fr: "Undergarden : les costauds", en: "Undergarden: the heavies"}
+    description:
+      fr:
+        - "Les modèles les plus rares de l'Undergarden sont ceux de ses colosses : brutes, stoneborns et gardien oublié. Ils exigent plus de victoires pour progresser, mais leurs prédictions rapportent davantage."
+      en:
+        - "The rarest Undergarden models belong to its giants: brutes, stoneborns and the forgotten guardian. They need more victories to level up, but their predictions pay better."
+    tasks:
+      - {type: kill, entity: undergarden:brute, count: 2}
+      - {type: kill, entity: undergarden:stoneborn, count: 1}
+      - {type: kill, entity: undergarden:forgotten_guardian, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+      - {type: xp, amount: 80}
+
+  - id: hnn_infernal
+    x: 4
+    y: 0
+    legacy: "haute_technologie:hnn_infernal"
+    dependencies: [hnn_modeles]
+    title: {fr: "Les modèles d'Infernal Expansion", en: "Infernal Expansion models"}
+    subtitle: {fr: "Cinq habitants du Nether", en: "Five Nether dwellers"}
+    description:
+      fr:
+        - "Cinq créatures d'Infernal Expansion ont leur modèle : aveuglette, phalène de soie, moustique luisant, voline et scarabée distordu. Leurs prédictions sont celles du Nether, et rapportent leur butin de braise et de lueur."
+        - ""
+        - "Chassez-les dans les contrées infernales avec le Deep Learner sur vous."
+      en:
+        - "Five Infernal Expansion creatures have their own model: blindsight, glowsilk moth, glowsquito, voline and warp beetle. Their predictions are Nether ones, and yield ember and glow loot."
+        - ""
+        - "Hunt them in the infernal lands with the Deep Learner on you."
+    tasks:
+      - {type: kill, entity: infernalexp:glowsquito, count: 3}
+      - {type: kill, entity: infernalexp:warpbeetle, count: 3}
+      - {type: kill, entity: infernalexp:voline, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:nether_prediction, count: 4}
+      - {type: xp, amount: 60}
+
+  - id: hnn_cataclysm
+    x: 1.5
+    y: -2.5
+    legacy: "haute_technologie:hnn_cataclysm"
+    dependencies: [hnn_fabricateur]
+    title: {fr: "Les modèles de Cataclysm", en: "Cataclysm models"}
+    subtitle: {fr: "Les boss infernaux", en: "The infernal bosses"}
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "Les boss de Cataclysm ont eux aussi un modèle : Ignis, la Monstruosité de Netherite et leurs semblables. Leur simulation donne une &eprédiction de Cataclysm&r, matière rare du fabricant de butin."
+        - ""
+        - "Il faut d'abord les vaincre une fois pour que le modèle ait un sens."
+      en:
+        - "Cataclysm's bosses have a model too: Ignis, the Netherite Monstrosity and their kin. Simulating them gives a &eCataclysm prediction&r, a rare input for the loot fabricator."
+        - ""
+        - "You have to defeat them once first for the model to mean anything."
+    tasks:
+      - {type: kill, entity: cataclysm:ignis, count: 1}
+      - {type: kill, entity: cataclysm:netherite_monstrosity, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:nether_prediction, count: 8}
+      - {type: xp, amount: 100}
+
+  - id: hnn_gardien_ender
+    x: 1.5
+    y: -3.5
+    legacy: "haute_technologie:hnn_gardien_ender"
+    dependencies: [hnn_cataclysm]
+    title: {fr: "Le Gardien de l'Ender", en: "The Ender Guardian"}
+    subtitle: {fr: "Boss du bout de l'Ender", en: "Boss at the End"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &eGardien de l'Ender&r clôt la liste de Cataclysm. Son modèle livre des prédictions de l'End, de quoi nourrir longtemps votre ferme virtuelle."
+      en:
+        - "The &eEnder Guardian&r closes Cataclysm's list. Its model yields End predictions, enough to feed your virtual farm for a long time."
+    tasks:
+      - {type: kill, entity: cataclysm:ender_guardian, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:end_prediction, count: 4}
+
+  - id: hnn_gaia
+    x: -1
+    y: -2.5
+    legacy: "haute_technologie:hnn_gaia"
+    dependencies: [hnn_fabricateur]
+    title: {fr: "Le gardien de Botania", en: "The Botania guardian"}
+    subtitle: {fr: "Un boss de fleurs", en: "A boss of flowers"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le gardien de Gaïa de Botania a aussi son modèle de données. Le vaincre une fois, puis l'entraîner : ses prédictions sont les plus riches du monde ordinaire."
+      en:
+        - "Botania's Gaia guardian also has a data model. Defeat it once, then train on it: its predictions are the richest of the ordinary world."
+    tasks:
+      - {type: kill, entity: botania:doppleganger, count: 1}
+    rewards:
+      - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
+
+  - id: custommachinery_custom_machine_item_2
+    x: 1.5
+    y: -1
+    dependencies: [hnn_chambre]
+    title: {fr: "Custom Machine Item", en: "Custom Machine Item"}
+    todo_text: "Custom Machine Item: Model Evolution allows you to evolve your data models. When you look at the crafts available on a data model in JEI, you must Shift on your model to see his tier and therefore find the right craft to upgrade your Faulty models to Basic, from Basic to Advanced, Advanced to Superior and finally from Superior to Self Aware."
+    tasks:
+      - {type: item, item: custommachinery:custom_machine_item}
+    rewards:
+      - {type: item, item: custommachinery:custom_machine_item}
+
+  - id: important_message_regarding_the_hostile_neural
+    x: 5.5
+    y: -2
+    shape: ysora_console_hex
+    dependencies: [hnn_chambre]
+    hidden_lines: [hnn_chambre]
+    title: {fr: "Important message regarding the Hostile Neural", en: "Important message regarding the Hostile Neural"}
+    icon: architects_palette:hazard_sign
+    todo_text: "Important message regarding the Hostile Neural Networks mod. As you can see, we are on a “TS Edition” made by Veydiz. This version allows me to control the evolution of your data models and therefore change the way in which you will be able to upgrade your data models. To understand how to upgrade your data models, read the quest “Model Evolution”."
+    tasks:
+      - {type: checkmark}

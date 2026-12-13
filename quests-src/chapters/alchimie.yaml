@@ -2,15 +2,15 @@ id: alchimie
 group: technologie
 icon: alchemistry:dissolver
 order: 16
-title: {fr: "L'atome en main", en: "The atom in hand"}
+title: {fr: "Alchemistry", en: "Alchemistry"}
 subtitle: {fr: "Alchemistry : dissolveur, combineur, compacteur, fission et fusion", en: "Alchemistry: dissolver, combiner, compactor, fission and fusion"}
 quests:
   - id: intro
+    x: -3.5
+    y: 0.5
     dependencies: [magnetosphere:processeur]
     title: {fr: "L'atome en main", en: "The atom in hand"}
     icon: alchemistry:dissolver
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Alchemistry décompose la matière en éléments et la recompose. Un bloc passe au &edissolveur&r et en sort des éléments (carbone, fer, silicium...), qui se recombinent ensuite dans le &ecombineur&r."
@@ -29,6 +29,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: dissolveur
+    x: -1.5
+    y: 4
     dependencies: [intro]
     title: {fr: "Le dissolveur", en: "The dissolver"}
     icon: alchemistry:dissolver
@@ -50,9 +52,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_iron
-    dependencies: [dissolveur]
+    x: -3.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le fer", en: "Iron"}
-    shape: octagon
     description:
       fr:
         - "Un lingot de fer passé au dissolveur rend seize atomes de fer. C'est l'élément le plus facile à obtenir : faites-en une réserve, beaucoup de composés en demandent."
@@ -65,7 +69,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_manganese
-    dependencies: [chemlib_iron]
+    x: -4.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le manganèse", en: "Manganese"}
     description:
       fr:
@@ -78,7 +85,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tungsten
-    dependencies: [chemlib_iron]
+    x: -5.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le tungstène", en: "Tungsten"}
     description:
       fr:
@@ -91,9 +101,11 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lutetium
-    dependencies: [chemlib_tungsten]
+    x: 5.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le lutécium", en: "Lutetium"}
-    size: 0.5
     description:
       fr:
         - "Le lutécium est une terre rare, la plus lourde de sa famille. Rare en pratique aussi : réservez-le pour les recettes qui le réclament."
@@ -106,9 +118,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_copper
-    dependencies: [dissolveur]
+    x: -0.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le cuivre", en: "Copper"}
-    shape: octagon
     description:
       fr:
         - "Même geste que pour le fer : un lingot de cuivre au dissolveur rend seize atomes. Le cuivre entre dans les oxydes, les sulfates et les carbonates du combineur."
@@ -121,7 +135,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_zinc
-    dependencies: [chemlib_copper]
+    x: 0.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le zinc", en: "Zinc"}
     description:
       fr:
@@ -134,6 +151,8 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: combineur
+    x: -1.5
+    y: 1.5
     dependencies: [dissolveur]
     title: {fr: "Le combineur", en: "The combiner"}
     icon: alchemistry:combiner
@@ -153,6 +172,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: compacteur
+    x: 0.5
+    y: 0.5
     dependencies: [dissolveur]
     title: {fr: "Le compacteur", en: "The compactor"}
     icon: alchemistry:compactor
@@ -171,10 +192,11 @@ quests:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
 
   - id: atomiseur
+    x: -0.5
+    y: 1
     dependencies: [dissolveur]
     title: {fr: "L'atomiseur et le liquéfacteur", en: "The atomizer and liquifier"}
     icon: alchemistry:atomizer
-    shape: octagon
     description:
       fr:
         - "L'&eatomiseur&r change un fluide en éléments et le &eliquéfacteur&r fait l'inverse. Utile pour passer d'un bidon d'eau à un stock d'hydrogène et d'oxygène."
@@ -192,7 +214,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_hydrogen
-    dependencies: [atomiseur]
+    x: -10.5
+    y: -10.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'hydrogène", en: "Hydrogen"}
     description:
       fr:
@@ -205,7 +230,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_oxygen
-    dependencies: [atomiseur]
+    x: 4.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'oxygène", en: "Oxygen"}
     description:
       fr:
@@ -218,7 +246,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_nitrogen
-    dependencies: [atomiseur]
+    x: 3.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'azote", en: "Nitrogen"}
     description:
       fr:
@@ -231,7 +262,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_xenon
-    dependencies: [atomiseur]
+    x: 6.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le xénon", en: "Xenon"}
     description:
       fr:
@@ -244,7 +278,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_radon
-    dependencies: [chemlib_xenon]
+    x: 6.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le radon", en: "Radon"}
     description:
       fr:
@@ -257,9 +294,11 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_oganesson
-    dependencies: [chemlib_radon]
+    x: 6.5
+    y: -4.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'oganesson", en: "Oganesson"}
-    size: 0.5
     description:
       fr:
         - "L'oganesson ferme la colonne des gaz rares, et le tableau avec elle. Un souffle de dragon au dissolveur en rend huit : un trophée de plus pour votre capsule d'éléments."
@@ -272,7 +311,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_sulfur
-    dependencies: [chemlib_oxygen]
+    x: 4.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le soufre", en: "Sulfur"}
     description:
       fr:
@@ -285,7 +327,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lithium
-    dependencies: [chemlib_hydrogen]
+    x: -10.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le lithium", en: "Lithium"}
     description:
       fr:
@@ -298,9 +343,11 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_magnesium
-    dependencies: [chemlib_lithium]
+    x: -9.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le magnésium", en: "Magnesium"}
-    size: 0.5
     description:
       fr:
         - "Léger, brillant et brûlant d'une flamme vive : le magnésium est un métal léger de plus à ranger près de son voisin lithium. Un lingot au dissolveur suffit."
@@ -313,11 +360,14 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fission_alch
+    x: 1.5
+    y: -0.75
+    shape: ysora_console_hex
+    size: 1.5
+    hidden_lines: [combineur]
     dependencies: [combineur, magnetosphere:bobine]
     title: {fr: "Fission atomique", en: "Atomic fission"}
     icon: alchemistry:fission_chamber_controller
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "La &echambre de fission&r est un multibloc : un contrôleur, un noyau, du verre de réacteur et des entrées/sorties. Elle sépare un noyau lourd en deux plus légers, avec de l'énergie à la clé."
@@ -335,12 +385,14 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fusion_alch
+    x: -4.5
+    y: -0.75
+    shape: ysora_console_hex
+    size: 1.5
     dependencies: [fission_alch]
     optional: true
     title: {fr: "Fusion atomique", en: "Atomic fusion"}
     icon: alchemistry:fusion_chamber_controller
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "La &echambre de fusion&r rejoint deux petits noyaux en un plus gros et rend de l'énergie. Plus chère à monter, elle crée les éléments lourds."
@@ -358,6 +410,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: boitier
+    x: 3
+    y: -0.75
     dependencies: [fission_alch]
     title: {fr: "Boîtiers et verre de réacteur", en: "Casings and reactor glass"}
     icon: alchemistry:reactor_casing
@@ -378,3 +432,1432 @@ quests:
       - {type: item, item: "alchemistry:reactor_energy"}
     rewards:
       - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
+
+  - id: al_dissolveur
+    x: -12.5
+    y: -5.5
+    legacy: "haute_technologie:al_dissolveur"
+    dependencies: [oritech:intro]
+    title: {fr: "Le dissolveur", en: "The dissolver"}
+    subtitle: {fr: "Tutoriel : de l'objet aux éléments", en: "Tutorial: from item to elements"}
+    icon: alchemistry:dissolver
+    description:
+      fr:
+        - "&eAlchemistry&r voit la matière comme des éléments. Le &edissolveur&r reçoit un objet (un lingot de fer, un bloc de pierre) et rend ses éléments sous forme d'items : du fer, du carbone, du silicium, selon sa composition."
+        - ""
+        - "La machine demande un processeur ionique au centre : le dissolveur ne se contente pas de broyer, il comprend ce qu'il défait. Branchez-le en énergie, glissez un objet, regardez le résultat dans la fenêtre de sortie."
+      en:
+        - "&eAlchemistry&r sees matter as elements. The &edissolver&r receives an item (an iron ingot, a block of stone) and returns its elements as items: iron, carbon, silicon, depending on composition."
+        - ""
+        - "The machine calls for an ionic processor at the centre: the dissolver does not simply grind, it understands what it undoes. Connect power, slide in an item, watch the result in the output window."
+    tasks:
+      - {type: item, item: alchemistry:dissolver}
+    rewards:
+      - {type: item, item: chemlib:iron, count: 8}
+
+  - id: al_combineur
+    x: -12.5
+    y: -6.5
+    legacy: "haute_technologie:al_combineur"
+    dependencies: [al_dissolveur]
+    title: {fr: "Le combineur", en: "The combiner"}
+    subtitle: {fr: "Tutoriel : recomposer", en: "Tutorial: recomposing"}
+    icon: alchemistry:combiner
+    description:
+      fr:
+        - "Le &ecombineur&r fait l'inverse : on lui donne des éléments disposés selon un motif, il rend l'objet. C'est une &erecette en grille&r à poser dans son menu, avec des éléments à la place des matières."
+        - ""
+        - "Le pack l'a restreint : il ne fabrique plus l'étoile du Nether, la perle de l'Ender, la carapace de shulker ni le crâne de wither. Ces matières se gagnent ailleurs. Pour tout le reste, il reste très généreux."
+      en:
+        - "The &ecombiner&r does the opposite: you give it elements laid out in a pattern, it returns the item. It is a &egrid recipe&r placed in its menu, with elements in place of materials."
+        - ""
+        - "The pack restricted it: it no longer makes the nether star, ender pearl, shulker shell or wither skeleton skull. Those are earned elsewhere. For everything else, it stays very generous."
+    tasks:
+      - {type: item, item: alchemistry:combiner}
+    rewards:
+      - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
+
+  - id: al_atomiseur
+    x: -2.5
+    y: 1
+    hidden_lines: [al_combineur]
+    legacy: "haute_technologie:al_atomiseur"
+    dependencies: [al_combineur]
+    title: {fr: "Changer d'état", en: "Changing state"}
+    subtitle: {fr: "Tutoriel : liquéfieur, atomiseur, compacteur", en: "Tutorial: liquifier, atomizer, compactor"}
+    icon: alchemistry:atomizer
+    description:
+      fr:
+        - "Trois machines pour changer la forme d'un élément. Le &eliquéfieur&r fond, l'&eatomiseur&r vaporise, le &ecompacteur&r presse. Elles ne changent pas la matière, seulement la façon dont on peut la transporter."
+        - ""
+        - "Un élément liquide passe par un tuyau, un élément pressé se range en bloc. Choisissez la forme qui convient au chemin de votre usine : le bon état évite un goulot."
+      en:
+        - "Three machines to change an element's shape. The &eliquifier&r melts, the &eatomizer&r vaporizes, the &ecompactor&r presses. They do not change matter, only how it can be carried."
+        - ""
+        - "A liquid element goes through a pipe, a pressed one is stored as a block. Pick the form that suits your factory's path: the right state avoids a bottleneck."
+    tasks:
+      - {type: item, item: alchemistry:liquifier}
+    rewards:
+      - {type: item, item: alchemistry:reactor_glass, count: 4, random_bonus: 2}
+
+  - id: al_atomiseur_atomizer
+    x: -2.5
+    y: 0
+    dependencies: [al_atomiseur]
+    title: {fr: "Atomiseur", en: "Atomizer"}
+    todo_text: "Atomiseur : quête découpée de « Changer d'état », texte à écrire"
+    tasks:
+      - {type: item, item: alchemistry:atomizer}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_atomiseur_compactor
+    x: -1.5
+    y: 0
+    dependencies: [al_atomiseur_atomizer]
+    title: {fr: "Compactor", en: "Compactor"}
+    todo_text: "Compactor : quête découpée de « Changer d'état », texte à écrire"
+    tasks:
+      - {type: item, item: alchemistry:compactor}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_usine
+    x: 2.5
+    y: -9.5
+    dependencies: [oritech:matiere, intro]
+    hidden_lines: [intro]
+    legacy: "haute_technologie:al_usine"
+    title: {fr: "L'usine à éléments", en: "The element factory"}
+    subtitle: {fr: "Usine : 256 carbone et 256 silicium", en: "Factory: 256 carbon and 256 silicon"}
+    icon: chemlib:silicon
+    description:
+      fr:
+        - "Deux cent cinquante-six unités de carbone, deux cent cinquante-six de silicium. Le carbone vient du charbon, le silicium du sable : vous dissolvez les deux en continu et les stockez en pile."
+        - ""
+        - "Pourquoi autant ? Parce qu'un seul circuit de la haute technologie consomme plusieurs dizaines de ces éléments, et qu'une chaîne qui réclame deux cents pièces à la main finit abandonnée. Un dissolveur qui tourne et un tiroir qui se remplit règlent la question."
+      en:
+        - "Two hundred fifty-six units of carbon, two hundred fifty-six of silicon. Carbon comes from coal, silicon from sand: you dissolve both continuously and store them in a pile."
+        - ""
+        - "Why so many? Because a single high-tech circuit consumes dozens of these elements, and a chain asking for two hundred pieces by hand ends up abandoned. A running dissolver and a filling drawer settle the matter."
+    tasks:
+      - {type: item, item: chemlib:carbon, count: 256}
+    rewards:
+      - {type: item, item: chemlib:sulfur, count: 32}
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: al_usine_silicon
+    x: 2.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Silicon", en: "Silicon"}
+    todo_text: "Silicon : quête découpée de « L'usine à éléments », texte à écrire"
+    tasks:
+      - {type: item, item: chemlib:silicon, count: 256}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_fission
+    x: 2.5
+    y: -10.5
+    legacy: "haute_technologie:al_fission"
+    dependencies: [al_usine]
+    title: {fr: "La chambre de fission", en: "The fission chamber"}
+    subtitle: {fr: "Tutoriel : réacteur d'Alchemistry", en: "Tutorial: Alchemistry reactor"}
+    icon: alchemistry:fission_chamber_controller
+    description:
+      fr:
+        - "La &echambre de fission&r d'Alchemistry coupe un élément en deux plus petits. Un multibloc : un &econtrôleur&r, un &ecœur de fission&r au milieu, des &eparois&r, une &eentrée&r d'éléments, une &esortie&r, et un &eport d'énergie&r."
+        - ""
+        - "Elle consomme de l'énergie au lieu d'en produire : c'est un outil pour fabriquer des éléments rares, pas une centrale. L'élément que vous voulez, vous le faites en découpant un plus gros."
+      en:
+        - "Alchemistry's &efission chamber&r splits an element into two smaller ones. A multiblock: a &econtroller&r, a &efission core&r in the middle, &ecasing&r, an element &einput&r, an &eoutput&r, and an &eenergy port&r."
+        - ""
+        - "It consumes energy instead of producing it: it is a tool for making rare elements, not a power plant. The element you want, you make by splitting a bigger one."
+    tasks:
+      - {type: item, item: alchemistry:fission_chamber_controller}
+    rewards:
+      - {type: item, item: alchemistry:reactor_glass, count: 4}
+      - {type: xp, amount: 55}
+
+  - id: al_fission_fission_core
+    x: 2.5
+    y: -11.5
+    dependencies: [al_fission]
+    title: {fr: "Cœur de chambre à fission", en: "Fission Core"}
+    todo_text: "Cœur de chambre à fission : quête découpée de « La chambre de fission », texte à écrire"
+    tasks:
+      - {type: item, item: alchemistry:fission_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_fission_reactor_casing
+    x: 2.5
+    y: -12.5
+    dependencies: [al_fission_fission_core]
+    title: {fr: "Reactor Casing", en: "Reactor Casing"}
+    todo_text: "Reactor Casing : quête découpée de « La chambre de fission », texte à écrire"
+    tasks:
+      - {type: item, item: alchemistry:reactor_casing, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_fusion
+    x: 1.5
+    y: -10.5
+    legacy: "haute_technologie:al_fusion"
+    dependencies: [al_fission]
+    title: {fr: "La chambre de fusion", en: "The fusion chamber"}
+    subtitle: {fr: "Tutoriel : fusionner des éléments", en: "Tutorial: fusing elements"}
+    icon: alchemistry:fusion_chamber_controller
+    description:
+      fr:
+        - "La &echambre de fusion&r est la sœur de la fission : elle réunit deux éléments pour faire un plus gros. Même squelette de multibloc, avec un &econtrôleur de fusion&r et un &ecœur de fusion&r."
+        - ""
+        - "Elle consomme beaucoup plus d'énergie, et demande deux entrées bien réglées. C'est le chemin pour les éléments lourds : or, platine, uranium. Chaque réglage compte : vérifiez le menu avant d'allumer."
+      en:
+        - "The &efusion chamber&r is fission's sister: it joins two elements into a bigger one. Same multiblock skeleton, with a &efusion controller&r and a &efusion core&r."
+        - ""
+        - "It consumes far more energy, and needs two well-set inputs. It is the path for heavy elements: gold, platinum, uranium. Every setting counts: check the menu before you ignite."
+    tasks:
+      - {type: item, item: alchemistry:fusion_chamber_controller}
+    rewards:
+      - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
+
+  - id: al_fusion_fusion_core
+    x: 1.5
+    y: -11.5
+    dependencies: [al_fusion]
+    title: {fr: "Cœur de chambre à fusion", en: "Fusion Core"}
+    todo_text: "Cœur de chambre à fusion : quête découpée de « La chambre de fusion », texte à écrire"
+    tasks:
+      - {type: item, item: alchemistry:fusion_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: chemlib_sodium
+    x: -10.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Sodium", en: "Sodium"}
+    todo_text: "Sodium"
+    tasks:
+      - {type: item, item: chemlib:sodium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_chlorine
+    x: 5.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Chlorine", en: "Chlorine"}
+    todo_text: "Chlorine"
+    tasks:
+      - {type: item, item: chemlib:chlorine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_strontium
+    x: -9.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Strontium", en: "Strontium"}
+    todo_text: "Strontium"
+    tasks:
+      - {type: item, item: chemlib:strontium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_helium
+    x: 6.5
+    y: -10.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Helium", en: "Helium"}
+    todo_text: "Helium"
+    tasks:
+      - {type: item, item: chemlib:helium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_beryllium
+    x: -9.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Beryllium", en: "Beryllium"}
+    todo_text: "Beryllium"
+    tasks:
+      - {type: item, item: chemlib:beryllium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_potassium
+    x: -10.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Potassium", en: "Potassium"}
+    todo_text: "Potassium"
+    tasks:
+      - {type: item, item: chemlib:potassium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_calcium
+    x: -9.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Calcium", en: "Calcium"}
+    todo_text: "Calcium"
+    tasks:
+      - {type: item, item: chemlib:calcium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_scandium
+    x: -8.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Scandium", en: "Scandium"}
+    todo_text: "Scandium"
+    tasks:
+      - {type: item, item: chemlib:scandium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_titanium
+    x: -7.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Titanium", en: "Titanium"}
+    todo_text: "Titanium"
+    tasks:
+      - {type: item, item: chemlib:titanium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_vanadium
+    x: -6.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Vanadium", en: "Vanadium"}
+    todo_text: "Vanadium"
+    tasks:
+      - {type: item, item: chemlib:vanadium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_chromium
+    x: -5.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Chromium", en: "Chromium"}
+    todo_text: "Chromium"
+    tasks:
+      - {type: item, item: chemlib:chromium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cobalt
+    x: -2.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Cobalt", en: "Cobalt"}
+    todo_text: "Cobalt"
+    tasks:
+      - {type: item, item: chemlib:cobalt}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nickel
+    x: -1.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Nickel", en: "Nickel"}
+    todo_text: "Nickel"
+    tasks:
+      - {type: item, item: chemlib:nickel}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_neon
+    x: 6.5
+    y: -9.5
+    dependencies: [fusion_alch, fission_alch]
+    hidden_lines: [fusion_alch, fission_alch]
+    dependency_requirement: one
+    title: {fr: "Neon", en: "Neon"}
+    todo_text: "Neon"
+    tasks:
+      - {type: item, item: chemlib:neon}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_fluorine
+    x: 5.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Fluorine", en: "Fluorine"}
+    todo_text: "Fluorine"
+    tasks:
+      - {type: item, item: chemlib:fluorine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_boron
+    x: 1.5
+    y: -9.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Boron", en: "Boron"}
+    todo_text: "Boron"
+    tasks:
+      - {type: item, item: chemlib:boron}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_argon
+    x: 6.5
+    y: -8.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Argon", en: "Argon"}
+    todo_text: "Argon"
+    tasks:
+      - {type: item, item: chemlib:argon}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_phosphorus
+    x: 3.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Phosphorus", en: "Phosphorus"}
+    todo_text: "Phosphorus"
+    tasks:
+      - {type: item, item: chemlib:phosphorus}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_aluminum
+    x: 1.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Aluminum", en: "Aluminum"}
+    todo_text: "Aluminum"
+    tasks:
+      - {type: item, item: chemlib:aluminum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rubidium
+    x: -10.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Rubidium", en: "Rubidium"}
+    todo_text: "Rubidium"
+    tasks:
+      - {type: item, item: chemlib:rubidium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_yttrium
+    x: -8.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Yttrium", en: "Yttrium"}
+    todo_text: "Yttrium"
+    tasks:
+      - {type: item, item: chemlib:yttrium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_gallium
+    x: 1.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Gallium", en: "Gallium"}
+    todo_text: "Gallium"
+    tasks:
+      - {type: item, item: chemlib:gallium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_germanium
+    x: 2.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Germanium", en: "Germanium"}
+    todo_text: "Germanium"
+    tasks:
+      - {type: item, item: chemlib:germanium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_arsenic
+    x: 3.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Arsenic", en: "Arsenic"}
+    todo_text: "Arsenic"
+    tasks:
+      - {type: item, item: chemlib:arsenic}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_selenium
+    x: 4.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Selenium", en: "Selenium"}
+    todo_text: "Selenium"
+    tasks:
+      - {type: item, item: chemlib:selenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_bromine
+    x: 5.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Bromine", en: "Bromine"}
+    todo_text: "Bromine"
+    tasks:
+      - {type: item, item: chemlib:bromine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_krypton
+    x: 6.5
+    y: -7.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Krypton", en: "Krypton"}
+    todo_text: "Krypton"
+    tasks:
+      - {type: item, item: chemlib:krypton}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_zirconium
+    x: -7.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Zirconium", en: "Zirconium"}
+    todo_text: "Zirconium"
+    tasks:
+      - {type: item, item: chemlib:zirconium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_niobium
+    x: -6.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Niobium", en: "Niobium"}
+    todo_text: "Niobium"
+    tasks:
+      - {type: item, item: chemlib:niobium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_molybdenum
+    x: -5.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Molybdenum", en: "Molybdenum"}
+    todo_text: "Molybdenum"
+    tasks:
+      - {type: item, item: chemlib:molybdenum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_technetium
+    x: -4.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Technetium", en: "Technetium"}
+    todo_text: "Technetium"
+    tasks:
+      - {type: item, item: chemlib:technetium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_ruthenium
+    x: -3.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Ruthenium", en: "Ruthenium"}
+    todo_text: "Ruthenium"
+    tasks:
+      - {type: item, item: chemlib:ruthenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rhodium
+    x: -2.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Rhodium", en: "Rhodium"}
+    todo_text: "Rhodium"
+    tasks:
+      - {type: item, item: chemlib:rhodium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_palladium
+    x: -1.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Palladium", en: "Palladium"}
+    todo_text: "Palladium"
+    tasks:
+      - {type: item, item: chemlib:palladium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_silver
+    x: -0.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Silver", en: "Silver"}
+    todo_text: "Silver"
+    tasks:
+      - {type: item, item: chemlib:silver}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cadmium
+    x: 0.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Cadmium", en: "Cadmium"}
+    todo_text: "Cadmium"
+    tasks:
+      - {type: item, item: chemlib:cadmium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tin
+    x: 2.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Tin", en: "Tin"}
+    todo_text: "Tin"
+    tasks:
+      - {type: item, item: chemlib:tin}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tellurium
+    x: 4.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Tellurium", en: "Tellurium"}
+    todo_text: "Tellurium"
+    tasks:
+      - {type: item, item: chemlib:tellurium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_iodine
+    x: 5.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Iodine", en: "Iodine"}
+    todo_text: "Iodine"
+    tasks:
+      - {type: item, item: chemlib:iodine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_indium
+    x: 1.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Indium", en: "Indium"}
+    todo_text: "Indium"
+    tasks:
+      - {type: item, item: chemlib:indium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_antimony
+    x: 3.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Antimony", en: "Antimony"}
+    todo_text: "Antimony"
+    tasks:
+      - {type: item, item: chemlib:antimony}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_hafnium
+    x: -7.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Hafnium", en: "Hafnium"}
+    todo_text: "Hafnium"
+    tasks:
+      - {type: item, item: chemlib:hafnium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tantalum
+    x: -6.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Tantalum", en: "Tantalum"}
+    todo_text: "Tantalum"
+    tasks:
+      - {type: item, item: chemlib:tantalum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rhenium
+    x: -4.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Rhenium", en: "Rhenium"}
+    todo_text: "Rhenium"
+    tasks:
+      - {type: item, item: chemlib:rhenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_osmium
+    x: -3.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Osmium", en: "Osmium"}
+    todo_text: "Osmium"
+    tasks:
+      - {type: item, item: chemlib:osmium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_iridium
+    x: -2.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Iridium", en: "Iridium"}
+    todo_text: "Iridium"
+    tasks:
+      - {type: item, item: chemlib:iridium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_platinum
+    x: -1.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Platinum", en: "Platinum"}
+    todo_text: "Platinum"
+    tasks:
+      - {type: item, item: chemlib:platinum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_gold
+    x: -0.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Gold", en: "Gold"}
+    todo_text: "Gold"
+    tasks:
+      - {type: item, item: chemlib:gold}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_mercury
+    x: 0.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Mercury", en: "Mercury"}
+    todo_text: "Mercury"
+    tasks:
+      - {type: item, item: chemlib:mercury}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lead
+    x: 2.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Lead", en: "Lead"}
+    todo_text: "Lead"
+    tasks:
+      - {type: item, item: chemlib:lead}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_bismuth
+    x: 3.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Bismuth", en: "Bismuth"}
+    todo_text: "Bismuth"
+    tasks:
+      - {type: item, item: chemlib:bismuth}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_polonium
+    x: 4.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Polonium", en: "Polonium"}
+    todo_text: "Polonium"
+    tasks:
+      - {type: item, item: chemlib:polonium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_astatine
+    x: 5.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Astatine", en: "Astatine"}
+    todo_text: "Astatine"
+    tasks:
+      - {type: item, item: chemlib:astatine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_thallium
+    x: 1.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Thallium", en: "Thallium"}
+    todo_text: "Thallium"
+    tasks:
+      - {type: item, item: chemlib:thallium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cesium
+    x: -10.5
+    y: -5.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Cesium", en: "Cesium"}
+    todo_text: "Cesium"
+    tasks:
+      - {type: item, item: chemlib:cesium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_barium
+    x: -9.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Barium", en: "Barium"}
+    todo_text: "Barium"
+    tasks:
+      - {type: item, item: chemlib:barium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_francium
+    x: -10.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Francium", en: "Francium"}
+    todo_text: "Francium"
+    tasks:
+      - {type: item, item: chemlib:francium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_radium
+    x: -9.5
+    y: -4.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Radium", en: "Radium"}
+    todo_text: "Radium"
+    tasks:
+      - {type: item, item: chemlib:radium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rutherfordium
+    x: -7.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Rutherfordium", en: "Rutherfordium"}
+    todo_text: "Rutherfordium"
+    tasks:
+      - {type: item, item: chemlib:rutherfordium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_hassium
+    x: -3.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Hassium", en: "Hassium"}
+    todo_text: "Hassium"
+    tasks:
+      - {type: item, item: chemlib:hassium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_bohrium
+    x: -4.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Bohrium", en: "Bohrium"}
+    todo_text: "Bohrium"
+    tasks:
+      - {type: item, item: chemlib:bohrium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_seaborgium
+    x: -5.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Seaborgium", en: "Seaborgium"}
+    todo_text: "Seaborgium"
+    tasks:
+      - {type: item, item: chemlib:seaborgium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_dubnium
+    x: -6.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Dubnium", en: "Dubnium"}
+    todo_text: "Dubnium"
+    tasks:
+      - {type: item, item: chemlib:dubnium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_darmstadtium
+    x: -1.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Darmstadtium", en: "Darmstadtium"}
+    todo_text: "Darmstadtium"
+    tasks:
+      - {type: item, item: chemlib:darmstadtium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_meitnerium
+    x: -2.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Meitnerium", en: "Meitnerium"}
+    todo_text: "Meitnerium"
+    tasks:
+      - {type: item, item: chemlib:meitnerium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_roentgenium
+    x: -0.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Roentgenium", en: "Roentgenium"}
+    todo_text: "Roentgenium"
+    tasks:
+      - {type: item, item: chemlib:roentgenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_copernicium
+    x: 0.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Copernicium", en: "Copernicium"}
+    todo_text: "Copernicium"
+    tasks:
+      - {type: item, item: chemlib:copernicium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nihonium
+    x: 1.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Nihonium", en: "Nihonium"}
+    todo_text: "Nihonium"
+    tasks:
+      - {type: item, item: chemlib:nihonium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_flerovium
+    x: 2.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Flerovium", en: "Flerovium"}
+    todo_text: "Flerovium"
+    tasks:
+      - {type: item, item: chemlib:flerovium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_moscovium
+    x: 3.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Moscovium", en: "Moscovium"}
+    todo_text: "Moscovium"
+    tasks:
+      - {type: item, item: chemlib:moscovium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tennessine
+    x: 5.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Tennessine", en: "Tennessine"}
+    todo_text: "Tennessine"
+    tasks:
+      - {type: item, item: chemlib:tennessine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_livermorium
+    x: 4.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Livermorium", en: "Livermorium"}
+    todo_text: "Livermorium"
+    tasks:
+      - {type: item, item: chemlib:livermorium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lanthanum
+    x: -8.5
+    y: -3
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Lanthanum", en: "Lanthanum"}
+    todo_text: "Lanthanum"
+    tasks:
+      - {type: item, item: chemlib:lanthanum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cerium
+    x: -7.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Cerium", en: "Cerium"}
+    todo_text: "Cerium"
+    tasks:
+      - {type: item, item: chemlib:cerium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_neodymium
+    x: -5.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Neodymium", en: "Neodymium"}
+    todo_text: "Neodymium"
+    tasks:
+      - {type: item, item: chemlib:neodymium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_praseodymium
+    x: -6.5
+    y: -3
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Praseodymium", en: "Praseodymium"}
+    todo_text: "Praseodymium"
+    tasks:
+      - {type: item, item: chemlib:praseodymium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_promethium
+    x: -4.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Promethium", en: "Promethium"}
+    todo_text: "Promethium"
+    tasks:
+      - {type: item, item: chemlib:promethium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_samarium
+    x: -3.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Samarium", en: "Samarium"}
+    todo_text: "Samarium"
+    tasks:
+      - {type: item, item: chemlib:samarium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_europium
+    x: -2.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Europium", en: "Europium"}
+    todo_text: "Europium"
+    tasks:
+      - {type: item, item: chemlib:europium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_gadolinium
+    x: -1.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Gadolinium", en: "Gadolinium"}
+    todo_text: "Gadolinium"
+    tasks:
+      - {type: item, item: chemlib:gadolinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_dysprosium
+    x: 0.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Dysprosium", en: "Dysprosium"}
+    todo_text: "Dysprosium"
+    tasks:
+      - {type: item, item: chemlib:dysprosium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_holmium
+    x: 1.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Holmium", en: "Holmium"}
+    todo_text: "Holmium"
+    tasks:
+      - {type: item, item: chemlib:holmium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_terbium
+    x: -0.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Terbium", en: "Terbium"}
+    todo_text: "Terbium"
+    tasks:
+      - {type: item, item: chemlib:terbium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_erbium
+    x: 2.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Erbium", en: "Erbium"}
+    todo_text: "Erbium"
+    tasks:
+      - {type: item, item: chemlib:erbium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_thulium
+    x: 3.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Thulium", en: "Thulium"}
+    todo_text: "Thulium"
+    tasks:
+      - {type: item, item: chemlib:thulium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_ytterbium
+    x: 4.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Ytterbium", en: "Ytterbium"}
+    todo_text: "Ytterbium"
+    tasks:
+      - {type: item, item: chemlib:ytterbium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_actinium
+    x: -8.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Actinium", en: "Actinium"}
+    todo_text: "Actinium"
+    tasks:
+      - {type: item, item: chemlib:actinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_thorium
+    x: -7.5
+    y: -2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Thorium", en: "Thorium"}
+    todo_text: "Thorium"
+    tasks:
+      - {type: item, item: chemlib:thorium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_protactinium
+    x: -6.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Protactinium", en: "Protactinium"}
+    todo_text: "Protactinium"
+    tasks:
+      - {type: item, item: chemlib:protactinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_uranium
+    x: -5.5
+    y: -2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Uranium", en: "Uranium"}
+    todo_text: "Uranium"
+    tasks:
+      - {type: item, item: chemlib:uranium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_neptunium
+    x: -4.5
+    y: -2
+    dependencies: [fusion_alch]
+    title: {fr: "Neptunium", en: "Neptunium"}
+    todo_text: "Neptunium"
+    tasks:
+      - {type: item, item: chemlib:neptunium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_americium
+    x: -2.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Americium", en: "Americium"}
+    todo_text: "Americium"
+    tasks:
+      - {type: item, item: chemlib:americium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_plutonium
+    x: -3.5
+    y: -2
+    dependencies: [fusion_alch]
+    title: {fr: "Plutonium", en: "Plutonium"}
+    todo_text: "Plutonium"
+    tasks:
+      - {type: item, item: chemlib:plutonium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_curium
+    x: -1.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Curium", en: "Curium"}
+    todo_text: "Curium"
+    tasks:
+      - {type: item, item: chemlib:curium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_berkelium
+    x: -0.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Berkelium", en: "Berkelium"}
+    todo_text: "Berkelium"
+    tasks:
+      - {type: item, item: chemlib:berkelium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_californium
+    x: 0.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Californium", en: "Californium"}
+    todo_text: "Californium"
+    tasks:
+      - {type: item, item: chemlib:californium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nobelium
+    x: 4.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Nobelium", en: "Nobelium"}
+    todo_text: "Nobelium"
+    tasks:
+      - {type: item, item: chemlib:nobelium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lawrencium
+    x: 5.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Lawrencium", en: "Lawrencium"}
+    todo_text: "Lawrencium"
+    tasks:
+      - {type: item, item: chemlib:lawrencium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_mendelevium
+    x: 3.5
+    y: -2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Mendelevium", en: "Mendelevium"}
+    todo_text: "Mendelevium"
+    tasks:
+      - {type: item, item: chemlib:mendelevium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_fermium
+    x: 2.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Fermium", en: "Fermium"}
+    todo_text: "Fermium"
+    tasks:
+      - {type: item, item: chemlib:fermium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_einsteinium
+    x: 1.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Einsteinium", en: "Einsteinium"}
+    todo_text: "Einsteinium"
+    tasks:
+      - {type: item, item: chemlib:einsteinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
