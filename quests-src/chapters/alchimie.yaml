@@ -9,8 +9,8 @@ quests:
     dependencies: [magnetosphere:processeur]
     title: {fr: "L'atome en main", en: "The atom in hand"}
     icon: alchemistry:dissolver
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Alchemistry décompose la matière en éléments et la recompose. Un bloc passe au &edissolveur&r et en sort des éléments (carbone, fer, silicium...), qui se recombinent ensuite dans le &ecombineur&r."
@@ -30,6 +30,8 @@ quests:
     dependencies: [intro]
     title: {fr: "Le dissolveur", en: "The dissolver"}
     icon: alchemistry:dissolver
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "Le &edissolveur&r reçoit un objet et rend ses éléments, selon une table interne. Un bloc de pierre rend un mélange d'oxygène et de silicium."
@@ -44,6 +46,87 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: chemlib_iron
+    dependencies: [dissolveur]
+    title: {fr: "Le fer", en: "Iron"}
+    shape: octagon
+    description:
+      fr:
+        - "Un lingot de fer passé au dissolveur rend seize atomes de fer. C'est l'élément le plus facile à obtenir : faites-en une réserve, beaucoup de composés en demandent."
+      en:
+        - "An iron ingot put through the dissolver returns sixteen iron atoms. The easiest element to obtain: build a stock, many compounds ask for it."
+    tasks:
+      - {type: item, item: chemlib:iron}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_manganese
+    dependencies: [chemlib_iron]
+    title: {fr: "Le manganèse", en: "Manganese"}
+    description:
+      fr:
+        - "Le manganèse accompagne le fer dans bien des alliages et des sels. Un lingot au dissolveur suffit pour en faire de belles réserves."
+      en:
+        - "Manganese accompanies iron in many alloys and salts. One ingot in the dissolver is enough to make a fine stock."
+    tasks:
+      - {type: item, item: chemlib:manganese}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tungsten
+    dependencies: [chemlib_iron]
+    title: {fr: "Le tungstène", en: "Tungsten"}
+    description:
+      fr:
+        - "Le tungstène est un métal très dur et très dense, au point de fusion extrême. Au dissolveur, un lingot rend de quoi alimenter les recettes les plus exigeantes."
+      en:
+        - "Tungsten is a very hard, very dense metal with an extreme melting point. In the dissolver, one ingot yields enough for the most demanding recipes."
+    tasks:
+      - {type: item, item: chemlib:tungsten}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lutetium
+    dependencies: [chemlib_tungsten]
+    title: {fr: "Le lutécium", en: "Lutetium"}
+    size: 0.5
+    description:
+      fr:
+        - "Le lutécium est une terre rare, la plus lourde de sa famille. Rare en pratique aussi : réservez-le pour les recettes qui le réclament."
+      en:
+        - "Lutetium is a rare earth, the heaviest of its family. Rare in practice too: save it for the recipes that ask for it."
+    tasks:
+      - {type: item, item: chemlib:lutetium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_copper
+    dependencies: [dissolveur]
+    title: {fr: "Le cuivre", en: "Copper"}
+    shape: octagon
+    description:
+      fr:
+        - "Même geste que pour le fer : un lingot de cuivre au dissolveur rend seize atomes. Le cuivre entre dans les oxydes, les sulfates et les carbonates du combineur."
+      en:
+        - "Same move as for iron: a copper ingot in the dissolver returns sixteen atoms. Copper goes into the oxides, sulfates and carbonates of the combiner."
+    tasks:
+      - {type: item, item: chemlib:copper}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_zinc
+    dependencies: [chemlib_copper]
+    title: {fr: "Le zinc", en: "Zinc"}
+    description:
+      fr:
+        - "Le zinc se tire d'un lingot au dissolveur, comme les autres métaux. Gardez-en un peu : il sert à des composés précis, pas à la masse."
+      en:
+        - "Zinc comes from an ingot in the dissolver, like the other metals. Keep a little: it serves precise compounds, not bulk."
+    tasks:
+      - {type: item, item: chemlib:zinc}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
 
   - id: combineur
     dependencies: [dissolveur]
@@ -86,6 +169,7 @@ quests:
     dependencies: [dissolveur]
     title: {fr: "L'atomiseur et le liquéfacteur", en: "The atomizer and liquifier"}
     icon: alchemistry:atomizer
+    shape: octagon
     description:
       fr:
         - "L'&eatomiseur&r change un fluide en éléments et le &eliquéfacteur&r fait l'inverse. Utile pour passer d'un bidon d'eau à un stock d'hydrogène et d'oxygène."
@@ -102,11 +186,130 @@ quests:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
 
+  - id: chemlib_hydrogen
+    dependencies: [atomiseur]
+    title: {fr: "L'hydrogène", en: "Hydrogen"}
+    description:
+      fr:
+        - "L'&eatomiseur&r transforme un demi-seau de gaz en huit atomes. L'hydrogène est l'élément le plus répandu : eau, acides et mille composés du combineur en contiennent."
+      en:
+        - "The &eatomizer&r turns half a bucket of gas into eight atoms. Hydrogen is the most common element: water, acids and a thousand combiner compounds contain it."
+    tasks:
+      - {type: item, item: chemlib:hydrogen}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_oxygen
+    dependencies: [atomiseur]
+    title: {fr: "L'oxygène", en: "Oxygen"}
+    description:
+      fr:
+        - "L'oxygène sort de l'atomiseur comme l'hydrogène : un demi-seau de gaz, huit atomes. Les oxydes, les carbonates et les sulfates en sont pleins, comptez large."
+      en:
+        - "Oxygen leaves the atomizer like hydrogen: half a bucket of gas, eight atoms. Oxides, carbonates and sulfates are full of it, count generously."
+    tasks:
+      - {type: item, item: chemlib:oxygen}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nitrogen
+    dependencies: [atomiseur]
+    title: {fr: "L'azote", en: "Nitrogen"}
+    description:
+      fr:
+        - "L'azote se prépare comme les autres gaz : un demi-seau à l'atomiseur, huit atomes. Il entre dans l'ammoniac, les nitrates et bien des composés utiles aux cultures."
+      en:
+        - "Nitrogen is prepared like the other gases: half a bucket in the atomizer, eight atoms. It goes into ammonia, nitrates and many compounds useful for crops."
+    tasks:
+      - {type: item, item: chemlib:nitrogen}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_xenon
+    dependencies: [atomiseur]
+    title: {fr: "Le xénon", en: "Xenon"}
+    description:
+      fr:
+        - "Le xénon est un gaz rare, qui sort aussi de l'atomiseur. Le dissolveur en tire encore du souffle de dragon, avec le radon et l'oganesson : de quoi ouvrir toute la colonne des gaz rares."
+      en:
+        - "Xenon is a noble gas, which also comes out of the atomizer. The dissolver also pulls it from dragon's breath, along with radon and oganesson: enough to open the whole noble gas column."
+    tasks:
+      - {type: item, item: chemlib:xenon}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_radon
+    dependencies: [chemlib_xenon]
+    title: {fr: "Le radon", en: "Radon"}
+    description:
+      fr:
+        - "Le radon est un gaz rare et radioactif. Passé dans une chambre de fission, il se scinde en deux atomes de technétium : un bon moyen de voir la fission à l'œuvre."
+      en:
+        - "Radon is a noble and radioactive gas. Put through a fission chamber, it splits into two technetium atoms: a good way to see fission at work."
+    tasks:
+      - {type: item, item: chemlib:radon}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_oganesson
+    dependencies: [chemlib_radon]
+    title: {fr: "L'oganesson", en: "Oganesson"}
+    size: 0.5
+    description:
+      fr:
+        - "L'oganesson ferme la colonne des gaz rares, et le tableau avec elle. Un souffle de dragon au dissolveur en rend huit : un trophée de plus pour votre capsule d'éléments."
+      en:
+        - "Oganesson closes the noble gas column, and the table with it. Dragon's breath in the dissolver gives eight: one more trophy for your element capsule."
+    tasks:
+      - {type: item, item: chemlib:oganesson}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_sulfur
+    dependencies: [chemlib_oxygen]
+    title: {fr: "Le soufre", en: "Sulfur"}
+    description:
+      fr:
+        - "Le soufre entre dans une foule de composés du combineur : sulfates, sulfures et sels divers. Plusieurs objets en contiennent, essayez-les au dissolveur : le livre de recettes liste les sources."
+      en:
+        - "Sulfur goes into a crowd of combiner compounds: sulfates, sulfides and assorted salts. Several items contain it, try them in the dissolver: the recipe book lists the sources."
+    tasks:
+      - {type: item, item: chemlib:sulfur}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lithium
+    dependencies: [chemlib_hydrogen]
+    title: {fr: "Le lithium", en: "Lithium"}
+    description:
+      fr:
+        - "Le lithium est le plus léger des métaux, et l'un des plus réactifs. Comme les autres lingots, un lingot au dissolveur en rend des atomes."
+      en:
+        - "Lithium is the lightest of metals, and one of the most reactive. Like the other ingots, one ingot in the dissolver yields atoms."
+    tasks:
+      - {type: item, item: chemlib:lithium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_magnesium
+    dependencies: [chemlib_lithium]
+    title: {fr: "Le magnésium", en: "Magnesium"}
+    size: 0.5
+    description:
+      fr:
+        - "Léger, brillant et brûlant d'une flamme vive : le magnésium est un métal léger de plus à ranger près de son voisin lithium. Un lingot au dissolveur suffit."
+      en:
+        - "Light, bright and burning with a vivid flame: magnesium is one more light metal to store near its neighbour lithium. One ingot in the dissolver is enough."
+    tasks:
+      - {type: item, item: chemlib:magnesium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
   - id: fission_alch
     dependencies: [combineur, magnetosphere:bobine]
     title: {fr: "Fission atomique", en: "Atomic fission"}
     icon: alchemistry:fission_chamber_controller
-    shape: gear
+    shape: hexagon
     size: 1.5
     description:
       fr:
@@ -129,7 +332,7 @@ quests:
     optional: true
     title: {fr: "Fusion atomique", en: "Atomic fusion"}
     icon: alchemistry:fusion_chamber_controller
-    shape: gear
+    shape: hexagon
     size: 1.5
     description:
       fr:

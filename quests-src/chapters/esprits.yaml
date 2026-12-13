@@ -10,8 +10,8 @@ quests:
     title: {fr: "Ceux qui veillaient", en: "Those who kept watch"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: occultism:dictionary_of_spirits
-    shape: ysora_console_hex
-    size: 2
+    shape: diamond
+    size: 1.5
     description:
       fr:
         - "Nous sommes les &eVeilleurs&r. Pas ceux qui chantaient, leurs cousins moins aimés : nous avons passé un marché avec ce qui travaille sous les couches du monde. Des esprits, que vous appelez foliots, djinns, afrits, marids."
@@ -35,6 +35,8 @@ quests:
     dependencies: [intro]
     title: {fr: "Le rêve du démon", en: "The demon's dream"}
     icon: occultism:datura
+    shape: hexagon
+    size: 1.5
     description:
       fr:
         - "Le &edatura&r, que les anciens nommaient le rêve du démon, est la plante des Veilleurs. Elle donne le &eTroisième Œil&r, la vue de ce qui se cache dans la pierre, et ses graines ouvrent le Dictionnaire."
@@ -50,10 +52,54 @@ quests:
       - {type: xp, amount: 30}
       - {type: loot, reward_table: caisse_ere3}
 
+  - id: obs_occultism_spirit_fire
+    dependencies: [datura]
+    title: {fr: "Le feu spirituel, allumé", en: "Spirit fire, lit"}
+    shape: octagon
+    description:
+      fr:
+        - "Jetez de la &edatura&r au sol et allumez-la au briquet : le &efeu spirituel&r brûle sans blesser personne. Il sert à purifier et convertir des matières, comme le diamant en gemme attachée à un esprit."
+        - "Regardez la flamme de près pour valider la quête."
+      en:
+        - "Throw &edatura&r on the ground and light it with flint and steel: &espirit fire&r burns without harming anyone. It purifies and converts materials, such as turning diamond into a spirit attuned gem."
+        - "Look at the flame closely to complete the quest."
+    tasks:
+      - {type: observation, to_observe: occultism:spirit_fire}
+    rewards:
+      - {type: item, item: occultism:datura, random_bonus: 3}
+
+  - id: occultism_otherworld_ashes
+    dependencies: [obs_occultism_spirit_fire]
+    title: {fr: "Les cendres de l'autre monde", en: "Otherworld ashes"}
+    description:
+      fr:
+        - "Brûlez des bûches de l'autre monde dans le feu spirituel et vous récoltez des &ecendres de l'autre monde&r. Elles entrent dans les craies impures et dans plusieurs rituels : gardez-en une bonne réserve."
+      en:
+        - "Burn otherworld logs in spirit fire and you collect &eotherworld ashes&r. They go into impure chalks and into several rituals: keep a good stock."
+    tasks:
+      - {type: item, item: occultism:otherworld_ashes}
+    rewards:
+      - {type: item, item: occultism:otherworld_ashes, random_bonus: 7}
+
+  - id: occultism_otherworld_sapling_natural
+    dependencies: [obs_occultism_spirit_fire]
+    title: {fr: "Une pousse de l'autre monde", en: "An otherworld sapling"}
+    size: 0.5
+    description:
+      fr:
+        - "Une pousse de chêne passée au feu spirituel devient une &epousse naturelle de l'autre monde&r : bien plus simple que de la chercher par divination. Plantez-la et récoltez le bois qui pousse."
+      en:
+        - "An oak sapling put through spirit fire becomes a &enatural otherworld sapling&r: much easier than seeking one by divination. Plant it and harvest the wood that grows."
+    tasks:
+      - {type: item, item: occultism:otherworld_sapling_natural}
+    rewards:
+      - {type: item, item: occultism:otherworld_sapling_natural}
+
   - id: dictionnaire
     dependencies: [datura]
     title: {fr: "Le Dictionnaire des esprits", en: "The Dictionary of Spirits"}
     icon: occultism:dictionary_of_spirits
+    shape: octagon
     description:
       fr:
         - "Sans forme : une &egraine de datura&r et un &elivre&r. Le &eDictionnaire des esprits&r est votre guide, mais aussi un outil : il sert à écrire un nom dans les livres de liaison, sans jamais s'user."
@@ -72,6 +118,7 @@ quests:
     dependencies: [dictionnaire]
     title: {fr: "Le feu spirituel", en: "Spirit fire"}
     icon: occultism:spirit_fire
+    shape: octagon
     description:
       fr:
         - "Jetez du &edatura&r au sol et allumez-le au &ebriquet&r : la flamme qui naît n'est pas de ce monde. Ce &efeu spirituel&r transforme ce qu'on y laisse tomber."
@@ -86,6 +133,19 @@ quests:
     rewards:
       - {type: xp, amount: 45}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: occultism_spirit_attuned_crystal
+    dependencies: [feu_spirituel]
+    title: {fr: "Le cristal attaché à un esprit", en: "The spirit attuned crystal"}
+    description:
+      fr:
+        - "Quatre gemmes attachées à un esprit, en carré à l'établi, font un &ecristal&r : un matériau plus dense, qu'attendent les stabilisateurs et plusieurs rituels avancés."
+      en:
+        - "Four spirit attuned gems in a square at the crafting table make a &ecrystal&r: a denser material, awaited by stabilizers and several advanced rituals."
+    tasks:
+      - {type: item, item: occultism:spirit_attuned_crystal}
+    rewards:
+      - {type: item, item: occultism:spirit_attuned_gem, random_bonus: 3}
 
   - id: encre
     dependencies: [feu_spirituel]
@@ -130,6 +190,7 @@ quests:
     dependencies: [dictionnaire]
     title: {fr: "Craie, bols et pentacle", en: "Chalk, bowls and pentacle"}
     icon: occultism:chalk_white
+    shape: octagon
     description:
       fr:
         - "Un rituel se prépare au sol. Dessinez le &epentacle&r à la &ecraie blanche&r : un clic droit sur un bloc trace un glyphe, la forme du signe n'a pas d'importance, seules la couleur et la position comptent. Un &epinceau&r efface la craie sans peine."
@@ -146,11 +207,28 @@ quests:
     rewards:
       - {type: xp, amount: 50}
 
+  - id: what_you_need_to_know_about_rituals
+    dependencies: [craie_bols]
+    title: {fr: "Ce qu'il faut savoir des rituels", en: "What to know about rituals"}
+    subtitle: {fr: "Information", en: "Information"}
+    shape: gear
+    description:
+      fr:
+        - "Un rituel demande un &epentacle&r tracé à la craie, des &ebols de sacrifice&r placés autour et chargés d'objets, et un &eobjet d'activation&r (souvent un livre de liaison) jeté au centre."
+        - "Si un ingrédient manque, rien ne se passe : lisez la recette dans le dictionnaire avant de commencer, et gardez la craie propre."
+      en:
+        - "A ritual needs a chalk-drawn &epentacle&r, &esacrifice bowls&r placed around and loaded with items, and an &eactivation item&r (often a binding book) thrown in the middle."
+        - "If an ingredient is missing, nothing happens: read the recipe in the dictionary before starting, and keep the chalk clean."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: tombstone:lollipop, count: 8}
+
   - id: premier_rituel
     dependencies: [liaison, craie_bols]
     title: {fr: "Le premier foliot", en: "The first foliot"}
     icon: occultism:golden_sacrificial_bowl
-    shape: ysora_console_hex
+    shape: hexagon
     size: 1.5
     description:
       fr:
@@ -353,6 +431,19 @@ quests:
     rewards:
       - {type: xp, amount: 70}
 
+  - id: occultism_soul_gem
+    dependencies: [djinn]
+    title: {fr: "La gemme d'âme", en: "The soul gem"}
+    description:
+      fr:
+        - "Un rituel de &edjinn&r réunit diamant, cuivre, argent, or et une gemme d'âme fragile pour en faire une &egemme d'âme&r pleine, qui retient une créature. À ranger avec les familiers."
+      en:
+        - "A &edjinni&r ritual brings together diamond, copper, silver, gold and a fragile soul gem to make a full &esoul gem&r, which holds a creature. Store it with the familiars."
+    tasks:
+      - {type: item, item: occultism:soul_gem}
+    rewards:
+      - {type: item, item: occultism:chalk_gold, count: 4}
+
   - id: matrice
     dependencies: [djinn]
     title: {fr: "La matrice dimensionnelle", en: "The dimensional matrix"}
@@ -496,6 +587,36 @@ quests:
       - {type: xp, amount: 40}
       - {type: item, item: "occultism:chalk_white", count: 4}
 
+  - id: occultism_chalk_purple_impure
+    dependencies: [craies]
+    title: {fr: "La craie violette impure", en: "Impure purple chalk"}
+    size: 0.5
+    description:
+      fr:
+        - "La craie blanche impure, de la poussière d'End stone et deux poussières d'obsidienne : voilà la &ecraie violette impure&r, une étape avant la craie pure. Les pentacles les plus exigeants s'en servent."
+      en:
+        - "Impure white chalk, end stone dust and two obsidian dusts: this is &eimpure purple chalk&r, a step before the pure chalk. The most demanding pentacles use it."
+    tasks:
+      - {type: item, item: occultism:chalk_purple_impure}
+      - {type: item, item: occultism:chalk_purple}
+    rewards:
+      - {type: item, item: occultism:chalk_purple_impure}
+
+  - id: occultism_chalk_red_impure
+    dependencies: [craies]
+    title: {fr: "La craie rouge impure", en: "Impure red chalk"}
+    size: 0.5
+    description:
+      fr:
+        - "La craie rouge impure s'obtient avec de la craie blanche impure, de l'essence d'afrit, une fleur-torche et de la redstone. Elle est plus délicate à réunir que la violette, à cause de l'essence."
+      en:
+        - "Impure red chalk is made from impure white chalk, afrit essence, a torchflower and redstone. It is trickier to gather than the purple one, because of the essence."
+    tasks:
+      - {type: item, item: occultism:chalk_red_impure}
+      - {type: item, item: occultism:chalk_red}
+    rewards:
+      - {type: item, item: occultism:chalk_red_impure}
+
   - id: pentacles
     dependencies: [craies]
     title: {fr: "Lire un pentacle", en: "Reading a pentacle"}
@@ -559,6 +680,7 @@ quests:
     dependencies: [controleur]
     title: {fr: "Stabilisateurs de stockage", en: "Storage stabilizers"}
     icon: occultism:storage_stabilizer_tier1
+    shape: octagon
     description:
       fr:
         - "Chaque &estabilisateur&r agrandit la capacité de la matrice de stockage : quatre paliers, du plus modeste au plus grand. Posez-les contre le contrôleur d'esprits."
@@ -574,6 +696,33 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: occultism_storage_stabilizer_tier3
+    dependencies: [stabilisateurs]
+    title: {fr: "Le stabilisateur de troisième palier", en: "The tier 3 stabilizer"}
+    description:
+      fr:
+        - "Le palier trois s'obtient par un rituel d'&eafrit&r : le stabilisateur précédent, un bloc d'or, un totem d'immortalité et un cristal attaché à un esprit. Il agrandit encore l'armoire des esprits."
+      en:
+        - "Tier three is gained through an &eafrit&r ritual: the previous stabilizer, a gold block, a totem of undying and a spirit attuned crystal. It enlarges the spirit cabinet again."
+    tasks:
+      - {type: item, item: occultism:storage_stabilizer_tier3}
+    rewards:
+      - {type: item, item: occultism:spirit_attuned_gem, count: 4}
+
+  - id: occultism_storage_stabilizer_tier4
+    dependencies: [occultism_storage_stabilizer_tier3]
+    title: {fr: "Le stabilisateur de quatrième palier", en: "The tier 4 stabilizer"}
+    size: 0.5
+    description:
+      fr:
+        - "Le dernier palier réclame un rituel de &emarid&r : le stabilisateur précédent, un bloc d'iesnium, une balise et un cristal. Un investissement lourd, pour un rangement quasi sans limite."
+      en:
+        - "The last tier requires a &emarid&r ritual: the previous stabilizer, an iesnium block, a beacon and a crystal. A heavy investment, for nearly limitless storage."
+    tasks:
+      - {type: item, item: occultism:storage_stabilizer_tier4}
+    rewards:
+      - {type: item, item: occultism:iesnium_ingot, count: 8}
 
   - id: trou_ver
     dependencies: [stabilisateurs]
@@ -614,11 +763,25 @@ quests:
       - {type: xp, amount: 50}
       - {type: item, item: "occultism:iesnium_ingot", count: 2}
 
+  - id: occultism_iesnium_ore
+    dependencies: [baguette_div]
+    title: {fr: "Le minerai d'iesnium", en: "Iesnium ore"}
+    description:
+      fr:
+        - "Le minerai d'iesnium se trouve dans le Nether. La baguette de divination, réglée sur lui, vous mène aux filons : repérez-les avant de descendre, et prévoyez de quoi remonter."
+      en:
+        - "Iesnium ore is found in the Nether. The divination rod, set on it, leads you to the veins: spot them before descending, and bring a way back up."
+    tasks:
+      - {type: item, item: occultism:iesnium_ore}
+    rewards:
+      - {type: item, item: occultism:raw_iesnium, random_bonus: 3}
+
   - id: pioche_iesnium
     dependencies: [iesnium]
     optional: true
     title: {fr: "Pioche d'iesnium", en: "Iesnium pickaxe"}
     icon: occultism:iesnium_pickaxe
+    size: 0.5
     description:
       fr:
         - "La &epioche d'iesnium&r creuse plus vite que le fer et récupère du minerai d'autre-pierre sans l'abîmer. Les pioches infusées de l'esprit sont les suivantes."
@@ -654,11 +817,26 @@ quests:
       - {type: xp, amount: 80}
       - {type: loot, reward_table: caisse_ere4}
 
+  - id: minecraft_wither_skeleton_skull
+    dependencies: [afrit]
+    title: {fr: "Les crânes de wither", en: "Wither skeleton skulls"}
+    size: 0.5
+    description:
+      fr:
+        - "Trois crânes de squelette wither, pris dans les forteresses du Nether, servent à certains rituels d'afrit, comme celui de la poussière de witherite. Un bon outil avec Pillage vous épargnera des heures."
+      en:
+        - "Three wither skeleton skulls, taken from Nether fortresses, serve certain afrit rituals, such as witherite dust. A tool with Looting will save you hours."
+    tasks:
+      - {type: item, item: minecraft:wither_skeleton_skull, count: 3}
+    rewards:
+      - {type: item, item: occultism:spirit_attuned_gem, count: 2}
+
   - id: marid_minerais
-    dependencies: [marid]
+    dependencies: [marid, magnetosphere:processeur, eveil:decode, synthese:synthese]
     optional: true
     title: {fr: "Les mineurs avancés", en: "Advanced miners"}
     icon: occultism:miner_marid_master
+    size: 0.5
     description:
       fr:
         - "Le &emineur marid&r est le plus puissant de la série : il extrait des minerais rares de la dimension miniature. Associez-le au puits dimensionnel et à un trou de ver pour un flux automatique."
@@ -681,6 +859,7 @@ quests:
     optional: true
     title: {fr: "Le sac de l'autre monde", en: "The otherworld satchel"}
     icon: occultism:satchel
+    size: 0.5
     description:
       fr:
         - "Le &esac&r est un petit coffre porté, aux cases décuplées par l'autre monde. Il remplace un sac à dos pour les premiers outils."
