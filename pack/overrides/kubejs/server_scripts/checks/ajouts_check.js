@@ -33,6 +33,14 @@ const GS_K1_MINERAIS_RESERVES = ['diamond', 'emerald', 'iridium', 'uranium', 'ur
 
 ServerEvents.loaded(event => {
   if (!global.GS_DEV_CHECKS) return
+  try {
+    gsControle(event)
+  } catch (e) {
+    console.error('[GS-K1] FAIL contrôle interrompu : ' + e)
+  }
+})
+
+function gsControle(event) {
   const server = event.server
   const Recipe = Java.loadClass('net.minecraft.world.item.crafting.Recipe')
   const JsonOps = Java.loadClass('com.mojang.serialization.JsonOps')
@@ -76,4 +84,4 @@ ServerEvents.loaded(event => {
   })
   if (fautes === 0) { ok++; console.info('[GS-K1] OK table du foliot : ' + rang3 + ' recettes, aucun minerai réservé') }
   console.info('[GS-K1] ' + ok + ' OK, ' + fail + ' FAIL')
-})
+}

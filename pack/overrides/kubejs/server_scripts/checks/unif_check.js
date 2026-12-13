@@ -20,6 +20,14 @@ const GS_UNIF_EXCEPTIONS = {}
 
 ServerEvents.loaded(event => {
   if (!global.GS_DEV_CHECKS) return
+  try {
+    gsControle(event)
+  } catch (e) {
+    console.error('[GS-UNIF] FAIL contrôle interrompu : ' + e)
+  }
+})
+
+function gsControle(event) {
   const server = event.server
   const AlmostUnified = Java.loadClass('com.almostreliable.unified.api.AlmostUnified')
   const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
@@ -104,4 +112,4 @@ ServerEvents.loaded(event => {
   const resume = '[GS-UNIF] ' + suivis + ' tags suivis, ' + avecDoublon + ' avec doublon, ' + exceptions + ' exception(s)'
   if (avecDoublon === 0) console.info(resume)
   else console.error(resume)
-})
+}
