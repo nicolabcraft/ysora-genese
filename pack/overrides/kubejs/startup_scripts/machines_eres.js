@@ -97,6 +97,10 @@ global.GS_MACHINES = [
   ['ars_nouveau:imbuement_chamber', ['gscore:spirulina']],
   ['occultism:book_of_binding_foliot', ['gscore:organic_circuit']],
   ['occultism:dimensional_matrix', ['gscore:organic_circuit']],
+  // Mineurs d'Occultism par rang d'esprit (recipes/mods/occultism_miners.js) : djinn ère 4, afrit ère 5, marid ère 6.
+  ['occultism:miner_djinni_ores', ['gscore:ionic_processor']],
+  ['occultism:miner_afrit_deeps', ['gscore:decoded_fragment']],
+  ['occultism:miner_marid_master', ['gscore:synthesis_core']],
   ['irons_spellbooks:arcane_anvil', ['gscore:resonance_alloy']],
   ['irons_spellbooks:diamond_spell_book', ['gscore:resonance_alloy']],
   ['irons_spellbooks:netherite_spell_book', ['gscore:resonance_alloy']],
