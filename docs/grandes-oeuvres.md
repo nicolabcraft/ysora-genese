@@ -36,6 +36,12 @@ Les chapitres des ères pointent vers l'œuvre qu'ils exigent : leur quête de p
 
 Chaque quête `oeuvre` donne une caisse du butin de l'ère (`caisse_ere<n>`), des Crédits Hélion, des niveaux d'expérience et un petit lot d'objets de l'ère (matériau de l'étape suivante). Les autres quêtes donnent des crédits, de l'expérience ou quelques objets courants, jamais d'objet d'une ère future.
 
+## Trophées et veines (lot K2)
+
+Chaque grande œuvre a un **trophée décoratif** (`gscore:trophy_cuve`, `trophy_moulin`, `trophy_mine`, `trophy_arche`, `trophy_centrale`, `trophy_archive`, `trophy_reacteur`), bloc KubeJS (`startup_scripts/registry/k2_blocks.js`). Il est une récompense de quête de la quête `oeuvre` de son chapitre : il ne sert à aucune recette, donc il n'ouvre rien. Les sept paliers du Cœur ont le leur (`trophy_naufrage` à `trophy_synthese`), de même, ainsi que le Gardien du Cratère (butin garanti, `server_scripts/loot/trophees.js`) et six boss de Cataclysm (fabriqués avec leur âme).
+
+La grande mine d'ysorite (ère 2) dispose de la veine `ysoritic_seam` d'Immersive Engineering (nickel, fer, cuivre ; `data/immersiveengineering/recipe/mineral/gscore/`) : de quoi alimenter le four à arc sans sortir de l'ère. Les veines d'origine qui donnaient diamant, émeraude et débris antiques (`alluvial_sift`, `beryl`, `super_mineral_vein`, `ancient_debris`) sont réécrites sans ces matières, pour qu'aucune ère ne soit contournée.
+
 ## Limites connues
 
 - GS-CHECK lit les recettes par leur sérialisation JSON : une recette qui ne se sérialise pas (assemblage séquencé, assembleur mécanique, fusion draconique) peut sortir en `FAIL aucune recette` sans être fausse. Le résultat du démarrage est dans le rapport de lot.

@@ -20,4 +20,7 @@ StartupEvents.registry('item', event => {
   // de data/hostilenetworks/data_models/gscore/ ; le fabricant de butin les consomme.
   event.create('gscore:undergarden_prediction')
   event.create('gscore:cataclysm_prediction').rarity('uncommon')
+
+  // K2-10 : pépite de la famille de l'alliage de Résonance (ère 4). Cycle de compaction dans recipes/k2_familles.js.
+  event.create('gscore:resonance_alloy_nugget')
 })

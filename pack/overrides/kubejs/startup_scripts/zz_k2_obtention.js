@@ -12,5 +12,21 @@ Object.assign(global.GS_OBTENTION, {
   soul_ancient_remnant: "butin du Vestige antique",
   // K2-05 : prédictions de Hostile Neural Networks
   undergarden_prediction: "sortie de la chambre de simulation",
-  cataclysm_prediction: "sortie de la chambre de simulation"
+  cataclysm_prediction: "sortie de la chambre de simulation",
+  // K2-07 : trophées (les six trophées de boss de Cataclysm ont une recette visible)
+  trophy_naufrage: "récompense de quête",
+  trophy_atmosphere: "récompense de quête",
+  trophy_hydrosphere: "récompense de quête",
+  trophy_biosphere: "récompense de quête",
+  trophy_magnetosphere: "récompense de quête",
+  trophy_eveil: "récompense de quête",
+  trophy_synthese: "récompense de quête",
+  trophy_cuve: "récompense de quête",
+  trophy_moulin: "récompense de quête",
+  trophy_mine: "récompense de quête",
+  trophy_arche: "récompense de quête",
+  trophy_centrale: "récompense de quête",
+  trophy_archive: "récompense de quête",
+  trophy_reacteur: "récompense de quête",
+  trophy_crater_guardian: "butin de boss"
 })
