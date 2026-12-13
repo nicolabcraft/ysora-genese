@@ -149,6 +149,24 @@ Treize lignes `ERROR` au départ (quinze avec Modern Chickens). Corrigées sans 
 
 Reste une ligne : `RuntimeDistCleaner/DISTXFORM: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER`. Cause : le mixin `ScreenMixin` de Relics 0.10.7.6 est déclaré dans la liste commune au lieu de la liste client ; le jeu l'ignore (« @Mixin target ... was not found »), aucun effet. Non corrigeable par la configuration (les versions plus récentes de Relics sont en beta). `packtool boot --strict` échoue donc sur cette seule ligne tant que l'outil ne l'ajoute pas à sa liste `IGNORED`.
 
+## Démarrage serveur à 274 mods (2026-12-13)
+
+Les chiffres ci-dessus datent de 130 mods (démarrage de 61 s). Le serveur compte maintenant 274 mods (Ragnamod VII intégré). Mesure faite par `packtool boot --fresh` sur la machine partagée (autres agents, builds, tests en parallèle) :
+
+| Lancement | Mural (`startup_seconds`) | ModernFix « Dedicated server took » | « Initial datapack load took » | Chargement du monde (`Done`) |
+|---|---|---|---|---|
+| Revue R1 (1er boot) | non relevé | 250,6 s | 39,98 s | non relevé |
+| Revue R1 (2e boot) | non relevé | 98,2 s | non relevé | non relevé |
+| R2a, boot avec filtre de recettes (essai, annulé) | 262,2 s | 295,4 s | 47,64 s | 26,6 s |
+| R2a, boot final | 132,1 s | 180,6 s | 25,62 s | 6,4 s |
+
+Lecture :
+
+- Le démarrage est passé de 61 s à environ 100 à 300 s. L'écart entre deux lancements du même état atteint un facteur 3 : la machine est partagée, aucun de ces chiffres ne vaut seul. Pas de goulot unique : le temps se répartit entre le chargement de 274 mods (ModernFix), la lecture des datapacks (25 à 48 s), le chargement du monde et KubeJS (4,4 s pour 523 recettes ajoutées).
+- Le chargement des datapacks lit 46 656 recettes. Parmi elles, 1 067 fichiers neutres de recettes (`{"neoforge:conditions":[{"type":"neoforge:false"}]}`) neutralisent les recettes de compatibilité de mods absents (Botany Pots 699, Botany Trees 328, Croptopia 27, Malum 13). Ils produisent autant d'avertissements `Skipping recipe ..., not a json object`. Ils restent nécessaires : Bookshelf ne filtre pas `bookshelf:load_conditions`, et ces recettes échouent dès la lecture vanilla (« Error parsing recipe »), avant KubeJS. Un filtre KubeJS à leur place a été essayé : 1 070 erreurs de lecture au boot, retiré.
+- Une seule neutralisation était superflue (mod présent, bloc existant) : `botanytrees:evilcraft/undead`, réactivée sans erreur.
+- Les erreurs de journal sont revenues à 3 (RuntimeDistCleaner sur `Button$OnPress`, tables de données `enderio:xpjuice` et `reliquary:xp_juice_still`), plus la ligne `Screen` de Relics déjà connue et ignorée par packtool. Corrigés à la revue R2a : modificateur de butin Tempad (fichier absent), 27 avertissements de validation de la table du chevalier fantôme de Twilight Forest, 10 avertissements « Unable to inherit » de Malum et EnderIO (recettes `*_from_node_smelting` en fonte vanilla).
+
 ## Vérification finale
 
 - `packtool boot --fresh --strict` : démarre en 61 s, 0 erreur KubeJS, `invalid_items` vide, GS-CHECK 114 OK et 0 FAIL, 1 ligne `ERROR` (Relics, ci-dessus).
