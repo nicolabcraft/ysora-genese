@@ -1,0 +1,1127 @@
+id: botania
+group: resonance
+icon: botania:lexicon
+order: 3
+title: {fr: "Fleurs et mana", en: "Flowers and mana"}
+subtitle: {fr: "Botania : fleurs magiques, mana, manasteel et terrasteel", en: "Botania: magic flowers, mana, manasteel and terrasteel"}
+quests:
+  - id: intro
+    x: -2
+    y: 1
+    dependencies: [biosphere:bio]
+    title: {fr: "Une magie de jardinier", en: "A gardener's magic"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: botania:lexicon
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho vous parle depuis la mousse : &e« Ici, on ne lance pas de sorts. On fait pousser. »&r La magie de Botania vient de fleurs qui produisent du &emana&r, que des &episcines&r et des &epropagateurs&r portent jusqu'aux machines."
+        - ""
+        - "C'est la voie la plus lente de la Résonance, et la plus paisible."
+      en:
+        - "An Echo speaks to you from the moss: &e\"Here, we do not cast spells. We grow.\"&r Botania's magic comes from flowers producing &emana&r, carried by &epools&r and &espreaders&r to machines."
+        - ""
+        - "It is the slowest path of Resonance, and the most peaceful."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: lexicon
+    x: 14
+    y: -1.5
+    shape: circle
+    hidden_lines: [intro]
+    dependencies: [intro]
+    title: {fr: "Le Lexica Botania", en: "The Lexica Botania"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: botania:lexicon
+    description:
+      fr:
+        - "Le &elivre&r explique chaque fleur et chaque machine, avec des schémas. Il se lit avant de construire, pas après."
+      en:
+        - "The &ebook&r explains each flower and machine, with diagrams. Read it before building, not after."
+    tasks:
+      - {type: item, item: botania:lexicon}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: fleurs
+    x: 4
+    y: 0
+    shape: circle
+    size: 2
+    hidden_lines: [lexicon]
+    dependencies: [lexicon]
+    title: {fr: "Les premières fleurs", en: "First flowers"}
+    icon: botania:pure_daisy
+    description:
+      fr:
+        - "La &emarguerite pure&r transforme de la pierre en roche vivante. La &eendoflamme&r brûle du combustible et donne du mana. Posez-les là où le sol est vivant."
+      en:
+        - "The &epure daisy&r turns stone into living rock. The &eendoflame&r burns fuel and gives mana. Place them where the soil is living."
+    tasks:
+      - {type: item, item: botania:pure_daisy}
+      - {type: item, item: botania:endoflame}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: mana
+    x: 8
+    y: 0
+    shape: circle
+    size: 2
+    hidden_lines: [fleurs]
+    dependencies: [fleurs]
+    title: {fr: "Mana en circulation", en: "Mana in circulation"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: botania:mana_pool
+    description:
+      fr:
+        - "Une &episcine de mana&r stocke le mana ; un &epropagateur&r l'envoie en rayon. Orientez-le avec soin : un rayon perdu est du mana perdu."
+      en:
+        - "A &emana pool&r stores mana; a &espreader&r sends it as a beam. Aim carefully: a lost beam is lost mana."
+    tasks:
+      - {type: item, item: botania:mana_pool}
+      - {type: item, item: botania:mana_spreader}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: apothicaire
+    x: 2
+    y: 3.8
+    shape: square
+    size: 0.07
+    hidden_lines: [lexicon]
+    dependencies: [lexicon]
+    title: {fr: "L'apothicaire", en: "The apothecary"}
+    icon: botania:apothecary_default
+    description:
+      fr:
+        - "L'&eapothicaire&r reçoit de l'eau et des pétales : il en tire les fleurs plus complexes. Compter les pétales avant d'y jeter quoi que ce soit."
+      en:
+        - "The &eapothecary&r takes water and petals: it makes the more complex flowers. Count petals before dropping anything in."
+    tasks:
+      - {type: item, item: botania:apothecary_default}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: manasteel
+    x: 8
+    y: 1.5
+    dependencies: [mana]
+    title: {fr: "Le manasteel", en: "Manasteel"}
+    icon: botania:manasteel_ingot
+    description:
+      fr:
+        - "Le &emanasteel&r s'obtient en laissant du fer tremper dans une piscine de mana. Il sert aux outils, aux armures et à tout ce qui suit."
+      en:
+        - "&eManasteel&r is made by letting iron soak in a mana pool. It serves tools, armour and everything that follows."
+    tasks:
+      - {type: item, item: botania:manasteel_ingot, count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: terrasteel
+    x: 12
+    y: 0
+    shape: circle
+    size: 2
+    hidden_lines: [manasteel]
+    dependencies: [manasteel]
+    title: {fr: "Le terrasteel", en: "Terrasteel"}
+    icon: botania:terra_plate
+    description:
+      fr:
+        - "La &eplaque terrestre&r fond manasteel, perle et diamant de mana en &eterrasteel&r. C'est le palier qui ouvre le Gaia et la fin de la voie."
+      en:
+        - "The &eterrestrial plate&r fuses manasteel, pearl and mana diamond into &eterrasteel&r. It is the tier that opens Gaia and the end of the path."
+    tasks:
+      - {type: item, item: botania:terra_plate}
+      - {type: item, item: botania:terrasteel_ingot}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: etincelle
+    x: 12
+    y: 1.5
+    shape: circle
+    hidden_lines: [mana]
+    dependencies: [mana]
+    optional: true
+    title: {fr: "Les étincelles", en: "Sparks"}
+    icon: botania:spark
+    description:
+      fr:
+        - "Une &eétincelle&r posée au-dessus d'une piscine relie les piscines voisines : le mana circule sans propagateurs en chaîne."
+      en:
+        - "A &espark&r placed above a pool links neighbouring pools: mana flows without a chain of spreaders."
+    tasks:
+      - {type: item, item: botania:spark, count: 2}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: baguette
+    x: 6
+    y: -1.5
+    shape: circle
+    hidden_lines: [lexicon]
+    dependencies: [lexicon]
+    title: {fr: "La baguette de brindille", en: "The twig wand"}
+    icon: botania:twig_wand
+    description:
+      fr:
+        - "La &ebaguette de brindille&r est l'outil de base : clic droit pour lier un diffuseur à un bassin, accroupi pour tourner un bloc, et elle affiche le mana de ce que vous visez."
+        - ""
+        - "Liez toujours le diffuseur au bassin avant de le charger : il tire sa direction de la ligne que vous tracez."
+      en:
+        - "The &etwig wand&r is the basic tool: right click to bind a spreader to a pool, sneak to rotate a block, and it displays the mana of whatever you aim at."
+        - ""
+        - "Always bind the spreader to the pool before charging it: it takes its direction from the line you draw."
+    tasks:
+      - {type: item, item: "botania:twig_wand"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "botania:mana_powder", count: 4}
+
+  - id: vivants
+    x: 6
+    y: 0
+    shape: circle
+    size: 2
+    hidden_lines: [lexicon]
+    dependencies: [lexicon]
+    title: {fr: "Pierre et bois vivants", en: "Living rock and wood"}
+    icon: botania:livingrock
+    description:
+      fr:
+        - "La &epierre vivante&r naît d'une pierre posée dans l'eau avec une marguerite pure qui la regarde. Le &ebois vivant&r vient des arbres de Botania. Presque toutes les machines de ce chapitre se bâtissent avec."
+        - ""
+        - "Posez la marguerite à côté de la pierre, pas dessus."
+      en:
+        - "&eLiving rock&r is born from stone placed in water with a pure daisy next to it. &eLiving wood&r comes from Botania trees. Almost every machine in this chapter is built from them."
+        - ""
+        - "Place the daisy beside the stone, not on it."
+    tasks:
+      - {type: item, item: "botania:livingrock", count: 8}
+      - {type: item, item: "botania:livingwood_log", count: 8}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "botania:livingrock", count: 8}
+
+  - id: petales
+    x: 2
+    y: 3.3
+    dependencies: [apothicaire]
+    title: {fr: "Fleurs mystiques et pétales", en: "Mystical flowers and petals"}
+    icon: botania:white_mystical_flower
+    description:
+      fr:
+        - "Les &efleurs mystiques&r tombent parfois en fertilisant l'herbe à la poudre d'os. Une fois cueillies, elles se défont en pétales de leur couleur : le carburant de l'apothicaire."
+        - ""
+        - "Gardez un coffre de pétales par couleur, il vous en faudra des dizaines."
+      en:
+        - "&eMystical flowers&r sometimes appear when you bonemeal grass. Once picked they break into petals of their colour: the apothecary's fuel."
+        - ""
+        - "Keep one chest of petals per colour, you will need dozens."
+    tasks:
+      - {type: item, item: "botania:white_mystical_flower"}
+      - {type: item, item: "botania:red_mystical_flower"}
+      - {type: item, item: "botania:white_petal", count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "botania:red_petal", count: 4}
+
+  - id: fleur_therm
+    x: 7
+    y: -4.5
+    shape: square
+    dependencies: [fleurs]
+    title: {fr: "Fleurs de chaleur", en: "Heat flowers"}
+    icon: botania:thermalily
+    description:
+      fr:
+        - "La &ethermalily&r produit du mana avec la lave voisine, la &ehydroangeas&r avec l'eau. Plantez-les à deux cases d'un bassin et entourez leur source d'un mur de pierre, sinon vos fleurs s'éteignent."
+        - ""
+        - "Une lave de moins, et le débit tombe : surveillez-la."
+      en:
+        - "The &ethermalily&r makes mana from nearby lava, the &ehydroangeas&r from water. Plant them within two blocks of a pool and wall in their source, otherwise your flowers die out."
+        - ""
+        - "One less lava source and the output drops: keep an eye on it."
+    tasks:
+      - {type: item, item: "botania:thermalily"}
+      - {type: item, item: "botania:hydroangeas"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "botania:mana_powder", count: 8}
+
+  - id: fleur_entro
+    x: 13
+    y: -4.5
+    shape: square
+    hidden_lines: [fleurs]
+    dependencies: [fleurs]
+    optional: true
+    title: {fr: "La fleur explosive", en: "The explosive flower"}
+    icon: botania:entropinnyum
+    description:
+      fr:
+        - "L'&eentropinnyum&r transforme la dynamite en une bonne dose de mana, d'un seul coup. Posez-la au centre d'un cercle de quelques blocs de TNT : elle s'en nourrit à la volée."
+        - ""
+        - "Prévoyez un bassin large, la décharge est brutale."
+      en:
+        - "The &eentropinnyum&r turns TNT into a big dose of mana in one burst. Put it in the middle of a ring of TNT blocks: it feeds on them on the fly."
+        - ""
+        - "Plan a large pool, the discharge is sudden."
+    tasks:
+      - {type: item, item: "botania:entropinnyum"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:tnt", count: 4}
+
+  - id: fleur_nourriture
+    x: 9
+    y: -4.5
+    shape: square
+    hidden_lines: [fleurs]
+    dependencies: [fleurs]
+    optional: true
+    title: {fr: "Fleurs gourmandes", en: "Hungry flowers"}
+    icon: botania:gourmaryllis
+    description:
+      fr:
+        - "La &egourmaryllis&r digère de la nourriture, la &ekékimurus&r un gâteau entier. Plus l'aliment nourrit, plus le mana est abondant ; répéter le même plat réduit le gain."
+        - ""
+        - "Alternez les rations de survie, le pain et le ragoût."
+      en:
+        - "The &egourmaryllis&r digests food, the &ekekimurus&r a whole cake. The more filling the food, the more mana; repeating the same dish cuts the yield."
+        - ""
+        - "Alternate survival rations, bread and stew."
+    tasks:
+      - {type: item, item: "botania:gourmaryllis"}
+      - {type: item, item: "botania:kekimurus"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:cake"}
+
+  - id: fleur_arcana
+    x: 20
+    y: -4.5
+    shape: square
+    hidden_lines: [fleurs]
+    dependencies: [fleurs]
+    optional: true
+    title: {fr: "La rose arcanique", en: "The arcane rose"}
+    icon: botania:rosa_arcana
+    description:
+      fr:
+        - "La &erosa arcana&r avale des orbes d'expérience et les rend en mana. Elle règle le problème des niveaux qui s'accumulent après chaque tour de forge."
+        - ""
+        - "Posez-la près de votre ferme à monstres, elle ramasse tout ce qui flotte."
+      en:
+        - "The &erosa arcana&r swallows experience orbs and gives mana back. It solves the problem of levels piling up after every forge round."
+        - ""
+        - "Put it near your mob farm, it picks up everything that floats."
+    tasks:
+      - {type: item, item: "botania:rosa_arcana"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "minecraft:experience_bottle", count: 4}
+
+  - id: fleurs_ferme
+    x: 16
+    y: 5.5
+    shape: square
+    hidden_lines: [apothicaire]
+    dependencies: [apothicaire]
+    title: {fr: "Fleurs de ferme", en: "Farm flowers"}
+    icon: botania:agricarnation
+    description:
+      fr:
+        - "L'&eagricarnation&r fait pousser les cultures autour d'elle, la &ejaded amaranthus&r fait lever les fleurs sur l'herbe voisine. Un champ de 5x5 sous l'agricarnation donne un rendement visible dès la première récolte."
+        - ""
+        - "Le mana se paie par cycle, pas par graine."
+      en:
+        - "The &eagricarnation&r grows crops around it, the &ejaded amaranthus&r raises flowers on nearby grass. A 5x5 field under the agricarnation shows a visible yield from the very first harvest."
+        - ""
+        - "Mana is paid per cycle, not per seed."
+    tasks:
+      - {type: item, item: "botania:agricarnation"}
+      - {type: item, item: "botania:jaded_amaranthus"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "botania:fertilizer", count: 4}
+
+  - id: fleurs_logistique
+    x: 8
+    y: 5.5
+    shape: square
+    hidden_lines: [apothicaire]
+    dependencies: [apothicaire]
+    optional: true
+    title: {fr: "Fleurs de logistique", en: "Logistics flowers"}
+    icon: botania:hopperhock
+    description:
+      fr:
+        - "La &ehopperhock&r ramasse les objets au sol et les vide dans un coffre, la &edaffomill&r souffle les objets dans une direction, la &erannuncarpus&r pose les blocs qu'on lui montre."
+        - ""
+        - "Avec un peu d'imagination, une ferme entière sans une seule machine à énergie."
+      en:
+        - "The &ehopperhock&r picks up items from the ground and empties them into a chest, the &edaffomill&r blows items in one direction, the &erannuncarpus&r places the blocks you show it."
+        - ""
+        - "With a little imagination, a whole farm without a single powered machine."
+    tasks:
+      - {type: item, item: "botania:hopperhock"}
+      - {type: item, item: "botania:daffomill"}
+      - {type: item, item: "botania:rannuncarpus"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "botania:mana_powder", count: 8}
+
+  - id: fleurs_sol
+    x: 11
+    y: 4.5
+    shape: square
+    hidden_lines: [apothicaire]
+    dependencies: [apothicaire]
+    optional: true
+    title: {fr: "Fleurs de terrain", en: "Terrain flowers"}
+    icon: botania:marimorphosis
+    description:
+      fr:
+        - "La &emarimorphosis&r change la pierre voisine en variantes de roche, la &eclayconia&r change le sable en argile. Pratique pour la décoration et les recettes qui veulent une roche précise."
+        - ""
+        - "Son résultat dépend du biome où elle pousse."
+      en:
+        - "The &emarimorphosis&r turns nearby stone into rock variants, the &eclayconia&r turns sand into clay. Handy for decoration and recipes that want a specific rock."
+        - ""
+        - "Its result depends on the biome it grows in."
+    tasks:
+      - {type: item, item: "botania:marimorphosis"}
+      - {type: item, item: "botania:clayconia"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "botania:rune_earth"}
+
+  - id: autel
+    x: 10
+    y: 0
+    shape: circle
+    size: 2
+    dependencies: [manasteel]
+    title: {fr: "L'autel runique", en: "The runic altar"}
+    icon: botania:runic_altar
+    description:
+      fr:
+        - "L'&eautel runique&r assemble les &erunes&r : posez dessus des ingrédients et un peu de pierre vivante, il tire le mana d'un bassin voisin. Une rune coûte de l'ordre de 5 000 de mana."
+        - ""
+        - "Avec une étincelle sur l'autel, il se remplit à distance."
+      en:
+        - "The &erunic altar&r assembles &erunes&r: drop ingredients and some living rock on it, and it draws mana from a nearby pool. A rune costs in the order of 5,000 mana."
+        - ""
+        - "With a spark on the altar it fills from a distance."
+    tasks:
+      - {type: item, item: "botania:runic_altar"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "botania:livingrock", count: 4}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: runes_elem
+    x: 10
+    y: 1.5
+    dependencies: [autel]
+    title: {fr: "Runes élémentaires", en: "Elemental runes"}
+    icon: botania:rune_fire
+    description:
+      fr:
+        - "Quatre &erunes d'éléments&r (feu, eau, terre, air) et la &erune de mana&r ouvrent la suite de la progression : bassin d'alchimie, bagues, outils."
+        - ""
+        - "Le feu demande du charbon, l'eau du sable, la terre un bloc de fer."
+      en:
+        - "Four &eelemental runes&r (fire, water, earth, air) and the &emana rune&r open up the rest of the progression: alchemy catalysts, rings, tools."
+        - ""
+        - "Fire asks for coal, water for sand, earth for an iron block."
+    tasks:
+      - {type: item, item: "botania:rune_fire"}
+      - {type: item, item: "botania:rune_water"}
+      - {type: item, item: "botania:rune_earth"}
+      - {type: item, item: "botania:rune_air"}
+      - {type: item, item: "botania:rune_mana"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "botania:manasteel_ingot", count: 4}
+
+  - id: runes_saisons
+    x: 11
+    y: 2
+    shape: circle
+    dependencies: [runes_elem]
+    title: {fr: "Runes des saisons", en: "Season runes"}
+    icon: botania:rune_spring
+    description:
+      fr:
+        - "Chaque &erune de saison&r demande deux runes d'éléments voisines et un matériau de son climat (sable, neige, feuilles). Elles servent aux machines du chapitre Alfheim."
+        - ""
+        - "Une rune ratée n'est pas perdue : l'autel rend ce qu'il n'a pas consommé."
+      en:
+        - "Each &eseason rune&r needs two neighbouring element runes and a material of its climate (sand, snow, leaves). They feed the Alfheim machines."
+        - ""
+        - "A failed rune is not lost: the altar returns what it has not consumed."
+    tasks:
+      - {type: item, item: "botania:rune_spring"}
+      - {type: item, item: "botania:rune_summer"}
+      - {type: item, item: "botania:rune_autumn"}
+      - {type: item, item: "botania:rune_winter"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: runes_peches
+    x: 10
+    y: 2.5
+    shape: circle
+    dependencies: [runes_saisons]
+    optional: true
+    title: {fr: "Runes des péchés", en: "Sin runes"}
+    icon: botania:rune_pride
+    description:
+      fr:
+        - "Les sept &erunes des péchés&r (colère, luxure, gourmandise, cupidité, paresse, envie, orgueil) sont plus chères : elles demandent chacune une rune de saison et des matières fortes. L'orgueil et la cupidité sont celles que vous retrouverez dans les recettes de fleurs avancées."
+        - ""
+        - "Faites-les une par une, elles ne se partagent pas."
+      en:
+        - "The seven &esin runes&r (wrath, lust, gluttony, greed, sloth, envy, pride) are pricier: each asks for a season rune and strong materials. Pride and greed are the ones you will meet again in advanced flower recipes."
+        - ""
+        - "Make them one at a time, they cannot be shared."
+    tasks:
+      - {type: item, item: "botania:rune_wrath"}
+      - {type: item, item: "botania:rune_lust"}
+      - {type: item, item: "botania:rune_gluttony"}
+      - {type: item, item: "botania:rune_greed"}
+      - {type: item, item: "botania:rune_sloth"}
+      - {type: item, item: "botania:rune_envy"}
+      - {type: item, item: "botania:rune_pride"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: matieres_mana
+    x: 7
+    y: -1.5
+    dependencies: [mana]
+    title: {fr: "Matières de mana", en: "Mana materials"}
+    icon: botania:mana_powder
+    description:
+      fr:
+        - "Dans un bassin, jeter un objet à côté d'un catalyseur le change : poudre de mana, ficelle de mana, verre de mana, quartz de mana. Ce sont les briques de tout ce qui bricole du mana."
+        - ""
+        - "Pas de recette à l'établi : jetez l'objet dans le bassin chargé."
+      en:
+        - "In a pool, tossing an item changes it: mana powder, mana string, mana glass, mana quartz. They are the bricks of everything that tinkers with mana."
+        - ""
+        - "No crafting-table recipe: toss the item into the charged pool."
+    tasks:
+      - {type: item, item: "botania:mana_powder", count: 4}
+      - {type: item, item: "botania:mana_string"}
+      - {type: item, item: "botania:mana_glass", count: 2}
+      - {type: item, item: "botania:quartz_mana"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "botania:mana_powder", count: 8}
+
+  - id: diamant_mana
+    x: 8
+    y: -2.5
+    shape: circle
+    hidden_lines: [manasteel]
+    dependencies: [manasteel]
+    title: {fr: "Diamants et perles de mana", en: "Mana diamonds and pearls"}
+    icon: botania:mana_diamond
+    description:
+      fr:
+        - "Le &ediamant de mana&r sert aux armures d'elementium et aux outils. La &eperle de mana&r vient d'une perle d'Ender infusée. Les deux se font dans un bassin chargé, au catalyseur d'alchimie."
+        - ""
+        - "Prévoyez le catalyseur avant la première perle d'Ender."
+      en:
+        - "The &emana diamond&r goes into elementium armour and tools. The &emana pearl&r comes from an infused Ender pearl. Both are made in a charged pool, over an alchemy catalyst."
+        - ""
+        - "Have the catalyst ready before the first Ender pearl."
+    tasks:
+      - {type: item, item: "botania:mana_diamond"}
+      - {type: item, item: "botania:mana_pearl"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: catalyseurs
+    x: 7
+    y: -2.5
+    dependencies: [matieres_mana]
+    title: {fr: "Catalyseurs", en: "Catalysts"}
+    icon: botania:alchemy_catalyst
+    description:
+      fr:
+        - "Un bassin posé sur un &ecatalyseur d'alchimie&r transmute lingots et gemmes ; sur un &ecatalyseur de conjuration&r il duplique des objets contre du mana. Sans l'un des deux, le bassin ne sait faire que de la poudre."
+        - ""
+        - "Le catalyseur se pose sous le bassin, pas à côté."
+      en:
+        - "A pool on an &ealchemy catalyst&r transmutes ingots and gems; on a &econjuration catalyst&r it duplicates items for mana. Without either, the pool only makes dust."
+        - ""
+        - "The catalyst goes under the pool, not beside it."
+    tasks:
+      - {type: item, item: "botania:alchemy_catalyst"}
+      - {type: item, item: "botania:conjuration_catalyst"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "botania:manasteel_ingot", count: 4}
+
+  - id: bagues
+    x: 8
+    y: -1.5
+    shape: circle
+    hidden_lines: [runes_elem]
+    dependencies: [runes_elem]
+    title: {fr: "Bagues de base", en: "Basic rings"}
+    icon: botania:aura_ring
+    description:
+      fr:
+        - "Trois bagues à porter : l'&ebague d'aura&r recharge les objets de mana en marche, l'&ebague de mana&r multiplie votre réserve, l'&ebague d'aimant&r tire les objets vers vous."
+        - ""
+        - "Vous pouvez en porter deux à la fois."
+      en:
+        - "Three rings to wear: the &eaura ring&r recharges mana items while you walk, the &emana ring&r multiplies your stock, the &emagnet ring&r pulls items toward you."
+        - ""
+        - "You can wear two at a time."
+    tasks:
+      - {type: item, item: "botania:aura_ring"}
+      - {type: item, item: "botania:mana_ring"}
+      - {type: item, item: "botania:magnet_ring"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: bagues_sup
+    x: 9
+    y: -2
+    shape: circle
+    dependencies: [bagues, diamant_mana]
+    optional: true
+    title: {fr: "Bagues supérieures", en: "Greater rings"}
+    icon: botania:aura_ring_greater
+    description:
+      fr:
+        - "Chaque bague a sa version &esupérieure&r, forgée avec un diamant de mana : l'aura recharge plus vite, l'aimant porte plus loin."
+        - ""
+        - "Mettez la bague de mana supérieure en priorité si vous utilisez beaucoup d'outils."
+      en:
+        - "Each ring has a &egreater&r version, forged with a mana diamond: aura recharges faster, magnet reaches further."
+        - ""
+        - "Put the greater mana ring on first if you use a lot of tools."
+    tasks:
+      - {type: item, item: "botania:aura_ring_greater"}
+      - {type: item, item: "botania:mana_ring_greater"}
+      - {type: item, item: "botania:magnet_ring_greater"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: armure_manasteel
+    x: 8
+    y: 2.5
+    shape: circle
+    dependencies: [manasteel]
+    title: {fr: "Armure de manasteel", en: "Manasteel armour"}
+    icon: botania:manasteel_chestplate
+    description:
+      fr:
+        - "L'&earmure de manasteel&r vaut le fer, se répare avec du mana tant qu'elle est sur vous et réduit le coût en mana des pièces suivantes. Une bonne armure de transition avant les paliers du Manteau."
+        - ""
+        - "Sortez-la du bassin avec la baguette pour la voir recharger."
+      en:
+        - "&eManasteel armour&r matches iron, repairs itself with mana while worn and reduces the mana cost of the following pieces. A good transition armour before the Mantle tiers."
+        - ""
+        - "Check it with the wand to watch it recharge."
+    tasks:
+      - {type: item, item: "botania:manasteel_helmet"}
+      - {type: item, item: "botania:manasteel_chestplate"}
+      - {type: item, item: "botania:manasteel_leggings"}
+      - {type: item, item: "botania:manasteel_boots"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: "botania:mana_diamond"}
+
+  - id: portail
+    x: 14
+    y: 0
+    shape: circle
+    size: 2
+    dependencies: [terrasteel]
+    title: {fr: "Le portail d'Alfheim", en: "The Alfheim portal"}
+    icon: botania:alfheim_portal
+    description:
+      fr:
+        - "Le &eportail d'Alfheim&r s'ouvre sur un marché elfique. Il se bâtit en bois vivant, bois scintillant et deux pylônes de nature, puis s'alimente en mana avec un diffuseur."
+        - ""
+        - "Les elfes n'achètent que par échange : jetez un lingot de manasteel dans le portail pour voir ce qu'ils donnent."
+      en:
+        - "The &eAlfheim portal&r opens onto an elven market. It is built from living wood, glimmering wood and two nature pylons, then fed with mana by a spreader."
+        - ""
+        - "Elves trade by barter only: toss a manasteel ingot into the portal to see what they give."
+    tasks:
+      - {type: item, item: "botania:natura_pylon", count: 2}
+      - {type: item, item: "botania:glimmering_livingwood", count: 8}
+      - {type: item, item: "botania:alfheim_portal"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: elfique
+    x: 15.5
+    y: 0.5
+    dependencies: [portail]
+    title: {fr: "Le commerce elfique", en: "Elven trade"}
+    icon: botania:elementium_ingot
+    description:
+      fr:
+        - "Le portail donne de l'&eelementium&r, de la &epoussière de lutin&r et des &epierres de dragon&r contre du manasteel, du mana et des diamants. Ces trois matières ouvrent les armures, les diffuseurs elfiques et les fleurs rares."
+        - ""
+        - "Un seul portail suffit : le débit se règle avec le mana."
+      en:
+        - "The portal gives &eelementium&r, &epixie dust&r and &edragonstones&r in exchange for manasteel, mana and diamonds. These three materials open armour, elven spreaders and rare flowers."
+        - ""
+        - "One portal is enough: throughput is set by the mana."
+    tasks:
+      - {type: item, item: "botania:elementium_ingot", count: 4}
+      - {type: item, item: "botania:pixie_dust", count: 2}
+      - {type: item, item: "botania:dragonstone"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: diffuseur_elfe
+    x: 14
+    y: 1.5
+    shape: circle
+    dependencies: [elfique]
+    title: {fr: "Le diffuseur elfique", en: "The elven spreader"}
+    icon: botania:elven_spreader
+    description:
+      fr:
+        - "Le &ediffuseur elfique&r envoie quatre fois plus de mana, plus loin. C'est lui qui rend viable un gros champ de fleurs : un seul pour tout un bassin."
+        - ""
+        - "Le lutin qui l'habite est le même : pensez à le placer à portée du bassin cible."
+      en:
+        - "The &eelven spreader&r sends four times as much mana, further. It makes a big flower field viable: a single one can feed a whole pool."
+        - ""
+        - "Its pixie is the same: place it within reach of the target pool."
+    tasks:
+      - {type: item, item: "botania:elven_spreader"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: "botania:manasteel_ingot", count: 8}
+
+  - id: armure_elementium
+    x: 16
+    y: 1.5
+    shape: circle
+    hidden_lines: [armure_manasteel]
+    dependencies: [elfique, armure_manasteel]
+    optional: true
+    title: {fr: "Armure d'elementium", en: "Elementium armour"}
+    icon: botania:elementium_chestplate
+    description:
+      fr:
+        - "L'&earmure d'elementium&r protège mieux que le diamant et fait apparaître des lutins à chaque coup reçu, qui vous défendent un moment. Chaque pièce se répare au mana, et les lutins ne font aucun dégât aux alliés."
+        - ""
+        - "Porter les quatre pièces donne un bonus de lutins."
+      en:
+        - "&eElementium armour&r protects better than diamond and spawns pixies whenever you are hit, which defend you for a while. Every piece repairs with mana, and the pixies hurt no ally."
+        - ""
+        - "Wearing all four pieces gives a pixie bonus."
+    tasks:
+      - {type: item, item: "botania:elementium_helmet"}
+      - {type: item, item: "botania:elementium_chestplate"}
+      - {type: item, item: "botania:elementium_leggings"}
+      - {type: item, item: "botania:elementium_boots"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: armure_terrasteel
+    x: 13
+    y: -2
+    shape: circle
+    hidden_lines: [armure_manasteel]
+    dependencies: [terrasteel, armure_manasteel]
+    optional: true
+    title: {fr: "Armure de terrasteel", en: "Terrasteel armour"}
+    icon: botania:terrasteel_chestplate
+    description:
+      fr:
+        - "L'&earmure de terrasteel&r est la meilleure de la voie du mana, avec un bonus de mana et un bonus d'attaque. Elle se forge sur la plaque de terra, comme le lingot."
+        - ""
+        - "Gardez deux lingots de réserve : une pièce ratée ne rend rien."
+      en:
+        - "&eTerrasteel armour&r is the best of the mana path, with a mana bonus and an attack bonus. It is forged on the terra plate, like the ingot."
+        - ""
+        - "Keep two ingots in reserve: a failed piece returns nothing."
+    tasks:
+      - {type: item, item: "botania:terrasteel_helmet"}
+      - {type: item, item: "botania:terrasteel_chestplate"}
+      - {type: item, item: "botania:terrasteel_leggings"}
+      - {type: item, item: "botania:terrasteel_boots"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: gaia_prep
+    x: 19.5
+    y: 2
+    shape: circle
+    hidden_lines: [elfique, terrasteel]
+    dependencies: [elfique, terrasteel]
+    title: {fr: "Préparer le Gardien de Gaïa", en: "Preparing the Gaia Guardian"}
+    icon: botania:gaia_pylon
+    description:
+      fr:
+        - "Le &eGardien de Gaïa&r se réveille sur une balise entourée de quatre pylônes. Posez une balise sur un bloc de fer, quatre &epylônes de Gaïa&r autour d'elle, puis utilisez un lingot de terrasteel dessus."
+        - ""
+        - "Emportez un coffre d'ender et de la nourriture : le combat est long."
+      en:
+        - "The &eGaia Guardian&r wakes on a beacon ringed by four pylons. Put a beacon on an iron block, four &eGaia pylons&r around it, then use a terrasteel ingot on it."
+        - ""
+        - "Bring an ender chest and food: the fight is long."
+    tasks:
+      - {type: item, item: "botania:gaia_pylon", count: 4}
+      - {type: item, item: "minecraft:beacon"}
+      - {type: item, item: "botania:terrasteel_ingot"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: gaia
+    x: 18.5
+    y: 2
+    dependencies: [gaia_prep]
+    title: {fr: "Le Gardien de Gaïa", en: "The Gaia Guardian"}
+    icon: botania:life_essence
+    description:
+      fr:
+        - "Un boss à trois barres de vie qui invoque des gardes et projette des éclairs. Armure d'elementium ou de terrasteel, potions de résistance, une arène dégagée : sans préparation vous n'aurez pas le temps de respirer."
+        - ""
+        - "Il laisse l'&eessence de vie&r et l'esprit de Gaïa."
+      en:
+        - "A boss with three health bars that summons guards and throws lightning. Elementium or terrasteel armour, resistance potions, a cleared arena: without preparation you will not get a moment to breathe."
+        - ""
+        - "It drops &elife essence&r and the Gaia spirit."
+    tasks:
+      - {type: "kill", entity: "botania:doppleganger", count: 1}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: xp_levels, amount: 3}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: gaia_lingot
+    x: 18
+    y: 0
+    shape: circle
+    size: 2
+    dependencies: [gaia]
+    title: {fr: "Lingot de Gaïa", en: "Gaia ingot"}
+    icon: botania:gaia_ingot
+    description:
+      fr:
+        - "Un &elingot de l'esprit de Gaïa&r se forge sur la plaque de terra. Il sert à la tiare de vol, à l'épée de terra la plus forte et aux diffuseurs de Gaïa."
+        - ""
+        - "Un esprit donne un lingot : ne gaspillez aucun combat."
+      en:
+        - "A &eGaia spirit ingot&r is forged on the terra plate. It goes into the flight tiara, the strongest terra blade and Gaia spreaders."
+        - ""
+        - "One spirit gives one ingot: do not waste a fight."
+    tasks:
+      - {type: item, item: "botania:gaia_ingot"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: tiare
+    x: 20
+    y: 1
+    shape: circle
+    dependencies: [gaia_lingot]
+    optional: true
+    title: {fr: "La tiare de vol", en: "The flight tiara"}
+    icon: botania:flight_tiara
+    description:
+      fr:
+        - "La &etiare de vol&r donne un vol libre, consommé en mana, qui se recharge au sol. Dans l'espace d'Ysora, elle remplace avantageusement un jetpack pour les trajets courts."
+        - ""
+        - "Ses ailes se changent d'un clic."
+      en:
+        - "The &eflight tiara&r grants free flight, spent in mana, recharged on the ground. On Ysora it beats a jetpack for short trips."
+        - ""
+        - "Its wings can be swapped with a click."
+    tasks:
+      - {type: item, item: "botania:flight_tiara"}
+    rewards:
+      - {type: xp, amount: 100}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: halo
+    x: 10
+    y: -1.5
+    shape: circle
+    hidden_lines: [matieres_mana]
+    dependencies: [matieres_mana]
+    optional: true
+    title: {fr: "Le halo de fabrication", en: "The crafting halo"}
+    icon: botania:crafting_halo
+    description:
+      fr:
+        - "Le &ehalo de fabrication&r ouvre un anneau de recettes autour de vous : vous y rangez des recettes et le halo les fabrique avec votre inventaire. Il sert à faire en route ce que vous feriez autrement au retour à la base."
+        - ""
+        - "Clic droit pour l'ouvrir."
+      en:
+        - "The &ecrafting halo&r opens a ring of recipes around you: you store recipes there and the halo crafts them from your inventory. It lets you craft on the road what you would otherwise do back at base."
+        - ""
+        - "Right click to open it."
+    tasks:
+      - {type: item, item: "botania:crafting_halo"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "botania:manasteel_ingot", count: 2}
+
+  - id: botania_fertilizer
+    x: 0
+    y: 0
+    shape: circle
+    size: 2
+    dependencies: [intro]
+    title: {fr: "Fertilizer", en: "Fertilizer"}
+    todo_text: "Fertilizer: The Floral Fertilizer is used to spawn Mystical Flowers by right-clicking Grass Blocks with it."
+    tasks:
+      - {type: item, item: botania:fertilizer}
+    rewards:
+      - {type: item, item: botania:fertilizer, count: 4, random_bonus: 4}
+
+  - id: botania_exoflame
+    x: 6
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    title: {fr: "Exoflame", en: "Exoflame"}
+    todo_text: "Exoflame: The Exoflame fuels nearby Furnaces. The flower has an internal buffer of 300 mana which is fully used to allow 1 Furnace every tick to burn 1 item within its 11x5x11 range."
+    tasks:
+      - {type: item, item: botania:exoflame}
+    rewards:
+      - {type: item, item: minecraft:furnace, count: 16, random_bonus: 16}
+
+  - id: botania_narslimmus
+    x: 12
+    y: -4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Narslimmus", en: "Narslimmus"}
+    todo_text: "Narslimmus: The Narslimmus produces mana by killing naturally spawned Slimes. The flower has an internal buffer of 19,200 mana and, when killing a Slime within its 5x3x5 range, produces 1,200 mana for a small one, 2,400 for a medium, and 9,600 for a big."
+    tasks:
+      - {type: item, item: botania:narslimmus}
+    rewards:
+      - {type: item, item: minecraft:slime_spawn_egg}
+
+  - id: botania_orechid
+    x: 15
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer, magnetosphere:processeur]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Orechid", en: "Orechid"}
+    todo_text: "Orechid: The Orechid transmogrifies blocks into ores. You can disable the flower by applying a redstone signal to it. The flower consumes 17,500 mana every 5 seconds (or 700 mana every 0.1 seconds when Garden of Glass is present) to convert a random Stone block within its 11x7x11 range."
+    tasks:
+      - {type: item, item: botania:orechid}
+    rewards:
+      - {type: item, item: minecraft:diamond_ore, count: 4}
+
+  - id: botania_orechid_ignem
+    x: 18
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer, magnetosphere:processeur]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Orechid Ignem", en: "Orechid Ignem"}
+    todo_text: "Orechid Ignem: The Orechid Ingem transmogrifies blocks into ores. Only works in dimensions having a natural Bedrock ceiling. You can disable the flower by applying a redstone signal to it. The flower consumes 20,000 mana every 5 seconds (or every 0.1 seconds when Garden of Glass is present) to convert a random Netherrack block within its 11x7x11 range."
+    tasks:
+      - {type: item, item: botania:orechid_ignem}
+    rewards:
+      - {type: item, item: minecraft:ancient_debris, count: 2}
+
+  - id: botania_solegnolia
+    x: 18
+    y: 5.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Solegnolia", en: "Solegnolia"}
+    todo_text: "Solegnolia: The Solegnolia prevents players' Rings of Magnetization from catching items dropped nearby. You can disable the flower by applying a redstone signal to it. The flower has an internal buffer of 1 mana but doesn't consume any to prevent all items dropped within its spherical range of 5 blocks radius to be pulled by players' Rings of Magnetization. The Petite variant has a smaller range of 1 block radius."
+    tasks:
+      - {type: item, item: botania:solegnolia}
+    rewards:
+      - {type: item, item: botania:floating_solegnolia}
+
+  - id: botania_shulk_me_not
+    x: 15
+    y: -4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Shulk Me Not", en: "Shulk Me Not"}
+    todo_text: "Shulk Me Not: The Shulk Me Not is a very tricky flower that produces mana by killing a levitating monster and the Shulker that made it fly. No loot or XP are generated by the Shulker and the monster. The flower has an internal buffer of 75,000 mana, which is also its production for each mobs pair killed within its spherical range of 8 blocks radius. This can occur as often as you can make a shulker attack a monster, if the flower's buffer is empty."
+    tasks:
+      - {type: item, item: botania:shulk_me_not}
+    rewards:
+      - {type: item, item: minecraft:shulker_spawn_egg}
+
+  - id: botania_rafflowsia
+    x: 10
+    y: -4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Rafflowsia", en: "Rafflowsia"}
+    todo_text: "Rafflowsia: The Rafflowsia is a cannibal: it produces mana by eating other flowers! The more different flowers it eats, the more mana is produced. But if it eats the same flower continuously, its production will lessen. Only generating and functional flowers will work, mystical or glimmering won't. Floating and MythicBotany won't ether, but petites will, and they are considered as different from their big sisters. The flower has an internal buffer of 638,554 mana and will eat a flower within its 11x11x11 range every 2 seconds. The mana production is... arbitrary. The first flower will produce 2,000 mana, then if you alternate between 2 flowers they will produce 2,100 mana each. If you loop through 3 different flowers, they will produce 2,200 mana each. For each additional flower in the loop, the mana production will raise as follow: 2,300; 3,280; 4,033; 4,657; 5,150; 6,622; 7,860; 10,418; 12,600; 14,769; 16,671; 19,000; 25,400; 33,471; 40,900; 47,579; 53,600; 59,057; 64,264; 69,217; 74,483; 79,352; 83,869; 88,059; 92,129; 96,669; 100,940; 105,239; 112,044; 118,442; 124,612; 130,583; 136,228; 141,703; 178,442; 213,959; 247,725; 279,956; 313,671; 345,833; 377,227; 437,689; 495,526; 553,702; 638,554. Note that, if you manage to automate the flower supply, a Gaia Mana Spreader bound as the flower's output will only be able to handle the production of a loop of 12 flowers at full speed. If you really want an insane production, you may consider the Mana Collector from MythicBotany. This block acts as a generating flower's mana output and can handle up to 10,000 mana per tick (its internal buffer), i.e. a loop of 44 different flowers at full speed."
+    tasks:
+      - {type: item, item: botania:rafflowsia}
+    rewards:
+      - {type: item, item: botania:floating_rafflowsia}
+
+  - id: botania_spectrolus
+    x: 14
+    y: -4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Spectrolus", en: "Spectrolus"}
+    todo_text: "Spectrolus: The Spectrolus generates mana by eating wool. But only in a specific order of colors, always the same: white > orange > magenta > light blue > §eyellow > lime > pink > gray > light gray > cyan > purple > blue > brown > green > red > black. If you give any other color than the one it's expecting, the wool will still be eaten but without producing any mana. You can also feed it with living Sheeps of the good color to produce more mana, but the poor thing will be killed without laying any loot nor XP. The flower has a internal buffer of 16,000 mana and produces 1,200 mana per Wool or 5,000 per Sheep eaten within its 3x3x3 range, as fast as you can feed it and empty its buffer."
+    tasks:
+      - {type: item, item: botania:spectrolus}
+    rewards:
+      - {type: item, item: minecraft:white_wool, count: 16}
+
+  - id: botania_jiyuulia
+    x: 12
+    y: 5.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Jiyuulia", en: "Jiyuulia"}
+    todo_text: "Jiyuulia: The Jiyuulia keeps all mobs away from a restricted area, like an invisible force field. It's a reverse version of the Tangleberrie. The flower has an internal buffer of 20 mana and consumes 1 mana every 0.2 seconds to push away any mob within its spherical range of 8 blocks radius. The Petite variant has a smaller range of 3 blocks radius."
+    tasks:
+      - {type: item, item: botania:jiyuulia}
+    rewards:
+      - {type: item, item: botania:floating_jiyuulia}
+
+  - id: botania_munchdew
+    x: 16
+    y: -4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Munchdew", en: "Munchdew"}
+    todo_text: "Munchdew: The Munchdew produces mana by eating leaves. After having eaten all reachable leaves, it will enter in cooldown for a while, being unable to eat anything. The flower has an internal buffer of 10,000 mana, eats a block of leaves within its 17x17x17 range (with the flower at the bottom center) every 0.2 seconds to produce 160 mana, and has a cooldown of 80 seconds."
+    tasks:
+      - {type: item, item: botania:munchdew}
+
+  - id: botania_manastar
+    x: 9
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    title: {fr: "Manastar", en: "Manastar"}
+    todo_text: "Manastar: When placed next to Mana Pools, the Manastar checks their total amount of mana every 3 seconds to show if it is increasing by emitting blue particles or decreasing with red particles."
+    tasks:
+      - {type: item, item: botania:manastar}
+    rewards:
+      - {type: item, item: botania:floating_manastar}
+
+  - id: botania_medumone
+    x: 16
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Medumone", en: "Medumone"}
+    todo_text: "Medumone: The Medumone completely prevents any nearby mob (excluding players) from moving. You can disable the flower by applying a redstone signal to it. The flower has an internal buffer of 4,000 mana and consumes 1 mana per tick and per mob to apply a 0.1 seconds Slowness 99 effects to all mobs within its 13x13x13 range."
+    tasks:
+      - {type: item, item: botania:medumone}
+    rewards:
+      - {type: item, item: botania:floating_medumone}
+
+  - id: botania_bubbell
+    x: 20
+    y: 5.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Bubbell", en: "Bubbell"}
+    todo_text: "Bubbell: When put under water, the Bubbell pushes out the water to create an air bubble to allow you to build quietly. But beware! This air is not permanent and, as soon as you remove the flower, the water will come back! So you can't use this flower to \"remove\" water like a Sponge. Expect strange behaviors when the water comes back after you have placed and removed blocks in its bubble. The flower has an internal buffer of 2,000 mana and will consume 4 mana per tick, even when there is no water nearby. When placed, it will first have a spherical range of 2 blocks radius, and will increase it by 1 block every 0.5 seconds if it has mana, up to 12 blocks. The Petite variant has a smaller maximum range of 6 blocks radius. WARNING: This flower is known to cause crashes when placed and removed too often and/or too fast, so use it with care."
+    tasks:
+      - {type: item, item: botania:bubbell}
+    rewards:
+      - {type: item, item: supplementaries:bubble_blower}
+
+  - id: botania_spectranthemum
+    x: 7
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Spectranthemum", en: "Spectranthemum"}
+    todo_text: "Spectranthemum: The Spectranthemum teleports items further at the cost of mana. Items already teleported by a Spectranthemum can't be teleported again by another one, you must first put them in an inventory and drop them again (a Hopper and an Open Crate will do the trick). Item stacks are teleported in one go, but the mana cost is per item, so if you don't have enough mana to teleport the full stack, none of its items will be teleported. You can disable the flower by applying a redstone signal to it. The flower has an internal buffer of 16,000 mana and consumes 24 mana per item (1,536 for a full stack) dropped within its 5x5x5 central area to teleport them to the destination bound in its spherical range of 12 blocks radius. NOTE: Due to a bug, even if the destination range is displayed as a square, it's actually a sphere."
+    tasks:
+      - {type: item, item: botania:spectranthemum}
+    rewards:
+      - {type: item, item: botania:floating_spectranthemum}
+
+  - id: botania_pollidisiac
+    x: 19
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Pollidisiac", en: "Pollidisiac"}
+    todo_text: "Pollidisiac: The Pollidisiac takes dropped items to feed mobs that players can breed. The items must be foods that said mobs can eat. The flower has an internal buffer of 120 mana and consumes 12 mana to feed 1 item to 1 mob, putting them in love mode for 1 minute."
+    tasks:
+      - {type: item, item: botania:pollidisiac}
+    rewards:
+      - {type: item, item: minecraft:wheat, count: 8, random_bonus: 8}
+
+  - id: botania_fallen_kanade
+    x: 14
+    y: 5.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Fallen Kanade", en: "Fallen Kanade"}
+    todo_text: "Fallen Kanade: The Fallen Kanade heals nearby players and tamed pets. The flower has an internal buffer of 900 mana and consumes 120 mana to apply a Regeneration III effect for 59 ticks (about 3 seconds) to a players or tamed pets within its 5x5x5 range. The refresh timer of the effect is handled independently for each target."
+    tasks:
+      - {type: item, item: botania:fallen_kanade}
+    rewards:
+      - {type: item, item: minecraft:golden_apple, random_bonus: 3}
+
+  - id: botania_bellethorn
+    x: 10
+    y: 4.5
+    shape: square
+    dependencies: [botania_fertilizer]
+    hidden_lines: [botania_fertilizer]
+    title: {fr: "Bellethorn", en: "Bellethorn"}
+    todo_text: "Bellethorn: The Bellethorne harms nearby mobs until they die, excluding players. It's a less specialized version of the Dreadthorne. You can disable the flower by applying a redstone signal to it. The flower has an internal buffer of 1,000 mana and consumes 24 mana every 0.25 seconds to deal 4 damages (♥♥) to all mobs within its 13x13x13 range. The Petite variant has a lower range of 3x3x3."
+    tasks:
+      - {type: item, item: botania:bellethorn}
+    rewards:
+      - {type: item, item: minecraft:zombie_spawn_egg}

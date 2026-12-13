@@ -1,0 +1,336 @@
+id: feuille_de_route
+group: depart
+icon: minecraft:map
+order: 1
+title: {fr: "Feuille de route", en: "Roadmap"}
+subtitle: {fr: "Une porte par chapitre, un trophée quand il est terminé", en: "One gate per chapter, a trophy once it is done"}
+quests:
+  - id: porte_source
+    x: 0
+    y: 0
+    shape: gear
+    dependencies: [source:intro]
+    title: {fr: "Le Chant de la Source", en: "The Song of the Source"}
+    icon: ars_nouveau:source_gem
+    todo_text: "Unlock the Ars Nouveau page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_source
+    x: 0
+    y: 1
+    shape: diamond
+    dependencies: [porte_source]
+    title: {fr: "Terminé : Le Chant de la Source", en: "Done: The Song of the Source"}
+    icon: ars_nouveau:source_gem
+    todo_text: "End of Ars Nouveau Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_mecanique
+    x: 1
+    y: 0
+    shape: gear
+    dependencies: [mecanique:intro]
+    title: {fr: "Mécanique", en: "Mechanics"}
+    icon: create:large_cogwheel
+    todo_text: "Unlock the Create page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_mecanique
+    x: 1
+    y: 1
+    shape: diamond
+    dependencies: [porte_mecanique]
+    title: {fr: "Terminé : Mécanique", en: "Done: Mechanics"}
+    icon: create:large_cogwheel
+    todo_text: "End of Create Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_poulets
+    x: 2
+    y: 0
+    shape: gear
+    dependencies: [poulets:intro]
+    title: {fr: "Poulets d'Ysora", en: "Ysora's Chickens"}
+    icon: chickens:roost
+    todo_text: "Unlock the Chickens page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_poulets
+    x: 2
+    y: 1
+    shape: diamond
+    dependencies: [porte_poulets]
+    title: {fr: "Terminé : Poulets d'Ysora", en: "Done: Ysora's Chickens"}
+    icon: chickens:roost
+    todo_text: "End of Chickens Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_agriculture
+    x: 3
+    y: 0
+    shape: gear
+    dependencies: [agriculture:intro]
+    title: {fr: "Semer sur la cendre", en: "Sowing on ash"}
+    icon: minecraft:wheat
+    todo_text: "Unlock the Mystical Agriculture page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_agriculture
+    x: 3
+    y: 1
+    shape: diamond
+    dependencies: [porte_agriculture]
+    title: {fr: "Terminé : Semer sur la cendre", en: "Done: Sowing on ash"}
+    icon: minecraft:wheat
+    todo_text: "End of Mystical Agriculture Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_espace
+    x: 4
+    y: 0
+    shape: gear
+    dependencies: [espace:intro]
+    title: {fr: "L'Espace", en: "Space"}
+    icon: ad_astra:tier_1_rocket
+    todo_text: "Unlock the Beyond Earth page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_espace
+    x: 4
+    y: 1
+    shape: diamond
+    dependencies: [porte_espace]
+    title: {fr: "Terminé : L'Espace", en: "Done: Space"}
+    icon: ad_astra:tier_1_rocket
+    todo_text: "End of Beyond Earth Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_botania
+    x: 5
+    y: 0
+    shape: gear
+    dependencies: [botania:intro]
+    title: {fr: "Fleurs et mana", en: "Flowers and mana"}
+    icon: botania:lexicon
+    todo_text: "Unlock the Botania page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_botania
+    x: 5
+    y: 1
+    shape: diamond
+    dependencies: [porte_botania]
+    title: {fr: "Terminé : Fleurs et mana", en: "Done: Flowers and mana"}
+    icon: botania:lexicon
+    todo_text: "End of Botania Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_esprits
+    x: 6
+    y: 0
+    shape: gear
+    dependencies: [esprits:intro]
+    title: {fr: "Les Veilleurs", en: "The Watchers"}
+    icon: occultism:dictionary_of_spirits
+    todo_text: "Unlock the Occultism page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_esprits
+    x: 6
+    y: 1
+    shape: diamond
+    dependencies: [porte_esprits]
+    title: {fr: "Terminé : Les Veilleurs", en: "Done: The Watchers"}
+    icon: occultism:dictionary_of_spirits
+    todo_text: "End of Occultism Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_arcanus
+    x: 7
+    y: 0
+    shape: gear
+    dependencies: [arcanus:intro]
+    title: {fr: "Arcanes interdites", en: "Forbidden arcana"}
+    icon: forbidden_arcanus:rune_block
+    todo_text: "Unlock the Forbidden and Arcanus page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_arcanus
+    x: 7
+    y: 1
+    shape: diamond
+    dependencies: [porte_arcanus]
+    title: {fr: "Terminé : Arcanes interdites", en: "Done: Forbidden arcana"}
+    icon: forbidden_arcanus:rune_block
+    todo_text: "End of Forbidden and Arcanus Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_industrie
+    x: 0
+    y: 2
+    shape: gear
+    dependencies: [industrie:intro]
+    title: {fr: "Industrie", en: "Industry"}
+    icon: immersiveengineering:ingot_steel
+    todo_text: "Unlock the Immersive Engineering page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_industrie
+    x: 0
+    y: 3
+    shape: diamond
+    dependencies: [porte_industrie]
+    title: {fr: "Terminé : Industrie", en: "Done: Industry"}
+    icon: immersiveengineering:ingot_steel
+    todo_text: "End of Immersive Engineering Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_stockage
+    x: 1
+    y: 2
+    shape: gear
+    dependencies: [stockage:intro]
+    title: {fr: "Stockage", en: "Storage"}
+    icon: ae2:drive
+    todo_text: "Unlock the AE2 page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_stockage
+    x: 1
+    y: 3
+    shape: diamond
+    dependencies: [porte_stockage]
+    title: {fr: "Terminé : Stockage", en: "Done: Storage"}
+    icon: ae2:drive
+    todo_text: "End of Applied Energistics 2 Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_powah
+    x: 2
+    y: 2
+    shape: gear
+    dependencies: [powah:intro]
+    title: {fr: "Énergie en cristaux", en: "Crystal power"}
+    icon: powah:energizing_rod_nitro
+    todo_text: "Unlock the Powah page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_powah
+    x: 2
+    y: 3
+    shape: diamond
+    dependencies: [porte_powah]
+    title: {fr: "Terminé : Énergie en cristaux", en: "Done: Crystal power"}
+    icon: powah:energizing_rod_nitro
+    todo_text: "End of Powah Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_industrial_foregoing
+    x: 3
+    y: 2
+    shape: gear
+    dependencies: [industrial_foregoing:intro]
+    title: {fr: "Usine végétale", en: "The living factory"}
+    icon: industrialforegoing:machine_frame_simple
+    todo_text: "Unlock the Industrial Foregoing page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_industrial_foregoing
+    x: 3
+    y: 3
+    shape: diamond
+    dependencies: [porte_industrial_foregoing]
+    title: {fr: "Terminé : Usine végétale", en: "Done: The living factory"}
+    icon: industrialforegoing:machine_frame_simple
+    todo_text: "End of Industrial Foregoing Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_mekanism
+    x: 4
+    y: 2
+    shape: gear
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Mekanism", en: "Mekanism"}
+    icon: mekanism:steel_casing
+    todo_text: "Unlock the Mekanism page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_mekanism
+    x: 4
+    y: 3
+    shape: diamond
+    dependencies: [porte_mekanism]
+    title: {fr: "Terminé : Mekanism", en: "Done: Mekanism"}
+    icon: mekanism:steel_casing
+    todo_text: "End of Mekanism Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_haute_technologie
+    x: 5
+    y: 2
+    shape: gear
+    dependencies: [haute_technologie:intro]
+    title: {fr: "Haute technologie", en: "High technology"}
+    icon: oritech:atomic_forge_block
+    todo_text: "Unlock the Hostile Neural Networks page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_haute_technologie
+    x: 5
+    y: 3
+    shape: diamond
+    dependencies: [porte_haute_technologie]
+    title: {fr: "Terminé : Haute technologie", en: "Done: High technology"}
+    icon: oritech:atomic_forge_block
+    todo_text: "End of Hostile Neural Networks Quests"
+    tasks:
+      - {type: checkmark}
+
+  - id: porte_alchimie
+    x: 6
+    y: 2
+    shape: gear
+    dependencies: [alchimie:intro]
+    title: {fr: "L'atome en main", en: "The atom in hand"}
+    icon: alchemistry:dissolver
+    todo_text: "Unlock the Alchemistry page."
+    tasks:
+      - {type: checkmark}
+
+  - id: trophee_alchimie
+    x: 6
+    y: 3
+    shape: diamond
+    dependencies: [porte_alchimie]
+    title: {fr: "Terminé : L'atome en main", en: "Done: The atom in hand"}
+    icon: alchemistry:dissolver
+    todo_text: "End of Alchemistry Quests"
+    tasks:
+      - {type: checkmark}

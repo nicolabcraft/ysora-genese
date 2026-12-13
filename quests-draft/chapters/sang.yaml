@@ -1,0 +1,403 @@
+id: sang
+group: resonance
+icon: evilcraft:blood_infuser
+order: 6
+title: {fr: "Sang et reliques", en: "Blood and relics"}
+subtitle: {fr: "EvilCraft, Reliquary Reincarnations", en: "EvilCraft, Reliquary Reincarnations"}
+quests:
+  - id: intro
+    x: -4
+    y: 0
+    dependencies: [magnetosphere:nether]
+    title: {fr: "Le prix du pouvoir", en: "The price of power"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: evilcraft:blood_infuser
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Un Écho, bas : &e« Certaines puissances se paient. EvilCraft prend du sang. Reliquary prend du temps. »&r Deux mods sombres, à n'aborder qu'une fois le Manteau d'Ysora visité."
+        - ""
+        - "EvilCraft pour les machines de sang, Reliquary pour les reliques à rapporter d'expédition."
+      en:
+        - "An Echo, low: &e\"Some powers are paid for. EvilCraft takes blood. Reliquary takes time.\"&r Two dark mods, to approach once the Mantle of Ysora has been visited."
+        - ""
+        - "EvilCraft for blood machines, Reliquary for relics brought back from expeditions."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: gemme
+    x: 0
+    y: 0
+    shape: square
+    hidden_lines: [intro]
+    dependencies: [intro]
+    title: {fr: "La gemme sombre", en: "The dark gem"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: evilcraft:dark_gem
+    description:
+      fr:
+        - "La &egemme sombre&r se tire d'un minerai du Manteau. Son éclat est la monnaie de toutes les machines d'EvilCraft."
+      en:
+        - "The &edark gem&r is drawn from an ore of the Mantle. Its shard is the currency of every EvilCraft machine."
+    tasks:
+      - {type: item, item: evilcraft:dark_gem, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: extracteur
+    x: 1
+    y: 0.5
+    shape: square
+    dependencies: [gemme]
+    title: {fr: "L'extracteur de sang", en: "The blood extractor"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: evilcraft:blood_infuser
+    description:
+      fr:
+        - "L'&eextracteur&r recueille le sang des créatures proches. Le &einfuseur&r le transforme en objets utiles."
+      en:
+        - "The &eextractor&r gathers blood from nearby creatures. The &einfuser&r turns it into useful items."
+    tasks:
+      - {type: item, item: evilcraft:blood_extractor}
+      - {type: item, item: evilcraft:blood_infuser}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: bouteille
+    x: 0
+    y: 1
+    shape: square
+    dependencies: [extracteur]
+    optional: true
+    title: {fr: "Le coffre d'éternité", en: "The eternal box"}
+    icon: evilcraft:box_of_eternal_closure
+    description:
+      fr:
+        - "Le Une &eorbe de sang&r stocke du sang pour la route. Le &ecoffreecoffre d'éternité&r garde un objet à l'abri de la mort."
+      en:
+        - "The A &eblood orb&r stores blood for the road. The &eboxebox of eternal closure&r keeps an item safe from death."
+    tasks:
+      - {type: item, item: evilcraft:box_of_eternal_closure}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: tome
+    x: -4
+    y: -1.5
+    dependencies: [intro]
+    title: {fr: "Le tome d'alkahestrie", en: "The alkahestry tome"}
+    icon: reliquary:alkahestry_tome
+    description:
+      fr:
+        - "Le &etome d'alkahestrie&r transmute la redstone et la poudre en quantités qui ne devraient pas exister. Reliquary commence par lui."
+      en:
+        - "The &ealkahestry tome&r transmutes redstone and powder in quantities that should not exist. Reliquary starts with it."
+    tasks:
+      - {type: item, item: reliquary:alkahestry_tome}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: reliques
+    x: -4
+    y: -2.5
+    dependencies: [tome]
+    optional: true
+    title: {fr: "Reliques d'expédition", en: "Expedition relics"}
+    icon: reliquary:mercy_cross
+    description:
+      fr:
+        - "La &ecroix de miséricorde&r, la &eplume angélique&r, le &emédaillon du héros&r : des reliques qui valent une sortie. Une à la fois."
+      en:
+        - "The &emercy cross&r, the &eangelic feather&r, the &ehero medallion&r: relics worth a trip. One at a time."
+    tasks:
+      - {type: item, item: reliquary:mercy_cross}
+      - {type: item, item: reliquary:angelic_feather}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: pomme
+    x: 0
+    y: -1
+    shape: square
+    dependencies: [gemme]
+    title: {fr: "Pomme assombrie", en: "Darkened apple"}
+    icon: evilcraft:darkened_apple
+    description:
+      fr:
+        - "La &epomme assombrie&r est un fruit des forêts d'Evil : elle sert d'ingrédient à la plupart des recettes d'EvilCraft. Plantez l'&esapling mort-vivant&r pour en produire à grande échelle."
+        - ""
+        - "Pas de pommes sans gemme sombre en poche."
+      en:
+        - "The &edarkened apple&r is a fruit of the Evil forests: it is an ingredient in most EvilCraft recipes. Plant the &eundead sapling&r to produce it at scale."
+        - ""
+        - "No apples without a dark gem in your pocket."
+    tasks:
+      - {type: item, item: "evilcraft:darkened_apple"}
+      - {type: item, item: "evilcraft:undead_sapling"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "evilcraft:dark_gem", count: 4}
+
+  - id: livre_ombres
+    x: -1
+    y: -1.5
+    shape: square
+    hidden_lines: [gemme]
+    dependencies: [gemme]
+    title: {fr: "Les origines des ténèbres", en: "Origins of Darkness"}
+    icon: evilcraft:origins_of_darkness
+    description:
+      fr:
+        - "&eLes origines des ténèbres&r est le guide du mod : recettes, rituels, créatures. Gardez-le en main, il se met à jour avec ce que vous avez découvert."
+        - ""
+        - "Le livre est un guide, pas une corvée : une seule consultation suffit."
+      en:
+        - "&eOrigins of Darkness&r is the mod's guide: recipes, rituals, creatures. Keep it in hand, it updates with what you have discovered."
+        - ""
+        - "The book is a guide, not a chore: one look is enough."
+    tasks:
+      - {type: item, item: "evilcraft:origins_of_darkness"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "evilcraft:dark_gem", count: 2}
+
+  - id: sang_seau
+    x: 1
+    y: 1.5
+    shape: square
+    dependencies: [extracteur]
+    title: {fr: "Sang en bouteille", en: "Bottled blood"}
+    icon: evilcraft:bucket_blood
+    description:
+      fr:
+        - "Le &esang&r est le carburant d'EvilCraft : un extracteur sur un monstre ou un seau de sang suffit. Avec un seau, vous pouvez verser une mare à côté de l'infuseur."
+        - ""
+        - "Une rangée de &epièges à pointes&r (le piège à plaques) produit du sang en continu."
+      en:
+        - "&eBlood&r is EvilCraft's fuel: an extractor on a mob or a blood bucket is enough. With a bucket you can pour a pool next to the infuser."
+        - ""
+        - "A row of &espiked plates&r (the plate trap) produces blood continuously."
+    tasks:
+      - {type: item, item: "evilcraft:bucket_blood"}
+      - {type: item, item: "evilcraft:spiked_plate", count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: sang_dur
+    x: 3
+    y: 1.5
+    shape: square
+    dependencies: [extracteur]
+    title: {fr: "Sang durci", en: "Hardened blood"}
+    icon: evilcraft:hardened_blood
+    description:
+      fr:
+        - "Le &esang durci&r est du sang qui a séché sur une pierre. C'est la base des armes et des outils sanglants, et un matériau solide pour la construction."
+        - ""
+        - "Versez un seau de sang sur de l'eau pour le fabriquer sans effort."
+      en:
+        - "&eHardened blood&r is blood dried on stone. It is the base of bloody weapons and tools, and a solid building material."
+        - ""
+        - "Pour a bucket of blood on water to make it effortlessly."
+    tasks:
+      - {type: item, item: "evilcraft:hardened_blood", count: 8}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "evilcraft:hardened_blood", count: 8}
+
+  - id: orbe_sang
+    x: 5.5
+    y: 2.5
+    shape: square
+    hidden_lines: [extracteur]
+    dependencies: [extracteur]
+    title: {fr: "Orbe de sang", en: "Blood orb"}
+    icon: evilcraft:blood_orb_filled
+    description:
+      fr:
+        - "L'&eorbe de sang&r stocke le sang d'un ennemi pour le déverser plus tard. Elle sert aux recettes qui veulent une quantité exacte de sang et aux rituels."
+        - ""
+        - "Remplissez-la près de l'infuseur pour gagner du temps."
+      en:
+        - "The &eblood orb&r stores an enemy's blood to pour later. It serves recipes that want an exact amount of blood and rituals."
+        - ""
+        - "Fill it near the infuser to save time."
+    tasks:
+      - {type: item, item: "evilcraft:blood_orb_filled"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "evilcraft:dark_gem", count: 4}
+
+  - id: sceptre
+    x: 6.5
+    y: 2.5
+    shape: square
+    hidden_lines: [extracteur]
+    dependencies: [extracteur]
+    optional: true
+    title: {fr: "Le sceptre du tonnerre", en: "Sceptre of thunder"}
+    icon: evilcraft:sceptre_of_thunder
+    description:
+      fr:
+        - "Le &esceptre du tonnerre&r appelle la foudre à la demande. Il consomme un conteneur de météo orageuse à chaque coup : gardez-en quelques-uns sur vous."
+        - ""
+        - "Visez de loin, la foudre ne fait pas le tri."
+      en:
+        - "The &esceptre of thunder&r calls lightning on demand. It uses up a stormy weather container with each strike: keep a few on you."
+        - ""
+        - "Aim from afar, lightning does not pick sides."
+    tasks:
+      - {type: item, item: "evilcraft:sceptre_of_thunder"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: promesses
+    x: 6
+    y: 0
+    shape: square
+    hidden_lines: [extracteur]
+    dependencies: [extracteur]
+    title: {fr: "Les promesses", en: "Promises"}
+    icon: evilcraft:promise_speed_0
+    description:
+      fr:
+        - "Les &epromesses&r améliorent l'infuseur, l'extracteur ou l'accumulateur en échange de ténèbres : vitesse, efficacité, niveau. Chaque palier supérieur coûte plus cher que le précédent."
+        - ""
+        - "Montez la vitesse en premier : elle économise tout le reste."
+      en:
+        - "&ePromises&r upgrade the infuser, extractor or accumulator in exchange for darkness: speed, efficiency, tier. Each higher tier costs more than the last."
+        - ""
+        - "Raise speed first: it saves everything else."
+    tasks:
+      - {type: item, item: "evilcraft:promise_speed_0"}
+      - {type: item, item: "evilcraft:promise_efficiency_0"}
+      - {type: item, item: "evilcraft:promise_tier_1"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: accumulateur
+    x: 2.5
+    y: 0.5
+    shape: square
+    dependencies: [promesses]
+    optional: true
+    title: {fr: "L'accumulateur sanguin", en: "The sanguinary accumulator"}
+    icon: evilcraft:sanguinary_environmental_accumulator
+    description:
+      fr:
+        - "L'&eaccumulateur d'environnement sanguin&r change la météo, le temps ou la matière des blocs autour de lui avec des cœurs d'accumulation. Un accumulateur à la lisière de la serre règle la pluie pour vous."
+        - ""
+        - "Les piédestaux de sang renforcent l'effet."
+      en:
+        - "The &esanguinary environmental accumulator&r changes weather, time or block matter around it using accumulation cores. One on the edge of the greenhouse sets the rain for you."
+        - ""
+        - "Blood pedestals boost the effect."
+    tasks:
+      - {type: item, item: "evilcraft:sanguinary_environmental_accumulator"}
+      - {type: item, item: "evilcraft:environmental_accumulation_core"}
+      - {type: item, item: "evilcraft:sanguinary_pedestal_0"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: croix_reliquaire
+    x: -5
+    y: -1.5
+    dependencies: [tome]
+    optional: true
+    title: {fr: "Croix de la miséricorde", en: "Mercy cross"}
+    icon: reliquary:mercy_cross
+    description:
+      fr:
+        - "La &ecroix de la miséricorde&r frappe les morts-vivants avec une force sacrée. Plus propre que l'épée de lumière, elle est une bonne arme de départ face aux zombies de nuit."
+        - ""
+        - "Un petit sort d'alkahestie finit de la rendre utile."
+      en:
+        - "The &emercy cross&r strikes the undead with sacred force. Cleaner than a light sword, it is a good starter weapon against night zombies."
+        - ""
+        - "A small alkahestry spell finishes making it useful."
+    tasks:
+      - {type: item, item: "reliquary:mercy_cross"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: "reliquary:glowing_water", count: 2}
+
+  - id: evilcraft_vengeance_ring
+    x: -1
+    y: -0.5
+    shape: square
+    dependencies: [gemme]
+    title: {fr: "Vengeance Ring", en: "Vengeance Ring"}
+    todo_text: "Vengeance Ring: The Vengeance Ring is useful for being able to see the Vengeance Spirits that can spawn when you kill a mob. Be careful, however, because when the ring is activated you attract more spiritualist vengeance than normal."
+    tasks:
+      - {type: item, item: evilcraft:vengeance_ring}
+
+  - id: evilcraft_vengeance_focus
+    x: -2
+    y: -1
+    shape: square
+    dependencies: [evilcraft_vengeance_ring]
+    title: {fr: "Vengeance Focus", en: "Vengeance Focus"}
+    todo_text: "Vengeance Focus: The Vengeance Focus is used to freeze Vengeance Spirit. It's useful if you need to capture a spirit in a Box of Eternal Closure."
+    tasks:
+      - {type: item, item: evilcraft:vengeance_focus}
+    rewards:
+      - {type: item, item: evilcraft:dark_gem_crushed, random_bonus: 7}
+
+  - id: evilcraft_sanguinary_pedestal_1
+    x: 5
+    y: -0.5
+    shape: square
+    dependencies: [gemme]
+    hidden_lines: [gemme]
+    title: {fr: "Sanguinary Pedestal 1", en: "Sanguinary Pedestal 1"}
+    todo_text: "Sanguinary Pedestal 1: The Powered Sanguinary Pedestal work like the simple Sanguinary Pedestal, but it can drain more blood."
+    tasks:
+      - {type: item, item: evilcraft:sanguinary_pedestal_1}
+    rewards:
+      - {type: item, item: evilcraft:spiked_plate, random_bonus: 3}
+
+  - id: evilcraft_weather_container
+    x: 1
+    y: -0.5
+    shape: square
+    dependencies: [gemme]
+    title: {fr: "Weather Container", en: "Weather Container"}
+    todo_text: "Weather Container: The Weather Container, like his name said, can store Weather inside using an Environmental Accumulatore or the Sanguinary one. When you have a Weather Container with something inside, you can release it just throwing it."
+    tasks:
+      - {type: item, item: evilcraft:weather_container}
+    rewards:
+      - {type: item, item: evilcraft:weather_container, random_bonus: 7}
+
+  - id: evilcraft_eternal_water
+    x: 1
+    y: -1.5
+    shape: square
+    dependencies: [evilcraft_weather_container]
+    title: {fr: "Eternal Water", en: "Eternal Water"}
+    todo_text: "Eternal Water: The Eternal Water Block is simply an infinite water source with an auto output in an adjacent tank."
+    tasks:
+      - {type: item, item: evilcraft:eternal_water}
+    rewards:
+      - {type: item, item: evilcraft:bucket_eternal_water}
+
+  - id: custommachinery_custom_machine_item
+    x: 2.5
+    y: -2
+    shape: gear
+    size: 1.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Custom Machine Item", en: "Custom Machine Item"}
+    todo_text: "Custom Machine Item: The EvilCraft Agonizer is a simple block that must be placed next to the Digital Mob Agonizer to allow you to farm Blood."
+    tasks:
+      - {type: item, item: custommachinery:custom_machine_item}

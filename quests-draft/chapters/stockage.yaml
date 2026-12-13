@@ -1,0 +1,1341 @@
+id: stockage
+group: technologie
+icon: ae2:drive
+order: 4
+title: {fr: "Stockage", en: "Storage"}
+subtitle: {fr: "Du coffre à la cellule quantique : ranger, trier, automatiser", en: "From chests to quantum cells: storing, sorting, automating"}
+quests:
+  - id: intro
+    x: -9.5
+    y: -2
+    dependencies: [atmosphere:exigences]
+    title: {fr: "Ranger le monde", en: "Putting the world away"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: sophisticatedstorage:chest
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Vous avez déjà trop de choses. Je le vois à vos poches : du fer, du cuivre, des vis, des plaques, des morceaux de ce que les Méridiens ont laissé. Tant que tout reste dans un sac, rien n'est une usine."
+        - ""
+        - "Ce chapitre suit le rangement dans l'ordre où le besoin vient. Les &ecoffres&r et les &etiroirs&r d'abord. Puis &ePipez&r et &eLaserIO&r pour que les choses se déplacent seules. Puis &eAE2&r, le réseau qui sait où tout se trouve, avec ses cousins &eMekanism QIO&r, &eExtendedAE&r, &eMegaCells&r."
+        - ""
+        - "Quand vous devrez choisir, choisissez ce que votre base sait nourrir. Un entrepôt qui coûte plus cher que ce qu'il range n'est pas un entrepôt."
+      en:
+        - "You already have too much. I see it in your pockets: iron, copper, screws, plates, scraps of what the Meridians left. As long as everything stays in a bag, nothing is a factory."
+        - ""
+        - "This chapter follows storage in the order the need arises. &eChests&r and &edrawers&r first. Then &ePipez&r and &eLaserIO&r so that things move on their own. Then &eAE2&r, the network that knows where everything is, with its cousins &eMekanism QIO&r, &eExtendedAE&r and &eMegaCells&r."
+        - ""
+        - "When you must choose, choose what your base can feed. A warehouse that costs more than what it holds is not a warehouse."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: gscore:survival_ration, count: 2}
+      - {type: loot, reward_table: caisse_ere1}
+
+  - id: coffre
+    x: 4.5
+    y: -5
+    shape: square
+    hidden_lines: [intro]
+    dependencies: [intro]
+    title: {fr: "Le coffre perfectionné", en: "The better chest"}
+    subtitle: {fr: "Tutoriel : coffres Sophisticated", en: "Tutorial: Sophisticated chests"}
+    icon: sophisticatedstorage:chest
+    description:
+      fr:
+        - "Le &ecoffre sophistiqué&r a des emplacements pour des &eaméliorations&r : on glisse une pièce dans l'un des logements du dessus et le coffre gagne un tri, un trieur automatique, une pompe à objets. &eClic droit&r sur le coffre, onglet des améliorations."
+        - ""
+        - "L'amélioration de &epile&r multiplie la taille des piles. Posez-en une avant de vous plaindre de manquer de place."
+      en:
+        - "The &esophisticated chest&r has slots for &eupgrades&r: you slip a part into one of the upper bays and the chest gains sorting, an auto-sorter, an item vacuum. &eRight click&r the chest, upgrades tab."
+        - ""
+        - "The &estack&r upgrade multiplies stack size. Place one before complaining about running out of room."
+    tasks:
+      - {type: item, item: sophisticatedstorage:chest}
+      - {type: item, item: sophisticatedstorage:upgrade_base}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_1}
+    rewards:
+      - {type: item, item: sophisticatedstorage:filter_upgrade}
+
+  - id: sac
+    x: 11
+    y: 6
+    shape: square
+    hidden_lines: [coffre]
+    dependencies: [coffre]
+    title: {fr: "Un sac sur le dos", en: "A pack on your back"}
+    subtitle: {fr: "Tutoriel : sacs à dos Sophisticated", en: "Tutorial: Sophisticated backpacks"}
+    icon: sophisticatedbackpacks:backpack
+    description:
+      fr:
+        - "Le &esac à dos&r est un coffre qu'on porte. Il partage les mêmes améliorations que les coffres : aimant, filtre, remplissage automatique, alimentation. Pose-le au sol pour l'ouvrir comme un coffre, remets-le sur le dos pour courir."
+        - ""
+        - "Un aimant évite de ramasser les objets à la main. Un filtre empêche de ramasser des cailloux. Les deux changent la vie dans une mine."
+      en:
+        - "The &ebackpack&r is a chest you carry. It shares the same upgrades as chests: magnet, filter, auto-refill, feeding. Place it on the ground to open it like a chest, put it back on to run."
+        - ""
+        - "A magnet saves you picking things up by hand. A filter keeps you from picking up pebbles. Both change life in a mine."
+    tasks:
+      - {type: item, item: sophisticatedbackpacks:backpack}
+      - {type: item, item: sophisticatedbackpacks:magnet_upgrade}
+    rewards:
+      - {type: item, item: sophisticatedbackpacks:pickup_upgrade}
+
+  - id: tiroirs
+    x: -7
+    y: 4
+    dependencies: [intro]
+    title: {fr: "Les tiroirs", en: "The drawers"}
+    subtitle: {fr: "Tutoriel : Functional Storage", en: "Tutorial: Functional Storage"}
+    icon: functionalstorage:oak_4
+    description:
+      fr:
+        - "Un &etiroir&r range un seul type d'objet, mais en grande quantité. Cliquez dessus avec un objet : il le mémorise. Cliquez avec une pile : il l'absorbe. Les modèles à 1, 2 ou 4 cases se juxtaposent."
+        - ""
+        - "C'est la voie simple : pas de réseau, pas d'énergie, juste du bois. Plus tard, un &econtrôleur&r les réunira en un seul inventaire."
+      en:
+        - "A &edrawer&r holds a single type of item, but in great quantity. Click it with an item: it remembers it. Click with a stack: it absorbs it. Models with 1, 2 or 4 slots sit side by side."
+        - ""
+        - "It is the simple path: no network, no power, just wood. Later on, a &econtroller&r will join them into one inventory."
+    tasks:
+      - {type: item, item: functionalstorage:oak_4, count: 4}
+    rewards:
+      - {type: item, item: functionalstorage:oak_2, count: 4}
+
+  - id: compacteur
+    x: 7
+    y: -4
+    shape: square
+    hidden_lines: [tiroirs]
+    dependencies: [tiroirs, biosphere:circuit_org]
+    title: {fr: "Le tiroir compacteur", en: "The compacting drawer"}
+    subtitle: {fr: "Tutoriel : compression automatique", en: "Tutorial: automatic compression"}
+    icon: functionalstorage:compacting_drawer
+    description:
+      fr:
+        - "Le &etiroir compacteur&r garde un matériau et ses formes compressées : lingot, bloc, pépite. Déposez des lingots, il les range en blocs quand c'est possible et vous les rend à l'unité quand vous les sortez."
+        - ""
+        - "C'est le stockage des métaux. Une pile de lingots prend de la place, un bloc compacté en prend neuf fois moins."
+        - ""
+        - "Le circuit organique ouvre aussi le &econtrôleur&r : reliez-y vos tiroirs et ils deviennent un seul inventaire, accessible d'un seul endroit."
+      en:
+        - "The &ecompacting drawer&r keeps a material and its compressed forms: ingot, block, nugget. Drop in ingots, it stores them as blocks when possible and returns them one by one when you take them out."
+        - ""
+        - "It is metal storage. A stack of ingots takes room, a compacted block takes nine times less."
+        - ""
+        - "The organic circuit also unlocks the &econtroller&r: link your drawers to it and they become one inventory, reachable from one spot."
+    tasks:
+      - {type: item, item: functionalstorage:compacting_drawer}
+      - {type: item, item: functionalstorage:storage_controller}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: entrepot
+    x: 5
+    y: -6.5
+    hidden_lines: [tiroirs]
+    dependencies: [coffre, tiroirs]
+    dependency_requirement: one
+    title: {fr: "Coffre ou tiroir", en: "Chest or drawer"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: functionalstorage:storage_controller
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Les &ecoffres&r gardent tout, mais en vrac, avec une taille limitée. Les &etiroirs&r gardent un seul objet par case, mais énormément. Les premiers sont souples, les seconds sont des silos."
+        - ""
+        - "Une seule voie suffit pour continuer. Beaucoup mélangent : un mur de tiroirs pour les matières premières, un mur de coffres pour les outils et le reste."
+      en:
+        - "&eChests&r hold everything, but loose, with limited size. &eDrawers&r hold a single item per slot, but enormously. The first are flexible, the second are silos."
+        - ""
+        - "One path is enough to continue. Many mix them: a wall of drawers for raw materials, a wall of chests for tools and the rest."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere1}
+
+  - id: acier
+    x: 14
+    y: 5
+    shape: square
+    hidden_lines: [entrepot]
+    dependencies: [entrepot, hydrosphere:acier]
+    title: {fr: "Un coffre d'acier", en: "A steel chest"}
+    subtitle: {fr: "Tutoriel : paliers de capacité", en: "Tutorial: capacity tiers"}
+    icon: sophisticatedstorage:iron_to_gold_tier_upgrade
+    description:
+      fr:
+        - "Les paliers d'or et de diamant des coffres, des sacs et des tiroirs demandent désormais un &elingot d'acier&r dans le coin vide de la recette. C'est voulu : le métal dur sert à ranger avant de servir à tout le reste."
+        - ""
+        - "Améliorez un coffre, un sac et un tiroir : le geste est le même, la pièce se pose sur l'objet dans l'établi. Une planète qui se reconstruit a des choses à garder."
+      en:
+        - "The gold and diamond tiers of chests, backpacks and drawers now require a &esteel ingot&r in the empty corner of the recipe. It is deliberate: hard metal serves storage before everything else."
+        - ""
+        - "Upgrade a chest, a backpack and a drawer: the motion is the same, the part goes onto the item in the crafting grid. A planet being rebuilt has things to keep."
+    tasks:
+      - {type: item, item: sophisticatedstorage:iron_to_gold_tier_upgrade}
+      - {type: item, item: sophisticatedbackpacks:gold_backpack}
+      - {type: item, item: functionalstorage:gold_upgrade}
+    rewards:
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_2}
+      - {type: xp, amount: 40}
+
+  - id: usine_entrepot
+    x: 14
+    y: 3.5
+    dependencies: [acier, compacteur]
+    title: {fr: "L'entrepôt de fer", en: "The iron warehouse"}
+    subtitle: {fr: "Usine : 1 024 lingots en réserve", en: "Factory: 1,024 ingots in stock"}
+    icon: minecraft:iron_block
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Mille vingt-quatre lingots de fer, cela fait seize piles pleines : à la main, c'est un inventaire entier avec rien dedans qu'un tas de métal. Il faut des tiroirs, un broyeur qui ne s'arrête pas, et un moyen de ne pas vider le tout à chaque achat."
+        - ""
+        - "Ce n'est pas une fin en soi. C'est le seuil où vous cessez de compter ce que vous avez et commencez à compter ce que vous consommez à l'heure."
+      en:
+        - "One thousand twenty-four iron ingots make sixteen full stacks: by hand, that is an entire inventory with nothing in it but a heap of metal. You need drawers, a crusher that never stops, and a way not to empty everything with each purchase."
+        - ""
+        - "It is not an end in itself. It is the threshold where you stop counting what you have and start counting what you consume per hour."
+    tasks:
+      - {type: item, item: minecraft:iron_ingot, count: 1024}
+    rewards:
+      - {type: item, item: functionalstorage:storage_controller}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_3}
+      - {type: xp_levels, amount: 6}
+      - {type: loot, reward_table: caisse_ere2}
+      - {type: choice, reward_table: choix_confort}
+
+  - id: pipez
+    x: 12
+    y: -1
+    shape: square
+    hidden_lines: [intro]
+    dependencies: [intro]
+    title: {fr: "Les tuyaux", en: "The pipes"}
+    subtitle: {fr: "Tutoriel : Pipez", en: "Tutorial: Pipez"}
+    icon: pipez:item_pipe
+    description:
+      fr:
+        - "&ePipez&r est le plus simple des transports. Un &etuyau d'objets&r relie deux coffres, un &etuyau de fluide&r deux cuves, un &etuyau d'énergie&r deux batteries. Il ne se règle pas dans un menu : il se règle avec la &eclé&r."
+        - ""
+        - "Le geste exact : &eclic droit&r avec la clé sur une extrémité du tuyau pour ouvrir ses réglages (mode, filtre, priorité). Les améliorations de débit se glissent dans la même extrémité."
+      en:
+        - "&ePipez&r is the simplest transport. An &eitem pipe&r links two chests, a &efluid pipe&r two tanks, an &eenergy pipe&r two batteries. It is not set in a menu: it is set with the &ewrench&r."
+        - ""
+        - "The exact motion: &eright click&r with the wrench on a pipe end to open its settings (mode, filter, priority). Throughput upgrades slip into the same end."
+    tasks:
+      - {type: item, item: pipez:item_pipe, count: 16}
+      - {type: item, item: pipez:wrench}
+    rewards:
+      - {type: item, item: pipez:basic_upgrade, count: 2}
+
+  - id: pipez_fluide
+    x: 12
+    y: -2
+    dependencies: [pipez]
+    title: {fr: "Fluides, énergie, gaz", en: "Fluids, energy, gas"}
+    subtitle: {fr: "Tutoriel : tous les tuyaux", en: "Tutorial: every pipe"}
+    icon: pipez:universal_pipe
+    description:
+      fr:
+        - "Un tuyau pour chaque ressource : &efluide&r, &eénergie&r, &egaz&r de Mekanism. Le &etuyau universel&r transporte plusieurs types à la fois et se règle pour chacun. Une base propre en a un par couloir."
+        - ""
+        - "Posez-en un de chaque pour comprendre comment ils se connectent aux machines. L'ordre des priorités décide qui reçoit en premier quand la source ne suffit pas."
+      en:
+        - "A pipe for every resource: &efluid&r, &eenergy&r, Mekanism &egas&r. The &euniversal pipe&r carries several types at once and is set for each. A tidy base has one per corridor."
+        - ""
+        - "Place one of each to understand how they connect to machines. Priority order decides who receives first when the source falls short."
+    tasks:
+      - {type: item, item: pipez:fluid_pipe, count: 8}
+      - {type: item, item: pipez:energy_pipe, count: 8}
+      - {type: item, item: pipez:gas_pipe, count: 4}
+      - {type: item, item: pipez:universal_pipe, count: 4}
+    rewards:
+      - {type: item, item: pipez:improved_upgrade, count: 2}
+
+  - id: laserio
+    x: 18.5
+    y: 3
+    shape: square
+    hidden_lines: [intro]
+    dependencies: [intro, biosphere:circuit_org]
+    title: {fr: "Le réseau laser", en: "The laser network"}
+    subtitle: {fr: "Tutoriel : LaserIO", en: "Tutorial: LaserIO"}
+    icon: laserio:laser_node
+    description:
+      fr:
+        - "&eLaserIO&r ne fait pas de tuyaux : il fait des &enœuds&r. Un &econnecteur laser&r posé contre une machine reçoit des &ecartes&r (objets, fluides, énergie, redstone), et un &enœud laser&r au milieu relie tous les connecteurs visibles entre eux."
+        - ""
+        - "Le geste exact : mettez une carte dans le connecteur (&eclic droit&r), réglez son mode (entrée ou sortie), puis posez le nœud à portée. Aucun câble ne traîne au sol : les faisceaux se voient dans l'air."
+      en:
+        - "&eLaserIO&r does not make pipes: it makes &enodes&r. A &elaser connector&r placed against a machine takes &ecards&r (items, fluids, energy, redstone), and a &elaser node&r in the middle links every visible connector together."
+        - ""
+        - "The exact motion: put a card in the connector (&eright click&r), set its mode (input or output), then place the node within range. No cable lies on the ground: the beams are seen in the air."
+    tasks:
+      - {type: item, item: laserio:laser_node}
+      - {type: item, item: laserio:laser_connector, count: 4}
+      - {type: item, item: laserio:card_item, count: 4}
+      - {type: item, item: laserio:laser_wrench}
+    rewards:
+      - {type: item, item: laserio:card_fluid}
+      - {type: item, item: laserio:card_energy}
+
+  - id: laser_filtre
+    x: 18.5
+    y: 2
+    dependencies: [laserio]
+    title: {fr: "Filtres et logique", en: "Filters and logic"}
+    subtitle: {fr: "Tutoriel : trier avec LaserIO", en: "Tutorial: sorting with LaserIO"}
+    icon: laserio:filter_tag
+    description:
+      fr:
+        - "Un filtre se glisse dans une carte et décide ce qui passe : un objet précis, un compte, tout un &etag&r (tous les lingots, toutes les planches), ou un mod entier. Une carte sans filtre laisse tout passer."
+        - ""
+        - "Le &echip logique&r pousse l'idée plus loin : il lit l'état d'un coffre et déclenche la sortie quand il est plein. Un tri de base se compose en un quart d'heure, une fois qu'on a compris que la carte est le robinet."
+      en:
+        - "A filter slips into a card and decides what passes: a precise item, a count, a whole &etag&r (all ingots, all planks), or an entire mod. A card with no filter lets everything through."
+        - ""
+        - "The &elogic chip&r pushes the idea further: it reads a chest's state and triggers output when it is full. A basic sorter is composed in a quarter of an hour, once you understand that the card is the tap."
+    tasks:
+      - {type: item, item: laserio:filter_tag, count: 2}
+      - {type: item, item: laserio:filter_count}
+      - {type: item, item: laserio:logic_chip}
+    rewards:
+      - {type: item, item: laserio:filter_mod, count: 2}
+
+  - id: logistique
+    x: 13.5
+    y: -2
+    dependencies: [pipez_fluide, laser_filtre]
+    dependency_requirement: one
+    title: {fr: "Tuyau ou laser", en: "Pipe or laser"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: laserio:laser_connector_advanced
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "&ePipez&r : des tuyaux visibles, simples à comprendre, un par ressource. &eLaserIO&r : des connecteurs et des cartes, plus de réglages, moins de fouillis."
+        - ""
+        - "Pipez suffit à une petite usine. LaserIO se paie en temps de réglage mais permet des chaînes de tri fines. Aucun n'est un mauvais choix : vous pouvez même garder les deux."
+      en:
+        - "&ePipez&r: visible pipes, easy to understand, one per resource. &eLaserIO&r: connectors and cards, more settings, less clutter."
+        - ""
+        - "Pipez is enough for a small factory. LaserIO costs setup time but allows fine sorting chains. Neither is a bad choice: you can even keep both."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: usine_tri
+    x: 18.5
+    y: 5
+    shape: square
+    dependencies: [logistique, magnetosphere:processeur]
+    title: {fr: "Un flux qui ne s'arrête pas", en: "A flow that never stops"}
+    subtitle: {fr: "Usine : améliorations de débit", en: "Factory: throughput upgrades"}
+    icon: pipez:advanced_upgrade
+    description:
+      fr:
+        - "Un tuyau de base déplace quelques objets par seconde. C'est lent pour une usine qui broie des centaines de minerais à la minute. Les &eaméliorations avancées&r de Pipez et les &ecartes accélérées&r de LaserIO multiplient le flux."
+        - ""
+        - "Deux liaisons suffisent pour voir la différence : ce que vous croyiez limité par la machine était limité par le transport. Rassemblez de quoi équiper votre grande chaîne."
+      en:
+        - "A basic pipe moves a few items per second. That is slow for a factory crushing hundreds of ores a minute. Pipez's &eadvanced upgrades&r and LaserIO's &eoverclocker cards&r multiply the flow."
+        - ""
+        - "Two links are enough to see the difference: what you thought was limited by the machine was limited by transport. Gather what you need to equip your great chain."
+    tasks:
+      - {type: item, item: pipez:advanced_upgrade, count: 4}
+      - {type: item, item: laserio:overclocker_card, count: 4}
+    rewards:
+      - {type: item, item: pipez:ultimate_upgrade, count: 2}
+      - {type: xp_levels, amount: 6}
+      - {type: loot, reward_table: caisse_ere2}
+      - {type: choice, reward_table: choix_confort}
+
+  - id: ae2_cellule
+    x: -3.5
+    y: 3
+    shape: square
+    dependencies: [magnetosphere:reseau]
+    title: {fr: "La première cellule", en: "The first cell"}
+    subtitle: {fr: "Tutoriel : cellules de stockage", en: "Tutorial: storage cells"}
+    icon: ae2:item_storage_cell_4k
+    description:
+      fr:
+        - "Une &ecellule de stockage&r se compose : un &eboîtier&r et un &ecomposant&r de capacité (1k, 4k, 16k...). Assemblez-les dans l'établi, et la cellule garde des types d'objets, pas seulement des quantités : environ soixante-trois types par cellule."
+        - ""
+        - "Le réseau ME ne range pas des piles, il range des nombres. Une fois la cellule insérée dans un &edisque&r, ses objets apparaissent dans le terminal."
+      en:
+        - "A &estorage cell&r is assembled: a &ehousing&r and a capacity &ecomponent&r (1k, 4k, 16k...). Put them together in the crafting grid, and the cell holds item types, not just quantities: about sixty-three types per cell."
+        - ""
+        - "The ME network does not store stacks, it stores numbers. Once the cell is inserted into a &edrive&r, its items appear in the terminal."
+    tasks:
+      - {type: item, item: ae2:item_cell_housing}
+      - {type: item, item: ae2:cell_component_4k}
+      - {type: item, item: ae2:item_storage_cell_4k}
+    rewards:
+      - {type: item, item: ae2:cell_component_1k, count: 4}
+
+  - id: ae2_drive
+    x: -3.5
+    y: -2
+    shape: square
+    hidden_lines: [ae2_cellule]
+    dependencies: [ae2_cellule]
+    title: {fr: "Un disque et un terminal", en: "A drive and a terminal"}
+    subtitle: {fr: "Tutoriel : le premier réseau ME", en: "Tutorial: the first ME network"}
+    icon: ae2:terminal
+    description:
+      fr:
+        - "Le &edisque ME&r accueille dix cellules. Le &eterminal&r est la fenêtre où l'on voit tout ce qu'elles contiennent. Reliez-les par des &ecâbles ME&r à partir d'un &econtrôleur&r, ou d'un &eaccepteur d'énergie&r."
+        - ""
+        - "Le geste exact : posez le disque contre un câble, &eclic droit&r pour mettre les cellules, un terminal sur un autre bout du câble, et le réseau parle. Une &ecouleur&r de câble, c'est une zone : tous les terminaux d'une même couleur partagent un réseau."
+      en:
+        - "The &eME drive&r holds ten cells. The &eterminal&r is the window where you see everything they contain. Link them by &eME cables&r from a &econtroller&r, or an &eenergy acceptor&r."
+        - ""
+        - "The exact motion: place the drive against a cable, &eright click&r to insert cells, a terminal on another end of the cable, and the network speaks. A cable's &ecolour&r is a zone: all terminals of the same colour share a network."
+    tasks:
+      - {type: item, item: ae2:drive}
+      - {type: item, item: ae2:terminal}
+      - {type: item, item: ae2:energy_acceptor}
+    rewards:
+      - {type: item, item: ae2:network_tool}
+
+  - id: ae2_bus
+    x: 0.5
+    y: -4
+    shape: square
+    hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
+    title: {fr: "Importer, exporter, stocker", en: "Import, export, store"}
+    subtitle: {fr: "Tutoriel : les bus ME", en: "Tutorial: ME buses"}
+    icon: ae2:export_bus
+    description:
+      fr:
+        - "Un &ebus d'importation&r tire les objets d'une machine vers le réseau. Un &ebus d'exportation&r en sort vers une autre machine, avec un filtre qui dit quoi. Un &ebus de stockage&r expose un coffre au réseau comme s'il était une cellule."
+        - ""
+        - "C'est le geste de base de l'automatisation ME : machine, bus d'importation, réseau, bus d'exportation, machine. Une usine sans aucune main, avec le terminal pour tout regarder."
+      en:
+        - "An &eimport bus&r pulls items from a machine into the network. An &eexport bus&r pushes them out to another machine, with a filter that says what. A &estorage bus&r exposes a chest to the network as if it were a cell."
+        - ""
+        - "It is the basic gesture of ME automation: machine, import bus, network, export bus, machine. A factory with no hands at all, and the terminal to watch it all."
+    tasks:
+      - {type: item, item: ae2:import_bus, count: 2}
+      - {type: item, item: ae2:export_bus, count: 2}
+      - {type: item, item: ae2:storage_bus}
+    rewards:
+      - {type: item, item: ae2:view_cell}
+
+  - id: ae2_motifs
+    x: -5.5
+    y: -5
+    shape: square
+    hidden_lines: [ae2_bus]
+    dependencies: [ae2_bus]
+    title: {fr: "Les motifs", en: "Patterns"}
+    subtitle: {fr: "Tutoriel : autofabrication", en: "Tutorial: autocrafting"}
+    icon: ae2:pattern_encoding_terminal
+    description:
+      fr:
+        - "Un &emotif&r est une recette gravée : ce qui entre, ce qui sort. On l'écrit au &eterminal d'encodage&r sur un motif vierge, puis on le glisse dans un &efournisseur de motifs&r, un bloc collé à la machine qui doit le faire."
+        - ""
+        - "Quand vous demandez un objet que vous n'avez pas, le réseau cherche un motif qui le produit, vérifie les matières, et lance la fabrication tout seul. C'est le tournant : l'usine ne vous attend plus."
+      en:
+        - "A &epattern&r is an engraved recipe: what goes in, what comes out. You write it at the &eencoding terminal&r on a blank pattern, then slide it into a &epattern provider&r, a block stuck to the machine that must make it."
+        - ""
+        - "When you request an item you do not have, the network looks for a pattern that produces it, checks the materials, and starts making it on its own. This is the turning point: the factory no longer waits for you."
+    tasks:
+      - {type: item, item: ae2:pattern_encoding_terminal}
+      - {type: item, item: ae2:blank_pattern, count: 8}
+      - {type: item, item: ae2:pattern_provider, count: 2}
+    rewards:
+      - {type: item, item: ae2:blank_pattern, count: 16}
+
+  - id: ae2_assembleur
+    x: -5.5
+    y: -4
+    shape: square
+    dependencies: [ae2_motifs]
+    title: {fr: "L'assembleur moléculaire", en: "The molecular assembler"}
+    subtitle: {fr: "Tutoriel : recettes d'établi", en: "Tutorial: crafting-table recipes"}
+    icon: ae2:molecular_assembler
+    description:
+      fr:
+        - "Un &eassembleur moléculaire&r exécute une recette d'établi à partir d'un motif, plus vite que vous. Posez-le contre un fournisseur de motifs (ou un câble), et il s'occupera de tout ce qui se fabrique en grille de trois par trois."
+        - ""
+        - "Sa recette demande un processeur ionique : ce n'est pas un hasard. Le réseau qui apprend à fabriquer a besoin de l'électronique qui tient au soleil. Les machines à traiter (four, broyeur) se branchent à côté, avec un motif de traitement."
+      en:
+        - "A &emolecular assembler&r runs a crafting-table recipe from a pattern, faster than you. Place it against a pattern provider (or a cable), and it handles everything made in a three by three grid."
+        - ""
+        - "Its recipe calls for an ionic processor: no accident. A network that learns to craft needs electronics that survive the sun. Processing machines (furnace, crusher) plug in alongside, with a processing pattern."
+    tasks:
+      - {type: item, item: ae2:molecular_assembler, count: 4}
+    rewards:
+      - {type: item, item: ae2:crafting_accelerator}
+      - {type: xp, amount: 50}
+
+  - id: ae2_cpu
+    x: -7.5
+    y: -4
+    shape: square
+    hidden_lines: [ae2_assembleur]
+    dependencies: [ae2_assembleur]
+    title: {fr: "Le processeur de fabrication", en: "The crafting CPU"}
+    subtitle: {fr: "Tutoriel : multibloc de calcul", en: "Tutorial: compute multiblock"}
+    icon: ae2:crafting_unit
+    description:
+      fr:
+        - "Pour lancer un grand travail, le réseau a besoin d'un &eprocesseur de fabrication&r : un empilement de &eunités de fabrication&r en rectangle, avec au moins une &eunité de stockage&r (1k, 4k, 16k...) qui retient les matières le temps du travail."
+        - ""
+        - "Ajoutez un &eaccélérateur&r pour le débit et un &emoniteur&r pour voir l'avancement. Une grosse commande qui dépasse la mémoire du processeur est refusée : agrandissez-le, c'est le seul réglage qui compte."
+      en:
+        - "To start a big job, the network needs a &ecrafting CPU&r: a stack of &ecrafting units&r in a rectangle, with at least one &estorage unit&r (1k, 4k, 16k...) that holds materials during the job."
+        - ""
+        - "Add an &eaccelerator&r for throughput and a &emonitor&r to watch progress. A big order that exceeds the CPU's memory is refused: enlarge it, it is the only setting that matters."
+    tasks:
+      - {type: item, item: ae2:crafting_unit, count: 4}
+      - {type: item, item: ae2:16k_crafting_storage}
+      - {type: item, item: ae2:crafting_accelerator, count: 2}
+      - {type: item, item: ae2:crafting_monitor}
+    rewards:
+      - {type: item, item: ae2:16k_crafting_storage}
+      - {type: xp, amount: 50}
+
+  - id: ae2_usine
+    x: -3.5
+    y: -3
+    shape: square
+    hidden_lines: [ae2_cpu]
+    dependencies: [ae2_cpu]
+    title: {fr: "L'usine à processeurs", en: "The processor factory"}
+    subtitle: {fr: "Usine : 64 + 64 + 32 processeurs", en: "Factory: 64 + 64 + 32 processors"}
+    icon: ae2:engineering_processor
+    description:
+      fr:
+        - "Soixante-quatre processeurs logiques, soixante-quatre de calcul, trente-deux d'ingénierie. Chacun demande de l'or, du quartz, du diamant, du silicium imprimé. À la main, c'est une journée entière de pressage."
+        - ""
+        - "Demandez au réseau de les fabriquer : un &einscripteur&r par type de plaque, un assembleur, les motifs. C'est le premier vrai test d'une chaîne ME. La première fois, elle casse en trois endroits. La deuxième, elle tient."
+      en:
+        - "Sixty-four logic processors, sixty-four calculation, thirty-two engineering. Each needs gold, quartz, diamond, printed silicon. By hand, it is a whole day of pressing."
+        - ""
+        - "Ask the network to craft them: an &einscriber&r per plate type, an assembler, the patterns. It is the first real test of an ME chain. The first time, it breaks in three places. The second, it holds."
+    tasks:
+      - {type: item, item: ae2:logic_processor, count: 64}
+      - {type: item, item: ae2:calculation_processor, count: 64}
+      - {type: item, item: ae2:engineering_processor, count: 32}
+    rewards:
+      - {type: item, item: ae2:item_storage_cell_64k, count: 2}
+      - {type: item, item: ae2:crafting_accelerator, count: 4}
+      - {type: xp_levels, amount: 10}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: ae2_fluide
+    x: -0.5
+    y: -3
+    shape: square
+    hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
+    title: {fr: "Fluides et sans-fil", en: "Fluids and wireless"}
+    subtitle: {fr: "Tutoriel : cellules de fluide, accès sans fil", en: "Tutorial: fluid cells, wireless access"}
+    icon: ae2:fluid_storage_cell_4k
+    description:
+      fr:
+        - "Le réseau stocke aussi les fluides : une &ecellule de fluide&r se range dans le disque comme les autres. Les bus d'importation et d'exportation passent d'un mode à l'autre en les touchant avec un seau."
+        - ""
+        - "Un &epoint d'accès sans fil&r étend votre terminal jusque dans la mine : un &eterminal sans fil&r s'y connecte à courte portée. Il se recharge au &echargeur&r, et coûte de l'énergie quand on l'utilise."
+      en:
+        - "The network also stores fluids: a &efluid cell&r goes in the drive like the others. Import and export buses switch mode by touching them with a bucket."
+        - ""
+        - "A &ewireless access point&r extends your terminal into the mine: a &ewireless terminal&r connects to it at short range. It is recharged at the &echarger&r, and costs energy when used."
+    tasks:
+      - {type: item, item: ae2:fluid_storage_cell_4k}
+      - {type: item, item: ae2:wireless_access_point}
+      - {type: item, item: ae2:wireless_terminal}
+    rewards:
+      - {type: item, item: ae2:charger}
+
+  - id: qio
+    x: -9.5
+    y: -3.5
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Le QIO de Mekanism", en: "Mekanism's QIO"}
+    subtitle: {fr: "Tutoriel : réseau de stockage de Mekanism", en: "Tutorial: Mekanism storage network"}
+    icon: mekanism:qio_dashboard
+    description:
+      fr:
+        - "Le &eQIO&r est la réponse de Mekanism : un &etableau de bord&r qui montre tout, des &edisques&r (de base, hyperdenses, supermassifs, dilatants) dans une &ebaie&r, un &eimporteur&r et un &eexporteur&r pour automatiser. Il se branche en &eplaçant des blocs adjacents&r, sans câble spécial."
+        - ""
+        - "Il ne fait pas d'autofabrication : c'est un inventaire géant, pas un cerveau. Pour des motifs, il vous faudra AE2. Pour une base qui range simplement, le QIO suffit."
+      en:
+        - "The &eQIO&r is Mekanism's answer: a &edashboard&r that shows everything, &edrives&r (base, hyper-dense, supermassive, time-dilating) in an &earray&r, an &eimporter&r and an &eexporter&r to automate. It connects by &eplacing adjacent blocks&r, without special cables."
+        - ""
+        - "It does not autocraft: it is a giant inventory, not a brain. For patterns, you will need AE2. For a base that simply stores, QIO is enough."
+    tasks:
+      - {type: item, item: mekanism:qio_dashboard}
+      - {type: item, item: mekanism:qio_drive_array}
+      - {type: item, item: mekanism:qio_drive_base, count: 2}
+      - {type: item, item: mekanism:qio_importer}
+      - {type: item, item: mekanism:qio_exporter}
+    rewards:
+      - {type: item, item: mekanism:qio_drive_base}
+      - {type: xp, amount: 50}
+
+  - id: reseau
+    x: -5
+    y: -2
+    hidden_lines: [qio]
+    dependencies: [ae2_drive, qio]
+    dependency_requirement: one
+    title: {fr: "AE2 ou QIO", en: "AE2 or QIO"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: ae2:controller
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "&eAE2&r fabrique : motifs, processeurs, autofabrication. C'est un cerveau. &eMekanism QIO&r range : un seul gros inventaire, sans calcul. C'est un entrepôt."
+        - ""
+        - "Pour avancer dans ce chapitre, un seul des deux suffit. Mais la fabrication automatique est ce qui fait tourner les chaînes d'usine, et vous la rencontrerez presque toujours côté AE2."
+      en:
+        - "&eAE2&r crafts: patterns, processors, autocrafting. It is a brain. &eMekanism QIO&r stores: one big inventory, no computing. It is a warehouse."
+        - ""
+        - "To move on in this chapter, one of the two is enough. But automatic crafting is what runs the factory chains, and you will meet it almost always on the AE2 side."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: mega
+    x: -2.5
+    y: 0.5
+    shape: square
+    hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
+    title: {fr: "Les méga cellules", en: "MegaCells"}
+    subtitle: {fr: "Tutoriel : stockage à grande échelle", en: "Tutorial: large-scale storage"}
+    icon: megacells:mega_crafting_unit
+    description:
+      fr:
+        - "&eMegaCells&r pousse AE2 plus loin : des cellules de 1M à 256M, un &eprocesseur de fabrication&r à mégaunités, des fournisseurs de motifs plus gros. Le composant demande un &eprocesseur d'accumulation&r, qui se presse comme les autres."
+        - ""
+        - "Une cellule de 1M tient quatre fois une cellule de 256k. Ce n'est pas un cadeau : c'est la façon dont une usine de masse arrête de se plaindre de manquer de cellules."
+      en:
+        - "&eMegaCells&r pushes AE2 further: cells from 1M to 256M, a &ecrafting processor&r with mega units, bigger pattern providers. The component needs an &eaccumulation processor&r, pressed like the others."
+        - ""
+        - "A 1M cell holds four times a 256k cell. It is no gift: it is how a mass-production factory stops complaining about running out of cells."
+    tasks:
+      - {type: item, item: megacells:accumulation_processor, count: 8}
+      - {type: item, item: megacells:cell_component_1m, count: 2}
+      - {type: item, item: megacells:mega_crafting_unit, count: 4}
+    rewards:
+      - {type: item, item: megacells:mega_pattern_provider}
+      - {type: xp, amount: 60}
+
+  - id: etendu
+    x: -4.5
+    y: -3.5
+    dependencies: [ae2_usine]
+    title: {fr: "ExtendedAE", en: "ExtendedAE"}
+    subtitle: {fr: "Tutoriel : matrice d'assemblage", en: "Tutorial: assembler matrix"}
+    icon: extendedae:assembler_matrix_crafter
+    description:
+      fr:
+        - "&eExtendedAE&r ajoute des fournisseurs de motifs à plus de cases, des interfaces plus larges, et surtout la &ematrice d'assemblage&r : un cube creux dont les murs, la grille de motifs et les cellules d'assemblage travaillent à l'intérieur."
+        - ""
+        - "Contrairement à un parc d'assembleurs, une matrice fabrique en parallèle les mêmes recettes, plus vite, plus compact. Posez un cadre, des murs, des unités de motifs, des artisans : le multibloc se forme."
+      en:
+        - "&eExtendedAE&r adds pattern providers with more slots, wider interfaces, and above all the &eassembler matrix&r: a hollow cube whose walls, pattern grid and assembly cells work inside."
+        - ""
+        - "Unlike a park of assemblers, a matrix crafts the same recipes in parallel, faster and more compactly. Place a frame, walls, pattern units, crafters: the multiblock forms."
+    tasks:
+      - {type: item, item: extendedae:assembler_matrix_frame, count: 8}
+      - {type: item, item: extendedae:assembler_matrix_wall, count: 16}
+      - {type: item, item: extendedae:assembler_matrix_pattern, count: 2}
+      - {type: item, item: extendedae:assembler_matrix_crafter, count: 2}
+    rewards:
+      - {type: item, item: extendedae:ex_pattern_provider}
+      - {type: xp, amount: 60}
+
+  - id: mega_ou_etendu
+    x: -1
+    y: 1
+    hidden_lines: [etendu]
+    dependencies: [mega, etendu]
+    dependency_requirement: one
+    title: {fr: "Plus grand ou plus dense", en: "Bigger or denser"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: ae2:crafting_monitor
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "&eMegaCells&r : plus de stockage, un processeur de fabrication gigantesque, la logistique du grand nombre. &eExtendedAE&r : plus de motifs, plus de vitesse, la logistique du détail."
+        - ""
+        - "Beaucoup finissent avec les deux. Une seule suffit pour avancer, et les deux se branchent au même réseau sans histoires."
+      en:
+        - "&eMegaCells&r: more storage, a gigantic crafting processor, the logistics of large numbers. &eExtendedAE&r: more patterns, more speed, the logistics of detail."
+        - ""
+        - "Many end up with both. One is enough to move on, and both plug into the same network with no trouble."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: spatial
+    x: -4.5
+    y: -4.5
+    hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine, eveil:decode]
+    title: {fr: "Stockage spatial", en: "Spatial storage"}
+    subtitle: {fr: "Tutoriel : plier l'espace", en: "Tutorial: folding space"}
+    icon: ae2:spatial_io_port
+    description:
+      fr:
+        - "Le &eport d'E/S spatial&r aspire une zone entière, murs et machines comprises, dans une &ecellule spatiale&r, puis la restitue ailleurs. Utile pour déménager une usine, ou pour stocker un morceau de terrain."
+        - ""
+        - "Sa recette demande un fragment décodé, parce qu'on touche à ce que les Architectes appelaient la matière du lieu. Marquez les limites avec des &epylônes spatiaux&r, puis activez l'E/S : la zone disparaît dans la cellule, et vous avez un inventaire de la taille d'une maison."
+      en:
+        - "The &espatial I/O port&r pulls an entire area, walls and machines included, into a &espatial cell&r, then puts it back elsewhere. Useful for moving a factory, or storing a piece of terrain."
+        - ""
+        - "Its recipe asks for a decoded fragment, because it touches what the Architects called the matter of place. Mark the limits with &espatial pylons&r, then activate the I/O: the area vanishes into the cell, and you have an inventory the size of a house."
+    tasks:
+      - {type: item, item: ae2:spatial_io_port}
+      - {type: item, item: ae2:spatial_pylon, count: 8}
+      - {type: item, item: ae2:spatial_storage_cell_2}
+    rewards:
+      - {type: item, item: ae2:spatial_cell_component_16}
+      - {type: xp, amount: 60}
+
+  - id: flux
+    x: 11
+    y: -4
+    shape: square
+    hidden_lines: [reseau]
+    dependencies: [reseau, eveil:decode]
+    title: {fr: "Flux Networks", en: "Flux Networks"}
+    subtitle: {fr: "Tutoriel : l'énergie sans fil", en: "Tutorial: wireless energy"}
+    icon: fluxnetworks:flux_controller
+    description:
+      fr:
+        - "&eFlux Networks&r transmet de l'énergie sans câble. Un &econtrôleur Flux&r, des &epoints&r qui reçoivent et des &eprises&r qui donnent, tous branchés sur le même réseau nommé : l'énergie circule à travers le monde, jusqu'à d'autres dimensions."
+        - ""
+        - "Le &econfigurateur Flux&r règle la priorité et la limite de transfert de chaque bloc. Le &ebloc de stockage Flux&r sert de tampon central. Pratique pour alimenter une base lointaine, à condition de bien surveiller le débit."
+      en:
+        - "&eFlux Networks&r transmits energy without cables. A &eFlux controller&r, &epoints&r that receive and &eplugs&r that give, all linked to the same named network: energy flows across the world, even to other dimensions."
+        - ""
+        - "The &eFlux configurator&r sets priority and transfer limit for each block. The &eFlux storage block&r serves as a central buffer. Handy to power a faraway base, as long as you watch the throughput."
+    tasks:
+      - {type: item, item: fluxnetworks:flux_controller}
+      - {type: item, item: fluxnetworks:flux_point, count: 2}
+      - {type: item, item: fluxnetworks:flux_plug, count: 2}
+      - {type: item, item: fluxnetworks:flux_configurator}
+    rewards:
+      - {type: item, item: fluxnetworks:basic_flux_storage}
+      - {type: xp, amount: 60}
+
+  - id: quantique
+    x: 0.5
+    y: 1
+    dependencies: [mega_ou_etendu, eveil:decode]
+    title: {fr: "L'autofabrication quantique", en: "Quantum autocrafting"}
+    subtitle: {fr: "Tutoriel : Advanced AE", en: "Tutorial: Advanced AE"}
+    icon: advanced_ae:quantum_core
+    description:
+      fr:
+        - "&eAdvanced AE&r donne à AE2 ce qui lui manquait pour la fin de partie : un &eprocesseur de fabrication quantique&r, un multibloc compact qui pèse bien plus que sa taille, et des &efournisseurs de motifs avancés&r."
+        - ""
+        - "Le cœur quantique est un cube au milieu d'une structure d'alliage quantique : il ouvre des milliers de fils de fabrication en même temps. Les alliages se fabriquent dans la &echambre de réaction&r, et demandent une grande quantité de matière."
+      en:
+        - "&eAdvanced AE&r gives AE2 what it was missing for the late game: a &equantum crafting processor&r, a compact multiblock that weighs far more than its size, and &eadvanced pattern providers&r."
+        - ""
+        - "The quantum core is a cube in the middle of a quantum alloy structure: it opens thousands of crafting threads at once. The alloys are made in the &ereaction chamber&r, and need a large quantity of matter."
+    tasks:
+      - {type: item, item: advanced_ae:quantum_core}
+      - {type: item, item: advanced_ae:quantum_unit, count: 8}
+      - {type: item, item: advanced_ae:quantum_multi_threader}
+      - {type: item, item: advanced_ae:reaction_chamber}
+    rewards:
+      - {type: item, item: advanced_ae:adv_pattern_provider}
+      - {type: xp_levels, amount: 8}
+
+  - id: usine_finale
+    x: -0.5
+    y: -0.5
+    shape: square
+    hidden_lines: [flux, spatial]
+    dependencies: [quantique, flux, spatial]
+    title: {fr: "L'entrepôt sans fond", en: "The bottomless warehouse"}
+    subtitle: {fr: "Usine : la réserve du Cœur", en: "Factory: the Core's reserve"}
+    icon: megacells:item_storage_cell_16m
+    description:
+      fr:
+        - "Un réseau qui range, un réseau qui fabrique, un réseau qui se déplace. Vous avez tout ce qu'il faut pour regarder les chiffres sans trembler : seize millions d'objets dans une seule cellule, et pas une miette qui traîne par terre."
+        - ""
+        - "Cette quête vous demande l'une des plus grandes cellules : un composant de seize millions (16M). Ce n'est pas la taille qui compte, c'est ce que vous êtes devenu capable de nourrir. Ysora sait où chaque chose se trouve. Moi aussi."
+      en:
+        - "A network that stores, a network that crafts, a network that moves. You have all it takes to look at the numbers without trembling: sixteen million items in a single cell, and not a crumb on the ground."
+        - ""
+        - "This quest asks for one of the largest cells: a sixteen-million (16M) component. Size is not what matters, it is what you have become able to feed. Ysora knows where each thing is. So do I."
+    tasks:
+      - {type: item, item: megacells:cell_component_16m}
+      - {type: item, item: megacells:item_storage_cell_16m}
+    rewards:
+      - {type: item, item: megacells:cell_component_64m}
+      - {type: item, item: ae2:dense_energy_cell}
+      - {type: xp_levels, amount: 15}
+      - {type: loot, reward_table: caisse_ere5}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: terminal_craft
+    x: -2.5
+    y: -3.5
+    shape: square
+    hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
+    title: {fr: "Terminal de fabrication", en: "Crafting terminal"}
+    icon: ae2:crafting_terminal
+    description:
+      fr:
+        - "Le &eterminal de fabrication&r ajoute une grille de craft à votre terminal et puise directement dans le réseau. Fini les allers-retours entre coffre et établi."
+        - ""
+        - "Il existe aussi en version sans fil."
+      en:
+        - "The &ecrafting terminal&r adds a crafting grid to your terminal and draws straight from the network. No more trips between chest and workbench."
+        - ""
+        - "It also exists as a wireless version."
+    tasks:
+      - {type: item, item: "ae2:crafting_terminal"}
+      - {type: item, item: "ae2:wireless_crafting_terminal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: interface_ae
+    x: -6.5
+    y: -4.5
+    shape: square
+    hidden_lines: [ae2_bus]
+    dependencies: [ae2_bus]
+    title: {fr: "L'interface ME", en: "The ME interface"}
+    icon: ae2:interface
+    description:
+      fr:
+        - "L'&einterface&r relie une machine ou un coffre au réseau : elle fournit les ingrédients d'un motif et reprend les sorties. C'est le pont entre le réseau et une usine."
+        - ""
+        - "Configurez-la avec les objets désirés, elle les maintient en stock."
+      en:
+        - "The &einterface&r links a machine or chest to the network: it supplies a pattern's ingredients and takes the outputs. It is the bridge between the network and a factory."
+        - ""
+        - "Configure it with desired items, it keeps them in stock."
+    tasks:
+      - {type: item, item: "ae2:interface"}
+      - {type: item, item: "ae2:fluix_smart_cable", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: cables_ae
+    x: -5.5
+    y: -6
+    shape: square
+    hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
+    title: {fr: "Câbles intelligents", en: "Smart cables"}
+    icon: ae2:fluix_smart_cable
+    description:
+      fr:
+        - "Les &ecâbles intelligents&r transportent le canal de données et affichent leur charge ; les &ecâbles denses&r portent 32 canaux. Un contrôleur ne peut pas alimenter plus de canaux que ses faces."
+        - ""
+        - "Un câble coloré aide à s'y retrouver."
+      en:
+        - "&eSmart cables&r carry the data channel and show their load; &edense cables&r carry 32 channels. A controller cannot power more channels than its faces."
+        - ""
+        - "Coloured cable helps you find your way."
+    tasks:
+      - {type: item, item: "ae2:fluix_smart_cable", count: 8}
+      - {type: item, item: "ae2:fluix_smart_dense_cable", count: 2}
+      - {type: item, item: "ae2:fluix_glass_cable", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: chargeur_ae
+    x: -3.5
+    y: -5
+    shape: square
+    dependencies: [magnetosphere:quartz]
+    title: {fr: "Le chargeur", en: "The charger"}
+    icon: ae2:charger
+    description:
+      fr:
+        - "Le &echargeur&r transforme le quartz certus en quartz chargé, ingrédient des circuits et du fluix. Il consomme de l'énergie par cycle."
+        - ""
+        - "Un chargeur automatique avec une interface fournit du quartz chargé en continu."
+      en:
+        - "The &echarger&r turns certus quartz into charged quartz, an ingredient of circuits and fluix. It uses energy per cycle."
+        - ""
+        - "An automatic charger with an interface supplies charged quartz continuously."
+    tasks:
+      - {type: item, item: "ae2:charger"}
+      - {type: item, item: "ae2:charged_certus_quartz_crystal", count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: p2p
+    x: -1.5
+    y: -2.5
+    shape: square
+    hidden_lines: [ae2_bus]
+    dependencies: [ae2_bus]
+    optional: true
+    title: {fr: "Tunnels P2P", en: "P2P tunnels"}
+    icon: ae2:me_p2p_tunnel
+    description:
+      fr:
+        - "Le &etunnel P2P&r relie deux endroits : le réseau, l'énergie, la redstone, des objets ou des fluides. La &ecarte mémoire&r copie la fréquence d'un tunnel vers un autre."
+        - ""
+        - "Souvent le plus simple pour passer un canal à travers une paroi."
+      en:
+        - "The &eP2P tunnel&r links two places: network, energy, redstone, items or fluids. The &ememory card&r copies a tunnel's frequency to another."
+        - ""
+        - "Often the simplest way to run a channel through a wall."
+    tasks:
+      - {type: item, item: "ae2:me_p2p_tunnel", count: 2}
+      - {type: item, item: "ae2:memory_card"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: atelier_cellules
+    x: -7
+    y: -5.5
+    shape: square
+    hidden_lines: [ae2_cellule]
+    dependencies: [ae2_cellule]
+    title: {fr: "Atelier de cellules", en: "Cell workbench"}
+    icon: ae2:cell_workbench
+    description:
+      fr:
+        - "L'&eatelier de cellules&r règle la liste des objets acceptés par une cellule : mieux vaut une cellule dédiée qu'un fourre-tout. Une cellule filtrée gère mieux ses types."
+        - ""
+        - "Filtrez la cellule des minerais, elle devient un entrepôt précis."
+      en:
+        - "The &ecell workbench&r sets the list of items a cell accepts: a dedicated cell beats a catch-all. A filtered cell handles its types better."
+        - ""
+        - "Filter the ore cell and it becomes a precise warehouse."
+    tasks:
+      - {type: item, item: "ae2:cell_workbench"}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: applicateur
+    x: -3.5
+    y: 0
+    shape: square
+    hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
+    optional: true
+    title: {fr: "Applicateur de couleur", en: "Color applicator"}
+    icon: ae2:color_applicator
+    description:
+      fr:
+        - "L'&eapplicateur de couleur&r teint les câbles et les appareils d'un réseau pour leur donner un code. Il faut des cellules de couleurs pour remplir son réservoir."
+        - ""
+        - "Un code couleur par fonction vous sauvera plus d'une fois."
+      en:
+        - "The &ecolor applicator&r dyes cables and devices of a network to give them a code. It takes colour cells to fill its reservoir."
+        - ""
+        - "One colour per function will save you more than once."
+    tasks:
+      - {type: item, item: "ae2:color_applicator"}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: singularite
+    x: 0
+    y: -5.5
+    shape: square
+    hidden_lines: [spatial]
+    dependencies: [spatial]
+    optional: true
+    title: {fr: "La singularité", en: "The singularity"}
+    icon: ae2:singularity
+    description:
+      fr:
+        - "La &esingularité&r se fait à la presse de fusion de l'énergie et de la matière noire. Elle sert à l'anneau quantique et aux cellules d'espace de grande taille."
+        - ""
+        - "Gardez-en deux avant de construire la première paire."
+      en:
+        - "The &esingularity&r is made at the fusion press from energy and dark matter. It serves the quantum ring and big spatial cells."
+        - ""
+        - "Keep two before building the first pair."
+    tasks:
+      - {type: item, item: "ae2:singularity"}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: sommet_p2p
+    x: -4.5
+    y: -5.5
+    dependencies: [ae2_motifs]
+    title: {fr: "Terminal d'accès aux motifs", en: "Pattern access terminal"}
+    icon: ae2:pattern_access_terminal
+    description:
+      fr:
+        - "Le &eterminal d'accès aux motifs&r liste tous les fournisseurs de motifs du réseau et les range par machine. Quand vous avez trente motifs, il devient indispensable."
+        - ""
+        - "Un nom par machine rend la liste lisible."
+      en:
+        - "The &epattern access terminal&r lists every pattern provider on the network and sorts them by machine. Once you have thirty patterns, it becomes essential."
+        - ""
+        - "One name per machine keeps the list readable."
+    tasks:
+      - {type: item, item: "ae2:pattern_access_terminal"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: ae2additions_disk_chemical_housing
+    x: -2.5
+    y: 2.5
+    shape: square
+    dependencies: [ae2_drive]
+    hidden_lines: [ae2_drive]
+    title: {fr: "Disk Chemical Housing", en: "Disk Chemical Housing"}
+    todo_text: "Disk Chemical Housing: This Housing allows you to store Chemical from Mekanism."
+    tasks:
+      - {type: item, item: ae2additions:disk_chemical_housing}
+    rewards:
+      - {type: item, item: ae2additions:disk_chemical_housing, random_bonus: 3}
+
+  - id: ae2additions_super_cell_housing
+    x: -3.5
+    y: 4
+    shape: square
+    dependencies: [ae2_drive]
+    hidden_lines: [ae2_drive]
+    title: {fr: "Super Cell Housing", en: "Super Cell Housing"}
+    todo_text: "Super Cell Housing: This Housing allows you to store everything. But only accept Super Storage Component."
+    tasks:
+      - {type: item, item: ae2additions:super_cell_housing}
+    rewards:
+      - {type: item, item: ae2additions:super_cell_housing, random_bonus: 3}
+
+  - id: ae2_quantum_link
+    x: -1.5
+    y: -6
+    shape: square
+    dependencies: [ae2_usine]
+    hidden_lines: [ae2_usine]
+    title: {fr: "Quantum Ring", en: "Quantum Ring"}
+    todo_text: "Quantum Ring: The Quantum ring is a structure that allow you to make a bridge between two place. It's basically a wireless device for your ME System. {image:ftbquests:textures/quests/ae2_quantum.png width:150 height:100 align:1} You need to make a pair of Quantum Entangled Singularity by exploding a Singularity, an Ender Dust with an explosion to connect your two rings. Make sure to provide energy in your quantum ring, the one who are not connected to your network."
+    tasks:
+      - {type: item, item: ae2:quantum_link, count: 2}
+      - {type: item, item: ae2:quantum_ring, count: 16}
+    rewards:
+      - {type: item, item: ae2:energy_acceptor}
+
+  - id: ae2_fluid_cell_housing
+    x: -4.5
+    y: 3.5
+    shape: square
+    dependencies: [ae2_drive]
+    hidden_lines: [ae2_drive]
+    title: {fr: "Fluid Cell Housing", en: "Fluid Cell Housing"}
+    todo_text: "Fluid Cell Housing: This Housing allows you to store fluids. With a limit of 5 differents type."
+    tasks:
+      - {type: item, item: ae2:fluid_cell_housing}
+    rewards:
+      - {type: item, item: ae2:fluid_cell_housing, random_bonus: 3}
+
+  - id: ae2_condenser
+    x: -0.5
+    y: -4.5
+    shape: square
+    dependencies: [ae2_fluix_dust]
+    title: {fr: "Condenser", en: "Condenser"}
+    todo_text: "Condenser: The Matter Condenser can condense items and fluids into a Singularity or Matter Ball. You can also use it like a trash can."
+    tasks:
+      - {type: item, item: ae2:condenser}
+    rewards:
+      - {type: item, item: trashcans:item_trash_can}
+
+  - id: ae2_cell_component_1k
+    x: -7
+    y: -1.5
+    shape: square
+    dependencies: [ae2_usine]
+    hidden_lines: [ae2_usine]
+    title: {fr: "Cell Component 1k", en: "Cell Component 1k"}
+    todo_text: "Cell Component 1k: 1K ME Storage Component can store 1024 Bytes."
+    tasks:
+      - {type: item, item: ae2:cell_component_1k}
+    rewards:
+      - {type: item, item: ae2:cell_component_1k}
+
+  - id: ae2_cell_component_16k
+    x: -5.5
+    y: 0
+    shape: square
+    dependencies: [ae2_cell_component_1k]
+    title: {fr: "Cell Component 16k", en: "Cell Component 16k"}
+    todo_text: "Cell Component 16k: 16K ME Storage Component can store 16384 Bytes."
+    tasks:
+      - {type: item, item: ae2:cell_component_16k}
+    rewards:
+      - {type: item, item: ae2:cell_component_16k}
+
+  - id: ae2additions_super_cell_component_1k
+    x: -7.5
+    y: -0.5
+    shape: square
+    dependencies: [ae2_cell_component_1k]
+    title: {fr: "Super Cell Component 1k", en: "Super Cell Component 1k"}
+    todo_text: "Super Cell Component 1k: 1K ME Super Storage Component can store 1024 Bytes of anything."
+    tasks:
+      - {type: item, item: ae2additions:super_cell_component_1k}
+    rewards:
+      - {type: item, item: ae2additions:super_cell_component_1k}
+
+  - id: ae2_energy_cell
+    x: -6.5
+    y: -3
+    shape: square
+    dependencies: [ae2_fluix_dust]
+    hidden_lines: [ae2_fluix_dust]
+    title: {fr: "Energy Cell", en: "Energy Cell"}
+    todo_text: "Energy Cell: Energy Cell is pretty important for your network. The more your network is wide, the more energy consuming it is. You can store up to 200k AE (or RF if you want) into it."
+    tasks:
+      - {type: item, item: ae2:energy_cell}
+    rewards:
+      - {type: item, item: ae2:energy_cell, random_bonus: 1}
+
+  - id: ae2_calculation_processor_press
+    x: -3.5
+    y: -4
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Inscriber Press", en: "Inscriber Press"}
+    todo_text: "Inscriber Press: You can find those press only inside a meteorite on the Moon !"
+    tasks:
+      - {type: item, item: ae2:calculation_processor_press}
+      - {type: item, item: ae2:engineering_processor_press}
+      - {type: item, item: ae2:logic_processor_press}
+      - {type: item, item: ae2:silicon_press}
+    rewards:
+      - {type: item, item: ae2:sky_stone_block, count: 32, random_bonus: 32}
+
+  - id: ae2_io_port
+    x: -3.5
+    y: -1
+    shape: square
+    dependencies: [ae2_drive]
+    title: {fr: "Io Port", en: "Io Port"}
+    todo_text: "Io Port: The Me IO Port allows you to empty your cells into other cells or storage connected with a storage bus, depending on the priority setup. It's, for example, the best way to empty your cells into your storage networks if your Storage Bus has a higher priority than your Disk Drive."
+    tasks:
+      - {type: item, item: ae2:io_port}
+    rewards:
+      - {type: item, item: ae2:speed_card, random_bonus: 3}
+
+  - id: merequester_requester
+    x: -2.5
+    y: -2
+    shape: square
+    dependencies: [interface_ae]
+    hidden_lines: [interface_ae]
+    title: {fr: "Requester", en: "Requester"}
+    icon: merequester:requester
+    todo_text: "Requester: The ME Requester is, like his name said, can request items that learn previously with a pattern. You have 5 line with each 3 slots. The first slot is your item, you can grab an item in JEI. The second is the number of items you want in your system. The last is the number of items you network launch at the same time."
+    tasks:
+      - {type: item, item: merequester:requester}
+      - {type: item, item: merequester:requester_terminal}
+    rewards:
+      - {type: item, item: merequester:requester}
+
+  - id: ae2_fluix_dust
+    x: -1.5
+    y: -4
+    shape: square
+    dependencies: [chargeur_ae]
+    title: {fr: "Fluix Dusts", en: "Fluix Dusts"}
+    todo_text: "Fluix Dusts: You can obtain Fluix Dust by throwing an equivalent amount of Redstone Dust, Quartz and Charged Certus Quartz in a pool of water."
+    tasks:
+      - {type: item, item: ae2:fluix_dust, count: 2}
+    rewards:
+      - {type: item, item: ae2:fluix_dust, count: 32, random_bonus: 32}
+
+  - id: sophisticatedstorage_barrel
+    x: 3.5
+    y: -6
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Barrel", en: "Barrel"}
+    todo_text: "Barrel: The Wooden Barrel works the same way as a barrel, you have the place of a classic barrel with an upgrade slot."
+    tasks:
+      - {type: item, item: sophisticatedstorage:barrel}
+    rewards:
+      - {type: item, item: minecraft:oak_log, random_bonus: 15}
+
+  - id: sophisticatedstorage_limited_barrel_1
+    x: 3.5
+    y: 0
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Limited Barrel", en: "Limited Barrel"}
+    todo_text: "Limited Barrel: The Limited Barrels work exactly the same as a Drawer, you can store one type of item in a single Limited Barrel, two in a Limited Barrel II etc..."
+    tasks:
+      - {type: item, item: sophisticatedstorage:limited_barrel_1}
+      - {type: item, item: sophisticatedstorage:limited_barrel_2}
+      - {type: item, item: sophisticatedstorage:limited_barrel_3}
+      - {type: item, item: sophisticatedstorage:limited_barrel_4}
+    rewards:
+      - {type: item, item: sophisticatedstorage:limited_barrel_1}
+
+  - id: sophisticatedstorage_shulker_box
+    x: 5.5
+    y: -5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Shulker Box", en: "Shulker Box"}
+    todo_text: "Shulker Box: The Shulker Box works the same way as a backpack, you have the place of a classic barrel with an upgrade slot."
+    tasks:
+      - {type: item, item: sophisticatedstorage:shulker_box}
+    rewards:
+      - {type: item, item: gateways:gate_pearl}
+
+  - id: sophisticatedstorage_packing_tape
+    x: 7
+    y: 0
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Packing Tape", en: "Packing Tape"}
+    todo_text: "Packing Tape: The Packing tape allows you to tape your chests, barrels from Sophisticated Storage, to keep items inside your storage when you want to take it."
+    tasks:
+      - {type: item, item: sophisticatedstorage:packing_tape}
+    rewards:
+      - {type: item, item: sophisticatedstorage:packing_tape}
+
+  - id: entangled_block
+    x: 14
+    y: -5
+    shape: square
+    dependencies: [intro, magnetosphere:bobine]
+    hidden_lines: [intro]
+    title: {fr: "Block", en: "Block"}
+    icon: entangled:block
+    todo_text: "Block: With an entangled block you can bind almost any block. For example you can bind a chest to an entangled block and from it you can import and export items."
+    tasks:
+      - {type: item, item: entangled:block}
+      - {type: item, item: entangled:item}
+    rewards:
+      - {type: item, item: entangled:block, random_bonus: 31}
+
+  - id: functionalstorage_linking_tool
+    x: 7
+    y: -3
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Functional Control", en: "Functional Control"}
+    todo_text: "Functional Control: The Linking Tool is THE tool you need to properly connect all your drawer on your Controller, you can also, with it, set up your Ender Drawer. With the Configuration Tool you can lock your drawers, show or hide the content, upgrades and amount shown by default."
+    tasks:
+      - {type: item, item: functionalstorage:linking_tool}
+      - {type: item, item: functionalstorage:configuration_tool}
+    rewards:
+      - {type: item, item: functionalstorage:oak_1, random_bonus: 7}
+
+  - id: functionalstorage_collector_upgrade
+    x: 7
+    y: -1
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Special upgrades", en: "Special upgrades"}
+    todo_text: "Special upgrades: Functional Storage as some upgrade for upgrading your content and voiding them, but that not it ! The Collector Upgrade can suck up an item into your drawer. The Puller Upgrade can pull the content in any direction you choose. The Pusher Upgrade do the same has the puller, but he push instead."
+    tasks:
+      - {type: item, item: functionalstorage:collector_upgrade}
+      - {type: item, item: functionalstorage:puller_upgrade}
+      - {type: item, item: functionalstorage:pusher_upgrade}
+    rewards:
+      - {type: item, item: functionalstorage:void_upgrade, random_bonus: 4}
+      - {type: item, item: functionalstorage:copper_upgrade, random_bonus: 4}
+
+  - id: functionalstorage_framed_1
+    x: 7
+    y: -2
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Framed Drawer", en: "Framed Drawer"}
+    todo_text: "Framed Drawer: The Frame Drawer is pretty fun to use, because you can custom your drawer like you want. {image:ftbquests:textures/quests/functional_drawer.png width:150 height:100 align:1} Do NOT use block with connected texture."
+    tasks:
+      - {type: item, item: functionalstorage:framed_1}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1, random_bonus: 7}
+
+  - id: sophisticatedstorage_controller
+    x: 3.5
+    y: 1
+    shape: square
+    dependencies: [intro, biosphere:circuit_org]
+    hidden_lines: [intro]
+    title: {fr: "Controller", en: "Controller"}
+    icon: sophisticatedstorage:storage_tool
+    todo_text: "Controller: The Storage Controller is, like his name said, a Controller.You can connect multiple inventory (chests, barrels, backpacks, etc...) with a Storage Link and a Storage Tool. Simply right-click your controller, then your Storage Link, adjacent to an inventory, to connect this inventory with the Controller. Really useful to combine with a storage bus from AE2 for example."
+    tasks:
+      - {type: item, item: sophisticatedstorage:controller}
+      - {type: item, item: sophisticatedstorage:storage_link}
+      - {type: item, item: sophisticatedstorage:storage_tool}
+    rewards:
+      - {type: item, item: sophisticatedstorage:storage_link, random_bonus: 7}
+
+  - id: sophisticatedbackpacks_copper_backpack
+    x: 12
+    y: 5.5
+    shape: square
+    dependencies: [sac]
+    title: {fr: "Copper Backpack", en: "Copper Backpack"}
+    todo_text: "Copper Backpack: The Copper Backpack have 45 slots to put things and have 1 upgrade slot."
+    tasks:
+      - {type: item, item: sophisticatedbackpacks:copper_backpack}
+    rewards:
+      - {type: item, item: minecraft:copper_ingot, random_bonus: 7}
+
+  - id: sophisticatedstorage_copper_barrel
+    x: 3.5
+    y: -5
+    shape: square
+    dependencies: [sophisticatedstorage_barrel]
+    title: {fr: "Copper Barrel", en: "Copper Barrel"}
+    todo_text: "Copper Barrel: The Copper Barrel have 45 slots to put things and have 1 upgrade slot."
+    tasks:
+      - {type: item, item: sophisticatedstorage:copper_barrel}
+    rewards:
+      - {type: item, item: minecraft:copper_ingot, random_bonus: 15}
+
+  - id: sophisticatedstorage_copper_chest
+    x: 4.5
+    y: -4
+    shape: square
+    dependencies: [coffre]
+    title: {fr: "Copper Chest", en: "Copper Chest"}
+    todo_text: "Copper Chest: The Copper Chest have 45 slots to put things and have 1 upgrade slot."
+    tasks:
+      - {type: item, item: sophisticatedstorage:copper_chest}
+    rewards:
+      - {type: item, item: minecraft:copper_ingot, random_bonus: 15}

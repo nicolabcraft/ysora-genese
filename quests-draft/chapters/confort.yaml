@@ -1,0 +1,286 @@
+id: confort
+group: vie
+icon: comforts:sleeping_bag_white
+order: 3
+title: {fr: "Confort et décoration", en: "Comfort and decoration"}
+subtitle: {fr: "Petits mods du quotidien", en: "Everyday small mods"}
+quests:
+  - id: intro
+    x: -5
+    y: 2.5
+    dependencies: [naufrage:four]
+    title: {fr: "Ce qui rend la vie douce", en: "What makes life gentle"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: comforts:sleeping_bag_white
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Rien d'indispensable ici. Mais une base où l'on dort bien, où l'on jette sans y penser, où l'on porte ses outils sur le dos, se garde plus longtemps."
+        - ""
+        - "Aucune quête de ce chapitre n'est obligatoire."
+      en:
+        - "&eVESTA&r. Nothing essential here. But a base where you sleep well, throw things away without thinking, carry your tools on your back, lasts longer."
+        - ""
+        - "No quest in this chapter is mandatory."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 20}
+      - {type: loot, reward_table: caisse_ere0}
+
+  - id: sac
+    x: -5
+    y: 1
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Un sac de couchage", en: "A sleeping bag"}
+    icon: comforts:sleeping_bag_white
+    description:
+      fr:
+        - "Le &esac de couchage&r et le &ehamac&r permettent de dormir en route sans déplacer le point de réapparition."
+      en:
+        - "The &esleeping bag&r and the &ehammock&r let you sleep on the road without moving your spawn point."
+    tasks:
+      - {type: item, item: comforts:sleeping_bag_white}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: poubelle
+    x: -6.5
+    y: 2.5
+    dependencies: [intro]
+    optional: true
+    title: {fr: "La poubelle", en: "The trash can"}
+    icon: trashcans:item_trash_can
+    description:
+      fr:
+        - "La &epoubelle&r détruit objets, fluides ou énergie en trop. Mieux qu'un coffre qui déborde."
+      en:
+        - "The &etrash can&r destroys surplus items, fluids or energy. Better than an overflowing chest."
+    tasks:
+      - {type: item, item: trashcans:item_trash_can}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: bouteille
+    x: 2.5
+    y: 6.5
+    shape: square
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Du temps en bouteille", en: "Time in a bottle"}
+    icon: tiab:time_in_a_bottle
+    description:
+      fr:
+        - "La &ebouteille de temps&r stocke les secondes d'attente et les rend pour accélérer une machine ou une culture."
+      en:
+        - "The &etime bottle&r stores idle seconds and gives them back to speed up a machine or a crop."
+    tasks:
+      - {type: item, item: tiab:time_in_a_bottle}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: jetpack
+    x: -5
+    y: 0
+    dependencies: [sac]
+    optional: true
+    title: {fr: "Le jetpack", en: "The jetpack"}
+    icon: ironjetpacks:jetpack
+    description:
+      fr:
+        - "Un &ejetpack&r de fer permet de monter sans échafaudage. Les paliers montent avec la bobine employée."
+      en:
+        - "An iron &ejetpack&r lets you climb without scaffolding. Tiers rise with the coil used."
+    tasks:
+      - {type: item, item: ironjetpacks:jetpack}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: poche
+    x: 2.5
+    y: 5.5
+    dependencies: [bouteille]
+    optional: true
+    title: {fr: "La machine de poche", en: "The pocket machine"}
+    icon: compactmachines:machine
+    description:
+      fr:
+        - "&eCompact Machines&r range une usine dans un bloc : l'intérieur est un petit monde où l'on construit à l'échelle."
+      en:
+        - "&eCompact Machines&r stores a factory in a block: the inside is a small world where you build to scale."
+    tasks:
+      - {type: item, item: compactmachines:machine}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: coeurs
+    x: -3
+    y: 6
+    shape: square
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Des cœurs en plus", en: "More hearts"}
+    icon: bhc:red_heart_canister
+    description:
+      fr:
+        - "Un &ebocal de cœur&r augmente la santé maximale de façon permanente. Il se gagne en variant la nourriture ou en battant des boss."
+      en:
+        - "A &eheart canister&r raises maximum health permanently. It is earned by varying food or beating bosses."
+    tasks:
+      - {type: item, item: bhc:red_heart_canister}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: portes_auto
+    x: -3.5
+    y: 2.5
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Des portes qui s'ouvrent seules", en: "Doors that open by themselves"}
+    icon: malisisdoorsreborn:door_factory
+    description:
+      fr:
+        - "&eMalisisDoors Reborn&r ajoute des portes animées (coulissantes, de sas, de garage, rideaux) et l'&eusine à portes&r, un établi où l'on fabrique sa propre porte : matériaux, mouvement, son, temps d'ouverture."
+        - ""
+        - "L'option &eProximité&r de l'usine fait ouvrir la porte toute seule quand un &ejoueur&r se tient devant elle. C'est le détecteur de porte : il n'y a pas de bloc séparé. Pratique pour les sas des bases et des dômes."
+      en:
+        - "&eMalisisDoors Reborn&r adds animated doors (sliding, airlock, garage, curtains) and the &edoor factory&r, a workbench where you build your own door: materials, movement, sound, opening time."
+        - ""
+        - "The factory's &eProximity&r option makes the door open on its own when a &eplayer&r stands in front of it. That is the door detector: there is no separate block. Handy for base and dome airlocks."
+    tasks:
+      - {type: item, item: malisisdoorsreborn:door_factory}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: lecteur_carte
+    x: -3.5
+    y: 1.5
+    dependencies: [portes_auto]
+    optional: true
+    title: {fr: "Une porte à carte d'accès", en: "A card-locked door"}
+    icon: malisisdoorsreborn:access_card_reader
+    description:
+      fr:
+        - "Le &electeur de carte&r ajoute un contrôle d'accès aux portes et appareils à redstone : il envoie un signal quand on lui présente la bonne &ecarte d'accès&r (niveau 1 à 5)."
+        - ""
+        - "Réservez un laboratoire ou un coffre-fort de base à ceux qui ont la carte."
+      en:
+        - "The &ecard reader&r adds access control to redstone doors and devices: it sends a signal when shown the right &eaccess card&r (level 1 to 5)."
+        - ""
+        - "Keep a laboratory or a base vault for those who hold the card."
+    tasks:
+      - {type: item, item: malisisdoorsreborn:access_card_reader}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: dummmmmmy_target_dummy
+    x: 0.5
+    y: 1.5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Target Dummy", en: "Target Dummy"}
+    todo_text: "Target Dummy: The Target Dummy can calculate your DPS (damage per second), useful to prepare a difficult fight or just for fun !"
+    tasks:
+      - {type: item, item: dummmmmmy:target_dummy}
+
+  - id: scannable_scanner
+    x: 0.5
+    y: 0.5
+    shape: square
+    dependencies: [intro, magnetosphere:processeur]
+    hidden_lines: [intro]
+    title: {fr: "Scanner", en: "Scanner"}
+    icon: scannable:scanner
+    todo_text: "Scanner: The Scanner provides a scanner item that can survey the nearby area for points of interest. Scan results are visualized for a short while in a clean and readable manner, either as in-world highlights or appropriately positioned overlays."
+    tasks:
+      - {type: item, item: scannable:scanner}
+      - {type: item, item: scannable:blank_module}
+    rewards:
+      - {type: item, item: scannable:range_module}
+
+  - id: akashictome_tome
+    x: -0.5
+    y: -1.5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Useful tools", en: "Useful tools"}
+    icon: akashictome:tome
+    todo_text: "Useful tools: Akashic tome allows you to store all kinds of books in a single book. The Morphing Tool allows you to mainly store wrenches from different mods in a single tool."
+    tasks:
+      - {type: item, item: akashictome:tome}
+      - {type: item, item: morphtool:tool}
+    rewards:
+      - {type: item, item: solcarrot:food_book}
+
+  - id: snad_snad
+    x: 1.5
+    y: 1.5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Snad", en: "Snad"}
+    todo_text: "Snad: Snad can increase the growth rate for sugarcane, cacti and any other plantable crop."
+    tasks:
+      - {type: item, item: snad:snad}
+    rewards:
+      - {type: item, item: snad:suol_snad, random_bonus: 3}
+
+  - id: waystones_waystone
+    x: 0.5
+    y: -2.5
+    shape: square
+    dependencies: [intro, eveil:decode]
+    hidden_lines: [intro]
+    title: {fr: "Waystone", en: "Waystone"}
+    icon: waystones:waystone
+    todo_text: "Waystone: Waystones are pillar who can teleport you to other waystones you have activated. Warp Stone is a teleportation device who can teleport you to other waystones. The Warp plate is used to teleport entities between two plate."
+    tasks:
+      - {type: item, item: waystones:waystone}
+      - {type: item, item: waystones:warp_stone}
+      - {type: item, item: waystones:warp_plate, count: 2}
+    rewards:
+      - {type: item, item: waystones:mossy_waystone}
+
+  - id: framedblocks_framed_cube
+    x: 5.5
+    y: -0.5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Framed Blocks", en: "Framed Blocks"}
+    todo_text: "Framed Blocks: Framed Blocks give you the possibility to create stair, slab, slope, doors and all kind a stuff. Right-click with a block on it to turn the framed block into the chosen block. You can, also, right-click with a glowstone to emit light with your framed block."
+    tasks:
+      - {type: item, item: framedblocks:framed_cube, count: 4}
+      - {type: item, item: framedblocks:framed_slope}
+      - {type: item, item: framedblocks:framed_hammer}
+    rewards:
+      - {type: item, item: framedblocks:framed_cube, random_bonus: 63}
+
+  - id: bhc_heart_amulet
+    x: -1
+    y: 5.5
+    shape: square
+    dependencies: [intro]
+    title: {fr: "Heart Amulet", en: "Heart Amulet"}
+    todo_text: "Heart Amulet: The Heart Amulet is an amulet who you can store 10 heart canisters of each color to get more health."
+    tasks:
+      - {type: item, item: bhc:heart_amulet}
+    rewards:
+      - {type: item, item: reliquary:fortune_coin}
+
+  - id: on_this_pack_tinkers_construct_is_much_more
+    x: 7
+    y: 6
+    shape: hexagon
+    size: 2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "On this pack Tinkers' Construct is much more", en: "On this pack Tinkers' Construct is much more"}
+    icon: architects_palette:hazard_sign
+    todo_text: "On this pack Tinkers' Construct is much more powerful and the possibility of upgrading your tools has been made easier to overcome the ease of having enchantments easily with Aoptheosis. The Improvable modifier allows you to have Tool Leveling on your tools, it can go up to 15 levels and will give you random stats in addition to an upgrade or ability slot each level (50/50). In addition to that, you can get more slots with Creative slot obtainable after Mythic Botany using Tinkers crystals. You'll also be able to find new modifiers in this pack, you have a quest with only a checkmark to give you additional information concerning the new modifiers."
+    tasks:
+      - {type: checkmark}

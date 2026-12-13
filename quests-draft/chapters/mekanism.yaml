@@ -1,0 +1,419 @@
+id: mekanism
+group: technologie
+icon: mekanism:steel_casing
+order: 18
+title: {fr: "Mekanism", en: "Mekanism"}
+subtitle: {fr: "Machines et usines de Mekanism", en: "Mekanism machines and factories"}
+quests:
+  - id: mekanism_advanced_tier_installer
+    x: 13.5
+    y: 2.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Advanced Tier Installer", en: "Advanced Tier Installer"}
+    todo_text: "Advanced Tier Installer: Tier Installers are used to upgrade various machines into their Factory equivalent."
+    tasks:
+      - {type: item, item: mekanism:advanced_tier_installer}
+    rewards:
+      - {type: item, item: mekanism:advanced_control_circuit, count: 2}
+
+  - id: mekanism_basic_universal_cable
+    x: 10.5
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Basic Universal Cable", en: "Basic Universal Cable"}
+    todo_text: "Basic Universal Cable: Basic Universal Cable can transfer 3.20kRF/t. Basic Mechanical Pipe can transfer 250mB/t and has an internal buffer of 2,000mB. Basic Pressurized Tube can transfer 750mB/t of gas and has an internal buffer of 4,000mB. Basic Logistical Transporter can transfer 2 items/sec and works 1 block distance per second."
+    tasks:
+      - {type: item, item: mekanism:basic_universal_cable}
+      - {type: item, item: mekanism:basic_mechanical_pipe}
+      - {type: item, item: mekanism:basic_pressurized_tube}
+      - {type: item, item: mekanism:basic_logistical_transporter}
+
+  - id: mekanism_advanced_universal_cable
+    x: 10.5
+    y: 2.5
+    shape: square
+    dependencies: [mekanism_basic_universal_cable]
+    title: {fr: "Advanced Universal Cable", en: "Advanced Universal Cable"}
+    todo_text: "Advanced Universal Cable: Advanced Universal Cable can transfer 51.20kRF/t. Advanced Mechanical Pipe can transfer 1,000mB/t and has an internal buffer of 8,000mB. Advanced Pressurized Tube can transfer 2,000mB/t of gas and has an internal buffer of 16,000mB. Advanced Logistical Transporter can transfer 32 items/sec and works 2 blocks distance per second."
+    tasks:
+      - {type: item, item: mekanism:advanced_universal_cable}
+      - {type: item, item: mekanism:advanced_mechanical_pipe}
+      - {type: item, item: mekanism:advanced_pressurized_tube}
+      - {type: item, item: mekanism:advanced_logistical_transporter}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 8}
+
+  - id: mekanism_basic_fluid_tank
+    x: 19.5
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Basic Fluid Tank", en: "Basic Fluid Tank"}
+    todo_text: "Basic Fluid Tank: You can store 32,000mB in the Basic Fluid Tank."
+    tasks:
+      - {type: item, item: mekanism:basic_fluid_tank}
+    rewards:
+      - {type: item, item: minecraft:iron_block}
+
+  - id: mekanism_advanced_fluid_tank
+    x: 19.5
+    y: 2.5
+    shape: square
+    dependencies: [mekanism_basic_fluid_tank]
+    title: {fr: "Advanced Fluid Tank", en: "Advanced Fluid Tank"}
+    todo_text: "Advanced Fluid Tank: You can store 64,000mB in the Advanced Fluid Tank."
+    tasks:
+      - {type: item, item: mekanism:advanced_fluid_tank}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+
+  - id: mekanism_advanced_chemical_tank
+    x: 7.5
+    y: 2.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Advanced Chemical Tank", en: "Advanced Chemical Tank"}
+    todo_text: "Advanced Chemical Tank: You can store 256,000mB of gas in the Advanced Chemical Tank."
+    tasks:
+      - {type: item, item: mekanism:advanced_chemical_tank}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+
+  - id: mekanism_mekasuit_helmet
+    x: -3
+    y: 0
+    shape: square
+    size: 1.5
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "MekaSuit Armor", en: "MekaSuit Armor"}
+    todo_text: "MekaSuit Armor: he MekaSuit is a highly configurable set of late-game modular armor. Each part of the MekaSuit can be upgraded with Modules that are installed with the Modification Station. It's used in the End Game armor."
+    tasks:
+      - {type: item, item: mekanism:mekasuit_helmet}
+      - {type: item, item: mekanism:mekasuit_bodyarmor}
+      - {type: item, item: mekanism:mekasuit_pants}
+      - {type: item, item: mekanism:mekasuit_boots}
+    rewards:
+      - {type: item, item: mekanism:pellet_polonium, count: 8}
+
+  - id: mekanism_module_magnetic_attraction_unit
+    x: -2
+    y: 7
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Magnetic Attraction Unit", en: "Magnetic Attraction Unit"}
+    todo_text: "Magnetic Attraction Unit: Uses Powerful Magnets to draw distant items towards the player."
+    tasks:
+      - {type: item, item: mekanism:module_magnetic_attraction_unit}
+    rewards:
+      - {type: item, item: mekanism:module_magnetic_attraction_unit, random_bonus: 1}
+
+  - id: mekanism_module_nutritional_injection_unit
+    x: -2
+    y: 6
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Module Nutritional Injection Unit", en: "Module Nutritional Injection Unit"}
+    todo_text: "Module Nutritional Injection Unit: Automatically feeds the player Nutritional Paste when hungry."
+    tasks:
+      - {type: item, item: mekanism:module_nutritional_injection_unit}
+    rewards:
+      - {type: item, item: mekanism:pellet_polonium, random_bonus: 1}
+
+  - id: mekanism_module_dosimeter_unit
+    x: -2
+    y: 5
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Module Dosimeter Unit", en: "Module Dosimeter Unit"}
+    todo_text: "Module Dosimeter Unit: Displays the user's current radiation dose in the HUD."
+    tasks:
+      - {type: item, item: mekanism:module_dosimeter_unit}
+    rewards:
+      - {type: item, item: mekanism:hdpe_sheet, random_bonus: 3}
+
+  - id: mekanism_module_gravitational_modulating_unit
+    x: -3
+    y: 4
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    title: {fr: "Module Gravitational Modulating Unit", en: "Module Gravitational Modulating Unit"}
+    todo_text: "Module Gravitational Modulating Unit: Using experimental technologies and the tremendous energy of antimatter, allows the user to defy gravity."
+    tasks:
+      - {type: item, item: mekanism:module_gravitational_modulating_unit}
+    rewards:
+      - {type: item, item: mekanism:pellet_antimatter, random_bonus: 2}
+
+  - id: mekanism_module_energy_unit
+    x: -2
+    y: 3
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Energy Unit", en: "Energy Unit"}
+    todo_text: "Energy Unit: Increases maximum energy capacity."
+    tasks:
+      - {type: item, item: mekanism:module_energy_unit, count: 8}
+    rewards:
+      - {type: item, item: mekanism:module_energy_unit, random_bonus: 7}
+
+  - id: mekanism_module_locomotive_boosting_unit
+    x: -4
+    y: 7
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Locomotive Boosting Unit", en: "Locomotive Boosting Unit"}
+    todo_text: "Locomotive Boosting Unit: Increases the user's sprinting speed (and jumping distance)."
+    tasks:
+      - {type: item, item: mekanism:module_locomotive_boosting_unit}
+    rewards:
+      - {type: item, item: mekanism:module_locomotive_boosting_unit, random_bonus: 1}
+
+  - id: mekanism_module_hydraulic_propulsion_unit
+    x: -3
+    y: 6
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Hydraulic Propulsion Unit", en: "Hydraulic Propulsion Unit"}
+    todo_text: "Hydraulic Propulsion Unit: Allows the user to both step and jump higher."
+    tasks:
+      - {type: item, item: mekanism:module_hydraulic_propulsion_unit}
+    rewards:
+      - {type: item, item: mekanism:module_hydraulic_propulsion_unit, random_bonus: 1}
+
+  - id: mekanism_module_radiation_shielding_unit
+    x: -3
+    y: 7
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    hidden_lines: [mekanism_mekasuit_helmet]
+    title: {fr: "Module Radiation Shielding Unit", en: "Module Radiation Shielding Unit"}
+    todo_text: "Module Radiation Shielding Unit: Provides thick, radiation-proof metal plating to any MekaSuit armor piece."
+    tasks:
+      - {type: item, item: mekanism:module_radiation_shielding_unit}
+    rewards:
+      - {type: item, item: mekanism:module_radiation_shielding_unit}
+
+  - id: mekanismgenerators_module_solar_recharging_unit
+    x: -4
+    y: 3
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    title: {fr: "Solar Recharging Unit", en: "Solar Recharging Unit"}
+    todo_text: "Solar Recharging Unit: Harness the power of the sun to charge your MekaSuit. Install multiple for faster charging. Requires Mekanism: Generators."
+    tasks:
+      - {type: item, item: mekanismgenerators:module_solar_recharging_unit}
+    rewards:
+      - {type: item, item: mekanismgenerators:module_solar_recharging_unit, random_bonus: 3}
+
+  - id: mekanism_module_vision_enhancement_unit
+    x: -2
+    y: 2
+    shape: square
+    dependencies: [mekanism_mekasuit_helmet]
+    title: {fr: "Vision Enhancement Unit", en: "Vision Enhancement Unit"}
+    todo_text: "Vision Enhancement Unit: Brightens the surrounding environment, allowing the user to see through the darkness. Install multiple for more effective night vision."
+    tasks:
+      - {type: item, item: mekanism:module_vision_enhancement_unit}
+    rewards:
+      - {type: item, item: mekanism:module_vision_enhancement_unit, random_bonus: 1}
+
+  - id: mekanism_cardboard_box
+    x: 13
+    y: -1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Cardboard Box", en: "Cardboard Box"}
+    todo_text: "Cardboard Box: Cardboard Box is used for boxing up other blocks to move them, preserving the inventory while being moved."
+    tasks:
+      - {type: item, item: mekanism:cardboard_box}
+
+  - id: mekanism_atomic_disassembler
+    x: 17.5
+    y: -1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Atomic Disassembler", en: "Atomic Disassembler"}
+    todo_text: "Atomic Disassembler: The Atomic Disassembler is an all-in-one tool, essentially the ultimate, electronic version of the paxel."
+    tasks:
+      - {type: item, item: mekanism:atomic_disassembler}
+    rewards:
+      - {type: item, item: mekanism:alloy_atomic}
+
+  - id: mekanism_hdpe_sheet
+    x: 3
+    y: -3.5
+    shape: square
+    dependencies: [mekanism_pressurized_reaction_chamber]
+    title: {fr: "HDPE Sheet", en: "HDPE Sheet"}
+    todo_text: "HDPE Sheet: Get a stack of HDPE Sheet using Ethylene, Substrate and Oxygen."
+    tasks:
+      - {type: item, item: mekanism:hdpe_sheet, count: 16}
+    rewards:
+      - {type: item, item: mekanism:hdpe_sheet, count: 16, random_bonus: 16}
+
+  - id: mekanism_pressurized_reaction_chamber
+    x: 1.5
+    y: -2
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Pressurized Reaction Chamber", en: "Pressurized Reaction Chamber"}
+    todo_text: "Pressurized Reaction Chamber: The Pressurized Reaction Chamber is used primarily to create Substrate, HDPE Pellets and Ethylene."
+    tasks:
+      - {type: item, item: mekanism:pressurized_reaction_chamber}
+    rewards:
+      - {type: item, item: mekanism:pressurized_reaction_chamber}
+
+  - id: mekanismgenerators_fusion_reactor_controller
+    x: 12
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka, eveil:decode]
+    title: {fr: "Fusion Reactor", en: "Fusion Reactor"}
+    icon: mekanismgenerators:fusion_reactor_controller
+    todo_text: "Fusion Reactor: The Fusion Reactor is a multiblock structure that allows for variable input rates of 3 types of fuel: Deuterium, Tritium and D-T Fuel. The Fusion Reactor will not start on its own. It requires an outside burst of energy from a charged Laser Amplifier and a small amount of D-T Fuel to begin the fusion process. Once the reaction is jump started, it will begin consuming supplied Deuterium and Tritium, creating plasma and generating power."
+    tasks:
+      - {type: item, item: mekanismgenerators:fusion_reactor_controller}
+      - {type: item, item: mekanismgenerators:laser_focus_matrix}
+      - {type: item, item: mekanismgenerators:reactor_glass, count: 15}
+      - {type: item, item: mekanismgenerators:fusion_reactor_logic_adapter}
+      - {type: item, item: mekanismgenerators:fusion_reactor_port, count: 4}
+      - {type: item, item: mekanismgenerators:fusion_reactor_frame, count: 16}
+      - {type: item, item: mekanismgenerators:hohlraum}
+
+  - id: mekanismgenerators_fission_reactor_casing
+    x: 6
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka, magnetosphere:bobine]
+    title: {fr: "Fission Reactor", en: "Fission Reactor"}
+    icon: mekanismgenerators:fission_fuel_assembly
+    todo_text: "Fission Reactor: The Fission Reactor is a multiblock structure that generates massive amounts of heat but does not produce power on its own. The structure must be a cuboid of minimum outside size 3x4x3 (along X, Y and Z), up to 18x18x18."
+    tasks:
+      - {type: item, item: mekanismgenerators:fission_reactor_casing, count: 16}
+      - {type: item, item: mekanismgenerators:control_rod_assembly, count: 5}
+      - {type: item, item: mekanismgenerators:fission_fuel_assembly, count: 10}
+      - {type: item, item: mekanismgenerators:reactor_glass, count: 16}
+      - {type: item, item: mekanismgenerators:fission_reactor_logic_adapter}
+      - {type: item, item: mekanismgenerators:fission_reactor_port, count: 4}
+
+  - id: quest_c6c15f
+    x: 12
+    y: 4
+    shape: circle
+    size: 0.5
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Quest c6c15f", en: "Quest c6c15f"}
+    todo_text: "Quest c6c15f"
+    tasks:
+      - {type: checkmark}
+
+  - id: quest_ec49aa
+    x: 15
+    y: 4
+    shape: circle
+    size: 0.5
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Quest ec49aa", en: "Quest ec49aa"}
+    todo_text: "Quest ec49aa"
+    tasks:
+      - {type: checkmark}
+
+  - id: quest_3ef0ee
+    x: 0
+    y: 4
+    shape: circle
+    size: 0.5
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Quest 3ef0ee", en: "Quest 3ef0ee"}
+    todo_text: "Quest 3ef0ee"
+    tasks:
+      - {type: checkmark}
+
+  - id: mekanism_robit
+    x: 14.5
+    y: -1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Robit", en: "Robit"}
+    todo_text: "Robit: Robit is Mekanism's mechanical companion. He can act as a crafting grid, a furnace, an anvil, a chest, or simply a cute little buddy."
+    tasks:
+      - {type: item, item: mekanism:robit}
+    rewards:
+      - {type: item, item: mekanism:chargepad}
+
+  - id: mekanism_pigment_extractor
+    x: 10
+    y: -1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Pigment Extractor", en: "Pigment Extractor"}
+    todo_text: "Pigment Extractor: The Pigment Extractor is a machine used to extract pigments from blocks and items."
+    tasks:
+      - {type: item, item: mekanism:pigment_extractor}
+    rewards:
+      - {type: item, item: mekanism:steel_casing}
+
+  - id: mekanism_painting_machine
+    x: 11.5
+    y: -1.5
+    shape: square
+    dependencies: [mekanism_pigment_extractor]
+    title: {fr: "Painting Machine", en: "Painting Machine"}
+    icon: mekanism:painting_machine
+    todo_text: "Painting Machine: The Painting Machine is used to color blocks and items via a careful application of a stored pigment."
+    tasks:
+      - {type: item, item: mekanism:painting_machine}
+      - {type: item, item: mekanism:dye_base, count: 16}
+    rewards:
+      - {type: item, item: mekanism:dye_base, count: 32, random_bonus: 32}
+
+  - id: mekanism_dosimeter
+    x: 16.5
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Dosimeter", en: "Dosimeter"}
+    todo_text: "Dosimeter: The Dosimeter show you the Radiation Dose you have."
+    tasks:
+      - {type: item, item: mekanism:dosimeter}
+
+  - id: mekanismgenerators_turbine_casing
+    x: 9
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka, magnetosphere:bobine]
+    title: {fr: "Industrial Turbine", en: "Industrial Turbine"}
+    icon: mekanismgenerators:rotational_complex
+    todo_text: "Industrial Turbine: The Industrial Turbine is a multiblock who can produce massive amount of energy with Steam. This structure is complicated to explain, rather, there are a lot of things that are required to know to build it well. For that, I'm apologies, but you can learn more about this structure on the wiki. Nevertheless, you can find 2 schematics with the Schematiccanon, from create. One is the smallest model, the other is the largest model. But on the two structure you have to add yourself Turbine Valve and can place some Saturating Condenser. The structure must be a cuboid of minimum outside size 5x5x5 (along X, Y and Z), up to 17x18x17. Be aware that most of mekanism multiblock are customizable."
+    tasks:
+      - {type: item, item: mekanismgenerators:turbine_casing, count: 16}
+      - {type: item, item: mekanismgenerators:turbine_valve, count: 2}
+      - {type: item, item: mekanismgenerators:turbine_vent, count: 16}
+      - {type: item, item: mekanismgenerators:turbine_rotor}
+      - {type: item, item: mekanismgenerators:turbine_blade, count: 2}
+      - {type: item, item: mekanismgenerators:rotational_complex}
+      - {type: item, item: mekanismgenerators:electromagnetic_coil}
+      - {type: item, item: mekanism:pressure_disperser, count: 8}
+      - {type: item, item: mekanism:structural_glass, count: 12}
+
+  - id: mekanism_boiler_casing
+    x: 18
+    y: 1.5
+    shape: square
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Thermoelectric Boiler", en: "Thermoelectric Boiler"}
+    icon: mekanism:superheating_element
+    todo_text: "Thermoelectric Boiler: The Thermoelectric Boiler is used to generate Steam with Water and Heat, using a Fuelwood Heater or a Resistive Heater. To build a Boiler you need, whatever the size is, I like to separate the Water and the Stream visually with structure glass and boiler casing, like the screen on the quest page. You need to make a cuboid with Boiler Casings, the 6 face of your cuboid can be Structural Glass, Then on the bottom place a line (minimum) of Superheating Element and then place a line of Pressure Disperser on any Y level of your structure. You need to know that above of the line of Pressure Disperser is the place who you store your Steam, below is the Water. The structure must be a cuboid of minimum outside size 3x4x3 (along X, Y and Z), up to 18x18x18. Be aware that most of mekanism multiblock are customizable."
+    tasks:
+      - {type: item, item: mekanism:boiler_casing, count: 16}
+      - {type: item, item: mekanism:structural_glass, count: 6}
+      - {type: item, item: mekanism:boiler_valve, count: 2}
+      - {type: item, item: mekanism:superheating_element}
+      - {type: item, item: mekanism:pressure_disperser}

@@ -1,0 +1,190 @@
+id: fermes
+group: technologie
+icon: mob_grinding_utils:spikes
+order: 13
+title: {fr: "Fermes de créatures", en: "Creature farms"}
+subtitle: {fr: "Mob Grinding Utils, collecteurs d'objets", en: "Mob Grinding Utils, item collectors"}
+quests:
+  - id: intro
+    x: -8
+    y: 3
+    dependencies: [biosphere:bio]
+    title: {fr: "Une ferme sans effort", en: "An effortless farm"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: mob_grinding_utils:spikes
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Quand les animaux reviennent, ils ne servent à rien si on court derrière. Mob Grinding Utils ramasse, tue et récolte à votre place."
+        - ""
+        - "Le chapitre suit le chemin d'une ferme : le piège, l'aspirateur, le tueur, l'expérience."
+      en:
+        - "&eVESTA&r. When animals return, they are no use if you run after them. Mob Grinding Utils gathers, kills and harvests for you."
+        - ""
+        - "The chapter follows a farm: the trap, the vacuum, the killer, the experience."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: pointes
+    x: -8
+    y: 1.5
+    dependencies: [intro]
+    title: {fr: "Les pointes", en: "Spikes"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: mob_grinding_utils:spikes
+    description:
+      fr:
+        - "Les &epointes&r blessent sans tuer : le butin arrive comme si un joueur avait frappé. Posez-les sous un tapis roulant."
+      en:
+        - "&eSpikes&r wound without killing: loot drops as if a player had struck. Lay them under a conveyor."
+    tasks:
+      - {type: item, item: mob_grinding_utils:spikes, count: 4}
+      - {type: item, item: mob_grinding_utils:entity_conveyor, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: aspirateur
+    x: -8
+    y: 0.5
+    dependencies: [pointes]
+    title: {fr: "L'aspirateur", en: "The vacuum"}
+    icon: mob_grinding_utils:absorption_hopper
+    description:
+      fr:
+        - "La &etrémie d'absorption&r ramasse les objets autour d'elle et les pousse dans un inventaire. Une ferme sans elle déborde."
+      en:
+        - "The &eabsorption hopper&r collects items around it and pushes them into an inventory. A farm without it overflows."
+    tasks:
+      - {type: item, item: mob_grinding_utils:absorption_hopper}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: experience
+    x: -9
+    y: 1.5
+    dependencies: [pointes]
+    title: {fr: "L'expérience en robinet", en: "Experience on tap"}
+    icon: mob_grinding_utils:xp_tap
+    description:
+      fr:
+        - "Le &erobinet d'XP&r fait couler l'expérience sur le joueur ; le &esolidificateur&r la presse en blocs. Liez-le à vos enchanteurs."
+      en:
+        - "The &eXP tap&r pours experience onto the player; the &esolidifier&r presses it into blocks. Link it to your enchanters."
+    tasks:
+      - {type: item, item: mob_grinding_utils:xp_tap}
+      - {type: item, item: mob_grinding_utils:xpsolidifier}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere3}
+
+  - id: scie
+    x: -1.5
+    y: 1.5
+    shape: square
+    hidden_lines: [pointes]
+    dependencies: [pointes]
+    optional: true
+    title: {fr: "La scie", en: "The saw"}
+    icon: mob_grinding_utils:saw
+    description:
+      fr:
+        - "La &escie&r tue proprement et accepte des améliorations : butin, tête, feu. À choisir selon ce qu'on veut en tirer."
+      en:
+        - "The &esaw&r kills cleanly and accepts upgrades: looting, beheading, fire. Choose by what you want from it."
+    tasks:
+      - {type: item, item: mob_grinding_utils:saw}
+      - {type: item, item: mob_grinding_utils:saw_upgrade_looting}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: collecteur
+    x: 1.5
+    y: 0.5
+    shape: square
+    hidden_lines: [intro]
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Collecteurs d'objets", en: "Item collectors"}
+    icon: itemcollectors:basic_collector
+    description:
+      fr:
+        - "Un &ecollecteur&r ramasse tout ce qui tombe dans sa zone, sans entonnoir ni tuyau. Utile partout : fermes d'arbres, de cultures, de monstres."
+      en:
+        - "A &ecollector&r picks up everything that falls in its area, without hopper or pipe. Useful everywhere: tree, crop and mob farms."
+    tasks:
+      - {type: item, item: itemcollectors:basic_collector}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: ironfurnaces_iron_furnace
+    x: -5
+    y: 8.5
+    shape: square
+    dependencies: [ironfurnaces_copper_furnace]
+    title: {fr: "Iron Furnace", en: "Iron Furnace"}
+    todo_text: "Iron Furnace: The Iron Furnace use 160 ticks to smelt something."
+    tasks:
+      - {type: item, item: ironfurnaces:iron_furnace}
+    rewards:
+      - {type: item, item: minecraft:iron_ingot, random_bonus: 7}
+
+  - id: ironfurnaces_copper_furnace
+    x: -6
+    y: 8.5
+    shape: square
+    dependencies: [intro]
+    title: {fr: "Copper Furnace", en: "Copper Furnace"}
+    todo_text: "Copper Furnace: The Copper Furnace use 180 ticks to smelt something."
+    tasks:
+      - {type: item, item: ironfurnaces:copper_furnace}
+    rewards:
+      - {type: item, item: minecraft:copper_ingot, random_bonus: 7}
+
+  - id: mob_grinding_utils_gm_chicken_feed_cursed
+    x: -0.5
+    y: 0.5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Gm Chicken Feed Cursed", en: "Gm Chicken Feed Cursed"}
+    icon: mob_grinding_utils:rotten_egg
+    todo_text: "Gm Chicken Feed Cursed: If you give cursed food to a chicken, it explodes, dropping feathers and a Rotten Egg. {image:ftbquests:textures/quests/dreadful.png width:150 height:100 align:1} This egg can be placed on dirt to generate Dreadful Dirt, this dirt is used to spawn hostile mobs (even with a mega torche)"
+    tasks:
+      - {type: item, item: mob_grinding_utils:gm_chicken_feed_cursed}
+      - {type: item, item: mob_grinding_utils:rotten_egg}
+    rewards:
+      - {type: item, item: mob_grinding_utils:gm_chicken_feed_cursed}
+
+  - id: mob_grinding_utils_nutritious_chicken_feed
+    x: -1.5
+    y: 0.5
+    shape: square
+    dependencies: [intro]
+    title: {fr: "Nutritious Chicken Feed", en: "Nutritious Chicken Feed"}
+    icon: mob_grinding_utils:golden_egg
+    todo_text: "Nutritious Chicken Feed: If you give Nutrious food to a chicken, it explodes, dropping feathers and a Golden Egg. {image:ftbquests:textures/quests/delightful.png width:150 height:100 align:1} This egg can be placed on dirt to generate Delightful Dirt, this dirt is used to spawn passive mobs (even with a dread lamp) Be aware that this earth spawn grass and flower."
+    tasks:
+      - {type: item, item: mob_grinding_utils:nutritious_chicken_feed}
+      - {type: item, item: mob_grinding_utils:golden_egg}
+    rewards:
+      - {type: item, item: mob_grinding_utils:nutritious_chicken_feed}
+
+  - id: mob_grinding_utils_absorption_upgrade
+    x: -0.5
+    y: 1.5
+    shape: square
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Upgrades", en: "Upgrades"}
+    todo_text: "Upgrades: There are more upgrades but here is the most usefull in my opinion."
+    tasks:
+      - {type: item, item: mob_grinding_utils:absorption_upgrade}
+      - {type: item, item: mob_grinding_utils:saw_upgrade_beheading}
+      - {type: item, item: mob_grinding_utils:saw_upgrade_looting}
+      - {type: item, item: mob_grinding_utils:saw_upgrade_sharpness}
+    rewards:
+      - {type: item, item: mob_grinding_utils:absorption_upgrade, random_bonus: 5}

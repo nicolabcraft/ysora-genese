@@ -1,0 +1,156 @@
+id: reacteurs
+group: technologie
+icon: bigreactors:basic_reactorcontroller
+order: 10
+layout: dense
+title: {fr: "Réacteurs d'Extreme", en: "Extreme reactors"}
+subtitle: {fr: "Réacteur modulaire, turbine, accumulateur", en: "Modular reactor, turbine, energizer"}
+quests:
+  - id: intro
+    dependencies: [eveil:orbe]
+    title: {fr: "Un cœur modulaire", en: "A modular core"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: bigreactors:basic_reactorcontroller
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "&eVESTA&r. Extreme Reactors construit le réacteur par dimensions : un carter, des barres de combustible, des barres de contrôle. Pas de multibloc figé, c'est à vous de dessiner."
+        - ""
+        - "Ce chapitre est une voie de plus vers l'énergie de fin de partie."
+      en:
+        - "&eVESTA&r. Extreme Reactors builds the reactor by dimensions: a casing, fuel rods, control rods. No fixed multiblock, it is up to you to design."
+        - ""
+        - "This chapter is one more path to end-game energy."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: combustible
+    dependencies: [intro]
+    title: {fr: "Du combustible", en: "Fuel"}
+    icon: bigreactors:yellorite_ore
+    description:
+      fr:
+        - "La &eyellorite&r se mine en profondeur. Une fois traitée, elle donne le &ecombustible&r de la cuve et la &ecyanite&r, déchet à surveiller."
+      en:
+        - "&eYellorite&r is mined deep. Processed, it yields the reactor's &efuel&r and &ecyanite&r, a waste to watch."
+    tasks:
+      - {type: item, item: bigreactors:yellorite_ore}
+      - {type: item, item: bigreactors:cyanite_ingot}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: reacteur
+    dependencies: [combustible]
+    title: {fr: "Un réacteur", en: "A reactor"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: bigreactors:basic_reactorcontroller
+    description:
+      fr:
+        - "Un &econtrôleur&r, un &ecarter&r, des &ebarres de combustible&r et de &econtrôle&r : le réacteur de base. Les barres de contrôle règlent la chaleur."
+      en:
+        - "A &econtroller&r, a &ecasing&r, &efuel rods&r and &econtrol rods&r: the basic reactor. Control rods set the heat."
+    tasks:
+      - {type: item, item: bigreactors:basic_reactorcontroller}
+      - {type: item, item: bigreactors:basic_reactorcasing, count: 8}
+      - {type: item, item: bigreactors:basic_reactorfuelrod}
+      - {type: item, item: bigreactors:basic_reactorcontrolrod}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: turbine
+    dependencies: [reacteur]
+    title: {fr: "La turbine", en: "The turbine"}
+    subtitle: {fr: "Quête d'usine", en: "Factory quest"}
+    icon: bigreactors:basic_turbinecontroller
+    shape: gear
+    size: 1.5
+    description:
+      fr:
+        - "Une &eturbine&r transforme la vapeur du réacteur en énergie. Rotor, pales, palier : montez le mécanisme avant de refermer le carter."
+      en:
+        - "A &eturbine&r turns the reactor's steam into energy. Rotor, blades, bearing: build the mechanism before closing the housing."
+    tasks:
+      - {type: item, item: bigreactors:basic_turbinecontroller}
+      - {type: item, item: bigreactors:basic_turbinerotorshaft}
+      - {type: item, item: bigreactors:basic_turbinerotorblade, count: 4}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: renforce
+    dependencies: [turbine]
+    optional: true
+    title: {fr: "Réacteur renforcé", en: "Reinforced reactor"}
+    icon: bigreactors:reinforced_reactorcontroller
+    description:
+      fr:
+        - "Le &eréacteur renforcé&r accepte plus de barres et plus de chaleur. Il vaut le détour quand l'usine réclame un débit stable."
+      en:
+        - "The &ereinforced reactor&r accepts more rods and more heat. Worth it when the factory needs steady output."
+    tasks:
+      - {type: item, item: bigreactors:reinforced_reactorcontroller}
+    rewards:
+      - {type: xp, amount: 60}
+
+  - id: accumulateur
+    dependencies: [turbine]
+    optional: true
+    title: {fr: "L'accumulateur", en: "The energizer"}
+    icon: bigreactors:energizercontroller
+    description:
+      fr:
+        - "L'&eaccumulateur&r est un multibloc qui stocke l'énergie des turbines. Mesurez le flux avec un &ecompteur d'énergie&r."
+      en:
+        - "The &eenergizer&r is a multiblock that stores the turbines' energy. Measure the flow with an &eenergy meter&r."
+    tasks:
+      - {type: item, item: bigreactors:energizercontroller}
+      - {type: item, item: energymeter:meter}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: refroidissement_p
+    dependencies: [intro]
+    optional: true
+    title: {fr: "Combustible et refroidissement", en: "Fuel and cooling"}
+    icon: bigreactors:basic_reactorfuelrod
+    description:
+      fr:
+        - "Un réacteur actif demande des &etiges de combustible&r (yellorium) et un &erefroidissant&r. Plus il y a de barres, plus la production monte, et plus il chauffe. Les barres de contrôle freinent la réaction."
+        - ""
+        - "Commencez petit : un réacteur 3x3 avec une barre de contrôle."
+      en:
+        - "An active reactor needs &efuel rods&r (yellorium) and a &ecoolant&r. The more rods, the higher the output and the heat. Control rods slow the reaction."
+        - ""
+        - "Start small: a 3x3 reactor with one control rod."
+    tasks:
+      - {type: item, item: "bigreactors:basic_reactorfuelrod", count: 4}
+      - {type: item, item: "bigreactors:basic_reactorcontrolrod"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: turbine_er_p
+    dependencies: [intro]
+    optional: true
+    title: {fr: "La turbine", en: "The turbine"}
+    icon: bigreactors:basic_turbinecontroller
+    description:
+      fr:
+        - "La &eturbine&r transforme la vapeur du réacteur en énergie. Un rotor central, des pales sur l'axe, des boîtiers autour : plus il y a de pales, plus elle rend."
+        - ""
+        - "Le fluide qui sort de la turbine redevient de l'eau : bouclez-la sur le réacteur."
+      en:
+        - "The &eturbine&r turns the reactor's steam into energy. A central rotor, blades on the shaft, casings around: the more blades, the greater the output."
+        - ""
+        - "The fluid leaving the turbine returns as water: loop it back into the reactor."
+    tasks:
+      - {type: item, item: "bigreactors:basic_turbinecontroller"}
+      - {type: item, item: "bigreactors:basic_turbinerotorblade", count: 4}
+      - {type: item, item: "bigreactors:basic_turbinerotorshaft", count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
