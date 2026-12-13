@@ -106,9 +106,9 @@ quests:
         - ""
         - "&e32 iron dusts&r, drawn from your raw iron or the sieve's chunks. If you want to go far, this is the path to follow."
     tasks:
-      - {type: item, item: mekanism:dust_iron, count: 32}
+      - {type: item, item: "#c:dusts/iron", count: 32}
     rewards:
-      - {type: item, item: mekanism:dust_iron, count: 16}
+      - {type: item, item: immersiveengineering:dust_iron, count: 16}
 
   - id: lingots_x2
     dependencies: [x2_create, x2_ie, x2_meka]
@@ -365,7 +365,7 @@ quests:
 
   - id: osmium_usine
     dependencies: [x5, usines]
-    title: {fr: "Mille lingots d'osmium", en: "A thousand osmium ingots"}
+    title: {fr: "L'osmium en continu", en: "Osmium nonstop"}
     subtitle: {fr: "Usine : osmium", en: "Factory: osmium"}
     icon: mekanism:ingot_osmium
     shape: ysora_console_hex
@@ -374,17 +374,17 @@ quests:
       fr:
         - "L'osmium est le métal de Mekanism : câbles, tubes, circuits, boîtiers, usines, cubes d'énergie. Il y en a partout, et pour de bon."
         - ""
-        - "&e1 000 lingots d'osmium&r. Un chiffre qui exclut la corvée : il faut du minerai profond au mineur numérique, la chaîne x5 de bout en bout, des fourneaux d'usine. C'est la preuve que votre chaîne est vraiment automatisée."
+        - "&e256 lingots d'osmium&r. Quatre piles : assez pour exclure la corvée. Il faut du minerai profond au mineur numérique, la chaîne x5 de bout en bout, des fourneaux d'usine. C'est la preuve que votre chaîne est vraiment automatisée."
         - ""
         - "La récompense est à la mesure du travail."
       en:
         - "Osmium is Mekanism's metal: cables, tubes, circuits, casings, factories, energy cubes. It is everywhere, and for real."
         - ""
-        - "&e1,000 osmium ingots&r. A number that rules out chores: it takes deep ore from the digital miner, the x5 chain from end to end, factory smelters. It is proof that your chain is truly automated."
+        - "&e256 osmium ingots&r. Four stacks: enough to rule out chores. It takes deep ore from the digital miner, the x5 chain from end to end, factory smelters. It is proof that your chain is truly automated."
         - ""
         - "The reward matches the work."
     tasks:
-      - {type: item, item: "#c:ingots/osmium", count: 1000}
+      - {type: item, item: "#c:ingots/osmium", count: 256}
     rewards:
       - {type: item, item: mekanism:advanced_tier_installer, count: 4}
       - {type: item, item: mekanism:alloy_infused, count: 16}
@@ -396,7 +396,7 @@ quests:
     dependencies: [x4]
     title: {fr: "Plomb en lingots", en: "Lead ingots"}
     subtitle: {fr: "Usine : plomb", en: "Factory: lead"}
-    icon: mekanism:ingot_lead
+    icon: immersiveengineering:ingot_lead
     description:
       fr:
         - "Le plomb arrête les rayonnements : blindages, cuves, combinaisons. Il sert aussi aux accumulateurs d'Immersive Engineering, et à de bien plus gros projets plus tard."
@@ -409,7 +409,7 @@ quests:
     tasks:
       - {type: item, item: "#c:ingots/lead", count: 256}
     rewards:
-      - {type: item, item: mekanism:ingot_lead, count: 16}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 16}
       - {type: xp_levels, amount: 4}
 
   - id: nickel_alu
@@ -458,7 +458,7 @@ quests:
     dependencies: [osmium_usine]
     title: {fr: "L'uranium, avec prudence", en: "Uranium, carefully"}
     subtitle: {fr: "Usine : uranium", en: "Factory: uranium"}
-    icon: mekanism:ingot_uranium
+    icon: immersiveengineering:ingot_uranium
     description:
       fr:
         - "L'uranium nourrit les réacteurs. Il est radioactif : portez des protections, entreposez-le dans du plomb, éloignez-le de votre lit. Ce n'est pas une blague : les Architectes en ont fait l'expérience."
@@ -471,7 +471,7 @@ quests:
     tasks:
       - {type: item, item: "#c:ingots/uranium", count: 64}
     rewards:
-      - {type: item, item: mekanism:ingot_lead, count: 16}
+      - {type: item, item: immersiveengineering:ingot_lead, count: 16}
       - {type: xp_levels, amount: 8}
       - {type: choice, reward_table: choix_lingots}
 
@@ -490,10 +490,10 @@ quests:
         - "Keep the infuser running continuously, they are needed everywhere."
     tasks:
       - {type: item, item: mekanism:ingot_bronze, count: 8}
-      - {type: item, item: mekanism:ingot_steel, count: 8}
+      - {type: item, item: "#c:ingots/steel", count: 8}
     rewards:
       - {type: xp_levels, amount: 3}
-      - {type: item, item: mekanism:ingot_steel, count: 8}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 8}
 
   - id: fonderie_energisee
     dependencies: [usines]

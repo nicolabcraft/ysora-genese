@@ -162,25 +162,26 @@ quests:
 
   - id: usine_entrepot
     dependencies: [acier, compacteur]
-    title: {fr: "L'entrepôt de fer", en: "The iron warehouse"}
-    subtitle: {fr: "Usine : 1 024 lingots en réserve", en: "Factory: 1,024 ingots in stock"}
-    icon: minecraft:iron_block
+    title: {fr: "L'entrepôt", en: "The warehouse"}
+    subtitle: {fr: "Usine : un mur de tiroirs qui range seul", en: "Factory: a wall of drawers that stores on its own"}
+    icon: functionalstorage:compacting_drawer
     shape: ysora_console_hex
     size: 1.5
     description:
       fr:
-        - "Mille vingt-quatre lingots de fer, cela fait seize piles pleines : à la main, c'est un inventaire entier avec rien dedans qu'un tas de métal. Il faut des tiroirs, un broyeur qui ne s'arrête pas, et un moyen de ne pas vider le tout à chaque achat."
+        - "Un entrepôt n'est pas un tas de lingots : c'est un mur de &etiroirs compacteurs&r qui avale ce qu'on lui apporte et le range sans qu'on y pense. Quatre tiroirs, deux améliorations de pile, et votre fer, votre cuivre et votre acier cessent de déborder des coffres."
         - ""
         - "Ce n'est pas une fin en soi. C'est le seuil où vous cessez de compter ce que vous avez et commencez à compter ce que vous consommez à l'heure."
       en:
-        - "One thousand twenty-four iron ingots make sixteen full stacks: by hand, that is an entire inventory with nothing in it but a heap of metal. You need drawers, a crusher that never stops, and a way not to empty everything with each purchase."
+        - "A warehouse is not a heap of ingots: it is a wall of &ecompacting drawers&r that swallows what you bring and stores it without a thought. Four drawers, two stack upgrades, and your iron, copper and steel stop spilling out of chests."
         - ""
         - "It is not an end in itself. It is the threshold where you stop counting what you have and start counting what you consume per hour."
     tasks:
-      - {type: item, item: minecraft:iron_ingot, count: 1024}
+      - {type: item, item: functionalstorage:compacting_drawer, count: 4}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_2, count: 2}
     rewards:
       - {type: item, item: functionalstorage:storage_controller}
-      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_3}
+      - {type: item, item: sophisticatedstorage:stack_upgrade_tier_2}
       - {type: xp_levels, amount: 6}
       - {type: loot, reward_table: caisse_ere2}
       - {type: choice, reward_table: choix_confort}
