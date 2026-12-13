@@ -1,6 +1,8 @@
 // Lot K2 : trophées de boss (K2-07) et famille de l'alliage de Résonance (K2-10).
+// Les trophées sont des trophées Trofers (données : data/gscore/trofers/trophies/). Un trophée est un grand pilier
+// Trofers qui porte le composant trofers:trophy.
 // Les trophées de palier et de grande œuvre sont des récompenses de quête (pas de recette).
-// Le trophée du Gardien du Cratère est un butin garanti (loot/trophees.js).
+// Le trophée du Gardien du Cratère est un butin garanti (data/gscore/trofers/entity_drops/crater_guardian.json).
 
 ServerEvents.recipes(event => {
   // ---------------------------------------------------------------- K2-07 : trophées des boss de Cataclysm
@@ -14,7 +16,7 @@ ServerEvents.recipes(event => {
     ancient_remnant: 'soul_ancient_remnant'
   }
   for (const [nom, ame] of Object.entries(BOSS)) {
-    event.shaped(`gscore:trophy_${nom}`, [' S ', 'GGG', 'OOO'], {
+    event.shaped(`trofers:large_pillar[trofers:trophy="gscore:${nom}"]`, [' S ', 'GGG', 'OOO'], {
       S: `gscore:${ame}`,
       G: '#c:ingots/gold',
       O: 'minecraft:obsidian'
