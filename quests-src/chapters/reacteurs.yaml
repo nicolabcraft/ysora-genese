@@ -153,3 +153,83 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: ports_reacteur
+    dependencies: [reacteur]
+    title: {fr: "Les ports du réacteur", en: "The reactor ports"}
+    subtitle: {fr: "Réacteur : entrées et sorties", en: "Reactor: inputs and outputs"}
+    description:
+      fr:
+        - "Un réacteur ne parle au monde que par ses ports : la &eprise de courant&r sort l'énergie, le &eport d'accès&r charge le combustible et récupère les déchets, le &eport de redstone&r permet de piloter les barres."
+        - ""
+        - "Placez-les sur le cadre extérieur, jamais à l'intérieur."
+      en:
+        - "A reactor only speaks to the world through its ports: the &epower tap&r outputs energy, the &eaccess port&r loads fuel and collects waste, the &eredstone port&r lets you drive the rods."
+        - ""
+        - "Place them on the outer frame, never inside."
+    tasks:
+      - {type: item, item: bigreactors:basic_reactorpowertapfe_passive}
+      - {type: item, item: bigreactors:basic_reactorsolidaccessport}
+      - {type: item, item: bigreactors:basic_reactorredstoneport}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: bigreactors:basic_reactorcasing, count: 4}
+
+  - id: ports_turbine
+    dependencies: [turbine]
+    title: {fr: "Les ports de la turbine", en: "The turbine ports"}
+    subtitle: {fr: "Turbine : entrées et sorties", en: "Turbine: inputs and outputs"}
+    description:
+      fr:
+        - "La turbine a deux ports : la &eprise de courant&r qui sort l'énergie et le &eport de fluide&r qui laisse entrer la vapeur et sortir l'eau condensée."
+        - ""
+        - "Sans le second, la turbine tourne à vide : branchez-la avant de lancer le réacteur."
+      en:
+        - "The turbine has two ports: the &epower tap&r that outputs energy and the &efluid port&r that lets steam in and condensed water out."
+        - ""
+        - "Without the second, the turbine spins idle: plug it in before starting the reactor."
+    tasks:
+      - {type: item, item: bigreactors:basic_turbinepowertapfe_passive}
+      - {type: item, item: bigreactors:basic_turbinefluidport_forge_passive}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: bigreactors:basic_turbinecasing, count: 4}
+
+  - id: fluidiseur
+    dependencies: [turbine]
+    title: {fr: "Le fluidiseur", en: "The fluidizer"}
+    subtitle: {fr: "Matière : le liquide", en: "Matter: the liquid"}
+    description:
+      fr:
+        - "Le &efluidiseur&r dissout des solides en fluide et les mélange : ses injecteurs reçoivent la matière, ses ports livrent le liquide. C'est la façon de produire du fluide de refroidissement ou de combustible liquide."
+        - ""
+        - "Une petite structure suffit pour un premier essai."
+      en:
+        - "The &efluidizer&r dissolves solids into fluid and blends them: its injectors take the material, its ports deliver the liquid. It is how you produce coolant or liquid fuel."
+        - ""
+        - "A small structure is enough for a first try."
+    tasks:
+      - {type: item, item: bigreactors:fluidizercontroller}
+      - {type: item, item: bigreactors:fluidizercasing, count: 8}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: blutonium
+    dependencies: [reacteur]
+    title: {fr: "Le blutonium", en: "Blutonium"}
+    subtitle: {fr: "Retraitement", en: "Reprocessing"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &eblutonium&r naît du retraitement du combustible usé, la cyanite transformée par le réacteur. Plus riche que l'uranium neuf, il fait un combustible à haut rendement."
+        - ""
+        - "Ne jetez jamais vos déchets, c'est une matière première de plus."
+      en:
+        - "&eBlutonium&r comes from reprocessing spent fuel, cyanite transformed by the reactor. Richer than fresh uranium, it makes a high-yield fuel."
+        - ""
+        - "Never throw your waste away, it is one more raw material."
+    tasks:
+      - {type: item, item: bigreactors:blutonium_ingot}
+    rewards:
+      - {type: xp, amount: 40}

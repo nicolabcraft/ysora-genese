@@ -474,3 +474,58 @@ quests:
       - {type: item, item: mekanism:ingot_lead, count: 16}
       - {type: xp_levels, amount: 8}
       - {type: choice, reward_table: choix_lingots}
+
+  - id: bronze_acier
+    dependencies: [etain_usine]
+    title: {fr: "Bronze et acier de Mekanism", en: "Mekanism bronze and steel"}
+    subtitle: {fr: "Alliages : en cadence", en: "Alloys: at pace"}
+    description:
+      fr:
+        - "Le &ebronze&r se fait avec de l'étain et du cuivre, l'&eacier&r avec du fer et du charbon dans l'infuseur métallurgique. Les deux entrent dans les boîtiers, les cubes d'énergie et les machines avancées."
+        - ""
+        - "Faites tourner l'infuseur en continu, ils servent partout."
+      en:
+        - "&eBronze&r is made from tin and copper, &esteel&r from iron and coal in the metallurgic infuser. Both go into casings, energy cubes and advanced machines."
+        - ""
+        - "Keep the infuser running continuously, they are needed everywhere."
+    tasks:
+      - {type: item, item: mekanism:ingot_bronze, count: 8}
+      - {type: item, item: mekanism:ingot_steel, count: 8}
+    rewards:
+      - {type: xp_levels, amount: 3}
+      - {type: item, item: mekanism:ingot_steel, count: 8}
+
+  - id: fonderie_energisee
+    dependencies: [usines]
+    title: {fr: "La fonderie énergisée", en: "The energized smelter"}
+    subtitle: {fr: "Fondre sans four", en: "Smelting without a furnace"}
+    description:
+      fr:
+        - "La &efonderie énergisée&r fait le travail d'un four, mais à l'électricité et à cadence soutenue. Elle accepte des modules de vitesse et d'énergie, et ses versions en usine fondent plusieurs lots à la fois."
+        - ""
+        - "À placer en bout de chaîne, juste après le broyage."
+      en:
+        - "The &eenergized smelter&r does a furnace's job on electricity at a steady rate. It accepts speed and energy upgrades, and its factory versions smelt several batches at once."
+        - ""
+        - "Put it at the end of the chain, right after crushing."
+    tasks:
+      - {type: item, item: mekanism:energized_smelter}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+
+  - id: broyeur_meka
+    dependencies: [x2_meka]
+    title: {fr: "Le broyeur de Mekanism", en: "The Mekanism crusher"}
+    subtitle: {fr: "Poudres : le broyage", en: "Dusts: crushing"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &ebroyeur&r réduit lingots, gemmes et minerais en poudre. Les poudres sont la matière première de plusieurs chaînes d'enrichissement, et recyclent aussi les restes de lingots."
+      en:
+        - "The &ecrusher&r reduces ingots, gems and ores to dust. Dusts are the raw material of several enrichment chains, and also recycle leftover ingots."
+    tasks:
+      - {type: item, item: mekanism:crusher}
+    rewards:
+      - {type: xp, amount: 30}

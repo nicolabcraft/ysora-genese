@@ -123,3 +123,58 @@ quests:
       - {type: item, item: integratedscripting:part_terminal_scripting}
     rewards:
       - {type: xp, amount: 50}
+
+  - id: terminal_stockage
+    dependencies: [tunnels]
+    title: {fr: "Le terminal de stockage", en: "The storage terminal"}
+    subtitle: {fr: "Interface : tout voir", en: "Interface: see everything"}
+    description:
+      fr:
+        - "Le &eterminal de stockage&r affiche tous les coffres du réseau dans une seule fenêtre : on cherche, on prend, on dépose. Il remplace des dizaines de trajets entre entrepôts."
+        - ""
+        - "Le terminal portable reprend le même principe dans votre poche."
+      en:
+        - "The &estorage terminal&r shows every chest on the network in a single window: search, take, deposit. It replaces dozens of trips between warehouses."
+        - ""
+        - "The portable terminal brings the same idea to your pocket."
+    tasks:
+      - {type: item, item: integratedterminals:part_terminal_storage}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: integratedterminals:menril_glass, count: 4}
+
+  - id: fluides_energie
+    dependencies: [tunnels]
+    title: {fr: "Fluides et énergie", en: "Fluids and energy"}
+    subtitle: {fr: "Tunnels : au-delà des objets", en: "Tunnels: beyond items"}
+    description:
+      fr:
+        - "Les tunnels ne déplacent pas que des objets : ils importent et exportent aussi des fluides et du courant, avec les mêmes règles de variable et de filtre."
+        - ""
+        - "Une seule logique pour tout : c'est ce qui rend ce réseau si puissant."
+      en:
+        - "Tunnels do not only move items: they also import and export fluids and power, with the same variable and filter rules."
+        - ""
+        - "One logic for everything: that is what makes this network so powerful."
+    tasks:
+      - {type: item, item: integratedtunnels:part_importer_fluid}
+      - {type: item, item: integratedtunnels:part_exporter_energy}
+    rewards:
+      - {type: xp, amount: 50}
+
+  - id: generateur_charbon
+    dependencies: [cable]
+    title: {fr: "Le générateur au charbon", en: "The coal generator"}
+    subtitle: {fr: "Courant du réseau", en: "Network power"}
+    size: 0.5
+    optional: true
+    description:
+      fr:
+        - "Le &egénérateur au charbon&r alimente le réseau de câbles en courant, et la &ebatterie&r l'accumule. Un petit montage pour que vos lecteurs et tunnels ne tombent jamais à plat."
+      en:
+        - "The &ecoal generator&r feeds the cable network with power, and the &ebattery&r stores it. A small setup so your readers and tunnels never run flat."
+    tasks:
+      - {type: item, item: integrateddynamics:coal_generator}
+      - {type: item, item: integrateddynamics:energy_battery}
+    rewards:
+      - {type: xp, amount: 30}
