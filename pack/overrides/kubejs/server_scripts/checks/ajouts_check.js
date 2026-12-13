@@ -6,7 +6,8 @@
 //   [GS-K1] n OK, m FAIL
 // Les recettes `event.custom` mal formées sont ignorées sans erreur par Minecraft : seule leur absence ici le montre.
 
-// Recettes ajoutées par script (id exact).
+// Recettes ajoutées par script (id exact). Le mineur d'iridium est absent à dessein : le tag c:ores/iridium n'existe pas dans ce pack,
+// la condition de la recette (tag non vide) l'écarte au chargement (boot 4 de K1 : FAIL attendu, retiré de la liste).
 const GS_K1_RECETTES = [
   'gscore:mods/biocarburants/pnc_ethanol_beetroot', 'gscore:mods/biocarburants/pnc_ethanol_glow_berries',
   'gscore:mods/biocarburants/pnc_ethanol_sugar_cane', 'gscore:mods/biocarburants/ie_ethanol_poisonous_potato',
@@ -20,7 +21,7 @@ const GS_K1_RECETTES = [
   'gscore:mods/naturesaura/animal_spawner_wilden_guardian', 'gscore:mods/naturesaura/animal_spawner_deer',
   'gscore:mods/naturesaura/animal_spawner_winter_wolf',
   'gscore:lychee/liveroot',
-  'gscore:mods/occultism/miner_diamond_ore', 'gscore:mods/occultism/miner_emerald_ore', 'gscore:mods/occultism/miner_iridium_ore',
+  'gscore:mods/occultism/miner_diamond_ore', 'gscore:mods/occultism/miner_emerald_ore',
   'gscore:mods/occultism/miner_uranium_ore', 'gscore:mods/occultism/miner_osmium_ore', 'gscore:mods/occultism/miner_draconium_ore',
   'gscore:mods/occultism/ritual_craft_miner_djinni_ores', 'gscore:mods/occultism/ritual_craft_miner_afrit_deeps',
   'gscore:mods/occultism/ritual_craft_miner_marid_master'
