@@ -16,9 +16,7 @@
 const GS_UNIF_TYPES_IGNORES = ['chickens:avian_dousing', 'cucumber:shaped_tag']
 
 // Doublons acceptés : objet masqué -> raison. Un objet absent de cette liste qui reste fabricable fait échouer le contrôle.
-const GS_UNIF_EXCEPTIONS = {
-  'oritech:nickel_ingot': 'recettes de compatibilité d\'Oritech (alliage et four à arc d\'Immersive Engineering) dont la sortie n\'est pas remplacée par AlmostUnified : à traiter par un replaceOutput, hors mission K1'
-}
+const GS_UNIF_EXCEPTIONS = {}
 
 // Variantes de bloc d'un même minerai (ardoise des abîmes, Nether) : blocs distincts voulus, pas des doublons de matière.
 const GS_UNIF_VARIANTES_MINERAI = /deepslate|nether/
