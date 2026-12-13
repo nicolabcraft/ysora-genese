@@ -15,4 +15,9 @@ StartupEvents.registry('item', event => {
   event.create('gscore:soul_ender_guardian').rarity('epic')      // ère 5
   event.create('gscore:soul_harbinger').rarity('epic')           // ère 5
   event.create('gscore:soul_ancient_remnant').rarity('epic')     // ère 5
+
+  // K2-05 : prédictions propres de Hostile Neural Networks (ère 5). Sorties de la chambre de simulation pour les modèles
+  // de data/hostilenetworks/data_models/gscore/ ; le fabricant de butin les consomme.
+  event.create('gscore:undergarden_prediction')
+  event.create('gscore:cataclysm_prediction').rarity('uncommon')
 })

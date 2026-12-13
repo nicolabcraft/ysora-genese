@@ -9,5 +9,8 @@ Object.assign(global.GS_OBTENTION, {
   soul_maledictus: "butin de Maledictus",
   soul_ender_guardian: "butin du Gardien de l'Ender",
   soul_harbinger: "butin de l'Annonciateur",
-  soul_ancient_remnant: "butin du Vestige antique"
+  soul_ancient_remnant: "butin du Vestige antique",
+  // K2-05 : prédictions de Hostile Neural Networks
+  undergarden_prediction: "sortie de la chambre de simulation",
+  cataclysm_prediction: "sortie de la chambre de simulation"
 })

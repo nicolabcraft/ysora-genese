@@ -2,7 +2,8 @@
 ItemEvents.modifyTooltips(event => {
   const ids = [
     'catalyst_small', 'catalyst_medium', 'catalyst_large',
-    'soul_ignis', 'soul_monstrosity', 'soul_maledictus', 'soul_ender_guardian', 'soul_harbinger', 'soul_ancient_remnant'
+    'soul_ignis', 'soul_monstrosity', 'soul_maledictus', 'soul_ender_guardian', 'soul_harbinger', 'soul_ancient_remnant',
+    'undergarden_prediction', 'cataclysm_prediction'
   ]
   for (const id of ids) {
     event.add(`gscore:${id}`, Text.translatable(`tooltip.gscore.${id}`).gray())
