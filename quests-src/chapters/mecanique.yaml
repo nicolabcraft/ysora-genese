@@ -280,12 +280,12 @@ quests:
       - {type: xp, amount: 40}
 
   - id: precision
+    shape: ysora_console_hex
+    size: 1.5
     dependencies: [crafter, atmosphere:toles]
     title: {fr: "Mécanismes de précision", en: "Precision mechanisms"}
     subtitle: {fr: "Usine : assemblage séquentiel", en: "Factory: sequenced assembly"}
     icon: create:precision_mechanism
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Vous avez déjà assemblé un mécanisme atmosphérique. Le &emécanisme de précision&r pousse l'idée beaucoup plus loin : une &etôle d'or&r reçoit, à tour de rôle, engrenages, pépites et pressage, plusieurs fois de suite."
@@ -846,3 +846,127 @@ quests:
       - {type: item, item: "create:wrench"}
     rewards:
       - {type: xp, amount: 30}
+
+  - id: create_shaft
+    dependencies: [manivelle]
+    title: {fr: "L'arbre de transmission", en: "The shaft"}
+    subtitle: {fr: "Tutoriel : transmission", en: "Tutorial: transmission"}
+    description:
+      fr:
+        - "L'&earbre&r est le fil de toute installation Create : il porte la rotation en ligne droite, traverse un mur, relie deux étages ou sert d'appui à une courroie."
+        - ""
+        - "Posez-en plus que prévu avant d'engrener. Un montage lisible se reconnaît à ses arbres bien alignés, pas à ses engrenages empilés."
+      en:
+        - "The &eshaft&r is the thread running through every Create build: it carries rotation in a straight line, passes through a wall, links two floors or holds a belt."
+        - ""
+        - "Place more than you think you need before adding cogwheels. A readable build is recognised by well-aligned shafts, not by stacked cogwheels."
+    tasks:
+      - {type: item, item: create:shaft, count: 8}
+    rewards:
+      - {type: item, item: create:shaft, count: 8, random_bonus: 16}
+
+  - id: create_andesite_tunnel
+    dependencies: [minecraft_dried_kelp]
+    title: {fr: "Le tunnel d'andésite", en: "The andesite tunnel"}
+    subtitle: {fr: "Habillage de courroie", en: "Belt casing"}
+    size: 0.5
+    description:
+      fr:
+        - "Un &etunnel&r posé au-dessus d'une courroie cache le tapis et protège les objets qui y passent, sans les arrêter. Pratique pour traverser une pièce de passage."
+      en:
+        - "A &etunnel&r set over a belt hides the conveyor and shields the items riding it without stopping them. Handy for crossing a busy room."
+    tasks:
+      - {type: item, item: create:andesite_tunnel, count: 2}
+    rewards:
+      - {type: item, item: create:andesite_tunnel, count: 2, random_bonus: 4}
+
+  - id: minecraft_dried_kelp
+    dependencies: [create_shaft]
+    title: {fr: "Les courroies", en: "Belts"}
+    subtitle: {fr: "Tutoriel : transport à plat", en: "Tutorial: flat transport"}
+    description:
+      fr:
+        - "La &ecourroie mécanique&r se fabrique avec des algues séchées, que l'on obtient en les cuisant : un four, un peu de patience et l'Hydrosphère en fournit à volonté."
+        - ""
+        - "Reliez deux arbres avec la courroie : elle emmène les objets posés dessus, et une machine placée à son bout les récupère sans aide."
+      en:
+        - "The &emechanical belt&r is made from dried kelp, which you get by smelting fresh kelp: a furnace, a little patience, and the Hydrosphere supplies plenty."
+        - ""
+        - "Join two shafts with the belt: it carries whatever is placed on it, and a machine at its end collects the items with no help."
+    tasks:
+      - {type: item, item: minecraft:dried_kelp, count: 4}
+      - {type: item, item: create:belt_connector}
+    rewards:
+      - {type: item, item: minecraft:dried_kelp, count: 8, random_bonus: 8}
+
+  - id: create_polished_rose_quartz
+    dependencies: [create_rose_quartz]
+    title: {fr: "Quartz rose poli", en: "Polished rose quartz"}
+    subtitle: {fr: "Matière : cristal poli", en: "Material: polished crystal"}
+    description:
+      fr:
+        - "Frottez un quartz rose avec du &epapier de verre&r pour le polir : la facette devient nette et le cristal prend la lumière. C'est la forme qu'attendent les tubes électroniques."
+        - ""
+        - "Un outil de polissage s'use vite, préparez-en plusieurs."
+      en:
+        - "Rub a rose quartz with &esandpaper&r to polish it: the facet turns crisp and the crystal catches the light. This is the form electron tubes expect."
+        - ""
+        - "A polishing tool wears quickly, prepare several."
+    tasks:
+      - {type: item, item: create:polished_rose_quartz}
+    rewards:
+      - {type: item, item: create:polished_rose_quartz, random_bonus: 3}
+
+  - id: create_electron_tube
+    dependencies: [create_polished_rose_quartz]
+    title: {fr: "Le tube électronique", en: "The electron tube"}
+    subtitle: {fr: "Composant fin", en: "Fine component"}
+    description:
+      fr:
+        - "Un quartz poli, une feuille de fer, et le &etube électronique&r est prêt : il entre dans la fabrication des mécanismes les plus fins de Create, et dans plusieurs recettes d'Ysora."
+        - ""
+        - "Fabriquez-en une petite série d'avance, vous en reprendrez toujours un autre lors d'un assemblage."
+      en:
+        - "A polished quartz, an iron sheet, and the &eelectron tube&r is ready: it goes into Create's finest mechanisms and into several Ysora recipes."
+        - ""
+        - "Make a small batch in advance, you will always want another during an assembly."
+    tasks:
+      - {type: item, item: create:electron_tube}
+    rewards:
+      - {type: item, item: create:electron_tube, random_bonus: 3}
+
+  - id: create_rose_quartz
+    dependencies: [intro]
+    title: {fr: "Le quartz rose", en: "Rose quartz"}
+    subtitle: {fr: "Matière : cristal", en: "Material: crystal"}
+    description:
+      fr:
+        - "Le &equartz rose&r est un cristal propre à Create, matière première des tubes électroniques et des composants fins de la suite du chapitre. Consultez sa recette dans JEI avant de vider vos coffres."
+        - ""
+        - "Gardez-en toujours quelques-uns en réserve, le polissage en consomme."
+      en:
+        - "&eRose quartz&r is a Create crystal, the raw material for electron tubes and the finer components later in this chapter. Check its recipe in JEI before you empty your chests."
+        - ""
+        - "Always keep a few in reserve, polishing eats them."
+    tasks:
+      - {type: item, item: create:rose_quartz}
+    rewards:
+      - {type: item, item: create:red_sand_paper}
+
+  - id: create_enchantment_industry_printer
+    dependencies: [carters, biosphere:circuit_org]
+    title: {fr: "L'imprimante", en: "The printer"}
+    subtitle: {fr: "Enchantement industriel", en: "Industrial enchanting"}
+    description:
+      fr:
+        - "L'&eimprimante&r copie un livre enchanté ou un livre écrit, mais aussi un horaire de train et une étiquette de nom. Donnez-lui un original et de quoi alimenter la machine, elle fait le reste."
+        - ""
+        - "Utile pour dupliquer un horaire sur toute une ligne de trains."
+      en:
+        - "The &eprinter&r copies an enchanted book or a written book, and also a train schedule or a name tag. Give it an original and whatever it needs to run, and it does the rest."
+        - ""
+        - "Handy for copying one schedule across a whole line of trains."
+    tasks:
+      - {type: item, item: create_enchantment_industry:printer}
+    rewards:
+      - {type: item, item: minecraft:experience_bottle, count: 8, random_bonus: 16}

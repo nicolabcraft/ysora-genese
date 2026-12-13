@@ -135,3 +135,59 @@ quests:
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere2}
+
+  - id: rftoolsbase_machine_frame
+    dependencies: [intro]
+    title: {fr: "Le cadre de machine RFTools", en: "The RFTools machine frame"}
+    subtitle: {fr: "RFTools : la base", en: "RFTools: the foundation"}
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Le &ecadre de machine&r est la base de toutes les machines de la famille RFTools. Il ne fait rien seul, mais rien d'autre ne se construit sans lui."
+        - ""
+        - "Fabriquez-en quelques-uns d'avance : chaque machine suivante en avale un."
+      en:
+        - "The &emachine frame&r is the base of every RFTools machine. It does nothing alone, but nothing else gets built without it."
+        - ""
+        - "Make a few in advance: each later machine swallows one."
+    tasks:
+      - {type: item, item: rftoolsbase:machine_frame}
+    rewards:
+      - {type: item, item: rftoolsbase:machine_frame}
+
+  - id: rftoolsbase_dimensionalshard
+    dependencies: [rftoolsbase_machine_frame]
+    title: {fr: "Les éclats dimensionnels", en: "Dimensional shards"}
+    subtitle: {fr: "RFTools : la matière", en: "RFTools: the material"}
+    description:
+      fr:
+        - "L'&eéclat dimensionnel&r est le cristal des machines RFTools : on le trouve en minant certains minerais, et il entre dans presque toutes leurs recettes."
+        - ""
+        - "Comptez-en quelques dizaines avant de lancer un gros chantier."
+      en:
+        - "The &edimensional shard&r is the crystal of RFTools machines: you find it by mining certain ores, and it goes into almost every recipe."
+        - ""
+        - "Count a few dozen before starting a large project."
+    tasks:
+      - {type: item, item: rftoolsbase:dimensionalshard, count: 8}
+    rewards:
+      - {type: item, item: rftoolsbase:dimensionalshard, count: 8}
+
+  - id: rftoolsbuilder_builder
+    dependencies: [rftoolsbase_machine_frame, magnetosphere:processeur]
+    title: {fr: "Le bâtisseur", en: "The builder"}
+    subtitle: {fr: "RFTools : chantier automatique", en: "RFTools: automated building"}
+    description:
+      fr:
+        - "Le &ebâtisseur&r peut excaver une zone, pomper les liquides, déplacer, copier ou échanger des structures, ramasser objets et expérience, déplacer des créatures et construire d'après un plan."
+        - ""
+        - "Donnez-lui du courant, une carte de forme et une zone à travailler : il fait le reste."
+      en:
+        - "The &ebuilder&r can quarry an area, pump liquids, move, copy or swap structures, collect items and experience, move creatures and build from a blueprint."
+        - ""
+        - "Give it power, a shape card and an area to work on: it does the rest."
+    tasks:
+      - {type: item, item: rftoolsbuilder:builder}
+    rewards:
+      - {type: item, item: rftoolsbuilder:builder}

@@ -374,11 +374,11 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: foreuse_laser
+    shape: gear
+    size: 1.5
     dependencies: [dissolution, magnetosphere:processeur]
     title: {fr: "La foreuse laser", en: "The laser drill"}
     icon: industrialforegoing:laser_drill
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "La &eforeuse laser&r est le grand projet d'Industrial Foregoing : elle perce un minerai précis, avec une &ebase laser&r (minerai ou fluide) et une &elentille&r colorée qui choisit le type de minerai. Sa recette exige un processeur ionique dans ce pack."
@@ -479,3 +479,115 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: industrialforegoing_mycelial_crimed
+    dependencies: [mycelial]
+    title: {fr: "Le générateur mycélien carmin", en: "The crimson mycelial generator"}
+    subtitle: {fr: "Courant : champignons du Nether", en: "Power: Nether fungi"}
+    description:
+      fr:
+        - "Ce &egénérateur mycélien&r brûle la végétation carmin et biscornue du Nether : champignons, verrues, racines. De quoi alimenter la base avec ce que vous coupez déjà sur le chemin."
+        - ""
+        - "Une ferme de champignons à côté, et le combustible ne manque jamais."
+      en:
+        - "This &emycelial generator&r burns the crimson and warped vegetation of the Nether: fungi, warts, roots. It powers the base with what you are already cutting along the way."
+        - ""
+        - "A fungus farm next door and fuel never runs out."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_crimed}
+    rewards:
+      - {type: item, item: minecraft:nether_wart_block, count: 32}
+      - {type: item, item: minecraft:warped_wart_block, count: 32}
+
+  - id: industrialforegoing_mycelial_rocket
+    dependencies: [industrialforegoing_mycelial_explosive]
+    title: {fr: "Le générateur mycélien à fusées", en: "The rocket mycelial generator"}
+    subtitle: {fr: "Courant : les feux d'artifice", en: "Power: fireworks"}
+    description:
+      fr:
+        - "Ce &egénérateur mycélien&r brûle des fusées de feu d'artifice. Un usage étonnant pour une ferme de poudre, de papier et de bâtons en pagaille."
+      en:
+        - "This &emycelial generator&r burns firework rockets. A surprising use for a farm of gunpowder, paper and sticks."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_rocket}
+    rewards:
+      - {type: item, item: minecraft:firework_rocket, count: 64}
+
+  - id: industrialforegoing_mycelial_magma
+    dependencies: [mycelial]
+    title: {fr: "Le générateur mycélien de magma", en: "The magma mycelial generator"}
+    subtitle: {fr: "Courant : la lave", en: "Power: lava"}
+    description:
+      fr:
+        - "Ce &egénérateur mycélien&r transforme la lave en courant. Là où une source coule déjà, il n'y a plus qu'à poser le bloc et un tuyau pour l'alimenter."
+        - ""
+        - "Un seau de lave dure longtemps : la pompe fait le reste."
+      en:
+        - "This &emycelial generator&r turns lava into power. Wherever a source already flows, you only need to place the block and a pipe to feed it."
+        - ""
+        - "A bucket of lava lasts a long time: the pump does the rest."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_magma}
+    rewards:
+      - {type: item, item: minecraft:lava_bucket}
+
+  - id: industrialforegoing_mycelial_frosty
+    dependencies: [mycelial]
+    title: {fr: "Le générateur mycélien givré", en: "The frosty mycelial generator"}
+    subtitle: {fr: "Courant : le froid", en: "Power: cold"}
+    description:
+      fr:
+        - "Ce &egénérateur mycélien&r se nourrit de tout ce qui est glacé : boules de neige, glace, glace bleue. Avec une ferme à neige, il tourne sans rien consommer de précieux."
+      en:
+        - "This &emycelial generator&r feeds on anything frozen: snowballs, ice, blue ice. With a snow farm it runs on nothing precious."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_frosty}
+    rewards:
+      - {type: item, item: minecraft:blue_ice, count: 8}
+
+  - id: industrialforegoing_mycelial_explosive
+    dependencies: [mycelial]
+    title: {fr: "Le générateur mycélien explosif", en: "The explosive mycelial generator"}
+    subtitle: {fr: "Courant : la poudre", en: "Power: gunpowder"}
+    description:
+      fr:
+        - "Ce &egénérateur mycélien&r transforme la TNT en courant, sans dégât, la déflagration étant contenue. Rien ne vaut un surplus de poudre à canon pour s'en servir."
+        - ""
+        - "Rangez le TNT loin de tout le reste : on n'est jamais trop prudent."
+      en:
+        - "This &emycelial generator&r converts TNT into power without damage, the blast being contained. Nothing uses surplus gunpowder better."
+        - ""
+        - "Store the TNT well away from everything else: one can never be too careful."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_explosive}
+    rewards:
+      - {type: item, item: minecraft:tnt, count: 8}
+
+  - id: industrialforegoing_mycelial_ender
+    dependencies: [industrialforegoing_mycelial_rocket]
+    title: {fr: "Le générateur mycélien d'Ender", en: "The Ender mycelial generator"}
+    subtitle: {fr: "Courant : les perles", en: "Power: pearls"}
+    description:
+      fr:
+        - "Ce &egénérateur mycélien&r consomme des perles ou des yeux d'Ender. Chaque perle fournit une quantité de courant remarquable : c'est le plus gourmand des mycéliens, mais aussi l'un des plus généreux."
+      en:
+        - "This &emycelial generator&r consumes Ender pearls or eyes. Each pearl yields a remarkable amount of power: the hungriest of the mycelials, and one of the most generous."
+    tasks:
+      - {type: item, item: industrialforegoing:mycelial_ender}
+    rewards:
+      - {type: item, item: minecraft:ender_eye, count: 16}
+
+  - id: industrialforegoing_sewage_bucket
+    dependencies: [egouts]
+    title: {fr: "Un seau d'eaux usées", en: "A bucket of sewage"}
+    subtitle: {fr: "Fluide : égouts", en: "Fluid: sewer"}
+    size: 0.5
+    description:
+      fr:
+        - "Les &eeaux usées&r sortent de l'égout et se transforment ensuite en compost. Un seau suffit pour s'assurer que la machine fonctionne, puis un tuyau fait le reste."
+      en:
+        - "&eSewage&r comes out of the sewer and later turns into compost. One bucket is enough to check the machine works, then a pipe does the rest."
+    tasks:
+      - {type: item, item: industrialforegoing:sewage_bucket}
+    rewards:
+      - {type: item, item: industrialforegoing:sewage_bucket}

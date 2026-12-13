@@ -1,0 +1,588 @@
+id: mekanism
+group: technologie
+icon: mekanism:steel_casing
+order: 18
+title: {fr: "Mekanism", en: "Mekanism"}
+subtitle: {fr: "Machines et usines de Mekanism", en: "Mekanism machines and factories"}
+quests:
+  - id: mekanism_advanced_tier_installer
+    dependencies: [mekanism_advanced_universal_cable]
+    title: {fr: "L'installateur de palier avancé", en: "The advanced tier installer"}
+    subtitle: {fr: "Usines : monter en gamme", en: "Factories: stepping up"}
+    description:
+      fr:
+        - "Un &einstallateur de palier&r transforme une machine en usine du palier suivant, sans la refaire de zéro : on le clique sur la machine, elle monte d'un cran."
+        - ""
+        - "Les usines traitent plusieurs lots à la fois : c'est le chemin le plus court vers le rendement industriel."
+      en:
+        - "A &etier installer&r turns a machine into the next tier's factory without rebuilding it: click it on the machine and it steps up a notch."
+        - ""
+        - "Factories process several batches at once: the shortest road to industrial output."
+    tasks:
+      - {type: item, item: mekanism:advanced_tier_installer}
+    rewards:
+      - {type: item, item: mekanism:advanced_control_circuit, count: 2}
+
+  - id: mekanism_basic_universal_cable
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "La tuyauterie de Mekanism", en: "Mekanism plumbing"}
+    subtitle: {fr: "Câbles, tuyaux, tubes, transporteurs", en: "Cables, pipes, tubes, transporters"}
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Chez Mekanism, chaque flux a son conduit : le &ecâble universel&r pour le courant, le &etuyau mécanique&r pour les fluides, le &etube pressurisé&r pour les gaz, le &etransporteur logistique&r pour les objets."
+        - ""
+        - "Les quatre se déclinent en paliers, du basique à l'ultime, et un palier plus haut déplace beaucoup plus à la fois. Commencez par le basique, tout fonctionne déjà."
+      en:
+        - "In Mekanism every flow has its own conduit: the &euniversal cable&r for power, the &emechanical pipe&r for fluids, the &epressurized tube&r for gases, the &elogistical transporter&r for items."
+        - ""
+        - "All four come in tiers, from basic to ultimate, and a higher tier moves far more at once. Start with basic, everything already works."
+    tasks:
+      - {type: item, item: mekanism:basic_universal_cable}
+      - {type: item, item: mekanism:basic_mechanical_pipe}
+      - {type: item, item: mekanism:basic_pressurized_tube}
+      - {type: item, item: mekanism:basic_logistical_transporter}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+      - {type: xp, amount: 30}
+
+  - id: mekanism_advanced_universal_cable
+    dependencies: [mekanism_basic_universal_cable]
+    title: {fr: "Les conduits avancés", en: "Advanced conduits"}
+    subtitle: {fr: "Palier 2", en: "Tier 2"}
+    description:
+      fr:
+        - "Le palier avancé multiplie nettement le débit de chaque conduit : un câble qui encaisse bien plus de courant, un tuyau et un tube plus larges, un transporteur plus rapide."
+        - ""
+        - "Remplacez d'abord les tronçons qui saturent, pas toute la ligne."
+      en:
+        - "The advanced tier greatly raises each conduit's throughput: a cable that handles far more power, wider pipes and tubes, a faster transporter."
+        - ""
+        - "Replace the saturated stretches first, not the whole line."
+    tasks:
+      - {type: item, item: mekanism:advanced_universal_cable}
+      - {type: item, item: mekanism:advanced_mechanical_pipe}
+      - {type: item, item: mekanism:advanced_pressurized_tube}
+      - {type: item, item: mekanism:advanced_logistical_transporter}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 8}
+
+  - id: mekanism_basic_fluid_tank
+    dependencies: [mekanism_basic_universal_cable]
+    title: {fr: "Le réservoir de fluide", en: "The fluid tank"}
+    subtitle: {fr: "Stockage de fluides", en: "Fluid storage"}
+    description:
+      fr:
+        - "Le &ereservoir de fluide&r stocke eau, lave et le reste, et se vide ou se remplit par un tuyau. Plusieurs réservoirs empilés partagent leur contenu."
+        - ""
+        - "Posez-en un près de chaque machine qui avale du liquide : elle ne s'arrête plus faute de réserve."
+      en:
+        - "The &efluid tank&r stores water, lava and the rest, and fills or empties through a pipe. Several stacked tanks share their contents."
+        - ""
+        - "Put one next to every machine that swallows liquid: it will no longer stop for lack of supply."
+    tasks:
+      - {type: item, item: mekanism:basic_fluid_tank}
+    rewards:
+      - {type: item, item: minecraft:iron_block}
+
+  - id: mekanism_advanced_fluid_tank
+    dependencies: [mekanism_basic_fluid_tank]
+    title: {fr: "Le réservoir avancé", en: "The advanced fluid tank"}
+    subtitle: {fr: "Stockage de fluides", en: "Fluid storage"}
+    description:
+      fr:
+        - "Le palier avancé double la contenance du réservoir de base. Pour les grosses installations, c'est le premier palier qui fait une vraie réserve."
+      en:
+        - "The advanced tier doubles the basic tank's capacity. For big installations, it is the first tier that makes a real reserve."
+    tasks:
+      - {type: item, item: mekanism:advanced_fluid_tank}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+
+  - id: mekanism_advanced_chemical_tank
+    dependencies: [mekanism_advanced_universal_cable]
+    title: {fr: "Le réservoir chimique avancé", en: "The advanced chemical tank"}
+    subtitle: {fr: "Stockage de gaz et d'infusions", en: "Gas and infusion storage"}
+    description:
+      fr:
+        - "Le &ereservoir chimique&r garde les gaz, infusions, pigments et boues de Mekanism. L'avancé en contient bien plus que le basique : un seul suffit à tenir une chaîne de minerais."
+        - ""
+        - "Réglez-le en entrée, sortie ou les deux, face par face."
+      en:
+        - "The &echemical tank&r holds Mekanism's gases, infusions, pigments and slurries. The advanced one holds far more than the basic: one is enough to run an ore chain."
+        - ""
+        - "Set each face to input, output or both."
+    tasks:
+      - {type: item, item: mekanism:advanced_chemical_tank}
+    rewards:
+      - {type: item, item: mekanism:alloy_infused, count: 4}
+
+  - id: mekanism_mekasuit_helmet
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "L'armure MekaSuit", en: "The MekaSuit armor"}
+    subtitle: {fr: "Armure modulaire de fin de partie", en: "Late-game modular armor"}
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "La &eMekaSuit&r est une armure modulaire, entièrement paramétrable : chaque pièce accueille des modules posés à la station de modification. Elle est la base de l'équipement de fin de partie."
+        - ""
+        - "Fabriquez les quatre pièces, puis choisissez vos modules selon la tâche."
+      en:
+        - "The &eMekaSuit&r is a fully configurable modular armor: each piece accepts modules fitted at the modification station. It is the basis of late-game gear."
+        - ""
+        - "Craft all four pieces, then pick modules to suit the job."
+    tasks:
+      - {type: item, item: mekanism:mekasuit_helmet}
+      - {type: item, item: mekanism:mekasuit_bodyarmor}
+      - {type: item, item: mekanism:mekasuit_pants}
+      - {type: item, item: mekanism:mekasuit_boots}
+    rewards:
+      - {type: item, item: mekanism:pellet_polonium, count: 8}
+
+  - id: mekanism_module_magnetic_attraction_unit
+    dependencies: [mekanism_module_vision_enhancement_unit]
+    title: {fr: "Module d'attraction magnétique", en: "Magnetic attraction module"}
+    subtitle: {fr: "MekaSuit : confort", en: "MekaSuit: comfort"}
+    description:
+      fr:
+        - "De puissants aimants attirent à vous les objets lointains. Le butin, l'or tombé, la pioche lâchée : tout vient dans votre sac sans effort."
+      en:
+        - "Powerful magnets draw distant items to you. Loot, dropped gold, a fumbled pickaxe: everything comes to your bag with no effort."
+    tasks:
+      - {type: item, item: mekanism:module_magnetic_attraction_unit}
+    rewards:
+      - {type: item, item: mekanism:module_magnetic_attraction_unit, random_bonus: 1}
+
+  - id: mekanism_module_nutritional_injection_unit
+    dependencies: [mekanism_module_dosimeter_unit]
+    title: {fr: "Module d'injection nutritive", en: "Nutritional injection module"}
+    subtitle: {fr: "MekaSuit : survie", en: "MekaSuit: survival"}
+    description:
+      fr:
+        - "Quand la faim vous prend, ce &emodule&r vous nourrit tout seul avec de la pâte nutritive. Fini les repas qu'on oublie en pleine expédition."
+      en:
+        - "When hunger strikes, this &emodule&r feeds you automatically with nutritional paste. No more meals forgotten mid-expedition."
+    tasks:
+      - {type: item, item: mekanism:module_nutritional_injection_unit}
+    rewards:
+      - {type: item, item: mekanism:pellet_polonium, random_bonus: 1}
+
+  - id: mekanism_module_dosimeter_unit
+    dependencies: [mekanism_module_radiation_shielding_unit]
+    title: {fr: "Module dosimètre", en: "Dosimeter module"}
+    subtitle: {fr: "MekaSuit : protection", en: "MekaSuit: protection"}
+    description:
+      fr:
+        - "Ce &emodule&r affiche votre dose de radiations directement sur l'écran, sans rien tenir en main. À coupler avec le blindage."
+      en:
+        - "This &emodule&r shows your radiation dose straight on the HUD, with nothing in hand. Pair it with the shielding."
+    tasks:
+      - {type: item, item: mekanism:module_dosimeter_unit}
+    rewards:
+      - {type: item, item: mekanism:hdpe_sheet, random_bonus: 3}
+
+  - id: mekanism_module_gravitational_modulating_unit
+    dependencies: [mekanism_module_hydraulic_propulsion_unit]
+    title: {fr: "Module de modulation gravitationnelle", en: "Gravitational modulating module"}
+    subtitle: {fr: "MekaSuit : vol", en: "MekaSuit: flight"}
+    description:
+      fr:
+        - "Avec l'énergie colossale de l'antimatière, ce &emodule&r défie la gravité : vous volez sans carburant, tant que l'armure reste chargée."
+        - ""
+        - "Il est gourmand : surveillez votre batterie en vol."
+      en:
+        - "Drawing on the tremendous energy of antimatter, this &emodule&r defies gravity: you fly with no fuel, as long as the armor stays charged."
+        - ""
+        - "It is greedy: watch your battery in flight."
+    tasks:
+      - {type: item, item: mekanism:module_gravitational_modulating_unit}
+    rewards:
+      - {type: item, item: mekanism:pellet_antimatter, random_bonus: 2}
+
+  - id: mekanism_module_energy_unit
+    dependencies: [mekanism_mekasuit_helmet]
+    title: {fr: "Module d'énergie", en: "Energy module"}
+    subtitle: {fr: "MekaSuit : batterie", en: "MekaSuit: battery"}
+    description:
+      fr:
+        - "Chaque &emodule d'énergie&r agrandit la batterie de la pièce. Huit exemplaires sont demandés ici : empilez-les, ils changent la durée de chaque sortie."
+      en:
+        - "Each &eenergy module&r enlarges the piece's battery. Eight are asked for here: stack them, they change the length of every outing."
+    tasks:
+      - {type: item, item: mekanism:module_energy_unit, count: 8}
+    rewards:
+      - {type: item, item: mekanism:module_energy_unit, random_bonus: 7}
+
+  - id: mekanism_module_locomotive_boosting_unit
+    dependencies: [mekanism_mekasuit_helmet]
+    title: {fr: "Module de propulsion de course", en: "Locomotive boosting module"}
+    subtitle: {fr: "MekaSuit : mobilité", en: "MekaSuit: mobility"}
+    description:
+      fr:
+        - "Ce &emodule&r augmente la vitesse de course et la longueur des sauts. Aux bottes, il transforme chaque trajet à pied en promenade express."
+      en:
+        - "This &emodule&r raises running speed and jump length. On the boots, it turns every trip on foot into an express walk."
+    tasks:
+      - {type: item, item: mekanism:module_locomotive_boosting_unit}
+    rewards:
+      - {type: item, item: mekanism:module_locomotive_boosting_unit, random_bonus: 1}
+
+  - id: mekanism_module_hydraulic_propulsion_unit
+    dependencies: [mekanism_module_locomotive_boosting_unit]
+    title: {fr: "Module de propulsion hydraulique", en: "Hydraulic propulsion module"}
+    subtitle: {fr: "MekaSuit : mobilité", en: "MekaSuit: mobility"}
+    description:
+      fr:
+        - "Ce &emodule&r permet de monter plus haut en marchant et de sauter plus loin. Les murs d'un bloc ou deux ne vous arrêtent plus."
+      en:
+        - "This &emodule&r lets you step higher and jump further. Walls a block or two high no longer stop you."
+    tasks:
+      - {type: item, item: mekanism:module_hydraulic_propulsion_unit}
+    rewards:
+      - {type: item, item: mekanism:module_hydraulic_propulsion_unit, random_bonus: 1}
+
+  - id: mekanism_module_radiation_shielding_unit
+    dependencies: [mekanism_mekasuit_helmet]
+    title: {fr: "Module de blindage anti-radiations", en: "Radiation shielding module"}
+    subtitle: {fr: "MekaSuit : protection", en: "MekaSuit: protection"}
+    description:
+      fr:
+        - "Ce &emodule&r double l'armure d'un blindage épais qui arrête les radiations. Indispensable pour approcher un réacteur sans combinaison encombrante."
+      en:
+        - "This &emodule&r lines the armor with thick plating that stops radiation. Essential to approach a reactor without a bulky suit."
+    tasks:
+      - {type: item, item: mekanism:module_radiation_shielding_unit}
+    rewards:
+      - {type: item, item: mekanism:module_radiation_shielding_unit}
+
+  - id: mekanismgenerators_module_solar_recharging_unit
+    dependencies: [mekanism_module_energy_unit]
+    title: {fr: "Module de recharge solaire", en: "Solar recharging module"}
+    subtitle: {fr: "MekaSuit : batterie", en: "MekaSuit: battery"}
+    description:
+      fr:
+        - "Ce &emodule&r recharge l'armure à la lumière du jour. Plus vous en installez, plus la charge est rapide."
+      en:
+        - "This &emodule&r recharges the armor in daylight. The more you fit, the faster it charges."
+    tasks:
+      - {type: item, item: mekanismgenerators:module_solar_recharging_unit}
+    rewards:
+      - {type: item, item: mekanismgenerators:module_solar_recharging_unit, random_bonus: 3}
+
+  - id: mekanism_module_vision_enhancement_unit
+    dependencies: [mekanismgenerators_module_solar_recharging_unit]
+    title: {fr: "Module de vision augmentée", en: "Vision enhancement module"}
+    subtitle: {fr: "MekaSuit : confort", en: "MekaSuit: comfort"}
+    description:
+      fr:
+        - "Ce &emodule&r éclaire les ténèbres autour de vous : vision nocturne, de plus en plus nette si vous en installez plusieurs."
+      en:
+        - "This &emodule&r lights the dark around you: night vision, ever clearer if you fit several."
+    tasks:
+      - {type: item, item: mekanism:module_vision_enhancement_unit}
+    rewards:
+      - {type: item, item: mekanism:module_vision_enhancement_unit, random_bonus: 1}
+
+  - id: mekanism_cardboard_box
+    dependencies: [mekanism_atomic_disassembler]
+    title: {fr: "La boîte en carton", en: "The cardboard box"}
+    subtitle: {fr: "Déménager une machine", en: "Moving a machine"}
+    size: 0.5
+    description:
+      fr:
+        - "La &eboîte en carton&r emballe un bloc en conservant son contenu, même la configuration d'une machine. Cliquez dessus pour la poser, cassez la boîte pour récupérer le bloc intact."
+      en:
+        - "The &ecardboard box&r packs up a block while keeping its contents, even a machine's configuration. Click to place it, break the box to retrieve the intact block."
+    tasks:
+      - {type: item, item: mekanism:cardboard_box}
+    rewards:
+      - {type: item, item: minecraft:paper, count: 16}
+
+  - id: mekanism_atomic_disassembler
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "Le désassembleur atomique", en: "The atomic disassembler"}
+    subtitle: {fr: "Outil : tout-en-un", en: "Tool: all-in-one"}
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "Le &edésassembleur atomique&r est un outil tout-en-un, la version électrique et ultime du paxel : il casse, creuse, coupe, laboure, et peut miner un filon d'un seul coup."
+        - ""
+        - "Gardez-le chargé, il se vide vite quand on mine en grand."
+      en:
+        - "The &eatomic disassembler&r is an all-in-one tool, the electric, ultimate version of the paxel: it breaks, digs, chops, tills, and can mine a whole vein in one go."
+        - ""
+        - "Keep it charged, it drains quickly when mining on a large scale."
+    tasks:
+      - {type: item, item: mekanism:atomic_disassembler}
+    rewards:
+      - {type: item, item: mekanism:alloy_atomic, count: 2}
+      - {type: xp, amount: 40}
+
+  - id: mekanism_hdpe_sheet
+    dependencies: [mekanism_pressurized_reaction_chamber]
+    title: {fr: "Les feuilles de plastique HDPE", en: "HDPE plastic sheets"}
+    subtitle: {fr: "Chimie : matière", en: "Chemistry: material"}
+    description:
+      fr:
+        - "Avec de l'éthylène, du substrat et de l'oxygène, la chambre produit des &efeuilles de polyéthylène haute densité&r. Léger, dur, étanche : c'est la base des modules de protection de la MekaSuit."
+        - ""
+        - "Une petite pile suffit pour l'armure complète."
+      en:
+        - "With ethylene, substrate and oxygen the chamber produces &ehigh-density polyethylene sheets&r. Light, tough, watertight: the base of the MekaSuit's protection modules."
+        - ""
+        - "A small stack is enough for the full armour."
+    tasks:
+      - {type: item, item: mekanism:hdpe_sheet, count: 16}
+    rewards:
+      - {type: item, item: mekanism:hdpe_sheet, count: 16, random_bonus: 16}
+
+  - id: mekanism_pressurized_reaction_chamber
+    dependencies: [mekanism_basic_universal_cable]
+    title: {fr: "La chambre de réaction pressurisée", en: "The pressurized reaction chamber"}
+    subtitle: {fr: "Chimie : plastique", en: "Chemistry: plastics"}
+    description:
+      fr:
+        - "La &echambre de réaction&r combine une substance, un gaz et du courant pour fabriquer du substrat, de l'éthylène et des granulés de polyéthylène. C'est la porte d'entrée de la chimie lourde de Mekanism."
+        - ""
+        - "Ses entrées sont à la fois solides, liquides et gazeuses : tirez tous les conduits avant de la lancer."
+      en:
+        - "The &epressurized reaction chamber&r combines a substance, a gas and power to make substrate, ethylene and polyethylene pellets. It is the front door to Mekanism's heavy chemistry."
+        - ""
+        - "Its inputs are solid, liquid and gas at once: lay every conduit before you start it."
+    tasks:
+      - {type: item, item: mekanism:pressurized_reaction_chamber}
+    rewards:
+      - {type: item, item: mekanism:pressurized_reaction_chamber}
+
+  - id: mekanismgenerators_fusion_reactor_controller
+    dependencies: [mekanismgenerators_fission_reactor_casing, eveil:decode]
+    title: {fr: "Le réacteur à fusion", en: "The fusion reactor"}
+    subtitle: {fr: "Énergie : l'étoile", en: "Energy: the star"}
+    icon: mekanismgenerators:fusion_reactor_controller
+    description:
+      fr:
+        - "Le &eréacteur à fusion&r consomme du deutérium et du tritium, ou leur mélange, à un rythme réglable. Il ne démarre pas seul : un laser chargé et un peu de combustible lancent la fusion."
+        - ""
+        - "Une fois amorcé, il se nourrit seul tant que le combustible arrive."
+      en:
+        - "The &efusion reactor&r burns deuterium and tritium, or their mix, at an adjustable rate. It does not start on its own: a charged laser and a little fuel set off the fusion."
+        - ""
+        - "Once running, it feeds itself as long as fuel keeps coming."
+    tasks:
+      - {type: item, item: mekanismgenerators:fusion_reactor_controller}
+      - {type: item, item: mekanismgenerators:laser_focus_matrix}
+      - {type: item, item: mekanismgenerators:reactor_glass, count: 15}
+      - {type: item, item: mekanismgenerators:fusion_reactor_logic_adapter}
+      - {type: item, item: mekanismgenerators:fusion_reactor_port, count: 4}
+      - {type: item, item: mekanismgenerators:fusion_reactor_frame, count: 16}
+      - {type: item, item: mekanismgenerators:hohlraum}
+    rewards:
+      - {type: xp_levels, amount: 6}
+      - {type: item, item: mekanismgenerators:hohlraum}
+
+  - id: mekanismgenerators_fission_reactor_casing
+    dependencies: [mekanism_boiler_casing, biosphere:circuit_meka, magnetosphere:bobine]
+    title: {fr: "Le réacteur à fission", en: "The fission reactor"}
+    subtitle: {fr: "Chaleur : l'atome", en: "Heat: the atom"}
+    icon: mekanismgenerators:fission_fuel_assembly
+    description:
+      fr:
+        - "Le &eréacteur à fission&r produit énormément de chaleur, mais pas de courant seul : il lui faut une chaudière et une turbine. C'est un cuboïde d'au moins trois sur quatre sur trois, jusqu'à dix-huit de côté."
+        - ""
+        - "Lisez d'abord le guide nucléaire : un réacteur mal refroidi ne pardonne pas."
+      en:
+        - "The &efission reactor&r makes enormous heat, but no power on its own: it needs a boiler and a turbine. It is a cuboid at least three by four by three, up to eighteen on a side."
+        - ""
+        - "Read the nuclear guide first: a badly cooled reactor does not forgive."
+    tasks:
+      - {type: item, item: mekanismgenerators:fission_reactor_casing, count: 16}
+      - {type: item, item: mekanismgenerators:control_rod_assembly, count: 5}
+      - {type: item, item: mekanismgenerators:fission_fuel_assembly, count: 10}
+      - {type: item, item: mekanismgenerators:reactor_glass, count: 16}
+      - {type: item, item: mekanismgenerators:fission_reactor_logic_adapter}
+      - {type: item, item: mekanismgenerators:fission_reactor_port, count: 4}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: item, item: mekanismgenerators:reactor_glass, count: 4}
+
+  - id: quest_c6c15f
+    dependencies: [mekanism_atomic_disassembler]
+    title: {fr: "Le jetpack", en: "The jetpack"}
+    subtitle: {fr: "Mobilité : voler", en: "Mobility: flight"}
+    size: 0.5
+    description:
+      fr:
+        - "Le &ejetpack&r brûle de l'hydrogène pour voler. Trois modes : normal, vol stationnaire, ou aucun. Gardez une réserve d'hydrogène, le ciel n'a pas de plancher."
+      en:
+        - "The &ejetpack&r burns hydrogen to fly. Three modes: normal, hover, or off. Keep a reserve of hydrogen, the sky has no floor."
+    tasks:
+      - {type: item, item: mekanism:jetpack}
+    rewards:
+      - {type: item, item: mekanism:hdpe_sheet, count: 4}
+
+  - id: quest_ec49aa
+    dependencies: [mekanism_basic_universal_cable]
+    title: {fr: "Le lecteur de réseau", en: "The network reader"}
+    subtitle: {fr: "Diagnostic", en: "Diagnostics"}
+    size: 0.5
+    description:
+      fr:
+        - "Le &electeur de réseau&r mesure ce qui circule dans un conduit : courant, fluide, gaz. La &ecarte de configuration&r copie les réglages d'une machine pour les coller sur une autre."
+        - ""
+        - "Deux outils minuscules qui évitent de perdre une heure à chercher une fuite."
+      en:
+        - "The &enetwork reader&r measures what flows through a conduit: power, fluid, gas. The &econfiguration card&r copies a machine's settings so you can paste them onto another."
+        - ""
+        - "Two tiny tools that save an hour of hunting for a leak."
+    tasks:
+      - {type: item, item: mekanism:network_reader}
+      - {type: item, item: mekanism:configuration_card}
+    rewards:
+      - {type: xp, amount: 20}
+
+  - id: quest_3ef0ee
+    dependencies: [mekanism_basic_fluid_tank]
+    title: {fr: "La pompe électrique", en: "The electric pump"}
+    subtitle: {fr: "Fluides : puiser", en: "Fluids: drawing"}
+    size: 0.5
+    description:
+      fr:
+        - "La &epompe électrique&r aspire une source d'eau ou de lave et l'envoie dans un réservoir, à l'infini si la source se régénère. Posez-la sur l'eau et branchez un tuyau."
+      en:
+        - "The &eelectric pump&r draws a water or lava source and sends it to a tank, forever if the source regenerates. Set it on the water and connect a pipe."
+    tasks:
+      - {type: item, item: mekanism:electric_pump}
+    rewards:
+      - {type: item, item: mekanism:basic_mechanical_pipe, count: 8}
+
+  - id: mekanism_robit
+    dependencies: [mekanism_atomic_disassembler]
+    title: {fr: "Le Robit", en: "The Robit"}
+    subtitle: {fr: "Compagnon mécanique", en: "Mechanical companion"}
+    description:
+      fr:
+        - "Le &eRobit&r est le compagnon de Mekanism : établi, four, enclume ou coffre au choix, et la plupart du temps un petit ami qui vous suit."
+        - ""
+        - "Posez-le sur une plaque de charge : il se recharge tout seul."
+      en:
+        - "The &eRobit&r is Mekanism's companion: crafting table, furnace, anvil or chest at will, and most of the time a little friend that follows you."
+        - ""
+        - "Park it on a charge pad and it recharges on its own."
+    tasks:
+      - {type: item, item: mekanism:robit}
+    rewards:
+      - {type: item, item: mekanism:chargepad}
+
+  - id: mekanism_pigment_extractor
+    dependencies: [mekanism_basic_universal_cable]
+    title: {fr: "L'extracteur de pigments", en: "The pigment extractor"}
+    subtitle: {fr: "Couleur : extraction", en: "Colour: extraction"}
+    description:
+      fr:
+        - "L'&eextracteur de pigments&r tire la couleur des blocs et des objets, fleurs et teintures comprises, pour la stocker dans un réservoir chimique."
+        - ""
+        - "Collectionnez les pigments : ils servent à peindre sans limite de teinture."
+      en:
+        - "The &epigment extractor&r pulls colour out of blocks and items, flowers and dyes included, and stores it in a chemical tank."
+        - ""
+        - "Collect pigments: they let you paint without running out of dye."
+    tasks:
+      - {type: item, item: mekanism:pigment_extractor}
+    rewards:
+      - {type: item, item: mekanism:steel_casing}
+
+  - id: mekanism_painting_machine
+    dependencies: [mekanism_pigment_extractor]
+    title: {fr: "La machine à peindre", en: "The painting machine"}
+    subtitle: {fr: "Couleur : application", en: "Colour: application"}
+    icon: mekanism:painting_machine
+    description:
+      fr:
+        - "La &emachine à peindre&r applique un pigment sur un bloc ou un objet, avec une précision que la teinture classique n'a pas. Un seul réservoir de pigment sert pour tout un mur."
+        - ""
+        - "À réserver aux bases où l'on tient à l'esthétique."
+      en:
+        - "The &epainting machine&r applies a stored pigment to a block or item, with a precision ordinary dye lacks. A single pigment tank covers a whole wall."
+        - ""
+        - "For bases where looks matter."
+    tasks:
+      - {type: item, item: mekanism:painting_machine}
+      - {type: item, item: mekanism:dye_base, count: 16}
+    rewards:
+      - {type: item, item: mekanism:dye_base, count: 32, random_bonus: 32}
+
+  - id: mekanism_dosimeter
+    dependencies: [mekanism_atomic_disassembler]
+    title: {fr: "Le dosimètre", en: "The dosimeter"}
+    subtitle: {fr: "Radiations : mesure", en: "Radiation: measuring"}
+    description:
+      fr:
+        - "Le &edosimètre&r affiche la dose de radiations que vous avez reçue. À garder en main près d'un réacteur ou d'un déchet radioactif."
+        - ""
+        - "Une jauge qui monte, c'est le moment de reculer, pas de courir."
+      en:
+        - "The &edosimeter&r shows the radiation dose you have received. Keep it in hand near a reactor or radioactive waste."
+        - ""
+        - "A rising gauge means it is time to back off, not to run."
+    tasks:
+      - {type: item, item: mekanism:dosimeter}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: mekanism:hdpe_sheet, count: 4}
+
+  - id: mekanismgenerators_turbine_casing
+    dependencies: [mekanism_boiler_casing, magnetosphere:bobine]
+    title: {fr: "La turbine industrielle", en: "The industrial turbine"}
+    subtitle: {fr: "Courant : la vapeur", en: "Power: steam"}
+    icon: mekanismgenerators:rotational_complex
+    description:
+      fr:
+        - "La &eturbine industrielle&r transforme la vapeur en courant, et cela en quantité. C'est une structure délicate : la hauteur du rotor, le nombre de pales et les évents doivent s'accorder."
+        - ""
+        - "Le wiki de Mekanism détaille les dimensions : comptez-les avant de poser le premier bloc."
+      en:
+        - "The &eindustrial turbine&r turns steam into power, and plenty of it. It is a delicate structure: rotor height, blade count and vents must agree."
+        - ""
+        - "The Mekanism wiki details the dimensions: count them before placing the first block."
+    tasks:
+      - {type: item, item: mekanismgenerators:turbine_casing, count: 16}
+      - {type: item, item: mekanismgenerators:turbine_valve, count: 2}
+      - {type: item, item: mekanismgenerators:turbine_vent, count: 16}
+      - {type: item, item: mekanismgenerators:turbine_rotor}
+      - {type: item, item: mekanismgenerators:turbine_blade, count: 2}
+      - {type: item, item: mekanismgenerators:rotational_complex}
+      - {type: item, item: mekanismgenerators:electromagnetic_coil}
+      - {type: item, item: mekanism:pressure_disperser, count: 8}
+      - {type: item, item: mekanism:structural_glass, count: 12}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: mekanismgenerators:turbine_blade, count: 2}
+
+  - id: mekanism_boiler_casing
+    dependencies: [biosphere:circuit_meka]
+    title: {fr: "La chaudière thermoélectrique", en: "The thermoelectric boiler"}
+    subtitle: {fr: "Vapeur", en: "Steam"}
+    icon: mekanism:superheating_element
+    shape: hexagon
+    size: 1.5
+    description:
+      fr:
+        - "La &echaudière&r fait de la vapeur avec de l'eau et de la chaleur d'un réchauffeur à bois ou résistif. Séparez visuellement l'eau et la vapeur avec du verre structurel et du boîtier de chaudière."
+        - ""
+        - "Cuboïde fermé, une vanne en bas pour l'eau, une en haut pour la vapeur."
+      en:
+        - "The &eboiler&r makes steam from water and heat from a firewood or resistive heater. Visually separate water and steam with structural glass and boiler casing."
+        - ""
+        - "A closed cuboid, one valve low for water, one high for steam."
+    tasks:
+      - {type: item, item: mekanism:boiler_casing, count: 16}
+      - {type: item, item: mekanism:structural_glass, count: 6}
+      - {type: item, item: mekanism:boiler_valve, count: 2}
+      - {type: item, item: mekanism:superheating_element}
+      - {type: item, item: mekanism:pressure_disperser}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: mekanism:pressure_disperser, count: 2}

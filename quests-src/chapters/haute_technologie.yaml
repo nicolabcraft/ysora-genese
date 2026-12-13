@@ -708,3 +708,38 @@ quests:
     rewards:
       - {type: xp, amount: 80}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: custommachinery_custom_machine_item
+    dependencies: [hnn_chambre]
+    title: {fr: "Le Deep Learner", en: "The Deep Learner"}
+    subtitle: {fr: "Réseaux neuronaux : le boîtier", en: "Neural networks: the case"}
+    size: 0.5
+    description:
+      fr:
+        - "Le &eDeep Learner&r accueille jusqu'à quatre modèles de données. Gardez-le dans votre inventaire : chaque créature tuée y apprend un peu plus à votre modèle."
+      en:
+        - "The &eDeep Learner&r holds up to four data models. Keep it in your inventory: every creature killed teaches your model a little more."
+    tasks:
+      - {type: item, item: hostilenetworks:deep_learner}
+    rewards:
+      - {type: item, item: hostilenetworks:blank_data_model}
+
+  - id: important_message_regarding_the_hostile_neural
+    dependencies: [hnn_chambre]
+    title: {fr: "Faire monter un modèle", en: "Raising a model"}
+    subtitle: {fr: "Réseaux neuronaux : les niveaux", en: "Neural networks: tiers"}
+    icon: architects_palette:hazard_sign
+    shape: gear
+    description:
+      fr:
+        - "Un modèle de données naît défectueux. En tuant des créatures du type visé avec le Deep Learner dans l'inventaire, il passe au niveau basique, puis avancé, supérieur, et enfin conscient de lui-même."
+        - ""
+        - "Plus le niveau monte, plus la chambre de simulation donne de butin par prédiction : cochez cette quête une fois le principe lu."
+      en:
+        - "A data model starts out faulty. By killing creatures of the target type with the Deep Learner in your inventory, it rises to basic, then advanced, superior, and finally self-aware."
+        - ""
+        - "The higher the tier, the more loot the simulation chamber yields per prediction: tick this quest once you have read the principle."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
