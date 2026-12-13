@@ -368,10 +368,14 @@ quests:
         - "Faites pousser des arbres sur la terre que vous avez fabriquée. Le bois servira aux filtres, aux outils et à tout le reste."
         - ""
         - "Seize bûches. Ysora ne sait pas encore ce qu'est une forêt, vous allez le lui apprendre."
+        - ""
+        - "&6Astuce&r : accroupissez-vous plusieurs fois ou courez à côté d'une pousse, elle grandit plus vite. Les feuilles cassées rendent parfois une pousse, et la poudre d'os sort aussi d'un &ecomposteur&r nourri de spiruline : pas besoin de chasser les squelettes."
       en:
         - "Grow trees on the soil you made. Wood will go into filters, tools and everything after."
         - ""
         - "Sixteen logs. Ysora does not yet know what a forest is, you will teach it."
+        - ""
+        - "&6Tip&r: crouch repeatedly or sprint next to a sapling and it grows faster. Broken leaves sometimes drop a sapling, and bone meal also comes out of a &ecomposter&r fed with spirulina: no need to hunt skeletons."
     tasks:
       - {type: item, item: minecraft:oak_log, count: 16}
     rewards:
@@ -602,11 +606,11 @@ quests:
     icon: exdeorum:silkworm
     description:
       fr:
-        - "Cassez des feuilles à la crosse : avec un peu de chance, un &ever à soie&r tombe. Posé sur des feuilles, il les infeste. L'infestation gagne ensuite les feuilles voisines, et il ne reste qu'à attendre."
+        - "Cassez des feuilles à la crosse : environ une fois sur dix, un &ever à soie&r tombe. Posé sur des feuilles, il les infeste. L'infestation gagne ensuite les feuilles voisines, et il ne reste qu'à attendre."
         - ""
         - "&6Astuce&r : les feuilles de votre serre de fortune (quête « Une serre de fortune ») font un bon élevage, à l'abri du vent."
       en:
-        - "Break leaves with the crook: with a little luck, a &esilkworm&r drops. Placed on leaves, it infests them. The infestation then spreads to nearby leaves, and all that is left is waiting."
+        - "Break leaves with the crook: about one time in ten, a &esilkworm&r drops. Placed on leaves, it infests them. The infestation then spreads to nearby leaves, and all that is left is waiting."
         - ""
         - "&6Tip&r: the leaves of your makeshift greenhouse (quest \"A makeshift greenhouse\") make a good nursery, sheltered from the wind."
     tasks:
@@ -633,6 +637,31 @@ quests:
       - {type: item, item: minecraft:string, count: 4}
     rewards:
       - {type: item, item: chipped:stringy_cobweb, count: 4}
+
+  - id: laine
+    x: -4
+    y: 0.5
+    dependencies: [string]
+    title: {fr: "De la laine sans mouton", en: "Wool without sheep"}
+    icon: minecraft:white_wool
+    description:
+      fr:
+        - "Pas un mouton sur Ysora, mais la laine se tisse : &equatre ficelles en carré&r à l'établi donnent une &elaine blanche&r."
+        - ""
+        - "Il en faut pour la &ecombinaison&r (combinaison, pantalon, bottes) et pour les &evoiles blanches&r du moulin. Laissez l'élevage de vers à soie tourner : les feuilles infestées se propagent seules, revenez les cueillir à la crosse."
+        - ""
+        - "&6Astuce&r : pour le premier moulin, les &ecadres de voile&r (alliage d'andésite et bâtons) tournent aussi bien que les voiles, sans laine."
+      en:
+        - "Not a single sheep on Ysora, but wool can be woven: &efour string in a square&r on the crafting table make one &ewhite wool&r."
+        - ""
+        - "You need it for the &espace suit&r (suit, pants, boots) and for the windmill's &ewhite sails&r. Keep the silkworm farm running: infested leaves spread on their own, come back and harvest them with the crook."
+        - ""
+        - "&6Tip&r: for the first windmill, &esail frames&r (andesite alloy and sticks) spin just as well as sails, no wool needed."
+    tasks:
+      - {type: item, item: minecraft:white_wool, count: 4}
+    rewards:
+      - {type: item, item: minecraft:string, count: 8}
+      - {type: loot, reward_table: caisse_ere0}
 
   - id: gravel
     x: 0.5
