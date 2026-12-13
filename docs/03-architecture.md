@@ -122,3 +122,22 @@ Généré depuis `quests-src/` par `tools/quests.py`. Voix : VESTA. Chapitres pr
 | Hélion | Contrats (répétables), Réputation |
 
 Règles d'écriture : chaque quête apprend quelque chose ou fait avancer l'histoire ; pas de « fabriquer 64 fois » sans raison d'usine ; les quêtes d'usine demandent un débit ou une quantité qui force l'automatisation ; récompenses utiles (pas de surcharge d'objets).
+
+## 9. Contenus de données du lot K2 (Gateways, HNN, Botany Pots, trophées)
+
+Ces contenus sont des données et de petits scripts KubeJS, rangés dans des fichiers `k2_*` ou des dossiers `gscore/` pour ne pas se mêler au reste. Leurs textes sont dans `assets/gscore_k2/lang/{fr_fr,en_us}.json`.
+
+| Contenu | Ère | Comment l'obtenir | Fichiers |
+|---|---|---|---|
+| Catalyseurs de brèche petit, moyen, grand (`catalyst_small`, `catalyst_medium`, `catalyst_large`) | 2, 3, 4 | établi (circuit à lampes) ; appareil d'enchantement d'Ars Nouveau (circuit organique) ; énergisation Powah (processeur ionique et alliage de Résonance) | `recipes/gateways_deriveurs.js` |
+| 24 assauts des Dériveurs (`gateways:gscore/<thème>_<taille>`, 8 thèmes en 3 tailles) et leurs perles `gscore:gateways/<assaut>` | 2 à 5 selon le thème | perle fabriquée avec le catalyseur de sa taille et le composant de l'ère la plus haute entre le thème et le catalyseur | `data/gateways/gateways/gscore/`, `recipes/gateways_deriveurs.js` |
+| 6 âmes de boss (`soul_ignis`, `soul_monstrosity`, `soul_maledictus`, `soul_ender_guardian`, `soul_harbinger`, `soul_ancient_remnant`) | 4 (trois premières), 5 (trois autres) | butin garanti du boss de Cataclysm | `loot/ames_de_boss.js` |
+| 6 assauts de boss (`gateways:gscore/boss_<boss>`), perle `gscore:gateways/boss_<boss>` | 4 ou 5 | perle fabriquée avec l'âme du boss, trois composants de l'ère et un catalyseur grand ; l'assaut ne donne pas le butin du boss (pas de boucle) | `data/gateways/gateways/gscore/boss_*.json` |
+| 25 modèles Hostile Neural Networks, prédictions `undergarden_prediction` et `cataclysm_prediction` | 5 | chambre de simulation (modèle sur la matrice de la puce) | `data/hostilenetworks/data_models/gscore/` |
+| Culture de spiruline et arbuste sec en pot (Botany Pots) sur sol de régolithe | 3 | graines de spiruline, pot sur sol d'eau ou de régolithe | `data/botanypots/recipe/gscore/`, `data/gscore/tags/item/botany/` |
+| 21 trophées décoratifs (`trophy_*`) | 0 à 6 | récompense de quête, butin du Gardien du Cratère, ou fabrication avec l'âme d'un boss de Cataclysm | `startup_scripts/registry/k2_blocks.js`, `loot/trophees.js` |
+| 4 rituels de la forge d'Héphaïstos (alliage de Résonance, doublé par une âme de boss) | 4 et 5 | forge de Forbidden Arcanus, niveau 2 à 4 | `data/forbidden_arcanus/.../hephaestus_forge/ritual/gscore/` |
+| Veines d'Immersive Engineering `ysoritic_seam`, `meridian_wreck`, `regolith_ice_pocket` ; quatre veines d'origine réécrites sans diamant, émeraude ni débris antiques | 2 | échantillon de carotte et pompe de forage | `data/immersiveengineering/recipe/` |
+| Famille de l'alliage de Résonance : `resonance_alloy_nugget`, `resonance_alloy_block` | 4 | recettes de compaction (pépite, alliage, bloc) | `recipes/k2_trophees_familles.js` |
+
+Choix tenus : aucune recette, veine ou table de butin ne donne un objet d'une ère supérieure à la sienne ; la famille de l'ysorite n'est pas faite (le contrôle `GS_MACHINES` exige de l'acier dans toute recette de `ysorite_ingot`, une compaction inverse le ferait échouer). L'épreuve des quatre champions (K2-11) et la table de synthèse 9 x 9 (K2-12) ne sont pas faites.
