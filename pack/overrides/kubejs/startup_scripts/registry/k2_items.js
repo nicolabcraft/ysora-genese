@@ -1,0 +1,10 @@
+// Objets propres du lot K2 (contenus de données). Fichier séparé de items.js pour ne pas mêler les ajouts.
+// Les noms sont dans assets/gscore_k2/lang/{fr_fr,en_us}.json, les textures dans assets/gscore/textures/item/<id>.png (16x16).
+// Obtention : une recette visible, ou une entrée de GS_OBTENTION dans startup_scripts/zz_k2_obtention.js.
+
+StartupEvents.registry('item', event => {
+  // K2-02 : catalyseurs de brèche (assauts de Gateways). Petit : ère 2, moyen : ère 3, grand : ère 4.
+  event.create('gscore:catalyst_small')
+  event.create('gscore:catalyst_medium').rarity('uncommon')
+  event.create('gscore:catalyst_large').rarity('rare')
+})
