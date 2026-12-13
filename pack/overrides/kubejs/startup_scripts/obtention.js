@@ -44,3 +44,10 @@ global.GS_CHICKEN_BATH = {
   supreme_chicken: ['draconium_chicken', 'gscore:synthesis_core', 2, 100000],
   synthesis_chicken: ['architect_chicken', 'gscore:synthesis_core', 4, 100000]
 }
+
+// K1-06 : objets de MODS TIERS sans recette qui les produit, pages d'information JEI (client_scripts/jei_info.js).
+// Clé : id complet de l'objet ; valeur : courte étiquette de la source (documentation). Le texte est dans la langue, clé
+// jei.gscore.ext.<espace de noms>.<chemin avec des points à la place des « / » et « : »>.
+// Liste de départ établie avec le contrôle [GS-JEI] EXT-SANS-RECETTE (checks/jei_check.js) : à compléter au fil des quêtes.
+global.GS_OBTENTION_EXT = {
+}
