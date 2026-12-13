@@ -39,7 +39,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["383EE1E7ECF77821"]
@@ -72,8 +72,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 1.0d
+			x: 2.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["383EE1E7ECF77821"]
@@ -82,9 +82,10 @@
 			}
 			id: "2CE234D236B1D86F"
 			rewards: [{
+				count: 3
 				id: "4B6E06EBF78383FA"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "mekanism:alloy_infused" }
+				type: "item"
 			}]
 			tasks: [{
 				count: 8L
@@ -93,7 +94,7 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: -0.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["2CE234D236B1D86F"]
@@ -120,7 +121,7 @@
 				type: "item"
 			}]
 			x: 2.5d
-			y: -0.5d
+			y: 2.0d
 		}
 		{
 			dependencies: [
@@ -131,19 +132,31 @@
 				id: "mekanism:basic_control_circuit"
 			}
 			id: "35F1819E8CEEF632"
-			rewards: [{
-				id: "67F5C0818E6F09BA"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "67F5C0818E6F09BA"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "0C9F9EEAE999CB12"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				count: 16L
 				id: "6EE90C21083D2FEC"
 				item: { count: 1, id: "mekanism:basic_control_circuit" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: -0.5d
+			x: 4.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["35F1819E8CEEF632"]
@@ -164,13 +177,14 @@
 					type: "loot"
 				}
 			]
+			shape: "octagon"
 			tasks: [{
 				id: "40D4D20F53FDC643"
 				item: { count: 1, id: "mekanism:enrichment_chamber" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -0.5d
+			x: 5.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["5613148A382A1635"]
@@ -178,11 +192,23 @@
 				id: "industrialforegoing:machine_frame_pity"
 			}
 			id: "123FA0EA64EE1105"
-			rewards: [{
-				id: "383F1646114D8E0D"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "383F1646114D8E0D"
+					item: { count: 1, id: "farmersdelight:rich_soil" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "122EDFC53CD6BA28"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				count: 2L
 				id: "648B2909E1FBDA1C"
@@ -190,7 +216,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 2.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["123FA0EA64EE1105"]
@@ -216,8 +242,8 @@
 				item: { count: 1, id: "industrialforegoing:fluid_extractor" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: 2.0d
+			x: 1.5d
+			y: -4.0d
 		}
 		{
 			dependencies: ["4F2ADC354E805C33"]
@@ -225,19 +251,30 @@
 				id: "industrialforegoing:plastic"
 			}
 			id: "09C805DD43B0D736"
-			rewards: [{
-				id: "6C74FC4728E20A5B"
-				type: "xp"
-				xp: 35
-			}]
+			rewards: [
+				{
+					count: 6
+					id: "6C74FC4728E20A5B"
+					item: { count: 1, id: "mekanism:ingot_osmium" }
+					random_bonus: 3
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6079D5C6A02E4DC1"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
 			tasks: [{
 				count: 8L
 				id: "0FC6C972492D7FA0"
 				item: { count: 1, id: "industrialforegoing:plastic" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 2.0d
+			x: 2.5d
+			y: -4.0d
 		}
 		{
 			dependencies: ["383EE1E7ECF77821"]
@@ -258,14 +295,15 @@
 					type: "loot"
 				}
 			]
+			shape: "octagon"
 			tasks: [{
 				count: 4L
 				id: "19BD5E5C66F0E576"
 				item: { count: 1, id: "farmersdelight:rich_soil" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 0.5d
+			x: 0.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["1FB69DDC07E04B42"]
@@ -273,19 +311,31 @@
 				id: "mekanism:bio_fuel"
 			}
 			id: "0E4F85B876AAB494"
-			rewards: [{
-				id: "3F9DFCC7E7C74752"
-				type: "xp"
-				xp: 35
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "3F9DFCC7E7C74752"
+					item: { count: 1, id: "mekanism:ingot_tin" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "04CA32A79947E349"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				count: 8L
 				id: "15AE9577CD0AC718"
 				item: { count: 1, id: "mekanism:bio_fuel" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: -0.5d
+			x: 7.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["383EE1E7ECF77821"]
@@ -306,13 +356,14 @@
 					type: "loot"
 				}
 			]
+			shape: "octagon"
 			tasks: [{
 				id: "3C3182DC6DC90ADB"
 				item: { count: 1, id: "ars_nouveau:worn_notebook" }
 				type: "item"
 			}]
-			x: 0.5d
-			y: -2.5d
+			x: 0.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["57613D61196A4479"]
@@ -320,11 +371,23 @@
 				id: "ars_nouveau:source_jar"
 			}
 			id: "37FF16FC7CE2BFBD"
-			rewards: [{
-				id: "54203F8CA263B8FF"
-				type: "xp"
-				xp: 35
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "54203F8CA263B8FF"
+					item: { count: 1, id: "immersiveengineering:ingot_lead" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "3923532DE4ABAF69"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [
 				{
 					id: "44D4B1D77C8D51C9"
@@ -338,7 +401,7 @@
 				}
 			]
 			x: 1.5d
-			y: -2.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["37FF16FC7CE2BFBD"]
@@ -363,8 +426,8 @@
 				id: "3522ACB496D75E6C"
 				type: "checkmark"
 			}]
-			x: 1.5d
-			y: -1.5d
+			x: 3.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["37FF16FC7CE2BFBD"]
@@ -373,17 +436,18 @@
 			}
 			id: "5A0B22C6F40657BE"
 			rewards: [{
+				count: 16
 				id: "4C27382F043897BE"
-				type: "xp"
-				xp: 35
+				item: { count: 1, id: "mekanism:bio_fuel" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "7AB70741669F5BBE"
 				item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -2.5d
+			x: 3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["37FF16FC7CE2BFBD"]
@@ -392,22 +456,20 @@
 			}
 			id: "04D6DDFA0A1C532E"
 			rewards: [{
+				count: 3
 				id: "3E6472DAE98A596A"
-				type: "xp"
-				xp: 35
+				item: { count: 1, id: "mekanism:alloy_infused" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "592F404442FFE880"
 				item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -1.5d
+			x: 1.5d
+			y: 0.5d
 		}
 		{
-			dep_line_visibility: {
-				09C805DD43B0D736: false
-			}
 			dependencies: [
 				"5A0B22C6F40657BE"
 				"09C805DD43B0D736"
@@ -437,12 +499,13 @@
 				item: { count: 1, id: "gscore:organic_circuit" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.5d
+			x: 4.5d
+			y: -1.0d
 		}
 		{
 			dep_line_visibility: {
 				04D6DDFA0A1C532E: false
+				49ED36C9E50C408F: false
 				5BDCEEFB7A4D8499: false
 			}
 			dependencies: [
@@ -476,8 +539,8 @@
 				item: { count: 1, id: "gscore:biosphere_seed" }
 				type: "item"
 			}]
-			x: 7.0d
-			y: -0.5d
+			x: 8.5d
+			y: 2.0d
 		}
 		{
 			dep_line_visibility: {
@@ -499,6 +562,7 @@
 					count: 8
 					id: "4731271BB1ECEC41"
 					item: { count: 1, id: "minecraft:wheat_seeds" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -533,8 +597,8 @@
 				id: "5B51A1DD6DB6C01C"
 				type: "advancement"
 			}]
-			x: 9.0d
-			y: -0.5d
+			x: 10.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["35F1819E8CEEF632"]
@@ -548,12 +612,13 @@
 				type: "xp"
 				xp: 20
 			}]
+			shape: "gear"
 			tasks: [{
 				id: "47C46795D17C088C"
 				type: "checkmark"
 			}]
-			x: 3.5d
-			y: 0.5d
+			x: 4.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["0E4F85B876AAB494"]
@@ -567,12 +632,13 @@
 				type: "xp"
 				xp: 20
 			}]
+			shape: "gear"
 			tasks: [{
 				id: "48F54D884EC1E8BF"
 				type: "checkmark"
 			}]
-			x: 5.5d
-			y: 0.5d
+			x: 7.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["0E4F85B876AAB494"]
@@ -586,12 +652,13 @@
 				type: "xp"
 				xp: 20
 			}]
+			shape: "gear"
 			tasks: [{
 				id: "5B23243B24963935"
 				type: "checkmark"
 			}]
-			x: 7.0d
-			y: 1.0d
+			x: 8.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["09C805DD43B0D736"]
@@ -605,12 +672,13 @@
 				type: "xp"
 				xp: 20
 			}]
+			shape: "gear"
 			tasks: [{
 				id: "5310E2518A4E2BAB"
 				type: "checkmark"
 			}]
-			x: 3.0d
-			y: 2.0d
+			x: 3.5d
+			y: -4.0d
 		}
 		{
 			dependencies: ["49ED36C9E50C408F"]
@@ -624,12 +692,222 @@
 				type: "xp"
 				xp: 20
 			}]
+			shape: "gear"
 			tasks: [{
 				id: "5089AC8E20BB4634"
 				type: "checkmark"
 			}]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"35F1819E8CEEF632"
+				"38345DEDBCC3BA85"
+			]
+			icon: {
+				id: "mekanism:robit"
+			}
+			id: "68C8328B3293E9A7"
+			rewards: [
+				{
+					id: "4BDFDA75CADE41F3"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "1761EBD1CC1AE53C"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "532BFCC295888E5C"
+				item: { count: 1, id: "mekanism:robit" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["1FB69DDC07E04B42"]
+			icon: {
+				id: "mekanism:purification_chamber"
+			}
+			id: "5123AA5B29AE1680"
+			rewards: [
+				{
+					id: "3BCBC496B1151D8A"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4D747442831EB373"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				id: "06857DD213AAE279"
+				item: { count: 1, id: "mekanism:purification_chamber" }
+				type: "item"
+			}]
 			x: 5.5d
-			y: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0E4F85B876AAB494"]
+			icon: {
+				id: "mekanismgenerators:bio_generator"
+			}
+			id: "14BD8D21628DF905"
+			rewards: [
+				{
+					id: "0CE055CE54156B16"
+					type: "xp"
+					xp: 35
+				}
+				{
+					id: "0E71B573A5710500"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "6D569C04A3C369C6"
+				item: { count: 1, id: "mekanismgenerators:bio_generator" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["123FA0EA64EE1105"]
+			icon: {
+				id: "industrialforegoing:plant_gatherer"
+			}
+			id: "5B4F5C2EF8E18CB7"
+			rewards: [
+				{
+					id: "376DAA19716C517D"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "1105690A0A86AC72"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "107835719C1C5B5D"
+					item: { count: 1, id: "industrialforegoing:plant_sower" }
+					type: "item"
+				}
+				{
+					id: "69FD9726E073A59C"
+					item: { count: 1, id: "industrialforegoing:plant_gatherer" }
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["57613D61196A4479"]
+			icon: {
+				id: "ars_nouveau:novice_spell_book"
+			}
+			id: "79AEAE02F928BF41"
+			rewards: [
+				{
+					id: "0A8C170E81196E88"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "36C24E4FB2CB5789"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "735093073424F520"
+				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["79AEAE02F928BF41"]
+			icon: {
+				id: "ars_nouveau:scribes_table"
+			}
+			id: "10682A9264C084DB"
+			optional: true
+			rewards: [
+				{
+					id: "43866241457D0D7B"
+					type: "xp"
+					xp: 35
+				}
+				{
+					id: "7D9F7ABF918323EA"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1089494FEA4DD0D2"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "7B04DED4F7D5886B"
+				item: { count: 1, id: "ars_nouveau:scribes_table" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5BDCEEFB7A4D8499"]
+			icon: {
+				id: "farmersdelight:cooking_pot"
+			}
+			id: "227533848DF59111"
+			optional: true
+			rewards: [
+				{
+					id: "3240C498FEE037A5"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "618D182154465CE7"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "7CDF9E89D3B71760"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "4212F7D163255C0B"
+				item: { count: 1, id: "farmersdelight:cooking_pot" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 3.5d
 		}
 	]
 }

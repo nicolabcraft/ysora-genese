@@ -45,7 +45,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["565BD0E710D40CDC"]
@@ -79,7 +79,7 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["7DB6606AEF74E557"]
@@ -97,7 +97,7 @@
 				type: "checkmark"
 			}]
 			x: 2.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["414FB63452A700D1"]
@@ -115,7 +115,7 @@
 				type: "checkmark"
 			}]
 			x: 3.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["5B7673BF2F99FC9D"]
@@ -151,7 +151,7 @@
 				}
 			]
 			x: 4.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["6141FFA53F0C5BF6"]
@@ -172,14 +172,22 @@
 					item: { count: 1, id: "gscore:hull_plating" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "68CF4A7E70E05FB2"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
 			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				id: "0296635869B6F800"
 				item: { count: 1, id: "ad_astra:oxygen_distributor" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: -0.5d
+			x: 6.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["565BD0E710D40CDC"]
@@ -192,6 +200,7 @@
 					count: 8
 					id: "3E2313B6AC418549"
 					item: { count: 1, id: "minecraft:iron_ingot" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -206,7 +215,7 @@
 				item: { count: 1, id: "ad_astra:space_suit" }
 				type: "item"
 			}]
-			x: 1.5d
+			x: 0.0d
 			y: 0.5d
 		}
 		{
@@ -248,8 +257,70 @@
 				id: "579757B87052C072"
 				type: "advancement"
 			}]
+			x: 8.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["360781C885648399"]
+			icon: {
+				id: "gscore:oxygen_screen"
+			}
+			id: "40E5FCEE44D5D49E"
+			rewards: [
+				{
+					id: "620E3A8B98B49B44"
+					type: "xp"
+					xp: 20
+				}
+				{
+					count: 4
+					id: "6543FFF2EA98AA21"
+					item: { count: 1, id: "gscore:regolith_glass" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "26B9F4ABD9576900"
+				item: { count: 1, id: "gscore:oxygen_screen" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["360781C885648399"]
+			icon: {
+				id: "gscore:alarm_lamp"
+			}
+			id: "7C5C8BA22A1CA06A"
+			optional: true
+			rewards: [
+				{
+					id: "704F44AAECAD7C95"
+					type: "xp"
+					xp: 15
+				}
+				{
+					count: 8
+					id: "404BE30447596DBB"
+					item: { count: 1, id: "minecraft:redstone" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "50BA69F6DD2FAA7E"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "2C57D057C70338F6"
+				item: { count: 1, id: "gscore:alarm_lamp" }
+				type: "item"
+			}]
 			x: 7.0d
-			y: -0.5d
+			y: 0.5d
 		}
 	]
 }

@@ -28,7 +28,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "6CC51EFB19A4AA8A"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -39,7 +39,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4AF5B5F4CCFF4D66"]
@@ -48,17 +48,19 @@
 			}
 			id: "2AA94EED89A5C435"
 			rewards: [{
+				count: 4
 				id: "4A12A9B2628D31CE"
-				type: "xp"
-				xp: 60
+				item: { count: 1, id: "immersiveengineering:ingot_steel" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "4FCD2451C6E99C98"
 				item: { count: 1, id: "ad_astra:oxygen_loader" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 1.0d
+			x: 1.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["2AA94EED89A5C435"]
@@ -67,9 +69,10 @@
 			}
 			id: "4ED9110837774F09"
 			rewards: [{
+				count: 4
 				id: "78C93F268214C020"
-				type: "xp"
-				xp: 70
+				item: { count: 1, id: "minecraft:emerald" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -83,8 +86,40 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: 1.0d
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["4ED9110837774F09"]
+			icon: {
+				id: "ad_astra:oxygen_sensor"
+			}
+			id: "1ED6A61630E3CB80"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "6684DCC534A1432C"
+					item: { count: 1, id: "immersiveengineering:ingot_steel" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "76D3C3CAAC51620F"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "diamond"
+			size: 0.75d
+			tasks: [{
+				id: "007EC6739CC74B5D"
+				item: { count: 1, id: "ad_astra:oxygen_sensor" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["4ED9110837774F09"]
@@ -93,17 +128,19 @@
 			}
 			id: "098B83D372EB5613"
 			rewards: [{
+				count: 4
 				id: "5A9949C8200FFFFC"
-				type: "xp"
-				xp: 70
+				item: { count: 1, id: "ad_astra:desh_plate" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "3AD1090E7EC13794"
 				item: { count: 1, id: "ad_astra:gravity_normalizer" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 1.0d
+			x: 2.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["4AF5B5F4CCFF4D66"]
@@ -115,7 +152,7 @@
 				{
 					count: 4
 					id: "67082407694C9D9C"
-					item: { count: 1, id: "ad_astra:steel_ingot" }
+					item: { count: 1, id: "immersiveengineering:ingot_steel" }
 					type: "item"
 				}
 				{
@@ -130,7 +167,74 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["577CA157E1217DBD"]
+			icon: {
+				id: "ad_astra:compressor"
+			}
+			id: "6A6E84F50496FB65"
+			rewards: [{
+				id: "39A7B4DC0C8EE51F"
+				type: "xp"
+				xp: 50
+			}]
+			shape: "gear"
+			tasks: [{
+				id: "1C69A3A4EF818975"
+				item: { count: 1, id: "ad_astra:compressor" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["577CA157E1217DBD"]
+			icon: {
+				id: "ad_astra:fuel_refinery"
+			}
+			id: "5AA4EAFD788D8EB9"
+			rewards: [{
+				id: "6BC390353B6F1E6E"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "gear"
+			tasks: [{
+				id: "42C013EBC80D0538"
+				item: { count: 1, id: "ad_astra:fuel_refinery" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["5AA4EAFD788D8EB9"]
+			icon: {
+				id: "ad_astra:launch_pad"
+			}
+			id: "041555DB8E4CC1D3"
+			rewards: [
+				{
+					id: "28F9777A558E2FA0"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "24CFC2F300C6D311"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				id: "419535CFB4E3990C"
+				item: { count: 1, id: "ad_astra:launch_pad" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["4AF5B5F4CCFF4D66"]
@@ -139,9 +243,10 @@
 			}
 			id: "63B8DB322F508228"
 			rewards: [{
+				count: 2
 				id: "1F9896C65653DE3F"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "minecraft:diamond" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "344F524F08AE2D4B"
@@ -154,8 +259,39 @@
 				}
 				type: "item"
 			}]
-			x: 1.5d
-			y: -1.5d
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["63B8DB322F508228"]
+			icon: {
+				id: "ad_astra:wrench"
+			}
+			id: "7903405DE20A014C"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "290037E587461E3B"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "386EFCEDC2EF1B26"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "diamond"
+			size: 0.75d
+			tasks: [{
+				id: "46307E59609FF63E"
+				item: { count: 1, id: "ad_astra:wrench" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["38ACC45FFFCBD3AF"]
@@ -164,9 +300,10 @@
 			}
 			id: "3712B3DE8978D7A2"
 			rewards: [{
+				count: 2
 				id: "01C8FD20C8BF2549"
-				type: "xp"
-				xp: 70
+				item: { count: 1, id: "ad_astra:desh_plate" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "432DE0D0F0D130EC"
@@ -174,7 +311,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: -2.5d
+			y: 3.5d
 		}
 		{
 			dependencies: ["38ACC45FFFCBD3AF"]
@@ -183,9 +320,10 @@
 			}
 			id: "3BE100819C7C0675"
 			rewards: [{
+				count: 2
 				id: "13D9DA903C0C2761"
-				type: "xp"
-				xp: 70
+				item: { count: 1, id: "ad_astra:desh_plate" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "35360CB3BE4355A3"
@@ -193,7 +331,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 2.0d
+			y: -1.5d
 		}
 		{
 			dep_line_visibility: {
@@ -226,7 +364,7 @@
 				type: "checkmark"
 			}]
 			x: 1.0d
-			y: -2.5d
+			y: 3.5d
 		}
 		{
 			dependencies: ["38ACC45FFFCBD3AF"]
@@ -253,7 +391,7 @@
 				type: "structure"
 			}]
 			x: 0.0d
-			y: -3.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["11A97EB0598C82BE"]
@@ -266,12 +404,14 @@
 					count: 16
 					id: "1F80D9E948FFC9BF"
 					item: { count: 1, id: "ad_astra:desh_plate" }
+					random_bonus: 8
 					type: "item"
 				}
 				{
 					count: 8
 					id: "6C46AB5783F4BF0B"
 					item: { count: 1, id: "gscore:survival_ration" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -282,7 +422,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "42E670755A2884F4"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 				{
@@ -301,7 +441,27 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["019AD82B56BF7E93"]
+			icon: {
+				id: "ad_astra:desh_engine"
+			}
+			id: "2B4D76A4670C1EB9"
+			rewards: [{
+				id: "665858083F6A1E66"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "gear"
+			tasks: [{
+				id: "7DF47447176D4566"
+				item: { count: 1, id: "ad_astra:desh_engine" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -3.5d
 		}
 		{
 			dep_line_visibility: {
@@ -324,7 +484,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "197B8A4F800CF832"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -336,7 +496,7 @@
 				type: "item"
 			}]
 			x: 3.0d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["133D3B59DD97D339"]
@@ -346,9 +506,10 @@
 			id: "7A9B41E26CA43B0D"
 			optional: true
 			rewards: [{
+				count: 2
 				id: "0C62B742F3BBE5F8"
-				type: "xp"
-				xp: 80
+				item: { count: 1, id: "minecraft:diamond" }
+				type: "item"
 			}]
 			tasks: [{
 				dimension: "ad_astra:earth_orbit"
@@ -356,7 +517,7 @@
 				type: "dimension"
 			}]
 			x: 3.0d
-			y: 1.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["133D3B59DD97D339"]
@@ -373,7 +534,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "702C223F9EC65F71"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -385,7 +546,7 @@
 				type: "dimension"
 			}]
 			x: 4.5d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["18DF6B461729975C"]
@@ -413,7 +574,7 @@
 				type: "structure"
 			}]
 			x: 4.5d
-			y: 1.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["18DF6B461729975C"]
@@ -426,6 +587,7 @@
 					count: 16
 					id: "22CD5FBA3DCB5DE8"
 					item: { count: 1, id: "ad_astra:ostrum_plate" }
+					random_bonus: 8
 					type: "item"
 				}
 				{
@@ -442,7 +604,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "67FA2234369C2C67"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 				{
@@ -461,7 +623,35 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["534E909411D219E8"]
+			icon: {
+				id: "ad_astra:ostrum_engine"
+			}
+			id: "79CFD2A698F1471C"
+			rewards: [
+				{
+					id: "69E64DCF514EBAD3"
+					type: "xp"
+					xp: 70
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2D400263786A4F20"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			tasks: [{
+				id: "38A334E0896797EA"
+				item: { count: 1, id: "ad_astra:ostrum_engine" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["534E909411D219E8"]
@@ -478,7 +668,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "19CC9E5E814E913F"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -490,7 +680,7 @@
 				type: "item"
 			}]
 			x: 7.5d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["61B4B126769C52AC"]
@@ -507,7 +697,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "56F0BB668B6493B2"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -519,7 +709,7 @@
 				type: "dimension"
 			}]
 			x: 9.0d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["61B4B126769C52AC"]
@@ -529,9 +719,11 @@
 			id: "2535C1A79EE320E0"
 			optional: true
 			rewards: [{
+				count: 4
 				id: "15D1990D09FFA50B"
-				type: "xp_levels"
-				xp_levels: 5
+				item: { count: 1, id: "immersiveengineering:ingot_steel" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				dimension: "ad_astra:mercury"
@@ -539,7 +731,7 @@
 				type: "dimension"
 			}]
 			x: 7.5d
-			y: 1.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["0878C04F4C04531E"]
@@ -568,7 +760,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "423B5A7D75C955B2"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 				{
@@ -587,7 +779,35 @@
 				type: "item"
 			}]
 			x: 10.5d
-			y: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["680863E812EFB815"]
+			icon: {
+				id: "ad_astra:calorite_engine"
+			}
+			id: "393EA8B59A013094"
+			rewards: [
+				{
+					id: "2CC7A90B1ED4E21C"
+					type: "xp"
+					xp: 80
+				}
+				{
+					exclude_from_claim_all: true
+					id: "08EACC231CC90927"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			tasks: [{
+				id: "39771D779E4C94E4"
+				item: { count: 1, id: "ad_astra:calorite_engine" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["680863E812EFB815"]
@@ -604,7 +824,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "09FBD60DA5E8A237"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -616,7 +836,7 @@
 				type: "item"
 			}]
 			x: 12.0d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["3C54E8B386412A5F"]
@@ -625,9 +845,10 @@
 			}
 			id: "3AA2AF53BF2C5A25"
 			rewards: [{
+				count: 2
 				id: "04D4D7EB8A5FA1AA"
-				type: "xp"
-				xp: 100
+				item: { count: 1, id: "minecraft:diamond" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "2456C8D14E8E6202"
@@ -635,7 +856,7 @@
 				type: "item"
 			}]
 			x: 12.0d
-			y: 1.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["3C54E8B386412A5F"]
@@ -652,7 +873,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "2BB7B46F8CFB3987"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -664,7 +885,65 @@
 				type: "dimension"
 			}]
 			x: 13.5d
-			y: -0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C3AA9732FC80B9E"]
+			icon: {
+				id: "ad_astra:ice_shard"
+			}
+			id: "4D96B8EB339B8C84"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "61A94863957C379C"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "0F8E7A8C1D2393E0"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "diamond"
+			size: 0.75d
+			tasks: [{
+				count: 8L
+				id: "19E476F502372213"
+				item: { count: 1, id: "ad_astra:ice_shard" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dep_line_visibility: {
+				3AA2AF53BF2C5A25: false
+			}
+			dependencies: [
+				"3AA2AF53BF2C5A25"
+				"4D96B8EB339B8C84"
+			]
+			icon: {
+				id: "ad_astra:cryo_freezer"
+			}
+			id: "72D3140049125EA5"
+			rewards: [{
+				id: "3582FD9AB8548EE7"
+				type: "xp"
+				xp: 70
+			}]
+			shape: "gear"
+			tasks: [{
+				id: "016915A3037E3B51"
+				item: { count: 1, id: "ad_astra:cryo_freezer" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
 		}
 		{
 			dep_line_visibility: {
@@ -685,6 +964,7 @@
 					count: 8
 					id: "29C440C31749F5D6"
 					item: { count: 1, id: "gscore:survival_ration" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -701,7 +981,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "735E5202E767FA05"
-					table_id: 2000175395277834665L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -712,7 +992,7 @@
 				type: "checkmark"
 			}]
 			x: 15.5d
-			y: -0.5d
+			y: 1.5d
 		}
 	]
 }

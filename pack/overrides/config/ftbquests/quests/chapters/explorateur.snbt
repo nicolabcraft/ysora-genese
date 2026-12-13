@@ -27,7 +27,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "57C260E19EDC2DBC"
-					table_id: 5306192749350618071L
+					table_id: 4696537320767701364L
 					type: "loot"
 				}
 			]
@@ -38,7 +38,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -50,9 +50,11 @@
 			}
 			id: "411036F1E1E7662D"
 			rewards: [{
+				count: 4
 				id: "55D3372195C0B54A"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "ad_astra:desh_plate" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "2F8DE05BA59003BE"
@@ -60,7 +62,44 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: -1.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["411036F1E1E7662D"]
+			icon: {
+				id: "gscore:silent_glyph"
+			}
+			id: "4AA1347781BE0B76"
+			rewards: [
+				{
+					id: "5A19A1785193794F"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					exclude_from_claim_all: true
+					id: "7CB62748B83DFC07"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "184465CBC5A0330A"
+					structure: "ysora:sealed_vault"
+					type: "structure"
+				}
+				{
+					entity: "gscore:vault_warden"
+					id: "2113C4C785379C51"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 1.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["55D345B790F43449"]
@@ -69,9 +108,11 @@
 			}
 			id: "506711D462114B30"
 			rewards: [{
+				count: 16
 				id: "17AE45DB390D7F4D"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "minecraft:glowstone_dust" }
+				random_bonus: 8
+				type: "item"
 			}]
 			tasks: [{
 				id: "12EDB32D08CBAD3C"
@@ -79,7 +120,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["411036F1E1E7662D"]
@@ -96,7 +137,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "6B5CEFC27BB561EE"
-					table_id: 5306192749350618071L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -113,7 +154,48 @@
 				}
 			]
 			x: 2.5d
-			y: -1.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["3850C5C348642952"]
+			icon: {
+				id: "scannable:rare_ores_module"
+			}
+			id: "5295749BDD51ABB4"
+			rewards: [
+				{
+					id: "2F8331C0842B397D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "02139B55B12B7D76"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "214AC9554C9EABBE"
+					item: { count: 1, id: "scannable:rare_ores_module" }
+					type: "item"
+				}
+				{
+					id: "7DE61C5FF2BB22A9"
+					item: { count: 1, id: "scannable:chest_module" }
+					type: "item"
+				}
+				{
+					id: "25030DA30A7AB1C0"
+					item: { count: 1, id: "scannable:hostile_entity_module" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["55D345B790F43449"]
@@ -122,17 +204,19 @@
 			}
 			id: "34506C239565C637"
 			rewards: [{
+				count: 4
 				id: "7A065AE9258695A7"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "minecraft:blaze_rod" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "242E4A8C173A4626"
 				item: { count: 1, id: "tombstone:grave_key" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: 1.0d
+			x: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["411036F1E1E7662D"]
@@ -150,7 +234,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "30862EBEF52AC1FA"
-					table_id: 5306192749350618071L
+					table_id: 5388829237677500690L
 					type: "loot"
 				}
 			]
@@ -160,7 +244,46 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: 0.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["72CFB7BBC0B81280"]
+			icon: {
+				id: "tempad:chronon_battery"
+			}
+			id: "410FC40A5EAD8E1C"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "629B0C12DBB444A4"
+					item: { count: 1, id: "gscore:survival_ration" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4D73E43C4EF85E5B"
+					table_id: 5388829237677500690L
+					type: "loot"
+				}
+			]
+			shape: "diamond"
+			size: 0.75d
+			tasks: [
+				{
+					id: "295593BF40AE7A1E"
+					item: { count: 1, id: "tempad:chronon_battery" }
+					type: "item"
+				}
+				{
+					id: "390361D9B6F12478"
+					item: { count: 1, id: "tempad:player_teleport_upgrade" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.5d
 		}
 	]
 }

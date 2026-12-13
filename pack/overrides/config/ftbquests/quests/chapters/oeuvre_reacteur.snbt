@@ -51,11 +51,13 @@
 				type: "xp_levels"
 				xp_levels: 6
 			}]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				id: "379FF017AF00DA97"
 				type: "checkmark"
 			}]
-			x: 1.5d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -90,8 +92,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 1.0d
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["0DBFD5862368FC12"]
@@ -111,14 +113,22 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					exclude_from_claim_all: true
+					id: "12F4A0307F2C0839"
+					table_id: 3772102792556399055L
+					type: "loot"
+				}
 			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				id: "0923B14FCA9367EA"
 				item: { count: 1, id: "draconicevolution:reactor_core" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 1.0d
+			x: 2.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0DBFD5862368FC12"]
@@ -138,7 +148,14 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					exclude_from_claim_all: true
+					id: "6DED75F12C52F4E4"
+					table_id: 3772102792556399055L
+					type: "loot"
+				}
 			]
+			shape: "octagon"
 			tasks: [
 				{
 					count: 2L
@@ -152,8 +169,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: -1.0d
+			x: 3.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["0DBFD5862368FC12"]
@@ -179,8 +196,8 @@
 				item: { count: 1, id: "alchemistry:fusion_chamber_controller" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -1.0d
+			x: 3.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["0DBFD5862368FC12"]
@@ -206,13 +223,14 @@
 				item: { count: 1, id: "draconicevolution:awakened_core" }
 				type: "item"
 			}]
-			x: 2.5d
+			x: 3.5d
 			y: 0.0d
 		}
 		{
 			dep_line_visibility: {
 				0379375D24EDEDF9: false
-				64816313DB075146: false
+				1FAA7F7079C1335E: false
+				6B1A49EDEEE96AAD: false
 			}
 			dependencies: [
 				"3E27FC90D1129792"
@@ -242,7 +260,7 @@
 				id: "3DDFABA501A54CE6"
 				type: "checkmark"
 			}]
-			x: 3.5d
+			x: 4.5d
 			y: 0.0d
 		}
 		{
@@ -280,7 +298,7 @@
 				item: { count: 1, id: "gscore:heart_reactor" }
 				type: "item"
 			}]
-			x: 4.5d
+			x: 5.5d
 			y: 0.0d
 		}
 		{
@@ -301,6 +319,12 @@
 					type: "xp_levels"
 					xp_levels: 15
 				}
+				{
+					exclude_from_claim_all: true
+					id: "24C2923000AF0F6E"
+					table_id: 3772102792556399055L
+					type: "loot"
+				}
 			]
 			shape: "ysora_console_hex"
 			tasks: [{
@@ -309,7 +333,7 @@
 				id: "035481A1C0DD8614"
 				type: "advancement"
 			}]
-			x: 5.5d
+			x: 6.5d
 			y: 0.0d
 		}
 		{
@@ -329,8 +353,98 @@
 				id: "71CCD8573A9BAAB2"
 				type: "checkmark"
 			}]
-			x: 6.5d
+			x: 7.5d
 			y: 0.0d
+		}
+		{
+			dependencies: ["1FAA7F7079C1335E"]
+			icon: {
+				id: "draconicevolution:reactor_injector"
+			}
+			id: "38A0AD9757D8854B"
+			rewards: [
+				{
+					count: 8
+					id: "312CDFBB4633D6F4"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "75EA96EAB6BD7D6B"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [{
+				id: "353EAAAC865B4ECB"
+				item: { count: 1, id: "draconicevolution:reactor_injector" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1FAA7F7079C1335E"]
+			icon: {
+				id: "draconicevolution:reactor_stabilizer"
+			}
+			id: "38AE2BBFA9008596"
+			rewards: [
+				{
+					count: 8
+					id: "6F7D862F7B3212C3"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "63CD25C6BCE9464A"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [{
+				count: 4L
+				id: "2BF2636470283B4D"
+				item: { count: 1, id: "draconicevolution:reactor_stabilizer" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["64816313DB075146"]
+			icon: {
+				id: "draconicevolution:energy_core"
+			}
+			id: "59FB3A419218FF2F"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "5C68D0CCB2B77FE3"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "50107700E22A2E62"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					exclude_from_claim_all: true
+					id: "76F4DEE2C7EBBA70"
+					table_id: 3772102792556399055L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "72A664374A139D64"
+				item: { count: 1, id: "draconicevolution:energy_core" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 1.0d
 		}
 	]
 }

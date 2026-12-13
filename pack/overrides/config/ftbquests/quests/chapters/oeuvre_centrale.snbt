@@ -37,7 +37,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: 0.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["521C24A23DFF9227"]
@@ -50,12 +50,14 @@
 				type: "xp_levels"
 				xp_levels: 4
 			}]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				id: "2CDC48DB4D3F6FBB"
 				type: "checkmark"
 			}]
-			x: 1.5d
-			y: 0.0d
+			x: 2.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5823EADDA803B9C2"]
@@ -82,8 +84,8 @@
 				item: { count: 1, id: "gscore:magnetic_coil" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 0.0d
+			x: 3.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5823EADDA803B9C2"]
@@ -118,8 +120,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: -1.0d
+			x: 2.0d
+			y: 1.0d
 		}
 		{
 			dep_line_visibility: {
@@ -152,8 +154,8 @@
 				item: { count: 1, id: "gscore:field_stabilizer" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: 0.0d
+			x: 4.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5823EADDA803B9C2"]
@@ -173,7 +175,14 @@
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					exclude_from_claim_all: true
+					id: "311E3E0764012E12"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
+			shape: "octagon"
 			tasks: [
 				{
 					count: 2L
@@ -187,8 +196,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 1.0d
+			x: 3.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["109134E749C8F9AA"]
@@ -223,8 +232,8 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: 1.0d
+			x: 3.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["5823EADDA803B9C2"]
@@ -250,8 +259,8 @@
 				item: { count: 1, id: "powah:energizing_orb" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -1.0d
+			x: 3.5d
+			y: -1.5d
 		}
 		{
 			dep_line_visibility: {
@@ -302,8 +311,8 @@
 				item: { count: 1, id: "gscore:magnetosphere_plant" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: 0.0d
+			x: 5.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5FCF9B77CA4C2A35"]
@@ -323,6 +332,12 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					exclude_from_claim_all: true
+					id: "01F958AE9C7B0F4C"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
 			shape: "ysora_console_hex"
 			tasks: [{
@@ -331,8 +346,8 @@
 				id: "32E140A7A7B7CF75"
 				type: "advancement"
 			}]
-			x: 5.5d
-			y: 0.0d
+			x: 6.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5CC3D243EFAE417F"]
@@ -351,8 +366,105 @@
 				id: "779E6AFA0B2AB652"
 				type: "checkmark"
 			}]
-			x: 6.5d
-			y: 0.0d
+			x: 7.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["109134E749C8F9AA"]
+			icon: {
+				id: "mekanismgenerators:fission_reactor_casing"
+			}
+			id: "089169152F24594E"
+			rewards: [
+				{
+					count: 3
+					id: "112B9D86F9054DDB"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "09DC80D3C3773454"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2E4AE240B22887D5"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
+			tasks: [{
+				count: 16L
+				id: "3E762F730BDD9B50"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["089169152F24594E"]
+			icon: {
+				id: "mekanismgenerators:control_rod_assembly"
+			}
+			id: "1E6656376D20EF4A"
+			rewards: [
+				{
+					count: 3
+					id: "573D281E29768AA1"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "1A56D7B4B22E4776"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [{
+				id: "29E9E77D5599A1DD"
+				item: { count: 1, id: "mekanismgenerators:control_rod_assembly" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["089169152F24594E"]
+			icon: {
+				id: "mekanismgenerators:fission_reactor_logic_adapter"
+			}
+			id: "1F3E355B47AA48CB"
+			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "1BB9FB4CE2E97390"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					id: "6CAA8400FB0B8BED"
+					type: "xp"
+					xp: 40
+				}
+				{
+					exclude_from_claim_all: true
+					id: "71B5C7AC66395392"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "58853E2A7E90BA96"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_logic_adapter" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 1.5d
 		}
 	]
 }

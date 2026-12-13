@@ -45,7 +45,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["5359ECAB04E1177A"]
@@ -81,7 +81,7 @@
 				}
 			]
 			x: 1.5d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["54ACA79D4F15F1C7"]
@@ -109,7 +109,7 @@
 				type: "checkmark"
 			}]
 			x: 3.0d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["61EFA8BEE4B2FF32"]
@@ -137,7 +137,7 @@
 				type: "item"
 			}]
 			x: 5.0d
-			y: 1.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["61EFA8BEE4B2FF32"]
@@ -166,7 +166,7 @@
 				type: "item"
 			}]
 			x: 3.0d
-			y: 1.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["61EFA8BEE4B2FF32"]
@@ -194,7 +194,7 @@
 				type: "item"
 			}]
 			x: 3.0d
-			y: -2.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["61EFA8BEE4B2FF32"]
@@ -218,11 +218,17 @@
 			tasks: [{
 				count: 32L
 				id: "30B5E03B094032EB"
-				item: { count: 1, id: "mekanism:dust_iron" }
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:dusts/iron)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
 				type: "item"
 			}]
 			x: 4.5d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["7391BBAEB812C502"]
@@ -257,7 +263,7 @@
 				}
 			]
 			x: 5.5d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dep_line_visibility: {
@@ -299,7 +305,7 @@
 				}
 			]
 			x: 6.5d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: [
@@ -338,7 +344,7 @@
 				}
 			]
 			x: 7.5d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["30C90870028ADFAE"]
@@ -351,6 +357,7 @@
 					count: 8
 					id: "5F4BA99FB53A8511"
 					item: { count: 1, id: "mekanism:crystal_iron" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -386,7 +393,7 @@
 				}
 			]
 			x: 9.0d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["29A01D295CE24BB1"]
@@ -414,7 +421,7 @@
 				type: "item"
 			}]
 			x: 10.5d
-			y: -0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["29A01D295CE24BB1"]
@@ -442,7 +449,7 @@
 				type: "item"
 			}]
 			x: 10.5d
-			y: 0.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["29A01D295CE24BB1"]
@@ -455,6 +462,7 @@
 					count: 8
 					id: "7F8BD54E17C83362"
 					item: { count: 1, id: "minecraft:gold_ingot" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -470,7 +478,7 @@
 				type: "item"
 			}]
 			x: 9.0d
-			y: 1.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["29A01D295CE24BB1"]
@@ -497,20 +505,21 @@
 				item: { count: 1, id: "mekanism:crystal_tin" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 1.5d
+			x: 9.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["29A01D295CE24BB1"]
 			icon: {
-				id: "mekanism:ingot_lead"
+				id: "immersiveengineering:ingot_lead"
 			}
 			id: "62A716D8438BF611"
 			rewards: [
 				{
 					count: 16
 					id: "3F4A9690CCCB4934"
-					item: { count: 1, id: "mekanism:ingot_lead" }
+					item: { count: 1, id: "immersiveengineering:ingot_lead" }
+					random_bonus: 8
 					type: "item"
 				}
 				{
@@ -525,10 +534,13 @@
 				item: { count: 1, id: "mekanism:crystal_lead" }
 				type: "item"
 			}]
-			x: 10.5d
+			x: 10.0d
 			y: -1.5d
 		}
 		{
+			dep_line_visibility: {
+				29A01D295CE24BB1: false
+			}
 			dependencies: ["29A01D295CE24BB1"]
 			icon: {
 				id: "mekanism:ingot_osmium"
@@ -553,20 +565,23 @@
 				item: { count: 1, id: "mekanism:crystal_osmium" }
 				type: "item"
 			}]
-			x: 9.0d
-			y: -2.0d
+			x: 11.0d
+			y: -1.5d
 		}
 		{
+			dep_line_visibility: {
+				29A01D295CE24BB1: false
+			}
 			dependencies: ["29A01D295CE24BB1"]
 			icon: {
-				id: "mekanism:ingot_uranium"
+				id: "immersiveengineering:ingot_uranium"
 			}
 			id: "5A71B6E4BE3ED760"
 			rewards: [
 				{
 					count: 8
 					id: "4A3C456BCA2F363C"
-					item: { count: 1, id: "mekanism:ingot_uranium" }
+					item: { count: 1, id: "immersiveengineering:ingot_uranium" }
 					type: "item"
 				}
 				{
@@ -582,8 +597,8 @@
 				item: { count: 1, id: "mekanism:crystal_uranium" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -2.5d
+			x: 11.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["3B889D61AD6A61DC"]
@@ -611,7 +626,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 1.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["3B889D61AD6A61DC"]
@@ -639,7 +654,7 @@
 				type: "item"
 			}]
 			x: 5.0d
-			y: 2.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["3B889D61AD6A61DC"]
@@ -667,7 +682,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 2.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["3B889D61AD6A61DC"]
@@ -680,6 +695,7 @@
 					count: 8
 					id: "51E84CD0DD7B1459"
 					item: { count: 1, id: "immersiveengineering:ingot_aluminum" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -695,7 +711,7 @@
 				type: "item"
 			}]
 			x: 5.0d
-			y: 0.5d
+			y: -2.5d
 		}
 		{
 			dep_line_visibility: {
@@ -704,9 +720,8 @@
 				491B306C24B9804F: false
 				5413324435923F82: false
 				5985358F239F4468: false
-				5A71B6E4BE3ED760: false
 				6290B89EFD9AFD82: false
-				7E5E28FC1A7615B0: false
+				62A716D8438BF611: false
 			}
 			dependencies: [
 				"2DCCEFB08C1EF46B"
@@ -748,7 +763,7 @@
 			shape: "ysora_console_hex"
 			size: 2.0d
 			tasks: [{
-				count: 256L
+				count: 64L
 				id: "469E7A3B117825B5"
 				item: {
 					components: {
@@ -760,7 +775,80 @@
 				type: "item"
 			}]
 			x: 12.0d
-			y: -0.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["491B306C24B9804F"]
+			id: "62195101CFF7D305"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "1EAC42567986D85A"
+					item: { count: 1, id: "mekanism:ingot_bronze" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					id: "474C52A37D738822"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1AD4B7B6F1BC2A65"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				count: 8L
+				id: "694AE55689757849"
+				item: { count: 1, id: "mekanism:ingot_bronze" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2DCCEFB08C1EF46B"]
+			id: "112BA5B7C3C32AC0"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "6BE04AAFEFF0C84D"
+					item: { count: 1, id: "immersiveengineering:ingot_steel" }
+					type: "item"
+				}
+				{
+					id: "6341C49DBD1A3D3C"
+					item: { count: 1, id: "gscore:helion_credit" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "765D340CC3EA5124"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				count: 8L
+				id: "1351DD747C8F59A4"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:ingots/steel)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 10.5d
+			y: 1.5d
 		}
 	]
 }

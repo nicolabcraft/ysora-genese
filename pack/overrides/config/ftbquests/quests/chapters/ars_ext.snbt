@@ -27,18 +27,18 @@
 				{
 					exclude_from_claim_all: true
 					id: "4B108FA6A7A43475"
-					table_id: 5306192749350618071L
+					table_id: 5556459121178981729L
 					type: "loot"
 				}
 			]
-			shape: "ysora_console_hex"
-			size: 2.0d
+			shape: "diamond"
+			size: 1.5d
 			tasks: [{
 				id: "5DC4EF3BD33C9178"
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["0B7AAFE1A074F411"]
@@ -46,11 +46,23 @@
 				id: "ars_elemancy:elemancer_focus"
 			}
 			id: "78B9502FFD50DAA6"
-			rewards: [{
-				id: "39D30C2645C9B574"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "39D30C2645C9B574"
+					item: { count: 1, id: "botania:mana_powder" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "75F7439C907A8591"
+					table_id: 5556459121178981729L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
 			tasks: [
 				{
 					id: "66910F8B85AC091D"
@@ -63,8 +75,40 @@
 					type: "item"
 				}
 			]
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["78B9502FFD50DAA6"]
+			icon: {
+				id: "ars_elemancy:elemancer_robes"
+			}
+			id: "4DA53AD6AC6449F8"
+			rewards: [{
+				count: 2
+				id: "04A01A605AF364B9"
+				item: { count: 1, id: "ars_elemancy:elemancer_essence" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "31BC8286FE4412E5"
+					item: { count: 1, id: "ars_elemancy:elemancer_hat" }
+					type: "item"
+				}
+				{
+					id: "68EAA42FC9CE3588"
+					item: { count: 1, id: "ars_elemancy:elemancer_robes" }
+					type: "item"
+				}
+				{
+					id: "36C9BA6C46EF5060"
+					item: { count: 1, id: "ars_elemancy:elemancer_shoes" }
+					type: "item"
+				}
+			]
 			x: 1.5d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["0B7AAFE1A074F411"]
@@ -72,18 +116,62 @@
 				id: "ars_additions:handy_haversack"
 			}
 			id: "42251F35B9E0FF75"
-			rewards: [{
-				id: "69FBE8F2BB5EDB69"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "69FBE8F2BB5EDB69"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "7AF75F55DD53C3BC"
+					table_id: 5556459121178981729L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
 			tasks: [{
 				id: "1AADB2ED2EA79CBA"
 				item: { count: 1, id: "ars_additions:handy_haversack" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.5d
+			x: 1.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["42251F35B9E0FF75"]
+			icon: {
+				id: "ars_additions:fall_prevention_charm"
+			}
+			id: "4DF1336D694689FB"
+			rewards: [
+				{
+					id: "0F2221056E91D0E2"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "71E99F335769C6C9"
+					item: { count: 1, id: "ars_additions:golden_charm" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "55D6D7E0F18B8079"
+					item: { count: 1, id: "ars_additions:fall_prevention_charm" }
+					type: "item"
+				}
+				{
+					id: "3621DE91DE094973"
+					item: { count: 1, id: "ars_additions:fire_resistance_charm" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0B7AAFE1A074F411"]
@@ -100,10 +188,11 @@
 				{
 					exclude_from_claim_all: true
 					id: "6CEC86610036D50F"
-					table_id: 5306192749350618071L
+					table_id: 5556459121178981729L
 					type: "loot"
 				}
 			]
+			shape: "octagon"
 			tasks: [
 				{
 					id: "30362B804DFAD5A3"
@@ -117,7 +206,36 @@
 				}
 			]
 			x: 1.5d
-			y: -1.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["7EC1BF79D29FB8BA"]
+			icon: {
+				id: "ars_controle:glyph_precise_delay"
+			}
+			id: "3C678EF2E077B5E0"
+			optional: true
+			rewards: [{
+				count: 4
+				id: "173F94F2E015CD97"
+				item: { count: 1, id: "botania:manasteel_ingot" }
+				random_bonus: 2
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "64A6B9445B936819"
+					item: { count: 1, id: "ars_controle:glyph_precise_delay" }
+					type: "item"
+				}
+				{
+					id: "29DC98A4C0E300B9"
+					item: { count: 1, id: "ars_controle:glyph_filter_random" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["7EC1BF79D29FB8BA"]
@@ -126,11 +244,21 @@
 			}
 			id: "322DAC2BF0E757E6"
 			optional: true
-			rewards: [{
-				id: "4AF3665DA510ED7A"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "4AF3665DA510ED7A"
+					item: { count: 1, id: "occultism:chalk_white" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "0DFF0FA4F914DE22"
+					table_id: 5556459121178981729L
+					type: "loot"
+				}
+			]
+			size: 0.5d
 			tasks: [
 				{
 					id: "4AE1FF6EDE4C4E4C"
@@ -143,8 +271,8 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: -1.0d
+			x: 1.5d
+			y: 0.5d
 		}
 	]
 }

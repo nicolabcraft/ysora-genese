@@ -73,8 +73,8 @@
 				id: "582F23853C233103"
 				type: "checkmark"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: 2.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["793F78971BCE78DC"]
@@ -101,8 +101,8 @@
 				item: { count: 1, id: "gscore:regolith" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 1.5d
+			x: 2.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["793F78971BCE78DC"]
@@ -111,9 +111,11 @@
 			}
 			id: "69CE21877E3DC032"
 			rewards: [{
+				count: 6
 				id: "05F9CC0D5773711A"
-				type: "xp"
-				xp: 10
+				item: { count: 1, id: "minecraft:copper_ingot" }
+				random_bonus: 3
+				type: "item"
 			}]
 			tasks: [{
 				id: "241CB6728C3C6690"
@@ -121,7 +123,7 @@
 				type: "item"
 			}]
 			x: 0.5d
-			y: -2.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["69CE21877E3DC032"]
@@ -129,20 +131,29 @@
 				id: "gscore:cobbled_regolith_stone"
 			}
 			id: "06BB2A5546CF2875"
-			rewards: [{
-				count: 4
-				id: "00C8EA17DF9FE98E"
-				item: { count: 1, id: "minecraft:string" }
-				type: "item"
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "00C8EA17DF9FE98E"
+					item: { count: 1, id: "minecraft:string" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "43FA3B5BD1982F5D"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
 			tasks: [{
 				count: 8L
 				id: "16756C750DDC0569"
 				item: { count: 1, id: "gscore:cobbled_regolith_stone" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -2.0d
+			x: 0.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["06BB2A5546CF2875"]
@@ -168,8 +179,8 @@
 				item: { count: 1, id: "exdeorum:wooden_hammer" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -1.0d
+			x: 0.5d
+			y: -3.5d
 		}
 		{
 			dependencies: ["793F78971BCE78DC"]
@@ -177,18 +188,28 @@
 				id: "gscore:hull_plate"
 			}
 			id: "38579405AE81BC01"
-			rewards: [{
-				id: "39ADD539DD10E8D8"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					count: 2
+					id: "39ADD539DD10E8D8"
+					item: { count: 1, id: "gscore:nutrient_bar" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "25B10625949A7926"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
 			tasks: [{
 				id: "5A13FF919A9DDC04"
 				item: { count: 1, id: "gscore:hull_plate" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 0.0d
+			x: 3.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["38579405AE81BC01"]
@@ -214,8 +235,8 @@
 				item: { count: 1, id: "exdeorum:oak_sieve" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 0.0d
+			x: 3.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["0BC9BF710740D855"]
@@ -223,18 +244,29 @@
 				id: "exdeorum:string_mesh"
 			}
 			id: "4D3B66BC27F4CB0C"
-			rewards: [{
-				id: "40F52C49F2F9293F"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "40F52C49F2F9293F"
+					item: { count: 1, id: "gscore:regolith_glass" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "6E126945528C568F"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
 			tasks: [{
 				id: "6E661B20B8D84954"
 				item: { count: 1, id: "exdeorum:string_mesh" }
 				type: "item"
 			}]
 			x: 3.5d
-			y: 0.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["4D3B66BC27F4CB0C"]
@@ -255,6 +287,7 @@
 					type: "loot"
 				}
 			]
+			shape: "octagon"
 			tasks: [{
 				count: 16L
 				id: "1A49C56856BC0FA8"
@@ -262,7 +295,7 @@
 				type: "item"
 			}]
 			x: 3.5d
-			y: 1.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["4D3B66BC27F4CB0C"]
@@ -271,9 +304,11 @@
 			}
 			id: "6F184347FC9DFD08"
 			rewards: [{
+				count: 8
 				id: "46B191C902EB7F64"
-				type: "xp"
-				xp: 10
+				item: { count: 1, id: "minecraft:bone_meal" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [{
 				count: 4L
@@ -282,7 +317,7 @@
 				type: "item"
 			}]
 			x: 4.5d
-			y: 0.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["6F184347FC9DFD08"]
@@ -308,8 +343,8 @@
 				item: { count: 1, id: "exdeorum:oak_crucible" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: 0.0d
+			x: 4.5d
+			y: -4.5d
 		}
 		{
 			dependencies: ["3FE79D81F1608FDA"]
@@ -327,8 +362,8 @@
 				item: { count: 1, id: "minecraft:water_bucket" }
 				type: "item"
 			}]
-			x: 6.5d
-			y: 0.0d
+			x: 4.5d
+			y: -5.5d
 		}
 		{
 			dependencies: ["1E677B0D2767CD26"]
@@ -337,21 +372,22 @@
 			}
 			id: "3423598E5E1E2A9C"
 			rewards: [{
+				count: 16
 				id: "19F02BBC5FDF1E88"
-				type: "xp"
-				xp: 15
+				item: { count: 1, id: "minecraft:torch" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "35695A32914C43CC"
 				item: { count: 1, id: "exdeorum:oak_barrel" }
 				type: "item"
 			}]
-			x: 7.5d
-			y: 0.0d
+			x: 4.5d
+			y: -6.5d
 		}
 		{
 			dep_line_visibility: {
-				4D3B66BC27F4CB0C: false
+				3423598E5E1E2A9C: false
 			}
 			dependencies: [
 				"3423598E5E1E2A9C"
@@ -361,20 +397,29 @@
 				id: "gscore:spirulina"
 			}
 			id: "39749EBEBFA1C020"
-			rewards: [{
-				count: 2
-				id: "3742C39447002FE7"
-				item: { count: 1, id: "gscore:spirulina_spores" }
-				type: "item"
-			}]
+			rewards: [
+				{
+					count: 2
+					id: "3742C39447002FE7"
+					item: { count: 1, id: "gscore:spirulina_spores" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "57C21C34CBA238A6"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
 			tasks: [{
 				count: 8L
 				id: "3C36BC585A43EA44"
 				item: { count: 1, id: "gscore:spirulina" }
 				type: "item"
 			}]
-			x: 8.5d
-			y: 0.0d
+			x: 2.5d
+			y: -4.5d
 		}
 		{
 			dependencies: ["39749EBEBFA1C020"]
@@ -401,8 +446,8 @@
 				item: { count: 1, id: "gscore:nutrient_bar" }
 				type: "item"
 			}]
-			x: 8.5d
-			y: 1.0d
+			x: 2.5d
+			y: -5.5d
 		}
 		{
 			dependencies: ["39749EBEBFA1C020"]
@@ -411,9 +456,10 @@
 			}
 			id: "392A5464DC1E7D24"
 			rewards: [{
+				count: 12
 				id: "5EA463C8B11FC5A3"
-				type: "xp"
-				xp: 15
+				item: { count: 1, id: "minecraft:coal" }
+				type: "item"
 			}]
 			tasks: [{
 				count: 4L
@@ -421,10 +467,13 @@
 				item: { count: 1, id: "minecraft:dirt" }
 				type: "item"
 			}]
-			x: 9.5d
-			y: 0.0d
+			x: 1.5d
+			y: -4.5d
 		}
 		{
+			dep_line_visibility: {
+				392A5464DC1E7D24: false
+			}
 			dependencies: ["392A5464DC1E7D24"]
 			icon: {
 				id: "minecraft:oak_log"
@@ -443,13 +492,14 @@
 					type: "loot"
 				}
 			]
+			shape: "square"
 			tasks: [{
 				count: 16L
 				id: "724BE63B8B82827D"
 				item: { count: 1, id: "minecraft:oak_log" }
 				type: "item"
 			}]
-			x: 10.5d
+			x: 4.0d
 			y: 0.0d
 		}
 		{
@@ -459,9 +509,11 @@
 			}
 			id: "537A4BCD54C1236C"
 			rewards: [{
+				count: 6
 				id: "4B63CDCC24AD2596"
-				type: "xp"
-				xp: 20
+				item: { count: 1, id: "minecraft:iron_ingot" }
+				random_bonus: 3
+				type: "item"
 			}]
 			tasks: [{
 				count: 4L
@@ -469,8 +521,8 @@
 				item: { count: 1, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: 1.0d
+			x: 3.5d
+			y: -5.5d
 		}
 		{
 			dependencies: ["06BB2A5546CF2875"]
@@ -488,8 +540,8 @@
 				item: { count: 1, id: "minecraft:furnace" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -2.0d
+			x: -0.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["60438D3B4AD07AE0"]
@@ -516,8 +568,8 @@
 				item: { count: 1, id: "gscore:regolith_glass" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: -2.0d
+			x: -0.5d
+			y: -3.5d
 		}
 		{
 			dependencies: ["537A4BCD54C1236C"]
@@ -526,17 +578,19 @@
 			}
 			id: "199EB7957966A5BE"
 			rewards: [{
+				count: 6
 				id: "6D354801B2B055C1"
-				type: "xp"
-				xp: 20
+				item: { count: 1, id: "minecraft:copper_ingot" }
+				random_bonus: 3
+				type: "item"
 			}]
 			tasks: [{
 				id: "1AE5CB69E0CD1EF7"
 				item: { count: 1, id: "exdeorum:flint_mesh" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: 1.0d
+			x: 3.5d
+			y: -6.5d
 		}
 		{
 			dependencies: ["199EB7957966A5BE"]
@@ -545,9 +599,10 @@
 			}
 			id: "679E95927921CF5E"
 			rewards: [{
+				count: 2
 				id: "65CA014F5F944F63"
-				type: "xp"
-				xp: 20
+				item: { count: 1, id: "gscore:nutrient_bar" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -563,8 +618,8 @@
 					type: "item"
 				}
 			]
-			x: 6.5d
-			y: 1.0d
+			x: 3.5d
+			y: -7.5d
 		}
 		{
 			dep_line_visibility: {
@@ -579,9 +634,11 @@
 			}
 			id: "47797AD72FA9E536"
 			rewards: [{
+				count: 6
 				id: "0690EE097A70424E"
-				type: "xp"
-				xp: 25
+				item: { count: 1, id: "minecraft:iron_ingot" }
+				random_bonus: 3
+				type: "item"
 			}]
 			tasks: [{
 				count: 2L
@@ -589,7 +646,7 @@
 				item: { count: 1, id: "gscore:carbon_filter" }
 				type: "item"
 			}]
-			x: 11.5d
+			x: 3.0d
 			y: 0.0d
 		}
 		{
@@ -599,9 +656,10 @@
 			}
 			id: "5879864327F204AA"
 			rewards: [{
+				count: 4
 				id: "7377702CCB10BB23"
-				type: "xp"
-				xp: 20
+				item: { count: 1, id: "chipped:stringy_cobweb" }
+				type: "item"
 			}]
 			tasks: [{
 				count: 8L
@@ -609,8 +667,8 @@
 				item: { count: 1, id: "gscore:hull_plating" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 1.0d
+			x: 4.5d
+			y: -1.5d
 		}
 		{
 			dep_line_visibility: {
@@ -643,8 +701,8 @@
 				id: "0B3A07ECDEF9CEAD"
 				type: "checkmark"
 			}]
-			x: 5.0d
-			y: -2.0d
+			x: -0.5d
+			y: -5.0d
 		}
 		{
 			dependencies: ["533A26F4C02447CD"]
@@ -675,8 +733,174 @@
 				to_observe: "gscore:genesis_core"
 				type: "observation"
 			}]
-			x: 7.0d
-			y: -2.0d
+			x: -0.5d
+			y: -7.0d
+		}
+		{
+			dependencies: ["793F78971BCE78DC"]
+			icon: {
+				id: "exdeorum:crook"
+			}
+			id: "71ACE29C5CAA78E3"
+			rewards: [
+				{
+					count: 8
+					id: "76B88651B1006E53"
+					item: { count: 1, id: "minecraft:gravel" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "45D6FDA3347B5480"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [{
+				id: "6992F7825E71063E"
+				item: { count: 1, id: "exdeorum:crook" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["71ACE29C5CAA78E3"]
+			icon: {
+				id: "exdeorum:silkworm"
+			}
+			id: "04576388AE1673EC"
+			rewards: [{
+				count: 16
+				id: "39DBD5E70257DB08"
+				item: { count: 1, id: "minecraft:torch" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6B6CA44269FA4333"
+				item: { count: 1, id: "exdeorum:silkworm" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["04576388AE1673EC"]
+			icon: {
+				id: "minecraft:string"
+			}
+			id: "684919485A0B7900"
+			rewards: [{
+				count: 4
+				id: "1C21A05327D29143"
+				item: { count: 1, id: "chipped:stringy_cobweb" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 4L
+				id: "6A423026AFC20789"
+				item: { count: 1, id: "minecraft:string" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["71ACE29C5CAA78E3"]
+			icon: {
+				id: "minecraft:gravel"
+			}
+			id: "53844247633437AB"
+			rewards: [{
+				count: 8
+				id: "533020739F0208E9"
+				item: { count: 1, id: "minecraft:gravel" }
+				random_bonus: 8
+				type: "item"
+			}]
+			tasks: [{
+				id: "659528E93485E69E"
+				item: { count: 1, id: "minecraft:gravel" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["53844247633437AB"]
+			icon: {
+				id: "minecraft:sand"
+			}
+			id: "2FD60CFE99AE8D24"
+			rewards: [{
+				count: 8
+				id: "08EF3086FE5E6C87"
+				item: { count: 1, id: "minecraft:bone_meal" }
+				random_bonus: 4
+				type: "item"
+			}]
+			tasks: [{
+				count: 4L
+				id: "1B2D88E26F61971B"
+				item: { count: 1, id: "minecraft:sand" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2FD60CFE99AE8D24"]
+			icon: {
+				id: "exdeorum:iron_hammer"
+			}
+			id: "0570645F4A3FDF9D"
+			rewards: [{
+				count: 8
+				id: "02A364632CFC8667"
+				item: { count: 1, id: "gscore:regolith_glass" }
+				random_bonus: 4
+				type: "item"
+			}]
+			tasks: [{
+				id: "1670149CCC901B4B"
+				item: { count: 1, id: "exdeorum:iron_hammer" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["39749EBEBFA1C020"]
+			icon: {
+				id: "gscore:spirulina_mat"
+			}
+			id: "05686A2ACE9AE2C8"
+			optional: true
+			rewards: [
+				{
+					count: 12
+					id: "64E98301143B638A"
+					item: { count: 1, id: "minecraft:coal" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "718305E02D65F180"
+					table_id: 3356701294434796598L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				count: 2L
+				id: "68670EC3633B3CC6"
+				item: { count: 1, id: "gscore:spirulina_mat" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -5.5d
 		}
 	]
 }

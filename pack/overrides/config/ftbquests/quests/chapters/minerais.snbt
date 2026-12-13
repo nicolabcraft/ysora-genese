@@ -38,7 +38,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["39162BE15A8D11BA"]
@@ -74,7 +74,7 @@
 				}
 			]
 			x: 1.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["55E6D89A4CFFD24F"]
@@ -95,7 +95,7 @@
 				type: "item"
 			}]
 			x: 2.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["55E6D89A4CFFD24F"]
@@ -124,7 +124,7 @@
 				}
 			]
 			x: 1.5d
-			y: 0.5d
+			y: -2.5d
 		}
 		{
 			dependencies: [
@@ -138,17 +138,23 @@
 			rewards: [{
 				count: 16
 				id: "0008F24850867974"
-				item: { count: 1, id: "mekanism:dust_iron" }
+				item: { count: 1, id: "immersiveengineering:dust_iron" }
 				type: "item"
 			}]
 			tasks: [{
 				count: 32L
 				id: "61417326AB3AC13F"
-				item: { count: 1, id: "mekanism:dust_iron" }
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:dusts/iron)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
 				type: "item"
 			}]
 			x: 1.5d
-			y: -1.5d
+			y: -0.5d
 		}
 		{
 			dep_line_visibility: {
@@ -170,6 +176,7 @@
 					count: 32
 					id: "6F94AD40F8B2151D"
 					item: { count: 1, id: "minecraft:copper_ingot" }
+					random_bonus: 16
 					type: "item"
 				}
 				{
@@ -191,7 +198,7 @@
 				type: "item"
 			}]
 			x: 3.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["66F5EB1632832B7B"]
@@ -213,7 +220,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "1BB4CF8893C7083A"
-					table_id: 2750474390661775549L
+					table_id: 6698773234324280319L
 					type: "choice"
 				}
 			]
@@ -230,8 +237,8 @@
 					type: "item"
 				}
 			]
-			x: 3.5d
-			y: 0.5d
+			x: 6.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7D365D99D2F87736"]
@@ -243,6 +250,7 @@
 				count: 16
 				id: "2505EA60AD02769C"
 				item: { count: 1, id: "mekanism:basic_logistical_transporter" }
+				random_bonus: 8
 				type: "item"
 			}]
 			tasks: [
@@ -263,8 +271,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 0.5d
+			x: 7.0d
+			y: 1.5d
 		}
 		{
 			dependencies: [
@@ -295,7 +303,7 @@
 				}
 			]
 			x: 4.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["04BFEAA6C0F0A932"]
@@ -304,9 +312,11 @@
 			}
 			id: "27DC9389C01A0AB6"
 			rewards: [{
+				count: 4
 				id: "6760AC1BC69AA486"
-				type: "xp_levels"
-				xp_levels: 4
+				item: { count: 1, id: "farmersdelight:rich_soil" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -322,7 +332,7 @@
 				}
 			]
 			x: 5.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: [
@@ -334,9 +344,11 @@
 			}
 			id: "0E83EB3CA8009AA4"
 			rewards: [{
+				count: 8
 				id: "1BDE810E4D0A34AB"
-				type: "xp_levels"
-				xp_levels: 5
+				item: { count: 1, id: "minecraft:amethyst_shard" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -357,7 +369,7 @@
 				}
 			]
 			x: 6.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0E83EB3CA8009AA4"]
@@ -380,7 +392,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "377EC365CD685D47"
-					table_id: 600926370595626905L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 			]
@@ -410,9 +422,12 @@
 				}
 			]
 			x: 8.0d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
+			dep_line_visibility: {
+				27DC9389C01A0AB6: false
+			}
 			dependencies: [
 				"743A2EA78F2D18BD"
 				"27DC9389C01A0AB6"
@@ -438,8 +453,8 @@
 				item: { count: 1, id: "mekanism:digital_miner" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: 0.5d
+			x: 8.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["0D25903077F1334E"]
@@ -468,7 +483,7 @@
 				}
 			]
 			x: 2.5d
-			y: -1.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["715F87E1E30D07BD"]
@@ -496,7 +511,7 @@
 				type: "item"
 			}]
 			x: 3.5d
-			y: -1.5d
+			y: -0.5d
 		}
 		{
 			dep_line_visibility: {
@@ -515,6 +530,7 @@
 					count: 8
 					id: "0986EDE0F235A51B"
 					item: { count: 1, id: "mekanism:ingot_bronze" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -525,7 +541,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "53DB0C15CD46D051"
-					table_id: 2750474390661775549L
+					table_id: 6698773234324280319L
 					type: "choice"
 				}
 			]
@@ -541,8 +557,8 @@
 				}
 				type: "item"
 			}]
-			x: 3.5d
-			y: 1.5d
+			x: 6.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["7D365D99D2F87736"]
@@ -555,6 +571,7 @@
 					count: 16
 					id: "473F0501E0F7C4AB"
 					item: { count: 1, id: "create:zinc_ingot" }
+					random_bonus: 8
 					type: "item"
 				}
 				{
@@ -565,7 +582,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "7838D94CE13CCCB0"
-					table_id: 2750474390661775549L
+					table_id: 6698773234324280319L
 					type: "choice"
 				}
 			]
@@ -581,8 +598,8 @@
 				}
 				type: "item"
 			}]
-			x: 4.5d
-			y: 1.5d
+			x: 6.0d
+			y: 0.5d
 		}
 		{
 			dep_line_visibility: {
@@ -617,7 +634,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "1A5E59C0478A092E"
-					table_id: 600926370595626905L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 				{
@@ -630,7 +647,7 @@
 			shape: "ysora_console_hex"
 			size: 1.5d
 			tasks: [{
-				count: 1000L
+				count: 256L
 				id: "07653D6E2A36A63B"
 				item: {
 					components: {
@@ -642,19 +659,19 @@
 				type: "item"
 			}]
 			x: 9.5d
-			y: -0.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0E83EB3CA8009AA4"]
 			icon: {
-				id: "mekanism:ingot_lead"
+				id: "immersiveengineering:ingot_lead"
 			}
 			id: "10B9CBB00EAEE841"
 			rewards: [
 				{
 					count: 16
 					id: "2ABE30F7DA3A6989"
-					item: { count: 1, id: "mekanism:ingot_lead" }
+					item: { count: 1, id: "immersiveengineering:ingot_lead" }
 					type: "item"
 				}
 				{
@@ -676,7 +693,7 @@
 				type: "item"
 			}]
 			x: 6.5d
-			y: 0.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["0E83EB3CA8009AA4"]
@@ -689,6 +706,7 @@
 					count: 16
 					id: "6984FA159559752B"
 					item: { count: 1, id: "immersiveengineering:ingot_nickel" }
+					random_bonus: 8
 					type: "item"
 				}
 				{
@@ -724,7 +742,7 @@
 				}
 			]
 			x: 6.5d
-			y: -1.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["0E5EA6481AD7F4E2"]
@@ -737,6 +755,7 @@
 					count: 8
 					id: "7F24C0A8F0425905"
 					item: { count: 1, id: "immersiveengineering:ingot_electrum" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -766,19 +785,19 @@
 				}
 			]
 			x: 8.0d
-			y: 1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["5CEC39676E51BA36"]
 			icon: {
-				id: "mekanism:ingot_uranium"
+				id: "immersiveengineering:ingot_uranium"
 			}
 			id: "020428232F35F5F7"
 			rewards: [
 				{
 					count: 16
 					id: "5B75F1F0DEBCEE63"
-					item: { count: 1, id: "mekanism:ingot_lead" }
+					item: { count: 1, id: "immersiveengineering:ingot_lead" }
 					type: "item"
 				}
 				{
@@ -806,7 +825,98 @@
 				type: "item"
 			}]
 			x: 11.0d
-			y: -0.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["336F803143F7FB3F"]
+			id: "471448CFE3D30887"
+			rewards: [
+				{
+					id: "0358087D237D7833"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					count: 8
+					id: "64FF52A6592BA783"
+					item: { count: 1, id: "immersiveengineering:ingot_steel" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "6434CCB3ACF1F356"
+					item: { count: 1, id: "mekanism:ingot_bronze" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "7A78B91B43B1920C"
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:ingots/steel)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7D365D99D2F87736"]
+			id: "6E19DF7836405263"
+			rewards: [
+				{
+					id: "6846F3D2FC92500E"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 4
+					id: "716D725831A705D2"
+					item: { count: 1, id: "mekanism:alloy_infused" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "4B8060E8351C438E"
+				item: { count: 1, id: "mekanism:energized_smelter" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["0D25903077F1334E"]
+			id: "1F24E480DEFA6F59"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "5F4080916552421D"
+					item: { count: 1, id: "mekanism:ingot_tin" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1982F5918FE503EC"
+					table_id: 600926370595626905L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "6F580462ED71F418"
+				item: { count: 1, id: "mekanism:crusher" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 0.5d
 		}
 	]
 }

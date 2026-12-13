@@ -48,9 +48,10 @@
 			}
 			id: "4083D05C6D8B8E5E"
 			rewards: [{
+				count: 3
 				id: "65A14383DAD772E6"
-				type: "xp"
-				xp: 20
+				item: { count: 1, id: "create:zinc_ingot" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "27841FB81C50EA4D"
@@ -67,9 +68,10 @@
 			}
 			id: "7791231313E229D5"
 			rewards: [{
+				count: 8
 				id: "4477E9D80C238FFC"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "create:fluid_pipe" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -401,7 +403,7 @@
 				}
 			]
 			x: 8.5d
-			y: 1.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["11F69DA666EA8A2A"]
@@ -410,9 +412,11 @@
 			}
 			id: "12339370E0E4219F"
 			rewards: [{
+				count: 4
 				id: "13374F28C941B5B7"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "create:iron_sheet" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				count: 4L
@@ -443,6 +447,7 @@
 					count: 8
 					id: "59E211756F94E5A8"
 					item: { count: 1, id: "create:golden_sheet" }
+					random_bonus: 4
 					type: "item"
 				}
 				{
@@ -494,9 +499,10 @@
 			}
 			id: "7B28AA511FFD6F97"
 			rewards: [{
+				count: 2
 				id: "2336AD477DD38D69"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "create:propeller" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -606,7 +612,13 @@
 				{
 					count: 16L
 					id: "165325686899F57E"
-					item: { count: 1, id: "createaddition:copper_wire" }
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:wires/copper)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
 					type: "item"
 				}
 			]
@@ -774,9 +786,10 @@
 			}
 			id: "0372C8086AFADE46"
 			rewards: [{
+				count: 16
 				id: "64CDF968629DE7DE"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "create:track" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -837,8 +850,8 @@
 			id: "2CE7D8E794FA4B48"
 			rewards: [{
 				id: "7200F8A7BBF1710E"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "create:portable_storage_interface" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -857,6 +870,9 @@
 			y: 0.0d
 		}
 		{
+			dep_line_visibility: {
+				355AE8E2695F5B50: false
+			}
 			dependencies: [
 				"72A0F73C36B5668A"
 				"355AE8E2695F5B50"
@@ -935,7 +951,7 @@
 			shape: "ysora_console_hex"
 			size: 1.5d
 			tasks: [{
-				count: 1024L
+				count: 256L
 				id: "6A8D4376589A8D56"
 				item: { count: 1, id: "minecraft:iron_ingot" }
 				type: "item"
@@ -1030,9 +1046,11 @@
 			id: "34D22563D9583731"
 			optional: true
 			rewards: [{
+				count: 8
 				id: "20EFA22A85AE50D7"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "minecraft:copper_ingot" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [{
 				id: "53035C5EE965E9F9"
@@ -1057,7 +1075,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "00723935E8951F92"
-					table_id: 3452163033729579398L
+					table_id: 5325939796100067115L
 					type: "loot"
 				}
 			]
@@ -1131,9 +1149,10 @@
 			id: "217A1F17E9323541"
 			optional: true
 			rewards: [{
+				count: 12
 				id: "1FE279E393798E35"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "minecraft:redstone" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -1246,6 +1265,7 @@
 					count: 8
 					id: "5E32B9AF98160F94"
 					item: { count: 1, id: "create:brass_ingot" }
+					random_bonus: 4
 					type: "item"
 				}
 			]
@@ -1291,7 +1311,7 @@
 				}
 			]
 			x: 8.5d
-			y: -1.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["2DFDA20D8D7697C6"]
@@ -1310,6 +1330,7 @@
 					count: 8
 					id: "0803F064E31A0A6E"
 					item: { count: 1, id: "create:copper_sheet" }
+					random_bonus: 4
 					type: "item"
 				}
 			]
@@ -1336,9 +1357,10 @@
 			id: "2C1E9DB1E25CF958"
 			optional: true
 			rewards: [{
+				count: 4
 				id: "3FF173AC18DFA207"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "create:brass_funnel" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -1354,6 +1376,151 @@
 			]
 			x: 6.5d
 			y: -1.0d
+		}
+		{
+			dependencies: ["4083D05C6D8B8E5E"]
+			id: "04D7FF456BF3556E"
+			rewards: [{
+				count: 8
+				id: "156BC848C702D392"
+				item: { count: 1, id: "create:shaft" }
+				random_bonus: 16
+				type: "item"
+			}]
+			tasks: [{
+				count: 8L
+				id: "3A4D64E9332769D2"
+				item: { count: 1, id: "create:shaft" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["31512F71E01ED6D9"]
+			id: "5BBAAEEE6F9C620D"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "080B86980DDBDF65"
+					item: { count: 1, id: "create:andesite_tunnel" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "786C2C7744E90755"
+					table_id: 5325939796100067115L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				count: 2L
+				id: "76A069DBA09398F9"
+				item: { count: 1, id: "create:andesite_tunnel" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["04D7FF456BF3556E"]
+			id: "31512F71E01ED6D9"
+			rewards: [{
+				count: 8
+				id: "0020EDB11B2D19B2"
+				item: { count: 1, id: "minecraft:dried_kelp" }
+				random_bonus: 8
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 4L
+					id: "1EF8B9044B9D5606"
+					item: { count: 1, id: "minecraft:dried_kelp" }
+					type: "item"
+				}
+				{
+					id: "55545B094AE65528"
+					item: { count: 1, id: "create:belt_connector" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["3C3BF5A6C9FD99DF"]
+			id: "7058EED4B32B29F5"
+			rewards: [{
+				id: "6C91676B27A240B8"
+				item: { count: 1, id: "create:polished_rose_quartz" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "7EDF6F04C9397BE3"
+				item: { count: 1, id: "create:polished_rose_quartz" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7058EED4B32B29F5"]
+			id: "6DAFC5F22C05D19F"
+			rewards: [{
+				id: "469098FEA0718647"
+				item: { count: 1, id: "create:electron_tube" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "49AEBAF275B1C2A4"
+				item: { count: 1, id: "create:electron_tube" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["60138B8280C27AB8"]
+			id: "3C3BF5A6C9FD99DF"
+			rewards: [{
+				id: "5C287AF1F3F5C739"
+				item: { count: 1, id: "create:red_sand_paper" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1407FFBC5B43C5D5"
+				item: { count: 1, id: "create:rose_quartz" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"736EA943574C87FC"
+				"49ED36C9E50C408F"
+			]
+			id: "44C53FA1A5CCAA21"
+			rewards: [{
+				count: 8
+				id: "33E48F8CE00E2F97"
+				item: { count: 1, id: "minecraft:experience_bottle" }
+				random_bonus: 16
+				type: "item"
+			}]
+			tasks: [{
+				id: "62459FA85AE787A3"
+				item: { count: 1, id: "create_enchantment_industry:printer" }
+				type: "item"
+			}]
+			x: 9.5d
+			y: 1.0d
 		}
 	]
 }

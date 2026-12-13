@@ -27,7 +27,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "5F9BC2A0657285AD"
-					table_id: 5306192749350618071L
+					table_id: 4696537320767701364L
 					type: "loot"
 				}
 			]
@@ -38,7 +38,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["458E0D8D8DFAD8B1"]
@@ -47,9 +47,11 @@
 			}
 			id: "6A2464C18E01F186"
 			rewards: [{
+				count: 4
 				id: "409B99F9E4880904"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "minecraft:blaze_rod" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -64,7 +66,7 @@
 				}
 			]
 			x: 1.5d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["6A2464C18E01F186"]
@@ -73,9 +75,11 @@
 			}
 			id: "14B82453E79FA229"
 			rewards: [{
+				count: 6
 				id: "604A5AC22A4D469B"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "gscore:survival_ration" }
+				random_bonus: 3
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -90,7 +94,7 @@
 				}
 			]
 			x: 2.5d
-			y: -0.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["6A2464C18E01F186"]
@@ -108,7 +112,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "5480069F64E3DF2E"
-					table_id: 5306192749350618071L
+					table_id: 4696537320767701364L
 					type: "loot"
 				}
 			]
@@ -118,7 +122,93 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: 0.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["6A2464C18E01F186"]
+			icon: {
+				id: "minecraft:glowstone"
+			}
+			id: "3C17F7B95B850211"
+			rewards: [
+				{
+					count: 16
+					id: "11EEBC875849CA52"
+					item: { count: 1, id: "minecraft:glowstone_dust" }
+					random_bonus: 8
+					type: "item"
+				}
+				{
+					id: "379294AEB0891D39"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				biome: "infernalexp:glowstone_canyon"
+				id: "290FC906679BFD4C"
+				type: "biome"
+			}]
+			x: 1.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["3C17F7B95B850211"]
+			icon: {
+				id: "minecraft:basalt"
+			}
+			id: "7AC40ED5A4E2D717"
+			rewards: [
+				{
+					id: "1DF1DAE12AFED0AE"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "3E117A2E6102C5A8"
+					table_id: 4696537320767701364L
+					type: "loot"
+				}
+			]
+			tasks: [{
+				biome: "infernalexp:delta_shores"
+				id: "55755AE227F9858E"
+				type: "biome"
+			}]
+			x: 2.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["14B82453E79FA229"]
+			icon: {
+				id: "infernalexp:glowlight_brazier"
+			}
+			id: "4C98D9094FBBB619"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "08038FE268AA0D36"
+					item: { count: 1, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "67F2C92261C0716B"
+					table_id: 4696537320767701364L
+					type: "loot"
+				}
+			]
+			shape: "diamond"
+			size: 0.75d
+			tasks: [{
+				id: "439261A25D457586"
+				item: { count: 1, id: "infernalexp:glowlight_brazier" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: 0.0d
 		}
 	]
 }

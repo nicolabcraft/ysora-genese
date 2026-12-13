@@ -38,7 +38,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["57D83D0B929338BF"]
@@ -47,9 +47,11 @@
 			}
 			id: "6E3901107D350569"
 			rewards: [{
+				count: 8
 				id: "2D1CCDA6778D7E10"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "ae2:certus_quartz_crystal" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -65,7 +67,7 @@
 				}
 			]
 			x: 1.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["6E3901107D350569"]
@@ -74,9 +76,11 @@
 			}
 			id: "5AFF39850075E997"
 			rewards: [{
+				count: 4
 				id: "48BA4630940E48B6"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -91,7 +95,7 @@
 				}
 			]
 			x: 2.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["5AFF39850075E997"]
@@ -100,9 +104,10 @@
 			}
 			id: "6CCA230A1CF050E0"
 			rewards: [{
+				count: 3
 				id: "2DF1FD814453A74D"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "mekanism:alloy_reinforced" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -117,7 +122,7 @@
 				}
 			]
 			x: 3.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["6CCA230A1CF050E0"]
@@ -153,7 +158,7 @@
 				}
 			]
 			x: 5.0d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["0AB4418EB7A58705"]
@@ -163,9 +168,11 @@
 			id: "320D494DBC41208A"
 			optional: true
 			rewards: [{
+				count: 4
 				id: "5EE87DC9EC4A3049"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "integratedterminals:menril_glass" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "4491617CADB08BEC"
@@ -173,7 +180,7 @@
 				type: "item"
 			}]
 			x: 6.5d
-			y: -0.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["6CCA230A1CF050E0"]
@@ -183,9 +190,11 @@
 			id: "6A311875EAB12A6D"
 			optional: true
 			rewards: [{
+				count: 8
 				id: "113B1F36A9ECB647"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "minecraft:amethyst_shard" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -200,7 +209,89 @@
 				}
 			]
 			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0AB4418EB7A58705"]
+			id: "74209A2F5F028AA0"
+			rewards: [
+				{
+					id: "6074CFEE8EAC2AD2"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 4
+					id: "34343E5208A5E709"
+					item: { count: 1, id: "integratedterminals:menril_glass" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "3322507D296D4C85"
+				item: { count: 1, id: "integratedterminals:part_terminal_storage" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0AB4418EB7A58705"]
+			id: "2531770BD10A1051"
+			rewards: [{
+				count: 3
+				id: "2673604E452BB901"
+				item: { count: 1, id: "ae2:printed_silicon" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "44D06CCE26053227"
+					item: { count: 1, id: "integratedtunnels:part_importer_fluid" }
+					type: "item"
+				}
+				{
+					id: "2AE4E4A45767FB98"
+					item: { count: 1, id: "integratedtunnels:part_exporter_energy" }
+					type: "item"
+				}
+			]
+			x: 5.0d
 			y: 0.5d
+		}
+		{
+			dependencies: ["6E3901107D350569"]
+			id: "6BF5E8229AE03A12"
+			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "5E3AF03DFB79BC1E"
+					item: { count: 1, id: "mekanism:alloy_reinforced" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "35A0358521635B44"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [
+				{
+					id: "64F4D108CB7E9493"
+					item: { count: 1, id: "integrateddynamics:coal_generator" }
+					type: "item"
+				}
+				{
+					id: "1A9319512317F18D"
+					item: { count: 1, id: "integrateddynamics:energy_battery" }
+					type: "item"
+				}
+			]
+			x: 1.5d
+			y: 0.0d
 		}
 	]
 }

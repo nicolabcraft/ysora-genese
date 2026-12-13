@@ -39,7 +39,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -2.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["6B65C6AA857281B0"]
@@ -70,7 +70,7 @@
 				}
 			]
 			x: 1.5d
-			y: -2.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["39367C63AAFB61D6"]
@@ -96,7 +96,7 @@
 				}
 			]
 			x: 1.5d
-			y: -1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["6B65C6AA857281B0"]
@@ -117,7 +117,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: -4.0d
+			y: 4.0d
 		}
 		{
 			dependencies: [
@@ -129,9 +129,10 @@
 			}
 			id: "5E70B5590B0FAE53"
 			rewards: [{
+				count: 16
 				id: "7CB20F7F5E74804A"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "mekanism:bio_fuel" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -145,8 +146,8 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: -4.0d
+			x: 0.0d
+			y: 5.0d
 		}
 		{
 			dep_line_visibility: {
@@ -181,7 +182,7 @@
 				type: "checkmark"
 			}]
 			x: 3.0d
-			y: -2.5d
+			y: 2.0d
 		}
 		{
 			dependencies: [
@@ -194,8 +195,9 @@
 			id: "4ACDBB6622EF3372"
 			rewards: [
 				{
+					count: 2
 					id: "511B0D542DC61C28"
-					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_2" }
+					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_1" }
 					type: "item"
 				}
 				{
@@ -222,7 +224,7 @@
 				}
 			]
 			x: 4.5d
-			y: -2.5d
+			y: 2.0d
 		}
 		{
 			dep_line_visibility: {
@@ -233,7 +235,7 @@
 				"5E70B5590B0FAE53"
 			]
 			icon: {
-				id: "minecraft:iron_block"
+				id: "functionalstorage:compacting_drawer"
 			}
 			id: "1EAA8ADD6EE9F0CA"
 			rewards: [
@@ -244,7 +246,7 @@
 				}
 				{
 					id: "33DD6918B8A04F4E"
-					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_3" }
+					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_2" }
 					type: "item"
 				}
 				{
@@ -255,7 +257,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "2096E74425BBC80E"
-					table_id: 3452163033729579398L
+					table_id: 600926370595626905L
 					type: "loot"
 				}
 				{
@@ -267,14 +269,22 @@
 			]
 			shape: "ysora_console_hex"
 			size: 1.5d
-			tasks: [{
-				count: 1024L
-				id: "0631623972CC3A5A"
-				item: { count: 1, id: "minecraft:iron_ingot" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					count: 4L
+					id: "0631623972CC3A5A"
+					item: { count: 1, id: "functionalstorage:compacting_drawer" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "774CC0DD5B318FD9"
+					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_2" }
+					type: "item"
+				}
+			]
 			x: 6.0d
-			y: -2.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["6B65C6AA857281B0"]
@@ -301,8 +311,8 @@
 					type: "item"
 				}
 			]
-			x: 0.5d
-			y: -0.5d
+			x: 0.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["084DA210A86C3538"]
@@ -313,7 +323,7 @@
 			rewards: [{
 				count: 2
 				id: "1BE8CFAC360ADAAD"
-				item: { count: 1, id: "pipez:improved_upgrade" }
+				item: { count: 1, id: "pipez:basic_upgrade" }
 				type: "item"
 			}]
 			tasks: [
@@ -342,10 +352,13 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: -0.5d
+			x: 1.0d
+			y: -1.5d
 		}
 		{
+			dep_line_visibility: {
+				6B65C6AA857281B0: false
+			}
 			dependencies: [
 				"6B65C6AA857281B0"
 				"49ED36C9E50C408F"
@@ -390,8 +403,8 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: -4.0d
+			x: 2.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["60397EAC483675BD"]
@@ -423,8 +436,8 @@
 					type: "item"
 				}
 			]
-			x: 3.5d
-			y: -4.0d
+			x: 3.0d
+			y: 5.0d
 		}
 		{
 			dep_line_visibility: {
@@ -448,7 +461,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "4DFAC101E065017B"
-					table_id: 3452163033729579398L
+					table_id: 5325939796100067115L
 					type: "loot"
 				}
 			]
@@ -458,8 +471,8 @@
 				id: "0D07BD49740AB0B4"
 				type: "checkmark"
 			}]
-			x: 3.0d
-			y: -0.5d
+			x: 2.5d
+			y: -1.5d
 		}
 		{
 			dependencies: [
@@ -485,7 +498,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "47049A06DFAB8A81"
-					table_id: 3452163033729579398L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 				{
@@ -511,8 +524,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: -0.5d
+			x: 4.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["6D5757664F13FC4F"]
@@ -544,7 +557,7 @@
 				}
 			]
 			x: 0.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["02CAF38F5DDA2277"]
@@ -575,7 +588,7 @@
 				}
 			]
 			x: 1.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["268AF7C7D8843569"]
@@ -608,7 +621,7 @@
 				}
 			]
 			x: 2.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["5179146BF72DC862"]
@@ -642,7 +655,7 @@
 				}
 			]
 			x: 3.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["610D1250EF568475"]
@@ -669,7 +682,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["71F4F55613570F3B"]
@@ -714,7 +727,7 @@
 				}
 			]
 			x: 5.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["3FD27147AADDC6C3"]
@@ -776,7 +789,7 @@
 				}
 			]
 			x: 6.5d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["268AF7C7D8843569"]
@@ -807,7 +820,7 @@
 				}
 			]
 			x: 1.0d
-			y: 1.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["35F1819E8CEEF632"]
@@ -856,7 +869,7 @@
 				}
 			]
 			x: 0.0d
-			y: 1.0d
+			y: 7.0d
 		}
 		{
 			dep_line_visibility: {
@@ -880,7 +893,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "1B2E9AC493917086"
-					table_id: 5306192749350618071L
+					table_id: 600926370595626905L
 					type: "loot"
 				}
 			]
@@ -891,7 +904,7 @@
 				type: "checkmark"
 			}]
 			x: 1.0d
-			y: 4.5d
+			y: -7.0d
 		}
 		{
 			dependencies: ["2F48C1DD999F573A"]
@@ -932,7 +945,7 @@
 				}
 			]
 			x: 8.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["2F48C1DD999F573A"]
@@ -978,10 +991,13 @@
 					type: "item"
 				}
 			]
-			x: 9.0d
-			y: 3.5d
+			x: 6.5d
+			y: -6.0d
 		}
 		{
+			dep_line_visibility: {
+				1769BB48004854AE: false
+			}
 			dependencies: [
 				"320DA4BCAF77C4EF"
 				"1769BB48004854AE"
@@ -1011,7 +1027,7 @@
 				type: "checkmark"
 			}]
 			x: 9.5d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dependencies: [
@@ -1052,8 +1068,8 @@
 					type: "item"
 				}
 			]
-			x: 6.5d
-			y: 3.5d
+			x: 9.5d
+			y: -6.0d
 		}
 		{
 			dependencies: [
@@ -1101,7 +1117,7 @@
 				}
 			]
 			x: 2.5d
-			y: 4.5d
+			y: -7.0d
 		}
 		{
 			dependencies: [
@@ -1148,7 +1164,7 @@
 				}
 			]
 			x: 11.0d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dep_line_visibility: {
@@ -1208,7 +1224,7 @@
 				}
 			]
 			x: 12.5d
-			y: 2.0d
+			y: -4.5d
 		}
 		{
 			dep_line_visibility: {
@@ -1228,7 +1244,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "16E639B41E07D2C6"
-					table_id: 600926370595626905L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 			]
@@ -1244,8 +1260,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 1.0d
+			x: 4.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["5179146BF72DC862"]
@@ -1262,7 +1278,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "014AA75C0F89427B"
-					table_id: 600926370595626905L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 			]
@@ -1280,7 +1296,7 @@
 				}
 			]
 			x: 2.0d
-			y: 3.0d
+			y: -5.5d
 		}
 		{
 			dep_line_visibility: {
@@ -1293,8 +1309,8 @@
 			id: "7F1FF3923E58E13E"
 			rewards: [{
 				id: "4B98909CDCBB1270"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "ae2:view_cell" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -1316,8 +1332,8 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 3.0d
+			x: 3.5d
+			y: -6.5d
 		}
 		{
 			dependencies: ["352FA87024D40D2F"]
@@ -1327,8 +1343,8 @@
 			id: "7746637B984C7D77"
 			rewards: [{
 				id: "15F1D82842C78244"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "trashcans:item_trash_can" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -1344,7 +1360,7 @@
 				}
 			]
 			x: 0.0d
-			y: -5.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["5179146BF72DC862"]
@@ -1362,7 +1378,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "2940374DA89A731E"
-					table_id: 600926370595626905L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 			]
@@ -1380,7 +1396,7 @@
 				}
 			]
 			x: 2.0d
-			y: 1.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["02CAF38F5DDA2277"]
@@ -1389,9 +1405,11 @@
 			}
 			id: "7043CDC90208BF38"
 			rewards: [{
+				count: 4
 				id: "207CAD4537CE026C"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "060347D5C8E85B01"
@@ -1399,7 +1417,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 3.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["2F48C1DD999F573A"]
@@ -1410,8 +1428,8 @@
 			optional: true
 			rewards: [{
 				id: "4BA56638DEF5C4DF"
-				type: "xp"
-				xp: 30
+				item: { count: 1, id: "ae2:energy_acceptor" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "711E258D1D7C6A69"
@@ -1419,7 +1437,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: 1.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["342578131D0EBEC1"]
@@ -1437,7 +1455,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "2278E47DD69F2C52"
-					table_id: 5306192749350618071L
+					table_id: 2000175395277834665L
 					type: "loot"
 				}
 			]
@@ -1446,8 +1464,8 @@
 				item: { count: 1, id: "ae2:singularity" }
 				type: "item"
 			}]
-			x: 7.5d
-			y: 3.5d
+			x: 10.5d
+			y: -6.0d
 		}
 		{
 			dependencies: ["610D1250EF568475"]
@@ -1464,7 +1482,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "244C99B882F5047E"
-					table_id: 600926370595626905L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 			]
@@ -1474,7 +1492,616 @@
 				type: "item"
 			}]
 			x: 3.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["02CAF38F5DDA2277"]
+			id: "1B7E189E86EE52B5"
+			rewards: [{
+				id: "0EE978D83479BEA9"
+				item: { count: 1, id: "ae2additions:disk_chemical_housing" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "10D52EC4B470112B"
+				item: { count: 1, id: "ae2additions:disk_chemical_housing" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				02CAF38F5DDA2277: false
+			}
+			dependencies: ["02CAF38F5DDA2277"]
+			id: "1AE21A53AFB3DDA5"
+			rewards: [{
+				id: "5BD8D20CB194DDE1"
+				item: { count: 1, id: "ae2additions:super_cell_housing" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "5FC9BC220D3EE7AA"
+				item: { count: 1, id: "ae2additions:super_cell_housing" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2F48C1DD999F573A"]
+			id: "053D7EBDB9262348"
+			rewards: [{
+				id: "1DA0F6E78CA6DD02"
+				item: { count: 1, id: "ae2:energy_acceptor" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					count: 2L
+					id: "79290ECB238164D5"
+					item: { count: 1, id: "ae2:quantum_link" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "65897F6B22DEB095"
+					item: { count: 1, id: "ae2:quantum_ring" }
+					type: "item"
+				}
+			]
+			x: 6.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				02CAF38F5DDA2277: false
+			}
+			dependencies: ["02CAF38F5DDA2277"]
+			id: "15E66BA45EBEC5F8"
+			rewards: [{
+				id: "47D0D4B16678AC62"
+				item: { count: 1, id: "ae2:fluid_cell_housing" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "107CFE0C83551EAE"
+				item: { count: 1, id: "ae2:fluid_cell_housing" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["5D9BF1129E740CBA"]
+			id: "43E3D377EFBD353B"
+			rewards: [{
+				id: "15495CFFCBB70C1F"
+				item: { count: 1, id: "trashcans:item_trash_can" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1F49E9B303C4C870"
+				item: { count: 1, id: "ae2:condenser" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2F48C1DD999F573A"]
+			id: "4201894B00261A99"
+			rewards: [{
+				id: "4E796710A0C5DDE4"
+				item: { count: 1, id: "ae2:cell_component_1k" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4E7BE44D6365BE93"
+				item: { count: 1, id: "ae2:cell_component_1k" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -6.5d
+		}
+		{
+			dependencies: ["4201894B00261A99"]
+			id: "6FF38C177AD23A38"
+			rewards: [{
+				id: "0F924F7F39F84339"
+				item: { count: 1, id: "ae2:cell_component_16k" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0C55F33B34B2FCE3"
+				item: { count: 1, id: "ae2:cell_component_16k" }
+				type: "item"
+			}]
+			x: 8.5d
+			y: -6.5d
+		}
+		{
+			dependencies: ["4201894B00261A99"]
+			id: "47E658EDCB401D9C"
+			optional: true
+			rewards: [
+				{
+					id: "1F99F2997A252130"
+					item: { count: 1, id: "ae2additions:super_cell_component_1k" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "26FD341F17605362"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "5F4D7AEB25A973C0"
+				item: { count: 1, id: "ae2additions:super_cell_component_1k" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -5.5d
+		}
+		{
+			dependencies: ["5D9BF1129E740CBA"]
+			id: "236FFBE6B0C29D91"
+			rewards: [{
+				id: "45D7ED59AC065788"
+				item: { count: 1, id: "ae2:energy_cell" }
+				random_bonus: 1
+				type: "item"
+			}]
+			tasks: [{
+				id: "7748F6AD1B997DBC"
+				item: { count: 1, id: "ae2:energy_cell" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["71F4F55613570F3B"]
+			id: "144681BF32621759"
+			rewards: [{
+				count: 32
+				id: "7A3E6100D95B495A"
+				item: { count: 1, id: "ae2:sky_stone_block" }
+				random_bonus: 32
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "61B276BB6D247099"
+					item: { count: 1, id: "ae2:calculation_processor_press" }
+					type: "item"
+				}
+				{
+					id: "2BDDA5D563324E42"
+					item: { count: 1, id: "ae2:engineering_processor_press" }
+					type: "item"
+				}
+				{
+					id: "04B1B4FE31386F22"
+					item: { count: 1, id: "ae2:logic_processor_press" }
+					type: "item"
+				}
+				{
+					id: "342DF415A88C303D"
+					item: { count: 1, id: "ae2:silicon_press" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -3.5d
+		}
+		{
+			dep_line_visibility: {
+				268AF7C7D8843569: false
+			}
+			dependencies: ["268AF7C7D8843569"]
+			id: "2211EFDBF0CB0937"
+			rewards: [{
+				id: "0A43CD75FF19308D"
+				item: { count: 1, id: "ae2:speed_card" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "6DA539E516CDBEDA"
+				item: { count: 1, id: "ae2:io_port" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -6.5d
+		}
+		{
+			dependencies: ["546E70F74FF05F7D"]
+			icon: {
+				id: "merequester:requester"
+			}
+			id: "70E67272052FAECF"
+			rewards: [{
+				id: "53F440B3B01B3384"
+				item: { count: 1, id: "merequester:requester" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "1C2E1B24C24900E9"
+					item: { count: 1, id: "merequester:requester" }
+					type: "item"
+				}
+				{
+					id: "58DEE18D989CE1BC"
+					item: { count: 1, id: "merequester:requester_terminal" }
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -5.5d
+		}
+		{
+			dependencies: ["7746637B984C7D77"]
+			id: "5D9BF1129E740CBA"
+			rewards: [{
+				count: 32
+				id: "25FEBFF0B19DEFDE"
+				item: { count: 1, id: "ae2:fluix_dust" }
+				random_bonus: 32
+				type: "item"
+			}]
+			tasks: [{
+				count: 2L
+				id: "1CA82F30B1F9A03A"
+				item: { count: 1, id: "ae2:fluix_dust" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["39367C63AAFB61D6"]
+			id: "491056D45A8E8F78"
+			rewards: [{
+				id: "7F1903C0B1588B24"
+				item: { count: 1, id: "minecraft:oak_log" }
+				random_bonus: 15
+				type: "item"
+			}]
+			tasks: [{
+				id: "230FEE20B9FFF3CC"
+				item: { count: 1, id: "sophisticatedstorage:barrel" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["491056D45A8E8F78"]
+			id: "77DEFBED675A1BD1"
+			rewards: [{
+				id: "5BCE1487D251D8EF"
+				item: { count: 1, id: "sophisticatedstorage:limited_barrel_1" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "09D446E1A52F0F4B"
+					item: { count: 1, id: "sophisticatedstorage:limited_barrel_1" }
+					type: "item"
+				}
+				{
+					id: "62B87D6ABFACB364"
+					item: { count: 1, id: "sophisticatedstorage:limited_barrel_2" }
+					type: "item"
+				}
+				{
+					id: "4138F0C843C2B630"
+					item: { count: 1, id: "sophisticatedstorage:limited_barrel_3" }
+					type: "item"
+				}
+				{
+					id: "58A5321292C49A56"
+					item: { count: 1, id: "sophisticatedstorage:limited_barrel_4" }
+					type: "item"
+				}
+			]
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39367C63AAFB61D6"]
+			id: "11322A99C3BA40FD"
+			rewards: [{
+				count: 4
+				id: "0278C3E1CEEAFB82"
+				item: { count: 1, id: "sophisticatedstorage:upgrade_base" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "21A0204FEE0BFD77"
+				item: { count: 1, id: "sophisticatedstorage:shulker_box" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 0.5d
+		}
+		{
+			dep_line_visibility: {
+				39367C63AAFB61D6: false
+			}
+			dependencies: ["39367C63AAFB61D6"]
+			id: "372FDBA8344932A2"
+			optional: true
+			rewards: [
+				{
+					id: "0AE1B457D14D5472"
+					item: { count: 1, id: "sophisticatedstorage:packing_tape" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "321FB19AA3EFFCA4"
+					table_id: 5325939796100067115L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "3D5241B18DDEDEFC"
+				item: { count: 1, id: "sophisticatedstorage:packing_tape" }
+				type: "item"
+			}]
+			x: 3.0d
 			y: 3.0d
+		}
+		{
+			dependencies: [
+				"599C737AB10669BE"
+				"06393E72BB7FFDB3"
+			]
+			icon: {
+				id: "entangled:block"
+			}
+			id: "6FB0C7E6509CFE78"
+			rewards: [{
+				id: "1E34D6E107379D43"
+				item: { count: 1, id: "entangled:block" }
+				random_bonus: 31
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "672B8461C1E8E755"
+					item: { count: 1, id: "entangled:block" }
+					type: "item"
+				}
+				{
+					id: "381471A5C6E7CCF3"
+					item: { count: 1, id: "entangled:item" }
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["28426E07EFC5B1A3"]
+			id: "3907CBA63E28A72A"
+			rewards: [{
+				id: "68DC62EF15D0FD1B"
+				item: { count: 1, id: "functionalstorage:oak_1" }
+				random_bonus: 7
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "0B9CED176B65C9C8"
+					item: { count: 1, id: "functionalstorage:linking_tool" }
+					type: "item"
+				}
+				{
+					id: "128B348217879782"
+					item: { count: 1, id: "functionalstorage:configuration_tool" }
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3907CBA63E28A72A"]
+			id: "79669E3DD3F86ABF"
+			rewards: [
+				{
+					id: "36E6CB2E3FDCA038"
+					item: { count: 1, id: "functionalstorage:redstone_upgrade" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					id: "552883A355CA1FB6"
+					item: { count: 1, id: "functionalstorage:copper_upgrade" }
+					random_bonus: 4
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2B3FBB2021D79748"
+					item: { count: 1, id: "functionalstorage:collector_upgrade" }
+					type: "item"
+				}
+				{
+					id: "7EC1AF1685D6F25D"
+					item: { count: 1, id: "functionalstorage:puller_upgrade" }
+					type: "item"
+				}
+				{
+					id: "761B42002AE129C1"
+					item: { count: 1, id: "functionalstorage:pusher_upgrade" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["28426E07EFC5B1A3"]
+			id: "22AF9E898CDA6510"
+			optional: true
+			rewards: [
+				{
+					id: "5689279330DCDED9"
+					item: { count: 1, id: "functionalstorage:framed_1" }
+					random_bonus: 7
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "75E8B5809920A0D4"
+					table_id: 5325939796100067115L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "0D7D0274AAD6F5AA"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 5.0d
+		}
+		{
+			dep_line_visibility: {
+				39367C63AAFB61D6: false
+			}
+			dependencies: [
+				"39367C63AAFB61D6"
+				"49ED36C9E50C408F"
+			]
+			icon: {
+				id: "sophisticatedstorage:storage_tool"
+			}
+			id: "4AB971871A9FB145"
+			rewards: [{
+				id: "2264E3FE732B82AA"
+				item: { count: 1, id: "sophisticatedstorage:storage_link" }
+				random_bonus: 7
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "6DD6A4690DE056C2"
+					item: { count: 1, id: "sophisticatedstorage:controller" }
+					type: "item"
+				}
+				{
+					id: "54E822159F562F03"
+					item: { count: 1, id: "sophisticatedstorage:storage_link" }
+					type: "item"
+				}
+				{
+					id: "620466EC98CA17B8"
+					item: { count: 1, id: "sophisticatedstorage:storage_tool" }
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4B083A3D7B3AF181"]
+			id: "182941AAF7E97CE3"
+			optional: true
+			rewards: [
+				{
+					id: "4F1C45C8FD8D3D69"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					random_bonus: 7
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "069B082A569DC030"
+					table_id: 5325939796100067115L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "46AC4327E7A82395"
+				item: { count: 1, id: "sophisticatedbackpacks:copper_backpack" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["491056D45A8E8F78"]
+			id: "6E45531B0053B093"
+			optional: true
+			rewards: [
+				{
+					id: "2D6B6C2B3B9A3557"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					random_bonus: 15
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "4E997366072A21B7"
+					table_id: 5325939796100067115L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "57B43B24F1590B42"
+				item: { count: 1, id: "sophisticatedstorage:copper_barrel" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 1.0d
+		}
+		{
+			dep_line_visibility: {
+				39367C63AAFB61D6: false
+			}
+			dependencies: ["39367C63AAFB61D6"]
+			id: "71129C443B8CA6BA"
+			optional: true
+			rewards: [
+				{
+					id: "41C7F4663111060A"
+					item: { count: 1, id: "minecraft:copper_ingot" }
+					random_bonus: 15
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "777CBC7C5DF04A35"
+					table_id: 5325939796100067115L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "0AF7C96E368AA465"
+				item: { count: 1, id: "sophisticatedstorage:copper_chest" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 1.0d
 		}
 	]
 }

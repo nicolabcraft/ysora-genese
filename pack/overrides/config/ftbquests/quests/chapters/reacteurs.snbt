@@ -38,23 +38,30 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["574DB23255C9C021"]
 			icon: {
-				id: "bigreactors:yellorite_ore"
+				id: "immersiveengineering:ore_uranium"
 			}
 			id: "0578197653B61F8A"
 			rewards: [{
+				count: 4
 				id: "69805846FBAE5A33"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "minecraft:ender_pearl" }
+				type: "item"
 			}]
 			tasks: [
 				{
 					id: "10787C101F22641A"
-					item: { count: 1, id: "bigreactors:yellorite_ore" }
+					item: {
+						components: {
+							"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(c:ores/uranium)"
+						}
+						count: 1
+						id: "ftbfiltersystem:smart_filter"
+					}
 					type: "item"
 				}
 				{
@@ -64,7 +71,7 @@
 				}
 			]
 			x: 1.5d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["0578197653B61F8A"]
@@ -73,9 +80,10 @@
 			}
 			id: "28500068B7038B8A"
 			rewards: [{
+				count: 4
 				id: "1A4222403F116370"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "bigreactors:basic_turbinecasing" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -101,7 +109,7 @@
 				}
 			]
 			x: 2.5d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["28500068B7038B8A"]
@@ -143,7 +151,7 @@
 				}
 			]
 			x: 4.0d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["3A3946A66E481C63"]
@@ -153,9 +161,11 @@
 			id: "72A9DEF4F32B3280"
 			optional: true
 			rewards: [{
+				count: 4
 				id: "19AC3C2201D26DEB"
-				type: "xp"
-				xp: 60
+				item: { count: 1, id: "immersiveengineering:ingot_steel" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "3D4C5437E4263854"
@@ -163,7 +173,7 @@
 				type: "item"
 			}]
 			x: 5.5d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["3A3946A66E481C63"]
@@ -173,9 +183,10 @@
 			id: "70EBEDBC43BBC0D4"
 			optional: true
 			rewards: [{
+				count: 3
 				id: "597F0A3521206EFD"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "ad_astra:desh_ingot" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -190,7 +201,7 @@
 				}
 			]
 			x: 5.5d
-			y: 0.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["574DB23255C9C021"]
@@ -225,8 +236,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 0.0d
+			x: 0.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["574DB23255C9C021"]
@@ -267,8 +278,128 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
+			x: 1.5d
 			y: 0.5d
+		}
+		{
+			dependencies: ["28500068B7038B8A"]
+			id: "43692075D6FF3A35"
+			rewards: [
+				{
+					id: "1C3F997F036CA4F3"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 4
+					id: "1ADC4B526A3A7417"
+					item: { count: 1, id: "bigreactors:basic_reactorcasing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1DF468BFFE0E2AE1"
+					item: { count: 1, id: "bigreactors:basic_reactorpowertapfe_passive" }
+					type: "item"
+				}
+				{
+					id: "2AED0A8EB0FA61BF"
+					item: { count: 1, id: "bigreactors:basic_reactorsolidaccessport" }
+					type: "item"
+				}
+				{
+					id: "7128971D87A04CDE"
+					item: { count: 1, id: "bigreactors:basic_reactorredstoneport" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["3A3946A66E481C63"]
+			id: "18765B60C80D2735"
+			rewards: [
+				{
+					id: "3D2DA51A12389B82"
+					type: "xp"
+					xp: 50
+				}
+				{
+					count: 4
+					id: "76454ABA86157B1A"
+					item: { count: 1, id: "bigreactors:basic_turbinecasing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "513A3D298D0F7D97"
+					item: { count: 1, id: "bigreactors:basic_turbinepowertapfe_passive" }
+					type: "item"
+				}
+				{
+					id: "2B8B64508F279B91"
+					item: { count: 1, id: "bigreactors:basic_turbinefluidport_forge_passive" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["3A3946A66E481C63"]
+			id: "3F39B5496E549BE0"
+			rewards: [{
+				count: 4
+				id: "306C63BDE320B674"
+				item: { count: 1, id: "immersiveengineering:ingot_steel" }
+				random_bonus: 2
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "7185821DB09951F6"
+					item: { count: 1, id: "bigreactors:fluidizercontroller" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "2C0B11A98EBFF209"
+					item: { count: 1, id: "bigreactors:fluidizercasing" }
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["28500068B7038B8A"]
+			id: "591390B0E65C88C8"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "339C14B0CC059E0F"
+					item: { count: 1, id: "bigreactors:basic_reactorcasing" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2C71F852BE7F7DF2"
+					table_id: 2000175395277834665L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "35AFC1210F5CAC5E"
+				item: { count: 1, id: "bigreactors:blutonium_ingot" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -1.5d
 		}
 	]
 }

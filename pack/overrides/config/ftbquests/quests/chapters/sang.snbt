@@ -27,18 +27,18 @@
 				{
 					exclude_from_claim_all: true
 					id: "5CB67844361C94F3"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
-			shape: "ysora_console_hex"
-			size: 2.0d
+			shape: "diamond"
+			size: 1.5d
 			tasks: [{
 				id: "2D895CE6B4EC36BE"
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -1.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["512E85FB29825FA8"]
@@ -46,11 +46,23 @@
 				id: "evilcraft:dark_gem"
 			}
 			id: "60F3930355E061D5"
-			rewards: [{
-				id: "6D0BCAE439AACC1D"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "6D0BCAE439AACC1D"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "07253C82335BDEF2"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [{
 				count: 4L
 				id: "0EC6A2C142402B5F"
@@ -58,7 +70,93 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: -1.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["60F3930355E061D5"]
+			id: "41F5F9A9E8FCCB89"
+			rewards: [{
+				count: 8
+				id: "3E72C3EA814A7CB2"
+				item: { count: 1, id: "evilcraft:dark_gem_crushed" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "2C6D31D1F2854CA0"
+				item: { count: 1, id: "evilcraft:vengeance_ring" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["60F3930355E061D5"]
+			id: "79D06FDAAD27B42F"
+			rewards: [{
+				count: 4
+				id: "5F2AFCF37018756E"
+				item: { count: 1, id: "evilcraft:dark_gem" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "145C494A79EA6BE1"
+				item: { count: 1, id: "evilcraft:weather_container" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["79D06FDAAD27B42F"]
+			id: "4A43BFB6E39BF2B6"
+			rewards: [
+				{
+					count: 4
+					id: "708B99B35AD563E9"
+					item: { count: 1, id: "evilcraft:dark_gem" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "110749104B91E7F4"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "1620AA9533D28EB2"
+				item: { count: 1, id: "evilcraft:eternal_water" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["41F5F9A9E8FCCB89"]
+			id: "760C0C3CE651AA53"
+			rewards: [
+				{
+					id: "5D0537AD9BF00C64"
+					item: { count: 1, id: "evilcraft:dark_gem_crushed" }
+					random_bonus: 7
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5FADEFBC6E7FB686"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "0594E72DF9CABFF0"
+				item: { count: 1, id: "evilcraft:vengeance_focus" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["60F3930355E061D5"]
@@ -75,11 +173,11 @@
 				{
 					exclude_from_claim_all: true
 					id: "6823981633056DC0"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
-			shape: "gear"
+			shape: "octagon"
 			size: 1.5d
 			tasks: [
 				{
@@ -94,7 +192,7 @@
 				}
 			]
 			x: 3.0d
-			y: -1.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["5F27F230530205F6"]
@@ -103,18 +201,29 @@
 			}
 			id: "063C31AA35DA36D6"
 			optional: true
-			rewards: [{
-				id: "4C03864862B07657"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "4C03864862B07657"
+					item: { count: 1, id: "occultism:iesnium_ingot" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "76C4A623D11F6844"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
+			]
+			size: 0.5d
 			tasks: [{
 				id: "3DF187FF29070FB6"
 				item: { count: 1, id: "evilcraft:box_of_eternal_closure" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: 0.0d
+			x: 3.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["512E85FB29825FA8"]
@@ -122,18 +231,29 @@
 				id: "reliquary:alkahestry_tome"
 			}
 			id: "605A702BEA9FF73A"
-			rewards: [{
-				id: "0414E986C02E9E62"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "0414E986C02E9E62"
+					item: { count: 1, id: "malum:arcane_charcoal" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "71C7BE920D080A13"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
 			tasks: [{
 				id: "56C639C575F9C1B6"
 				item: { count: 1, id: "reliquary:alkahestry_tome" }
 				type: "item"
 			}]
 			x: 0.0d
-			y: 1.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["605A702BEA9FF73A"]
@@ -151,10 +271,11 @@
 				{
 					exclude_from_claim_all: true
 					id: "6ADED5EE04829358"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
+			size: 0.5d
 			tasks: [
 				{
 					id: "3ADB9D5EECEB72DE"
@@ -168,9 +289,12 @@
 				}
 			]
 			x: 1.0d
-			y: 1.0d
+			y: -1.0d
 		}
 		{
+			dep_line_visibility: {
+				60F3930355E061D5: false
+			}
 			dependencies: ["60F3930355E061D5"]
 			icon: {
 				id: "evilcraft:darkened_apple"
@@ -201,10 +325,13 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 0.0d
+			x: 3.5d
+			y: -2.0d
 		}
 		{
+			dep_line_visibility: {
+				60F3930355E061D5: false
+			}
 			dependencies: ["60F3930355E061D5"]
 			icon: {
 				id: "evilcraft:origins_of_darkness"
@@ -228,8 +355,8 @@
 				item: { count: 1, id: "evilcraft:origins_of_darkness" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -2.0d
+			x: 4.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["5F27F230530205F6"]
@@ -246,7 +373,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "4B25ECF8DDAF802E"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
@@ -263,8 +390,35 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 0.5d
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7B6397ADC82902CF"]
+			icon: {
+				id: "evilcraft:dark_tank"
+			}
+			id: "5BE4691ED0C48A7B"
+			rewards: [
+				{
+					id: "1DEA7787AF441736"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 4
+					id: "7997403CC0AB5328"
+					item: { count: 1, id: "evilcraft:dark_gem" }
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "42B8FF431E63CBCF"
+				item: { count: 1, id: "evilcraft:dark_tank" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["5F27F230530205F6"]
@@ -291,8 +445,8 @@
 				item: { count: 1, id: "evilcraft:hardened_blood" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 1.0d
+			x: 4.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5F27F230530205F6"]
@@ -318,8 +472,8 @@
 				item: { count: 1, id: "evilcraft:blood_orb_filled" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -2.0d
+			x: 3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["5F27F230530205F6"]
@@ -337,17 +491,18 @@
 				{
 					exclude_from_claim_all: true
 					id: "6E4A02C30B7C8444"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
+			size: 0.5d
 			tasks: [{
 				id: "6E47E50FCCCCF6D7"
 				item: { count: 1, id: "evilcraft:sceptre_of_thunder" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: -2.5d
+			x: 3.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["5F27F230530205F6"]
@@ -364,10 +519,11 @@
 				{
 					exclude_from_claim_all: true
 					id: "2F7F598F189CC37D"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
+			shape: "octagon"
 			tasks: [
 				{
 					id: "342388823F96F3A0"
@@ -386,7 +542,7 @@
 				}
 			]
 			x: 4.5d
-			y: -1.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["521BF89CE0A349E1"]
@@ -404,10 +560,11 @@
 				{
 					exclude_from_claim_all: true
 					id: "5A9B3AC761653233"
-					table_id: 5306192749350618071L
+					table_id: 6877111261625782613L
 					type: "loot"
 				}
 			]
+			size: 0.5d
 			tasks: [
 				{
 					id: "5550F7285BD7C103"
@@ -426,7 +583,33 @@
 				}
 			]
 			x: 5.5d
-			y: -1.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["778E8571A73DA15B"]
+			id: "523A4C562965E8A6"
+			rewards: [
+				{
+					count: 4
+					id: "382381B5982BFC45"
+					item: { count: 1, id: "evilcraft:dark_power_gem" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "1A285B136053B037"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "5B78F3CE31B314B3"
+				item: { count: 1, id: "evilcraft:sanguinary_pedestal_1" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["605A702BEA9FF73A"]
@@ -447,14 +630,21 @@
 					item: { count: 1, id: "reliquary:glowing_water" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "033563E44EE7E7F8"
+					table_id: 6877111261625782613L
+					type: "loot"
+				}
 			]
+			size: 0.5d
 			tasks: [{
 				id: "131034357718E540"
 				item: { count: 1, id: "reliquary:mercy_cross" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.0d
+			x: 1.0d
+			y: -0.5d
 		}
 	]
 }

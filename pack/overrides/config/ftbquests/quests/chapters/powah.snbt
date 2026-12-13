@@ -31,8 +31,8 @@
 					type: "loot"
 				}
 			]
-			shape: "ysora_console_hex"
-			size: 2.0d
+			shape: "diamond"
+			size: 1.5d
 			tasks: [{
 				id: "096E37A0E8BAACE8"
 				type: "checkmark"
@@ -58,7 +58,15 @@
 					item: { count: 1, id: "powah:dielectric_paste" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "632A23ACC4640593"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
+			shape: "hexagon"
+			size: 1.5d
 			tasks: [
 				{
 					count: 8L
@@ -82,9 +90,10 @@
 			}
 			id: "7DA9E024CA78C9AE"
 			rewards: [{
+				count: 3
 				id: "3EBA44EAEBA45B86"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "mekanism:alloy_reinforced" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -109,9 +118,11 @@
 			}
 			id: "12C87E03D0BBABF7"
 			rewards: [{
+				count: 4
 				id: "5B54396E3BC1A271"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				count: 4L
@@ -120,9 +131,12 @@
 				type: "item"
 			}]
 			x: 1.5d
-			y: -2.0d
+			y: -2.5d
 		}
 		{
+			dep_line_visibility: {
+				65A3B86ED7F82DD9: false
+			}
 			dependencies: ["65A3B86ED7F82DD9"]
 			icon: {
 				id: "powah:energizing_rod_starter"
@@ -140,7 +154,15 @@
 					item: { count: 1, id: "powah:dielectric_paste" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "6B043537B22BC314"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
+			shape: "octagon"
+			size: 1.0d
 			tasks: [
 				{
 					id: "1DF0035EA6F58AB5"
@@ -153,8 +175,8 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
-			y: 0.5d
+			x: 2.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["12C87E03D0BBABF7"]
@@ -198,12 +220,9 @@
 				}
 			]
 			x: 2.5d
-			y: -2.0d
+			y: -2.5d
 		}
 		{
-			dep_line_visibility: {
-				65A3B86ED7F82DD9: false
-			}
 			dependencies: ["65A3B86ED7F82DD9"]
 			icon: {
 				id: "powah:solar_panel_starter"
@@ -221,7 +240,14 @@
 					item: { count: 1, id: "powah:dielectric_paste" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "3C013DB4EB297137"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
+			shape: "octagon"
 			tasks: [
 				{
 					id: "5EA5B52F839F9524"
@@ -234,8 +260,58 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 0.5d
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4BF5A196786C171F"]
+			id: "22275F0CDA51EB28"
+			rewards: [{
+				count: 8
+				id: "1224C9A3BA15C16C"
+				item: { count: 1, id: "powah:dielectric_paste" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7FBE93DC14E7FAD8"
+				item: { count: 1, id: "powah:photoelectric_pane" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4BF5A196786C171F"]
+			id: "24F8CC6569D76CBB"
+			rewards: [
+				{
+					count: 8
+					id: "594F89C21E90104A"
+					item: { count: 1, id: "powah:dielectric_paste" }
+					random_bonus: 8
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "083EDF95FCA40D8C"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "12302C558AD878D5"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(powah:solar_panels)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 1.5d
+			y: 2.5d
 		}
 		{
 			dep_line_visibility: {
@@ -247,9 +323,11 @@
 			}
 			id: "7974BA1A669FAC37"
 			rewards: [{
+				count: 8
 				id: "6A2E27CDDFF49A55"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "ae2:certus_quartz_crystal" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -263,8 +341,8 @@
 					type: "item"
 				}
 			]
-			x: 5.5d
-			y: -0.5d
+			x: 3.5d
+			y: 2.5d
 		}
 		{
 			dep_line_visibility: {
@@ -300,8 +378,8 @@
 					type: "item"
 				}
 			]
-			x: 5.5d
-			y: 0.5d
+			x: 4.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["65A3B86ED7F82DD9"]
@@ -321,7 +399,14 @@
 					item: { count: 1, id: "powah:dielectric_paste" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "40F18BEABD69A15F"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
+			shape: "octagon"
 			tasks: [
 				{
 					id: "4E51EEC810E309B0"
@@ -334,8 +419,41 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
+			x: 3.0d
 			y: -0.5d
+		}
+		{
+			dependencies: ["55BFDE8A443996E6"]
+			id: "6BBC18E50F73E19B"
+			rewards: [
+				{
+					count: 8
+					id: "4C4480AB5AE02F7A"
+					item: { count: 1, id: "powah:dielectric_paste" }
+					random_bonus: 8
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2991B3905E26967B"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "5F8D386EB383601A"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(powah:energy_cells)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.5d
 		}
 		{
 			dep_line_visibility: {
@@ -347,9 +465,10 @@
 			}
 			id: "2ACA3AE096F8BD92"
 			rewards: [{
+				count: 3
 				id: "34347528897B56A3"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "ae2:printed_silicon" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -365,7 +484,41 @@
 					type: "item"
 				}
 			]
-			x: 1.5d
+			x: 3.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2ACA3AE096F8BD92"]
+			id: "13248877BAAE662E"
+			rewards: [
+				{
+					count: 8
+					id: "39407AC67D774E50"
+					item: { count: 1, id: "powah:dielectric_paste" }
+					random_bonus: 8
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "01551B57F61A1BF2"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				count: 8L
+				id: "1F8F06FCF6C399E5"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(powah:energy_cables)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 4.5d
 			y: 1.5d
 		}
 		{
@@ -399,8 +552,58 @@
 					type: "item"
 				}
 			]
-			x: 3.5d
+			x: 4.0d
 			y: -0.5d
+		}
+		{
+			dependencies: ["5C9194F344792390"]
+			id: "1FAA071CC44A386D"
+			rewards: [
+				{
+					count: 8
+					id: "66194640F9DDD063"
+					item: { count: 1, id: "powah:dielectric_paste" }
+					random_bonus: 8
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "69B83891020AB04F"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "00BBACE131EE4AC5"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(powah:ender_cells)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 5.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["5C9194F344792390"]
+			id: "124AA0DE17FB4834"
+			rewards: [{
+				count: 16
+				id: "6BF429AAA1CA25B3"
+				item: { count: 1, id: "powah:dielectric_paste" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "408F9A71670DA7B1"
+				item: { count: 1, id: "powah:binding_card" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["5C9194F344792390"]
@@ -421,14 +624,21 @@
 					item: { count: 1, id: "powah:dielectric_paste" }
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "6E0A6C6938DCA196"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
 			]
+			size: 0.5d
 			tasks: [{
 				id: "130607D4507AE073"
 				item: { count: 1, id: "powah:player_transmitter_starter" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -0.5d
+			x: 5.0d
+			y: 0.0d
 		}
 		{
 			dep_line_visibility: {
@@ -470,7 +680,40 @@
 				}
 			]
 			x: 4.0d
-			y: -2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["387883F99CA008F7"]
+			id: "64EDFF4AC2F9AB81"
+			rewards: [
+				{
+					count: 8
+					id: "045D8F7DFC359BC8"
+					item: { count: 1, id: "powah:dielectric_paste" }
+					random_bonus: 8
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "09971B0BD861FB07"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
+			tasks: [{
+				id: "33D1D4DB2DBB6231"
+				item: {
+					components: {
+						"ftbfiltersystem:filter": "ftbfiltersystem:item_tag(powah:reactors)"
+					}
+					count: 1
+					id: "ftbfiltersystem:smart_filter"
+				}
+				type: "item"
+			}]
+			x: 5.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["387883F99CA008F7"]
@@ -488,10 +731,11 @@
 				{
 					exclude_from_claim_all: true
 					id: "57BB732493EBAC4C"
-					table_id: 2000175395277834665L
+					table_id: 5306192749350618071L
 					type: "loot"
 				}
 			]
+			size: 0.5d
 			tasks: [
 				{
 					id: "4700F25075F81A59"
@@ -504,7 +748,7 @@
 					type: "item"
 				}
 			]
-			x: 5.5d
+			x: 5.0d
 			y: -2.0d
 		}
 		{
@@ -514,11 +758,22 @@
 			}
 			id: "4ABE9BC0D9082322"
 			optional: true
-			rewards: [{
-				id: "370AD563410E6281"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					count: 8
+					id: "370AD563410E6281"
+					item: { count: 1, id: "minecraft:amethyst_shard" }
+					random_bonus: 4
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "597D0B5E9749B487"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
 			tasks: [
 				{
 					id: "5BD8A3D280ABD5F1"
@@ -531,8 +786,8 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: 0.5d
+			x: 3.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["55BFDE8A443996E6"]
@@ -541,11 +796,22 @@
 			}
 			id: "54C7576412CFDECB"
 			optional: true
-			rewards: [{
-				id: "5126DFFFC21B24D6"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					count: 4
+					id: "5126DFFFC21B24D6"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					random_bonus: 2
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "5F28E169A4B26F65"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+			]
+			size: 0.5d
 			tasks: [
 				{
 					id: "3AF3CCA935AB08DC"
@@ -559,7 +825,7 @@
 				}
 			]
 			x: 3.5d
-			y: 0.5d
+			y: -1.5d
 		}
 	]
 }

@@ -27,7 +27,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "1349302274AA13B0"
-					table_id: 600926370595626905L
+					table_id: 7003936386849177892L
 					type: "loot"
 				}
 			]
@@ -38,7 +38,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["773BFB536216041D"]
@@ -47,9 +47,10 @@
 			}
 			id: "0F23F2EE64915CE0"
 			rewards: [{
+				count: 8
 				id: "6293B5EC9B0AA3DE"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "minecraft:golden_carrot" }
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -69,7 +70,7 @@
 				}
 			]
 			x: 1.5d
-			y: -1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0F23F2EE64915CE0"]
@@ -78,9 +79,11 @@
 			}
 			id: "49F997FE9C4A0A01"
 			rewards: [{
+				count: 8
 				id: "6EBC679438796B5A"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "farmersdelight:rich_soil" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -95,7 +98,7 @@
 				}
 			]
 			x: 1.5d
-			y: 0.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["773BFB536216041D"]
@@ -104,9 +107,11 @@
 			}
 			id: "2490C4E02E1F2AB0"
 			rewards: [{
+				count: 4
 				id: "121AFF7FEF83A522"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "gscore:survival_ration" }
+				random_bonus: 2
+				type: "item"
 			}]
 			tasks: [{
 				id: "305E5F83AB50FBDD"
@@ -114,7 +119,46 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 0.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2490C4E02E1F2AB0"]
+			icon: {
+				id: "farmingforblockheads:green_fertilizer"
+			}
+			id: "5BF164291402DDC8"
+			rewards: [
+				{
+					id: "20B8F74BF9B67242"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 16
+					id: "2EF13C936E6F8613"
+					item: { count: 1, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5FF659FD9A0B9250"
+					item: { count: 1, id: "farmingforblockheads:red_fertilizer" }
+					type: "item"
+				}
+				{
+					id: "62A0903ADADD29AD"
+					item: { count: 1, id: "farmingforblockheads:yellow_fertilizer" }
+					type: "item"
+				}
+				{
+					id: "4A63808B31B9695F"
+					item: { count: 1, id: "farmingforblockheads:green_fertilizer" }
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0F23F2EE64915CE0"]
@@ -131,7 +175,7 @@
 				{
 					exclude_from_claim_all: true
 					id: "57607159EB63B2E3"
-					table_id: 600926370595626905L
+					table_id: 7003936386849177892L
 					type: "loot"
 				}
 			]
@@ -155,7 +199,91 @@
 				}
 			]
 			x: 3.0d
-			y: -1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C0F03E831B287E3"]
+			icon: {
+				id: "croptopia:dough"
+			}
+			id: "089A962542ABD22C"
+			rewards: [
+				{
+					id: "56A6222621DD17AD"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "2ADCFF5F8E97B12A"
+					table_id: 7003936386849177892L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "628EEDA33485E312"
+					item: { count: 1, id: "croptopia:flour" }
+					type: "item"
+				}
+				{
+					id: "226A329A8CDB2653"
+					item: { count: 1, id: "croptopia:dough" }
+					type: "item"
+				}
+				{
+					id: "27BC2B6A720E032A"
+					item: { count: 1, id: "croptopia:pizza" }
+					type: "item"
+				}
+			]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["089A962542ABD22C"]
+			icon: {
+				id: "croptopia:coffee"
+			}
+			id: "08B82ADEE66FB3CA"
+			optional: true
+			rewards: [
+				{
+					id: "38582E014A9340F0"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 2
+					id: "4EBF642CBDD8A9AE"
+					item: { count: 1, id: "croptopia:cheese_cake" }
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "0145818A937139D7"
+					table_id: 7003936386849177892L
+					type: "loot"
+				}
+			]
+			shape: "diamond"
+			size: 0.75d
+			tasks: [
+				{
+					id: "72B6BE7AD8933DC4"
+					item: { count: 1, id: "croptopia:coffee" }
+					type: "item"
+				}
+				{
+					id: "35505C0090C68997"
+					item: { count: 1, id: "croptopia:tea" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["2C0F03E831B287E3"]
@@ -165,17 +293,50 @@
 			id: "5733C8C6AC4CB568"
 			optional: true
 			rewards: [{
+				count: 16
 				id: "042D83AC7774EC56"
-				type: "xp"
-				xp: 50
+				item: { count: 1, id: "minecraft:egg" }
+				type: "item"
 			}]
 			tasks: [{
 				id: "32626C26714175C6"
 				item: { count: 1, id: "solcarrot:food_book" }
 				type: "item"
 			}]
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5733C8C6AC4CB568"
+				"546E70F74FF05F7D"
+			]
+			icon: {
+				id: "appliedcooking:kitchen_station"
+			}
+			id: "376628EB76780986"
+			rewards: [
+				{
+					id: "77C33FFA4D77C926"
+					type: "xp"
+					xp: 70
+				}
+				{
+					exclude_from_claim_all: true
+					id: "22E7CFE24039971D"
+					table_id: 7156717432521704896L
+					type: "loot"
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [{
+				id: "7ECD8C60157B8037"
+				item: { count: 1, id: "appliedcooking:kitchen_station" }
+				type: "item"
+			}]
 			x: 4.5d
-			y: -1.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["2C0F03E831B287E3"]
@@ -185,9 +346,11 @@
 			id: "50CE89D9B70299F6"
 			optional: true
 			rewards: [{
+				count: 8
 				id: "78CF928BDB9B961B"
-				type: "xp"
-				xp: 40
+				item: { count: 1, id: "mysticalagriculture:inferium_essence" }
+				random_bonus: 4
+				type: "item"
 			}]
 			tasks: [
 				{
@@ -201,8 +364,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 0.0d
+			x: 3.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["773BFB536216041D"]
@@ -228,8 +391,8 @@
 				item: { count: 1, id: "cookingforblockheads:cooking_table" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: 1.0d
+			x: 0.0d
+			y: 1.5d
 		}
 	]
 }
