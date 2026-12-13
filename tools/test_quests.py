@@ -543,6 +543,20 @@ class ExtensionTests(Helpers):
         d = self.desc(["a", "{@pagebreak}", "b"], ["a", "b"])
         self.assertError([chapter(quests_=[quest("a", **d)])], "different number of {@pagebreak}")
 
+    def test_line_count_must_match_in_both_languages(self):
+        d = self.desc(["a", "", "b"], ["a"])
+        errs = self.assertError([chapter(quests_=[quest("a", **d)])], "different number of lines in each language")
+        self.assertIn("'en': 1, 'fr': 3", " ".join(errs))
+        _, ok = self.load([chapter(quests_=[quest("a", **self.desc(["a", "", "b"], ["x", "", "y"]))])])
+        self.assertFalse(ok, ok.items)
+
+    def test_line_count_exemption_is_only_for_powah_emetteur(self):
+        d = self.desc(["a", "", "b"], ["a"])
+        _, errs = self.load([chapter("powah", quests_=[quest("emetteur", **d)])])
+        self.assertFalse(errs, errs.items)
+        _, errs = self.load([chapter("powah", quests_=[quest("autre", **d)])])
+        self.assertTrue(errs)
+
     def test_json_segments_and_links(self):
         seg_fr = ["Voir ", {"text": "Wiki", "color": "aqua", "underlined": True, "url": "https://example.org",
                             "hover": "Ouvrir"},
