@@ -38,3 +38,28 @@ ServerEvents.recipes(event => {
   // Rail dimensionnel de l'End : un fragment décodé remplace un lingot du ciel.
   redo('naturesaura:dimension_rail_end', {"type": "minecraft:crafting_shaped", "pattern": ["@EI", "ISI", "IOI"], "key": {"E": {"item": "naturesaura:token_rage"}, "O": {"type": "neoforge:components", "components": {"naturesaura:aura_bottle_data": {"aura_type": "naturesaura:end"}}, "items": "naturesaura:aura_bottle"}, "S": {"tag": "c:rods/wooden"}, "I": {"item": "naturesaura:sky_ingot"}, "@": {"item": "gscore:decoded_fragment"}}, "result": {"id": "naturesaura:dimension_rail_end"}})
 })
+
+// Générateur d'animaux : créatures de mods qui n'apparaissent pas naturellement sur Ysora (idée de Ragnamod VII, 13 recettes).
+// Seulement des créatures des ères 3 à 5, à coût d'aura élevé (la vache du mod coûte 50 000). Le générateur lui-même exige
+// déjà un circuit organique (ère 3). Les créatures des ères 4 et 5 consomment en plus un composant d'ère à chaque apparition :
+// aucun élevage ne sort de créature d'une ère plus haute que la sienne.
+//   ère 3 : starbuncle et whirlisprig d'Ars Nouveau (essence, gemme de source, spiruline)
+//   ère 4 : wilden (chasseur, rôdeur, gardien) : processeur ionique
+//   ère 5 : cerf et loup d'hiver de Twilight Forest : fragment décodé
+ServerEvents.recipes(event => {
+  const spawner = (nom, entite, ingredients, aura) => event.custom({
+    type: 'naturesaura:animal_spawner',
+    ingredients: [{ item: 'naturesaura:birth_spirit' }].concat(ingredients.map(i => ({ item: i }))),
+    entity: entite,
+    aura: aura,
+    time: 120
+  }).id('gscore:mods/naturesaura/animal_spawner_' + nom)
+
+  spawner('starbuncle', 'ars_nouveau:starbuncle', ['ars_nouveau:earth_essence', 'ars_nouveau:source_gem'], 100000)
+  spawner('whirlisprig', 'ars_nouveau:whirlisprig', ['ars_nouveau:air_essence', 'gscore:spirulina'], 100000)
+  spawner('wilden_hunter', 'ars_nouveau:wilden_hunter', ['ars_nouveau:wilden_horn', 'gscore:ionic_processor'], 200000)
+  spawner('wilden_stalker', 'ars_nouveau:wilden_stalker', ['ars_nouveau:wilden_wing', 'gscore:ionic_processor'], 200000)
+  spawner('wilden_guardian', 'ars_nouveau:wilden_guardian', ['ars_nouveau:wilden_spike', 'gscore:ionic_processor'], 200000)
+  spawner('deer', 'twilightforest:deer', ['twilightforest:raw_venison', 'minecraft:wheat', 'gscore:decoded_fragment'], 300000)
+  spawner('winter_wolf', 'twilightforest:winter_wolf', ['twilightforest:raw_venison', 'minecraft:snowball', 'gscore:decoded_fragment'], 300000)
+})

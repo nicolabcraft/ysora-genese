@@ -35,3 +35,11 @@ RecipeViewerEvents.addInformation('item', event => {
     event.add(stack, lines)
   })
 })
+
+// K1-06 : pages d'information des objets de mods tiers sans recette (global.GS_OBTENTION_EXT, startup_scripts/obtention.js).
+RecipeViewerEvents.addInformation('item', event => {
+  Object.keys(global.GS_OBTENTION_EXT || {}).forEach(id => {
+    if (!Item.exists(id)) return
+    event.add(id, [Text.translatable('jei.gscore.ext.' + id.replace(/[:\/]/g, '.'))])
+  })
+})

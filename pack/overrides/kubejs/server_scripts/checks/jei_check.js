@@ -12,6 +12,7 @@
 // python tools/jei_check.py relit ces lignes dans logs/kubejs/server.log et échoue s'il manque quelque chose.
 
 ServerEvents.loaded(event => {
+  if (!global.GS_DEV_CHECKS) return  // contrôle de développement : voir startup_scripts/machines_eres.js
   const server = event.server
   const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
   const Recipe = Java.loadClass('net.minecraft.world.item.crafting.Recipe')
@@ -80,6 +81,25 @@ ServerEvents.loaded(event => {
       console.error('[GS-JEI] INFO-ORPHELINE gscore:' + nom + ' (aucun objet de ce nom)')
     }
   })
+
+  // K1-06 : objets de mods tiers sans recette qui les produit (information seulement, jamais une erreur) : candidats à une page
+  // d'information (global.GS_OBTENTION_EXT). Les objets déjà couverts par GS_OBTENTION_EXT sont marqués EXT-INFO.
+  const ns_ext = ['exdeorum', 'farmersdelight', 'twilightforest', 'naturesaura', 'occultism', 'forbidden_arcanus']
+  let ext_sans = 0, ext_info = 0
+  const ext_ids = []
+  let ext_cle
+  for (let i = 0; i < cles.length; i++) {
+    ext_cle = String(cles[i])
+    if (ns_ext.indexOf(ext_cle.split(':')[0]) >= 0) ext_ids.push(ext_cle)
+  }
+  ext_ids.sort()
+  ext_ids.forEach(id => {
+    if (sorties.has(id)) return
+    if (global.GS_OBTENTION_EXT && global.GS_OBTENTION_EXT[id] !== undefined) { ext_info++; console.info('[GS-JEI] EXT-INFO ' + id); return }
+    ext_sans++
+    console.info('[GS-JEI] EXT-SANS-RECETTE ' + id)
+  })
+  console.info('[GS-JEI] mods tiers : ' + ext_sans + ' objet(s) sans recette, ' + ext_info + ' avec information')
 
   let poulets = 0, poulets_ko = 0
   ;(global.GS_CHICKENS || []).forEach(c => {

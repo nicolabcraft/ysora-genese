@@ -435,6 +435,12 @@ def cmd_boot(args) -> int:
     if args.fresh:
         for d in ("world", "logs", "local", "crash-reports"):
             shutil.rmtree(srv / d, ignore_errors=True)
+    # Drapeau de développement : active les contrôles [GS-CHECK], [GS-JEI] et [GS-UNIF] (startup_scripts/machines_eres.js).
+    # Posé seulement dans le dossier du serveur de test, jamais dans pack/overrides : `export` ne l'embarque donc pas.
+    (srv / "kubejs" / "config" / "dev_checks").unlink(missing_ok=True)  # ancien drapeau (fichier), remplacé par un script de démarrage
+    flag = srv / "kubejs" / "startup_scripts" / "zz_dev_checks.js"
+    flag.parent.mkdir(parents=True, exist_ok=True)
+    flag.write_text("// Posé par packtool boot (serveur de test seulement) : active les contrôles de développement.\nglobal.GS_DEV_CHECKS = true\n", encoding="utf-8")
     props = srv / "server.properties"
     if props.exists():
         lines = [l for l in props.read_text(encoding="utf-8").splitlines() if not l.startswith("server-port=")]
@@ -516,7 +522,7 @@ def cmd_export(args) -> int:
         z.writestr("modlist.html", modlist_html())
         base = PACK / "overrides"
         for p in sorted(base.rglob("*")):
-            if p.is_file():
+            if p.is_file() and p.name != "zz_dev_checks.js":  # drapeau des contrôles de développement : jamais embarqué
                 z.write(p, "overrides/" + p.relative_to(base).as_posix())
         for e in load_lock():
             if not e.get("projectID"):
@@ -536,7 +542,7 @@ def cmd_export(args) -> int:
         for d in ("config", "kubejs", "defaultconfigs"):
             base = PACK / "overrides" / d
             for p in sorted(base.rglob("*")) if base.exists() else []:
-                if p.is_file():
+                if p.is_file() and p.name != "zz_dev_checks.js":
                     z.write(p, d + "/" + p.relative_to(base).as_posix())
         base = PACK / "server-overrides"
         for p in sorted(base.rglob("*")):

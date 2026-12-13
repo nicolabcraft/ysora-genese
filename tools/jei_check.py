@@ -33,15 +33,26 @@ def entrees_obtention() -> list[str]:
     return re.findall(r"^\s*([a-z0-9_]+):", bloc.group(1), re.M) if bloc else []
 
 
+def entrees_ext() -> list[str]:
+    texte = (KUBEJS / "startup_scripts" / "obtention.js").read_text(encoding="utf-8")
+    bloc = re.search(r"global\.GS_OBTENTION_EXT = \{(.*?)\n\}", texte, re.S)
+    return re.findall(r"^\s*['\"]([a-z0-9_.-]+:[a-z0-9_./-]+)['\"]:", bloc.group(1), re.M) if bloc else []
+
+
 def statique() -> list[str]:
     erreurs = []
     noms = entrees_obtention()
+    ext = entrees_ext()
     if not noms:
         erreurs.append("GS_OBTENTION vide ou illisible")
     for langue in ("fr_fr", "en_us"):
         lang = json.loads((LANG / f"{langue}.json").read_text(encoding="utf-8"))
         for nom in noms:
             cle = f"jei.gscore.info.{nom}"
+            if cle not in lang:
+                erreurs.append(f"{langue} : clé manquante {cle}")
+        for ident in ext:
+            cle = "jei.gscore.ext." + re.sub(r"[:/]", ".", ident)
             if cle not in lang:
                 erreurs.append(f"{langue} : clé manquante {cle}")
         for k in CLES_POULETS:
