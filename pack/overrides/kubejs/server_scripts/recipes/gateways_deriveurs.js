@@ -42,4 +42,48 @@ ServerEvents.recipes(event => {
     result: { id: 'gscore:catalyst_large', count: 1 }
   }).id(ID('catalyst_large'))
 
+  // ---------------------------------------------------------------- Perles des assauts des Dériveurs (K2-01)
+  // [thème, taille (0 petite, 1 moyenne, 2 grande), ère effective, composant d'ère, matière A, matière B]
+  const PERLES = [
+    ["maree", 0, 2, "gscore:valve_circuit", {"item": "minecraft:rotten_flesh"}, {"tag": "c:ingots/copper"}],
+    ["maree", 1, 3, "gscore:organic_circuit", {"item": "minecraft:rotten_flesh"}, {"tag": "c:ingots/copper"}],
+    ["maree", 2, 4, "gscore:ionic_processor", {"item": "minecraft:rotten_flesh"}, {"tag": "c:ingots/copper"}],
+    ["pillards", 0, 2, "gscore:valve_circuit", {"item": "minecraft:arrow"}, {"tag": "c:ingots/iron"}],
+    ["pillards", 1, 3, "gscore:organic_circuit", {"item": "minecraft:arrow"}, {"tag": "c:ingots/iron"}],
+    ["pillards", 2, 4, "gscore:ionic_processor", {"item": "minecraft:arrow"}, {"tag": "c:ingots/iron"}],
+    ["gouffre", 0, 3, "gscore:organic_circuit", {"item": "undergarden:raw_dweller_meat"}, {"item": "undergarden:cloggrum_ingot"}],
+    ["gouffre", 1, 3, "gscore:organic_circuit", {"item": "undergarden:raw_dweller_meat"}, {"item": "undergarden:cloggrum_ingot"}],
+    ["gouffre", 2, 4, "gscore:ionic_processor", {"item": "undergarden:raw_dweller_meat"}, {"item": "undergarden:cloggrum_ingot"}],
+    ["essaim", 0, 3, "gscore:organic_circuit", {"tag": "c:strings"}, {"item": "minecraft:spider_eye"}],
+    ["essaim", 1, 3, "gscore:organic_circuit", {"tag": "c:strings"}, {"item": "minecraft:spider_eye"}],
+    ["essaim", 2, 4, "gscore:ionic_processor", {"tag": "c:strings"}, {"item": "minecraft:spider_eye"}],
+    ["forge", 0, 4, "gscore:magnetic_coil", {"tag": "c:rods/blaze"}, {"item": "minecraft:magma_cream"}],
+    ["forge", 1, 4, "gscore:magnetic_coil", {"tag": "c:rods/blaze"}, {"item": "minecraft:magma_cream"}],
+    ["forge", 2, 4, "gscore:magnetic_coil", {"tag": "c:rods/blaze"}, {"item": "minecraft:magma_cream"}],
+    ["arcanes", 0, 4, "gscore:resonance_alloy", {"item": "irons_spellbooks:arcane_essence"}, {"item": "irons_spellbooks:magic_cloth"}],
+    ["arcanes", 1, 4, "gscore:resonance_alloy", {"item": "irons_spellbooks:arcane_essence"}, {"item": "irons_spellbooks:magic_cloth"}],
+    ["arcanes", 2, 4, "gscore:resonance_alloy", {"item": "irons_spellbooks:arcane_essence"}, {"item": "irons_spellbooks:magic_cloth"}],
+    ["abysses", 0, 5, "gscore:decoded_fragment", {"item": "minecraft:prismarine_crystals"}, {"item": "minecraft:nautilus_shell"}],
+    ["abysses", 1, 5, "gscore:decoded_fragment", {"item": "minecraft:prismarine_crystals"}, {"item": "minecraft:nautilus_shell"}],
+    ["abysses", 2, 5, "gscore:decoded_fragment", {"item": "minecraft:prismarine_crystals"}, {"item": "minecraft:nautilus_shell"}],
+    ["vide", 0, 5, "gscore:decoded_fragment", {"item": "minecraft:ender_pearl"}, {"item": "minecraft:chorus_fruit"}],
+    ["vide", 1, 5, "gscore:decoded_fragment", {"item": "minecraft:ender_pearl"}, {"item": "minecraft:chorus_fruit"}],
+    ["vide", 2, 5, "gscore:decoded_fragment", {"item": "minecraft:ender_pearl"}, {"item": "minecraft:chorus_fruit"}],
+  ]
+  const CATALYSEURS = ['gscore:catalyst_small', 'gscore:catalyst_medium', 'gscore:catalyst_large']
+  const TAILLES = ['small', 'medium', 'large']
+  // Disposition : petite 5 ingrédients, moyenne 9, grande avec deux composants d'ère.
+  const FORMES = [[' A ', 'BCB', ' K '], ['ABA', 'BCB', 'AKA'], ['ABA', 'KCK', 'ABA']]
+  PERLES.forEach(([theme, taille, ere, comp, a, b]) => {
+    const gate = `${theme}_${TAILLES[taille]}`
+    event.custom({
+      type: 'gateways:gate_recipe',
+      group: 'gateways',
+      pattern: FORMES[taille],
+      key: { A: a, B: b, C: { item: CATALYSEURS[taille] }, K: { item: comp } },
+      result: { id: 'gateways:gate_pearl' },
+      gateway: `gateways:gscore/${gate}`
+    }).id(ID(gate))
+  })
+
 })
