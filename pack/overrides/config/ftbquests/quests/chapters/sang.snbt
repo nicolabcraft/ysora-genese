@@ -38,10 +38,13 @@
 				item: { count: 1, id: "evilcraft:dark_gem_crushed" }
 				type: "item"
 			}]
-			x: 0.0d
+			x: -4.0d
 			y: 0.5d
 		}
 		{
+			dep_line_visibility: {
+				512E85FB29825FA8: false
+			}
 			dependencies: ["512E85FB29825FA8"]
 			icon: {
 				id: "evilcraft:dark_gem"
@@ -62,16 +65,14 @@
 					type: "loot"
 				}
 			]
-			shape: "hexagon"
-			size: 1.5d
 			tasks: [{
 				count: 4L
 				id: "0EC6A2C142402B5F"
 				item: { count: 1, id: "evilcraft:dark_gem" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 0.5d
+			x: 0.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["60F3930355E061D5"]
@@ -87,8 +88,8 @@
 				item: { count: 1, id: "evilcraft:vengeance_ring" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 2.0d
+			x: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["60F3930355E061D5"]
@@ -104,8 +105,8 @@
 				item: { count: 1, id: "evilcraft:weather_container" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -2.0d
+			x: 1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["79D06FDAAD27B42F"]
@@ -124,14 +125,13 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "1620AA9533D28EB2"
 				item: { count: 1, id: "evilcraft:eternal_water" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -2.0d
+			x: 1.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["41F5F9A9E8FCCB89"]
@@ -150,14 +150,13 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "0594E72DF9CABFF0"
 				item: { count: 1, id: "evilcraft:vengeance_focus" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 2.0d
+			x: -2.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["60F3930355E061D5"]
@@ -178,25 +177,32 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
-			size: 1.5d
-			tasks: [
-				{
-					id: "4E147B7F35112901"
-					item: { count: 1, id: "evilcraft:blood_extractor" }
-					type: "item"
-				}
-				{
-					id: "649A9A22BE5CBC08"
-					item: { count: 1, id: "evilcraft:blood_infuser" }
-					type: "item"
-				}
-			]
-			x: 3.0d
+			tasks: [{
+				id: "4E147B7F35112901"
+				item: { count: 1, id: "evilcraft:blood_extractor" }
+				type: "item"
+			}]
+			x: 1.0d
 			y: 0.5d
 		}
 		{
-			dependencies: ["5F27F230530205F6"]
+			dependencies: ["0B41F8D74C32C30A"]
+			id: "085B4B455986F4F5"
+			rewards: [{
+				id: "6876ADB06B3A09A1"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "1B91D296AD016494"
+				item: { count: 1, id: "evilcraft:blood_infuser" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["60F3930355E061D5"]
 			icon: {
 				id: "evilcraft:box_of_eternal_closure"
 			}
@@ -217,85 +223,15 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "3DF187FF29070FB6"
 				item: { count: 1, id: "evilcraft:box_of_eternal_closure" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: 1.5d
-		}
-		{
-			dependencies: ["512E85FB29825FA8"]
-			icon: {
-				id: "reliquary:alkahestry_tome"
-			}
-			id: "605A702BEA9FF73A"
-			rewards: [
-				{
-					count: 4
-					id: "0414E986C02E9E62"
-					item: { count: 1, id: "malum:arcane_charcoal" }
-					random_bonus: 2
-					type: "item"
-				}
-				{
-					exclude_from_claim_all: true
-					id: "71C7BE920D080A13"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			shape: "octagon"
-			tasks: [{
-				id: "56C639C575F9C1B6"
-				item: { count: 1, id: "reliquary:alkahestry_tome" }
-				type: "item"
-			}]
 			x: 0.0d
-			y: -1.0d
+			y: 1.0d
 		}
 		{
-			dependencies: ["605A702BEA9FF73A"]
-			icon: {
-				id: "reliquary:mercy_cross"
-			}
-			id: "1C6C26102574AB38"
-			optional: true
-			rewards: [
-				{
-					id: "7B551106F7755345"
-					type: "xp"
-					xp: 60
-				}
-				{
-					exclude_from_claim_all: true
-					id: "6ADED5EE04829358"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			size: 0.5d
-			tasks: [
-				{
-					id: "3ADB9D5EECEB72DE"
-					item: { count: 1, id: "reliquary:mercy_cross" }
-					type: "item"
-				}
-				{
-					id: "4578C9CD3CBEC3E0"
-					item: { count: 1, id: "reliquary:angelic_feather" }
-					type: "item"
-				}
-			]
-			x: 1.0d
-			y: -1.0d
-		}
-		{
-			dep_line_visibility: {
-				60F3930355E061D5: false
-			}
 			dependencies: ["60F3930355E061D5"]
 			icon: {
 				id: "evilcraft:darkened_apple"
@@ -326,14 +262,11 @@
 					type: "item"
 				}
 			]
-			x: 3.5d
-			y: -2.0d
+			x: 0.0d
+			y: -1.0d
 		}
 		{
-			dep_line_visibility: {
-				60F3930355E061D5: false
-			}
-			dependencies: ["60F3930355E061D5"]
+			dependencies: ["2FA990992B6D38FB"]
 			icon: {
 				id: "evilcraft:origins_of_darkness"
 			}
@@ -356,7 +289,7 @@
 				item: { count: 1, id: "evilcraft:origins_of_darkness" }
 				type: "item"
 			}]
-			x: 4.5d
+			x: -1.0d
 			y: -1.5d
 		}
 		{
@@ -391,7 +324,7 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
+			x: 1.0d
 			y: 1.5d
 		}
 		{
@@ -418,11 +351,14 @@
 				item: { count: 1, id: "evilcraft:dark_tank" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: 1.5d
+			x: 1.0d
+			y: 2.5d
 		}
 		{
-			dependencies: ["5F27F230530205F6"]
+			dep_line_visibility: {
+				7B6397ADC82902CF: false
+			}
+			dependencies: ["7B6397ADC82902CF"]
 			icon: {
 				id: "evilcraft:hardened_blood"
 			}
@@ -446,11 +382,11 @@
 				item: { count: 1, id: "evilcraft:hardened_blood" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -0.5d
+			x: 3.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["5F27F230530205F6"]
+			dependencies: ["085B4B455986F4F5"]
 			icon: {
 				id: "evilcraft:blood_orb_filled"
 			}
@@ -473,11 +409,11 @@
 				item: { count: 1, id: "evilcraft:blood_orb_filled" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: -1.0d
+			x: 5.5d
+			y: 2.5d
 		}
 		{
-			dependencies: ["5F27F230530205F6"]
+			dependencies: ["156E441D86127B13"]
 			icon: {
 				id: "evilcraft:sceptre_of_thunder"
 			}
@@ -496,17 +432,16 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "6E47E50FCCCCF6D7"
 				item: { count: 1, id: "evilcraft:sceptre_of_thunder" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: 1.5d
+			x: 6.5d
+			y: 2.5d
 		}
 		{
-			dependencies: ["5F27F230530205F6"]
+			dependencies: ["085B4B455986F4F5"]
 			icon: {
 				id: "evilcraft:promise_speed_0"
 			}
@@ -524,7 +459,6 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
 			tasks: [
 				{
 					id: "342388823F96F3A0"
@@ -542,10 +476,13 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 0.5d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
+			dep_line_visibility: {
+				521BF89CE0A349E1: false
+			}
 			dependencies: ["521BF89CE0A349E1"]
 			icon: {
 				id: "evilcraft:sanguinary_environmental_accumulator"
@@ -565,7 +502,6 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [
 				{
 					id: "5550F7285BD7C103"
@@ -583,11 +519,14 @@
 					type: "item"
 				}
 			]
-			x: 5.5d
+			x: 2.5d
 			y: 0.5d
 		}
 		{
-			dependencies: ["778E8571A73DA15B"]
+			dep_line_visibility: {
+				60F3930355E061D5: false
+			}
+			dependencies: ["60F3930355E061D5"]
 			id: "523A4C562965E8A6"
 			rewards: [
 				{
@@ -603,49 +542,226 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "5B78F3CE31B314B3"
 				item: { count: 1, id: "evilcraft:sanguinary_pedestal_1" }
 				type: "item"
 			}]
-			x: 6.5d
+			x: 5.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["760C0C3CE651AA53"]
+			id: "071C3D270123E20F"
+			rewards: [{
+				count: 4
+				id: "6C2BB1AE87111618"
+				item: { count: 1, id: "minecraft:end_crystal" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "017907E61B55E046"
+				item: { count: 1, id: "evilcraft:piercing_vengeance_focus" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5133039B0F6394D6"]
+			id: "1B816C92B97AE5C9"
+			rewards: [{
+				count: 8
+				id: "3C75F46FB6A8BF45"
+				item: { count: 1, id: "evilcraft:dark_gem_crushed" }
+				random_bonus: 16
+				type: "item"
+			}]
+			tasks: [{
+				id: "2D8614AF10CC960B"
+				item: { count: 1, id: "evilcraft:vengeance_essence_materialized" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["071C3D270123E20F"]
+			id: "5133039B0F6394D6"
+			rewards: [{
+				id: "07DBBB0106E84872"
+				item: { count: 1, id: "evilcraft:vengeance_essence" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "1DE4983ACF4085F8"
+				item: { count: 1, id: "evilcraft:vengeance_essence" }
+				type: "item"
+			}]
+			x: -1.0d
 			y: 0.5d
 		}
 		{
-			dependencies: ["605A702BEA9FF73A"]
-			icon: {
-				id: "reliquary:mercy_cross"
-			}
-			id: "66D9692067F3D943"
-			optional: true
-			rewards: [
-				{
-					id: "467D8DFF965B52D1"
-					type: "xp"
-					xp: 40
-				}
-				{
-					count: 2
-					id: "410191F29567DDA3"
-					item: { count: 1, id: "reliquary:glowing_water" }
-					type: "item"
-				}
-				{
-					exclude_from_claim_all: true
-					id: "033563E44EE7E7F8"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			size: 0.5d
-			tasks: [{
-				id: "131034357718E540"
-				item: { count: 1, id: "reliquary:mercy_cross" }
+			dependencies: ["085B4B455986F4F5"]
+			id: "7720432312F25774"
+			rewards: [{
+				id: "77E70AC97EC59592"
+				item: { count: 1, id: "evilcraft:promise_tier_2" }
 				type: "item"
 			}]
-			x: 1.0d
+			tasks: [{
+				id: "713D7B8123F8A457"
+				item: { count: 1, id: "evilcraft:promise_tier_2" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["7720432312F25774"]
+			id: "1722C83799BDC592"
+			rewards: [{
+				id: "7BECB66A2111D79E"
+				item: { count: 1, id: "evilcraft:promise_tier_3" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "20DB8847A554764C"
+				item: { count: 1, id: "evilcraft:promise_tier_3" }
+				type: "item"
+			}]
+			x: 7.0d
 			y: -0.5d
+		}
+		{
+			dependencies: ["7B6397ADC82902CF"]
+			id: "05369C3E5A34D9A6"
+			rewards: [{
+				id: "3AF2E22ABE0F94AD"
+				item: { count: 1, id: "evilcraft:dark_power_gem" }
+				random_bonus: 7
+				type: "item"
+			}]
+			tasks: [{
+				id: "5C572EFB4FC69FA0"
+				item: { count: 1, id: "evilcraft:dark_power_gem" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1B816C92B97AE5C9"]
+			id: "1FCCEA772EC34740"
+			rewards: [{
+				id: "1BC74416D72FB243"
+				item: { count: 1, id: "evilcraft:vengeance_essence_materialized" }
+				random_bonus: 7
+				type: "item"
+			}]
+			tasks: [{
+				id: "61D930976446E48F"
+				item: { count: 1, id: "evilcraft:garmonbozia" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 1.0d
+		}
+		{
+			dep_line_visibility: {
+				05369C3E5A34D9A6: false
+			}
+			dependencies: [
+				"05369C3E5A34D9A6"
+				"10957858DBE4D639"
+			]
+			id: "0B41F8D74C32C30A"
+			rewards: [{
+				id: "3F1C4E8E8D384FF6"
+				item: { count: 1, id: "evilcraft:blood_infusion_core" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "0FA07B22BE07263C"
+				item: { count: 1, id: "evilcraft:blood_infusion_core" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0B41F8D74C32C30A"]
+			id: "2E387C0BA338AA1A"
+			rewards: [{
+				id: "5C7673896FC4B23E"
+				item: { count: 1, id: "evilcraft:bucket_blood" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "510348414A01466A"
+				item: { count: 1, id: "evilcraft:blood_chest" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["063C31AA35DA36D6"]
+			id: "7FDC336462CB0784"
+			rewards: [{
+				count: 8
+				id: "7E5DA4D9CCDD0351"
+				item: { count: 1, id: "minecraft:egg" }
+				random_bonus: 8
+				type: "item"
+			}]
+			tasks: [{
+				id: "321825E0A0C33A84"
+				item: { count: 1, id: "evilcraft:spirit_reanimator" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["085B4B455986F4F5"]
+			id: "4A5540C5068B0E72"
+			rewards: [{
+				id: "5EB069026DFE8FBE"
+				item: { count: 1, id: "evilcraft:condensed_blood" }
+				random_bonus: 3
+				type: "item"
+			}]
+			tasks: [{
+				id: "44AE83B71D8CAED3"
+				item: { count: 1, id: "evilcraft:condensed_blood" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.5d
+		}
+		{
+			dep_line_visibility: {
+				512E85FB29825FA8: false
+			}
+			dependencies: ["512E85FB29825FA8"]
+			id: "3C67F4410ED5BFF9"
+			rewards: [{
+				id: "3D2B37BBFAE13E8B"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "ysora_console_hex"
+			size: 1.5d
+			tasks: [{
+				id: "573296FE1AF5B455"
+				item: { count: 1, id: "custommachinery:custom_machine_item" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.0d
 		}
 	]
 }

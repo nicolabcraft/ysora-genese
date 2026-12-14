@@ -14,6 +14,7 @@ import math
 import sys
 from pathlib import Path
 
+import yaml
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,11 +108,18 @@ def write_images(f: Path, specs: list) -> None:
         while j < len(head) and (head[j].startswith("  ") or not head[j].strip()):
             j += 1
         head = head[:i] + head[j:]
+    quests = [qq for qq in (yaml.safe_load(raw) or {}).get("quests") or [] if "x" in qq and "y" in qq]
+
+    def couvert(x: float, y: float) -> bool:   # une quête recouvre l'icône centrale : on ne la dessine pas
+        return any(abs(qq["x"] - x) < (ICON + qq.get("size", 1)) / 2 and abs(qq["y"] - y) < (ICON + qq.get("size", 1)) / 2
+                   and not (abs(qq["x"] - x) < 0.01 and qq.get("size", 1) <= 0.5 and qq["y"] > y)  # la quête du multibloc, en bas du cadre
+                   for qq in quests)
+
     block = ["images:"]
     for style, x, y, w, h, tex in specs:
         block.append(f'  - {{image: "{texture(style, w, h)}", x: {fmt(x)}, y: {fmt(y)}, width: {fmt(w)}, '
                      f'height: {fmt(h)}, order: -2}}')
-        if tex:
+        if tex and not couvert(x, y + 0.25):
             ns, _, path = tex.partition(":")
             block.append(f'  - {{image: "{ns}:textures/{path}.png", x: {fmt(x)}, y: {fmt(y + 0.25)}, width: {fmt(ICON)}, '
                          f'height: {fmt(ICON)}, order: -1}}')

@@ -6,21 +6,17 @@ title: {fr: "Mekanism", en: "Mekanism"}
 subtitle: {fr: "Machines et usines de Mekanism", en: "Mekanism machines and factories"}
 images:
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 12, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanismgenerators:textures/block/reactor_frame.png", x: 12, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 15, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "mekanism:textures/block/sps_casing.png", x: 15, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 0, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "mekanism:textures/block/thermal_evaporation_controller.png", x: 0, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 3, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanism:textures/block/induction_casing.png", x: 3, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 6, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanismgenerators:textures/block/fission_reactor_casing.png", x: 6, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 18, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "mekanism:textures/block/boiler_casing.png", x: 18, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 21, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "mekanism:textures/block/dynamic_tank.png", x: 21, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 9, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanismgenerators:textures/block/turbine_casing.png", x: 9, y: 3.25, width: 1.25, height: 1.25, order: -1}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_4x9.png", x: -3, y: 4.84, width: 4, height: 9, order: -2}
 quests:
   - id: hazmat
@@ -480,8 +476,16 @@ quests:
     x: 12
     y: 2.5
     dependencies: [mekanismgenerators_fusion_reactor_controller]
-    title: {fr: "Matrice de focalisation laser", en: "Laser Focus Matrix"}
-    todo_text: "Matrice de focalisation laser : quête découpée de « Le réacteur à fusion », texte à écrire"
+    title: {fr: "La matrice de focalisation", en: "The focus matrix"}
+    description:
+      fr:
+        - "La &ematrice de focalisation laser&r reçoit l'impulsion qui allume le plasma de votre réacteur à fusion."
+        - ""
+        - "Placez-la sur la face du réacteur, face à un amplificateur laser : sans elle, le combustible reste froid."
+      en:
+        - "The &elaser focus matrix&r receives the pulse that ignites the plasma in your fusion reactor."
+        - ""
+        - "Put it on the reactor's face, in line with a laser amplifier: without it, the fuel stays cold."
     tasks:
       - {type: item, item: mekanismgenerators:laser_focus_matrix}
     rewards:
@@ -491,8 +495,16 @@ quests:
     x: 12
     y: 3.5
     dependencies: [mekanismgenerators_fusion_reactor_controller_laser_focus_matrix]
-    title: {fr: "Verre de réacteur", en: "Reactor Glass"}
-    todo_text: "Verre de réacteur : quête découpée de « Le réacteur à fusion », texte à écrire"
+    title: {fr: "Le verre du réacteur", en: "The reactor glass"}
+    description:
+      fr:
+        - "Le &everre de réacteur&r ferme les parois de la structure et laisse voir le plasma sans fuite."
+        - ""
+        - "Il remplace un bloc de paroi : comptez une bonne quinzaine d'unités et posez-les avant de fermer la boucle."
+      en:
+        - "The &ereactor glass&r seals the walls of the structure and lets you watch the plasma without a leak."
+        - ""
+        - "It takes the place of a wall block: plan on about fifteen and place them before closing the ring."
     tasks:
       - {type: item, item: mekanismgenerators:reactor_glass, count: 15}
     rewards:
@@ -502,8 +514,16 @@ quests:
     x: 12
     y: 4.5
     dependencies: [mekanismgenerators_fusion_reactor_controller_reactor_glass]
-    title: {fr: "Adaptateur logique de réacteur à fusion", en: "Fusion Reactor Logic Adapter"}
-    todo_text: "Adaptateur logique de réacteur à fusion : quête découpée de « Le réacteur à fusion », texte à écrire"
+    title: {fr: "L'adaptateur logique à fusion", en: "The fusion logic adapter"}
+    description:
+      fr:
+        - "L'&eadaptateur logique&r relie le réacteur à fusion à la redstone et indique son état."
+        - ""
+        - "Branchez-le à un levier ou à un comparateur pour couper ou surveiller le réacteur sans y entrer."
+      en:
+        - "The &elogic adapter&r links the fusion reactor to redstone and reports its state."
+        - ""
+        - "Hook it to a lever or a comparator to shut down or monitor the reactor without going inside."
     tasks:
       - {type: item, item: mekanismgenerators:fusion_reactor_logic_adapter}
     rewards:
@@ -513,8 +533,16 @@ quests:
     x: 12
     y: 5.5
     dependencies: [mekanismgenerators_fusion_reactor_controller_fusion_reactor_logic_adapter]
-    title: {fr: "Port de réacteur à fusion", en: "Fusion Reactor Port"}
-    todo_text: "Port de réacteur à fusion : quête découpée de « Le réacteur à fusion », texte à écrire"
+    title: {fr: "Les ports du réacteur", en: "The reactor ports"}
+    description:
+      fr:
+        - "Les &eports de réacteur à fusion&r font entrer le combustible et sortir l'énergie et la chaleur."
+        - ""
+        - "Placez-les dans la structure, puis raccordez-les à vos tuyaux et câbles : sans port, rien ne circule."
+      en:
+        - "The &efusion reactor ports&r let fuel in and let energy and heat out."
+        - ""
+        - "Place them in the structure, then connect your pipes and cables: without a port, nothing flows."
     tasks:
       - {type: item, item: mekanismgenerators:fusion_reactor_port, count: 4}
     rewards:
@@ -524,8 +552,16 @@ quests:
     x: 11
     y: 5.5
     dependencies: [mekanismgenerators_fusion_reactor_controller_fusion_reactor_port]
-    title: {fr: "Structure de réacteur à fusion", en: "Fusion Reactor Frame"}
-    todo_text: "Structure de réacteur à fusion : quête découpée de « Le réacteur à fusion », texte à écrire"
+    title: {fr: "L'ossature du réacteur", en: "The reactor frame"}
+    description:
+      fr:
+        - "La &estructure de réacteur à fusion&r forme le cadre du bâtiment qui contient le plasma."
+        - ""
+        - "Montez-la d'abord en anneau autour du contrôleur, puis habillez-la de verre et de ports."
+      en:
+        - "The &efusion reactor frame&r forms the skeleton of the building that holds the plasma."
+        - ""
+        - "Build it first as a ring around the controller, then dress it with glass and ports."
     tasks:
       - {type: item, item: mekanismgenerators:fusion_reactor_frame, count: 16}
     rewards:
@@ -535,8 +571,16 @@ quests:
     x: 10
     y: 5.5
     dependencies: [mekanismgenerators_fusion_reactor_controller_fusion_reactor_frame]
-    title: {fr: "Hohlraum", en: "Hohlraum"}
-    todo_text: "Hohlraum : quête découpée de « Le réacteur à fusion », texte à écrire"
+    title: {fr: "Le hohlraum", en: "The hohlraum"}
+    description:
+      fr:
+        - "Le &ehohlraum&r est la capsule qui contient le combustible de fusion avant l'allumage."
+        - ""
+        - "Chargez-le de combustible, glissez-le dans le contrôleur, puis frappez-le au laser pour lancer la réaction."
+      en:
+        - "The &ehohlraum&r is the capsule that holds the fusion fuel before ignition."
+        - ""
+        - "Load it with fuel, slide it into the controller, then hit it with the laser to start the reaction."
     tasks:
       - {type: item, item: mekanismgenerators:hohlraum}
     rewards:
@@ -569,8 +613,16 @@ quests:
     x: 6
     y: 2.5
     dependencies: [mekanismgenerators_fission_reactor_casing]
-    title: {fr: "Assemblage de Tige de Contrôle", en: "Control Rod Assembly"}
-    todo_text: "Assemblage de Tige de Contrôle : quête découpée de « Le réacteur à fission », texte à écrire"
+    title: {fr: "Les barres de contrôle", en: "The control rods"}
+    description:
+      fr:
+        - "L'&eassemblage de tige de contrôle&r règle la vitesse de la fission : tiges baissées, réaction freinée."
+        - ""
+        - "Placez-en une au-dessus de chaque colonne de combustible et réglez son niveau pour éviter la surchauffe."
+      en:
+        - "The &econtrol rod assembly&r sets the speed of fission: rods lowered, reaction slowed."
+        - ""
+        - "Place one above each fuel column and set its level to avoid overheating."
     tasks:
       - {type: item, item: mekanismgenerators:control_rod_assembly, count: 5}
     rewards:
@@ -580,8 +632,16 @@ quests:
     x: 6
     y: 3.5
     dependencies: [mekanismgenerators_fission_reactor_casing_control_rod_assembly]
-    title: {fr: "Assemblage de Carburant à Fission", en: "Fission Fuel Assembly"}
-    todo_text: "Assemblage de Carburant à Fission : quête découpée de « Le réacteur à fission », texte à écrire"
+    title: {fr: "Les assemblages de combustible", en: "The fuel assemblies"}
+    description:
+      fr:
+        - "Le &eassemblage de carburant à fission&r accueille le combustible fissile et chauffe le fluide de refroidissement."
+        - ""
+        - "Plus vous en alignez, plus le réacteur produit de chaleur et de déchets : montez-les avec mesure."
+      en:
+        - "The &efission fuel assembly&r holds the fissile fuel and heats the coolant."
+        - ""
+        - "The more you line up, the more heat and waste the reactor produces: add them with care."
     tasks:
       - {type: item, item: mekanismgenerators:fission_fuel_assembly, count: 10}
     rewards:
@@ -592,8 +652,16 @@ quests:
     y: 3.5
     hidden_lines: [mekanismgenerators_fission_reactor_casing_fission_fuel_assembly]
     dependencies: [mekanismgenerators_fission_reactor_casing_fission_fuel_assembly]
-    title: {fr: "Verre de réacteur", en: "Reactor Glass"}
-    todo_text: "Verre de réacteur : quête découpée de « Le réacteur à fission », texte à écrire"
+    title: {fr: "Le verre à fission", en: "The fission glass"}
+    description:
+      fr:
+        - "Le &everre de réacteur&r habille les parois du réacteur à fission et laisse surveiller le cœur à vue."
+        - ""
+        - "Posez-le sur les faces plutôt que sur les arêtes, qui exigent un boîtier plein."
+      en:
+        - "The &ereactor glass&r lines the walls of the fission reactor and lets you watch the core."
+        - ""
+        - "Place it on the faces rather than the edges, which need solid casing."
     tasks:
       - {type: item, item: mekanismgenerators:reactor_glass, count: 16}
     rewards:
@@ -603,8 +671,16 @@ quests:
     x: 3.5
     y: 2.5
     dependencies: [mekanismgenerators_fission_reactor_casing_reactor_glass]
-    title: {fr: "Adaptateur logique de réacteur à fission", en: "Fission Reactor Logic Adapter"}
-    todo_text: "Adaptateur logique de réacteur à fission : quête découpée de « Le réacteur à fission », texte à écrire"
+    title: {fr: "L'adaptateur logique à fission", en: "The fission logic adapter"}
+    description:
+      fr:
+        - "L'&eadaptateur logique de réacteur à fission&r envoie un signal redstone selon l'état du cœur."
+        - ""
+        - "Servez-vous-en pour couper le réacteur automatiquement avant qu'il ne chauffe trop."
+      en:
+        - "The &efission reactor logic adapter&r sends a redstone signal according to the core's state."
+        - ""
+        - "Use it to shut the reactor down automatically before it gets too hot."
     tasks:
       - {type: item, item: mekanismgenerators:fission_reactor_logic_adapter}
     rewards:
@@ -614,8 +690,16 @@ quests:
     x: 2.5
     y: 2.5
     dependencies: [mekanismgenerators_fission_reactor_casing_fission_reactor_logic_adapter]
-    title: {fr: "Port de réacteur à fission", en: "Fission Reactor Port"}
-    todo_text: "Port de réacteur à fission : quête découpée de « Le réacteur à fission », texte à écrire"
+    title: {fr: "Les ports à fission", en: "The fission ports"}
+    description:
+      fr:
+        - "Les &eports de réacteur à fission&r font passer combustible, fluide de refroidissement, déchets et vapeur."
+        - ""
+        - "Prévoyez au moins une entrée et une sortie pour chaque flux, et raccordez-les avant le démarrage."
+      en:
+        - "The &efission reactor ports&r carry fuel, coolant, waste and steam."
+        - ""
+        - "Plan at least one input and one output for each flow, and hook them up before starting."
     tasks:
       - {type: item, item: mekanismgenerators:fission_reactor_port, count: 4}
     rewards:
@@ -668,8 +752,16 @@ quests:
     y: 3.5
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Carte de configuration", en: "Configuration Card"}
-    todo_text: "Carte de configuration : quête découpée de « Le lecteur de réseau », texte à écrire"
+    title: {fr: "La carte de configuration", en: "The configuration card"}
+    description:
+      fr:
+        - "La &ecarte de configuration&r copie les réglages d'une machine pour les coller sur une autre."
+        - ""
+        - "Utile quand vous alignez dix machines identiques : réglez la première, puis dupliquez."
+      en:
+        - "The &econfiguration card&r copies one machine's settings so you can paste them onto another."
+        - ""
+        - "Handy when you line up ten identical machines: set the first one, then duplicate."
     tasks:
       - {type: item, item: mekanism:configuration_card}
     rewards:
@@ -760,8 +852,16 @@ quests:
     x: 12
     y: -2.5
     dependencies: [mekanism_painting_machine]
-    title: {fr: "Base de Teinture", en: "Dye Base"}
-    todo_text: "Base de Teinture : quête découpée de « La machine à peindre », texte à écrire"
+    title: {fr: "La base de teinture", en: "The dye base"}
+    description:
+      fr:
+        - "La &ebase de teinture&r est l'ingrédient commun de tous les pigments de Mekanism."
+        - ""
+        - "Faites-en une réserve : chaque couleur que vous voudrez produire en demandera."
+      en:
+        - "The &edye base&r is the shared ingredient of every Mekanism pigment."
+        - ""
+        - "Keep a stock: every color you want to produce will need some."
     tasks:
       - {type: item, item: mekanism:dye_base, count: 16}
     rewards:
@@ -816,8 +916,16 @@ quests:
     x: 9
     y: 2.5
     dependencies: [mekanismgenerators_turbine_casing]
-    title: {fr: "Vanne de Turbine", en: "Turbine Valve"}
-    todo_text: "Vanne de Turbine : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "La vanne de turbine", en: "The turbine valve"}
+    description:
+      fr:
+        - "La &evanne de turbine&r fait entrer la vapeur dans la turbine industrielle."
+        - ""
+        - "Posez-la sur la paroi et reliez-la à votre chaudière par un tuyau adapté."
+      en:
+        - "The &eturbine valve&r lets steam into the industrial turbine."
+        - ""
+        - "Place it on the wall and connect it to your boiler with a suitable pipe."
     tasks:
       - {type: item, item: mekanismgenerators:turbine_valve, count: 2}
     rewards:
@@ -827,8 +935,16 @@ quests:
     x: 9
     y: 3.5
     dependencies: [mekanismgenerators_turbine_casing_turbine_valve]
-    title: {fr: "Ventilation de Turbine", en: "Turbine Vent"}
-    todo_text: "Ventilation de Turbine : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "La ventilation", en: "The turbine vents"}
+    description:
+      fr:
+        - "La &eventilation de turbine&r évacue l'excédent de vapeur pour que la turbine ne se bloque pas."
+        - ""
+        - "Une turbine trop pleine ralentit : prévoyez assez d'évents pour son débit."
+      en:
+        - "The &eturbine vent&r releases excess steam so the turbine does not jam."
+        - ""
+        - "An overfull turbine slows down: plan enough vents for its flow."
     tasks:
       - {type: item, item: mekanismgenerators:turbine_vent, count: 16}
     rewards:
@@ -838,8 +954,16 @@ quests:
     x: 9
     y: 4.5
     dependencies: [mekanismgenerators_turbine_casing_turbine_vent]
-    title: {fr: "Rotor de Turbine", en: "Turbine Rotor"}
-    todo_text: "Rotor de Turbine : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "Le rotor de turbine", en: "The turbine rotor"}
+    description:
+      fr:
+        - "Le &erotor de turbine&r forme l'arbre central, de haut en bas de la structure."
+        - ""
+        - "Empilez-les sur toute la hauteur et accrochez les pales aux rotors."
+      en:
+        - "The &eturbine rotor&r forms the central shaft, from the top to the bottom of the structure."
+        - ""
+        - "Stack them over the full height and attach the blades to the rotors."
     tasks:
       - {type: item, item: mekanismgenerators:turbine_rotor}
     rewards:
@@ -849,8 +973,16 @@ quests:
     x: 9
     y: 5.5
     dependencies: [mekanismgenerators_turbine_casing_turbine_rotor]
-    title: {fr: "Pale de Turbine", en: "Turbine Blade"}
-    todo_text: "Pale de Turbine : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "Les pales de turbine", en: "The turbine blades"}
+    description:
+      fr:
+        - "La &epale de turbine&r capte la poussée de la vapeur et fait tourner l'arbre."
+        - ""
+        - "Plus vous en placez, plus la turbine absorbe de vapeur et produit d'énergie."
+      en:
+        - "The &eturbine blade&r catches the steam's push and spins the shaft."
+        - ""
+        - "The more you place, the more steam the turbine absorbs and the more energy it makes."
     tasks:
       - {type: item, item: mekanismgenerators:turbine_blade, count: 2}
     rewards:
@@ -860,8 +992,16 @@ quests:
     x: 8
     y: 5.5
     dependencies: [mekanismgenerators_turbine_casing_turbine_blade]
-    title: {fr: "Complexe de Rotation", en: "Rotational Complex"}
-    todo_text: "Complexe de Rotation : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "Le complexe de rotation", en: "The rotational complex"}
+    description:
+      fr:
+        - "Le &ecomplexe de rotation&r relie l'arbre de la turbine à ses bobines."
+        - ""
+        - "Placez-le au centre de la structure : il transmet le mouvement à la génération d'énergie."
+      en:
+        - "The &erotational complex&r links the turbine shaft to its coils."
+        - ""
+        - "Place it at the center of the structure: it passes the motion on to power generation."
     tasks:
       - {type: item, item: mekanismgenerators:rotational_complex}
     rewards:
@@ -871,8 +1011,16 @@ quests:
     x: 8
     y: 6.5
     dependencies: [mekanismgenerators_turbine_casing_rotational_complex]
-    title: {fr: "Bobine électromagnétique", en: "Electromagnetic Coil"}
-    todo_text: "Bobine électromagnétique : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "La bobine électromagnétique", en: "The electromagnetic coil"}
+    description:
+      fr:
+        - "La &ebobine électromagnétique&r transforme la rotation en électricité."
+        - ""
+        - "Posez-en autour du complexe de rotation : l'énergie produite dépend du nombre de bobines."
+      en:
+        - "The &eelectromagnetic coil&r turns rotation into electricity."
+        - ""
+        - "Place them around the rotational complex: the energy produced depends on the number of coils."
     tasks:
       - {type: item, item: mekanismgenerators:electromagnetic_coil}
     rewards:
@@ -882,8 +1030,16 @@ quests:
     x: 13.5
     y: 7
     dependencies: [mekanismgenerators_turbine_casing_electromagnetic_coil]
-    title: {fr: "Disperseur de pression", en: "Pressure Disperser"}
-    todo_text: "Disperseur de pression : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "Le disperseur de pression", en: "The pressure disperser"}
+    description:
+      fr:
+        - "Le &edisperseur de pression&r répartit la vapeur sur toute la largeur de la turbine."
+        - ""
+        - "Placez-les en plateau sous les pales, sans trou, pour que toute la vapeur serve."
+      en:
+        - "The &epressure disperser&r spreads steam across the full width of the turbine."
+        - ""
+        - "Lay them as a plate under the blades, without gaps, so all the steam gets used."
     tasks:
       - {type: item, item: mekanism:pressure_disperser, count: 8}
     rewards:
@@ -893,8 +1049,16 @@ quests:
     x: 15
     y: 1.5
     dependencies: [mekanismgenerators_turbine_casing_pressure_disperser]
-    title: {fr: "Verre structurel", en: "Structural Glass"}
-    todo_text: "Verre structurel : quête découpée de « La turbine industrielle », texte à écrire"
+    title: {fr: "Le verre de la turbine", en: "The turbine glass"}
+    description:
+      fr:
+        - "Le &everre structurel&r ferme la turbine et laisse voir les pales tourner."
+        - ""
+        - "Il compte comme paroi : n'en mettez qu'aux endroits où vous voulez regarder."
+      en:
+        - "The &estructural glass&r closes the turbine and lets you see the blades turn."
+        - ""
+        - "It counts as a wall: only place it where you want to look in."
     tasks:
       - {type: item, item: mekanism:structural_glass, count: 12}
     rewards:
@@ -928,8 +1092,16 @@ quests:
     y: 1.5
     hidden_lines: [mekanism_boiler_casing]
     dependencies: [mekanism_boiler_casing]
-    title: {fr: "Verre structurel", en: "Structural Glass"}
-    todo_text: "Verre structurel : quête découpée de « La chaudière thermoélectrique », texte à écrire"
+    title: {fr: "Le verre de la chaudière", en: "The boiler glass"}
+    description:
+      fr:
+        - "Le &everre structurel&r permet de voir le niveau d'eau et de vapeur dans la chaudière thermoélectrique."
+        - ""
+        - "Il remplace un bloc de paroi : posez-le sur une face pour surveiller le remplissage."
+      en:
+        - "The &estructural glass&r lets you see the water and steam levels in the thermoelectric boiler."
+        - ""
+        - "It replaces a wall block: put it on one face to monitor the filling."
     tasks:
       - {type: item, item: mekanism:structural_glass, count: 6}
     rewards:
@@ -939,8 +1111,16 @@ quests:
     x: 22
     y: 1.5
     dependencies: [mekanism_boiler_casing_structural_glass]
-    title: {fr: "Vanne de chaudière", en: "Boiler Valve"}
-    todo_text: "Vanne de chaudière : quête découpée de « La chaudière thermoélectrique », texte à écrire"
+    title: {fr: "La vanne de chaudière", en: "The boiler valve"}
+    description:
+      fr:
+        - "La &evanne de chaudière&r fait entrer l'eau et sortir la vapeur."
+        - ""
+        - "Une vanne sert d'entrée d'eau, l'autre de sortie de vapeur : placez-les à des hauteurs adaptées."
+      en:
+        - "The &eboiler valve&r lets water in and steam out."
+        - ""
+        - "One valve serves as the water input, the other as the steam output: place them at suitable heights."
     tasks:
       - {type: item, item: mekanism:boiler_valve, count: 2}
     rewards:
@@ -950,8 +1130,16 @@ quests:
     x: 23
     y: 1.5
     dependencies: [mekanism_boiler_casing_boiler_valve]
-    title: {fr: "Élément de surchauffe", en: "Superheating Element"}
-    todo_text: "Élément de surchauffe : quête découpée de « La chaudière thermoélectrique », texte à écrire"
+    title: {fr: "L'élément de surchauffe", en: "The superheating element"}
+    description:
+      fr:
+        - "L'&eélément de surchauffe&r est la source de chaleur qui transforme l'eau en vapeur."
+        - ""
+        - "Plus la structure en compte, plus elle chauffe vite : alimentez-les avant de lancer la chaudière."
+      en:
+        - "The &esuperheating element&r is the heat source that turns water into steam."
+        - ""
+        - "The more the structure holds, the faster it heats: feed them before starting the boiler."
     tasks:
       - {type: item, item: mekanism:superheating_element}
     rewards:
@@ -961,8 +1149,16 @@ quests:
     x: 23
     y: 0.5
     dependencies: [mekanism_boiler_casing_superheating_element]
-    title: {fr: "Disperseur de pression", en: "Pressure Disperser"}
-    todo_text: "Disperseur de pression : quête découpée de « La chaudière thermoélectrique », texte à écrire"
+    title: {fr: "Le disperseur de chaudière", en: "The boiler disperser"}
+    description:
+      fr:
+        - "Le &edisperseur de pression&r sépare la zone d'eau de la zone de vapeur dans la chaudière."
+        - ""
+        - "Posez-le en plateau complet : un trou et la séparation ne fonctionne plus."
+      en:
+        - "The &epressure disperser&r separates the water zone from the steam zone inside the boiler."
+        - ""
+        - "Lay it as a full plate: with a gap, the separation stops working."
     tasks:
       - {type: item, item: mekanism:pressure_disperser}
     rewards:
@@ -972,8 +1168,16 @@ quests:
     x: 13.5
     y: 1.5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Basic Tier Installer", en: "Basic Tier Installer"}
-    todo_text: "Basic Tier Installer: Tier Installers are used to upgrade various machines into their Factory equivalent."
+    title: {fr: "L'installateur de base", en: "The basic installer"}
+    description:
+      fr:
+        - "L'&einstallateur de niveau de base&r améliore une machine, un câble ou un réservoir vers le palier de base."
+        - ""
+        - "Faites un clic droit sur la machine : elle conserve ses réglages et son contenu."
+      en:
+        - "The &ebasic tier installer&r upgrades a machine, cable or tank to the basic tier."
+        - ""
+        - "Right-click the machine: it keeps its settings and its contents."
     tasks:
       - {type: item, item: mekanism:basic_tier_installer}
     rewards:
@@ -983,8 +1187,16 @@ quests:
     x: 13.5
     y: 3.5
     dependencies: [mekanism_advanced_tier_installer]
-    title: {fr: "Elite Tier Installer", en: "Elite Tier Installer"}
-    todo_text: "Elite Tier Installer: Tier Installers are used to upgrade various machines into their Factory equivalent."
+    title: {fr: "L'installateur élite", en: "The elite installer"}
+    description:
+      fr:
+        - "L'&einstallateur de niveau élite&r fait passer un appareil du palier avancé au palier élite."
+        - ""
+        - "Les machines élite travaillent plus vite et acceptent plus de mises à niveau."
+      en:
+        - "The &eelite tier installer&r takes a device from the advanced tier to the elite tier."
+        - ""
+        - "Elite machines work faster and accept more upgrades."
     tasks:
       - {type: item, item: mekanism:elite_tier_installer}
     rewards:
@@ -994,8 +1206,16 @@ quests:
     x: 13.5
     y: 4.5
     dependencies: [mekanism_elite_tier_installer]
-    title: {fr: "Ultimate Tier Installer", en: "Ultimate Tier Installer"}
-    todo_text: "Ultimate Tier Installer: Tier Installers are used to upgrade various machines into their Factory equivalent."
+    title: {fr: "L'installateur ultime", en: "The ultimate installer"}
+    description:
+      fr:
+        - "L'&einstallateur de niveau ultime&r monte un appareil élite au dernier palier de Mekanism."
+        - ""
+        - "Réservez-le aux machines qui tournent sans arrêt : le gain y est le plus net."
+      en:
+        - "The &eultimate tier installer&r raises an elite device to Mekanism's last tier."
+        - ""
+        - "Keep it for machines that run non-stop: that is where the gain is clearest."
     tasks:
       - {type: item, item: mekanism:ultimate_tier_installer}
     rewards:
@@ -1005,8 +1225,16 @@ quests:
     x: 4.5
     y: 1.5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Basic Energy Cube", en: "Basic Energy Cube"}
-    todo_text: "Basic Energy Cube: You can store 1.60MRF in the Basic Energy Cube."
+    title: {fr: "Le cube énergétique", en: "The energy cube"}
+    description:
+      fr:
+        - "Le &ecube énergétique de base&r stocke de l'énergie et la distribue aux machines voisines."
+        - ""
+        - "Placez-le entre vos générateurs et vos machines : il lisse les pics de consommation."
+      en:
+        - "The &ebasic energy cube&r stores energy and hands it to neighboring machines."
+        - ""
+        - "Put it between your generators and your machines: it smooths out consumption peaks."
     tasks:
       - {type: item, item: mekanism:basic_energy_cube}
     rewards:
@@ -1016,8 +1244,16 @@ quests:
     x: 4.5
     y: 2.5
     dependencies: [mekanism_basic_energy_cube]
-    title: {fr: "Advanced Energy Cube", en: "Advanced Energy Cube"}
-    todo_text: "Advanced Energy Cube: You can store 6.40MRF in the Advanced Energy Cube."
+    title: {fr: "Le cube avancé", en: "The advanced cube"}
+    description:
+      fr:
+        - "Le &ecube d'énergie avancé&r stocke plus et transfère plus vite que le cube de base."
+        - ""
+        - "Réglez chaque face avec le configurateur pour choisir où il reçoit et où il fournit."
+      en:
+        - "The &eadvanced energy cube&r stores more and transfers faster than the basic cube."
+        - ""
+        - "Set each face with the configurator to choose where it receives and where it supplies."
     tasks:
       - {type: item, item: mekanism:advanced_energy_cube}
     rewards:
@@ -1027,8 +1263,16 @@ quests:
     x: 4.5
     y: 3.5
     dependencies: [mekanism_advanced_energy_cube]
-    title: {fr: "Elite Energy Cube", en: "Elite Energy Cube"}
-    todo_text: "Elite Energy Cube: You can store 25.60MRF in the Elite Energy Cube."
+    title: {fr: "Le cube d'élite", en: "The elite cube"}
+    description:
+      fr:
+        - "Le &ecube d'énergie d'élite&r offre une réserve bien plus grande pour une base qui grandit."
+        - ""
+        - "Disposez-en plusieurs côte à côte : ils échangent entre eux sans câble."
+      en:
+        - "The &eelite energy cube&r offers a much larger reserve for a growing base."
+        - ""
+        - "Place several side by side: they exchange with each other without a cable."
     tasks:
       - {type: item, item: mekanism:elite_energy_cube}
     rewards:
@@ -1038,8 +1282,16 @@ quests:
     x: 4.5
     y: 4.5
     dependencies: [mekanism_elite_energy_cube]
-    title: {fr: "Ultimate Energy Cube", en: "Ultimate Energy Cube"}
-    todo_text: "Ultimate Energy Cube: You can store 102.40MRF in the Ultimate Energy Cube."
+    title: {fr: "Le cube ultime", en: "The ultimate cube"}
+    description:
+      fr:
+        - "Le &ecube d'énergie ultime&r est le plus gros accumulateur portable de Mekanism."
+        - ""
+        - "Pour de plus grosses réserves encore, passez à la matrice d'induction."
+      en:
+        - "The &eultimate energy cube&r is Mekanism's largest portable accumulator."
+        - ""
+        - "For even bigger reserves, move on to the induction matrix."
     tasks:
       - {type: item, item: mekanism:ultimate_energy_cube}
     rewards:
@@ -1049,8 +1301,16 @@ quests:
     x: 10.5
     y: 3.5
     dependencies: [mekanism_advanced_universal_cable]
-    title: {fr: "Elite Universal Cable", en: "Elite Universal Cable"}
-    todo_text: "Elite Universal Cable: Elite Universal Cable can transfer 409.60kRF/t. Elite Mechanical Pipe can transfer 8,000mB/t and has an internal buffer of 32,000mB. Elite Pressurized Tube can transfer 64,000mB/t of gas and has an internal buffer of 256,000mB. Elite Logistical Transporter can transfer 64 items/sec and works 4 blocks distance per second."
+    title: {fr: "Les conduits d'élite", en: "The elite conduits"}
+    description:
+      fr:
+        - "Câble, tuyau, tube et transporteur d'élite : chaque réseau passe au palier supérieur."
+        - ""
+        - "Remplacez d'abord les tronçons où ça sature : le gain se voit là où le flux est le plus gros."
+      en:
+        - "Elite cable, pipe, tube and transporter: each network moves up a tier."
+        - ""
+        - "Replace the sections where it saturates first: the gain shows where the flow is biggest."
     tasks:
       - {type: item, item: mekanism:elite_universal_cable}
       - {type: item, item: mekanism:elite_mechanical_pipe}
@@ -1063,8 +1323,16 @@ quests:
     x: 10.5
     y: 4.5
     dependencies: [mekanism_elite_universal_cable]
-    title: {fr: "Ultimate Universal Cable", en: "Ultimate Universal Cable"}
-    todo_text: "Ultimate Universal Cable: Ultimate Universal Cable can transfer 3.27MRF/t. Ultimate Mechanical Pipe can transfer 32,000mB/t and has an internal buffer of 128,000mB. Ultimate Pressurized Tube can transfer 256,000mB/t of gas and has an internal buffer of 1,024,000mB. Ultimate Logistical Transporter can transfer 128 items/sec and works 10 blocks distance per second."
+    title: {fr: "Les conduits ultimes", en: "The ultimate conduits"}
+    description:
+      fr:
+        - "Câble, tuyau, tube et transporteur ultimes : le plus haut débit possible sur chaque réseau."
+        - ""
+        - "Gardez-les pour les artères principales, où passent énergie, fluides et produits chimiques en masse."
+      en:
+        - "Ultimate cable, pipe, tube and transporter: the highest throughput possible on each network."
+        - ""
+        - "Keep them for the main arteries, where energy, fluids and chemicals pass in bulk."
     tasks:
       - {type: item, item: mekanism:ultimate_universal_cable}
       - {type: item, item: mekanism:ultimate_mechanical_pipe}
@@ -1077,8 +1345,16 @@ quests:
     x: 19.5
     y: 3.5
     dependencies: [mekanism_advanced_fluid_tank]
-    title: {fr: "Elite Fluid Tank", en: "Elite Fluid Tank"}
-    todo_text: "Elite Fluid Tank: You can store 128,000mB in the Elite Fluid Tank."
+    title: {fr: "Le réservoir d'élite", en: "The elite fluid tank"}
+    description:
+      fr:
+        - "Le &eréservoir de liquide d'élite&r contient bien plus de fluide que le modèle avancé."
+        - ""
+        - "Empilez-les en colonne : ils partagent leur contenu et se vident par le bas."
+      en:
+        - "The &eelite fluid tank&r holds far more fluid than the advanced model."
+        - ""
+        - "Stack them in a column: they share their contents and empty from the bottom."
     tasks:
       - {type: item, item: mekanism:elite_fluid_tank}
     rewards:
@@ -1088,8 +1364,16 @@ quests:
     x: 19.5
     y: 4.5
     dependencies: [mekanism_elite_fluid_tank]
-    title: {fr: "Ultimate Fluid Tank", en: "Ultimate Fluid Tank"}
-    todo_text: "Ultimate Fluid Tank: You can store 256,000mB in the Ultimate Fluid Tank."
+    title: {fr: "Le réservoir ultime", en: "The ultimate fluid tank"}
+    description:
+      fr:
+        - "Le &eréservoir de fluide ultime&r est la plus grande cuve de Mekanism pour l'eau, la lave et le reste."
+        - ""
+        - "Un seul suffit souvent pour alimenter toute une usine pendant longtemps."
+      en:
+        - "The &eultimate fluid tank&r is Mekanism's biggest vat for water, lava and the rest."
+        - ""
+        - "A single one is often enough to feed a whole factory for a long time."
     tasks:
       - {type: item, item: mekanism:ultimate_fluid_tank}
     rewards:
@@ -1099,8 +1383,16 @@ quests:
     x: 7.5
     y: 1.5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Basic Chemical Tank", en: "Basic Chemical Tank"}
-    todo_text: "Basic Chemical Tank: You can store 64,000mB of gas in the Basic Chemical Tank."
+    title: {fr: "Le réservoir chimique", en: "The chemical tank"}
+    description:
+      fr:
+        - "Le &eréservoir chimique basique&r stocke gaz, boues, pigments et substances d'infusion."
+        - ""
+        - "Il ne contient qu'un type de produit à la fois : un réservoir par produit."
+      en:
+        - "The &ebasic chemical tank&r stores gases, slurries, pigments and infusion substances."
+        - ""
+        - "It holds one kind of chemical at a time: one tank per chemical."
     tasks:
       - {type: item, item: mekanism:basic_chemical_tank}
     rewards:
@@ -1110,8 +1402,16 @@ quests:
     x: 7.5
     y: 3.5
     dependencies: [mekanism_advanced_chemical_tank]
-    title: {fr: "Elite Chemical Tank", en: "Elite Chemical Tank"}
-    todo_text: "Elite Chemical Tank: You can store 1,024,000mB of gas in the Elite Chemical Tank."
+    title: {fr: "Le réservoir chimique d'élite", en: "The elite chemical tank"}
+    description:
+      fr:
+        - "Le &eréservoir chimique d'élite&r conserve bien plus de produit que les modèles précédents."
+        - ""
+        - "Placez-le près des machines qui consomment le plus de gaz, comme les générateurs."
+      en:
+        - "The &eelite chemical tank&r keeps far more chemical than the previous models."
+        - ""
+        - "Put it near the machines that burn the most gas, such as generators."
     tasks:
       - {type: item, item: mekanism:elite_chemical_tank}
     rewards:
@@ -1121,8 +1421,16 @@ quests:
     x: 7.5
     y: 4.5
     dependencies: [mekanism_elite_chemical_tank]
-    title: {fr: "Ultimate Chemical Tank", en: "Ultimate Chemical Tank"}
-    todo_text: "Ultimate Chemical Tank: You can store 8,192,000mB of gas in the Ultimate Chemical Tank."
+    title: {fr: "Le réservoir chimique ultime", en: "The ultimate chemical tank"}
+    description:
+      fr:
+        - "Le &eréservoir chimique ultime&r est la plus grande réserve de produits chimiques de Mekanism."
+        - ""
+        - "Un grand stock tampon évite que vos chaînes de production ne s'arrêtent à vide."
+      en:
+        - "The &eultimate chemical tank&r is Mekanism's largest chemical reserve."
+        - ""
+        - "A large buffer stops your production lines from running dry."
     tasks:
       - {type: item, item: mekanism:ultimate_chemical_tank}
     rewards:
@@ -1133,8 +1441,16 @@ quests:
     y: 5
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
-    title: {fr: "Electrolytic Breathing Unit", en: "Electrolytic Breathing Unit"}
-    todo_text: "Electrolytic Breathing Unit: Uses electrolysis to create breathable oxygen from water. Will also fill a jetpack module with hydrogen when necessary."
+    title: {fr: "Respirer sous l'eau", en: "Breathing underwater"}
+    description:
+      fr:
+        - "Le module &eunité de respiration électrolytique&r de la MekaSuit permet de respirer sous l'eau."
+        - ""
+        - "Il consomme de l'énergie de l'armure : gardez-la chargée avant de plonger."
+      en:
+        - "The MekaSuit's &eelectrolytic breathing unit&r module lets you breathe underwater."
+        - ""
+        - "It draws energy from the armor: keep it charged before diving."
     tasks:
       - {type: item, item: mekanism:module_electrolytic_breathing_unit}
     rewards:
@@ -1145,8 +1461,16 @@ quests:
     y: 6
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
-    title: {fr: "Module Charge Distribution Unit", en: "Module Charge Distribution Unit"}
-    todo_text: "Module Charge Distribution Unit: Evenly distributes charge throughout all worn MekaSuit armor."
+    title: {fr: "Recharger en marchant", en: "Charging on the move"}
+    description:
+      fr:
+        - "Le module &eunité de distribution de charge&r recharge vos objets d'énergie avec la batterie de l'armure."
+        - ""
+        - "Pratique en expédition : votre équipement reste prêt sans retourner à la base."
+      en:
+        - "The &echarge distribution unit&r module recharges your powered items from the armor's battery."
+        - ""
+        - "Handy on expeditions: your gear stays ready without going back to base."
     tasks:
       - {type: item, item: mekanism:module_charge_distribution_unit}
     rewards:
@@ -1156,8 +1480,16 @@ quests:
     x: 20.5
     y: -1.5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Configurator", en: "Configurator"}
-    todo_text: "Configurator: The Configurator is the configuration tool for Mekanism machines and pipes."
+    title: {fr: "Le configurateur", en: "The configurator"}
+    description:
+      fr:
+        - "Le &econfigurateur&r règle chaque face d'une machine : entrée, sortie ou rien."
+        - ""
+        - "Il sert aussi de clé pour tourner ou démonter vos blocs : gardez-le toujours dans votre barre rapide."
+      en:
+        - "The &econfigurator&r sets each face of a machine: input, output or nothing."
+        - ""
+        - "It also works as a wrench to rotate or dismantle your blocks: always keep it in your hotbar."
     tasks:
       - {type: item, item: mekanism:configurator}
     rewards:
@@ -1167,8 +1499,16 @@ quests:
     x: 19
     y: -1.5
     dependencies: [mekanism_configurator, mekanism_atomic_disassembler]
-    title: {fr: "Meka Tool", en: "Meka Tool"}
-    todo_text: "Meka Tool: The Meka-Tool is a multi-use tool item. It has almost no use default but can have Modules installed to give it a wide range of functions. While the Configurator is required to craft the Meka-Tool, It does not have that functionality."
+    title: {fr: "L'outil Meka", en: "The Meka-Tool"}
+    description:
+      fr:
+        - "L'&eoutil Meka&r est un outil multifonction qui mine, combat et coupe, selon les modules installés."
+        - ""
+        - "Il consomme de l'énergie : rechargez-le et ajoutez des modules dans la station de modification."
+      en:
+        - "The &eMeka-Tool&r is a multi-purpose tool that mines, fights and chops, depending on the installed modules."
+        - ""
+        - "It uses energy: recharge it and add modules in the modification station."
     tasks:
       - {type: item, item: mekanism:meka_tool}
     rewards:
@@ -1178,9 +1518,17 @@ quests:
     x: 6.5
     y: -3
     dependencies: [mekanism_pellet_polonium]
-    title: {fr: "Qio Drive Array", en: "Qio Drive Array"}
+    title: {fr: "Le serveur de stockage", en: "The storage server"}
+    description:
+      fr:
+        - "Le &eserveur du OQO&r accueille des disques et centralise tous vos objets dans un seul réseau."
+        - ""
+        - "Reliez-y un tableau de bord pour retrouver n'importe quel objet sans fouiller vos coffres."
+      en:
+        - "The &eQIO drive array&r holds drives and centralizes all your items in a single network."
+        - ""
+        - "Connect a dashboard to it to find any item without digging through your chests."
     icon: mekanism:qio_drive_array
-    todo_text: "Qio Drive Array: QIO is a way of storing large amounts of items that can be stored, searched, and accessed remotely in late game."
     tasks:
       - {type: item, item: mekanism:qio_drive_array}
       - {type: item, item: mekanism:qio_dashboard}
@@ -1191,8 +1539,16 @@ quests:
     x: 8
     y: -3
     dependencies: [mekanism_qio_drive_array]
-    title: {fr: "Qio Drive Base", en: "Qio Drive Base"}
-    todo_text: "Qio Drive Base: In this basic QIO Drive, you can store 16k items for 128 different types."
+    title: {fr: "Le disque de base", en: "The base drive"}
+    description:
+      fr:
+        - "Le &edisque OQO&r est le premier support de stockage que le serveur sait lire."
+        - ""
+        - "Insérez-le dans le serveur : c'est lui qui fixe la place disponible."
+      en:
+        - "The &eQIO drive&r is the first storage medium the array can read."
+        - ""
+        - "Insert it into the array: it sets the available room."
     tasks:
       - {type: item, item: mekanism:qio_drive_base}
     rewards:
@@ -1202,8 +1558,16 @@ quests:
     x: 9
     y: -3
     dependencies: [mekanism_qio_drive_base]
-    title: {fr: "Qio Drive Hyper Dense", en: "Qio Drive Hyper Dense"}
-    todo_text: "Qio Drive Hyper Dense: In the Hyper-Dense QIO Drive, you can store 128k items for 256 different types."
+    title: {fr: "Le disque hyper-dense", en: "The hyper-dense drive"}
+    description:
+      fr:
+        - "Le &edisque OQO hyper-dense&r garde nettement plus d'objets que le disque de base."
+        - ""
+        - "Remplacez les disques pleins par celui-ci sans rien perdre : l'ancien peut servir ailleurs."
+      en:
+        - "The &ehyper-dense QIO drive&r keeps noticeably more items than the base drive."
+        - ""
+        - "Swap full drives for this one without losing anything: the old one can be reused elsewhere."
     tasks:
       - {type: item, item: mekanism:qio_drive_hyper_dense}
     rewards:
@@ -1213,8 +1577,16 @@ quests:
     x: 10
     y: -3
     dependencies: [mekanism_qio_drive_hyper_dense]
-    title: {fr: "Qio Drive Time Dilating", en: "Qio Drive Time Dilating"}
-    todo_text: "Qio Drive Time Dilating: In the Time-Dilating QIO Drive, you can store 1048k items for 1024 different types."
+    title: {fr: "Le disque dilateur", en: "The time-dilating drive"}
+    description:
+      fr:
+        - "Le &edisque OQO dilateur de temps&r offre une capacité encore bien supérieure."
+        - ""
+        - "Idéal pour les stocks de matériaux : un seul disque suffit à ranger des piles de blocs."
+      en:
+        - "The &etime-dilating QIO drive&r offers an even greater capacity."
+        - ""
+        - "Ideal for material stocks: a single drive is enough to store stacks of blocks."
     tasks:
       - {type: item, item: mekanism:qio_drive_time_dilating}
     rewards:
@@ -1224,8 +1596,16 @@ quests:
     x: 11
     y: -3
     dependencies: [mekanism_qio_drive_time_dilating]
-    title: {fr: "Qio Drive Supermassive", en: "Qio Drive Supermassive"}
-    todo_text: "Qio Drive Supermassive: In the Supermassive QIO Drive, you can store 16 billion items for 8192 different types."
+    title: {fr: "Le disque supermassif", en: "The supermassive drive"}
+    description:
+      fr:
+        - "Le &edisque OQO supermassif&r est le plus grand support de stockage de Mekanism."
+        - ""
+        - "Une fois en place, votre base devient presque impossible à remplir."
+      en:
+        - "The &esupermassive QIO drive&r is Mekanism's biggest storage medium."
+        - ""
+        - "Once it is in place, your base becomes almost impossible to fill."
     tasks:
       - {type: item, item: mekanism:qio_drive_supermassive}
     rewards:
@@ -1235,8 +1615,16 @@ quests:
     x: 5.5
     y: 5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Radioactive Waste Barrel", en: "Radioactive Waste Barrel"}
-    todo_text: "Radioactive Waste Barrel: Radioactive Waste Barrels are used to store radioactive materials. They delete their contents at a rate of 1 mB per second (20 ticks). You can store 512,000mB in it."
+    title: {fr: "Le baril de déchets", en: "The waste barrel"}
+    description:
+      fr:
+        - "Le &ebaril de déchets radioactifs&r stocke les déchets nucléaires en sécurité."
+        - ""
+        - "Les déchets s'y désintègrent lentement avec le temps : laissez-les reposer plutôt que de les jeter."
+      en:
+        - "The &eradioactive waste barrel&r stores nuclear waste safely."
+        - ""
+        - "The waste slowly decays inside over time: let it rest rather than dumping it."
     tasks:
       - {type: item, item: mekanism:radioactive_waste_barrel}
     rewards:
@@ -1246,8 +1634,16 @@ quests:
     x: 16
     y: -1.5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Upgrade Speed", en: "Upgrade Speed"}
-    todo_text: "Upgrade Speed: The Speed Upgrade make them process items faster. The Energy Upgrade increases the power capacity of a Mekanism machine, as well as reduce its power consumption per tick. The Filter Upgrade separates Water from Heavy Water. Its only use is in the Electric Pump. The Muffling Upgrade reduces noise from Mekanism machinery. The Gas Upgrade increases the efficiency of gas-based Mekanism machinery. The Anchor Upgrade ensures that a Mekanism machine block stays chunkloaded."
+    title: {fr: "Les mises à niveau", en: "The upgrades"}
+    description:
+      fr:
+        - "Les &emises à niveau&r de vitesse, d'énergie, de filtre, d'étouffement et d'ancrage se glissent dans l'onglet d'une machine."
+        - ""
+        - "Vitesse accélère le travail, énergie réduit la consommation : posez les deux ensemble pour compenser."
+      en:
+        - "The speed, energy, filter, muffling and anchor &eupgrades&r slot into a machine's upgrade tab."
+        - ""
+        - "Speed makes the work faster, energy cuts consumption: install both together to balance out."
     tasks:
       - {type: item, item: mekanism:upgrade_speed, count: 8}
       - {type: item, item: mekanism:upgrade_energy, count: 8}
@@ -1262,8 +1658,16 @@ quests:
     x: 7.5
     y: -4
     dependencies: [mekanism_qio_drive_array]
-    title: {fr: "Qio Importer", en: "Qio Importer"}
-    todo_text: "Qio Importer: QIO Importers are attached to a block with inventory and wirelessly transmit their contents to a drive array. The importer must be set to the same frequency as the drive array."
+    title: {fr: "Entrer et sortir du OQO", en: "In and out of the QIO"}
+    description:
+      fr:
+        - "L'&eimporteur&r, l'&eexporteur&r et l'adaptateur redstone du OQO connectent le stockage au reste de l'usine."
+        - ""
+        - "Réglez des filtres pour ne sortir que ce que la machine consomme : le stock reste en ordre."
+      en:
+        - "The &eimporter&r, &eexporter&r and redstone adapter of the QIO link storage to the rest of the factory."
+        - ""
+        - "Set filters so only what the machine consumes comes out: the stock stays in order."
     tasks:
       - {type: item, item: mekanism:qio_importer}
       - {type: item, item: mekanism:qio_exporter}
@@ -1275,8 +1679,16 @@ quests:
     x: -3
     y: -1.5
     dependencies: [mekanism_chemical_crystallizer]
-    title: {fr: "Antiprotonic Nucleosynthesizer", en: "Antiprotonic Nucleosynthesizer"}
-    todo_text: "Antiprotonic Nucleosynthesizer: The Antiprotonic Nucleosynthesizer is used to transform an item into another using Antimatter."
+    title: {fr: "Le nucléosynthétiseur", en: "The nucleosynthesizer"}
+    description:
+      fr:
+        - "Le &enucléosynthétiseur antiprotonique&r transforme un objet en un autre à l'aide d'antimatière."
+        - ""
+        - "Il consomme énormément d'énergie : sa recette ne vaut que pour les produits les plus rares."
+      en:
+        - "The &eantiprotonic nucleosynthesizer&r turns one item into another using antimatter."
+        - ""
+        - "It uses an enormous amount of energy: its recipe is only worthwhile for the rarest products."
     tasks:
       - {type: item, item: mekanism:antiprotonic_nucleosynthesizer}
     rewards:
@@ -1287,8 +1699,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Energized Smelter", en: "Energized Smelter"}
-    todo_text: "Energized Smelter: The energized smelter is your basic electric furnace that uses energy instead of fuel to smelt items."
+    title: {fr: "La fonderie électrique", en: "The electric smelter"}
+    description:
+      fr:
+        - "La &efonderie électrique&r cuit minerais et aliments sans charbon, avec de l'électricité seulement."
+        - ""
+        - "Branchez-la à un câble et mettez-en plusieurs pour traiter vos lots de minerai."
+      en:
+        - "The &eenergized smelter&r cooks ores and food without coal, on electricity alone."
+        - ""
+        - "Plug it into a cable and set up several to handle your ore batches."
     tasks:
       - {type: item, item: mekanism:energized_smelter}
     rewards:
@@ -1299,8 +1719,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Purification Chamber", en: "Purification Chamber"}
-    todo_text: "Purification Chamber: The Purification Chamber uses oxygen to refine Ores and shards into clumps."
+    title: {fr: "La chambre de purification", en: "The purification chamber"}
+    description:
+      fr:
+        - "La &echambre de purification&r traite un minerai avec de l'oxygène pour en tirer des amas."
+        - ""
+        - "C'est le deuxième palier du traitement du minerai : mettez-la derrière la chambre d'enrichissement."
+      en:
+        - "The &epurification chamber&r treats an ore with oxygen to get clumps from it."
+        - ""
+        - "It is the second tier of ore processing: put it after the enrichment chamber."
     tasks:
       - {type: item, item: mekanism:purification_chamber}
     rewards:
@@ -1312,8 +1740,16 @@ quests:
     size: 1.5
     dependencies: [mekanism_steel_casing]
     hidden_lines: [mekanism_steel_casing]
-    title: {fr: "Metallurgic Infuser", en: "Metallurgic Infuser"}
-    todo_text: "Metallurgic Infuser: The Metallurgic Infuser is a machine used to create alloys."
+    title: {fr: "L'infuseur métallurgique", en: "The metallurgic infuser"}
+    description:
+      fr:
+        - "L'&einfuseur métallurgique&r mêle un lingot ou une poudre à un additif comme le carbone ou la redstone."
+        - ""
+        - "C'est ainsi que naissent les alliages de Mekanism, à commencer par l'acier."
+      en:
+        - "The &emetallurgic infuser&r mixes an ingot or dust with an additive such as carbon or redstone."
+        - ""
+        - "This is how Mekanism's alloys are born, starting with steel."
     tasks:
       - {type: item, item: mekanism:metallurgic_infuser}
     rewards:
@@ -1324,8 +1760,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Enrichment Chamber", en: "Enrichment Chamber"}
-    todo_text: "Enrichment Chamber: The Enrichment Chamber is used to turn Coal or Charcoal into Compressed Carbon, Redstone into Compressed Redstone, Diamond into Compressed Diamond and Refined Obsidian Dust into Compressed Obsidian, all for use in the Metallurgic Infuser."
+    title: {fr: "La chambre d'enrichissement", en: "The enrichment chamber"}
+    description:
+      fr:
+        - "La &echambre d'enrichissement&r double le rendement d'un minerai en le broyant en poudre."
+        - ""
+        - "Premier maillon de la chaîne de traitement : c'est celle que vous construirez en premier."
+      en:
+        - "The &eenrichment chamber&r doubles an ore's yield by grinding it into dust."
+        - ""
+        - "First link of the processing chain: this is the one you will build first."
     tasks:
       - {type: item, item: mekanism:enrichment_chamber}
     rewards:
@@ -1336,8 +1780,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Combiner", en: "Combiner"}
-    todo_text: "Combiner: The Combiner allows you to create an ore block. You can use this machine to automate the production of Steel Casing."
+    title: {fr: "Le combineur", en: "The combiner"}
+    description:
+      fr:
+        - "Le &ecombineur&r fusionne une poudre avec un autre matériau, par exemple pour refaire du minerai."
+        - ""
+        - "Mettez un matériau de base comme la pierre en second ingrédient."
+      en:
+        - "The &ecombiner&r fuses a dust with another material, for example to remake ore."
+        - ""
+        - "Put a base material such as stone in as the second ingredient."
     tasks:
       - {type: item, item: mekanism:combiner}
     rewards:
@@ -1348,8 +1800,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Crusher", en: "Crusher"}
-    todo_text: "Crusher: The Crusher is used to crushes. Yep."
+    title: {fr: "Le broyeur", en: "The crusher"}
+    description:
+      fr:
+        - "Le &ebroyeur&r réduit lingots, minerais et blocs en poudre ou en gravats."
+        - ""
+        - "C'est la machine la plus simple à placer : une petite rangée de broyeurs suffit tôt."
+      en:
+        - "The &ecrusher&r reduces ingots, ores and blocks to dust or rubble."
+        - ""
+        - "It is the easiest machine to place: a small row of crushers is enough early on."
     tasks:
       - {type: item, item: mekanism:crusher}
     rewards:
@@ -1359,8 +1819,16 @@ quests:
     x: 3
     y: -2
     dependencies: [mekanism_hdpe_sheet]
-    title: {fr: "Solar Neutron Activator", en: "Solar Neutron Activator"}
-    todo_text: "Solar Neutron Activator: The Solar Neutron Activator directs the neutron radiation of the sun into its internal reservoir, allowing for the slow creation of various isotopes."
+    title: {fr: "L'activateur solaire", en: "The solar neutron activator"}
+    description:
+      fr:
+        - "L'&eactivateur à neutrons solaires&r transmute certains gaz avec la lumière du ciel."
+        - ""
+        - "Placez-le à ciel ouvert, en plein jour : sans soleil, il ne fait rien."
+      en:
+        - "The &esolar neutron activator&r transmutes certain gases using the light of the sky."
+        - ""
+        - "Place it under open sky, in daylight: without the sun, it does nothing."
     tasks:
       - {type: item, item: mekanism:solar_neutron_activator}
     rewards:
@@ -1372,8 +1840,16 @@ quests:
     size: 1.5
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Digital Miner", en: "Digital Miner"}
-    todo_text: "Digital Miner: The Digital Miner can be configured to mine ores only within a certain area. It can also be set to silk touch ores, but this results in higher power consumption."
+    title: {fr: "Le mineur digital", en: "The digital miner"}
+    description:
+      fr:
+        - "Le &emineur digital&r creuse seul une zone que vous définissez et trie ce qu'il trouve."
+        - ""
+        - "Réglez la zone et les filtres, branchez un coffre derrière : il fait le travail tout seul."
+      en:
+        - "The &edigital miner&r digs on its own in an area you define and sorts what it finds."
+        - ""
+        - "Set the area and the filters, put a chest behind it: it does the job by itself."
     tasks:
       - {type: item, item: mekanism:digital_miner}
     rewards:
@@ -1384,8 +1860,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Electrolytic Separator", en: "Electrolytic Separator"}
-    todo_text: "Electrolytic Separator: The Electrolytic Separator sends controlled amounts of direct current into a fluid, causing the atoms in the fluid to break their bonds. You can obtain, for example, oxygen and hydrogen from water."
+    title: {fr: "Le séparateur électrolytique", en: "The electrolytic separator"}
+    description:
+      fr:
+        - "Le &eséparateur électrolytique&r scinde l'eau en hydrogène et en oxygène."
+        - ""
+        - "Il traite aussi la saumure en sodium et chlore : de quoi nourrir toute la chimie de Mekanism."
+      en:
+        - "The &eelectrolytic separator&r splits water into hydrogen and oxygen."
+        - ""
+        - "It also processes brine into sodium and chlorine: enough to feed all of Mekanism's chemistry."
     tasks:
       - {type: item, item: mekanism:electrolytic_separator}
     rewards:
@@ -1396,8 +1880,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Precision Sawmill", en: "Precision Sawmill"}
-    todo_text: "Precision Sawmill: The Precision Sawmill is used for reclaiming wood from wooden items and turn logs into planks."
+    title: {fr: "La scierie de précision", en: "The precision sawmill"}
+    description:
+      fr:
+        - "La &escierie de précision&r débite le bois en planches et récupère des sous-produits."
+        - ""
+        - "Elle rend plus de planches que l'établi : parfaite pour une grosse construction."
+      en:
+        - "The &eprecision sawmill&r cuts wood into planks and recovers byproducts."
+        - ""
+        - "It yields more planks than the crafting table: perfect for a big build."
     tasks:
       - {type: item, item: mekanism:precision_sawmill}
     rewards:
@@ -1407,8 +1899,16 @@ quests:
     x: 0
     y: -1.5
     dependencies: [mekanism_steel_casing, magnetosphere:processeur]
-    title: {fr: "Chemical Dissolution Chamber", en: "Chemical Dissolution Chamber"}
-    todo_text: "Chemical Dissolution Chamber: The Chemical Dissolution Chamber turns raw ores into slurry or Fluorite and Hydrofluoric Acid using Sulfuric Acid."
+    title: {fr: "La chambre de dissolution", en: "The dissolution chamber"}
+    description:
+      fr:
+        - "La &echambre de dissolution chimique&r dissout un minerai dans de l'acide pour en faire une boue."
+        - ""
+        - "C'est le début de la chaîne de traitement la plus rentable : elle demande de l'acide sulfurique."
+      en:
+        - "The &echemical dissolution chamber&r dissolves an ore in acid to make a slurry."
+        - ""
+        - "It starts the most profitable processing chain: it needs sulfuric acid."
     tasks:
       - {type: item, item: mekanism:chemical_dissolution_chamber}
     rewards:
@@ -1418,8 +1918,16 @@ quests:
     x: -1.5
     y: -2
     dependencies: [mekanism_steel_casing]
-    title: {fr: "Chemical Washer", en: "Chemical Washer"}
-    todo_text: "Chemical Washer: The Chemical Washer turns Slurry into Clean Slurry using Water."
+    title: {fr: "La laveuse chimique", en: "The chemical washer"}
+    description:
+      fr:
+        - "La &elaveuse chimique&r nettoie la boue sale avec de l'eau pour la rendre propre."
+        - ""
+        - "Placez-la juste après la chambre de dissolution et reliez-la à votre réseau d'eau."
+      en:
+        - "The &echemical washer&r cleans dirty slurry with water to make it clean."
+        - ""
+        - "Place it right after the dissolution chamber and connect it to your water network."
     tasks:
       - {type: item, item: mekanism:chemical_washer}
     rewards:
@@ -1429,8 +1937,16 @@ quests:
     x: -1.5
     y: 0
     dependencies: [mekanism_steel_casing]
-    title: {fr: "Chemical Crystallizer", en: "Chemical Crystallizer"}
-    todo_text: "Chemical Crystallizer: The Chemical Crystallizer turns Clean Slurry into Crystals and Lithium into Lithium Dust. You can turn Antimatter into Antimatter Pellet."
+    title: {fr: "Le cristalliseur chimique", en: "The chemical crystallizer"}
+    description:
+      fr:
+        - "Le &ecristalliseur chimique&r tire des cristaux d'une boue propre."
+        - ""
+        - "C'est la dernière étape de la chaîne de minerai : le rendement y est le plus haut."
+      en:
+        - "The &echemical crystallizer&r pulls crystals out of a clean slurry."
+        - ""
+        - "It is the last step of the ore chain: the yield is highest there."
     tasks:
       - {type: item, item: mekanism:chemical_crystallizer}
     rewards:
@@ -1441,8 +1957,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Isotopic Centrifuge", en: "Isotopic Centrifuge"}
-    todo_text: "Isotopic Centrifuge: The Isotopic Centrifuge is used with a Fission Reactor, wither processing Uranium Hexafluoride into Fissile Fuel, OR processing Nuclear Waste into Plutonium."
+    title: {fr: "La centrifugeuse isotopique", en: "The isotopic centrifuge"}
+    description:
+      fr:
+        - "La &ecentrifugeuse à isotope&r sépare des gaz radioactifs en isotopes plus utiles."
+        - ""
+        - "Elle sert au nucléaire : prévoyez un réservoir en entrée et un en sortie."
+      en:
+        - "The &eisotopic centrifuge&r separates radioactive gases into more useful isotopes."
+        - ""
+        - "It serves the nuclear chain: plan one tank in and one tank out."
     tasks:
       - {type: item, item: mekanism:isotopic_centrifuge}
     rewards:
@@ -1453,8 +1977,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser, magnetosphere:processeur]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Chemical Injection Chamber", en: "Chemical Injection Chamber"}
-    todo_text: "Chemical Injection Chamber: The Chemical Injection Chamber uses Hydrogen Chloride gas to turn ores into 4 Shards."
+    title: {fr: "La chambre d'injection", en: "The injection chamber"}
+    description:
+      fr:
+        - "La &echambre d'injection chimique&r traite un minerai avec un gaz pour obtenir des éclats."
+        - ""
+        - "Elle rend davantage que la chambre d'enrichissement et demande du chlorure d'hydrogène."
+      en:
+        - "The &echemical injection chamber&r treats an ore with a gas to get shards."
+        - ""
+        - "It yields more than the enrichment chamber and needs hydrogen chloride."
     tasks:
       - {type: item, item: mekanism:chemical_injection_chamber}
     rewards:
@@ -1465,8 +1997,16 @@ quests:
     y: -2.5
     dependencies: [mekanism_steel_casing]
     hidden_lines: [mekanism_steel_casing]
-    title: {fr: "Chemical Infuser", en: "Chemical Infuser"}
-    todo_text: "Chemical Infuser: The Chemical Infuser combines or reacts two gases to create another gas."
+    title: {fr: "L'infuseur chimique", en: "The chemical infuser"}
+    description:
+      fr:
+        - "L'&einfuseur chimique&r combine deux gaz en un troisième."
+        - ""
+        - "Il fabrique par exemple le chlorure d'hydrogène : reliez ses deux entrées à des réservoirs distincts."
+      en:
+        - "The &echemical infuser&r combines two gases into a third."
+        - ""
+        - "It makes hydrogen chloride, for example: connect its two inputs to separate tanks."
     tasks:
       - {type: item, item: mekanism:chemical_infuser}
     rewards:
@@ -1477,8 +2017,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Rotary Condensentrator", en: "Rotary Condensentrator"}
-    todo_text: "Rotary Condensentrator: The Rotary Condensentrator is used for converting substances between liquid and gaseous forms at a rate of 1:1."
+    title: {fr: "Le condensateur rotatif", en: "The rotary condensentrator"}
+    description:
+      fr:
+        - "Le &econdensateur rotatif&r change un gaz en liquide, ou un liquide en gaz."
+        - ""
+        - "Basculez son mode pour passer d'un sens à l'autre : une seule machine pour les deux."
+      en:
+        - "The &erotary condensentrator&r turns a gas into a liquid, or a liquid into a gas."
+        - ""
+        - "Switch its mode to go from one direction to the other: one machine for both."
     tasks:
       - {type: item, item: mekanism:rotary_condensentrator}
     rewards:
@@ -1489,8 +2037,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Chemical Oxidizer", en: "Chemical Oxidizer"}
-    todo_text: "Chemical Oxidizer: The Chemical Oxidizer is used for making gases from materials."
+    title: {fr: "L'oxydateur chimique", en: "The chemical oxidizer"}
+    description:
+      fr:
+        - "L'&eoxydateur chimique&r transforme certains objets solides en gaz utilisables par vos machines."
+        - ""
+        - "Il alimente la chimie de Mekanism à partir de minerais ou de produits solides."
+      en:
+        - "The &echemical oxidizer&r turns certain solid items into gases your machines can use."
+        - ""
+        - "It feeds Mekanism's chemistry from ores or solid products."
     tasks:
       - {type: item, item: mekanism:chemical_oxidizer}
     rewards:
@@ -1500,8 +2056,16 @@ quests:
     x: 1.5
     y: 1.5
     dependencies: [mekanism_thermal_evaporation_block]
-    title: {fr: "Basic Induction Cell", en: "Basic Induction Cell"}
-    todo_text: "Basic Induction Cell: The Basic Induction Cell has a capacity of 3.20GRF. The Basic Induction Provider can transfer 102.40kRF/t."
+    title: {fr: "La cellule d'induction", en: "The induction cell"}
+    description:
+      fr:
+        - "La &ecellule à induction de base&r stocke de l'énergie, et le fournisseur règle la vitesse d'échange."
+        - ""
+        - "Les deux se posent dans la matrice : sans les deux, elle ne donne rien."
+      en:
+        - "The &ebasic induction cell&r stores energy, and the provider sets the transfer speed."
+        - ""
+        - "Both go inside the matrix: without both, it gives nothing."
     tasks:
       - {type: item, item: mekanism:basic_induction_cell}
       - {type: item, item: mekanism:basic_induction_provider}
@@ -1512,8 +2076,16 @@ quests:
     x: 1.5
     y: 2.5
     dependencies: [mekanism_basic_induction_cell]
-    title: {fr: "Advanced Induction Cell", en: "Advanced Induction Cell"}
-    todo_text: "Advanced Induction Cell: The Advanced Induction Cell has a capacity of 25.6GRF. The Advanced Induction Provider can transfer 819.20kRF/t."
+    title: {fr: "La cellule avancée", en: "The advanced cell"}
+    description:
+      fr:
+        - "La &ecellule à induction avancée&r et son fournisseur augmentent le stockage et le débit de la matrice."
+        - ""
+        - "Mélangez les paliers dans la même matrice si votre budget est serré."
+      en:
+        - "The &eadvanced induction cell&r and its provider raise the matrix's storage and throughput."
+        - ""
+        - "Mix tiers in the same matrix if your budget is tight."
     tasks:
       - {type: item, item: mekanism:advanced_induction_cell}
       - {type: item, item: mekanism:advanced_induction_provider}
@@ -1524,8 +2096,16 @@ quests:
     x: 1.5
     y: 3.5
     dependencies: [mekanism_advanced_induction_cell]
-    title: {fr: "Elite Induction Cell", en: "Elite Induction Cell"}
-    todo_text: "Elite Induction Cell: The Elite Induction Cell has a capacity of 204.80GRF. The Elite Induction Provider can transfer 6.55MRF/t."
+    title: {fr: "La cellule d'élite", en: "The elite cell"}
+    description:
+      fr:
+        - "La &ecellule à induction d'élite&r et son fournisseur donnent à la matrice une réserve très large."
+        - ""
+        - "Une matrice remplie de cellules d'élite suffit à une grosse base."
+      en:
+        - "The &eelite induction cell&r and its provider give the matrix a very wide reserve."
+        - ""
+        - "A matrix filled with elite cells is enough for a big base."
     tasks:
       - {type: item, item: mekanism:elite_induction_cell}
       - {type: item, item: mekanism:elite_induction_provider}
@@ -1536,8 +2116,16 @@ quests:
     x: 1.5
     y: 4.5
     dependencies: [mekanism_elite_induction_cell]
-    title: {fr: "Ultimate Induction Cell", en: "Ultimate Induction Cell"}
-    todo_text: "Ultimate Induction Cell: The ultimate Induction Cell has a capacity of 1.60TRF. The Ultimate Induction Provider can transfer 52.42MRF/t."
+    title: {fr: "La cellule ultime", en: "The ultimate cell"}
+    description:
+      fr:
+        - "La &ecellule à induction ultime&r et son fournisseur donnent le plus grand stockage d'énergie de Mekanism."
+        - ""
+        - "Remplissez la matrice de cellules ultimes pour une réserve quasi illimitée."
+      en:
+        - "The &eultimate induction cell&r and its provider give Mekanism's biggest energy storage."
+        - ""
+        - "Fill the matrix with ultimate cells for a near-limitless reserve."
     tasks:
       - {type: item, item: mekanism:ultimate_induction_cell}
       - {type: item, item: mekanism:ultimate_induction_provider}
@@ -1548,8 +2136,16 @@ quests:
     x: 3
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
-    title: {fr: "Solar Generator", en: "Solar Generator"}
-    todo_text: "Solar Generator: The Solar Generator harnesses sunlight to create power."
+    title: {fr: "Le panneau solaire", en: "The solar generator"}
+    description:
+      fr:
+        - "Le &epanneau solaire&r produit un peu d'énergie le jour, sans aucun combustible."
+        - ""
+        - "Posez-le en plein ciel, sans bloc au-dessus : c'est la première source d'énergie propre."
+      en:
+        - "The &esolar generator&r produces a little energy by day, with no fuel at all."
+        - ""
+        - "Place it under open sky, with no block above: it is the first clean energy source."
     tasks:
       - {type: item, item: mekanismgenerators:solar_generator}
     rewards:
@@ -1559,8 +2155,16 @@ quests:
     x: 2
     y: 0
     dependencies: [mekanismgenerators_solar_generator, magnetosphere:processeur]
-    title: {fr: "Advanced Solar Generator", en: "Advanced Solar Generator"}
-    todo_text: "Advanced Solar Generator: The Advanced Solar Generator is a highly upgraded version of the basic Solar Generator. Construction of an Advanced Solar Generator requires four Solar Generators, but it produces six times the power of its smaller counterpart."
+    title: {fr: "Le panneau solaire avancé", en: "The advanced solar generator"}
+    description:
+      fr:
+        - "Le &epanneau solaire avancé&r produit nettement plus que le modèle de base."
+        - ""
+        - "Il demande plus de matériaux, mais prend moins de place pour la même puissance."
+      en:
+        - "The &eadvanced solar generator&r produces markedly more than the basic model."
+        - ""
+        - "It needs more materials, but takes less space for the same power."
     tasks:
       - {type: item, item: mekanismgenerators:advanced_solar_generator}
     rewards:
@@ -1570,8 +2174,16 @@ quests:
     x: 6
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
-    title: {fr: "Wind Generator", en: "Wind Generator"}
-    todo_text: "Wind Generator: The Wind Generator is used to generate passively energy with wind. The highest you go, the more energy you can get."
+    title: {fr: "L'éolienne", en: "The wind generator"}
+    description:
+      fr:
+        - "L'&eéolienne&r produit de l'énergie grâce au vent, jour et nuit."
+        - ""
+        - "Plus elle est haute, plus elle rend : installez-la sur une tour ou une crête."
+      en:
+        - "The &ewind generator&r produces energy from the wind, day and night."
+        - ""
+        - "The higher it sits, the more it yields: install it on a tower or a ridge."
     tasks:
       - {type: item, item: mekanismgenerators:wind_generator}
     rewards:
@@ -1582,8 +2194,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Bio Generator", en: "Bio Generator"}
-    todo_text: "Bio Generator: The Bio-Generators produce electricity from Bio Fuel."
+    title: {fr: "Le bio-générateur", en: "The bio-generator"}
+    description:
+      fr:
+        - "Le &ebio-générateur&r brûle des matières organiques pour produire de l'énergie."
+        - ""
+        - "Alimentez-le avec les surplus de vos cultures : rien ne se perd."
+      en:
+        - "The &ebio-generator&r burns organic matter to produce energy."
+        - ""
+        - "Feed it with your crop surplus: nothing goes to waste."
     tasks:
       - {type: item, item: mekanismgenerators:bio_generator}
     rewards:
@@ -1594,8 +2214,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser, magnetosphere:processeur]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Gas Burning Generator", en: "Gas Burning Generator"}
-    todo_text: "Gas Burning Generator: The Gas-Burning Generator creates power by consuming any burnable gas for example the Hydrogen produced by an Electrolytic Separator or Ethylene."
+    title: {fr: "Le générateur à gaz", en: "The gas-burning generator"}
+    description:
+      fr:
+        - "Le &egénérateur à combustion de gaz&r brûle un gaz inflammable, comme l'hydrogène, en énergie."
+        - ""
+        - "Reliez-le à un réservoir chimique : il tourne tant qu'il y a du gaz."
+      en:
+        - "The &egas-burning generator&r burns a flammable gas, such as hydrogen, into energy."
+        - ""
+        - "Connect it to a chemical tank: it runs as long as there is gas."
     tasks:
       - {type: item, item: mekanismgenerators:gas_burning_generator}
     rewards:
@@ -1606,8 +2234,16 @@ quests:
     y: 0
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Heat Generator", en: "Heat Generator"}
-    todo_text: "Heat Generator: The Heat Generator converts heat energy into power."
+    title: {fr: "Le générateur thermique", en: "The heat generator"}
+    description:
+      fr:
+        - "Le &egénérateur thermique&r tire de l'énergie de la lave ou de combustibles, et fait de la chaleur."
+        - ""
+        - "Placez-le près d'une source de lave : c'est un bon départ avant la chaudière."
+      en:
+        - "The &eheat generator&r draws energy from lava or fuels, and makes heat."
+        - ""
+        - "Place it near a lava source: it is a good start before the boiler."
     tasks:
       - {type: item, item: mekanismgenerators:heat_generator}
     rewards:
@@ -1617,9 +2253,17 @@ quests:
     x: 3
     y: 1.5
     dependencies: [mekanism_basic_induction_cell]
-    title: {fr: "Induction Matrix", en: "Induction Matrix"}
+    title: {fr: "La matrice d'induction", en: "The induction matrix"}
+    description:
+      fr:
+        - "La &estructure à induction&r et ses ports forment la matrice, le plus gros stockage d'énergie de Mekanism."
+        - ""
+        - "Construisez une boîte creuse, ajoutez cellules et fournisseurs dedans, puis câblez un port."
+      en:
+        - "The &einduction casing&r and its ports form the matrix, Mekanism's largest energy storage."
+        - ""
+        - "Build a hollow box, add cells and providers inside, then wire up a port."
     icon: mekanism:induction_port
-    todo_text: "Induction Matrix: The Induction Matrix is a highly configurable multi-block energy storage structure. The Induction Matrix will only form if the cell structure is a rectangular prism 16x16x16 or smaller and the casing structure is a rectangular prism 18x18x18 or smaller. The inside of the cube can be filled with either Induction Providers, Induction Cells or air blocks."
     tasks:
       - {type: item, item: mekanism:induction_casing, count: 16}
       - {type: item, item: mekanism:induction_port, count: 2}
@@ -1630,9 +2274,17 @@ quests:
     x: 0
     y: 1.5
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Thermal Evaporation Plant", en: "Thermal Evaporation Plant"}
+    title: {fr: "L'évaporateur thermique", en: "The thermal evaporation plant"}
+    description:
+      fr:
+        - "L'&eévaporateur thermique&r est une grande structure qui évapore des fluides au soleil pour en concentrer l'essence."
+        - ""
+        - "Il donne notamment de la saumure : orientez-le plein ciel et alimentez-le en eau."
+      en:
+        - "The &ethermal evaporation plant&r is a large structure that evaporates fluids in the sun to concentrate their essence."
+        - ""
+        - "It yields brine, among other things: point it to open sky and feed it water."
     icon: mekanism:thermal_evaporation_controller
-    todo_text: "Thermal Evaporation Plant: The Thermal Evaporation Plant is a multiblock structure with the purpose of converting Water to Brine, which can be further converted to Lithium by the use of a second Thermal Evaporation Plant. The structure has a 4 by 4 block base with a height of 3 blocks to a maximum height of 18."
     tasks:
       - {type: item, item: mekanism:thermal_evaporation_block}
       - {type: item, item: mekanism:thermal_evaporation_controller}
@@ -1645,8 +2297,16 @@ quests:
     y: -2
     dependencies: [mekanism_pressurized_reaction_chamber]
     hidden_lines: [mekanism_pressurized_reaction_chamber]
-    title: {fr: "Pellet Polonium", en: "Pellet Polonium"}
-    todo_text: "Pellet Polonium: Obtain a Polonium Pellet using a Pressurized Reaction Chamber with Water, Polonium and Fluorite Dust. Be aware that this process create Spent Nuclear Waste."
+    title: {fr: "La pastille de polonium", en: "The polonium pellet"}
+    description:
+      fr:
+        - "La &epastille de polonium&r est un produit rare, issu de la chaîne nucléaire."
+        - ""
+        - "Elle ouvre l'accès aux outils les plus avancés : gardez-en toujours quelques-unes."
+      en:
+        - "The &epolonium pellet&r is a rare product from the nuclear chain."
+        - ""
+        - "It opens access to the most advanced tools: always keep a few."
     tasks:
       - {type: item, item: mekanism:pellet_polonium}
     rewards:
@@ -1656,8 +2316,16 @@ quests:
     x: 4.5
     y: -3.5
     dependencies: [mekanism_hdpe_sheet, mekanism_pellet_polonium]
-    title: {fr: "Modification Station", en: "Modification Station"}
-    todo_text: "Modification Station: The Modification Station is used for applying modular upgrades to the Meka-Suit in exchange for energy."
+    title: {fr: "La station de modification", en: "The modification station"}
+    description:
+      fr:
+        - "La &estation de modification&r installe des modules sur la MekaSuit et l'outil Meka."
+        - ""
+        - "Chaque module prend de la place : choisissez ceux qui servent le plus."
+      en:
+        - "The &emodification station&r installs modules on the MekaSuit and the Meka-Tool."
+        - ""
+        - "Each module takes up room: pick the ones you use the most."
     tasks:
       - {type: item, item: mekanism:modification_station}
     rewards:
@@ -1669,8 +2337,16 @@ quests:
     shape: ysora_console_hex
     size: 2
     dependencies: [biosphere:circuit_meka]
-    title: {fr: "Steel Casing", en: "Steel Casing"}
-    todo_text: "Steel Casing: To make a Steel Casing, you need to get, first, a Supreme Machine Frame. Later, you can automate this casing with a combiner."
+    title: {fr: "Le boîtier en acier", en: "The steel casing"}
+    description:
+      fr:
+        - "Le &eboîtier en acier&r est la coque solide de toutes les machines avancées de Mekanism."
+        - ""
+        - "Une fois fabriqué, la porte s'ouvre : vous pouvez passer à la chimie, à l'énergie et aux grandes structures."
+      en:
+        - "The &esteel casing&r is the sturdy shell of all of Mekanism's advanced machines."
+        - ""
+        - "Once crafted, the door opens: you can move on to chemistry, energy and large structures."
     tasks:
       - {type: item, item: mekanism:steel_casing}
     rewards:
@@ -1681,8 +2357,16 @@ quests:
     y: -1
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Refined Ingots", en: "Refined Ingots"}
-    todo_text: "Refined Ingots: Collect 8 ingots of each from the Osmium Compressor."
+    title: {fr: "Les lingots raffinés", en: "The refined ingots"}
+    description:
+      fr:
+        - "Les lingots d'&eobsidienne raffinée&r et de pierre lumineuse raffinée servent aux outils et à l'armure de Mekanism."
+        - ""
+        - "Ils sortent de l'infuseur métallurgique : prévoyez beaucoup de poudre d'obsidienne."
+      en:
+        - "The &erefined obsidian&r and refined glowstone ingots go into Mekanism's tools and armor."
+        - ""
+        - "They come out of the metallurgic infuser: plan on a lot of obsidian dust."
     tasks:
       - {type: item, item: mekanism:ingot_refined_obsidian, count: 8}
       - {type: item, item: mekanism:ingot_refined_glowstone, count: 8}
@@ -1694,8 +2378,16 @@ quests:
     x: 1.5
     y: -3.5
     dependencies: [mekanism_hdpe_sheet]
-    title: {fr: "Hdpe Elytra", en: "Hdpe Elytra"}
-    todo_text: "Hdpe Elytra: The HDPE Reinforced Elytra is mainly used to craft the Elytra Unit, for your MekaSuit, but you can wear it, it has more durability than an Elytra."
+    title: {fr: "Les élytres renforcées", en: "The reinforced elytra"}
+    description:
+      fr:
+        - "Les &eélytres renforcées en PE-HD&r permettent de planer avec une meilleure solidité."
+        - ""
+        - "Elles se combinent avec l'armure Meka : utile pour parcourir de longues distances."
+      en:
+        - "The &eHDPE reinforced elytra&r let you glide with better durability."
+        - ""
+        - "They combine with Meka armor: useful for covering long distances."
     tasks:
       - {type: item, item: mekanism:hdpe_elytra}
     rewards:
@@ -1705,8 +2397,16 @@ quests:
     x: -4
     y: 2
     dependencies: [mekanism_mekasuit_helmet]
-    title: {fr: "Geothermal Generator Unit", en: "Geothermal Generator Unit"}
-    todo_text: "Geothermal Generator Unit: Harnesses geothermal energy from the surrounding environment, and improves protection against damage from heat sources. Install multiple for faster charging and greater protection."
+    title: {fr: "L'énergie de la chaleur", en: "Energy from heat"}
+    description:
+      fr:
+        - "Le module &egénérateur géothermique&r de la MekaSuit produit de l'énergie quand vous êtes près de la lave ou du feu."
+        - ""
+        - "Utile en mine profonde : l'armure se recharge presque seule."
+      en:
+        - "The MekaSuit's &egeothermal generator unit&r module produces energy when you stand near lava or fire."
+        - ""
+        - "Useful in deep mining: the armor almost recharges itself."
     tasks:
       - {type: item, item: mekanismgenerators:module_geothermal_generator_unit}
     rewards:
@@ -1716,8 +2416,16 @@ quests:
     x: -3
     y: 2
     dependencies: [mekanism_mekasuit_helmet]
-    title: {fr: "Module Laser Dissipation Unit", en: "Module Laser Dissipation Unit"}
-    todo_text: "Module Laser Dissipation Unit: Refracts and safely dissipates lasers that hit any MekaSuit armor piece."
+    title: {fr: "Dissiper les lasers", en: "Dissipating lasers"}
+    description:
+      fr:
+        - "Le module &eunité de dissipation laser&r de la MekaSuit réduit les dégâts des lasers."
+        - ""
+        - "Montez-le avant d'approcher une zone qui en tire."
+      en:
+        - "The MekaSuit's &elaser dissipation unit&r module reduces laser damage."
+        - ""
+        - "Install it before approaching an area that fires them."
     tasks:
       - {type: item, item: mekanism:module_laser_dissipation_unit}
     rewards:
@@ -1728,8 +2436,16 @@ quests:
     y: 4
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
-    title: {fr: "Module Geiger Unit", en: "Module Geiger Unit"}
-    todo_text: "Module Geiger Unit: Displays the ambient radiation level in the HUD."
+    title: {fr: "Le détecteur intégré", en: "The built-in detector"}
+    description:
+      fr:
+        - "Le module &eunité Geiger&r de la MekaSuit mesure la radiation sans objet à tenir."
+        - ""
+        - "Gardez-le actif près des déchets et du réacteur : vous serez prévenu à temps."
+      en:
+        - "The MekaSuit's &eGeiger unit&r module measures radiation with no item to hold."
+        - ""
+        - "Keep it active near waste and the reactor: you will be warned in time."
     tasks:
       - {type: item, item: mekanism:module_geiger_unit}
     rewards:
@@ -1740,8 +2456,16 @@ quests:
     y: 3
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
-    title: {fr: "Module Elytra Unit", en: "Module Elytra Unit"}
-    todo_text: "Module Elytra Unit: Applies an HDPE Reinforced Elytra to the MekaSuit."
+    title: {fr: "Voler en MekaSuit", en: "Flying in a MekaSuit"}
+    description:
+      fr:
+        - "Le module &eunité d'élytres&r permet de planer avec le plastron de la MekaSuit."
+        - ""
+        - "Il consomme de l'énergie : gardez l'armure chargée avant de sauter d'une falaise."
+      en:
+        - "The &eelytra unit&r module lets you glide with the MekaSuit chestplate."
+        - ""
+        - "It uses energy: keep the armor charged before jumping off a cliff."
     tasks:
       - {type: item, item: mekanism:module_elytra_unit}
     rewards:
@@ -1752,8 +2476,16 @@ quests:
     y: 4
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
-    title: {fr: "Frost Walker Unit", en: "Frost Walker Unit"}
-    todo_text: "Frost Walker Unit: Uses liquid hydrogen to freeze any water the player walks on."
+    title: {fr: "Marcher sur l'eau", en: "Walking on water"}
+    description:
+      fr:
+        - "Le module &eunité de marche sur le givre&r gèle l'eau sous vos pas, avec les bottes de la MekaSuit."
+        - ""
+        - "Il consomme de l'énergie à chaque pas : pratique pour traverser lacs et rivières."
+      en:
+        - "The &efrost walker unit&r module freezes the water under your steps, with the MekaSuit boots."
+        - ""
+        - "It uses energy with each step: handy for crossing lakes and rivers."
     tasks:
       - {type: item, item: mekanism:module_frost_walker_unit}
     rewards:
@@ -1763,8 +2495,16 @@ quests:
     x: 8.5
     y: -1.5
     dependencies: [mekanism_pigment_extractor]
-    title: {fr: "Pigment Mixer", en: "Pigment Mixer"}
-    todo_text: "Pigment Mixer: The Pigment Mixer is a sturdy machine capable of mixing two pigments together to produce a new pigment."
+    title: {fr: "Le mélangeur de pigments", en: "The pigment mixer"}
+    description:
+      fr:
+        - "Le &emixeur de pigments&r combine deux pigments pour créer une nouvelle couleur."
+        - ""
+        - "Reliez-le à deux réservoirs de pigment : le résultat va dans un troisième."
+      en:
+        - "The &epigment mixer&r combines two pigments to create a new color."
+        - ""
+        - "Connect it to two pigment tanks: the result goes into a third."
     tasks:
       - {type: item, item: mekanism:pigment_mixer}
     rewards:
@@ -1775,8 +2515,16 @@ quests:
     y: 2.5
     dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
-    title: {fr: "Geiger Counter", en: "Geiger Counter"}
-    todo_text: "Geiger Counter: The Geiger Counter show you the Radiation Exposure you have."
+    title: {fr: "Le compteur Geiger", en: "The Geiger counter"}
+    description:
+      fr:
+        - "Le &ecompteur Geiger&r mesure le niveau de radiation autour de vous."
+        - ""
+        - "Sortez-le avant d'ouvrir un baril de déchets ou d'approcher le réacteur."
+      en:
+        - "The &eGeiger counter&r measures the radiation level around you."
+        - ""
+        - "Take it out before opening a waste barrel or approaching the reactor."
     tasks:
       - {type: item, item: mekanism:geiger_counter}
     rewards:

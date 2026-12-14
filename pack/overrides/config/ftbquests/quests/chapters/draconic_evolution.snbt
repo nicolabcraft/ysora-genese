@@ -8,8 +8,17 @@
 		id: "draconicevolution:chaotic_staff"
 	}
 	id: "2FFE3EB3A80A7B91"
-	images: [ ]
-	order_index: 17
+	images: [{
+		height: 8.0d
+		id: "510DF2193CD8DC5A"
+		image: "gscore:textures/gui/quetes/cadres/cadre_4x8.png"
+		order: -2
+		rotation: 0.0d
+		width: 4.0d
+		x: 14.0d
+		y: 0.83d
+	}]
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
@@ -29,8 +38,8 @@
 					type: "loot"
 				}
 			]
-			shape: "hexagon"
-			size: 1.5d
+			shape: "ysora_console_hex"
+			size: 2.0d
 			tasks: [{
 				count: 4L
 				id: "127067F162E48AB1"
@@ -56,20 +65,16 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
 			tasks: [{
 				id: "7C661CD33AE14716"
 				item: { count: 1, id: "draconicevolution:dislocator" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -2.0d
+			x: 0.5d
+			y: 1.5d
 		}
 		{
-			dep_line_visibility: {
-				3451725FC2CFC88A: false
-			}
-			dependencies: ["3451725FC2CFC88A"]
+			dependencies: ["3D014F150F094D82"]
 			id: "0880B15063E189ED"
 			rewards: [{
 				id: "4DA83968964C2885"
@@ -81,11 +86,14 @@
 				item: { count: 1, id: "draconicevolution:crystal_binder" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: 3.0d
+			x: 2.5d
+			y: -2.0d
 		}
 		{
-			dependencies: ["3451725FC2CFC88A"]
+			dep_line_visibility: {
+				1FB63BB99D6D59B2: false
+			}
+			dependencies: ["1FB63BB99D6D59B2"]
 			id: "6FB08EAEC1B8C218"
 			rewards: [
 				{
@@ -101,16 +109,20 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
+			shape: "ysora_console_hex"
+			size: 2.0d
 			tasks: [{
 				id: "49E710E71C566FE4"
 				item: { count: 1, id: "draconicevolution:module_core" }
 				type: "item"
 			}]
-			x: 1.5d
+			x: 11.0d
 			y: 0.0d
 		}
 		{
+			dep_line_visibility: {
+				3451725FC2CFC88A: false
+			}
 			dependencies: ["3451725FC2CFC88A"]
 			id: "698EC61FFCDD8AD3"
 			rewards: [
@@ -126,19 +138,15 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
 			tasks: [{
 				id: "20F82D4B3C2DED4C"
 				item: { count: 1, id: "draconicevolution:dragon_heart" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.0d
+			x: 4.5d
+			y: -1.0d
 		}
 		{
-			dep_line_visibility: {
-				3451725FC2CFC88A: false
-			}
 			dependencies: ["3451725FC2CFC88A"]
 			id: "2283AAD3B8D6C1B5"
 			rewards: [{
@@ -147,16 +155,19 @@
 				random_bonus: 7
 				type: "item"
 			}]
-			shape: "diamond"
+			shape: "ysora_console_hex"
 			tasks: [{
 				id: "15829B1620541241"
 				item: { count: 1, id: "draconicevolution:end_draconium_ore" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -3.0d
+			x: -1.5d
+			y: 0.0d
 		}
 		{
+			dep_line_visibility: {
+				2283AAD3B8D6C1B5: false
+			}
 			dependencies: ["2283AAD3B8D6C1B5"]
 			id: "42A758E1F3AC2B37"
 			rewards: [
@@ -173,14 +184,14 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
+			shape: "ysora_console_hex"
 			tasks: [{
 				id: "21A43F24983955FE"
 				item: { count: 1, id: "draconicevolution:small_chaos_frag" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: -3.0d
+			x: 9.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["42A758E1F3AC2B37"]
@@ -199,16 +210,14 @@
 					type: "loot"
 				}
 			]
-			shape: "diamond"
-			size: 1.5d
 			tasks: [{
 				count: 5L
 				id: "160409A3DFFA1E58"
 				item: { count: 1, id: "draconicevolution:chaos_shard" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -3.0d
+			x: 9.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["698EC61FFCDD8AD3"]
@@ -224,11 +233,17 @@
 				item: { count: 1, id: "draconicevolution:awakened_draconium_block" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 3.0d
+			x: 6.0d
+			y: -1.0d
 		}
 		{
-			dependencies: ["698EC61FFCDD8AD3"]
+			dep_line_visibility: {
+				75D6497766D3851E: false
+			}
+			dependencies: [
+				"056F36D5FA683661"
+				"75D6497766D3851E"
+			]
 			id: "62CDA31B05B8D042"
 			rewards: [{
 				count: 2
@@ -242,7 +257,7 @@
 				item: { count: 1, id: "draconicevolution:wyvern_crafting_injector" }
 				type: "item"
 			}]
-			x: 1.0d
+			x: 6.0d
 			y: 2.0d
 		}
 		{
@@ -259,8 +274,8 @@
 				item: { count: 1, id: "draconicevolution:grinder" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 2.0d
+			x: 4.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["6FB08EAEC1B8C218"]
@@ -270,32 +285,66 @@
 				item: { count: 1, id: "draconicevolution:awakened_core" }
 				type: "item"
 			}]
-			tasks: [
-				{
-					id: "4A0C500888392958"
-					item: { count: 1, id: "draconicevolution:item_draconium_energy" }
-					type: "item"
-				}
-				{
-					id: "2EEB474FDF553A34"
-					item: { count: 1, id: "draconicevolution:item_wyvern_energy" }
-					type: "item"
-				}
-				{
-					id: "61F331695992D101"
-					item: { count: 1, id: "draconicevolution:item_draconic_energy" }
-					type: "item"
-				}
-				{
-					id: "326D028A973142CA"
-					item: { count: 1, id: "draconicevolution:item_chaotic_energy" }
-					type: "item"
-				}
-			]
-			x: 2.5d
-			y: 0.0d
+			tasks: [{
+				id: "4A0C500888392958"
+				item: { count: 1, id: "draconicevolution:item_draconium_energy" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: -0.5d
 		}
 		{
+			dependencies: ["75986B62B3FC911D"]
+			id: "7E6A6638C054B63F"
+			rewards: [{
+				id: "1314EC1E507C9D8C"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "67063BE108350089"
+				item: { count: 1, id: "draconicevolution:item_wyvern_energy" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7E6A6638C054B63F"]
+			id: "2BFCE1992C5B91A7"
+			rewards: [{
+				id: "631D8F4F66FCADBB"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "627AD7C944F75EA5"
+				item: { count: 1, id: "draconicevolution:item_draconic_energy" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2BFCE1992C5B91A7"]
+			id: "648B6D3C128C15B7"
+			rewards: [{
+				id: "22EB396BC50585C1"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "35F3662C1A070F6F"
+				item: { count: 1, id: "draconicevolution:item_chaotic_energy" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -3.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
 			dependencies: ["6FB08EAEC1B8C218"]
 			id: "523B985E8E268946"
 			rewards: [{
@@ -303,30 +352,61 @@
 				item: { count: 1, id: "draconicevolution:awakened_core" }
 				type: "item"
 			}]
-			tasks: [
-				{
-					id: "65F2EF492AF78936"
-					item: { count: 1, id: "draconicevolution:item_draconium_speed" }
-					type: "item"
-				}
-				{
-					id: "00FFBDFFDB10A053"
-					item: { count: 1, id: "draconicevolution:item_wyvern_speed" }
-					type: "item"
-				}
-				{
-					id: "2E1655C521E195AC"
-					item: { count: 1, id: "draconicevolution:item_draconic_speed" }
-					type: "item"
-				}
-				{
-					id: "5FD0BAB5332CD041"
-					item: { count: 1, id: "draconicevolution:item_chaotic_speed" }
-					type: "item"
-				}
-			]
-			x: 1.5d
-			y: 1.0d
+			tasks: [{
+				id: "65F2EF492AF78936"
+				item: { count: 1, id: "draconicevolution:item_draconium_speed" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["523B985E8E268946"]
+			id: "467FEBD4FCE0497B"
+			rewards: [{
+				id: "6F6A889AB1200488"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "64D801A0C258DE13"
+				item: { count: 1, id: "draconicevolution:item_wyvern_speed" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["467FEBD4FCE0497B"]
+			id: "3BBF6F024881701C"
+			rewards: [{
+				id: "3073C1FFB7C168AA"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "581C1F76C5DF2481"
+				item: { count: 1, id: "draconicevolution:item_draconic_speed" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["3BBF6F024881701C"]
+			id: "266BD7B29B83ABB3"
+			rewards: [{
+				id: "2D391A51C7D80A01"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "4A5D6CA7ACC9BB30"
+				item: { count: 1, id: "draconicevolution:item_chaotic_speed" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["6FB08EAEC1B8C218"]
@@ -341,10 +421,13 @@
 				item: { count: 1, id: "draconicevolution:item_wyvern_hill_step" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 1.0d
+			x: 13.0d
+			y: 1.5d
 		}
 		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
 			dependencies: ["6FB08EAEC1B8C218"]
 			id: "3230AE47F1D68309"
 			rewards: [
@@ -360,16 +443,18 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "306AE3CAB814F4CE"
 				item: { count: 1, id: "draconicevolution:item_wyvern_auto_fire" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -1.0d
+			x: 15.0d
+			y: 3.5d
 		}
 		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
 			dependencies: ["6FB08EAEC1B8C218"]
 			id: "0D8CB334429BA78B"
 			rewards: [
@@ -385,14 +470,13 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "71BB530BF9602310"
 				item: { count: 1, id: "draconicevolution:item_draconic_proj_anti_immune" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -1.0d
+			x: 15.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["192371A05083C3E9"]
@@ -407,8 +491,8 @@
 				item: { count: 1, id: "draconicevolution:magnet" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: -2.0d
+			x: -0.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["5AC793822AFCE260"]
@@ -426,14 +510,1156 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "55CF39E03768BBC6"
 				item: { count: 1, id: "draconicevolution:advanced_magnet" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["298A70962B02986D"]
+			icon: {
+				id: "draconicevolution:crafting_core"
+			}
+			id: "5BBC3E8DDCC53BA8"
+			rewards: [
+				{
+					count: 8
+					id: "69C6E032C5D7402C"
+					item: { count: 1, id: "draconicevolution:draconium_dust" }
+					type: "item"
+				}
+				{
+					id: "5FA81B2FCA01ABFC"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "0CDB5527C57E3A10"
+				item: { count: 1, id: "draconicevolution:crafting_core" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"5BBC3E8DDCC53BA8"
+				"3D014F150F094D82"
+			]
+			id: "056F36D5FA683661"
+			rewards: [{
+				id: "2B2A7B25CF85EB31"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "4784FA285E0EBDAE"
+				item: { count: 1, id: "draconicevolution:basic_crafting_injector" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"7F18148C1575FF09"
+				"3451725FC2CFC88A"
+			]
+			icon: {
+				id: "draconicevolution:wyvern_core"
+			}
+			id: "1FB63BB99D6D59B2"
+			rewards: [
+				{
+					count: 2
+					id: "0B979B5BA0B18F58"
+					item: { count: 1, id: "draconicevolution:wyvern_crafting_injector" }
+					type: "item"
+				}
+				{
+					id: "6A8C9B3AEF5A7465"
+					type: "xp"
+					xp: 70
+				}
+			]
+			tasks: [{
+				count: 16L
+				id: "4630D3990EB0F84D"
+				item: { count: 1, id: "draconicevolution:draconium_ingot" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1FB63BB99D6D59B2"]
+			id: "3D014F150F094D82"
+			rewards: [{
+				id: "627C6E16EF26EC85"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "7B1665256251A0FA"
+				item: { count: 1, id: "draconicevolution:draconium_core" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D014F150F094D82"]
+			id: "75D6497766D3851E"
+			rewards: [{
+				id: "1321D3C18CCCEA07"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "6275C429518730F7"
+				item: { count: 1, id: "draconicevolution:wyvern_core" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dep_line_visibility: {
+				62CDA31B05B8D042: false
+			}
+			dependencies: ["62CDA31B05B8D042"]
+			icon: {
+				id: "draconicevolution:wyvern_chestpiece"
+			}
+			id: "0900017EF295C0C2"
+			rewards: [
+				{
+					id: "4602B56BC8FB90EA"
+					item: { count: 1, id: "draconicevolution:wyvern_energy_core" }
+					type: "item"
+				}
+				{
+					id: "46EDCB1E3429A5A6"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				id: "7CF1C6F4279DC618"
+				item: { count: 1, id: "draconicevolution:wyvern_chestpiece" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["62CDA31B05B8D042"]
+			id: "772C3AFB7571E80E"
+			rewards: [{
+				id: "5B131E95EA019131"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "210E2099B2EE3587"
+				item: { count: 1, id: "draconicevolution:wyvern_capacitor" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"0E53005A8F5B9968"
+				"4E57B6C90AB2138E"
+			]
+			icon: {
+				id: "draconicevolution:awakened_draconium_ingot"
+			}
+			id: "45E80345D671686A"
+			rewards: [
+				{
+					id: "4B453A7A24D3D5E6"
+					item: { count: 1, id: "draconicevolution:draconic_capacitor" }
+					type: "item"
+				}
+				{
+					id: "1E1CF6C9FAC28651"
+					type: "xp"
+					xp: 90
+				}
+			]
+			tasks: [{
+				count: 16L
+				id: "5B69D8AD12B61403"
+				item: { count: 1, id: "draconicevolution:awakened_draconium_ingot" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"75D6497766D3851E"
+				"45E80345D671686A"
+			]
+			id: "2E4B1BDA5598FC4A"
+			rewards: [{
+				id: "7E010867BA2CCC7E"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "5CB27D41CF0DB915"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dep_line_visibility: {
+				45E80345D671686A: false
+			}
+			dependencies: ["45E80345D671686A"]
+			icon: {
+				id: "draconicevolution:reactor_core"
+			}
+			id: "3780294D48B75328"
+			rewards: [
+				{
+					count: 4
+					id: "1E7FE61D19CB6A96"
+					item: { count: 1, id: "draconicevolution:awakened_draconium_ingot" }
+					type: "item"
+				}
+				{
+					id: "75CF76C4FB5A9912"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					exclude_from_claim_all: true
+					id: "03A24B9EF007CACD"
+					table_id: 3772102792556399055L
+					type: "loot"
+				}
+			]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [{
+				id: "67F6B1E0A5CA88FF"
+				item: { count: 1, id: "draconicevolution:reactor_core" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["3780294D48B75328"]
+			id: "6436488EF6E96E28"
+			rewards: [{
+				id: "455F5CE1485A1190"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 4L
+				id: "6C588B70AFEED54B"
+				item: { count: 1, id: "draconicevolution:reactor_stabilizer" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["6436488EF6E96E28"]
+			id: "1970A90DF761F447"
+			rewards: [{
+				id: "0FC6222E0990EE8B"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 2L
+				id: "2AD4FB339F113A0F"
+				item: { count: 1, id: "draconicevolution:reactor_injector" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["0880B15063E189ED"]
+			id: "0FBD2F4AEB9DD8A8"
+			rewards: [{
+				count: 4
+				id: "4528F008C26F946B"
+				item: { count: 1, id: "draconicevolution:basic_relay_crystal" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "7483FA7818C1FABE"
+					item: { count: 1, id: "draconicevolution:basic_io_crystal" }
+					type: "item"
+				}
+				{
+					id: "78E03E68039DB346"
+					item: { count: 1, id: "draconicevolution:basic_relay_crystal" }
+					type: "item"
+				}
+				{
+					id: "38C1B607EF52E086"
+					item: { count: 1, id: "draconicevolution:basic_wireless_crystal" }
+					type: "item"
+				}
+			]
+			x: 4.5d
 			y: -2.0d
+		}
+		{
+			dependencies: ["0FBD2F4AEB9DD8A8"]
+			id: "1EE5730145BCB714"
+			rewards: [{
+				count: 4
+				id: "35828ED015EFCF7D"
+				item: { count: 1, id: "draconicevolution:wyvern_relay_crystal" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "20C950B8F1F041F2"
+					item: { count: 1, id: "draconicevolution:wyvern_io_crystal" }
+					type: "item"
+				}
+				{
+					id: "6C64463D05593ABB"
+					item: { count: 1, id: "draconicevolution:wyvern_relay_crystal" }
+					type: "item"
+				}
+				{
+					id: "734C173C2F43F968"
+					item: { count: 1, id: "draconicevolution:wyvern_wireless_crystal" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1EE5730145BCB714"]
+			id: "1F71009765226AEA"
+			rewards: [{
+				count: 4
+				id: "7D1458F1A19C05CE"
+				item: { count: 1, id: "draconicevolution:draconic_relay_crystal" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "0B45B6AEEC5E4BAC"
+					item: { count: 1, id: "draconicevolution:draconic_io_crystal" }
+					type: "item"
+				}
+				{
+					id: "0B097C1A5EB0B151"
+					item: { count: 1, id: "draconicevolution:draconic_relay_crystal" }
+					type: "item"
+				}
+				{
+					id: "2FBC1BC811E55E47"
+					item: { count: 1, id: "draconicevolution:draconic_wireless_crystal" }
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"192371A05083C3E9"
+				"5BBC3E8DDCC53BA8"
+			]
+			id: "4E17AE1B4895BC1E"
+			rewards: [{
+				id: "353A27DA36228BA1"
+				item: { count: 1, id: "draconicevolution:wyvern_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "149304D95FCC2173"
+				item: { count: 1, id: "draconicevolution:advanced_dislocator" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"2E4B1BDA5598FC4A"
+				"4234F059C203D1F9"
+			]
+			id: "7C239166B7CCA445"
+			rewards: [{
+				id: "769354223D0348CD"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "558F6BE083EDF236"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dep_line_visibility: {
+				75D6497766D3851E: false
+			}
+			dependencies: ["75D6497766D3851E"]
+			id: "253280EDB7422EE0"
+			rewards: [{
+				count: 4
+				id: "45E8E14AB17B3133"
+				item: { count: 1, id: "draconicevolution:energy_pylon" }
+				type: "item"
+			}]
+			shape: "ysora_console_hex"
+			size: 2.0d
+			tasks: [
+				{
+					id: "59203AAE7211E849"
+					item: { count: 1, id: "draconicevolution:energy_core" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "322110C8B6B024E3"
+					item: { count: 1, id: "draconicevolution:energy_pylon" }
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "778A5414945C1639"
+					item: { count: 1, id: "draconicevolution:energy_core_stabilizer" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["62CDA31B05B8D042"]
+			id: "6C6AD80FF20429EE"
+			rewards: [{
+				count: 2
+				id: "5B3F14C1748C6198"
+				item: { count: 1, id: "draconicevolution:awakened_crafting_injector" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 10L
+				id: "0684CF396651C28B"
+				item: { count: 1, id: "draconicevolution:awakened_crafting_injector" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.0d
+		}
+		{
+			dep_line_visibility: {
+				4234F059C203D1F9: false
+			}
+			dependencies: [
+				"6C6AD80FF20429EE"
+				"4234F059C203D1F9"
+			]
+			id: "2C54CF963F94D7FE"
+			rewards: [{
+				count: 2
+				id: "0D85C1CB2FF24D45"
+				item: { count: 1, id: "draconicevolution:chaotic_crafting_injector" }
+				type: "item"
+			}]
+			tasks: [{
+				count: 10L
+				id: "5889BDFD69ED0F34"
+				item: { count: 1, id: "draconicevolution:chaotic_crafting_injector" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["253280EDB7422EE0"]
+			id: "78E0531183DCBF16"
+			rewards: [{
+				count: 4
+				id: "2527B6575549268E"
+				item: { count: 1, id: "draconicevolution:draconium_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "78378BDFAD9F447F"
+				item: { count: 1, id: "draconicevolution:energy_transfuser" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["62CDA31B05B8D042"]
+			id: "4C9DDD11F91ACC62"
+			rewards: [{
+				id: "4DC82EE069C72EEB"
+				item: { count: 1, id: "draconicevolution:wyvern_energy_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "65224322E1F4E8AF"
+					item: { count: 1, id: "draconicevolution:wyvern_shovel" }
+					type: "item"
+				}
+				{
+					id: "6D954194CA0FBA63"
+					item: { count: 1, id: "draconicevolution:wyvern_pickaxe" }
+					type: "item"
+				}
+				{
+					id: "0905FCD134DDF051"
+					item: { count: 1, id: "draconicevolution:wyvern_sword" }
+					type: "item"
+				}
+				{
+					id: "2DBCCB73FA0131B7"
+					item: { count: 1, id: "draconicevolution:wyvern_bow" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"6C6AD80FF20429EE"
+				"772C3AFB7571E80E"
+			]
+			id: "55C69A027D0A1CC9"
+			rewards: [{
+				count: 2
+				id: "2A6CA76900A6A92F"
+				item: { count: 1, id: "draconicevolution:draconic_energy_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "33AB08DEE0593CC9"
+				item: { count: 1, id: "draconicevolution:draconic_capacitor" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"6C6AD80FF20429EE"
+				"4C9DDD11F91ACC62"
+			]
+			id: "5B67F89EE908A0C4"
+			rewards: [{
+				id: "7248528CC583A2D8"
+				item: { count: 1, id: "draconicevolution:draconic_energy_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "2B2ACEF782A59BDB"
+					item: { count: 1, id: "draconicevolution:draconic_shovel" }
+					type: "item"
+				}
+				{
+					id: "3C9194176ED3DFD0"
+					item: { count: 1, id: "draconicevolution:draconic_pickaxe" }
+					type: "item"
+				}
+				{
+					id: "73230D3C5CE7B7E2"
+					item: { count: 1, id: "draconicevolution:draconic_sword" }
+					type: "item"
+				}
+				{
+					id: "3ECE1CF7819E3916"
+					item: { count: 1, id: "draconicevolution:draconic_bow" }
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 1.0d
+		}
+		{
+			dep_line_visibility: {
+				6C6AD80FF20429EE: false
+			}
+			dependencies: [
+				"6C6AD80FF20429EE"
+				"0900017EF295C0C2"
+			]
+			id: "1C6A7E836BFD37FB"
+			rewards: [{
+				id: "3BF991649B671AC9"
+				item: { count: 1, id: "draconicevolution:draconic_energy_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "08B3D471D4C0DB28"
+				item: { count: 1, id: "draconicevolution:draconic_chestpiece" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 4.0d
+		}
+		{
+			dep_line_visibility: {
+				5B67F89EE908A0C4: false
+				6C6AD80FF20429EE: false
+			}
+			dependencies: [
+				"6C6AD80FF20429EE"
+				"5B67F89EE908A0C4"
+			]
+			id: "07D7DF5AEF1077FC"
+			rewards: [{
+				count: 4
+				id: "6EBB418A5EB2E874"
+				item: { count: 1, id: "draconicevolution:draconic_energy_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6D8C1FE2E1000D58"
+				item: { count: 1, id: "draconicevolution:draconic_staff" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"2C54CF963F94D7FE"
+				"55C69A027D0A1CC9"
+			]
+			id: "7C028E1BB9551B28"
+			rewards: [{
+				count: 2
+				id: "577DA20014F464DC"
+				item: { count: 1, id: "draconicevolution:chaotic_energy_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "061AD0CECB5F3C77"
+				item: { count: 1, id: "draconicevolution:chaotic_capacitor" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"2C54CF963F94D7FE"
+				"5B67F89EE908A0C4"
+			]
+			id: "70D99B5F2DC0398B"
+			rewards: [{
+				id: "5AD0FE31ABA7337F"
+				item: { count: 1, id: "draconicevolution:chaotic_energy_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "58E182928B294D65"
+					item: { count: 1, id: "draconicevolution:chaotic_shovel" }
+					type: "item"
+				}
+				{
+					id: "18D508A9C65A9433"
+					item: { count: 1, id: "draconicevolution:chaotic_pickaxe" }
+					type: "item"
+				}
+				{
+					id: "0B1AA1309F4F5D57"
+					item: { count: 1, id: "draconicevolution:chaotic_sword" }
+					type: "item"
+				}
+				{
+					id: "22171E421EDA9D31"
+					item: { count: 1, id: "draconicevolution:chaotic_bow" }
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 1.0d
+		}
+		{
+			dep_line_visibility: {
+				2C54CF963F94D7FE: false
+			}
+			dependencies: [
+				"1C6A7E836BFD37FB"
+				"2C54CF963F94D7FE"
+			]
+			id: "4A275B36F3EEFBCF"
+			rewards: [{
+				id: "00E8AFEA4C47E00C"
+				item: { count: 1, id: "draconicevolution:chaotic_energy_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "2436B04033E5BC55"
+				item: { count: 1, id: "draconicevolution:chaotic_chestpiece" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dep_line_visibility: {
+				2C54CF963F94D7FE: false
+				70D99B5F2DC0398B: false
+			}
+			dependencies: [
+				"2C54CF963F94D7FE"
+				"07D7DF5AEF1077FC"
+				"70D99B5F2DC0398B"
+			]
+			id: "762EF369A743572A"
+			rewards: [{
+				count: 4
+				id: "01FA812CACCA587B"
+				item: { count: 1, id: "draconicevolution:chaotic_energy_core" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0B3D3DE1C56E287A"
+				item: { count: 1, id: "draconicevolution:chaotic_staff" }
+				type: "item"
+			}]
+			x: 11.0d
+			y: 1.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "737A12708EB67504"
+			rewards: [{
+				id: "44F940BC9E4B0F9B"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "421284A95D01E0EB"
+					item: { count: 1, id: "draconicevolution:item_draconium_damage" }
+					type: "item"
+				}
+				{
+					id: "7FC7C633661A0A3B"
+					item: { count: 1, id: "draconicevolution:item_wyvern_damage" }
+					type: "item"
+				}
+				{
+					id: "0F6600AC70C03A40"
+					item: { count: 1, id: "draconicevolution:item_draconic_damage" }
+					type: "item"
+				}
+				{
+					id: "1EAD2BFFE838D449"
+					item: { count: 1, id: "draconicevolution:item_chaotic_damage" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 3.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "53742B22F10BAF72"
+			rewards: [{
+				id: "3A7ABF09A14AA7C2"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "5A1D1A32807E4091"
+					item: { count: 1, id: "draconicevolution:item_draconium_aoe" }
+					type: "item"
+				}
+				{
+					id: "4261B7699E337338"
+					item: { count: 1, id: "draconicevolution:item_wyvern_aoe" }
+					type: "item"
+				}
+				{
+					id: "088D3D970F1E5458"
+					item: { count: 1, id: "draconicevolution:item_draconic_aoe" }
+					type: "item"
+				}
+				{
+					id: "3F6F4A54ECAFA250"
+					item: { count: 1, id: "draconicevolution:item_chaotic_aoe" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 2.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "0B91C75A8355C724"
+			rewards: [{
+				id: "25898A0AAE1FE685"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "516D26E53D6C60AC"
+					item: { count: 1, id: "draconicevolution:item_wyvern_shield_capacity" }
+					type: "item"
+				}
+				{
+					id: "517FCDDBC4E326E1"
+					item: { count: 1, id: "draconicevolution:item_draconic_shield_capacity" }
+					type: "item"
+				}
+				{
+					id: "688E4A02878047E2"
+					item: { count: 1, id: "draconicevolution:item_chaotic_shield_capacity" }
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: -0.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "62058F2F7AA795B8"
+			rewards: [{
+				id: "104C530EB3CFE721"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "3867328C72EAFFE0"
+					item: { count: 1, id: "draconicevolution:item_wyvern_shield_control" }
+					type: "item"
+				}
+				{
+					id: "00E1D58E3D484C1F"
+					item: { count: 1, id: "draconicevolution:item_draconic_shield_control" }
+					type: "item"
+				}
+				{
+					id: "3AEE48E9D377C108"
+					item: { count: 1, id: "draconicevolution:item_chaotic_shield_control" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "2EFBFFD8E98231B2"
+			rewards: [{
+				id: "29AD97B707C56B98"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "4DE7E68F26E56322"
+					item: { count: 1, id: "draconicevolution:item_wyvern_large_shield_capacity" }
+					type: "item"
+				}
+				{
+					id: "03799FDBF7396AD6"
+					item: { count: 1, id: "draconicevolution:item_draconic_large_shield_capacity" }
+					type: "item"
+				}
+				{
+					id: "5EA86670B3205C26"
+					item: { count: 1, id: "draconicevolution:item_chaotic_large_shield_capacity" }
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 2.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "717BACB94B89A4CB"
+			rewards: [{
+				id: "782D78D8C82F4F8C"
+				item: { count: 1, id: "draconicevolution:chaotic_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "4A300CB20ADA4B42"
+					item: { count: 1, id: "draconicevolution:item_wyvern_shield_recovery" }
+					type: "item"
+				}
+				{
+					id: "58D454BC52EA9941"
+					item: { count: 1, id: "draconicevolution:item_draconic_shield_recovery" }
+					type: "item"
+				}
+				{
+					id: "7B32A92CD45AB9FF"
+					item: { count: 1, id: "draconicevolution:item_chaotic_shield_recovery" }
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: -1.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "3E840007EC198BF8"
+			rewards: [{
+				id: "5794AFCBA4851EAA"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "0B5E7A421F36F2F9"
+					item: { count: 1, id: "draconicevolution:item_wyvern_flight" }
+					type: "item"
+				}
+				{
+					id: "70AAC8AC0F558EF3"
+					item: { count: 1, id: "draconicevolution:item_draconic_flight" }
+					type: "item"
+				}
+				{
+					id: "5404B56F38E08975"
+					item: { count: 1, id: "draconicevolution:item_chaotic_flight" }
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: -1.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "21CEFE23E1B0A5C5"
+			rewards: [{
+				id: "5955CB3CC682A0D9"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "5DF58B67BD50C034"
+					item: { count: 1, id: "draconicevolution:item_wyvern_undying" }
+					type: "item"
+				}
+				{
+					id: "4661C78C4FBD8495"
+					item: { count: 1, id: "draconicevolution:item_draconic_undying" }
+					type: "item"
+				}
+				{
+					id: "7D0641C5CB26EDC8"
+					item: { count: 1, id: "draconicevolution:item_chaotic_undying" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "413D3350D9B0D32E"
+			rewards: [{
+				id: "6BD7CABDD68CACAC"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "45F1F661249D3837"
+					item: { count: 1, id: "draconicevolution:item_wyvern_proj_velocity" }
+					type: "item"
+				}
+				{
+					id: "091967537B547A78"
+					item: { count: 1, id: "draconicevolution:item_draconic_proj_velocity" }
+					type: "item"
+				}
+				{
+					id: "72E437B763E897CB"
+					item: { count: 1, id: "draconicevolution:item_chaotic_proj_velocity" }
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 0.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "62688D7CAFDE7770"
+			rewards: [{
+				id: "151448404D79202D"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "70D76BFBC3A9449A"
+					item: { count: 1, id: "draconicevolution:item_wyvern_proj_penetration" }
+					type: "item"
+				}
+				{
+					id: "5559A55AD06E2140"
+					item: { count: 1, id: "draconicevolution:item_draconic_proj_penetration" }
+					type: "item"
+				}
+				{
+					id: "66385850CEAC1BFC"
+					item: { count: 1, id: "draconicevolution:item_chaotic_proj_penetration" }
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 1.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "16AAD544C35AE160"
+			rewards: [{
+				id: "61FF29BC3F692F54"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "338F80AE6D063CC5"
+					item: { count: 1, id: "draconicevolution:item_wyvern_proj_damage" }
+					type: "item"
+				}
+				{
+					id: "6C7F2F008FF1F1F3"
+					item: { count: 1, id: "draconicevolution:item_draconic_proj_damage" }
+					type: "item"
+				}
+				{
+					id: "2A4DFAFE4FCD205C"
+					item: { count: 1, id: "draconicevolution:item_chaotic_proj_damage" }
+					type: "item"
+				}
+			]
+			x: 13.0d
+			y: 3.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "69C0E15B1F8FFAEC"
+			rewards: [{
+				id: "1CC3C8EAA5223379"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "0896816CB6BBB8B6"
+					item: { count: 1, id: "draconicevolution:item_wyvern_proj_grav_comp" }
+					type: "item"
+				}
+				{
+					id: "0D4B241E18D43AA1"
+					item: { count: 1, id: "draconicevolution:item_draconic_proj_grav_comp" }
+					type: "item"
+				}
+				{
+					id: "7AC84DCEA4982816"
+					item: { count: 1, id: "draconicevolution:item_chaotic_proj_grav_comp" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 1.5d
+		}
+		{
+			dep_line_visibility: {
+				6FB08EAEC1B8C218: false
+			}
+			dependencies: ["6FB08EAEC1B8C218"]
+			id: "46B703E0ADA71A6F"
+			rewards: [{
+				id: "04E8FD2E12FBCEEE"
+				item: { count: 1, id: "draconicevolution:awakened_core" }
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "2F98D748717845F9"
+					item: { count: 1, id: "draconicevolution:item_wyvern_proj_accuracy" }
+					type: "item"
+				}
+				{
+					id: "363831DA2B80F0ED"
+					item: { count: 1, id: "draconicevolution:item_draconic_proj_accuracy" }
+					type: "item"
+				}
+				{
+					id: "0CC5B790809C997B"
+					item: { count: 1, id: "draconicevolution:item_chaotic_proj_accuracy" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -1.5d
 		}
 	]
 }

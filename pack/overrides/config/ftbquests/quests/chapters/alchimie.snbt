@@ -8,8 +8,17 @@
 		id: "alchemistry:dissolver"
 	}
 	id: "730CC185513E46C5"
-	images: [ ]
-	order_index: 16
+	images: [{
+		height: 13.0d
+		id: "03BC5460BE546D7C"
+		image: "gscore:textures/gui/quetes/cadres/grille_21_5x13.png"
+		order: -2
+		rotation: 0.0d
+		width: 21.5d
+		x: -2.0d
+		y: -6.75d
+	}]
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{
@@ -31,15 +40,13 @@
 					type: "loot"
 				}
 			]
-			shape: "diamond"
-			size: 1.5d
 			tasks: [{
 				id: "0568C698C76DF0CC"
 				item: { count: 1, id: "alchemistry:dissolver" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: -3.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["5922647100FC0D01"]
@@ -67,11 +74,14 @@
 				item: { count: 1, id: "alchemistry:dissolver" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 0.0d
+			x: -1.5d
+			y: 4.0d
 		}
 		{
-			dependencies: ["27D0574BB1E18BED"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "770DC5DB5EE09144"
 			rewards: [
 				{
@@ -86,17 +96,19 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
 			tasks: [{
 				id: "488AD40B8AC124E2"
 				item: { count: 1, id: "chemlib:iron" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 2.0d
+			x: -3.5d
+			y: -7.5d
 		}
 		{
-			dependencies: ["770DC5DB5EE09144"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "55DD4E5AB9E2C3AE"
 			rewards: [{
 				id: "1C4BABC5C34DBA22"
@@ -108,11 +120,14 @@
 				item: { count: 1, id: "chemlib:manganese" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: 3.0d
+			x: -4.5d
+			y: -7.5d
 		}
 		{
-			dependencies: ["770DC5DB5EE09144"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "6AC1767FCF987887"
 			rewards: [{
 				id: "5BB1B79DF1E622F8"
@@ -124,11 +139,14 @@
 				item: { count: 1, id: "chemlib:tungsten" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 2.0d
+			x: -5.5d
+			y: -5.5d
 		}
 		{
-			dependencies: ["6AC1767FCF987887"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "18CC379B6859101A"
 			rewards: [
 				{
@@ -143,20 +161,19 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "0981D06D9A2835DA"
 				item: { count: 1, id: "chemlib:lutetium" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: 2.0d
+			x: 5.5d
+			y: -3.0d
 		}
 		{
 			dep_line_visibility: {
-				27D0574BB1E18BED: false
+				5922647100FC0D01: false
 			}
-			dependencies: ["27D0574BB1E18BED"]
+			dependencies: ["5922647100FC0D01"]
 			id: "3299596ED4F1354B"
 			rewards: [
 				{
@@ -171,17 +188,19 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
 			tasks: [{
 				id: "7DDFE0C884E9800C"
 				item: { count: 1, id: "chemlib:copper" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 3.0d
+			x: -0.5d
+			y: -7.5d
 		}
 		{
-			dependencies: ["3299596ED4F1354B"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "00E63930CEF5FF72"
 			rewards: [{
 				id: "45A490927CF49441"
@@ -193,8 +212,8 @@
 				item: { count: 1, id: "chemlib:zinc" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: 3.0d
+			x: 0.5d
+			y: -7.5d
 		}
 		{
 			dependencies: ["27D0574BB1E18BED"]
@@ -220,13 +239,10 @@
 				item: { count: 1, id: "alchemistry:combiner" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -3.5d
+			x: -1.5d
+			y: 1.5d
 		}
 		{
-			dep_line_visibility: {
-				27D0574BB1E18BED: false
-			}
 			dependencies: ["27D0574BB1E18BED"]
 			icon: {
 				id: "alchemistry:compactor"
@@ -244,8 +260,8 @@
 				item: { count: 1, id: "alchemistry:compactor" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["27D0574BB1E18BED"]
@@ -266,7 +282,6 @@
 					type: "loot"
 				}
 			]
-			shape: "octagon"
 			tasks: [
 				{
 					id: "7A03E760CC437138"
@@ -279,11 +294,14 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 0.0d
+			x: -0.5d
+			y: 1.0d
 		}
 		{
-			dependencies: ["23537E0C90909037"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "29F7B4398407DC0E"
 			rewards: [{
 				id: "5B121F8B39CBFF36"
@@ -295,11 +313,14 @@
 				item: { count: 1, id: "chemlib:hydrogen" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 0.0d
+			x: -10.5d
+			y: -10.5d
 		}
 		{
-			dependencies: ["23537E0C90909037"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "1A590D14B250DFC5"
 			rewards: [{
 				id: "05A69A2B7A27F463"
@@ -311,14 +332,14 @@
 				item: { count: 1, id: "chemlib:oxygen" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: -1.0d
+			x: 4.5d
+			y: -9.5d
 		}
 		{
 			dep_line_visibility: {
-				23537E0C90909037: false
+				5922647100FC0D01: false
 			}
-			dependencies: ["23537E0C90909037"]
+			dependencies: ["5922647100FC0D01"]
 			id: "555C6D05266CBF1A"
 			rewards: [{
 				id: "1C3E862D034537C7"
@@ -330,11 +351,14 @@
 				item: { count: 1, id: "chemlib:nitrogen" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: -1.0d
+			x: 3.5d
+			y: -9.5d
 		}
 		{
-			dependencies: ["23537E0C90909037"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "74D4D999694AEA20"
 			rewards: [{
 				id: "53F8E2006F349136"
@@ -346,11 +370,14 @@
 				item: { count: 1, id: "chemlib:xenon" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: 1.0d
+			x: 6.5d
+			y: -6.5d
 		}
 		{
-			dependencies: ["74D4D999694AEA20"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "14CE64BF6771834D"
 			rewards: [{
 				id: "048CDA5E7769297C"
@@ -362,11 +389,14 @@
 				item: { count: 1, id: "chemlib:radon" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 1.0d
+			x: 6.5d
+			y: -5.5d
 		}
 		{
-			dependencies: ["14CE64BF6771834D"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "371BD77E92106098"
 			rewards: [
 				{
@@ -381,17 +411,19 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "2744996489BB8C20"
 				item: { count: 1, id: "chemlib:oganesson" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: 1.0d
+			x: 6.5d
+			y: -4.5d
 		}
 		{
-			dependencies: ["1A590D14B250DFC5"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "7993FD3A8BD43A47"
 			rewards: [{
 				id: "5142BAC3B4A46A27"
@@ -403,11 +435,14 @@
 				item: { count: 1, id: "chemlib:sulfur" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -1.0d
+			x: 4.5d
+			y: -8.5d
 		}
 		{
-			dependencies: ["29F7B4398407DC0E"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "598673F873DCF1E6"
 			rewards: [{
 				id: "67A891C72AFC0A29"
@@ -419,11 +454,14 @@
 				item: { count: 1, id: "chemlib:lithium" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: 0.0d
+			x: -10.5d
+			y: -9.5d
 		}
 		{
-			dependencies: ["598673F873DCF1E6"]
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
 			id: "23893739913EC85D"
 			rewards: [
 				{
@@ -438,16 +476,18 @@
 					type: "loot"
 				}
 			]
-			size: 0.5d
 			tasks: [{
 				id: "7E6A4D8D9372546B"
 				item: { count: 1, id: "chemlib:magnesium" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 0.0d
+			x: -9.5d
+			y: -8.5d
 		}
 		{
+			dep_line_visibility: {
+				0BFCE0D873B2E7B5: false
+			}
 			dependencies: [
 				"0BFCE0D873B2E7B5"
 				"06393E72BB7FFDB3"
@@ -469,7 +509,7 @@
 					type: "loot"
 				}
 			]
-			shape: "hexagon"
+			shape: "ysora_console_hex"
 			size: 1.5d
 			tasks: [
 				{
@@ -483,8 +523,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: -3.5d
+			x: 1.5d
+			y: -0.75d
 		}
 		{
 			dependencies: ["7C4A9DB202D2B29E"]
@@ -506,7 +546,7 @@
 					type: "loot"
 				}
 			]
-			shape: "hexagon"
+			shape: "ysora_console_hex"
 			size: 1.5d
 			tasks: [
 				{
@@ -520,8 +560,8 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: -3.5d
+			x: -4.5d
+			y: -0.75d
 		}
 		{
 			dependencies: ["7C4A9DB202D2B29E"]
@@ -566,6 +606,2249 @@
 				}
 			]
 			x: 3.0d
+			y: -0.75d
+		}
+		{
+			dependencies: ["2E78021E508E1A3F"]
+			icon: {
+				id: "alchemistry:dissolver"
+			}
+			id: "663AB57CADCDC608"
+			rewards: [{
+				count: 8
+				id: "430D48B9776772A2"
+				item: { count: 1, id: "chemlib:iron" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5DA63D60AB2C1F0B"
+				item: { count: 1, id: "alchemistry:dissolver" }
+				type: "item"
+			}]
+			x: -12.5d
+			y: -5.5d
+		}
+		{
+			dependencies: ["663AB57CADCDC608"]
+			icon: {
+				id: "alchemistry:combiner"
+			}
+			id: "3B5333DA83C5CA2D"
+			rewards: [{
+				count: 8
+				id: "0868C61E4B6CB113"
+				item: { count: 1, id: "ae2:certus_quartz_crystal" }
+				random_bonus: 4
+				type: "item"
+			}]
+			tasks: [{
+				id: "45D40F9D594334A2"
+				item: { count: 1, id: "alchemistry:combiner" }
+				type: "item"
+			}]
+			x: -12.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				3B5333DA83C5CA2D: false
+			}
+			dependencies: ["3B5333DA83C5CA2D"]
+			icon: {
+				id: "alchemistry:atomizer"
+			}
+			id: "5B0291F0CD686AD9"
+			rewards: [{
+				count: 4
+				id: "06F3B4F9A65D22AF"
+				item: { count: 1, id: "alchemistry:reactor_glass" }
+				random_bonus: 2
+				type: "item"
+			}]
+			tasks: [{
+				id: "242C29F5315508B4"
+				item: { count: 1, id: "alchemistry:liquifier" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["5B0291F0CD686AD9"]
+			id: "3590D75BE264F5A4"
+			rewards: [{
+				id: "0E42D74181F61BC8"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "17E5114B1512F192"
+				item: { count: 1, id: "alchemistry:atomizer" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3590D75BE264F5A4"]
+			id: "78587805F8A8E884"
+			rewards: [{
+				id: "044A4A3A1EAB9A43"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "59DD8BEF28D6782B"
+				item: { count: 1, id: "alchemistry:compactor" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 0.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: [
+				"26512116AB0E77CE"
+				"5922647100FC0D01"
+			]
+			icon: {
+				id: "chemlib:silicon"
+			}
+			id: "0987199E85EAF856"
+			rewards: [
+				{
+					count: 32
+					id: "77FCDF54942D2D40"
+					item: { count: 1, id: "chemlib:sulfur" }
+					type: "item"
+				}
+				{
+					id: "44D40D6D6DDC4D12"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					exclude_from_claim_all: true
+					id: "397C6400D1F3F0C3"
+					table_id: 5306192749350618071L
+					type: "loot"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "7ECD0171A749EAC0"
+					table_id: 2750474390661775549L
+					type: "choice"
+				}
+			]
+			tasks: [{
+				count: 256L
+				id: "539DD9F743E59DD5"
+				item: { count: 1, id: "chemlib:carbon" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -9.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "265FF15343E67179"
+			rewards: [{
+				id: "066185A6FFB3E3C0"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 256L
+				id: "5E4B40B95730A611"
+				item: { count: 1, id: "chemlib:silicon" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -8.5d
+		}
+		{
+			dependencies: ["0987199E85EAF856"]
+			icon: {
+				id: "alchemistry:fission_chamber_controller"
+			}
+			id: "1D1CD7B1699BACA0"
+			rewards: [
+				{
+					count: 4
+					id: "7B9444AC79C80726"
+					item: { count: 1, id: "alchemistry:reactor_glass" }
+					type: "item"
+				}
+				{
+					id: "56F5CD48F516F57E"
+					type: "xp"
+					xp: 55
+				}
+			]
+			tasks: [{
+				id: "74082F22C1226973"
+				item: { count: 1, id: "alchemistry:fission_chamber_controller" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -10.5d
+		}
+		{
+			dependencies: ["1D1CD7B1699BACA0"]
+			id: "4BDE8D1596D9A31F"
+			rewards: [{
+				id: "4CEAF0E5729336BF"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "72169FFD900867CB"
+				item: { count: 1, id: "alchemistry:fission_core" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -11.5d
+		}
+		{
+			dependencies: ["4BDE8D1596D9A31F"]
+			id: "4E662A61EB1C423B"
+			rewards: [{
+				id: "18B51499E651A30B"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 16L
+				id: "574D3E8A9DD9A1F5"
+				item: { count: 1, id: "alchemistry:reactor_casing" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -12.5d
+		}
+		{
+			dependencies: ["1D1CD7B1699BACA0"]
+			icon: {
+				id: "alchemistry:fusion_chamber_controller"
+			}
+			id: "738D1ED6EB0E1B2B"
+			rewards: [{
+				count: 8
+				id: "5D64E178ED46E7CD"
+				item: { count: 1, id: "minecraft:amethyst_shard" }
+				random_bonus: 4
+				type: "item"
+			}]
+			tasks: [{
+				id: "12F06515CC34B446"
+				item: { count: 1, id: "alchemistry:fusion_chamber_controller" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -10.5d
+		}
+		{
+			dependencies: ["738D1ED6EB0E1B2B"]
+			id: "25BFA1D5402143BF"
+			rewards: [{
+				id: "0883CCC0A2A093ED"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "1FD74110158549A4"
+				item: { count: 1, id: "alchemistry:fusion_core" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -11.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "0E7B19181EBD42C8"
+			rewards: [{
+				id: "7D1BE460EABDD682"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6EF502AAE829A27F"
+				item: { count: 1, id: "chemlib:sodium" }
+				type: "item"
+			}]
+			x: -10.5d
+			y: -8.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "16B6454F69D51A28"
+			rewards: [{
+				id: "6469C1BCB13C3B12"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6AA292D5DB06DA23"
+				item: { count: 1, id: "chemlib:chlorine" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -8.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "00870D3AED9191B6"
+			rewards: [{
+				id: "794C314C9E1A6279"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0BEA9644D9F02387"
+				item: { count: 1, id: "chemlib:strontium" }
+				type: "item"
+			}]
+			x: -9.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "206E97B33B1628F4"
+			rewards: [{
+				id: "4988BA2CBAC37B42"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3A7614639A580F7E"
+				item: { count: 1, id: "chemlib:helium" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: -10.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "73328703E2C89BD9"
+			rewards: [{
+				id: "1A7F041D17E52C1A"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3106F32B5D6BE52A"
+				item: { count: 1, id: "chemlib:beryllium" }
+				type: "item"
+			}]
+			x: -9.5d
+			y: -9.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "60F30C25F8A31188"
+			rewards: [{
+				id: "0E4DA724B4E1C691"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6FB45501F077D195"
+				item: { count: 1, id: "chemlib:potassium" }
+				type: "item"
+			}]
+			x: -10.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "32AA669A91ACEFEA"
+			rewards: [{
+				id: "37625DDE3246B32D"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5DB8495FA48A386C"
+				item: { count: 1, id: "chemlib:calcium" }
+				type: "item"
+			}]
+			x: -9.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "204463C130060601"
+			rewards: [{
+				id: "5717A365D672E2C6"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4EFC084C7DCB8ACB"
+				item: { count: 1, id: "chemlib:scandium" }
+				type: "item"
+			}]
+			x: -8.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "772EED2BF30BBE2D"
+			rewards: [{
+				id: "6DA286D5581FCBDF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0678F69E7B4B1DF1"
+				item: { count: 1, id: "chemlib:titanium" }
+				type: "item"
+			}]
+			x: -7.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "60A822FB95DE9F7D"
+			rewards: [{
+				id: "07467756C427F92A"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "35A3E8B3D29520F8"
+				item: { count: 1, id: "chemlib:vanadium" }
+				type: "item"
+			}]
+			x: -6.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "3130153DD1C04FA2"
+			rewards: [{
+				id: "702818E7C8B12E4F"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4D6CD28C357B8F13"
+				item: { count: 1, id: "chemlib:chromium" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "330700913DE74C55"
+			rewards: [{
+				id: "4F223FCF493204BE"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "68591FFD9CE12F1E"
+				item: { count: 1, id: "chemlib:cobalt" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "6020BF973D9E5EE2"
+			rewards: [{
+				id: "6F9B848D73EE72AD"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "56B93DC7166FE60D"
+				item: { count: 1, id: "chemlib:nickel" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"636F0AA6C09E2A9D"
+				"7C4A9DB202D2B29E"
+			]
+			dependency_requirement: "one_completed"
+			id: "06FBCE33F94928B9"
+			rewards: [{
+				id: "5875D655F346A655"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5FAC163F31241832"
+				item: { count: 1, id: "chemlib:neon" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: -9.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "087A7576DDA9C990"
+			rewards: [{
+				id: "701A30540F4CCA56"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "72469B132114542F"
+				item: { count: 1, id: "chemlib:fluorine" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -9.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "3D79D59178396F0E"
+			rewards: [{
+				id: "3860835E8660EDCF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "60B1304EC4830833"
+				item: { count: 1, id: "chemlib:boron" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -9.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "1755DDAB085C13C6"
+			rewards: [{
+				id: "2CD708B64CA62A23"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0110EB8B402989DD"
+				item: { count: 1, id: "chemlib:argon" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: -8.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "0AE187B074AD8DEF"
+			rewards: [{
+				id: "1BCD34887C2AB0E5"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "16FEDDF07C6FE3AB"
+				item: { count: 1, id: "chemlib:phosphorus" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -8.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "4F0B770D16DA6F2F"
+			rewards: [{
+				id: "7550600B8C330C88"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5D0289D7898D8E3B"
+				item: { count: 1, id: "chemlib:aluminum" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -8.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "3F955AD2C6DB172A"
+			rewards: [{
+				id: "4DA89B4233A3F918"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "57CC86B54EB88CAD"
+				item: { count: 1, id: "chemlib:rubidium" }
+				type: "item"
+			}]
+			x: -10.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "5746020605935CDD"
+			rewards: [{
+				id: "2F79633EFB29B444"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5F817A4398949349"
+				item: { count: 1, id: "chemlib:yttrium" }
+				type: "item"
+			}]
+			x: -8.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "1BB2D68199B731FE"
+			rewards: [{
+				id: "6868ED627FE14246"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "2EDBAF6C9EAB40A1"
+				item: { count: 1, id: "chemlib:gallium" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "747FBF95C1431B2A"
+			rewards: [{
+				id: "634C452819E840A5"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0F04C44C161C6BD7"
+				item: { count: 1, id: "chemlib:germanium" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "7897649C2D812463"
+			rewards: [{
+				id: "606E75BD6DFB1D25"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "67A08F86AA86E134"
+				item: { count: 1, id: "chemlib:arsenic" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "18FDE86AA37459D9"
+			rewards: [{
+				id: "44A83A635137B54C"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "25F7DC148007AC2D"
+				item: { count: 1, id: "chemlib:selenium" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "3DC8DF6DDAD9DE85"
+			rewards: [{
+				id: "2873067A72E61DBC"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "22B3B367EE35151C"
+				item: { count: 1, id: "chemlib:bromine" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "3E03CE7B4DEEFC6C"
+			rewards: [{
+				id: "6A1769F3C87CA1FF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0D50F18B617C83B6"
+				item: { count: 1, id: "chemlib:krypton" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: -7.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "2474D2F0C4F20CC3"
+			rewards: [{
+				id: "463D65C37BF2A9D5"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5FA1C87F32532325"
+				item: { count: 1, id: "chemlib:zirconium" }
+				type: "item"
+			}]
+			x: -7.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "4E8D2B3041D8CB10"
+			rewards: [{
+				id: "3791DDCB468ABE34"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "209B86B9EA2F991B"
+				item: { count: 1, id: "chemlib:niobium" }
+				type: "item"
+			}]
+			x: -6.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "6EC7930812A9F75F"
+			rewards: [{
+				id: "57B06A2BFCCB36AA"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "247D059FB9B65ED0"
+				item: { count: 1, id: "chemlib:molybdenum" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "5C4BC06429248A81"
+			rewards: [{
+				id: "1A98C0EC23528449"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "48201A0CAEEDB92D"
+				item: { count: 1, id: "chemlib:technetium" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "226CFD83B54DC8A6"
+			rewards: [{
+				id: "3E4E20ED1A15C8E6"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3E910EA4A7AAFBD6"
+				item: { count: 1, id: "chemlib:ruthenium" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "05B0817D987C48AB"
+			rewards: [{
+				id: "67A267168BB695FF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "725595BE35D2E2DA"
+				item: { count: 1, id: "chemlib:rhodium" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "0167E046F62B8CCE"
+			rewards: [{
+				id: "0FE034D368A3AAA0"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3C77729438056556"
+				item: { count: 1, id: "chemlib:palladium" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "307CCA8522B68A78"
+			rewards: [{
+				id: "33368ADF26980A64"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1F0CF7602E760E1F"
+				item: { count: 1, id: "chemlib:silver" }
+				type: "item"
+			}]
+			x: -0.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "37E8D4DB9E31C417"
+			rewards: [{
+				id: "4C7066294F0D271B"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "2CE22CB61644B14D"
+				item: { count: 1, id: "chemlib:cadmium" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "25545AC5BE519E1A"
+			rewards: [{
+				id: "2D594FACA72B6988"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "729ACEEEACDCFB25"
+				item: { count: 1, id: "chemlib:tin" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "22E2A2967DF8B5A5"
+			rewards: [{
+				id: "68A83F8117B1AD47"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6B8E206C3167D3F5"
+				item: { count: 1, id: "chemlib:tellurium" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "40BB1F8C36B46BD0"
+			rewards: [{
+				id: "67DF3B8FB41628BB"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "572911A7907CBC83"
+				item: { count: 1, id: "chemlib:iodine" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "448956482301EBCA"
+			rewards: [{
+				id: "1B31B03E631759AB"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "37A2C26B8509C913"
+				item: { count: 1, id: "chemlib:indium" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "2F69AA7C792BC093"
+			rewards: [{
+				id: "38AEE9DF2DE65EBF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "18F3322E1A79588D"
+				item: { count: 1, id: "chemlib:antimony" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -6.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "23834B8774EDAF8C"
+			rewards: [{
+				id: "4559F1A95894A45A"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "328D50C843D55417"
+				item: { count: 1, id: "chemlib:hafnium" }
+				type: "item"
+			}]
+			x: -7.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "0E6328D4CAA13B94"
+			rewards: [{
+				id: "252D391D055BC058"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7F72A831832798BF"
+				item: { count: 1, id: "chemlib:tantalum" }
+				type: "item"
+			}]
+			x: -6.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "0C092E3D8B1EC1E9"
+			rewards: [{
+				id: "7E233A29E267696F"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "67525509C8C004CA"
+				item: { count: 1, id: "chemlib:rhenium" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "3A47FC986020FF7F"
+			rewards: [{
+				id: "0055A36FF9A10F7A"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7BDAF2C18F2D3121"
+				item: { count: 1, id: "chemlib:osmium" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "4CFDCE6D86F438F5"
+			rewards: [{
+				id: "4DBB8BB990D6AD9B"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "65C618A3F3FF87CB"
+				item: { count: 1, id: "chemlib:iridium" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "358673EBC2FC3599"
+			rewards: [{
+				id: "29D5A3C5EBC535DF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "66A790D3A5D9085F"
+				item: { count: 1, id: "chemlib:platinum" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "35A70F2A9CC834DF"
+			rewards: [{
+				id: "432BFF10A27A191F"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7C53400217D3BFC4"
+				item: { count: 1, id: "chemlib:gold" }
+				type: "item"
+			}]
+			x: -0.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "51D2D992F24260EA"
+			rewards: [{
+				id: "2D852EB0CAFB7516"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "28719D74251F6F2B"
+				item: { count: 1, id: "chemlib:mercury" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "3FC19A76C8D640CB"
+			rewards: [{
+				id: "165C5CB6B6687399"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5EEF07827E864236"
+				item: { count: 1, id: "chemlib:lead" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "4E20028AAC942C52"
+			rewards: [{
+				id: "2B288F70DD84C909"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0492EF119B715F66"
+				item: { count: 1, id: "chemlib:bismuth" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "3668F553E651179C"
+			rewards: [{
+				id: "54E7B0825FC6C26C"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "50168E6647430996"
+				item: { count: 1, id: "chemlib:polonium" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "7A739378DAE7810D"
+			rewards: [{
+				id: "38BB2DE2476F0DEA"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "265FA15A7F66DBBE"
+				item: { count: 1, id: "chemlib:astatine" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "243EE7345482C999"
+			rewards: [{
+				id: "2932F9B50629E41C"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "2388D9C864A54D39"
+				item: { count: 1, id: "chemlib:thallium" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "4B2ECC6908132804"
+			rewards: [{
+				id: "5CA6C60ED19BE9D8"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "14857153A9BECEF6"
+				item: { count: 1, id: "chemlib:cesium" }
+				type: "item"
+			}]
+			x: -10.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "6EF5A0BDA0E5701D"
+			rewards: [{
+				id: "7A4F0E1CBE930B48"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0E3444BD8E856B9F"
+				item: { count: 1, id: "chemlib:barium" }
+				type: "item"
+			}]
+			x: -9.5d
+			y: -5.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "3B7A15687EC2B6CF"
+			rewards: [{
+				id: "13B5E0B980D9262C"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "07489D55FA81FFDE"
+				item: { count: 1, id: "chemlib:francium" }
+				type: "item"
+			}]
+			x: -10.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "54BA4F90E7E94492"
+			rewards: [{
+				id: "55ECA4F3F3D5F658"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "78C787D7FC682B5F"
+				item: { count: 1, id: "chemlib:radium" }
+				type: "item"
+			}]
+			x: -9.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "2F7988FC378C51A3"
+			rewards: [{
+				id: "616CAAF865329A94"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1165C603152DC7F5"
+				item: { count: 1, id: "chemlib:rutherfordium" }
+				type: "item"
+			}]
+			x: -7.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "31C0125F8358D7B1"
+			rewards: [{
+				id: "69A6026AD456679B"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7E9B137E665BEFA3"
+				item: { count: 1, id: "chemlib:hassium" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "745385806B56CA46"
+			rewards: [{
+				id: "60C846B21BC375B7"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "44C90C08E8B67790"
+				item: { count: 1, id: "chemlib:bohrium" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "136C1181C2B25705"
+			rewards: [{
+				id: "78FE880DD22A6FAB"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1FB2A850D1E8D457"
+				item: { count: 1, id: "chemlib:seaborgium" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "1D4E64C90117C289"
+			rewards: [{
+				id: "2BA6D1B1B1DE13CE"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "379BD1E31A99B87B"
+				item: { count: 1, id: "chemlib:dubnium" }
+				type: "item"
+			}]
+			x: -6.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "660371A52CA1683B"
+			rewards: [{
+				id: "400E36C53F43C145"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "27FB566EAB65D540"
+				item: { count: 1, id: "chemlib:darmstadtium" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "7F56D39323AFF32B"
+			rewards: [{
+				id: "571EB1EB137AB90D"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "01B875E35F8C5737"
+				item: { count: 1, id: "chemlib:meitnerium" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "4759C0A2EB784FC2"
+			rewards: [{
+				id: "28CABBE99FD21F5D"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "2E2E6A91307D8199"
+				item: { count: 1, id: "chemlib:roentgenium" }
+				type: "item"
+			}]
+			x: -0.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "4D1CAD98EC38ABEA"
+			rewards: [{
+				id: "11889BAC3A98BED7"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1D10655E64946EC8"
+				item: { count: 1, id: "chemlib:copernicium" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "262B80BB7C31BEA1"
+			rewards: [{
+				id: "2954B294ABEDED65"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "1506644B32DA00B0"
+				item: { count: 1, id: "chemlib:nihonium" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "129E0CC5A7C4BC60"
+			rewards: [{
+				id: "4A85AE4A5F5E9A66"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "330ED3F6516DF0E5"
+				item: { count: 1, id: "chemlib:flerovium" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "75B980144215DB88"
+			rewards: [{
+				id: "567E8E915EDCA6DF"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "633F319F352A6488"
+				item: { count: 1, id: "chemlib:moscovium" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "771AD7BFF6157D05"
+			rewards: [{
+				id: "4A7B953137D75CC4"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "578718ECE984523B"
+				item: { count: 1, id: "chemlib:tennessine" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "0D3CF302DADFADEB"
+			rewards: [{
+				id: "6B0762FFE02DADD9"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "6A61010EF402DD4D"
+				item: { count: 1, id: "chemlib:livermorium" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -4.5d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "4BFF526714824FD7"
+			rewards: [{
+				id: "1B9502B7CE844C3E"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "40FF10E826DC4432"
+				item: { count: 1, id: "chemlib:lanthanum" }
+				type: "item"
+			}]
+			x: -8.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "7E0218B0A4C7F86E"
+			rewards: [{
+				id: "559CE968A72410B7"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43F3C7320325B9FC"
+				item: { count: 1, id: "chemlib:cerium" }
+				type: "item"
+			}]
+			x: -7.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "001A7CD2ECFBB46F"
+			rewards: [{
+				id: "6DBC37ED911B28CE"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "60AF7CBE0FDCEE8E"
+				item: { count: 1, id: "chemlib:neodymium" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+				7C4A9DB202D2B29E: false
+			}
+			dependencies: [
+				"7C4A9DB202D2B29E"
+				"636F0AA6C09E2A9D"
+			]
+			dependency_requirement: "one_completed"
+			id: "48B5257A440B6FD3"
+			rewards: [{
+				id: "5EF99F88FD98DA35"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "37D62815BF68BC0C"
+				item: { count: 1, id: "chemlib:praseodymium" }
+				type: "item"
+			}]
+			x: -6.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "012F87DB1B77FB39"
+			rewards: [{
+				id: "55D144EA14E7DFB3"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "36BA11294047332A"
+				item: { count: 1, id: "chemlib:promethium" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "3C410010101A240E"
+			rewards: [{
+				id: "6408AD861C6AE2E1"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "07C9753AB71745D3"
+				item: { count: 1, id: "chemlib:samarium" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "2652DEAE59A4CE2F"
+			rewards: [{
+				id: "5E46635548261AB6"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "59276504584A0279"
+				item: { count: 1, id: "chemlib:europium" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "5BF4EFB012676EE1"
+			rewards: [{
+				id: "029ABCAA3E296BB5"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "0155BE85C71E2313"
+				item: { count: 1, id: "chemlib:gadolinium" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "2868AECE8C8A5188"
+			rewards: [{
+				id: "1845992B41246D25"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4CA311862EB59CEE"
+				item: { count: 1, id: "chemlib:dysprosium" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "121881D76293F83C"
+			rewards: [{
+				id: "477D22E166C7545E"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5BCEC591BD96FEAC"
+				item: { count: 1, id: "chemlib:holmium" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "6B9258EC321B7A88"
+			rewards: [{
+				id: "483EFDF5956B3472"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "59E916B792A873A1"
+				item: { count: 1, id: "chemlib:terbium" }
+				type: "item"
+			}]
+			x: -0.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "24D96491C57DF3CB"
+			rewards: [{
+				id: "7F30F49001166F6B"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "56BE4FFB199CEE38"
+				item: { count: 1, id: "chemlib:erbium" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "64B703C9C3A7D938"
+			rewards: [{
+				id: "14DA8DF85A626B30"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7CB9AC9D93E569F1"
+				item: { count: 1, id: "chemlib:thulium" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "7DFD22A2E7340D1A"
+			rewards: [{
+				id: "2E379666E322D680"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "57F216684276F494"
+				item: { count: 1, id: "chemlib:ytterbium" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -3.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "086AC4721E9A5E0B"
+			rewards: [{
+				id: "190627173DE2C12A"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5DF4D8FCB9F6C88E"
+				item: { count: 1, id: "chemlib:actinium" }
+				type: "item"
+			}]
+			x: -8.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "44B340F4D8D3A3B6"
+			rewards: [{
+				id: "3EA946788963C080"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "3136A1F5DDB353F7"
+				item: { count: 1, id: "chemlib:thorium" }
+				type: "item"
+			}]
+			x: -7.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "19215430B5147AD5"
+			rewards: [{
+				id: "2B3916DB3B1830BB"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7ED5792075C357CB"
+				item: { count: 1, id: "chemlib:protactinium" }
+				type: "item"
+			}]
+			x: -6.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "6085D99949F66414"
+			rewards: [{
+				id: "5913592A3DF3160E"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4E54F7713B8A3E4E"
+				item: { count: 1, id: "chemlib:uranium" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "4D69DE9F0D50964C"
+			rewards: [{
+				id: "34C5BE6BE3678D60"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "22DF0565B3282075"
+				item: { count: 1, id: "chemlib:neptunium" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "154298B05442C519"
+			rewards: [{
+				id: "0028777B0643FD4C"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "7D3568EAFFC30CDF"
+				item: { count: 1, id: "chemlib:americium" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "29EC0E353953812A"
+			rewards: [{
+				id: "6D27EEAF6EB36305"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "68419E16E7575405"
+				item: { count: 1, id: "chemlib:plutonium" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "60B442C72A8387F7"
+			rewards: [{
+				id: "2D826031BDEABBA7"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "21A1957900C87F17"
+				item: { count: 1, id: "chemlib:curium" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "6D3607DE567F356D"
+			rewards: [{
+				id: "133E04709F1984E3"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "65910A1B9FFB02B1"
+				item: { count: 1, id: "chemlib:berkelium" }
+				type: "item"
+			}]
+			x: -0.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "75F055F1D79722B9"
+			rewards: [{
+				id: "2CE3D2B5A6817B0F"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5B9CDC3194DE0216"
+				item: { count: 1, id: "chemlib:californium" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "1C94E33F9D254116"
+			rewards: [{
+				id: "3F635709BAF5F268"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "59359D819BA8B6E8"
+				item: { count: 1, id: "chemlib:nobelium" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "7C3F2F2C936FC2B5"
+			rewards: [{
+				id: "13DDE72E4949EF92"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4E208C6DE837F071"
+				item: { count: 1, id: "chemlib:lawrencium" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				5922647100FC0D01: false
+			}
+			dependencies: ["5922647100FC0D01"]
+			id: "4E421A33B5F437CA"
+			rewards: [{
+				id: "18C0AEEA0EBECE00"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4386A86D24410DDD"
+				item: { count: 1, id: "chemlib:mendelevium" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "476A30DA1A882736"
+			rewards: [{
+				id: "305B8EFB1376F2F8"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "5FA0D7D348720AC7"
+				item: { count: 1, id: "chemlib:fermium" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dep_line_visibility: {
+				636F0AA6C09E2A9D: false
+			}
+			dependencies: ["636F0AA6C09E2A9D"]
+			id: "29A7909198359D6B"
+			rewards: [{
+				id: "477620D8A1D44D59"
+				item: { count: 1, id: "functionalstorage:framed_1" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "00B8C69CBA639FBA"
+				item: { count: 1, id: "chemlib:einsteinium" }
+				type: "item"
+			}]
+			x: 1.5d
 			y: -2.0d
 		}
 	]
