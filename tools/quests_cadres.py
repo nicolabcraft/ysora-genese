@@ -46,9 +46,6 @@ CADRES = {
     "industrie": [("cadre", x, y, 2.0, 2.5, t) for x, y, t in IE],
     "botania": [("bande", 9.0, -4.5, 27.0, 1.5, None), ("bande", 9.0, 5.0, 27.0, 3.0, None)],
     "draconic_evolution": [("cadre", 14.0, 0.83, 4.0, 8.0, None)],
-    "divers": [("cadre", -1.0, -1.0, 8.0, 10.0, None), ("cadre", 6.5, -1.0, 8.0, 10.0, None),
-               ("cadre", -8.5, -1.0, 8.0, 10.0, None), ("cadre", -1.0, 6.5, 14.0, 6.5, None),
-               ("cadre", 8.5, 6.5, 7.0, 6.5, None), ("cadre", -10.5, 6.5, 7.0, 6.5, None)],
     "alchimie": [("grille", -2.0, -6.75, 21.5, 13.0, None)],
     "esprits": [("cercle", 0.0, -1.0, 30.0, 30.0, None)],
 }
