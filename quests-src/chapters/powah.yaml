@@ -4,6 +4,8 @@ icon: powah:energizing_rod_nitro
 order: 15
 title: {fr: "Powah", en: "Powah"}
 subtitle: {fr: "Powah : panneaux, générateurs, cellules, câbles et réacteur", en: "Powah: panels, generators, cells, cables and reactor"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_powah_cristaux.png", x: 2.5, y: 9.05, width: 7, height: 10.1, order: -2}
 quests:
   - id: intro
     x: 0
@@ -78,8 +80,8 @@ quests:
   - id: acier_energise
     x: 5.5
     y: 0
-    dependencies: [baton]
     hidden_lines: [baton]
+    dependencies: [baton]
     title: {fr: "L'acier énergisé", en: "Energized steel"}
     icon: powah:steel_energized
     description:
@@ -99,10 +101,10 @@ quests:
   - id: baton
     x: 3
     y: 0
+    hidden_lines: [intro]
     shape: ysora_console_hex
     size: 2
     dependencies: [intro]
-    hidden_lines: [intro]
     title: {fr: "Le bâton d'énergisation", en: "The energizing rod"}
     icon: powah:energizing_rod_starter
     description:
@@ -125,8 +127,8 @@ quests:
   - id: cristaux_p
     x: 6.5
     y: 0
-    dependencies: [baton]
     hidden_lines: [baton]
+    dependencies: [baton]
     title: {fr: "Les quatre cristaux", en: "The four crystals"}
     icon: powah:crystal_blazing
     description:
@@ -148,8 +150,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: solaire
-    x: 5.5
-    y: 4.5
+    x: 4.25
+    y: 10.25
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Panneaux solaires", en: "Solar panels"}
@@ -188,8 +190,8 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8}
 
   - id: tag_powah_solar_panels
-    x: 5.5
-    y: 3.5
+    x: 5.25
+    y: 10.25
     dependencies: [solaire]
     title: {fr: "N'importe quel panneau solaire", en: "Any solar panel"}
     size: 0.5
@@ -205,8 +207,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: thermo
-    x: 0
-    y: -1.5
+    x: 0.5
+    y: 10.25
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Le thermo-générateur", en: "The thermo generator"}
@@ -227,8 +229,8 @@ quests:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: magmator
-    x: 0
-    y: 1.5
+    x: 1.5
+    y: 10.25
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Magmator et fournateur", en: "Magmator and furnator"}
@@ -275,8 +277,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_energy_cells
-    x: 4
-    y: 1.5
+    x: 2.5
+    y: 10.25
+    hidden_lines: [cellules]
     dependencies: [cellules]
     title: {fr: "Une cellule d'énergie, quel que soit le palier", en: "Any energy cell"}
     size: 0.5
@@ -292,8 +295,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: cables
-    x: 1.5
-    y: -2.5
+    x: 0.5
+    y: 13
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Les câbles d'énergie", en: "Energy cables"}
@@ -315,7 +318,7 @@ quests:
 
   - id: tag_powah_energy_cables
     x: 1.5
-    y: -3.5
+    y: 13
     dependencies: [cables]
     title: {fr: "Un câble d'énergie, quel que soit le palier", en: "Any energy cable"}
     size: 0.5
@@ -331,8 +334,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ender_cell
-    x: 5
-    y: 2.5
+    x: 4.25
+    y: 7
     hidden_lines: [cellules]
     dependencies: [cellules]
     title: {fr: "La cellule de l'Ender", en: "The Ender cell"}
@@ -354,8 +357,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_ender_cells
-    x: 6
-    y: 2.5
+    x: 5.25
+    y: 7
     dependencies: [ender_cell]
     title: {fr: "Une cellule de l'Ender, quel que soit le palier", en: "Any ender cell"}
     size: 0.5
@@ -386,8 +389,8 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 16}
 
   - id: emetteur
-    x: 6
-    y: 2
+    x: 4.25
+    y: 8
     dependencies: [ender_cell]
     optional: true
     title: {fr: "Émetteur de joueur", en: "Player transmitter"}
@@ -410,9 +413,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur
-    x: 3
-    y: -3
-    hidden_lines: [cristaux_p]
+    x: 1
+    y: 7.5
+    hidden_lines: [cristaux_p, uraninite]
     dependencies: [uraninite, cristaux_p]
     title: {fr: "Le réacteur Powah", en: "The Powah reactor"}
     icon: powah:reactor_starter
@@ -435,8 +438,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_reactors
-    x: 3
-    y: -4
+    x: 2.5
+    y: 7.5
     dependencies: [reacteur]
     title: {fr: "Un réacteur Powah, quel que soit le palier", en: "Any Powah reactor"}
     size: 0.5
@@ -452,8 +455,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur_haut
-    x: 4
-    y: -3
+    x: 1
+    y: 8.5
     dependencies: [reacteur]
     optional: true
     title: {fr: "Réacteurs de haut palier", en: "High-tier reactors"}
@@ -476,8 +479,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: batteries_p
-    x: 3
-    y: 2.5
+    x: 0.5
+    y: 11.25
+    hidden_lines: [cellules]
     dependencies: [cellules]
     optional: true
     title: {fr: "Batteries Powah", en: "Powah batteries"}
@@ -500,8 +504,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: condensateurs
-    x: 4
-    y: 2
+    x: 1.5
+    y: 11.25
+    hidden_lines: [cellules]
     dependencies: [cellules]
     optional: true
     title: {fr: "Condensateurs", en: "Capacitors"}
@@ -526,8 +531,8 @@ quests:
   - id: tag_powah_solar_panels_2
     x: 8
     y: -1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les panneaux solaires", en: "Solar panels"}
     description:
       fr:
@@ -546,8 +551,8 @@ quests:
   - id: tag_powah_reactors_2
     x: 9
     y: -1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le réacteur", en: "The reactor"}
     description:
       fr:
@@ -566,8 +571,8 @@ quests:
   - id: tag_powah_energy_cells_2
     x: 7
     y: -1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les cellules d'énergie", en: "Energy cells"}
     description:
       fr:
@@ -586,8 +591,8 @@ quests:
   - id: tag_powah_ender_cells_2
     x: 6
     y: 1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les cellules de l'End", en: "Ender cells"}
     description:
       fr:
@@ -606,8 +611,8 @@ quests:
   - id: tag_powah_energy_cables_2
     x: 7
     y: 1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les câbles d'énergie", en: "Energy cables"}
     description:
       fr:
@@ -626,8 +631,8 @@ quests:
   - id: tag_powah_energizing_rods
     x: 4.5
     y: 0
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les tiges d'énergisation", en: "Energizing rods"}
     description:
       fr:
@@ -646,8 +651,8 @@ quests:
   - id: tag_powah_thermo_generators
     x: 5
     y: 1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les générateurs thermiques", en: "Thermo generators"}
     description:
       fr:
@@ -666,8 +671,8 @@ quests:
   - id: tag_powah_magmators
     x: 9
     y: 1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les magmators", en: "Magmators"}
     description:
       fr:
@@ -686,8 +691,8 @@ quests:
   - id: tag_powah_furnators
     x: 5
     y: -1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les furnators", en: "Furnators"}
     description:
       fr:
@@ -725,8 +730,8 @@ quests:
   - id: tag_powah_ender_gates
     x: 8
     y: 1
-    dependencies: [tag_powah_energy_cables_2, intro]
     hidden_lines: [intro]
+    dependencies: [tag_powah_energy_cables_2, intro]
     title: {fr: "Les portails de l'End", en: "Ender gates"}
     description:
       fr:
@@ -745,8 +750,8 @@ quests:
   - id: tag_powah_player_transmitters
     x: 6
     y: -1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les émetteurs de joueur", en: "Player transmitters"}
     description:
       fr:
@@ -784,8 +789,8 @@ quests:
   - id: tag_powah_energy_hoppers
     x: 10
     y: -1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les trémies d'énergie", en: "Energy hoppers"}
     description:
       fr:
@@ -804,8 +809,8 @@ quests:
   - id: tag_powah_energy_dischargers
     x: 10
     y: 1
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Les déchargeurs d'énergie", en: "Energy dischargers"}
     description:
       fr:

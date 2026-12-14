@@ -4,6 +4,8 @@ icon: pneumaticcraft:pneumatic_dynamo
 order: 23
 title: {fr: "PneumaticCraft", en: "PneumaticCraft"}
 subtitle: {fr: "Air comprimé, tubes et drones", en: "Compressed air, tubes and drones"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_pneumaticcraft_ameliorations.png", x: 2.25, y: 8.43, width: 6.5, height: 10.85, order: -2}
 quests:
   - id: dynamo_pneu
     x: 12
@@ -30,8 +32,8 @@ quests:
   - id: dynamo_pneu_advanced_pressure_tube
     x: 14.5
     y: -3
-    dependencies: [assemblage, pneumaticcraft_assembly_program_drill_laser]
     hidden_lines: [assemblage]
+    dependencies: [assemblage, pneumaticcraft_assembly_program_drill_laser]
     title: {fr: "Le tuyau de pression avancé", en: "The advanced pressure tube"}
     description:
       fr:
@@ -70,8 +72,9 @@ quests:
       - {type: item, item: pneumaticcraft:pressure_tube, count: 8}
 
   - id: pression_pressure_gauge
-    x: -0.5
-    y: -2.5
+    x: 0.5
+    y: 8.75
+    hidden_lines: [pression]
     dependencies: [pression]
     title: {fr: "Le manomètre", en: "The pressure gauge"}
     description:
@@ -89,8 +92,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pression_advanced_pressure_tube
-    x: -0.5
-    y: -3.5
+    x: 1.5
+    y: 8.75
     dependencies: [pression_pressure_gauge]
     title: {fr: "Le tuyau haute pression", en: "The high pressure tube"}
     description:
@@ -131,8 +134,9 @@ quests:
       - {type: item, item: pneumaticcraft:air_canister}
 
   - id: compresseur_av_air_canister
-    x: 12.5
-    y: -2
+    x: 4.5
+    y: 12.75
+    hidden_lines: [compresseur_av]
     dependencies: [compresseur_av]
     title: {fr: "La bonbonne d'air", en: "The air canister"}
     description:
@@ -152,8 +156,8 @@ quests:
   - id: chaleur
     x: 4.5
     y: 0
-    dependencies: [pression]
     hidden_lines: [pression]
+    dependencies: [pression]
     legacy: "industrie:chaleur"
     title: {fr: "Chaleur et thermo-usine", en: "Heat and the thermo plant"}
     subtitle: {fr: "Tutoriel : chaleur", en: "Tutorial: heat"}
@@ -193,8 +197,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: petrole
-    x: 4.5
-    y: 2
+    x: 3.5
+    y: 8.75
     hidden_lines: [chaleur]
     legacy: "industrie:petrole"
     dependencies: [chaleur]
@@ -216,8 +220,8 @@ quests:
       - {type: item, item: minecraft:bucket, count: 4}
 
   - id: raffinerie
-    x: 3.5
-    y: 2
+    x: 4.5
+    y: 8.75
     legacy: "industrie:raffinerie"
     dependencies: [petrole]
     title: {fr: "La raffinerie", en: "The refinery"}
@@ -240,8 +244,8 @@ quests:
   - id: raffinerie_refinery_output
     x: 3.5
     y: 0
-    dependencies: [pression]
     hidden_lines: [pression]
+    dependencies: [pression]
     title: {fr: "La sortie de raffinerie", en: "The refinery output"}
     description:
       fr:
@@ -347,8 +351,8 @@ quests:
   - id: circuits
     x: 11
     y: 0
-    dependencies: [pneumaticcraft_unassembled_pcb]
     hidden_lines: [pneumaticcraft_unassembled_pcb]
+    dependencies: [pneumaticcraft_unassembled_pcb]
     legacy: "industrie:circuits"
     title: {fr: "Circuits imprimés", en: "Printed circuits"}
     subtitle: {fr: "Usine : circuits", en: "Factory: circuits"}
@@ -409,8 +413,8 @@ quests:
   - id: assemblage
     x: 14.5
     y: 0
-    dependencies: [circuits]
     hidden_lines: [circuits]
+    dependencies: [circuits]
     legacy: "industrie:assemblage"
     title: {fr: "La chaîne d'assemblage", en: "The assembly line"}
     subtitle: {fr: "Tutoriel : assemblage pneumatique", en: "Tutorial: pneumatic assembly"}
@@ -430,8 +434,9 @@ quests:
       - {type: item, item: immersiveengineering:electron_tube, count: 8}
 
   - id: assemblage_assembly_platform
-    x: 13.5
-    y: 0
+    x: 0.5
+    y: 10.75
+    hidden_lines: [assemblage]
     dependencies: [assemblage]
     title: {fr: "La plateforme d'assemblage", en: "The assembly platform"}
     description:
@@ -449,8 +454,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: assemblage_assembly_drill
-    x: 13.5
-    y: -1
+    x: 1.5
+    y: 10.75
     dependencies: [assemblage_assembly_platform]
     title: {fr: "La foreuse d'assemblage", en: "The assembly drill"}
     description:
@@ -468,8 +473,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: assemblage_assembly_laser
-    x: 14.5
-    y: -1
+    x: 2.5
+    y: 10.75
     dependencies: [assemblage_assembly_drill]
     title: {fr: "Le laser d'assemblage", en: "The assembly laser"}
     description:
@@ -487,8 +492,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: assemblage_assembly_io_unit_import
-    x: 15.5
-    y: -1
+    x: 3.5
+    y: 10.75
     dependencies: [assemblage_assembly_laser]
     title: {fr: "L'unité d'E/S (importation)", en: "The IO unit (import)"}
     description:
@@ -506,8 +511,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: assemblage_assembly_io_unit_export
-    x: 15.5
-    y: -2
+    x: 4.5
+    y: 10.75
     dependencies: [assemblage_assembly_io_unit_import]
     title: {fr: "L'unité d'E/S (exportation)", en: "The IO unit (export)"}
     description:
@@ -525,8 +530,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: drones
-    x: 11
-    y: 2
+    x: 1
+    y: 6.5
+    hidden_lines: [circuits]
     legacy: "industrie:drones"
     dependencies: [circuits, magnetosphere:processeur]
     title: {fr: "Les drones", en: "Drones"}
@@ -551,8 +557,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: drones_drone
-    x: 9.5
-    y: 2
+    x: 2.5
+    y: 6.5
     dependencies: [drones]
     title: {fr: "Le drone", en: "The drone"}
     description:
@@ -570,8 +576,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: drones_programming_puzzle
-    x: 8.5
-    y: 2
+    x: 3.5
+    y: 6.5
     dependencies: [drones_drone]
     title: {fr: "La pièce de programmation", en: "The programming piece"}
     description:
@@ -639,8 +645,8 @@ quests:
   - id: dissipateur
     x: 6.5
     y: 0
-    dependencies: [pneumaticcraft_ingot_iron_compressed]
     hidden_lines: [pneumaticcraft_ingot_iron_compressed]
+    dependencies: [pneumaticcraft_ingot_iron_compressed]
     legacy: "industrie:dissipateur"
     title: {fr: "Dissipateurs de chaleur", en: "Heat sinks"}
     icon: pneumaticcraft:heat_sink
@@ -662,8 +668,8 @@ quests:
   - id: melangeur_pneu
     x: 5.5
     y: 0
-    dependencies: [pression]
     hidden_lines: [pression]
+    dependencies: [pression]
     legacy: "industrie:melangeur_pneu"
     optional: true
     title: {fr: "Le mélangeur de fluides", en: "The fluid mixer"}
@@ -735,10 +741,10 @@ quests:
   - id: pneumaticcraft_pressure_chamber_wall
     x: 8
     y: 0
+    hidden_lines: [pression]
     shape: ysora_console_hex
     size: 2
     dependencies: [pression]
-    hidden_lines: [pression]
     legacy: "industrie:pneumaticcraft_pressure_chamber_wall"
     title: {fr: "La chambre de pression", en: "The pressure chamber"}
     subtitle: {fr: "Multibloc : compression", en: "Multiblock: compression"}
@@ -758,8 +764,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: pneumaticcraft_pressure_chamber_wall_pressure_chamber_glass
-    x: 7.5
-    y: 1.5
+    x: 0.5
+    y: 12.75
+    hidden_lines: [pneumaticcraft_pressure_chamber_wall]
     dependencies: [pneumaticcraft_pressure_chamber_wall]
     title: {fr: "Le verre de chambre de pression", en: "The pressure chamber glass"}
     description:
@@ -777,8 +784,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pneumaticcraft_pressure_chamber_wall_pressure_chamber_valve
-    x: 7.5
-    y: 2.5
+    x: 1.5
+    y: 12.75
     dependencies: [pneumaticcraft_pressure_chamber_wall_pressure_chamber_glass]
     title: {fr: "La valve de chambre de pression", en: "The pressure chamber valve"}
     description:
@@ -796,8 +803,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pneumaticcraft_pressure_chamber_wall_pressure_chamber_interface
-    x: 6.5
-    y: 2.5
+    x: 2.5
+    y: 12.75
     dependencies: [pneumaticcraft_pressure_chamber_wall_pressure_chamber_valve]
     title: {fr: "L'interface de chambre de pression", en: "The pressure chamber interface"}
     description:
@@ -817,8 +824,8 @@ quests:
   - id: pneumaticcraft_pneumatic_wrench
     x: 1.5
     y: -2
-    dependencies: [pression]
     hidden_lines: [pression]
+    dependencies: [pression]
     legacy: "industrie:pneumaticcraft_pneumatic_wrench"
     title: {fr: "La clé pneumatique", en: "The pneumatic wrench"}
     subtitle: {fr: "Outil", en: "Tool"}
@@ -958,8 +965,8 @@ quests:
   - id: pneumaticcraft_unassembled_pcb
     x: 11
     y: -2
-    dependencies: [pneumaticcraft_etching_acid_bucket, pcb_etching_tank, pcb_empty_pcb]
     hidden_lines: [pneumaticcraft_etching_acid_bucket]
+    dependencies: [pneumaticcraft_etching_acid_bucket, pcb_etching_tank, pcb_empty_pcb]
     title: {fr: "Le circuit imprimé non assemblé", en: "The unassembled PCB"}
     description:
       fr:
@@ -978,8 +985,8 @@ quests:
   - id: pneumaticcraft_assembly_program_drill_laser
     x: 13
     y: -3
-    dependencies: [amadron]
     hidden_lines: [amadron]
+    dependencies: [amadron]
     title: {fr: "Le programme foreuse et laser", en: "The drill and laser program"}
     description:
       fr:

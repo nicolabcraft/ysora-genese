@@ -4,10 +4,13 @@ icon: ars_nouveau:source_gem
 order: 0
 title: {fr: "Ars Nouveau", en: "Ars Nouveau"}
 subtitle: {fr: "Ars Nouveau, la voix des Architectes", en: "Ars Nouveau, the voice of the Architects"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_source_ars_nouveau.png", x: 1.75, y: 10.43, width: 7.5, height: 10.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_source_extensions.png", x: 13.5, y: 10.55, width: 14, height: 11.1, order: -2}
 quests:
   - id: ars_ext_intro
-    x: -3.5
-    y: -2.5
+    x: 10
+    y: 11.5
     legacy: "ars_ext:intro"
     dependencies: [maitrise]
     title: {fr: "Des glyphes en plus", en: "More glyphs"}
@@ -33,8 +36,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: elemancie
-    x: -3.5
-    y: -4
+    x: 11.5
+    y: 11.5
     legacy: "ars_ext:elemancie"
     dependencies: [ars_ext_intro]
     title: {fr: "L'élémancie", en: "Elemancy"}
@@ -54,8 +57,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: elemancie_lava_focus
-    x: -3.5
-    y: -5.5
+    x: 11.5
+    y: 13
     dependencies: [elemancie]
     title: {fr: "Le focus de lave", en: "The lava focus"}
     description:
@@ -73,8 +76,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tenues
-    x: -5
-    y: -4
+    x: 13
+    y: 11.5
     legacy: "ars_ext:tenues"
     dependencies: [elemancie]
     title: {fr: "Une tenue d'élémancien", en: "An elemancer's outfit"}
@@ -92,8 +95,8 @@ quests:
       - {type: item, item: ars_elemancy:elemancer_essence, count: 2}
 
   - id: tenues_elemancer_robes
-    x: -5
-    y: -5
+    x: 14
+    y: 11.5
     dependencies: [tenues]
     title: {fr: "La robe d'élémancien", en: "The elemancer robes"}
     description:
@@ -111,8 +114,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tenues_elemancer_shoes
-    x: -5
-    y: -6
+    x: 15
+    y: 11.5
     dependencies: [tenues_elemancer_robes]
     title: {fr: "Les chaussures d'élémancien", en: "The elemancer shoes"}
     description:
@@ -130,8 +133,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pratique
-    x: -5
-    y: -2.5
+    x: 10
+    y: 10
     legacy: "ars_ext:pratique"
     dependencies: [ars_ext_intro]
     title: {fr: "Outils de voyage", en: "Travel tools"}
@@ -149,8 +152,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ars_ext_charmes
-    x: -6
-    y: -2.5
+    x: 10
+    y: 9
     legacy: "ars_ext:charmes"
     dependencies: [pratique]
     title: {fr: "Des charmes contre les accidents", en: "Charms against accidents"}
@@ -167,8 +170,8 @@ quests:
       - {type: item, item: ars_additions:golden_charm}
 
   - id: ars_ext_charmes_fire_resistance_charm
-    x: -6
-    y: -3.5
+    x: 10
+    y: 8
     dependencies: [ars_ext_charmes]
     title: {fr: "Le charme contre le feu", en: "The charm against fire"}
     description:
@@ -186,8 +189,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: controle
-    x: -5
-    y: -1.5
+    x: 12
+    y: 9
     legacy: "ars_ext:controle"
     dependencies: [ars_ext_intro]
     title: {fr: "Contrôler ses sorts", en: "Controlling spells"}
@@ -205,8 +208,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: controle_scroll_holder
-    x: -6
-    y: -1.5
+    x: 12
+    y: 10
     dependencies: [controle]
     title: {fr: "Le porte-parchemin", en: "The scroll holder"}
     description:
@@ -224,8 +227,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: delai
-    x: -5
-    y: -0.5
+    x: 13
+    y: 9
     legacy: "ars_ext:delai"
     dependencies: [controle]
     optional: true
@@ -242,8 +245,8 @@ quests:
       - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
 
   - id: delai_glyph_filter_random
-    x: -6
-    y: -0.5
+    x: 14
+    y: 9
     dependencies: [delai]
     title: {fr: "Le filtre aléatoire", en: "The random filter"}
     description:
@@ -261,8 +264,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ars_ext_glyphes
-    x: -7
-    y: -1.5
+    x: 2.25
+    y: 8
     hidden_lines: [controle]
     legacy: "ars_ext:glyphes"
     dependencies: [controle]
@@ -282,8 +285,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ars_ext_glyphes_glyph_plow
-    x: -7
-    y: -2.5
+    x: 3.25
+    y: 8
     dependencies: [ars_ext_glyphes]
     title: {fr: "Le glyphe de labour", en: "The plow glyph"}
     description:
@@ -331,8 +334,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: tag_c_logs_archwood
-    x: 7
-    y: -3
+    x: 0
+    y: 8.5
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Du bois d'archwood", en: "Archwood logs"}
     subtitle: {fr: "Premier matériau", en: "First material"}
@@ -395,8 +399,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: glyphes
-    x: 1
-    y: -3
+    x: -0.5
+    y: 10.75
+    hidden_lines: [scribe]
     dependencies: [scribe]
     title: {fr: "Trois glyphes pour une phrase", en: "Three glyphs for a sentence"}
     icon: ars_nouveau:blank_glyph
@@ -416,8 +421,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: premier_sort
-    x: 1
-    y: -4
+    x: 0.5
+    y: 10.75
     dependencies: [glyphes]
     title: {fr: "Une phrase, un effet", en: "A sentence, an effect"}
     icon: ars_nouveau:source_jar
@@ -563,8 +568,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: usine_source
-    x: -1.5
-    y: 2.5
+    x: 2.5
+    y: 14.75
+    hidden_lines: [relais]
     dependencies: [relais, biosphere:imbuement]
     title: {fr: "Une mare de gemmes", en: "A pool of gems"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -631,8 +637,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: rituel_recolte
-    x: 6
-    y: 3.5
+    x: 2.5
+    y: 10.75
+    hidden_lines: [brasier]
     dependencies: [brasier]
     title: {fr: "Le rituel de la récolte", en: "The ritual of harvest"}
     icon: ars_nouveau:ritual_harvest
@@ -652,8 +659,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: rituel_vie
-    x: 7
-    y: 4
+    x: -0.5
+    y: 12.75
     hidden_lines: [brasier]
     dependencies: [brasier]
     title: {fr: "Croissance et élevage", en: "Growth and husbandry"}
@@ -673,8 +680,8 @@ quests:
       - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
 
   - id: rituel_vie_ritual_fertility
-    x: 8
-    y: 4
+    x: 0.5
+    y: 12.75
     dependencies: [rituel_vie]
     title: {fr: "Le rituel de fertilité", en: "The fertility ritual"}
     description:
@@ -692,8 +699,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: familier
-    x: 9
-    y: 2
+    x: 2.5
+    y: 12.75
     hidden_lines: [brasier]
     dependencies: [brasier]
     title: {fr: "Un compagnon lié", en: "A bound companion"}
@@ -715,8 +722,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: roue
-    x: 9
-    y: 3
+    x: 3.5
+    y: 12.75
     dependencies: [familier]
     title: {fr: "La roue du Starbuncle", en: "The Starbuncle wheel"}
     subtitle: {fr: "Ars Creo", en: "Ars Creo"}
@@ -736,8 +743,8 @@ quests:
       - {type: item, item: create:cogwheel, count: 8}
 
   - id: rotation
-    x: 10
-    y: 3
+    x: 4.5
+    y: 12.75
     dependencies: [roue, atmosphere:moulin]
     dependency_requirement: one
     title: {fr: "Une rotation, deux sources", en: "One rotation, two sources"}
@@ -779,8 +786,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ecole_feu
-    x: -2.5
-    y: 0
+    x: 7.5
+    y: 11.5
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École du feu", en: "School of fire"}
     subtitle: {fr: "Ars Elemental, voie 1", en: "Ars Elemental, path 1"}
@@ -800,8 +808,9 @@ quests:
       - {type: item, item: naturesaura:infused_iron, count: 4}
 
   - id: ecole_eau
-    x: -2.5
-    y: -1
+    x: 17
+    y: 8
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École de l'eau", en: "School of water"}
     subtitle: {fr: "Ars Elemental, voie 2", en: "Ars Elemental, path 2"}
@@ -822,8 +831,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ecole_air
-    x: -2.5
-    y: 1
+    x: 19
+    y: 8
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École de l'air", en: "School of air"}
     subtitle: {fr: "Ars Elemental, voie 3", en: "Ars Elemental, path 3"}
@@ -843,8 +853,8 @@ quests:
       - {type: item, item: botania:livingrock, count: 8}
 
   - id: ecole_terre
-    x: -3.5
-    y: 0
+    x: 7.5
+    y: 15
     hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École de la terre", en: "School of earth"}
@@ -866,9 +876,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: maitrise
-    x: -3.5
-    y: -1
-    hidden_lines: [ecole_air]
+    x: 8.5
+    y: 11.5
+    hidden_lines: [ecole_air, ecole_eau, ecole_terre]
     dependencies: [ecole_feu, ecole_eau, ecole_air, ecole_terre]
     dependency_requirement: one
     title: {fr: "Une école maîtrisée", en: "A mastered school"}
@@ -891,8 +901,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: stockage
-    x: -1
-    y: 3.5
+    x: -0.5
+    y: 14.75
+    hidden_lines: [relais]
     dependencies: [relais]
     title: {fr: "Le lutrin et ses réserves", en: "The lectern and its stores"}
     icon: ars_nouveau:repository
@@ -911,8 +922,8 @@ quests:
       - {type: item, item: occultism:chalk_white, count: 4}
 
   - id: stockage_repository_controller
-    x: -2
-    y: 3.5
+    x: 0.5
+    y: 14.75
     dependencies: [stockage]
     title: {fr: "Le catalogue des réserves", en: "The repository catalog"}
     description:
@@ -952,9 +963,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: couplet
-    x: -4
-    y: 4.5
-    hidden_lines: [rituel_recolte]
+    x: 3.5
+    y: 10.75
+    hidden_lines: [archimage]
     dependencies: [archimage, rituel_recolte]
     dependency_requirement: one
     title: {fr: "Le dernier couplet", en: "The last verse"}
@@ -979,8 +990,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: ext_extensions
-    x: -2.5
-    y: -2
+    x: 8.5
+    y: 12.5
     dependencies: [maitrise]
     optional: true
     title: {fr: "Pour aller plus loin : Source, les extensions", en: "Going further: Source, the extensions"}
@@ -1128,8 +1139,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ars_nouveau_alteration_table
-    x: 7
-    y: -0.5
+    x: 3.5
+    y: 14.75
+    hidden_lines: [ars_nouveau_enchanting_apparatus]
     dependencies: [ars_nouveau_enchanting_apparatus]
     title: {fr: "La table d'altération", en: "The alteration table"}
     size: 0.5
@@ -1145,8 +1157,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: essences
-    x: 5.46865989022728
-    y: -2.2218488325546097
+    x: 5.46866
+    y: -2.22185
     dependencies: [biosphere:appareil, ars_nouveau_imbuement_chamber]
     title: {fr: "Les essences élémentaires", en: "Elemental essences"}
     icon: ars_nouveau:fire_essence
@@ -1169,10 +1181,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: essences_hautes
-    x: 5.22728935308504
-    y: -3.27936225232342
-    dependencies: [ars_nouveau_imbuement_chamber]
+    x: 5.22729
+    y: -3.27936
     hidden_lines: [ars_nouveau_imbuement_chamber]
+    dependencies: [ars_nouveau_imbuement_chamber]
     optional: true
     title: {fr: "Essences supérieures", en: "Higher essences"}
     icon: ars_nouveau:manipulation_essence
@@ -1217,8 +1229,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: anneaux_sup
-    x: 7.5
-    y: 1.375
+    x: 4.5
+    y: 14.75
+    hidden_lines: [anneaux]
     dependencies: [anneaux]
     optional: true
     title: {fr: "Anneaux supérieurs", en: "Greater rings"}
@@ -1312,10 +1325,10 @@ quests:
   - id: welcome_to_ars_nouveau
     x: 0
     y: 0
+    hidden_lines: [intro]
     shape: ysora_console_hex
     size: 1.5
     dependencies: [intro]
-    hidden_lines: [intro]
     title: {fr: "Bienvenue dans Ars Nouveau", en: "Welcome to Ars Nouveau"}
     icon: ars_nouveau:worn_notebook
     description:

@@ -141,6 +141,8 @@ Ordre de lecture : vers la droite, les chaînes restent sur une ligne et les bra
 
 ### Placement en lignes (`rows`, défaut du livre depuis 0.2.2-alpha)
 
+`layout: ligne` (`ligne_layout`) : style Destination Moon, pour les chapitres d'ère. La plus longue chaîne de dépendances forme une ligne horizontale qui finit sur le jalon de fin d'ère, les branches sont rangées en lignes au-dessus et au-dessous de cette colonne vertébrale, sans croisement. Même règle : seuls les chapitres sans `x`/`y`.
+
 `layout: rows` (`rows_layout` dans `tools/quests_layout.py`) range un chapitre comme les chapitres de mod de Ragnamod VII : de longues lignes horizontales, une colonne par palier sous la machine, des grilles pour les familles. Même règle que `dense` : seuls les chapitres sans `x`/`y` sont touchés.
 
 - L'épine (l'enfant au plus haut sous-arbre) continue vers la droite, à 1 case.
@@ -158,6 +160,7 @@ Ordre de lecture : vers la droite, les chaînes restent sur une ligne et les bra
 - `tools/quests_restructure.py` (passe unique, déjà appliquée) : range les quêtes par mod (`divers` pour les petits mods), pose `legacy:` sur chaque quête déplacée et met à jour toutes les références.
 - `python tools/quests_cadres.py` : dessine nos cadres (`kubejs/assets/gscore/textures/gui/quetes/cadres/`) et écrit les `images:` des chapitres (cadre autour des multiblocs avec une petite structure isométrique faite des textures du mod quand aucune quête ne la cache, panneaux titrés « MekaSuit », « Modules », bandes « Génératrices » et « Fonctionnelles » de Botania, pentacle d'Occultism). Les dessins sont à nous (`tools/quests_dessins.py`), rien n'est copié de Ragnamod VII.
 - `python tools/quests_panneaux.py` : range Divers en panneaux titrés (Stockage, Fermes, Cuisine, Confort, Machines, Boss, Équipement, Magie, Exploration), comme le chapitre Miscellaneous de Ragnamod VII. Une quête va dans le panneau de son plus proche ancêtre d'ancrage (`PANNEAUX`), chaque bloc est placé en lignes, les lignes entre blocs sont masquées. Écrit x, y, hidden_lines et images: de `divers.yaml`.
+- `python tools/quests_ajouts.py` : pour les chapitres de mod repris de Ragnamod VII (Stockage, Agriculture, Mécanique, Source, Poulets, PneumaticCraft, Powah, Arcanus, Hostile Neural Networks), garde à leur place les quêtes qui existent aussi dans le chapitre de Ragnamod VII (le cœur) et range nos quêtes ajoutées dans des panneaux titrés (`AJOUTS`, un panneau par famille de mods), à droite du cœur s'il est haut, dessous sinon. Les lignes entre cœur et panneaux sont masquées. Relançable : le cœur ne bouge pas.
 - Clé de chapitre `hide_dependency_lines: true` : aucune ligne tracée (le dessin de fond porte la lecture, ex. le pentacle d'Occultism).
 
 ### Texte à réécrire : `todo_text`
@@ -254,7 +257,7 @@ Chaque erreur indique le fichier et la quête. `build` n'écrit rien si une erre
 - lien de quête inconnu dans un texte ou une image, `{@pagebreak}` en nombre différent entre les langues, couleur ou lien invalide dans un segment
 - filtre sans `title` (hors tag unique), entrée de table sans `item`, `credits` ou `command`
 - tiret cadratin ou demi-cadratin dans un texte
-- quête qui porte encore un `todo_text` (sauf avec `--allow-todo`), valeur de `layout` inconnue, `layout: dense` ou `rows` sur un chapitre à positions manuelles
+- quête qui porte encore un `todo_text` (sauf avec `--allow-todo`), valeur de `layout` inconnue, `layout: dense`, `rows` ou `ligne` sur un chapitre à positions manuelles
 - collision d'identifiants
 
 ## Sortie

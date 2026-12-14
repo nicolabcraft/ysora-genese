@@ -4,10 +4,13 @@ icon: minecraft:wheat
 order: 0
 title: {fr: "Mystical Agriculture", en: "Mystical Agriculture"}
 subtitle: {fr: "Graines de ressources, serres et cultures", en: "Resource seeds, greenhouses and crops"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_agriculture_graines.png", x: 2.88, y: 15.43, width: 9.75, height: 14.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_agriculture_fermes.png", x: 14.75, y: 13.18, width: 12, height: 10.35, order: -2}
 quests:
   - id: intro
-    x: -3
-    y: 1
+    x: 15
+    y: 11.5
     dependencies: [naufrage:spiruline]
     title: {fr: "La vie, patiemment", en: "Life, patiently"}
     subtitle: {fr: "Introduction", en: "Introduction"}
@@ -38,8 +41,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: usine_spiruline
-    x: -3
-    y: -1
+    x: 19.25
+    y: 11.5
     dependencies: [divers:batterie]
     title: {fr: "La ration sans corvée", en: "Rations without chores"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -63,8 +66,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: serre
-    x: -4.5
-    y: 1
+    x: 13.5
+    y: 12.5
     dependencies: [intro, atmosphere:palier1]
     title: {fr: "Une serre contre les tempêtes", en: "A greenhouse against the storms"}
     icon: gscore:regolith_glass
@@ -83,8 +86,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 8, random_bonus: 4}
 
   - id: premier_semis
-    x: -4.5
-    y: 0
+    x: 12.5
+    y: 13.5
     dependencies: [serre, hydrosphere:palier2]
     title: {fr: "Le premier semis", en: "The first sowing"}
     icon: minecraft:wheat_seeds
@@ -103,8 +106,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 8}
 
   - id: moissonneuse
-    x: -4.5
-    y: -1
+    x: 13.5
+    y: 13.5
     dependencies: [premier_semis, atmosphere:andesite]
     title: {fr: "La moissonneuse de Create", en: "Create's harvester"}
     subtitle: {fr: "Automatisation, voie 1", en: "Automation, path 1"}
@@ -125,8 +128,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: moissonneuse_mechanical_plough
-    x: -4.5
-    y: -2
+    x: 13.5
+    y: 14.5
     dependencies: [moissonneuse]
     title: {fr: "La charrue mécanique", en: "The mechanical plough"}
     description:
@@ -144,8 +147,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: recolte_if
-    x: -5.5
-    y: 0
+    x: 10.5
+    y: 11.5
     dependencies: [premier_semis, biosphere:cadre]
     title: {fr: "Semeur et cueilleur", en: "Sower and gatherer"}
     subtitle: {fr: "Automatisation, voie 2", en: "Automation, path 2"}
@@ -166,8 +169,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: recolte_if_plant_gatherer
-    x: -5.5
-    y: -1
+    x: 11.5
+    y: 11.5
     dependencies: [recolte_if]
     title: {fr: "Le récolteur de plantes", en: "The plant gatherer"}
     description:
@@ -185,8 +188,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: recolte_if_plant_fertilizer
-    x: -5.5
-    y: -2
+    x: 12.5
+    y: 11.5
     dependencies: [recolte_if_plant_gatherer]
     title: {fr: "Le fertiliseur de plantes", en: "The plant fertilizer"}
     description:
@@ -204,8 +207,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: usine_ble
-    x: -3
-    y: -2.5
+    x: 15
+    y: 13.5
     hidden_lines: [recolte_if]
     dependencies: [moissonneuse, recolte_if, source:rituel_recolte, esprits:foliot_fermier]
     dependency_requirement: one
@@ -231,8 +234,8 @@ quests:
       - {type: choice, reward_table: choix_lingots_base}
 
   - id: usine_bio
-    x: -3
-    y: -4
+    x: 16.5
+    y: 13.5
     dependencies: [usine_ble, biosphere:bio]
     title: {fr: "Un réacteur de feuilles", en: "A leaf reactor"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -257,8 +260,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: elevage
-    x: -5.5
-    y: 1
+    x: 12.5
+    y: 15.5
     dependencies: [biosphere:palier3, premier_semis]
     title: {fr: "Les bêtes reviennent", en: "The animals return"}
     icon: minecraft:wheat
@@ -278,8 +281,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: enclos_auto
-    x: -6.5
-    y: 1
+    x: 13.5
+    y: 15.5
     dependencies: [elevage, biosphere:cadre]
     title: {fr: "L'éleveur et le nourrisseur", en: "The rancher and the feeder"}
     icon: industrialforegoing:animal_rancher
@@ -298,8 +301,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 8, random_bonus: 4}
 
   - id: enclos_auto_animal_feeder
-    x: -6.5
-    y: 0
+    x: 14.5
+    y: 15.5
     dependencies: [enclos_auto]
     title: {fr: "Le nourrisseur d'animaux", en: "The animal feeder"}
     description:
@@ -317,8 +320,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: usine_laine
-    x: -8
-    y: 1
+    x: 13.5
+    y: 17
     dependencies: [enclos_auto]
     title: {fr: "Des lits pour la flotte", en: "Beds for the fleet"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -343,8 +346,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: ma_intro
-    x: -5
-    y: 2.5
+    x: 0
+    y: 11.5
     hidden_lines: [premier_semis]
     dependencies: [biosphere:graine, premier_semis]
     title: {fr: "Des champs qui rendent du métal", en: "Fields that yield metal"}
@@ -389,8 +392,9 @@ quests:
       - {type: item, item: croptopia:beef_wellington, count: 8}
 
   - id: ma_terre
-    x: 2.5
-    y: -3
+    x: 2.25
+    y: 11.5
+    hidden_lines: [ma_inferium]
     dependencies: [ma_inferium]
     title: {fr: "Une terre qui donne", en: "Soil that gives"}
     icon: mysticalagriculture:inferium_farmland
@@ -411,8 +415,8 @@ quests:
   - id: ma_graine
     x: 7
     y: 1.5
-    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "La première graine", en: "The first seed"}
     icon: mysticalagriculture:iron_seeds
     description:
@@ -430,8 +434,8 @@ quests:
       - {type: item, item: croptopia:stir_fry, count: 8}
 
   - id: ma_acceleration
-    x: 2.5
-    y: -4
+    x: 3.25
+    y: 11.5
     hidden_lines: [ma_graine]
     dependencies: [ma_terre, ma_graine]
     title: {fr: "L'accélérateur de croissance", en: "The growth accelerator"}
@@ -451,8 +455,9 @@ quests:
       - {type: item, item: croptopia:nether_wart_stew, count: 8}
 
   - id: ma_harvester
-    x: 6
-    y: 2.5
+    x: 6.75
+    y: 11.5
+    hidden_lines: [ma_graine]
     dependencies: [ma_graine]
     title: {fr: "Le moissonneur d'essences", en: "The essence harvester"}
     icon: mysticalagriculture:harvester
@@ -471,9 +476,8 @@ quests:
       - {type: item, item: croptopia:scones, count: 8}
 
   - id: ma_usine_t1
-    x: 2.5
-    y: -5.5
-    hidden_lines: [ma_harvester]
+    x: 4.75
+    y: 11.5
     dependencies: [ma_acceleration, ma_harvester]
     title: {fr: "Une rivière d'essence de fer", en: "A river of iron essence"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -498,8 +502,9 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: ma_altar
-    x: 1.5
-    y: -2
+    x: -0.5
+    y: 13.75
+    hidden_lines: [ma_inferium]
     dependencies: [ma_inferium]
     title: {fr: "L'autel d'infusion", en: "The infusion altar"}
     icon: mysticalagriculture:infusion_altar
@@ -518,8 +523,8 @@ quests:
       - {type: item, item: mysticalagriculture:inferium_essence}
 
   - id: ma_altar_infusion_pedestal
-    x: 1.5
-    y: -3
+    x: 0.5
+    y: 13.75
     dependencies: [ma_altar]
     title: {fr: "Les piédestaux d'infusion", en: "The infusion pedestals"}
     description:
@@ -538,7 +543,7 @@ quests:
 
   - id: ma_altar_infusion_crystal
     x: 1.5
-    y: -4
+    y: 13.75
     dependencies: [ma_altar_infusion_pedestal]
     title: {fr: "Le cristal d'infusion", en: "The infusion crystal"}
     description:
@@ -558,8 +563,8 @@ quests:
   - id: ma_prudentium
     x: 5
     y: -2
-    dependencies: [biosphere:circuit_org, ma_inferium, prosperity_gemstone]
     hidden_lines: [ma_inferium, prosperity_gemstone]
+    dependencies: [biosphere:circuit_org, ma_inferium, prosperity_gemstone]
     title: {fr: "Prudentium : le circuit vivant", en: "Prudentium: the living circuit"}
     subtitle: {fr: "Palier 2", en: "Tier 2"}
     icon: mysticalagriculture:prudentium_essence
@@ -642,9 +647,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: accroupi
-    x: -6.5
-    y: -1
-    hidden_lines: [premier_semis]
+    x: 12.5
+    y: 12.5
     dependencies: [premier_semis]
     optional: true
     title: {fr: "Se baisser pour que ça pousse", en: "Crouch to make it grow"}
@@ -666,8 +670,8 @@ quests:
   - id: prosperity_shard
     x: -1
     y: 0
-    size: 2
     hidden_lines: [ma_intro]
+    size: 2
     dependencies: [ma_intro]
     title: {fr: "Les éclats de prospérité", en: "Prosperity shards"}
     icon: mysticalagriculture:prosperity_shard
@@ -750,7 +754,8 @@ quests:
 
   - id: graines_inferium_wood_seeds
     x: 3.5
-    y: 1.5
+    y: 13.75
+    hidden_lines: [graines_inferium]
     dependencies: [graines_inferium]
     title: {fr: "Les graines de bois", en: "The wood seeds"}
     description:
@@ -768,8 +773,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_inferium_stone_seeds
-    x: 3.5
-    y: 2.5
+    x: 4.5
+    y: 13.75
     dependencies: [graines_inferium_wood_seeds]
     title: {fr: "Les graines de pierre", en: "The stone seeds"}
     description:
@@ -789,8 +794,8 @@ quests:
   - id: graines_animaux
     x: 4.5
     y: 1.5
-    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [prosperity_seed_base]
+    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Un élevage de graines", en: "A herd of seeds"}
     icon: mysticalagriculture:chicken_seeds
     description:
@@ -809,8 +814,9 @@ quests:
       - {type: item, item: croptopia:scones, count: 8}
 
   - id: graines_animaux_cow_seeds
-    x: 4
-    y: 3.5
+    x: -0.5
+    y: 15.75
+    hidden_lines: [graines_animaux]
     dependencies: [graines_animaux]
     title: {fr: "Les graines de vache", en: "The cow seeds"}
     description:
@@ -828,8 +834,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_animaux_sheep_seeds
-    x: 3
-    y: 3.5
+    x: 0.5
+    y: 15.75
     dependencies: [graines_animaux_cow_seeds]
     title: {fr: "Les graines de mouton", en: "The sheep seeds"}
     description:
@@ -847,8 +853,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_animaux_pig_seeds
-    x: 2
-    y: 3.5
+    x: 1.5
+    y: 15.75
     dependencies: [graines_animaux_sheep_seeds]
     title: {fr: "Les graines de cochon", en: "The pig seeds"}
     description:
@@ -868,8 +874,8 @@ quests:
   - id: graines_nature
     x: 5.5
     y: 1.5
-    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
+    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines de la nature", en: "Nature seeds"}
     icon: mysticalagriculture:nature_seeds
     description:
@@ -888,8 +894,9 @@ quests:
       - {type: item, item: croptopia:stir_fry, count: 8}
 
   - id: graines_nature_nature_seeds
-    x: 5.5
-    y: 0.5
+    x: 3.5
+    y: 15.75
+    hidden_lines: [graines_nature]
     dependencies: [graines_nature]
     title: {fr: "Les graines de nature", en: "The nature seeds"}
     description:
@@ -907,8 +914,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_nature_apatite_seeds
-    x: 5.5
-    y: -0.5
+    x: 4.5
+    y: 15.75
     dependencies: [graines_nature_nature_seeds]
     title: {fr: "Les graines d'apatite", en: "The apatite seeds"}
     description:
@@ -928,8 +935,8 @@ quests:
   - id: graines_industrie
     x: 5
     y: 2.5
-    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
+    dependencies: [ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines de l'industrie", en: "Industrial seeds"}
     icon: mysticalagriculture:silicon_seeds
     description:
@@ -948,8 +955,9 @@ quests:
       - {type: item, item: croptopia:nether_wart_stew, count: 8}
 
   - id: graines_industrie_sulfur_seeds
-    x: 5
-    y: 3.5
+    x: -0.5
+    y: 17.75
+    hidden_lines: [graines_industrie]
     dependencies: [graines_industrie]
     title: {fr: "Les graines de soufre", en: "The sulfur seeds"}
     description:
@@ -967,8 +975,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_industrie_silicon_seeds
-    x: 6
-    y: 3.5
+    x: 0.5
+    y: 17.75
     dependencies: [graines_industrie_sulfur_seeds]
     title: {fr: "Les graines de silicium", en: "The silicon seeds"}
     description:
@@ -988,6 +996,7 @@ quests:
   - id: graines_industrie_aluminum_seeds
     x: 7
     y: 3.5
+    hidden_lines: [graines_industrie_silicon_seeds]
     dependencies: [graines_industrie_silicon_seeds]
     title: {fr: "Les graines d'aluminium", en: "The aluminium seeds"}
     description:
@@ -1007,8 +1016,8 @@ quests:
   - id: graines_monstres
     x: 7.5
     y: 5.5
-    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Des monstres sans combat", en: "Monsters without a fight"}
     icon: mysticalagriculture:creeper_seeds
     description:
@@ -1027,8 +1036,9 @@ quests:
       - {type: item, item: croptopia:roasted_turnips, count: 8}
 
   - id: graines_monstres_creeper_seeds
-    x: 7.5
-    y: 4.5
+    x: 2.5
+    y: 17.75
+    hidden_lines: [graines_monstres]
     dependencies: [graines_monstres]
     title: {fr: "Les graines de creeper", en: "The creeper seeds"}
     description:
@@ -1046,8 +1056,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_monstres_skeleton_seeds
-    x: 6.5
-    y: 4.5
+    x: 3.5
+    y: 17.75
     dependencies: [graines_monstres_creeper_seeds]
     title: {fr: "Les graines de squelette", en: "The skeleton seeds"}
     description:
@@ -1065,8 +1075,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_monstres_zombie_seeds
-    x: 5.5
-    y: 4.5
+    x: 4.5
+    y: 17.75
     dependencies: [graines_monstres_skeleton_seeds]
     title: {fr: "Les graines de zombie", en: "The zombie seeds"}
     description:
@@ -1086,8 +1096,8 @@ quests:
   - id: graines_metaux
     x: 8
     y: 1.5
-    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_inferium, ma_prudentium, prosperity_seed_base]
+    dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les métaux qui poussent", en: "Metals that grow"}
     icon: mysticalagriculture:lead_seeds
     description:
@@ -1144,8 +1154,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_metaux_bronze_seeds
-    x: 9
-    y: 3.5
+    x: -0.5
+    y: 21.75
+    hidden_lines: [graines_metaux_zinc_seeds]
     dependencies: [graines_metaux_zinc_seeds]
     title: {fr: "Les graines de bronze", en: "The bronze seeds"}
     description:
@@ -1165,8 +1176,8 @@ quests:
   - id: graines_or
     x: 9.5
     y: 1.5
-    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, prosperity_seed_base]
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Des gisements qui poussent", en: "Deposits that grow"}
     icon: mysticalagriculture:gold_seeds
     description:
@@ -1204,8 +1215,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_or_steel_seeds
-    x: 11.5
-    y: 2.5
+    x: 0.5
+    y: 21.75
+    hidden_lines: [graines_or_lapis_lazuli_seeds]
     dependencies: [graines_or_lapis_lazuli_seeds]
     title: {fr: "Les graines d'acier", en: "The steel seeds"}
     description:
@@ -1225,6 +1237,7 @@ quests:
   - id: graines_or_nickel_seeds
     x: 12.5
     y: 2.5
+    hidden_lines: [graines_or_steel_seeds]
     dependencies: [graines_or_steel_seeds]
     title: {fr: "Les graines de nickel", en: "The nickel seeds"}
     description:
@@ -1244,8 +1257,8 @@ quests:
   - id: graines_alliages
     x: 10.5
     y: 1.5
-    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, prosperity_seed_base]
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Des alliages en graine", en: "Alloys as seeds"}
     icon: mysticalagriculture:uranium_seeds
     description:
@@ -1264,8 +1277,9 @@ quests:
       - {type: item, item: croptopia:toast_sandwich, count: 8}
 
   - id: graines_alliages_invar_seeds
-    x: 10.5
-    y: 0.5
+    x: -0.5
+    y: 19.75
+    hidden_lines: [graines_alliages]
     dependencies: [graines_alliages]
     title: {fr: "Les graines d'invar", en: "The invar seeds"}
     description:
@@ -1283,8 +1297,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_alliages_cobalt_seeds
-    x: 10.5
-    y: -0.5
+    x: 0.5
+    y: 19.75
     dependencies: [graines_alliages_invar_seeds]
     title: {fr: "Les graines de cobalt", en: "The cobalt seeds"}
     description:
@@ -1304,8 +1318,8 @@ quests:
   - id: graines_reseau
     x: 9.5
     y: 2.5
-    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines du réseau", en: "Network seeds"}
     icon: mysticalagriculture:fluix_seeds
     description:
@@ -1324,8 +1338,9 @@ quests:
       - {type: item, item: croptopia:quiche, count: 8}
 
   - id: graines_reseau_osmium_seeds
-    x: 10
-    y: 4.5
+    x: 2.5
+    y: 19.75
+    hidden_lines: [graines_reseau]
     dependencies: [graines_reseau]
     title: {fr: "Les graines d'osmium", en: "The osmium seeds"}
     description:
@@ -1343,8 +1358,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_reseau_refined_obsidian_seeds
-    x: 9
-    y: 4.5
+    x: 3.5
+    y: 19.75
     dependencies: [graines_reseau_osmium_seeds]
     title: {fr: "Les graines d'obsidienne raffinée", en: "The refined obsidian seeds"}
     description:
@@ -1364,8 +1379,8 @@ quests:
   - id: graines_ender
     x: 10.5
     y: 3.5
-    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
+    dependencies: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Le Manteau et le Vide en pot", en: "The Mantle and the Void in a pot"}
     icon: mysticalagriculture:blaze_seeds
     description:
@@ -1384,8 +1399,9 @@ quests:
       - {type: item, item: croptopia:tofuburger, count: 8}
 
   - id: graines_ender_ghast_seeds
-    x: 11.5
-    y: 3.5
+    x: 5.5
+    y: 19.75
+    hidden_lines: [graines_ender]
     dependencies: [graines_ender]
     title: {fr: "Les graines de ghast", en: "The ghast seeds"}
     description:
@@ -1403,8 +1419,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: graines_ender_enderman_seeds
-    x: 12.5
-    y: 3.5
+    x: 6.5
+    y: 19.75
     dependencies: [graines_ender_ghast_seeds]
     title: {fr: "Les graines d'enderman", en: "The enderman seeds"}
     description:
@@ -1422,9 +1438,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cloche
-    x: -8
-    y: -0.5
-    hidden_lines: [recolte_if]
+    x: 10.5
+    y: 13
     shape: octagon
     size: 1.5
     dependencies: [recolte_if]
@@ -1489,8 +1504,8 @@ quests:
   - id: mysticalagriculture_manasteel_seeds
     x: 7
     y: 2.5
+    hidden_lines: [ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     dependencies: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines du tertium", en: "The tertium seeds"}
     description:
       fr:
@@ -1513,8 +1528,8 @@ quests:
   - id: mysticalagriculture_diamond_seeds
     x: 12
     y: 1.5
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     dependencies: [ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines du supremium", en: "The supremium seeds"}
     description:
       fr:
@@ -1540,8 +1555,8 @@ quests:
   - id: mysticalagriculture_terrasteel_seeds
     x: 13
     y: 1.5
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     dependencies: [ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines stellaires", en: "The stellar seeds"}
     description:
       fr:
@@ -1564,8 +1579,8 @@ quests:
   - id: mysticalagriculture_nether_star_seeds
     x: 14.5
     y: 3.5
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_tertium, prosperity_seed_base]
     dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines d'étoile du Nether", en: "The nether star seeds"}
     description:
       fr:
@@ -1585,8 +1600,8 @@ quests:
   - id: mysticalagriculture_dragon_egg_seeds
     x: 15.5
     y: 3.5
+    hidden_lines: [ma_imperium, ma_inferium, ma_prudentium, ma_supremium, ma_tertium, prosperity_seed_base]
     dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines d'œuf de dragon", en: "The dragon egg seeds"}
     description:
       fr:
@@ -1606,8 +1621,8 @@ quests:
   - id: mysticalagriculture_gaia_spirit_seeds
     x: 14.5
     y: 4.5
+    hidden_lines: [insanium, ma_imperium, ma_inferium, ma_prudentium, ma_supremium, ma_tertium, prosperity_seed_base]
     dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines d'esprit de Gaia", en: "The Gaia spirit seeds"}
     description:
       fr:
@@ -1627,8 +1642,8 @@ quests:
   - id: mysticalagriculture_awakened_draconium_seeds
     x: 15.5
     y: 4.5
+    hidden_lines: [insanium, ma_imperium, ma_inferium, ma_prudentium, ma_supremium, ma_tertium, prosperity_seed_base]
     dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines de draconium éveillé", en: "The awakened draconium seeds"}
     description:
       fr:
@@ -1648,8 +1663,8 @@ quests:
   - id: mysticalagriculture_neutronium_seeds
     x: 14.5
     y: 5.5
+    hidden_lines: [insanium, ma_imperium, ma_inferium, ma_prudentium, ma_supremium, ma_tertium, prosperity_seed_base]
     dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines de neutronium", en: "The neutronium seeds"}
     description:
       fr:
@@ -1669,8 +1684,8 @@ quests:
   - id: mysticalagriculture_nitro_crystal_seeds
     x: 15.5
     y: 5.5
+    hidden_lines: [insanium, ma_imperium, ma_inferium, ma_prudentium, ma_supremium, ma_tertium, prosperity_seed_base]
     dependencies: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
-    hidden_lines: [insanium, ma_supremium, ma_imperium, ma_tertium, ma_inferium, prosperity_seed_base, ma_prudentium]
     title: {fr: "Les graines de cristal nitro", en: "The nitro crystal seeds"}
     description:
       fr:
@@ -1690,6 +1705,7 @@ quests:
   - id: you_can_use_botany_pots_to_grow_seeds_but_the
     x: -1
     y: -3
+    hidden_lines: [intro]
     shape: ysora_console_hex
     size: 1.5
     dependencies: [intro]

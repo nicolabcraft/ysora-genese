@@ -4,10 +4,13 @@ icon: create:large_cogwheel
 order: 0
 title: {fr: "Create", en: "Create"}
 subtitle: {fr: "Create : la force qui tourne", en: "Create: the force that turns"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_mecanique_create.png", x: 0.25, y: 11.55, width: 6.5, height: 11.1, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_mecanique_extensions.png", x: 9.25, y: 11.43, width: 9.5, height: 10.85, order: -2}
 quests:
   - id: create_extra_intro
-    x: -2.5
-    y: -2.5
+    x: 7
+    y: 9.5
     legacy: "create_extra:intro"
     dependencies: [atmosphere:deployeur]
     title: {fr: "Les outils en plus", en: "The extra tools"}
@@ -35,8 +38,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: detecteur
-    x: -2.5
-    y: -4
+    x: 5.5
+    y: 11.5
     legacy: "create_extra:detecteur"
     dependencies: [create_extra_intro]
     title: {fr: "Lire le sous-sol", en: "Reading the underground"}
@@ -57,8 +60,8 @@ quests:
       - {type: item, item: create:zinc_ingot, count: 3}
 
   - id: atlas
-    x: -2.5
-    y: -5
+    x: 5.5
+    y: 12.5
     legacy: "create_extra:atlas"
     dependencies: [detecteur]
     optional: true
@@ -75,8 +78,8 @@ quests:
       - {type: item, item: create:iron_sheet, count: 4, random_bonus: 2}
 
   - id: foreuse
-    x: -4
-    y: -4.5
+    x: 7
+    y: 11.5
     legacy: "create_extra:foreuse"
     dependencies: [detecteur, hydrosphere:circuit]
     title: {fr: "La foreuse", en: "The drilling machine"}
@@ -100,8 +103,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: foreuse_extractor
-    x: -4
-    y: -6
+    x: 8.5
+    y: 11.5
     dependencies: [foreuse]
     title: {fr: "L'extracteur de fluide", en: "The fluid well extractor"}
     description:
@@ -119,8 +122,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: create_extra_carters
-    x: -4
-    y: -2.5
+    x: 8.5
+    y: 9.5
     legacy: "create_extra:carters"
     dependencies: [create_extra_intro]
     title: {fr: "Les carters", en: "Casings"}
@@ -137,8 +140,8 @@ quests:
       - {type: item, item: minecraft:redstone, count: 12}
 
   - id: create_extra_carters_andesite_automatic_clutch
-    x: -5
-    y: -2.5
+    x: 8.5
+    y: 10.5
     dependencies: [create_extra_carters]
     title: {fr: "L'embrayage automatique", en: "The automatic clutch"}
     description:
@@ -156,8 +159,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: copycat
-    x: -4
-    y: -1.5
+    x: 9.5
+    y: 9.5
     legacy: "create_extra:copycat"
     dependencies: [create_extra_carters]
     optional: true
@@ -210,8 +213,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: enchanteur
-    x: -5
-    y: -1.5
+    x: -1.5
+    y: 9
+    hidden_lines: [create_extra_carters]
     legacy: "create_extra:enchanteur"
     dependencies: [create_extra_carters]
     title: {fr: "L'enchanteur à blaze", en: "The blaze enchanter"}
@@ -229,8 +233,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: forage_echantillon
-    x: -1.5
-    y: -4
+    x: 5.5
+    y: 10.5
     legacy: "create_extra:forage_echantillon"
     dependencies: [detecteur]
     title: {fr: "Le foret d'échantillons", en: "The sample drill"}
@@ -249,8 +253,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: forets_diamant
-    x: -5.5
-    y: -4.5
+    x: 7
+    y: 13
     legacy: "create_extra:forets_diamant"
     dependencies: [foreuse]
     title: {fr: "Les forets renforcés", en: "Reinforced drill bits"}
@@ -271,8 +275,8 @@ quests:
       - {type: item, item: createoreexcavation:drill}
 
   - id: copycat_formes
-    x: -4
-    y: -0.5
+    x: 10.5
+    y: 9.5
     legacy: "create_extra:copycat_formes"
     dependencies: [copycat]
     title: {fr: "Pentes et escaliers de copycat", en: "Copycat slopes and stairs"}
@@ -291,8 +295,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: copycat_formes_copycat_stairs
-    x: -5
-    y: -0.5
+    x: 11.5
+    y: 9.5
     dependencies: [copycat_formes]
     title: {fr: "Les escaliers imitateurs", en: "Copycat stairs"}
     description:
@@ -310,8 +314,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: copycat_formes_copycat_wall
-    x: -6
-    y: -0.5
+    x: 12.5
+    y: 9.5
     dependencies: [copycat_formes_copycat_stairs]
     title: {fr: "Le mur imitateur", en: "The copycat wall"}
     description:
@@ -329,8 +333,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: engrais_trancheuse
-    x: 4
-    y: -2.5
+    x: -1.5
+    y: 12
+    hidden_lines: [trancheuse]
     legacy: "create_extra:engrais_trancheuse"
     dependencies: [trancheuse]
     title: {fr: "L'arroseur et l'engrais", en: "The sprinkler and fertiliser"}
@@ -351,8 +356,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 16}
 
   - id: engrais_trancheuse_floor_sprinkler
-    x: 4
-    y: -3.5
+    x: -0.5
+    y: 12
     dependencies: [engrais_trancheuse]
     title: {fr: "L'arroseur de sol", en: "The floor sprinkler"}
     description:
@@ -400,8 +405,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: manivelle
-    x: -1
-    y: 4
+    x: -0.5
+    y: 9
     hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "La manivelle", en: "The hand crank"}
@@ -424,8 +429,8 @@ quests:
   - id: mesure
     x: -1
     y: -2.5
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "Vitesse et contrainte", en: "Speed and stress"}
     subtitle: {fr: "Tutoriel : mesures", en: "Tutorial: measures"}
     icon: create:stressometer
@@ -527,8 +532,8 @@ quests:
   - id: vapeur_fluid_tank
     x: 5
     y: 1.5
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "Le réservoir à fluide", en: "The fluid tank"}
     description:
       fr:
@@ -545,8 +550,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: commandes
-    x: -2
-    y: 3.5
+    x: 1.5
+    y: 12
     hidden_lines: [roue_eau, vapeur]
     dependencies: [roue_eau, vapeur]
     dependency_requirement: one
@@ -572,8 +577,8 @@ quests:
   - id: ventilateur
     x: 3
     y: -2.5
-    dependencies: [create_andesite_casing]
     hidden_lines: [create_andesite_casing]
+    dependencies: [create_andesite_casing]
     title: {fr: "Le ventilateur", en: "The encased fan"}
     subtitle: {fr: "Tutoriel : traitements par l'air", en: "Tutorial: air processing"}
     icon: create:encased_fan
@@ -592,8 +597,9 @@ quests:
       - {type: item, item: create:propeller, count: 2}
 
   - id: lavage
-    x: 2
-    y: -2.5
+    x: 12.25
+    y: 15
+    hidden_lines: [ventilateur]
     dependencies: [ventilateur]
     title: {fr: "Lavage en continu", en: "Continuous washing"}
     subtitle: {fr: "Usine : pépites", en: "Factory: nuggets"}
@@ -614,8 +620,9 @@ quests:
       - {type: xp, amount: 40}
 
   - id: broyage_usine
-    x: 2
-    y: -3.5
+    x: -1.5
+    y: 14
+    hidden_lines: [lavage]
     dependencies: [lavage, atmosphere:broyeur]
     title: {fr: "Ligne de broyage", en: "Crushing line"}
     subtitle: {fr: "Usine : minerais broyés", en: "Factory: crushed ores"}
@@ -637,8 +644,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: broyage_usine_crushed_raw_copper
-    x: 1
-    y: -3.5
+    x: -0.5
+    y: 14
     dependencies: [broyage_usine]
     title: {fr: "Du cuivre en poudre", en: "Copper dust"}
     description:
@@ -656,8 +663,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: broyage_usine_crushed_raw_zinc
-    x: 1
-    y: -4.5
+    x: 0.5
+    y: 14
     dependencies: [broyage_usine_crushed_raw_copper]
     title: {fr: "Du zinc en poudre", en: "Zinc dust"}
     description:
@@ -677,8 +684,8 @@ quests:
   - id: laiton_usine
     x: 8.5
     y: -1.5
-    dependencies: [atmosphere:laiton, create_basin, create_blaze_burner, create_mechanical_mixer]
     hidden_lines: [create_mechanical_mixer]
+    dependencies: [atmosphere:laiton, create_basin, create_blaze_burner, create_mechanical_mixer]
     title: {fr: "Fonderie de laiton", en: "Brass foundry"}
     subtitle: {fr: "Usine : laiton", en: "Factory: brass"}
     icon: create:brass_ingot
@@ -780,8 +787,8 @@ quests:
   - id: entrepot
     x: 4
     y: -4.5
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "L'entrepôt", en: "The warehouse"}
     subtitle: {fr: "Tutoriel : logistique", en: "Tutorial: logistics"}
     icon: create:item_vault
@@ -820,8 +827,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: entrepot_stock_link
-    x: 3
-    y: -5.5
+    x: -1.5
+    y: 16
+    hidden_lines: [entrepot_packager]
     dependencies: [entrepot_packager]
     title: {fr: "La liaison de stock", en: "The stock link"}
     description:
@@ -839,8 +847,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: entrepot_stock_ticker
-    x: 3
-    y: -6.5
+    x: -0.5
+    y: 16
     dependencies: [entrepot_stock_link]
     title: {fr: "Le téléscripteur de stock", en: "The stock ticker"}
     description:
@@ -945,8 +953,9 @@ quests:
       - {type: item, item: create:propeller, count: 2}
 
   - id: outils_mechanical_saw
-    x: 3
-    y: 2.5
+    x: 0.5
+    y: 9
+    hidden_lines: [outils]
     dependencies: [outils]
     title: {fr: "La scie mécanique", en: "The mechanical saw"}
     description:
@@ -966,8 +975,8 @@ quests:
   - id: recolte
     x: 4
     y: 3
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "Récolteuse et charrue", en: "Harvester and plough"}
     subtitle: {fr: "Tutoriel : champs sans fermier", en: "Tutorial: fields without a farmer"}
     icon: create:mechanical_harvester
@@ -988,8 +997,8 @@ quests:
   - id: recolte_mechanical_plough
     x: 2
     y: 3
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "La charrue mécanique", en: "The mechanical plough"}
     description:
       fr:
@@ -1008,8 +1017,8 @@ quests:
   - id: chantier
     x: 1
     y: 3
-    dependencies: [create_shaft]
     hidden_lines: [create_shaft]
+    dependencies: [create_shaft]
     title: {fr: "Le chantier mobile", en: "The mobile site"}
     subtitle: {fr: "Tutoriel : ensembles mobiles", en: "Tutorial: contraptions"}
     icon: create:mechanical_bearing
@@ -1029,8 +1038,9 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: chantier_mechanical_piston
-    x: 1
-    y: 4
+    x: -1.5
+    y: 10
+    hidden_lines: [chantier]
     dependencies: [chantier]
     title: {fr: "Le piston mécanique", en: "The mechanical piston"}
     description:
@@ -1050,8 +1060,8 @@ quests:
   - id: chantier_super_glue
     x: 1
     y: -2.5
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "La colle extra-forte", en: "Super glue"}
     description:
       fr:
@@ -1068,8 +1078,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: courant_ca
-    x: -3
-    y: 3.5
+    x: 2.5
+    y: 12
     dependencies: [commandes, hydrosphere:courant]
     title: {fr: "Courant par câble", en: "Power by cable"}
     subtitle: {fr: "L'une ou l'autre", en: "One or the other"}
@@ -1090,8 +1100,9 @@ quests:
       - {type: item, item: createaddition:connector, count: 4}
 
   - id: courant_ie
-    x: -2
-    y: 4.5
+    x: 8.25
+    y: 15
+    hidden_lines: [commandes]
     dependencies: [commandes, hydrosphere:marteau_ie]
     title: {fr: "Courant par dynamo", en: "Power by dynamo"}
     subtitle: {fr: "L'une ou l'autre", en: "One or the other"}
@@ -1111,8 +1122,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 16}
 
   - id: courant_ie_windmill
-    x: -3
-    y: 4.5
+    x: 9.25
+    y: 15
     dependencies: [courant_ie]
     title: {fr: "L'éolienne", en: "The windmill"}
     description:
@@ -1130,8 +1141,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: courant_ie_windmill_blade
-    x: -4
-    y: 4.5
+    x: 10.25
+    y: 15
     dependencies: [courant_ie_windmill]
     title: {fr: "Les lames de l'éolienne", en: "The windmill blades"}
     description:
@@ -1296,8 +1307,8 @@ quests:
   - id: wagon
     x: 3
     y: -3.5
-    dependencies: [goulottes, create_andesite_casing]
     hidden_lines: [create_andesite_casing, goulottes]
+    dependencies: [goulottes, create_andesite_casing]
     title: {fr: "Wagon de ressources", en: "Cargo wagon"}
     subtitle: {fr: "Tutoriel : charger un train", en: "Tutorial: loading a train"}
     icon: create:portable_storage_interface
@@ -1317,8 +1328,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: wagon_item_vault
-    x: 2
-    y: -5.5
+    x: -0.5
+    y: 10
     hidden_lines: [wagon]
     dependencies: [wagon]
     title: {fr: "Le coffre renforcé", en: "The item vault"}
@@ -1337,8 +1348,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: convoi
-    x: 0.5
-    y: -6
+    x: 6
+    y: 15.5
     hidden_lines: [signaux, wagon]
     dependencies: [wagon, signaux, divers:mine_regolithe]
     title: {fr: "Le convoi de la mine", en: "The mine convoy"}
@@ -1461,8 +1472,8 @@ quests:
   - id: ascenseur
     x: 11
     y: 2.5
-    dependencies: [laiton_usine]
     hidden_lines: [laiton_usine]
+    dependencies: [laiton_usine]
     optional: true
     title: {fr: "L'ascenseur", en: "The elevator"}
     icon: create:elevator_pulley
@@ -1485,8 +1496,8 @@ quests:
   - id: chariot
     x: 4.5
     y: -5.5
-    dependencies: [create_andesite_alloy]
     hidden_lines: [create_andesite_alloy]
+    dependencies: [create_andesite_alloy]
     optional: true
     title: {fr: "Le chariot d'assemblage", en: "The cart assembler"}
     icon: create:cart_assembler
@@ -1509,8 +1520,8 @@ quests:
   - id: affichage
     x: 2
     y: -4.5
-    dependencies: [create_electron_tube]
     hidden_lines: [create_electron_tube]
+    dependencies: [create_electron_tube]
     optional: true
     title: {fr: "Tableaux d'affichage", en: "Display boards"}
     icon: create:display_board
@@ -1533,8 +1544,8 @@ quests:
   - id: liaison_rs
     x: 11
     y: 1.5
-    dependencies: [laiton_usine]
     hidden_lines: [laiton_usine]
+    dependencies: [laiton_usine]
     title: {fr: "Liens et capteurs", en: "Links and sensors"}
     icon: create:redstone_link
     description:
@@ -1602,8 +1613,8 @@ quests:
   - id: laminoir
     x: 13.5
     y: -4.5
-    dependencies: [create_andesite_casing]
     hidden_lines: [create_andesite_casing]
+    dependencies: [create_andesite_casing]
     optional: true
     title: {fr: "Laminoir et bobine Tesla", en: "Rolling mill and Tesla coil"}
     icon: createaddition:rolling_mill
@@ -1626,8 +1637,8 @@ quests:
   - id: boite_outils
     x: 0
     y: -3.5
-    dependencies: [create_cogwheel]
     hidden_lines: [create_cogwheel]
+    dependencies: [create_cogwheel]
     optional: true
     title: {fr: "La boîte à outils", en: "The toolbox"}
     icon: create:brown_toolbox
@@ -1809,6 +1820,7 @@ quests:
   - id: create_andesite_alloy
     x: 0
     y: 0
+    hidden_lines: [create_extra_intro]
     shape: ysora_console_hex
     size: 2
     dependencies: [create_extra_intro]
@@ -1965,9 +1977,9 @@ quests:
   - id: create_blaze_burner
     x: 9
     y: 0
+    hidden_lines: [create_mechanical_press]
     size: 1.5
     dependencies: [create_mechanical_press]
-    hidden_lines: [create_mechanical_press]
     title: {fr: "Le brûleur à Blaze", en: "The blaze burner"}
     description:
       fr:
@@ -1986,8 +1998,8 @@ quests:
   - id: create_white_sail
     x: 0
     y: 3.5
-    dependencies: [create_andesite_alloy]
     hidden_lines: [create_andesite_alloy]
+    dependencies: [create_andesite_alloy]
     title: {fr: "Le moulin à vent", en: "The windmill"}
     description:
       fr:
@@ -2008,8 +2020,8 @@ quests:
   - id: create_smart_chute
     x: 5
     y: -3.5
-    dependencies: [goulottes, create_electron_tube]
     hidden_lines: [create_electron_tube]
+    dependencies: [goulottes, create_electron_tube]
     title: {fr: "La goulotte intelligente", en: "The smart chute"}
     description:
       fr:
@@ -2086,8 +2098,8 @@ quests:
   - id: create_redstone_contact
     x: 10
     y: 3
-    dependencies: [create_mechanical_press]
     hidden_lines: [create_mechanical_press]
+    dependencies: [create_mechanical_press]
     title: {fr: "Le contact de redstone", en: "The redstone contact"}
     description:
       fr:
@@ -2144,8 +2156,8 @@ quests:
   - id: createaddition_alternator
     x: 13
     y: -2.5
-    dependencies: [createaddition_copper_spool, crafter]
     hidden_lines: [crafter]
+    dependencies: [createaddition_copper_spool, crafter]
     title: {fr: "L'alternateur", en: "The alternator"}
     description:
       fr:
@@ -2202,8 +2214,8 @@ quests:
   - id: createaddition_modular_accumulator
     x: 12
     y: 2
-    dependencies: [laiton_usine]
     hidden_lines: [laiton_usine]
+    dependencies: [laiton_usine]
     title: {fr: "L'accumulateur", en: "The accumulator"}
     description:
       fr:
@@ -2222,8 +2234,8 @@ quests:
   - id: createaddition_portable_energy_interface
     x: 10
     y: 2
-    dependencies: [laiton_usine]
     hidden_lines: [laiton_usine]
+    dependencies: [laiton_usine]
     title: {fr: "L'interface d'énergie portable", en: "The portable energy interface"}
     description:
       fr:

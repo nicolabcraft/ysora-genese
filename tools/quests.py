@@ -219,7 +219,7 @@ IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha"
 BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items", "background", "layout"}
 # Automatic placement of the chapters without x/y: sparse (planar columns, the historical default) or dense
 # (grid of 0.5, quests one cell apart, style Ragnamod VII). Key `layout` of book.yaml, overridable per chapter.
-LAYOUT_MODES = {"sparse", "dense", "rows"}
+LAYOUT_MODES = {"sparse", "dense", "rows", "ligne"}
 GROUP_KEYS = {"id", "title"}
 TABLE_KEYS = {"title", "icon", "loot_size", "rewards", "use_title", "hide_tooltip"}
 TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight", "credits", "random_bonus",
@@ -992,6 +992,9 @@ def chapter_layout(c: dict) -> dict:
         if c.get("layout_mode") == "rows":
             out["mode"] = "rows"
             pos, hidden = ql.rows_layout(ids, local, sizes)
+        elif c.get("layout_mode") == "ligne":
+            out["mode"] = "ligne"
+            pos, hidden = ql.ligne_layout(ids, local, sizes)
         elif dense:
             out["mode"] = "dense"
             pos, hidden = ql.dense_layout(ids, local, sizes)
@@ -999,7 +1002,7 @@ def chapter_layout(c: dict) -> dict:
             pos, hidden = ql.planar_layout(ids, local, sizes)
     else:
         out["mode"] = "manual"
-        if c.get("layout_explicit") in ("dense", "rows"):
+        if c.get("layout_explicit") in ("dense", "rows", "ligne"):
             out["error"] = "'layout: dense' places the quests itself: remove 'x' and 'y' from the quests (or the 'layout' key)"
         pos = {q["id"]: (float(q["raw"]["x"]), float(q["raw"]["y"])) for q in qs}
         hidden = set()

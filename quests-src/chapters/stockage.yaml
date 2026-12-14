@@ -4,6 +4,10 @@ icon: ae2:drive
 order: 4
 title: {fr: "Applied Energistics 2", en: "Applied Energistics 2"}
 subtitle: {fr: "Du coffre à la cellule quantique : ranger, trier, automatiser", en: "From chests to quantum cells: storing, sorting, automating"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_stockage_ae2.png", x: 7.25, y: -2.08, width: 8.5, height: 11.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_stockage_extensions.png", x: 7.75, y: 11.4, width: 9.5, height: 13.1, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_stockage_qio.png", x: 6.25, y: 21, width: 6.5, height: 4.1, order: -2}
 quests:
   - id: ae2_cellule
     x: -3.5
@@ -46,8 +50,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_cellule_item_storage_cell_4k
-    x: -6
-    y: -1.5
+    x: 7.5
+    y: -5
+    hidden_lines: [ae2_cellule_cell_component_4k]
     dependencies: [ae2_cellule_cell_component_4k]
     title: {fr: "La cellule 4k", en: "The 4k cell"}
     description:
@@ -87,8 +92,9 @@ quests:
       - {type: item, item: ae2:network_tool}
 
   - id: ae2_drive_terminal
-    x: -2.5
-    y: -1
+    x: 4.5
+    y: 0.75
+    hidden_lines: [ae2_drive]
     dependencies: [ae2_drive]
     title: {fr: "La fenêtre sur le réseau", en: "A window on the network"}
     description:
@@ -106,8 +112,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_drive_energy_acceptor
-    x: -1.5
-    y: -1
+    x: 5.5
+    y: 0.75
     dependencies: [ae2_drive_terminal]
     title: {fr: "Brancher le réseau", en: "Plugging in the network"}
     description:
@@ -167,8 +173,8 @@ quests:
   - id: ae2_bus_storage_bus
     x: 0.5
     y: -4
-    dependencies: [interface_ae]
     hidden_lines: [interface_ae]
+    dependencies: [interface_ae]
     title: {fr: "Le bus de stockage", en: "The storage bus"}
     description:
       fr:
@@ -228,8 +234,8 @@ quests:
   - id: ae2_motifs_pattern_provider
     x: -5.5
     y: -4
-    dependencies: [ae2_usine]
     hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
     title: {fr: "Le fournisseur de modèles", en: "The pattern provider"}
     description:
       fr:
@@ -291,8 +297,9 @@ quests:
       - {type: xp, amount: 50}
 
   - id: ae2_cpu_16k_crafting_storage
-    x: 0
-    y: -6.5
+    x: 8.5
+    y: -5
+    hidden_lines: [ae2_cpu]
     dependencies: [ae2_cpu]
     title: {fr: "La mémoire de fabrication", en: "Crafting memory"}
     description:
@@ -312,8 +319,8 @@ quests:
   - id: ae2_cpu_crafting_accelerator
     x: -7.5
     y: -4
-    dependencies: [ae2_usine]
     hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
     title: {fr: "Fabriquer plus vite", en: "Crafting faster"}
     description:
       fr:
@@ -330,8 +337,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_cpu_crafting_monitor
-    x: -8.5
-    y: -4
+    x: 9.5
+    y: -5
+    hidden_lines: [ae2_cpu_crafting_accelerator]
     dependencies: [ae2_cpu_crafting_accelerator]
     title: {fr: "Suivre la fabrication", en: "Watching the crafts"}
     description:
@@ -394,8 +402,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_usine_engineering_processor
-    x: 1.5
-    y: -3
+    x: 10.5
+    y: -5
+    hidden_lines: [ae2_usine_calculation_processor]
     dependencies: [ae2_usine_calculation_processor]
     title: {fr: "Le processeur d'ingénierie", en: "The engineering processor"}
     description:
@@ -413,8 +422,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_fluide
-    x: -8
-    y: -2
+    x: 7.5
+    y: -4
     hidden_lines: [ae2_drive]
     dependencies: [ae2_drive]
     title: {fr: "Fluides et sans-fil", en: "Fluids and wireless"}
@@ -437,8 +446,8 @@ quests:
   - id: ae2_fluide_wireless_access_point
     x: -0.5
     y: -3
-    dependencies: [ae2_cell_component_16k]
     hidden_lines: [ae2_cell_component_16k]
+    dependencies: [ae2_cell_component_16k]
     title: {fr: "Le point d'accès sans fil", en: "The wireless access point"}
     description:
       fr:
@@ -455,8 +464,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_fluide_wireless_terminal
-    x: 1
-    y: -1.5
+    x: 8.5
+    y: -4
+    hidden_lines: [ae2_fluide_wireless_access_point]
     dependencies: [ae2_fluide_wireless_access_point]
     title: {fr: "Le réseau dans la poche", en: "The network in your pocket"}
     description:
@@ -474,8 +484,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: qio
-    x: -9.5
-    y: -1.5
+    x: 4.5
+    y: 22
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le QIO de Mekanism", en: "Mekanism's QIO"}
     subtitle: {fr: "Tutoriel : réseau de stockage de Mekanism", en: "Tutorial: Mekanism storage network"}
@@ -496,8 +506,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: qio_qio_drive_array
-    x: -9.5
-    y: -2.5
+    x: 5.5
+    y: 22
     dependencies: [qio]
     title: {fr: "Le serveur du QIO", en: "The QIO server"}
     description:
@@ -515,8 +525,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: qio_qio_drive_base
-    x: -9.5
-    y: -3.5
+    x: 6.5
+    y: 22
     dependencies: [qio_qio_drive_array]
     title: {fr: "Les disques du QIO", en: "The QIO drives"}
     description:
@@ -534,8 +544,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: qio_qio_importer
-    x: -9.5
-    y: -4.5
+    x: 7.5
+    y: 22
     dependencies: [qio_qio_drive_base]
     title: {fr: "L'importeur du QIO", en: "The QIO importer"}
     description:
@@ -553,8 +563,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: qio_qio_exporter
-    x: -9.5
-    y: -5.5
+    x: 8.5
+    y: 22
     dependencies: [qio_qio_importer]
     title: {fr: "L'exporteur du QIO", en: "The QIO exporter"}
     description:
@@ -572,9 +582,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: reseau
-    x: -6.5
-    y: 2.5
-    hidden_lines: [ae2_drive]
+    x: 5
+    y: -1.5
+    hidden_lines: [ae2_drive, qio]
     dependencies: [ae2_drive, qio]
     dependency_requirement: one
     title: {fr: "AE2 ou QIO", en: "AE2 or QIO"}
@@ -598,8 +608,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: mega
-    x: -5
-    y: -7
+    x: 4.5
+    y: 13.5
     hidden_lines: [ae2_usine]
     dependencies: [ae2_usine]
     title: {fr: "Les méga cellules", en: "MegaCells"}
@@ -640,8 +650,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mega_mega_crafting_unit
-    x: -1
-    y: 2
+    x: 5.5
+    y: 13.5
     hidden_lines: [mega_cell_component_1m]
     dependencies: [mega_cell_component_1m]
     title: {fr: "L'unité de fabrication MEGA", en: "The MEGA crafting unit"}
@@ -660,8 +670,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: etendu
-    x: -2
-    y: -7
+    x: 8.5
+    y: 13.5
     hidden_lines: [ae2_usine]
     dependencies: [ae2_usine]
     title: {fr: "ExtendedAE", en: "ExtendedAE"}
@@ -683,8 +693,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: etendu_assembler_matrix_wall
-    x: -2
-    y: -8
+    x: 9.5
+    y: 13.5
     dependencies: [etendu]
     title: {fr: "Les murs de la matrice", en: "The matrix walls"}
     description:
@@ -702,8 +712,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: etendu_assembler_matrix_pattern
-    x: -2
-    y: -9
+    x: 10.5
+    y: 13.5
     dependencies: [etendu_assembler_matrix_wall]
     title: {fr: "Le noyau de motifs", en: "The pattern core"}
     description:
@@ -721,8 +731,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: etendu_assembler_matrix_crafter
-    x: -2
-    y: -10
+    x: 11.5
+    y: 13.5
     dependencies: [etendu_assembler_matrix_pattern]
     title: {fr: "Le noyau de fabrication", en: "The craft core"}
     description:
@@ -740,9 +750,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mega_ou_etendu
-    x: -4.5
-    y: -8.5
-    hidden_lines: [etendu]
+    x: 7.75
+    y: -1.5
+    hidden_lines: [etendu, mega]
     dependencies: [mega, etendu]
     dependency_requirement: one
     title: {fr: "Plus grand ou plus dense", en: "Bigger or denser"}
@@ -766,8 +776,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: spatial
-    x: -6.5
-    y: -6.5
+    x: 7.5
+    y: 0.75
     hidden_lines: [ae2_usine]
     dependencies: [ae2_usine, eveil:decode]
     title: {fr: "Stockage spatial", en: "Spatial storage"}
@@ -789,8 +799,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: spatial_spatial_pylon
-    x: -6.5
-    y: -7.5
+    x: 8.5
+    y: 0.75
     dependencies: [spatial]
     title: {fr: "Les piliers spatiaux", en: "The spatial pylons"}
     description:
@@ -808,8 +818,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: spatial_spatial_storage_cell_2
-    x: -6.5
-    y: -8.5
+    x: 9.5
+    y: 0.75
     dependencies: [spatial_spatial_pylon]
     title: {fr: "Ranger une pièce entière", en: "Storing a whole room"}
     description:
@@ -827,8 +837,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: quantique
-    x: -4.5
-    y: -10
+    x: 4.5
+    y: 16.5
+    hidden_lines: [mega_ou_etendu]
     dependencies: [mega_ou_etendu, eveil:decode]
     title: {fr: "L'autofabrication quantique", en: "Quantum autocrafting"}
     subtitle: {fr: "Tutoriel : Advanced AE", en: "Tutorial: Advanced AE"}
@@ -849,8 +860,8 @@ quests:
       - {type: xp_levels, amount: 8}
 
   - id: quantique_quantum_unit
-    x: -4.5
-    y: -11
+    x: 5.5
+    y: 16.5
     dependencies: [quantique]
     title: {fr: "L'unité quantique", en: "The quantum unit"}
     description:
@@ -868,8 +879,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: quantique_quantum_multi_threader
-    x: -4.5
-    y: -12
+    x: 6.5
+    y: 16.5
     dependencies: [quantique_quantum_unit]
     title: {fr: "Le multi-fil quantique", en: "The quantum multi-threader"}
     description:
@@ -887,8 +898,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: quantique_reaction_chamber
-    x: -4.5
-    y: -13
+    x: 7.5
+    y: 16.5
     dependencies: [quantique_quantum_multi_threader]
     title: {fr: "La chambre de réaction", en: "The reaction chamber"}
     description:
@@ -931,8 +942,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: usine_finale_item_storage_cell_16m
-    x: 1
-    y: 0.5
+    x: 6.5
+    y: 13.5
     hidden_lines: [usine_finale]
     dependencies: [usine_finale]
     title: {fr: "L'entrepôt sans fond", en: "The bottomless warehouse"}
@@ -975,8 +986,8 @@ quests:
   - id: interface_ae
     x: -6.5
     y: -4.5
-    dependencies: [ae2_usine]
     hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
     title: {fr: "L'interface ME", en: "The ME interface"}
     icon: ae2:interface
     description:
@@ -998,8 +1009,8 @@ quests:
   - id: cables_ae
     x: -5.5
     y: -6
-    dependencies: [ae2_fluix_dust]
     hidden_lines: [ae2_fluix_dust]
+    dependencies: [ae2_fluix_dust]
     title: {fr: "Câbles intelligents", en: "Smart cables"}
     icon: ae2:fluix_smart_cable
     description:
@@ -1065,8 +1076,8 @@ quests:
   - id: atelier_cellules
     x: -7
     y: -5.5
-    dependencies: [ae2_usine]
     hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
     title: {fr: "Atelier de cellules", en: "Cell workbench"}
     icon: ae2:cell_workbench
     description:
@@ -1086,8 +1097,8 @@ quests:
   - id: applicateur
     x: -3.5
     y: 0
-    dependencies: [ae2_cellule_cell_component_4k]
     hidden_lines: [ae2_cellule_cell_component_4k]
+    dependencies: [ae2_cellule_cell_component_4k]
     optional: true
     title: {fr: "Applicateur de couleur", en: "Color applicator"}
     icon: ae2:color_applicator
@@ -1128,8 +1139,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: sommet_p2p
-    x: -8
-    y: -5
+    x: 9.5
+    y: -4
     hidden_lines: [ae2_motifs]
     dependencies: [ae2_motifs]
     title: {fr: "Terminal d'accès aux motifs", en: "Pattern access terminal"}
@@ -1152,8 +1163,8 @@ quests:
   - id: ae2additions_disk_chemical_housing
     x: -2.5
     y: 2.5
-    dependencies: [ae2_drive]
     hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
     title: {fr: "Le boîtier de disque chimique", en: "The chemical disk housing"}
     subtitle: {fr: "Cellules : chimie", en: "Cells: chemistry"}
     description:
@@ -1173,8 +1184,8 @@ quests:
   - id: ae2additions_super_cell_housing
     x: -3.5
     y: 4
-    dependencies: [ae2_drive]
     hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
     title: {fr: "Le boîtier de super cellule", en: "The super cell housing"}
     subtitle: {fr: "Cellules : polyvalence", en: "Cells: versatility"}
     description:
@@ -1194,8 +1205,8 @@ quests:
   - id: ae2_quantum_link
     x: -1.5
     y: -6
-    dependencies: [ae2_usine]
     hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
     title: {fr: "L'anneau quantique", en: "The quantum ring"}
     subtitle: {fr: "Réseau : lien sans fil", en: "Network: wireless link"}
     description:
@@ -1213,8 +1224,9 @@ quests:
       - {type: item, item: ae2:energy_acceptor}
 
   - id: ae2_quantum_link_quantum_ring
-    x: -1
-    y: -7
+    x: 10.5
+    y: -4
+    hidden_lines: [ae2_quantum_link]
     dependencies: [ae2_quantum_link]
     title: {fr: "L'anneau quantique", en: "The quantum ring"}
     description:
@@ -1234,8 +1246,8 @@ quests:
   - id: ae2_fluid_cell_housing
     x: -4.5
     y: 3.5
-    dependencies: [ae2_drive]
     hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
     title: {fr: "Le boîtier de cellule à fluide", en: "The fluid cell housing"}
     subtitle: {fr: "Cellules : fluides", en: "Cells: fluids"}
     description:
@@ -1275,8 +1287,8 @@ quests:
   - id: ae2_cell_component_1k
     x: -7
     y: -1.5
-    dependencies: [ae2_usine]
     hidden_lines: [ae2_usine]
+    dependencies: [ae2_usine]
     title: {fr: "Le composant 1k", en: "The 1k component"}
     subtitle: {fr: "Cellules : base", en: "Cells: the basics"}
     description:
@@ -1334,8 +1346,8 @@ quests:
   - id: ae2_energy_cell
     x: -6.5
     y: -3
-    dependencies: [ae2_fluix_dust]
     hidden_lines: [ae2_fluix_dust]
+    dependencies: [ae2_fluix_dust]
     title: {fr: "La cellule d'énergie", en: "The energy cell"}
     subtitle: {fr: "Réseau : réserve", en: "Network: buffer"}
     description:
@@ -1373,8 +1385,8 @@ quests:
       - {type: item, item: ae2:sky_stone_block, count: 32, random_bonus: 32}
 
   - id: ae2_calculation_processor_press_engineering_processor_press
-    x: -3
-    y: -8
+    x: 4.5
+    y: 2.75
     hidden_lines: [ae2_calculation_processor_press]
     dependencies: [ae2_calculation_processor_press]
     title: {fr: "La presse d'ingénierie", en: "The engineering press"}
@@ -1393,8 +1405,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_calculation_processor_press_logic_processor_press
-    x: -3
-    y: -9
+    x: 5.5
+    y: 2.75
     dependencies: [ae2_calculation_processor_press_engineering_processor_press]
     title: {fr: "La presse de logique", en: "The logic press"}
     description:
@@ -1412,8 +1424,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ae2_calculation_processor_press_silicon_press
-    x: -3
-    y: -10
+    x: 6.5
+    y: 2.75
     dependencies: [ae2_calculation_processor_press_logic_processor_press]
     title: {fr: "La presse de silicium", en: "The silicon press"}
     description:
@@ -1453,8 +1465,8 @@ quests:
   - id: merequester_requester
     x: -2.5
     y: -2
-    dependencies: [interface_ae]
     hidden_lines: [interface_ae]
+    dependencies: [interface_ae]
     title: {fr: "Le demandeur ME", en: "The ME requester"}
     subtitle: {fr: "Réseau : réapprovisionner", en: "Network: restocking"}
     icon: merequester:requester
@@ -1473,8 +1485,8 @@ quests:
       - {type: item, item: merequester:requester}
 
   - id: merequester_requester_requester_terminal
-    x: 1.5
-    y: -0.5
+    x: 4.5
+    y: 14.5
     hidden_lines: [merequester_requester]
     dependencies: [merequester_requester]
     title: {fr: "Le terminal demandeur", en: "The requester terminal"}
@@ -1495,8 +1507,8 @@ quests:
   - id: ae2_fluix_dust
     x: -1.5
     y: -4
-    dependencies: [chargeur_ae]
     hidden_lines: [chargeur_ae]
+    dependencies: [chargeur_ae]
     title: {fr: "La poussière de fluix", en: "Fluix dust"}
     subtitle: {fr: "Matière : réseau", en: "Material: network"}
     description:
@@ -1514,8 +1526,8 @@ quests:
       - {type: item, item: ae2:fluix_dust, count: 32, random_bonus: 32}
 
   - id: intro
-    x: -11
-    y: -1.5
+    x: 5
+    y: -4.5
     legacy: "stockage_plus:intro"
     dependencies: [magnetosphere:reseau]
     title: {fr: "Un réseau plus grand", en: "A bigger network"}
@@ -1543,8 +1555,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: flux
-    x: -11
-    y: -3
+    x: 9.5
+    y: 16.5
+    hidden_lines: [intro]
     legacy: "stockage_plus:flux"
     dependencies: [intro]
     title: {fr: "L'énergie en cellule", en: "Energy cells"}
@@ -1561,8 +1574,8 @@ quests:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
 
   - id: flux_flux_accessor
-    x: -11
-    y: -4
+    x: 10.5
+    y: 16.5
     dependencies: [flux]
     title: {fr: "L'accesseur de flux", en: "The flux accessor"}
     description:
@@ -1580,8 +1593,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: stockage_plus_etendu
-    x: -13
-    y: -1.5
+    x: 5
+    y: 9
+    hidden_lines: [intro]
     legacy: "stockage_plus:etendu"
     dependencies: [intro]
     title: {fr: "Fabrication étendue", en: "Extended crafting"}
@@ -1601,8 +1615,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: stockage_plus_etendu_exp_crafting_unit
-    x: -13
-    y: -3
+    x: 5
+    y: 10.5
     dependencies: [stockage_plus_etendu]
     title: {fr: "L'unité étendue", en: "The expanded unit"}
     description:
@@ -1620,8 +1634,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: fluides
-    x: -11
-    y: 0
+    x: 5.5
+    y: 14.5
+    hidden_lines: [intro]
     legacy: "stockage_plus:fluides"
     dependencies: [intro]
     title: {fr: "Fluides et chimie", en: "Fluids and chemicals"}
@@ -1639,8 +1654,8 @@ quests:
   - id: fluides_disk_fluid_housing
     x: -2.5
     y: 3.5
-    dependencies: [ae2_drive]
     hidden_lines: [ae2_drive]
+    dependencies: [ae2_drive]
     title: {fr: "Le boîtier à fluides", en: "The fluid housing"}
     description:
       fr:
@@ -1657,8 +1672,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: demande
-    x: -14.5
-    y: -1.5
+    x: 5
+    y: 7.5
     legacy: "stockage_plus:demande"
     dependencies: [stockage_plus_etendu]
     optional: true
@@ -1676,8 +1691,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: accelerateurs
-    x: -13
-    y: 0
+    x: 8
+    y: 9
     legacy: "stockage_plus:accelerateurs"
     dependencies: [stockage_plus_etendu]
     title: {fr: "Les accélérateurs étendus", en: "Expanded accelerators"}
@@ -1698,8 +1713,8 @@ quests:
       - {type: item, item: expandedae:exp_crafting_unit, count: 2}
 
   - id: accelerateurs_exp_crafting_accelerator_16
-    x: -14
-    y: 0
+    x: 9
+    y: 9
     dependencies: [accelerateurs]
     title: {fr: "Les accélérateurs étendus", en: "Expanded accelerators"}
     description:
@@ -1717,8 +1732,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: encodage_etendu
-    x: -14
-    y: -3
+    x: 6.5
+    y: 10.5
     legacy: "stockage_plus:encodage_etendu"
     dependencies: [stockage_plus_etendu]
     title: {fr: "Le terminal d'encodage étendu", en: "The expanded encoding terminal"}
@@ -1739,8 +1754,8 @@ quests:
       - {type: item, item: ae2:blank_pattern, count: 16}
 
   - id: encodage_etendu_exp_io_port
-    x: -14
-    y: -4
+    x: 6.5
+    y: 11.5
     dependencies: [encodage_etendu]
     title: {fr: "Le port d'E/S étendu", en: "The expanded IO port"}
     description:
@@ -1760,9 +1775,9 @@ quests:
   - id: ae2_controller
     x: -3.5
     y: -6.5
+    hidden_lines: [ae2_fluix_dust, ae2_usine]
     size: 2
     dependencies: [ae2_fluix_dust, ae2_usine]
-    hidden_lines: [ae2_fluix_dust, ae2_usine]
     title: {fr: "Le contrôleur", en: "The controller"}
     description:
       fr:
@@ -1781,8 +1796,8 @@ quests:
   - id: ae2_inscriber
     x: -4.5
     y: -3.5
-    dependencies: [ae2_cellule]
     hidden_lines: [ae2_cellule]
+    dependencies: [ae2_cellule]
     title: {fr: "L'inscripteur", en: "The inscriber"}
     description:
       fr:
@@ -2048,8 +2063,8 @@ quests:
   - id: appliedcooking_kitchen_station
     x: -5
     y: -1
-    dependencies: [ae2_fluide_wireless_access_point, ae2_cell_component_16k, ae2_usine]
     hidden_lines: [ae2_fluide_wireless_access_point, ae2_usine]
+    dependencies: [ae2_fluide_wireless_access_point, ae2_cell_component_16k, ae2_usine]
     title: {fr: "La cuisine ME", en: "The ME kitchen"}
     description:
       fr:

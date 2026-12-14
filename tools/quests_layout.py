@@ -662,3 +662,123 @@ def measures(pos: dict) -> dict:
                     for i, p in enumerate(pts))
         nn = ds[len(ds) // 2] if len(ds) % 2 else (ds[len(ds) // 2 - 1] + ds[len(ds) // 2]) / 2
     return {"density": density, "nn": nn}
+
+
+def ligne_layout(order: list, deps: dict, sizes: dict) -> tuple[dict, set]:
+    """Layout « Destination Moon » (Ragnamod VII) : une épine horizontale, les branches au-dessus et en dessous.
+
+    L'épine est la plus longue chaîne de dépendances (de l'entrée à la quête la plus profonde), posée sur y = 0.
+    Toute autre quête rejoint, par sa dépendance la plus profonde, un nœud de l'épine : chaque sous-arbre qui en part
+    est placé en lignes (rows_layout) puis posé au plus près de son nœud, alternativement au-dessus et en dessous.
+    Les autres dépendances sont tracées si elles restent propres. Même contrat que rows_layout.
+    """
+    layer: dict[str, int] = {}
+
+    def depth(q: str) -> int:
+        if q not in layer:
+            layer[q] = 0
+            layer[q] = 1 + max((depth(d) for d in deps[q]), default=-1)
+        return layer[q]
+    for q in order:
+        depth(q)
+    idx = {q: i for i, q in enumerate(order)}
+    parent = {q: max(deps[q], key=lambda d: (layer[d], -idx[d])) if deps[q] else None for q in order}
+    end = max(order, key=lambda q: (layer[q], -idx[q]))
+    has_child = {d for q in order for d in deps[q]}
+    jalons = [q for q in order if q not in has_child and sizes[q] >= 1.5 and layer[q] * 2 >= layer[end]]
+    if jalons:                            # l'épine finit sur le grand jalon de fin (fin d'ère), comme Destination Moon
+        end = max(jalons, key=lambda q: (sizes[q], layer[q], -idx[q]))
+    spine = [end]
+    while parent[spine[-1]] is not None:
+        spine.append(parent[spine[-1]])
+    spine.reverse()
+    on_spine = set(spine)
+    children: dict[str, list] = {q: [] for q in order}
+    for q in order:
+        if parent[q] is not None:
+            children[parent[q]].append(q)
+    # branches : sous-arbres hors épine, rattachés à leur nœud d'épine (racines sans parent : au premier nœud)
+    branches: dict[str, list] = {s: [] for s in spine}
+    for q in order:
+        if q in on_spine:
+            continue
+        p = parent[q]
+        if p is None:
+            branches[spine[0]].append(q)
+        elif p in on_spine:
+            branches[p].append(q)
+
+    def subtree(r: str) -> list:
+        out, st = [], [r]
+        while st:
+            n = st.pop()
+            out.append(n)
+            st.extend(c for c in children[n] if c not in on_spine)
+        return out
+    big = max(sizes[s] for s in spine)
+    clear = big / 2 + 1.25
+    pos: dict[str, tuple] = {}
+    edges: list = []
+    x = 0.0
+    prev = None
+    extent = {-1: -math.inf, 1: -math.inf}
+    side = -1
+    for s in spine:
+        if prev is not None:
+            step = max(1.5, (sizes[s] + sizes[prev]) / 2 + 0.5)
+            x = max(x + step, min(extent.values()) - 1.0)
+            x = math.ceil(x * 2) / 2
+        pos[s] = (x, 0.0)
+        if prev is not None:
+            edges.append((prev, s))
+        prev = s
+        for r in sorted(branches[s], key=lambda r: -len(subtree(r))):
+            mem = subtree(r)
+            local = {q: [d for d in deps[q] if d in mem] for q in mem}
+            bpos, bhid = rows_layout([q for q in order if q in mem], local, {q: sizes[q] for q in mem})
+            rx, ry = bpos[r]
+            bpos = {q: (p[0] - rx, p[1] - ry) for q, p in bpos.items()}
+            bedges = [(d, q) for q in mem for d in local[q] if (d, q) not in bhid]
+            placed = None
+            for drawn in (True, False):
+                for sd in (side, -side):
+                    for flip in (1, -1):
+                        fp = {q: (p[0], p[1] * flip) for q, p in bpos.items()}
+                        _, _, y0, y1 = _bbox(fp)
+                        cands = []
+                        for k in range(0, 13):
+                            oy = (clear + k * 0.5 - y0) if sd > 0 else (-clear - k * 0.5 - y1)
+                            for dx in range(-2, 25):
+                                cands.append((abs(dx) * 0.5 + k * 0.6, x + dx * 0.5, oy))
+                        cands.sort()
+                        for _, ox, oy in cands:
+                            npos = {q: (p[0] + ox, p[1] + oy) for q, p in fp.items()}
+                            if _fits(sizes, pos, edges, npos, bedges, (s, r) if drawn else None):
+                                placed = (npos, sd, drawn)
+                                break
+                        if placed:
+                            break
+                    if placed:
+                        break
+                if placed:
+                    break
+            if placed is None:              # dernier recours : sous tout le reste, sans ligne
+                _, _, _, uy1 = _bbox(pos)
+                _, _, y0, _ = _bbox(bpos)
+                placed = ({q: (p[0] + x, p[1] + uy1 + 2 - y0) for q, p in bpos.items()}, 1, False)
+            npos, sd, drawn = placed
+            pos.update(npos)
+            edges.extend(bedges)
+            if drawn:
+                edges.append((s, r))
+            bx0, bx1, _, _ = _bbox(npos)
+            extent[sd] = max(extent[sd], bx1 + 1.0)
+            side = -sd
+    drawn = set(edges)
+    for q in order:                       # dépendances secondaires : tracées seulement si propres
+        for d in deps[q]:
+            if (d, q) not in drawn and _edge_ok((d, q), pos, sizes, edges):
+                edges.append((d, q))
+                drawn.add((d, q))
+    hidden = {(d, q) for q in order for d in deps[q] if (d, q) not in drawn}
+    return pos, hidden

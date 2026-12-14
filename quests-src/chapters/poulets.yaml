@@ -4,6 +4,9 @@ icon: chickens:roost
 order: 1
 title: {fr: "Chickens", en: "Chickens"}
 subtitle: {fr: "Une basse-cour qui pond des ressources", en: "A henhouse that lays resources"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_poulets_races.png", x: 14.19, y: -3.01, width: 6.38, height: 11.97, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_poulets_elevage.png", x: 18.5, y: 9.96, width: 15, height: 11.97, order: -2}
 quests:
   - id: intro
     x: 1.5
@@ -32,8 +35,9 @@ quests:
       - {credits: 2}
 
   - id: catcher
-    x: 0
-    y: 1.5
+    x: 16
+    y: -0.5
+    hidden_lines: [intro]
     shape: octagon
     size: 1.5
     dependencies: [intro]
@@ -57,8 +61,9 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: roost
-    x: 2.5
-    y: 1.5
+    x: 12.5
+    y: -1
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Le perchoir", en: "The roost"}
     subtitle: {fr: "Fabriquer un perchoir et y loger un poulet", en: "Craft a roost and house a chicken in it"}
@@ -81,8 +86,9 @@ quests:
       - {credits: 1}
 
   - id: breeder
-    x: 1.5
-    y: 2.5
+    x: 12.5
+    y: 1.875
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "La couveuse", en: "The breeder"}
     subtitle: {fr: "Fabriquer la couveuse", en: "Craft the breeder"}
@@ -104,8 +110,9 @@ quests:
       - {credits: 2}
 
   - id: premiers
-    x: 0.5
-    y: 0
+    x: 13
+    y: 13
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Les deux premiers poulets", en: "The first two chickens"}
     subtitle: {fr: "Recevoir et poser les poulets de départ", en: "Receive and place the starting chickens"}
@@ -132,6 +139,7 @@ quests:
   - id: oeuf
     x: 3
     y: -1.5
+    hidden_lines: [premiers]
     dependencies: [premiers]
     title: {fr: "Oeufs d'élevage", en: "Breeding eggs"}
     subtitle: {fr: "Autre façon d'obtenir un poulet de départ", en: "Another way to get a starting chicken"}
@@ -153,8 +161,8 @@ quests:
       - {credits: 1}
 
   - id: nid
-    x: 3.5
-    y: 1.5
+    x: 13.5
+    y: -1
     dependencies: [roost]
     title: {fr: "Le nid", en: "The nest"}
     subtitle: {fr: "Fabriquer un nid et le garnir de graines", en: "Craft a nest and fill it with seeds"}
@@ -177,6 +185,7 @@ quests:
   - id: collecteur
     x: 2.5
     y: 2.5
+    hidden_lines: [roost]
     dependencies: [roost]
     title: {fr: "Le collecteur", en: "The collector"}
     subtitle: {fr: "Récolter les pontes de plusieurs perchoirs", en: "Gather the output of several roosts"}
@@ -201,8 +210,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: poulailler
-    x: 3
-    y: 0.5
+    x: 12.5
+    y: 0
     dependencies: [roost]
     title: {fr: "Le poulailler", en: "The henhouse"}
     subtitle: {fr: "Récupérer les oeufs des poules libres", en: "Collect eggs from free-range hens"}
@@ -229,6 +238,7 @@ quests:
   - id: analyseur
     x: -1.5
     y: 1.5
+    hidden_lines: [catcher]
     dependencies: [catcher]
     title: {fr: "L'analyseur", en: "The analyzer"}
     subtitle: {fr: "Lire les statistiques d'un poulet", en: "Read a chicken's stats"}
@@ -253,8 +263,9 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: conseil_air
-    x: 0
-    y: 3
+    x: 19.5
+    y: 12.5
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Poulets et air respirable", en: "Chickens and breathable air"}
     subtitle: {fr: "Conseil : élevage sous bulle", en: "Tip: farming under a bubble"}
@@ -278,8 +289,8 @@ quests:
       - {credits: 1}
 
   - id: conseil_tamis
-    x: 0.5
-    y: -1.5
+    x: 13
+    y: 14.5
     dependencies: [premiers]
     title: {fr: "Le tamis d'abord", en: "The sieve first"}
     subtitle: {fr: "Conseil : les métaux de base viennent du tamis", en: "Tip: base metals come from the sieve"}
@@ -303,8 +314,9 @@ quests:
       - {credits: 1}
 
   - id: conseil_jei
-    x: 1.5
-    y: 3.5
+    x: 20.5
+    y: 12.5
+    hidden_lines: [breeder]
     dependencies: [breeder]
     title: {fr: "L'arbre dans JEI", en: "The tree in JEI"}
     subtitle: {fr: "Conseil : touche U sur un poulet", en: "Tip: press U on a chicken"}
@@ -328,8 +340,9 @@ quests:
       - {credits: 1}
 
   - id: conseil_noms
-    x: -1
-    y: 0
+    x: 21.5
+    y: 12.5
+    hidden_lines: [catcher]
     dependencies: [catcher]
     title: {fr: "Noms des poulets", en: "Chicken names"}
     subtitle: {fr: "Conseil : les noms suivent votre langue", en: "Tip: names follow your language"}
@@ -353,8 +366,9 @@ quests:
       - {credits: 1}
 
   - id: conseil_perchoirs
-    x: 4
-    y: 4
+    x: 19.5
+    y: 13.5
+    hidden_lines: [roost]
     dependencies: [roost]
     title: {fr: "Une ferme de base", en: "A basic farm"}
     subtitle: {fr: "Conseil : perchoirs autour d'un collecteur", en: "Tip: roosts around a collector"}
@@ -378,8 +392,8 @@ quests:
       - {credits: 1}
 
   - id: sand
-    x: -0.5
-    y: -2
+    x: 14.5
+    y: 13
     dependencies: [premiers]
     title: {fr: "Poulet des sables", en: "Sand Chicken"}
     subtitle: {fr: "Pond du sable", en: "Lays sand"}
@@ -401,8 +415,8 @@ quests:
       - {credits: 2}
 
   - id: flint
-    x: -0.5
-    y: -3
+    x: 14.5
+    y: 14
     dependencies: [sand]
     title: {fr: "Poulet silex", en: "Flint Chicken"}
     subtitle: {fr: "Pond du silex", en: "Lays flint"}
@@ -424,8 +438,8 @@ quests:
       - {credits: 2}
 
   - id: clay
-    x: 1.5
-    y: -4
+    x: 15.5
+    y: 13
     dependencies: [sand]
     title: {fr: "Poulet d'argile", en: "Clay Chicken"}
     subtitle: {fr: "Pond de l'argile", en: "Lays clay"}
@@ -447,8 +461,8 @@ quests:
       - {credits: 2}
 
   - id: log
-    x: 7
-    y: -2.5
+    x: 16.5
+    y: 13
     dependencies: [clay]
     title: {fr: "Poulet de bois", en: "Wood Chicken"}
     subtitle: {fr: "Pond des bûches de chêne", en: "Lays oak logs"}
@@ -472,6 +486,7 @@ quests:
   - id: redstone
     x: -1.5
     y: -3
+    hidden_lines: [flint]
     dependencies: [flint]
     title: {fr: "Poulet redstone", en: "Redstone Chicken"}
     subtitle: {fr: "Pond de la redstone", en: "Lays redstone"}
@@ -493,9 +508,9 @@ quests:
       - {credits: 2}
 
   - id: coal
-    x: -1.5
-    y: -6
-    hidden_lines: [flint, log]
+    x: 17.5
+    y: 13
+    hidden_lines: [flint]
     dependencies: [flint, log]
     title: {fr: "Poulet charbon", en: "Coal Chicken"}
     subtitle: {fr: "Pond du charbon", en: "Lays coal"}
@@ -542,6 +557,7 @@ quests:
   - id: glow
     x: -3
     y: -6
+    hidden_lines: [coal]
     dependencies: [coal, redstone]
     title: {fr: "Poulet lueur", en: "Glow Chicken"}
     subtitle: {fr: "Pond de la poudre de glowstone", en: "Lays glowstone dust"}
@@ -566,8 +582,9 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: poudre
-    x: -0.5
-    y: -4
+    x: 14.5
+    y: 15
+    hidden_lines: [clay]
     dependencies: [flint, clay]
     title: {fr: "Poulet à poudre", en: "Gunpowder Chicken"}
     subtitle: {fr: "Pond de la poudre à canon", en: "Lays gunpowder"}
@@ -595,6 +612,7 @@ quests:
   - id: slime
     x: 1.5
     y: -1.5
+    hidden_lines: [clay]
     dependencies: [clay]
     title: {fr: "Poulet gélatineux", en: "Slime Chicken"}
     subtitle: {fr: "Pond des boules de slime", en: "Lays slimeballs"}
@@ -620,8 +638,9 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: ere4
-    x: -3
-    y: -8
+    x: 13
+    y: -4.5
+    hidden_lines: [glow]
     dependencies: [magnetosphere:processeur, glow]
     title: {fr: "Poulets d'ère", en: "Era chickens"}
     subtitle: {fr: "Le bain aviaire ouvre l'ère 4", en: "The avian bath opens era 4"}
@@ -645,8 +664,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: convertisseur_fluide
-    x: -3
-    y: -9.5
+    x: 13
+    y: -3
     dependencies: [ere4]
     title: {fr: "Le convertisseur de fluides", en: "The fluid converter"}
     icon: chickens:avian_fluid_converter
@@ -667,8 +686,8 @@ quests:
       - {credits: 2}
 
   - id: bain
-    x: -4.5
-    y: -8
+    x: 13
+    y: -6
     dependencies: [ere4, magnetosphere:bobine]
     title: {fr: "Le bain aviaire", en: "The avian bath"}
     subtitle: {fr: "Fabriquer la machine du bain", en: "Craft the bath machine"}
@@ -691,8 +710,9 @@ quests:
       - {credits: 4}
 
   - id: quartz
-    x: -5.5
-    y: -8
+    x: 12.5
+    y: 8.5
+    hidden_lines: [bain, glass]
     dependencies: [bain, glass]
     title: {fr: "Poulet de quartz", en: "Quartz Chicken"}
     subtitle: {fr: "Bain : poulet de verre + 2 processeurs ioniques", en: "Bath: glass chicken + 2 ionic processors"}
@@ -715,9 +735,8 @@ quests:
       - {credits: 3}
 
   - id: silicium
-    x: -3
-    y: -10.5
-    hidden_lines: [quartz]
+    x: 13.5
+    y: 8.5
     dependencies: [quartz]
     title: {fr: "Poulet de silicium", en: "Silicon Chicken"}
     subtitle: {fr: "Pond du silicium", en: "Lays silicon"}
@@ -739,8 +758,8 @@ quests:
       - {credits: 2}
 
   - id: brass
-    x: -6.5
-    y: -8
+    x: 12.5
+    y: 9.5
     dependencies: [quartz]
     title: {fr: "Poulet de laiton", en: "Brass Chicken"}
     subtitle: {fr: "Pond des lingots de laiton", en: "Lays brass ingots"}
@@ -762,8 +781,8 @@ quests:
       - {credits: 2}
 
   - id: osmium
-    x: -3
-    y: -11.5
+    x: 14.5
+    y: 8.5
     dependencies: [silicium]
     title: {fr: "Poulet d'osmium", en: "Osmium Chicken"}
     subtitle: {fr: "Pond des lingots d'osmium", en: "Lays osmium ingots"}
@@ -785,8 +804,8 @@ quests:
       - {credits: 3}
 
   - id: uranium
-    x: -3
-    y: -12.5
+    x: 15.5
+    y: 8.5
     dependencies: [osmium]
     title: {fr: "Poulet d'uranium", en: "Uranium Chicken"}
     subtitle: {fr: "Pond des lingots d'uranium", en: "Lays uranium ingots"}
@@ -808,8 +827,8 @@ quests:
       - {credits: 3}
 
   - id: flux
-    x: -1.5
-    y: -7.5
+    x: 14.5
+    y: -4.5
     dependencies: [ere4]
     title: {fr: "Poulet à flux", en: "Flux Chicken"}
     subtitle: {fr: "Pond des oeufs de flux", en: "Lays flux eggs"}
@@ -833,6 +852,7 @@ quests:
   - id: incubateur
     x: -0.5
     y: -7.5
+    hidden_lines: [flux]
     dependencies: [flux]
     title: {fr: "L'incubateur", en: "The incubator"}
     subtitle: {fr: "Faire éclore sans hasard", en: "Hatch without luck"}
@@ -854,8 +874,9 @@ quests:
       - {credits: 3}
 
   - id: configurateur
-    x: -0.5
-    y: -8.5
+    x: 13.5
+    y: 1.875
+    hidden_lines: [incubateur]
     dependencies: [incubateur]
     optional: true
     title: {fr: "Le configurateur", en: "The configurator"}
@@ -874,8 +895,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: perchoir_meca
-    x: -0.5
-    y: -6.5
+    x: 15.5
+    y: -4.5
     dependencies: [flux]
     title: {fr: "Le perchoir mécanique", en: "The mechanical roost"}
     subtitle: {fr: "Automatiser la basse-cour", en: "Automate the henhouse"}
@@ -897,8 +918,8 @@ quests:
       - {credits: 3}
 
   - id: ameliorations
-    x: 0.5
-    y: -6.5
+    x: 16.5
+    y: -4.5
     dependencies: [perchoir_meca]
     optional: true
     title: {fr: "Les améliorations du perchoir", en: "Roost upgrades"}
@@ -923,6 +944,7 @@ quests:
   - id: ameliorations_stackupgrade
     x: 0.5
     y: -7.5
+    hidden_lines: [ameliorations]
     dependencies: [ameliorations]
     title: {fr: "Amélioration de pile", en: "Stack upgrade"}
     description:
@@ -940,8 +962,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: nid_meca
-    x: -0.5
-    y: -5.5
+    x: 15.5
+    y: -3.5
     dependencies: [perchoir_meca]
     title: {fr: "Le nid mécanique", en: "The mechanical nest"}
     subtitle: {fr: "Booster les perchoirs au courant", en: "Boost the roosts with power"}
@@ -966,8 +988,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: bobine
-    x: -4
-    y: -11.5
+    x: 14.5
+    y: 9.5
     dependencies: [osmium]
     title: {fr: "Poulet à bobines", en: "Coil Chicken"}
     subtitle: {fr: "Pond des bobines magnétiques", en: "Lays magnetic coils"}
@@ -990,8 +1012,9 @@ quests:
       - {credits: 4}
 
   - id: ionique
-    x: -4
-    y: -10.5
+    x: 14.5
+    y: 10.5
+    hidden_lines: [silicium]
     dependencies: [silicium, bobine]
     title: {fr: "Poulet ionique", en: "Ionic Chicken"}
     subtitle: {fr: "Pond des processeurs ioniques", en: "Lays ionic processors"}
@@ -1014,8 +1037,9 @@ quests:
       - {credits: 5}
 
   - id: resonance
-    x: -4.5
-    y: -9
+    x: 25
+    y: 7
+    hidden_lines: [bain]
     dependencies: [bain, magnetosphere:alliage]
     title: {fr: "Poulet de résonance", en: "Resonance Chicken"}
     subtitle: {fr: "Bain : poulet lueur + 2 alliages de Résonance", en: "Bath: glow chicken + 2 Resonance alloys"}
@@ -1038,8 +1062,9 @@ quests:
       - {credits: 5}
 
   - id: ere5
-    x: -6
-    y: -11.5
+    x: 17
+    y: 8.5
+    hidden_lines: [resonance]
     dependencies: [eveil:decode, resonance, uranium]
     title: {fr: "Les poulets de l'Éveil", en: "The Awakening chickens"}
     subtitle: {fr: "Les fragments décodés paient les derniers bains", en: "Decoded fragments pay for the last baths"}
@@ -1064,8 +1089,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: thorium
-    x: -6
-    y: -13
+    x: 17
+    y: 10
     dependencies: [ere5]
     title: {fr: "Poulet de thorium", en: "Thorium Chicken"}
     subtitle: {fr: "Pond des lingots de thorium", en: "Lays thorium ingots"}
@@ -1088,8 +1113,8 @@ quests:
       - {credits: 3}
 
   - id: draconium
-    x: -2.5
-    y: -13.5
+    x: 18.5
+    y: 8.5
     dependencies: [ere5]
     title: {fr: "Poulet draconique", en: "Draconic Chicken"}
     subtitle: {fr: "Bain : poulet d'uranium + 4 fragments décodés", en: "Bath: uranium chicken + 4 decoded fragments"}
@@ -1113,8 +1138,8 @@ quests:
       - {credits: 5}
 
   - id: architecte
-    x: -7.5
-    y: -11.5
+    x: 17
+    y: 7
     dependencies: [ere5]
     title: {fr: "Poulet de l'Architecte", en: "Architect Chicken"}
     subtitle: {fr: "Bain : poulet de résonance + 4 fragments décodés", en: "Bath: resonance chicken + 4 decoded fragments"}
@@ -1138,8 +1163,9 @@ quests:
       - {credits: 5}
 
   - id: capture_architecte
-    x: -7.5
-    y: -12.5
+    x: 14.5
+    y: 1.875
+    hidden_lines: [architecte]
     shape: diamond
     size: 0.75
     optional: true
@@ -1161,7 +1187,7 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: generateur
-    x: 0.5
+    x: 15.5
     y: -5.5
     hidden_lines: [ere5]
     dependencies: [perchoir_meca, ere5]
@@ -1189,8 +1215,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: ere6
-    x: -9
-    y: -14
+    x: 20
+    y: 8.5
     dependencies: [synthese:synthese, draconium, architecte]
     title: {fr: "Les poulets de la Synthèse", en: "The Synthesis chickens"}
     subtitle: {fr: "Le noyau de synthèse paie les deux derniers bains", en: "The synthesis core pays for the last two baths"}
@@ -1214,8 +1240,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: supreme
-    x: -9
-    y: -15.5
+    x: 21.5
+    y: 8.5
     dependencies: [ere6]
     title: {fr: "Poulet suprême", en: "Supreme Chicken"}
     subtitle: {fr: "Bain : poulet draconique + 2 noyaux de synthèse", en: "Bath: draconic chicken + 2 synthesis cores"}
@@ -1239,8 +1265,8 @@ quests:
       - {credits: 5}
 
   - id: synthese
-    x: -10.5
-    y: -14
+    x: 20
+    y: 10
     dependencies: [ere6]
     title: {fr: "Poulet de synthèse", en: "Synthesis Chicken"}
     subtitle: {fr: "Bain : poulet de l'Architecte + 4 noyaux de synthèse", en: "Bath: architect chicken + 4 synthesis cores"}
@@ -1264,8 +1290,8 @@ quests:
       - {credits: 5}
 
   - id: final
-    x: -9
-    y: -17
+    x: 23
+    y: 8.5
     dependencies: [supreme, synthese]
     title: {fr: "La basse-cour complète", en: "The complete henhouse"}
     subtitle: {fr: "Toutes les ères sont servies", en: "Every era is served"}
@@ -1329,8 +1355,8 @@ quests:
   - id: capture_brass
     x: -9
     y: 6
-    optional: true
     hidden_lines: [brass]
+    optional: true
     dependencies: [brass]
     title: {fr: "Un poulet de laiton en réserve", en: "A Brass Chicken in reserve"}
     icon: {id: chickens:chicken, components: {"minecraft:custom_data": {ChickenType: 9000015}, "minecraft:custom_model_data": 9000015}}
@@ -1367,6 +1393,7 @@ quests:
   - id: capture_log
     x: 4
     y: 2.5
+    hidden_lines: [log]
     optional: true
     dependencies: [log]
     title: {fr: "Un poulet de bois en réserve", en: "A Wood Chicken in reserve"}
@@ -1385,6 +1412,7 @@ quests:
   - id: capture_quartz
     x: -4
     y: -2.5
+    hidden_lines: [quartz]
     optional: true
     dependencies: [quartz]
     title: {fr: "Un poulet de quartz en réserve", en: "A Quartz Chicken in reserve"}
@@ -1517,6 +1545,7 @@ quests:
   - id: capture_clay
     x: 5
     y: -0.5
+    hidden_lines: [clay]
     optional: true
     dependencies: [clay]
     title: {fr: "Un poulet d'argile en réserve", en: "A Clay Chicken in reserve"}
@@ -1552,9 +1581,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: convertisseur_flux
-    x: -1.5
-    y: -9.5
-    hidden_lines: [flux]
+    x: 14.5
+    y: -3.5
     dependencies: [flux]
     title: {fr: "Le convertisseur de flux", en: "The flux converter"}
     icon: chickens:avian_flux_converter
