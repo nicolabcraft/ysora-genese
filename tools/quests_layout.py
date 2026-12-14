@@ -387,6 +387,264 @@ def dense_layout(order: list, deps: dict, sizes: dict) -> tuple[dict, set]:
     return {q: (p[0], p[1] - mid) for q, p in pos.items()}, hidden
 
 
+# ---------------------------------------------------------------------------
+# Rows layout (lignes de Ragnamod VII : rangée principale, colonnes de paliers, familles en grille)
+# ---------------------------------------------------------------------------
+
+ROWS_GAP = 1.0          # cases vides minimales entre deux rangées empilées
+ROWS_FAMILY_MAX_W = 4   # largeur maximale d'une famille posée en grille
+ROWS_WINDOW = 10        # cases explorées autour du parent pour poser une rangée
+
+
+def rows_layout(order: list, deps: dict, sizes: dict) -> tuple[dict, set]:
+    """Layout in rows, after the Ragnamod VII chapters (same contract as dense_layout).
+
+    Every quest keeps its deepest dependency as primary parent. For each quest:
+    - its main line (the child with the longest chain) continues on the same row, to the right;
+    - a child whose own subtree is a single chain (tiers: advanced, elite, ultimate) hangs as a vertical column
+      under or above the quest, two columns at most (the quest and its diagonal), the row moving right to make room;
+    - five or more such children that are single quests form a family grid under the quest (the lines after the
+      first ones are hidden, as Ragnamod VII does for its module and upgrade grids);
+    - a child with a branching subtree starts a new row, stacked under or above the band already drawn, as close
+      as possible to its parent, its line drawn when clean.
+    Roots are stacked in rows. No crossing, no line through a quest, no overlap; positions on the 0.5 grid.
+    """
+    layer: dict[str, int] = {}
+
+    def depth(q: str) -> int:
+        if q not in layer:
+            layer[q] = 0
+            layer[q] = 1 + max((depth(d) for d in deps[q]), default=-1)
+        return layer[q]
+
+    for q in order:
+        depth(q)
+    idx = {q: i for i, q in enumerate(order)}
+    parent: dict[str, str | None] = {}
+    for q in order:
+        best = None
+        for d in deps[q]:
+            if best is None or layer[d] > layer[best]:
+                best = d
+        parent[q] = best
+    children: dict[str, list] = {q: [] for q in order}
+    roots = []
+    for q in order:
+        (children[parent[q]] if parent[q] else roots).append(q)
+    sub: dict[str, int] = {}
+    height: dict[str, int] = {}
+
+    def measure(q: str) -> None:
+        for k in children[q]:
+            measure(k)
+        sub[q] = 1 + sum(sub[k] for k in children[q])
+        height[q] = 1 + max((height[k] for k in children[q]), default=0)
+
+    for r in roots:
+        measure(r)
+
+    def is_chain(q: str) -> bool:
+        while True:
+            if len(children[q]) > 1:
+                return False
+            if not children[q]:
+                return True
+            q = children[q][0]
+
+    def chain(q: str) -> list:
+        out = [q]
+        while children[q]:
+            q = children[q][0]
+            out.append(q)
+        return out
+
+    def free(pos: dict, edges: list, npos: dict, nedges: list, conn) -> bool:
+        return _fits(sizes, pos, edges, npos, nedges, conn)
+
+    def build(q: str):
+        pos = {q: (0.0, 0.0)}
+        edges: list = []
+        hidden: set = set()
+        kids = sorted(children[q], key=lambda k: idx[k])
+        if not kids:
+            return pos, edges, hidden
+        spine = max(kids, key=lambda k: (height[k], sub[k], -idx[k]))
+        teeth = [k for k in kids if k != spine and is_chain(k)]
+        branches = [k for k in kids if k != spine and not is_chain(k)]
+        if spine is not None and not children[spine] and len(teeth) >= 4:
+            # a quest whose children are all single quests: every one of them belongs to the family
+            teeth.append(spine)
+            teeth.sort(key=lambda k: idx[k])
+            spine = None
+        singles = [k for k in teeth if not children[k]]
+        family = singles if len(singles) >= 5 else []
+        columns = [k for k in teeth if k not in family]
+        cell = max(1.0, step_between(sizes[q], 1.0))
+        below_first = not branches
+        # columns of chains: under / above the quest, then under / above its diagonal
+        slots = [(0.0, 1), (0.0, -1), (1.0, 1), (1.0, -1)] if below_first else \
+            [(0.0, -1), (1.0, -1), (1.0, 1), (0.0, 1)]
+        used_cols = 0
+        for k in columns:
+            placed = False
+            for cx, sgn in slots:
+                ch = chain(k)
+                x = cx * cell
+                y0 = sgn * step_between(sizes[q], sizes[ch[0]])
+                npos, nedges, y = {}, [], y0
+                for i, n in enumerate(ch):
+                    if i:
+                        y += sgn * step_between(sizes[ch[i - 1]], sizes[n])
+                        nedges.append((ch[i - 1], n))
+                    npos[n] = (x, y)
+                if free(pos, edges, npos, nedges, (q, k)):
+                    pos.update(npos)
+                    edges.extend(nedges)
+                    edges.append((q, k))
+                    used_cols = max(used_cols, int(cx) + 1)
+                    placed = True
+                    break
+            if not placed:
+                branches.append(k)
+        if family:
+            w = min(ROWS_FAMILY_MAX_W, max(2, math.ceil(math.sqrt(len(family)))))
+            x0b, x1b, y0b, y1b = _bbox(pos)
+            npos, found = {}, False
+            for extra in range(0, 12):
+                for sgn in ((1, -1) if below_first else (-1, 1)):
+                    base = (y1b if sgn == 1 else -y0b) + step_between(sizes[q], 1.0) + extra * 0.5
+                    npos = {}
+                    for i, k in enumerate(family):
+                        r, c = divmod(i, w)
+                        npos[k] = (float(c), sgn * (base + r))
+                    if _fits(sizes, pos, edges, npos, [], None):
+                        found = True
+                        break
+                if found:
+                    break
+            pos.update(npos)
+            for k in family:
+                conn = (q, k)
+                if _edge_ok_partial(conn, pos, sizes, edges):
+                    edges.append(conn)
+                else:
+                    hidden.add(conn)
+            used_cols = max(used_cols, w)
+        if spine is not None:
+            sb = build(spine)
+            gx = step_between(sizes[q], sizes[spine])
+            x = max(gx, used_cols * cell)
+            done = False
+            for _ in range(60):
+                npos = {n: (p[0] + x, p[1]) for n, p in sb[0].items()}
+                if free(pos, edges, npos, sb[1], (q, spine)):
+                    pos.update(npos)
+                    edges.extend(sb[1])
+                    hidden.update(sb[2])
+                    edges.append((q, spine))
+                    done = True
+                    break
+                x += 0.5
+            if not done:
+                branches.insert(0, spine)
+        for k in sorted(branches, key=lambda k: idx[k]):
+            _stack(pos, edges, hidden, q, k, build(k), sizes)
+        return pos, edges, hidden
+
+    pos: dict = {}
+    edges: list = []
+    hidden: set = set()
+    # several roots: blocks packed on shelves (left to right, then a new shelf), for a chapter about twice as wide as high
+    blocks = [(r, build(r)) for r in sorted(roots, key=lambda r: idx[r])]
+    area = sum((_bbox(b[0])[1] - _bbox(b[0])[0] + 2) * (_bbox(b[0])[3] - _bbox(b[0])[2] + 2) for _, b in blocks)
+    widest = max((_bbox(b[0])[1] - _bbox(b[0])[0] + 1 for _, b in blocks), default=1.0)
+    target = max(widest, math.sqrt(area * 2.2))
+    shelf_x, shelf_y, shelf_h = 0.0, 0.0, 0.0
+    for r, (bpos, bedges, bhidden) in blocks:
+        bx0, bx1, by0, by1 = _bbox(bpos)
+        bw, bh = bx1 - bx0, by1 - by0
+        if shelf_x > 0 and shelf_x + bw > target:
+            shelf_x, shelf_y, shelf_h = 0.0, shelf_y + shelf_h + ROWS_GAP + 1.0, 0.0
+        ox, oy = shelf_x - bx0, shelf_y - by0
+        while True:
+            npos = {n: (p[0] + ox, p[1] + oy) for n, p in bpos.items()}
+            if not pos or _fits(sizes, pos, edges, npos, bedges, None):
+                break
+            oy += 0.5
+        pos.update(npos)
+        edges.extend(bedges)
+        hidden.update(bhidden)
+        shelf_x += bw + ROWS_GAP + 1.0
+        shelf_h = max(shelf_h, oy + by1 - shelf_y)
+    tree = [(parent[q], q) for q in order if parent[q]]
+    visible = [e for e in tree if e not in hidden and e in set(edges)]
+    for e in tree:
+        if e not in hidden and e not in set(edges):
+            hidden.add(e)
+    extra = [(d, q) for q in order for d in deps[q] if d != parent[q]]
+    extra.sort(key=lambda e: (layer[e[1]] - layer[e[0]], idx[e[1]], idx[e[0]]))
+    for e in extra:
+        if _edge_ok(e, pos, sizes, visible):
+            visible.append(e)
+        else:
+            hidden.add(e)
+    xs = [p[0] for p in pos.values()]
+    ys = [p[1] for p in pos.values()]
+    mx = _half_up((min(xs) + max(xs)) / 2) if xs else 0.0
+    my = _half_up((min(ys) + max(ys)) / 2) if ys else 0.0
+    return {q: (p[0] - mx, p[1] - my) for q, p in pos.items()}, hidden
+
+
+def _edge_ok_partial(e, pos, sizes, visible) -> bool:
+    a, b = e
+    if a not in pos or b not in pos:
+        return False
+    return _edge_ok(e, pos, sizes, visible)
+
+
+def _stack(pos: dict, edges: list, hidden: set, parent_id, k, blk, sizes: dict) -> None:
+    """Place block blk (rooted at k) as a new row next to its parent: the nearest clean spot, the drawing kept wide."""
+    bpos, bedges, bhidden = blk
+    bx0, bx1, by0, by1 = _bbox(bpos)
+    ux0, ux1, uy0, uy1 = _bbox(pos)
+    px, py = pos[parent_id] if parent_id is not None else (ux0, 0.0)
+    area0 = (ux1 - ux0 + 1) * (uy1 - uy0 + 1)
+    best = None
+    for drawn in (True, False):
+        cands = []
+        for dy in range(-ROWS_WINDOW * 2, ROWS_WINDOW * 2 + 1):
+            for dx in range(-4, ROWS_WINDOW * 2 + 1):
+                ox, oy = px + dx * 0.5, py + dy * 0.5
+                if parent_id is not None and abs(ox - px) < 1.0 and abs(oy - py) < 1.0:
+                    continue
+                x0, x1 = min(ux0, ox + bx0), max(ux1, ox + bx1)
+                y0, y1 = min(uy0, oy + by0), max(uy1, oy + by1)
+                grow = (x1 - x0 + 1) * (y1 - y0 + 1) - area0
+                taller = max(0.0, (y1 - y0) - (uy1 - uy0))
+                cands.append((abs(dx) * 0.5 + abs(dy) * 0.5 + taller * 1.5 + grow * 0.02, abs(dy), dy < 0, ox, oy))
+        cands.sort()
+        for c in cands:
+            ox, oy = c[3], c[4]
+            npos = {n: (p[0] + ox, p[1] + oy) for n, p in bpos.items()}
+            conn = (parent_id, k) if (drawn and parent_id is not None) else None
+            if _fits(sizes, pos, edges, npos, bedges, conn):
+                best = (ox, oy, drawn)
+                break
+        if best:
+            break
+    if best is None:
+        best = (ux0 - bx0, uy1 + ROWS_GAP + 1.0 - by0, False)
+    ox, oy, drawn = best
+    pos.update({n: (p[0] + ox, p[1] + oy) for n, p in bpos.items()})
+    edges.extend(bedges)
+    hidden.update(bhidden)
+    if parent_id is not None:
+        if drawn:
+            edges.append((parent_id, k))
+        else:
+            hidden.add((parent_id, k))
+
+
 def measures(pos: dict) -> dict:
     """Density and nearest-neighbour distance of a drawing (same definitions as the RVII analysis).
 
@@ -404,3 +662,123 @@ def measures(pos: dict) -> dict:
                     for i, p in enumerate(pts))
         nn = ds[len(ds) // 2] if len(ds) % 2 else (ds[len(ds) // 2 - 1] + ds[len(ds) // 2]) / 2
     return {"density": density, "nn": nn}
+
+
+def ligne_layout(order: list, deps: dict, sizes: dict) -> tuple[dict, set]:
+    """Layout « Destination Moon » (Ragnamod VII) : une épine horizontale, les branches au-dessus et en dessous.
+
+    L'épine est la plus longue chaîne de dépendances (de l'entrée à la quête la plus profonde), posée sur y = 0.
+    Toute autre quête rejoint, par sa dépendance la plus profonde, un nœud de l'épine : chaque sous-arbre qui en part
+    est placé en lignes (rows_layout) puis posé au plus près de son nœud, alternativement au-dessus et en dessous.
+    Les autres dépendances sont tracées si elles restent propres. Même contrat que rows_layout.
+    """
+    layer: dict[str, int] = {}
+
+    def depth(q: str) -> int:
+        if q not in layer:
+            layer[q] = 0
+            layer[q] = 1 + max((depth(d) for d in deps[q]), default=-1)
+        return layer[q]
+    for q in order:
+        depth(q)
+    idx = {q: i for i, q in enumerate(order)}
+    parent = {q: max(deps[q], key=lambda d: (layer[d], -idx[d])) if deps[q] else None for q in order}
+    end = max(order, key=lambda q: (layer[q], -idx[q]))
+    has_child = {d for q in order for d in deps[q]}
+    jalons = [q for q in order if q not in has_child and sizes[q] >= 1.5 and layer[q] * 2 >= layer[end]]
+    if jalons:                            # l'épine finit sur le grand jalon de fin (fin d'ère), comme Destination Moon
+        end = max(jalons, key=lambda q: (sizes[q], layer[q], -idx[q]))
+    spine = [end]
+    while parent[spine[-1]] is not None:
+        spine.append(parent[spine[-1]])
+    spine.reverse()
+    on_spine = set(spine)
+    children: dict[str, list] = {q: [] for q in order}
+    for q in order:
+        if parent[q] is not None:
+            children[parent[q]].append(q)
+    # branches : sous-arbres hors épine, rattachés à leur nœud d'épine (racines sans parent : au premier nœud)
+    branches: dict[str, list] = {s: [] for s in spine}
+    for q in order:
+        if q in on_spine:
+            continue
+        p = parent[q]
+        if p is None:
+            branches[spine[0]].append(q)
+        elif p in on_spine:
+            branches[p].append(q)
+
+    def subtree(r: str) -> list:
+        out, st = [], [r]
+        while st:
+            n = st.pop()
+            out.append(n)
+            st.extend(c for c in children[n] if c not in on_spine)
+        return out
+    big = max(sizes[s] for s in spine)
+    clear = big / 2 + 1.25
+    pos: dict[str, tuple] = {}
+    edges: list = []
+    x = 0.0
+    prev = None
+    extent = {-1: -math.inf, 1: -math.inf}
+    side = -1
+    for s in spine:
+        if prev is not None:
+            step = max(1.5, (sizes[s] + sizes[prev]) / 2 + 0.5)
+            x = max(x + step, min(extent.values()) - 1.0)
+            x = math.ceil(x * 2) / 2
+        pos[s] = (x, 0.0)
+        if prev is not None:
+            edges.append((prev, s))
+        prev = s
+        for r in sorted(branches[s], key=lambda r: -len(subtree(r))):
+            mem = subtree(r)
+            local = {q: [d for d in deps[q] if d in mem] for q in mem}
+            bpos, bhid = rows_layout([q for q in order if q in mem], local, {q: sizes[q] for q in mem})
+            rx, ry = bpos[r]
+            bpos = {q: (p[0] - rx, p[1] - ry) for q, p in bpos.items()}
+            bedges = [(d, q) for q in mem for d in local[q] if (d, q) not in bhid]
+            placed = None
+            for drawn in (True, False):
+                for sd in (side, -side):
+                    for flip in (1, -1):
+                        fp = {q: (p[0], p[1] * flip) for q, p in bpos.items()}
+                        _, _, y0, y1 = _bbox(fp)
+                        cands = []
+                        for k in range(0, 13):
+                            oy = (clear + k * 0.5 - y0) if sd > 0 else (-clear - k * 0.5 - y1)
+                            for dx in range(-2, 25):
+                                cands.append((abs(dx) * 0.5 + k * 0.6, x + dx * 0.5, oy))
+                        cands.sort()
+                        for _, ox, oy in cands:
+                            npos = {q: (p[0] + ox, p[1] + oy) for q, p in fp.items()}
+                            if _fits(sizes, pos, edges, npos, bedges, (s, r) if drawn else None):
+                                placed = (npos, sd, drawn)
+                                break
+                        if placed:
+                            break
+                    if placed:
+                        break
+                if placed:
+                    break
+            if placed is None:              # dernier recours : sous tout le reste, sans ligne
+                _, _, _, uy1 = _bbox(pos)
+                _, _, y0, _ = _bbox(bpos)
+                placed = ({q: (p[0] + x, p[1] + uy1 + 2 - y0) for q, p in bpos.items()}, 1, False)
+            npos, sd, drawn = placed
+            pos.update(npos)
+            edges.extend(bedges)
+            if drawn:
+                edges.append((s, r))
+            bx0, bx1, _, _ = _bbox(npos)
+            extent[sd] = max(extent[sd], bx1 + 1.0)
+            side = -sd
+    drawn = set(edges)
+    for q in order:                       # dépendances secondaires : tracées seulement si propres
+        for d in deps[q]:
+            if (d, q) not in drawn and _edge_ok((d, q), pos, sizes, edges):
+                edges.append((d, q))
+                drawn.add((d, q))
+    hidden = {(d, q) for q in order for d in deps[q] if (d, q) not in drawn}
+    return pos, hidden

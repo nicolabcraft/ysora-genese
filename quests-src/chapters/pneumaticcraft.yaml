@@ -1,0 +1,1139 @@
+id: pneumaticcraft
+group: technologie
+icon: pneumaticcraft:pneumatic_dynamo
+order: 23
+title: {fr: "PneumaticCraft", en: "PneumaticCraft"}
+subtitle: {fr: "Air comprimé, tubes et drones", en: "Compressed air, tubes and drones"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_pneumaticcraft_ameliorations.png", x: 2.25, y: 8.43, width: 6.5, height: 10.85, order: -2}
+quests:
+  - id: dynamo_pneu
+    x: 12
+    y: 0.5
+    dependencies: [circuits]
+    legacy: "industrie:dynamo_pneu"
+    title: {fr: "La dynamo pneumatique", en: "The pneumatic dynamo"}
+    subtitle: {fr: "L'un ou l'autre : courant", en: "One or the other: power"}
+    icon: pneumaticcraft:pneumatic_dynamo
+    description:
+      fr:
+        - "La &edynamo pneumatique&r transforme la pression en électricité. Reliée par tuyau à vos compresseurs, elle est silencieuse, propre, et vit de l'air plus que du carburant."
+        - ""
+        - "Elle ne produit pas autant qu'un générateur diesel, mais il n'y a ni pétrole ni biodiesel à ramener. Une dynamo, un peu de tuyau avancé, et votre usine a du courant même loin d'une raffinerie."
+      en:
+        - "The &epneumatic dynamo&r turns pressure into electricity. Connected by pipe to your compressors, it is silent, clean, and lives on air more than on fuel."
+        - ""
+        - "It does not produce as much as a diesel generator, but there is no oil or biodiesel to bring back. A dynamo, some advanced pipe, and your factory has power even far from a refinery."
+    tasks:
+      - {type: item, item: pneumaticcraft:pneumatic_dynamo}
+    rewards:
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 8}
+
+  - id: dynamo_pneu_advanced_pressure_tube
+    x: 14.5
+    y: -3
+    hidden_lines: [assemblage]
+    dependencies: [assemblage, pneumaticcraft_assembly_program_drill_laser]
+    title: {fr: "Le tuyau de pression avancé", en: "The advanced pressure tube"}
+    description:
+      fr:
+        - "Le &etuyau de pression avancé&r supporte des pressions que le tuyau simple ne tient pas."
+        - ""
+        - "Utilisez-le pour relier compresseur et machines lointaines : le réseau garde sa pression sur toute la longueur."
+      en:
+        - "The &eadvanced pressure tube&r withstands pressures the plain tube cannot hold."
+        - ""
+        - "Use it to link a compressor and distant machines: the network keeps its pressure all along."
+    tasks:
+      - {type: item, item: pneumaticcraft:advanced_pressure_tube, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pression
+    x: 1.5
+    y: 0
+    legacy: "industrie:pression"
+    dependencies: [industrie:intro]
+    title: {fr: "Tubes et pression", en: "Tubes and pressure"}
+    subtitle: {fr: "Tutoriel : air comprimé", en: "Tutorial: compressed air"}
+    icon: pneumaticcraft:pressure_tube
+    description:
+      fr:
+        - "PneumaticCraft transporte l'air dans des &etubes de pression&r : un tube par bloc, relié aux machines et aux compresseurs. La pression se mesure en &ebars&r. Trop haute, un tube explose. Trop basse, la machine ne démarre pas."
+        - ""
+        - "Le &emanomètre&r se pose en module sur un tube et affiche la pression en continu. Le &etube avancé&r supporte plus et se pose de la même façon : prenez-en quelques-uns pour les endroits sensibles."
+      en:
+        - "PneumaticCraft carries air in &epressure tubes&r: one tube per block, connected to machines and compressors. Pressure is measured in &ebars&r. Too high, a tube bursts. Too low, the machine will not start."
+        - ""
+        - "The &epressure gauge&r is placed as a module on a tube and shows pressure continuously. The &eadvanced tube&r holds more and is placed the same way: take a few for sensitive places."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_tube, count: 16}
+    rewards:
+      - {type: item, item: pneumaticcraft:pressure_tube, count: 8}
+
+  - id: pression_pressure_gauge
+    x: 0.5
+    y: 8.75
+    hidden_lines: [pression]
+    dependencies: [pression]
+    title: {fr: "Le manomètre", en: "The pressure gauge"}
+    description:
+      fr:
+        - "Le &emanomètre&r affiche la pression d'un réseau pneumatique en bar."
+        - ""
+        - "Posez-en un sur le tuyau principal : sans lecture, on ne sait pas si la machine manque d'air."
+      en:
+        - "The &epressure gauge&r shows a pneumatic network's pressure in bar."
+        - ""
+        - "Place one on the main tube: without a reading, you can't tell if a machine is short on air."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_gauge}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pression_advanced_pressure_tube
+    x: 1.5
+    y: 8.75
+    dependencies: [pression_pressure_gauge]
+    title: {fr: "Le tuyau haute pression", en: "The high pressure tube"}
+    description:
+      fr:
+        - "Le &etuyau de pression avancé&r fait circuler de l'air très comprimé sans éclater."
+        - ""
+        - "Réservez-le aux tronçons à haute pression : ailleurs, le tuyau simple suffit."
+      en:
+        - "The &eadvanced pressure tube&r carries very compressed air without bursting."
+        - ""
+        - "Save it for the high pressure runs: elsewhere, the plain tube is enough."
+    tasks:
+      - {type: item, item: pneumaticcraft:advanced_pressure_tube, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: compresseur_av
+    x: 13.5
+    y: -2
+    hidden_lines: [pression]
+    legacy: "industrie:compresseur_av"
+    dependencies: [pression]
+    title: {fr: "Le compresseur avancé", en: "The advanced compressor"}
+    subtitle: {fr: "Tutoriel : compresseur électrique", en: "Tutorial: electric compressor"}
+    icon: pneumaticcraft:advanced_air_compressor
+    description:
+      fr:
+        - "Le &ecompresseur avancé&r, lui, prend de l'&eélectricité&r. Il va plus vite que son cousin à charbon, monte plus haut, et ne fume pas. Vous le branchez sur votre réseau et vous n'y pensez plus."
+        - ""
+        - "Posez-le contre un tube, tendez un fil de courant : il gonfle seul. Une &ebouteille d'air&r stocke la pression pour les outils qui n'ont pas de tuyau."
+      en:
+        - "The &eadvanced air compressor&r takes &eelectricity&r. It is faster than its coal-burning cousin, goes higher, and does not smoke. You plug it into your network and forget it."
+        - ""
+        - "Place it against a tube, run a power wire: it inflates by itself. An &eair canister&r stores pressure for tools that have no pipe."
+    tasks:
+      - {type: item, item: pneumaticcraft:advanced_air_compressor}
+    rewards:
+      - {type: item, item: pneumaticcraft:air_canister}
+
+  - id: compresseur_av_air_canister
+    x: 4.5
+    y: 12.75
+    hidden_lines: [compresseur_av]
+    dependencies: [compresseur_av]
+    title: {fr: "La bonbonne d'air", en: "The air canister"}
+    description:
+      fr:
+        - "La &ebonbonne d'air&r emporte de l'air comprimé pour alimenter outils et armure loin du réseau."
+        - ""
+        - "Remplissez-la à une station de charge avant de partir : à vide, vos outils pneumatiques s'arrêtent."
+      en:
+        - "The &eair canister&r carries compressed air to feed tools and armor away from the network."
+        - ""
+        - "Fill it at a charging station before heading out: empty, your pneumatic tools quit."
+    tasks:
+      - {type: item, item: pneumaticcraft:air_canister}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: chaleur
+    x: 4.5
+    y: 0
+    hidden_lines: [pression]
+    dependencies: [pression]
+    legacy: "industrie:chaleur"
+    title: {fr: "Chaleur et thermo-usine", en: "Heat and the thermo plant"}
+    subtitle: {fr: "Tutoriel : chaleur", en: "Tutorial: heat"}
+    icon: pneumaticcraft:thermopneumatic_processing_plant
+    description:
+      fr:
+        - "La &ethermo-usine&r combine pression, chaleur et fluides pour obtenir de nouveaux produits. La pression arrive par tube, la chaleur par &etuyau de chaleur&r, depuis une source : un bloc de lave, un brûleur, un four."
+        - ""
+        - "Posez la thermo-usine, un tuyau de chaleur jusqu'à votre source, et un tube de pression. Le manuel de PneumaticCraft indique quelle température exige chaque recette. Tout se vérifie à la jauge."
+      en:
+        - "The &ethermopneumatic processing plant&r combines pressure, heat and fluids to obtain new products. Pressure arrives by tube, heat by &eheat pipe&r, from a source: a lava block, a burner, a furnace."
+        - ""
+        - "Place the plant, a heat pipe to your source, and a pressure tube. PneumaticCraft's manual states what temperature each recipe needs. Everything is checked at the gauge."
+    tasks:
+      - {type: item, item: pneumaticcraft:thermopneumatic_processing_plant}
+    rewards:
+      - {type: item, item: immersiveengineering:capacitor_mv}
+
+  - id: chaleur_heat_pipe
+    x: 2.5
+    y: 0
+    hidden_lines: [chaleur]
+    dependencies: [chaleur]
+    title: {fr: "Le tuyau thermique", en: "The heat pipe"}
+    description:
+      fr:
+        - "Le &etuyau thermique&r transporte la chaleur d'un bloc chaud vers un bloc qui en a besoin."
+        - ""
+        - "Reliez four et thermo-usine avec : sans lui, la chaleur se perd avant d'arriver."
+      en:
+        - "The &eheat pipe&r moves heat from a hot block to one that needs it."
+        - ""
+        - "Link furnace and thermo plant with it: without it, the heat is lost on the way."
+    tasks:
+      - {type: item, item: pneumaticcraft:heat_pipe, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: petrole
+    x: 3.5
+    y: 8.75
+    hidden_lines: [chaleur]
+    legacy: "industrie:petrole"
+    dependencies: [chaleur]
+    title: {fr: "Le pétrole d'Ysora", en: "Ysora's oil"}
+    subtitle: {fr: "Ressource", en: "Resource"}
+    icon: pneumaticcraft:oil_bucket
+    description:
+      fr:
+        - "Il y a des lacs de &epétrole&r sur Ysora, en surface et en profondeur. Les Architectes les connaissaient, évidemment, et n'y ont jamais touché. Je ne sais pas pourquoi."
+        - ""
+        - "Au seau, c'est rapide pour un premier essai. Au-delà, il vous faut une pompe et des tuyaux : un lac vidé se recharge lentement. Rapportez huit seaux, et cherchez les endroits où il y en a beaucoup."
+      en:
+        - "There are &eoil&r lakes on Ysora, on the surface and underground. The Architects knew them, of course, and never touched them. I do not know why."
+        - ""
+        - "By bucket, it is quick for a first try. Beyond that you need a pump and pipes: a drained lake refills slowly. Bring back eight buckets, and look for the places where there is a lot."
+    tasks:
+      - {type: item, item: pneumaticcraft:oil_bucket, count: 8}
+    rewards:
+      - {type: item, item: minecraft:bucket, count: 4}
+
+  - id: raffinerie
+    x: 4.5
+    y: 8.75
+    legacy: "industrie:raffinerie"
+    dependencies: [petrole]
+    title: {fr: "La raffinerie", en: "The refinery"}
+    subtitle: {fr: "Tutoriel : distillation", en: "Tutorial: distillation"}
+    icon: pneumaticcraft:refinery
+    description:
+      fr:
+        - "La &eraffinerie&r sépare le pétrole en ses fractions : gazole, kérosène, GPL, lubrifiant. On empile un contrôleur, puis &edeux à quatre sorties&r au-dessus. Chaque sortie capte une fraction."
+        - ""
+        - "Chaque étage doit être chauffé : posez des tuyaux de chaleur contre le contrôleur, et alimentez-le en pétrole et en pression. Un empilement trop court perd des fractions ; trop haut, il ne démarre pas."
+      en:
+        - "The &erefinery&r separates oil into its fractions: diesel, kerosene, LPG, lubricant. You stack a controller, then &etwo to four outputs&r above. Each output catches one fraction."
+        - ""
+        - "Each stage must be heated: place heat pipes against the controller, and feed it oil and pressure. A stack too short loses fractions; too tall, and it will not start."
+    tasks:
+      - {type: item, item: pneumaticcraft:refinery}
+    rewards:
+      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 4}
+
+  - id: raffinerie_refinery_output
+    x: 3.5
+    y: 0
+    hidden_lines: [pression]
+    dependencies: [pression]
+    title: {fr: "La sortie de raffinerie", en: "The refinery output"}
+    description:
+      fr:
+        - "La &esortie de raffinerie&r est un bloc du multibloc qui rejette les produits raffinés."
+        - ""
+        - "Ajoutez une sortie par produit voulu : chaque tranche débloque un carburant de plus."
+      en:
+        - "The &erefinery output&r is a block of the multiblock that releases the refined products."
+        - ""
+        - "Add one output per product you want: each layer unlocks one more fuel."
+    tasks:
+      - {type: item, item: pneumaticcraft:refinery_output, count: 3}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: plastique
+    x: 5
+    y: -3
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [pneumaticcraft_plastic_bucket]
+    legacy: "industrie:plastique"
+    title: {fr: "Une usine de plastique", en: "A plastics plant"}
+    subtitle: {fr: "Usine : plastique", en: "Factory: plastic"}
+    icon: pneumaticcraft:plastic
+    description:
+      fr:
+        - "Le plastique de PneumaticCraft sort d'une chaîne : pétrole, raffinerie, fraction de gaz, thermo-usine. JEI vous dira chaque étape, et chaque machine veut sa pression et sa chaleur."
+        - ""
+        - "&e192 plastiques&r. Chaque circuit imprimé en consomme, chaque drone aussi, et le plastique sert d'isolant à bien des choses. Quand cette chaîne tourne seule, vous pouvez arrêter de compter."
+      en:
+        - "PneumaticCraft's plastic comes out of a chain: oil, refinery, gas fraction, thermo plant. JEI will tell you each step, and each machine wants its pressure and its heat."
+        - ""
+        - "&e192 plastics&r. Every printed circuit board uses it, every drone too, and plastic serves as insulator in many things. When this chain runs by itself, you can stop counting."
+    tasks:
+      - {type: item, item: pneumaticcraft:plastic, count: 192}
+    rewards:
+      - {type: item, item: pneumaticcraft:plastic, count: 32}
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16, random_bonus: 8}
+      - {type: xp_levels, amount: 6}
+
+  - id: pcb
+    x: 10
+    y: -3
+    hidden_lines: [plastique]
+    legacy: "industrie:pcb"
+    dependencies: [plastique]
+    title: {fr: "Gravure de circuits", en: "Circuit etching"}
+    subtitle: {fr: "Tutoriel : circuits imprimés", en: "Tutorial: printed circuits"}
+    icon: pneumaticcraft:uv_light_box
+    description:
+      fr:
+        - "Un &ecircuit imprimé&r se fait en trois temps. Un &ecircuit vierge&r d'abord. Puis la &eboîte à UV&r, qui y imprime un motif. Enfin la &ecuve de gravure&r, remplie d'&eacide de gravure&r, qui ronge ce que la lumière n'a pas protégé."
+        - ""
+        - "Le geste exact : posez le circuit dans la boîte à UV avec son plan, laissez exposer, puis jetez-le dans la cuve d'acide. Certains circuits sortent ratés : ils retournent vierges. C'est normal, et c'est pour cela qu'on en fait beaucoup."
+      en:
+        - "A &eprinted circuit board&r is made in three steps. An &eempty PCB&r first. Then the &eUV light box&r, which imprints a pattern on it. Finally the &eetching tank&r, filled with &eetching acid&r, which eats what light did not protect."
+        - ""
+        - "The exact motion: place the circuit in the UV box with its blueprint, let it expose, then drop it into the acid tank. Some circuits come out failed: they return empty. That is normal, and that is why you make many."
+    tasks:
+      - {type: item, item: pneumaticcraft:uv_light_box}
+    rewards:
+      - {type: item, item: pneumaticcraft:empty_pcb, count: 4}
+
+  - id: pcb_etching_tank
+    x: 9.5
+    y: -2
+    dependencies: [pneumaticcraft_etching_acid_bucket]
+    title: {fr: "Le réservoir de gravure", en: "The etching tank"}
+    description:
+      fr:
+        - "Le &eréservoir de gravure&r baigne les circuits vides dans l'acide pour y dessiner les pistes."
+        - ""
+        - "Versez-y de l'acide de gravure et immergez les circuits : ils ressortent prêts à être assemblés."
+      en:
+        - "The &eetching tank&r bathes blank boards in acid to draw the tracks."
+        - ""
+        - "Pour in etching acid and dunk the boards: they come out ready to assemble."
+    tasks:
+      - {type: item, item: pneumaticcraft:etching_tank}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pcb_empty_pcb
+    x: 11.5
+    y: -3
+    dependencies: [pcb]
+    title: {fr: "Le circuit imprimé vide", en: "The empty PCB"}
+    description:
+      fr:
+        - "Le &ecircuit imprimé vide&r est la base de tout circuit électronique de l'atelier."
+        - ""
+        - "Gravez-le d'abord au réservoir d'acide, puis placez-y composants et pistes à l'assemblage."
+      en:
+        - "The &eempty PCB&r is the base of every electronic circuit in the workshop."
+        - ""
+        - "Etch it first in the acid tank, then place components and tracks at the assembly line."
+    tasks:
+      - {type: item, item: pneumaticcraft:empty_pcb, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: circuits
+    x: 11
+    y: 0
+    hidden_lines: [pneumaticcraft_unassembled_pcb]
+    dependencies: [pneumaticcraft_unassembled_pcb]
+    legacy: "industrie:circuits"
+    title: {fr: "Circuits imprimés", en: "Printed circuits"}
+    subtitle: {fr: "Usine : circuits", en: "Factory: circuits"}
+    icon: pneumaticcraft:printed_circuit_board
+    description:
+      fr:
+        - "Un circuit imprimé n'est qu'un support. Il lui faut des &etransistors&r et des &econdensateurs&r, qui se fabriquent à la chambre de pression. Ensemble, ils sont le cœur des drones, des armures, des machines avancées."
+        - ""
+        - "&e16 circuits imprimés&r, &e32 transistors&r et &e32 condensateurs&r. Cette fois, le rendement des circuits ratés compte : une usine qui recycle ses échecs est une usine qui tient."
+      en:
+        - "A printed circuit board is only a base. It needs &etransistors&r and &ecapacitors&r, made in the pressure chamber. Together they are the heart of drones, armor, advanced machines."
+        - ""
+        - "&e16 printed circuit boards&r, &e32 transistors&r and &e32 capacitors&r. This time, the yield of failed circuits matters: a factory that recycles its failures is a factory that lasts."
+    tasks:
+      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 16}
+    rewards:
+      - {type: item, item: pneumaticcraft:printed_circuit_board, count: 4}
+      - {type: xp_levels, amount: 6}
+
+  - id: circuits_transistor
+    x: 9.5
+    y: 0.5
+    dependencies: [pneumaticcraft_pressure_chamber_wall]
+    title: {fr: "Le transistor", en: "The transistor"}
+    description:
+      fr:
+        - "Le &etransistor&r est un composant indispensable aux circuits imprimés avancés."
+        - ""
+        - "Il se fabrique à l'assemblage : gardez-en beaucoup, chaque carte en consomme plusieurs."
+      en:
+        - "The &etransistor&r is an essential component of advanced printed circuits."
+        - ""
+        - "It is made at the assembly line: keep plenty, each board uses several."
+    tasks:
+      - {type: item, item: pneumaticcraft:transistor, count: 32}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: circuits_capacitor
+    x: 9.5
+    y: -0.5
+    dependencies: [pneumaticcraft_pressure_chamber_wall]
+    title: {fr: "Le condensateur", en: "The capacitor"}
+    description:
+      fr:
+        - "Le &econdensateur&r fait partie des composants posés sur les cartes électroniques."
+        - ""
+        - "Comme le transistor, il se produit à l'assemblage : prévoyez une bonne réserve."
+      en:
+        - "The &ecapacitor&r is one of the components placed on electronic boards."
+        - ""
+        - "Like the transistor, it is made at the assembly line: plan a solid stock."
+    tasks:
+      - {type: item, item: pneumaticcraft:capacitor, count: 32}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: assemblage
+    x: 14.5
+    y: 0
+    hidden_lines: [circuits]
+    dependencies: [circuits]
+    legacy: "industrie:assemblage"
+    title: {fr: "La chaîne d'assemblage", en: "The assembly line"}
+    subtitle: {fr: "Tutoriel : assemblage pneumatique", en: "Tutorial: pneumatic assembly"}
+    icon: pneumaticcraft:assembly_controller
+    description:
+      fr:
+        - "La &echaîne d'assemblage&r de PneumaticCraft est un petit atelier robotisé : un &econtrôleur&r, une &eplateforme&r où repose la pièce, et des &ebras&r (une perceuse, un laser) qui la travaillent. Des unités d'entrée et de sortie font entrer et sortir les objets."
+        - ""
+        - "On les relie côte à côte, on y fait passer de la pression, et chaque bras prend un programme. Une pièce y passe en quelques secondes : l'usine d'après sera pleine de ces mécanismes."
+      en:
+        - "PneumaticCraft's &eassembly line&r is a small robotic workshop: a &econtroller&r, a &eplatform&r where the part rests, and &earms&r (a drill, a laser) that work on it. Input and output units bring items in and out."
+        - ""
+        - "You link them side by side, send pressure through them, and each arm receives a program. A part passes in seconds: the factory after this one will be full of these mechanisms."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_controller}
+    rewards:
+      - {type: item, item: immersiveengineering:electron_tube, count: 8}
+
+  - id: assemblage_assembly_platform
+    x: 0.5
+    y: 10.75
+    hidden_lines: [assemblage]
+    dependencies: [assemblage]
+    title: {fr: "La plateforme d'assemblage", en: "The assembly platform"}
+    description:
+      fr:
+        - "La &eplateforme d'assemblage&r est le socle où la chaîne pose et travaille les pièces."
+        - ""
+        - "Entourez-la des autres unités : foreuse, laser et unités d'E/S forment la ligne complète."
+      en:
+        - "The &eassembly platform&r is the base where the line sets and works the parts."
+        - ""
+        - "Surround it with the other units: drill, laser and IO units form the full line."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_platform}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: assemblage_assembly_drill
+    x: 1.5
+    y: 10.75
+    dependencies: [assemblage_assembly_platform]
+    title: {fr: "La foreuse d'assemblage", en: "The assembly drill"}
+    description:
+      fr:
+        - "La &eforeuse d'assemblage&r perce la pièce posée sur la plateforme quand la ligne tourne."
+        - ""
+        - "Placez-la sur un côté de la plateforme : elle doit regarder la pièce à usiner."
+      en:
+        - "The &eassembly drill&r bores the part on the platform when the line runs."
+        - ""
+        - "Place it on one side of the platform: it must face the part being worked."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_drill}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: assemblage_assembly_laser
+    x: 2.5
+    y: 10.75
+    dependencies: [assemblage_assembly_drill]
+    title: {fr: "Le laser d'assemblage", en: "The assembly laser"}
+    description:
+      fr:
+        - "Le &elaser d'assemblage&r découpe et soude les pièces délicates de la ligne."
+        - ""
+        - "Complétez la foreuse avec lui : certaines cartes exigent les deux postes."
+      en:
+        - "The &eassembly laser&r cuts and solders the line's delicate parts."
+        - ""
+        - "Complete the drill with it: some boards need both stations."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_laser}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: assemblage_assembly_io_unit_import
+    x: 3.5
+    y: 10.75
+    dependencies: [assemblage_assembly_laser]
+    title: {fr: "L'unité d'E/S (importation)", en: "The IO unit (import)"}
+    description:
+      fr:
+        - "L'&eunité d'E/S (importation)&r prend les objets du coffre et les dépose sur la plateforme."
+        - ""
+        - "Tournez-la vers l'extérieur : elle doit atteindre un inventaire pour se remplir."
+      en:
+        - "The &eassembly IO unit (import)&r takes items from a chest and drops them on the platform."
+        - ""
+        - "Face it outward: it must reach an inventory to load itself."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_io_unit_import}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: assemblage_assembly_io_unit_export
+    x: 4.5
+    y: 10.75
+    dependencies: [assemblage_assembly_io_unit_import]
+    title: {fr: "L'unité d'E/S (exportation)", en: "The IO unit (export)"}
+    description:
+      fr:
+        - "L'&eunité d'E/S (exportation)&r récupère la pièce finie et la range dans un coffre."
+        - ""
+        - "Placez-la à l'opposé de l'importation pour un flux net d'un bout à l'autre."
+      en:
+        - "The &eassembly IO unit (export)&r grabs the finished part and stores it in a chest."
+        - ""
+        - "Put it opposite the import to keep a clean flow end to end."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_io_unit_export}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: drones
+    x: 1
+    y: 6.5
+    hidden_lines: [circuits]
+    legacy: "industrie:drones"
+    dependencies: [circuits, magnetosphere:processeur]
+    title: {fr: "Les drones", en: "Drones"}
+    subtitle: {fr: "Tutoriel : programmation", en: "Tutorial: programming"}
+    icon: pneumaticcraft:drone
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Un &edrone&r est un petit robot volant qu'on programme avec des &epièces de puzzle&r dans le &eprogrammeur&r : « aller là », « prendre ça », « répéter ». Il porte une puce ionique et un circuit imprimé."
+        - ""
+        - "Le geste exact : posez un programmeur, insérez un drone, glissez les pièces dans la fenêtre pour les enchaîner, puis écrivez le programme sur la puce. Un drone qui vide un coffre dans un autre, vous en voudrez dix."
+      en:
+        - "A &edrone&r is a small flying robot you program with &epuzzle pieces&r in the &eprogrammer&r: 'go there', 'take that', 'repeat'. It carries an ionic chip and a printed circuit board."
+        - ""
+        - "The exact motion: place a programmer, insert a drone, slide the pieces into the window to chain them, then write the program onto the chip. A drone that empties one chest into another, you will want ten."
+    tasks:
+      - {type: item, item: pneumaticcraft:programmer}
+    rewards:
+      - {type: item, item: pneumaticcraft:programming_puzzle, count: 8}
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: drones_drone
+    x: 2.5
+    y: 6.5
+    dependencies: [drones]
+    title: {fr: "Le drone", en: "The drone"}
+    description:
+      fr:
+        - "Le &edrone&r est un petit robot volant qui transporte objets et exécute vos programmes."
+        - ""
+        - "Chargez-le en air et programmez-le : seul, il reste posé sans rien faire."
+      en:
+        - "The &edrone&r is a small flying robot that carries items and runs your programs."
+        - ""
+        - "Charge it with air and program it: alone, it just sits without doing anything."
+    tasks:
+      - {type: item, item: pneumaticcraft:drone, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: drones_programming_puzzle
+    x: 3.5
+    y: 6.5
+    dependencies: [drones_drone]
+    title: {fr: "La pièce de programmation", en: "The programming piece"}
+    description:
+      fr:
+        - "La &epièce de programmation&r assemble les blocs du programme d'un drone dans le programmeur."
+        - ""
+        - "Gardez-en un paquet : un programme un peu riche en réclame plusieurs."
+      en:
+        - "The &eprogramming puzzle piece&r assembles a drone's program blocks in the programmer."
+        - ""
+        - "Keep a stack: a slightly rich program uses several."
+    tasks:
+      - {type: item, item: pneumaticcraft:programming_puzzle, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: chargeur_pneu
+    x: 1.5
+    y: -1
+    dependencies: [pression]
+    legacy: "industrie:chargeur_pneu"
+    title: {fr: "Station de recharge", en: "Charging station"}
+    icon: pneumaticcraft:charging_station
+    description:
+      fr:
+        - "La &estation de recharge&r remplit d'air les outils et l'armure pneumatiques. Elle se branche sur un tuyau de pression comme une machine ordinaire."
+        - ""
+        - "Posez-la près de la porte de la base."
+      en:
+        - "The &echarging station&r tops up pneumatic tools and armour with air. It plugs into a pressure pipe like an ordinary machine."
+        - ""
+        - "Place it near the base door."
+    tasks:
+      - {type: item, item: "pneumaticcraft:charging_station"}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: armure_pneu
+    x: 11
+    y: -1
+    dependencies: [circuits]
+    legacy: "industrie:armure_pneu"
+    optional: true
+    title: {fr: "L'armure pneumatique", en: "Pneumatic armour"}
+    icon: pneumaticcraft:pneumatic_chestplate
+    description:
+      fr:
+        - "L'&earmure pneumatique&r se remplit d'air et accueille des améliorations : vision nocturne, détecteurs, saut, jetpack. Chaque pièce peut recevoir un module."
+        - ""
+        - "Le casque affiche les menaces et les blocs intéressants : utile pour explorer."
+      en:
+        - "&ePneumatic armour&r is filled with air and takes upgrades: night vision, detectors, jump, jetpack. Each piece can hold a module."
+        - ""
+        - "The helmet displays threats and interesting blocks: useful for exploring."
+    tasks:
+      - {type: item, item: "pneumaticcraft:pneumatic_helmet"}
+      - {type: item, item: "pneumaticcraft:pneumatic_chestplate"}
+      - {type: item, item: "pneumaticcraft:pneumatic_leggings"}
+      - {type: item, item: "pneumaticcraft:pneumatic_boots"}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: dissipateur
+    x: 6.5
+    y: 0
+    hidden_lines: [pneumaticcraft_ingot_iron_compressed]
+    dependencies: [pneumaticcraft_ingot_iron_compressed]
+    legacy: "industrie:dissipateur"
+    title: {fr: "Dissipateurs de chaleur", en: "Heat sinks"}
+    icon: pneumaticcraft:heat_sink
+    description:
+      fr:
+        - "Le &edissipateur&r évacue la chaleur d'un tuyau vers l'air ambiant, ce qui évite qu'un processus surchauffe. Un dissipateur par processus fait déjà du bien."
+        - ""
+        - "Un climat froid dissipe plus vite."
+      en:
+        - "The &eheat sink&r vents the heat of a pipe into the ambient air, which prevents a process from overheating. One sink per process already helps."
+        - ""
+        - "A cold climate dissipates faster."
+    tasks:
+      - {type: item, item: "pneumaticcraft:heat_sink"}
+      - {type: item, item: "pneumaticcraft:liquid_hopper"}
+    rewards:
+      - {type: item, item: pneumaticcraft:pressure_gauge_module}
+
+  - id: melangeur_pneu
+    x: 5.5
+    y: 0
+    hidden_lines: [pression]
+    dependencies: [pression]
+    legacy: "industrie:melangeur_pneu"
+    optional: true
+    title: {fr: "Le mélangeur de fluides", en: "The fluid mixer"}
+    icon: pneumaticcraft:fluid_mixer
+    description:
+      fr:
+        - "Le &emélangeur de fluides&r combine deux fluides (huile, lubrifiant, etc.) en un nouveau. Il alimente la fabrication de plastique avancé."
+        - ""
+        - "Vérifiez les proportions dans JEI."
+      en:
+        - "The &efluid mixer&r combines two fluids (oil, lubricant, etc.) into a new one. It feeds advanced plastic production."
+        - ""
+        - "Check the proportions in JEI."
+    tasks:
+      - {type: item, item: "pneumaticcraft:fluid_mixer"}
+      - {type: item, item: "pneumaticcraft:vortex_tube"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: briques_plastique
+    x: 3.5
+    y: -3
+    dependencies: [plastique]
+    legacy: "industrie:briques_plastique"
+    optional: true
+    title: {fr: "Briques de plastique", en: "Plastic bricks"}
+    icon: pneumaticcraft:plastic_brick_red
+    description:
+      fr:
+        - "Les &ebriques de plastique&r existent en seize couleurs, pour la décoration et pour des constructions vives. Elles se fabriquent avec du plastique et un colorant."
+        - ""
+        - "Le plastique se moule dans la presse de la raffinerie."
+      en:
+        - "&ePlastic bricks&r come in sixteen colours, for decoration and bright builds. They are made from plastic and a dye."
+        - ""
+        - "Plastic is moulded in the refinery press."
+    tasks:
+      - {type: item, item: "pneumaticcraft:plastic_brick_red"}
+      - {type: item, item: "pneumaticcraft:plastic_brick_orange"}
+      - {type: item, item: "pneumaticcraft:plastic_brick_lime"}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: "pneumaticcraft:plastic", count: 8}
+
+  - id: amadron
+    x: 7
+    y: -3
+    dependencies: [plastique]
+    legacy: "industrie:amadron"
+    optional: true
+    title: {fr: "La tablette d'Amadron", en: "The Amadron tablet"}
+    icon: pneumaticcraft:amadron_tablet
+    description:
+      fr:
+        - "La &etablette d'Amadron&r commande des objets à distance, livrés par drone. Elle ouvre un commerce avec les autres joueurs et le marché du pack."
+        - ""
+        - "Commandez ce qui coûte trop cher à fabriquer."
+      en:
+        - "The &eAmadron tablet&r orders items remotely, delivered by drone. It opens trade with other players and the pack's market."
+        - ""
+        - "Order what is too costly to craft."
+    tasks:
+      - {type: item, item: "pneumaticcraft:amadron_tablet"}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: pneumaticcraft_pressure_chamber_wall
+    x: 8
+    y: 0
+    hidden_lines: [pression]
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [pression]
+    legacy: "industrie:pneumaticcraft_pressure_chamber_wall"
+    title: {fr: "La chambre de pression", en: "The pressure chamber"}
+    subtitle: {fr: "Multibloc : compression", en: "Multiblock: compression"}
+    description:
+      fr:
+        - "La &echambre de pression&r est un cube creux de parois et de vitres, de trois à cinq blocs de côté. Une soupape la relie à l'air comprimé : à l'intérieur, objets et matériaux se compressent en autre chose."
+        - ""
+        - "Plus la chambre est grande, plus elle traite de recettes à la fois."
+      en:
+        - "The &epressure chamber&r is a hollow cube of walls and glass, three to five blocks on a side. A valve links it to compressed air: inside, items and materials are compressed into something else."
+        - ""
+        - "The bigger the chamber, the more recipes it handles at once."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_chamber_wall, count: 16}
+    rewards:
+      - {type: item, item: pneumaticcraft:pressure_chamber_wall, count: 32, random_bonus: 32}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: pneumaticcraft_pressure_chamber_wall_pressure_chamber_glass
+    x: 0.5
+    y: 12.75
+    hidden_lines: [pneumaticcraft_pressure_chamber_wall]
+    dependencies: [pneumaticcraft_pressure_chamber_wall]
+    title: {fr: "Le verre de chambre de pression", en: "The pressure chamber glass"}
+    description:
+      fr:
+        - "Le &everre de chambre de pression&r laisse voir l'intérieur sans lâcher la pression."
+        - ""
+        - "Mettez-en quelques-uns dans une paroi : vous surveillerez la cuve sans ouvrir."
+      en:
+        - "The &epressure chamber glass&r lets you see inside without losing pressure."
+        - ""
+        - "Fit a few into a wall: you can watch the chamber without opening it."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_chamber_glass}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pneumaticcraft_pressure_chamber_wall_pressure_chamber_valve
+    x: 1.5
+    y: 12.75
+    dependencies: [pneumaticcraft_pressure_chamber_wall_pressure_chamber_glass]
+    title: {fr: "La valve de chambre de pression", en: "The pressure chamber valve"}
+    description:
+      fr:
+        - "La &evalve de chambre de pression&r branche la cuve sur le réseau d'air."
+        - ""
+        - "Posez-en au moins une par chambre : sans valve, pas de pression, donc pas de fabrication."
+      en:
+        - "The &epressure chamber valve&r hooks the chamber to the air network."
+        - ""
+        - "Put at least one per chamber: no valve, no pressure, so no crafting."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_chamber_valve}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pneumaticcraft_pressure_chamber_wall_pressure_chamber_interface
+    x: 2.5
+    y: 12.75
+    dependencies: [pneumaticcraft_pressure_chamber_wall_pressure_chamber_valve]
+    title: {fr: "L'interface de chambre de pression", en: "The pressure chamber interface"}
+    description:
+      fr:
+        - "L'&einterface de chambre de pression&r fait entrer et sortir les objets de la cuve."
+        - ""
+        - "Reliez-la à un entonnoir ou un tuyau : elle automatise l'alimentation de la chambre."
+      en:
+        - "The &epressure chamber interface&r lets items in and out of the chamber."
+        - ""
+        - "Hook it to a hopper or pipe: it automates the chamber's supply."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_chamber_interface, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pneumaticcraft_pneumatic_wrench
+    x: 1.5
+    y: -2
+    hidden_lines: [pression]
+    dependencies: [pression]
+    legacy: "industrie:pneumaticcraft_pneumatic_wrench"
+    title: {fr: "La clé pneumatique", en: "The pneumatic wrench"}
+    subtitle: {fr: "Outil", en: "Tool"}
+    description:
+      fr:
+        - "La &eclé pneumatique&r tourne les machines, ouvre ou ferme une face de tube, et démonte une machine d'un clic accroupi pour la récupérer entière."
+        - ""
+        - "Garde-la toujours sur toi : elle remplace toute casse et tout regret."
+      en:
+        - "The &epneumatic wrench&r rotates machines, opens or closes a tube face, and dismantles a machine in one sneak-click so you get it back whole."
+        - ""
+        - "Keep it on you at all times: it spares you every broken block and every regret."
+    tasks:
+      - {type: item, item: pneumaticcraft:pneumatic_wrench}
+    rewards:
+      - {type: item, item: pneumaticcraft:air_canister}
+
+  - id: pneumaticcraft_pressure_gauge_module
+    x: 2.5
+    y: 1
+    dependencies: [pression]
+    legacy: "industrie:pneumaticcraft_pressure_gauge_module"
+    title: {fr: "Le module manomètre", en: "The pressure gauge module"}
+    subtitle: {fr: "Mesure", en: "Measuring"}
+    description:
+      fr:
+        - "Ce module se fixe sur un tube et affiche la pression qui y règne. Il peut aussi émettre un signal de redstone selon un seuil que vous réglez."
+        - ""
+        - "Placez-en un à chaque bout d'une longue ligne : vous verrez où l'air se perd."
+      en:
+        - "This module clips onto a tube and shows the pressure inside. It can also output a redstone signal at a threshold you set."
+        - ""
+        - "Put one at each end of a long line and you will see where air is leaking."
+    tasks:
+      - {type: item, item: pneumaticcraft:pressure_gauge_module}
+    rewards:
+      - {type: item, item: pneumaticcraft:pressure_gauge_module}
+
+  - id: pneumaticcraft_speed_upgrade
+    x: 4
+    y: 1
+    legacy: "industrie:pneumaticcraft_speed_upgrade"
+    dependencies: [pneumaticcraft_security_upgrade]
+    title: {fr: "L'amélioration de vitesse", en: "The speed upgrade"}
+    subtitle: {fr: "Amélioration", en: "Upgrade"}
+    optional: true
+    description:
+      fr:
+        - "L'amélioration de &evitesse&r accélère les machines qui l'acceptent, au prix d'une consommation d'air plus forte. Posez-la avec un compresseur costaud derrière."
+      en:
+        - "The &espeed upgrade&r makes machines that accept it run faster, at the cost of heavier air use. Fit it with a hefty compressor behind it."
+    tasks:
+      - {type: item, item: pneumaticcraft:speed_upgrade}
+    rewards:
+      - {type: item, item: pneumaticcraft:speed_upgrade, random_bonus: 3}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: pneumaticcraft_security_upgrade
+    x: 5
+    y: 1
+    hidden_lines: [compresseur_av]
+    legacy: "industrie:pneumaticcraft_security_upgrade"
+    dependencies: [compresseur_av]
+    title: {fr: "L'amélioration de sécurité", en: "The security upgrade"}
+    subtitle: {fr: "Amélioration", en: "Upgrade"}
+    description:
+      fr:
+        - "L'amélioration de &esécurité&r empêche une machine d'exploser quand la pression devient trop forte. C'est la première amélioration à mettre, sur toute machine à air comprimé."
+        - ""
+        - "Une machine qui explose emporte aussi vos tubes : ne la sautez jamais."
+      en:
+        - "The &esecurity upgrade&r stops a machine from blowing up when pressure runs too high. It is the first upgrade to fit on any compressed-air machine."
+        - ""
+        - "A machine that blows takes your tubes with it: never skip it."
+    tasks:
+      - {type: item, item: pneumaticcraft:security_upgrade}
+    rewards:
+      - {type: item, item: pneumaticcraft:security_upgrade}
+
+  - id: pneumaticcraft_camo_applicator
+    x: 1.5
+    y: 1
+    dependencies: [pression]
+    legacy: "industrie:pneumaticcraft_camo_applicator"
+    title: {fr: "L'applicateur de camouflage", en: "The camo applicator"}
+    subtitle: {fr: "Discrétion", en: "Discretion"}
+    optional: true
+    description:
+      fr:
+        - "Cliquez un bloc pour en copier l'aspect, puis un tube sous pression pour l'en revêtir, au prix d'un bloc. Vos tubes se fondent dans le mur."
+      en:
+        - "Click a block to copy its look, then a pressurised tube to cover it, at the cost of one block. Your tubes blend into the wall."
+    tasks:
+      - {type: item, item: pneumaticcraft:camo_applicator}
+    rewards:
+      - {type: item, item: pneumaticcraft:air_canister}
+      - {type: loot, reward_table: caisse_ere2}
+
+  - id: pneumaticcraft_air_compressor
+    x: 2.5
+    y: -1
+    dependencies: [pression]
+    title: {fr: "Le compresseur à air", en: "The air compressor"}
+    description:
+      fr:
+        - "Le &ecompresseur à air&r produit de l'air comprimé en brûlant du carburant comme un four."
+        - ""
+        - "Placez-le près de la base du réseau et gavez-le de charbon : sans air, rien ne démarre."
+      en:
+        - "The &eair compressor&r makes compressed air by burning fuel like a furnace."
+        - ""
+        - "Place it near the network's base and load it with coal: with no air, nothing starts."
+    tasks:
+      - {type: item, item: pneumaticcraft:air_compressor}
+    rewards:
+      - {type: item, item: pneumaticcraft:air_compressor}
+
+  - id: pneumaticcraft_pcb_blueprint
+    x: 8.5
+    y: -3
+    dependencies: [amadron]
+    title: {fr: "Le plan de circuit imprimé", en: "The PCB blueprint"}
+    description:
+      fr:
+        - "Le &eplan de circuit imprimé&r contient le schéma à graver et à assembler."
+        - ""
+        - "Gardez-le près de la ligne d'assemblage : sans lui, vous ne saurez plus quelle carte fabriquer."
+      en:
+        - "The &ePCB blueprint&r holds the pattern to etch and assemble."
+        - ""
+        - "Keep it near the assembly line: without it, you lose track of which board to make."
+    tasks:
+      - {type: item, item: pneumaticcraft:pcb_blueprint}
+    rewards:
+      - {type: item, item: minecraft:emerald, count: 8, random_bonus: 4}
+
+  - id: pneumaticcraft_unassembled_pcb
+    x: 11
+    y: -2
+    hidden_lines: [pneumaticcraft_etching_acid_bucket]
+    dependencies: [pneumaticcraft_etching_acid_bucket, pcb_etching_tank, pcb_empty_pcb]
+    title: {fr: "Le circuit imprimé non assemblé", en: "The unassembled PCB"}
+    description:
+      fr:
+        - "Le &ecircuit non assemblé&r est une carte gravée, encore à garnir de composants."
+        - ""
+        - "Passez-la à la ligne d'assemblage avec le bon programme : elle en ressortira finie."
+      en:
+        - "The &eunassembled PCB&r is an etched board still to be fitted with components."
+        - ""
+        - "Run it through the assembly line with the right program: it comes out finished."
+    tasks:
+      - {type: item, item: pneumaticcraft:unassembled_pcb}
+    rewards:
+      - {type: item, item: pneumaticcraft:failed_pcb}
+
+  - id: pneumaticcraft_assembly_program_drill_laser
+    x: 13
+    y: -3
+    hidden_lines: [amadron]
+    dependencies: [amadron]
+    title: {fr: "Le programme foreuse et laser", en: "The drill and laser program"}
+    description:
+      fr:
+        - "Le &eprogramme d'assemblage&r combine les passes de la foreuse et du laser."
+        - ""
+        - "Insérez-le dans le contrôleur de la ligne : sans lui, la chaîne ne sait pas quoi fabriquer."
+      en:
+        - "The &eassembly program&r combines the drill and laser runs."
+        - ""
+        - "Insert it into the line's controller: without it, the chain doesn't know what to craft."
+    tasks:
+      - {type: item, item: pneumaticcraft:assembly_program_drill_laser}
+    rewards:
+      - {type: item, item: minecraft:emerald, count: 8, random_bonus: 16}
+
+  - id: pneumaticcraft_flux_compressor
+    x: 12
+    y: -0.5
+    dependencies: [circuits]
+    title: {fr: "Le compresseur à flux", en: "The flux compressor"}
+    description:
+      fr:
+        - "Le &ecompresseur à flux&r fabrique de l'air comprimé à partir d'électricité, sans carburant."
+        - ""
+        - "Pratique près d'un réseau électrique : plus besoin de courir après le charbon."
+      en:
+        - "The &eflux compressor&r makes compressed air from electricity, with no fuel."
+        - ""
+        - "Handy near a power grid: no more running after coal."
+    tasks:
+      - {type: item, item: pneumaticcraft:flux_compressor}
+    rewards:
+      - {type: item, item: pneumaticcraft:turbine_rotor, count: 4}
+
+  - id: pneumaticcraft_etching_acid_bucket
+    x: 8
+    y: -2
+    dependencies: [pneumaticcraft_pressure_chamber_wall]
+    title: {fr: "Le seau d'acide de gravure", en: "The etching acid bucket"}
+    description:
+      fr:
+        - "Le &eseau d'acide de gravure&r fournit l'acide qui attaque les circuits vides."
+        - ""
+        - "Versez-le dans le réservoir de gravure : c'est la première étape de chaque carte."
+      en:
+        - "The &eetching acid bucket&r supplies the acid that bites into blank boards."
+        - ""
+        - "Pour it into the etching tank: it is the first step of every board."
+    tasks:
+      - {type: item, item: pneumaticcraft:etching_acid_bucket}
+    rewards:
+      - {type: item, item: pneumaticcraft:etching_acid_bucket}
+
+  - id: pneumaticcraft_biodiesel_bucket
+    x: 6
+    y: -1
+    dependencies: [melangeur_pneu]
+    title: {fr: "Le seau de biodiesel", en: "The biodiesel bucket"}
+    description:
+      fr:
+        - "Le &eseau de biodiesel&r contient un carburant fabriqué au mélangeur."
+        - ""
+        - "Donnez-le au compresseur pour le faire tourner : il remplace charbon et bois."
+      en:
+        - "The &ebiodiesel bucket&r holds a fuel made at the mixer."
+        - ""
+        - "Feed it to the compressor to run it: it replaces coal and wood."
+    tasks:
+      - {type: item, item: pneumaticcraft:biodiesel_bucket}
+    rewards:
+      - {type: item, item: pneumaticcraft:biodiesel_bucket}
+
+  - id: pneumaticcraft_lpg_bucket
+    x: 4
+    y: -1
+    dependencies: [raffinerie_refinery_output]
+    title: {fr: "Le seau de GPL", en: "The LPG bucket"}
+    description:
+      fr:
+        - "Le &eseau de GPL&r recueille un gaz liquéfié sorti de la raffinerie."
+        - ""
+        - "Brûlez-le dans le compresseur : il chauffe fort et longtemps pour peu de volume."
+      en:
+        - "The &eLPG bucket&r collects a liquefied gas drawn from the refinery."
+        - ""
+        - "Burn it in the compressor: it burns hot and long for little volume."
+    tasks:
+      - {type: item, item: pneumaticcraft:lpg_bucket}
+    rewards:
+      - {type: item, item: pneumaticcraft:lpg_bucket}
+
+  - id: pneumaticcraft_plastic_bucket
+    x: 5
+    y: -1
+    dependencies: [chaleur, pneumaticcraft_lpg_bucket, pneumaticcraft_biodiesel_bucket]
+    dependency_requirement: one
+    title: {fr: "Le seau de plastique fondu", en: "The bucket of molten plastic"}
+    description:
+      fr:
+        - "Le &eseau de plastique fondu&r transporte le plastique encore liquide sorti de la thermo-usine."
+        - ""
+        - "Laissez-le refroidir pour obtenir des plaques : le plastique sert aux circuits et aux drones."
+      en:
+        - "The &ebucket of molten plastic&r carries the still liquid plastic from the thermo plant."
+        - ""
+        - "Let it cool to get sheets: plastic feeds the circuits and drones."
+    tasks:
+      - {type: item, item: pneumaticcraft:plastic_bucket}
+    rewards:
+      - {type: item, item: pneumaticcraft:plastic_bucket}
+
+  - id: pneumaticcraft_ingot_iron_compressed
+    x: 0
+    y: 0
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [pression]
+    title: {fr: "Le lingot de fer comprimé", en: "The compressed iron ingot"}
+    description:
+      fr:
+        - "Le &elingot de fer comprimé&r marque le vrai début de l'atelier pneumatique."
+        - ""
+        - "Ce métal dense se forge dans la chambre de pression et sert de base à presque toutes les machines."
+      en:
+        - "The &ecompressed iron ingot&r marks the true start of the pneumatic workshop."
+        - ""
+        - "This dense metal is forged in the pressure chamber and underpins almost every machine."
+    tasks:
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 16}
+    rewards:
+      - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 8, random_bonus: 8}
+
+  - id: pneumaticcraft_glycerol
+    x: 6
+    y: 1
+    dependencies: [melangeur_pneu]
+    title: {fr: "La goutte de glycérol", en: "The drop of glycerol"}
+    description:
+      fr:
+        - "La &egoutte de glycérol&r est un sous-produit de la fabrication du biodiesel au mélangeur."
+        - ""
+        - "Ne la jetez pas : elle resservira dans des mélanges et des recettes plus avancées."
+      en:
+        - "The &edrop of glycerol&r is a byproduct of making biodiesel at the mixer."
+        - ""
+        - "Don't throw it away: it returns in more advanced mixtures and recipes."
+    tasks:
+      - {type: item, item: pneumaticcraft:glycerol, count: 8}
+    rewards:
+      - {type: item, item: pneumaticcraft:glycerol, count: 8, random_bonus: 8}

@@ -61,31 +61,69 @@ Détails utiles :
 
 ## 4. Les branches du livre de quêtes
 
-Le livre compte 24 chapitres, 541 quêtes et 7 groupes. Les chapitres d'Histoire suivent les ères. Les autres chapitres s'ouvrent quand une quête précise est faite.
+Le livre compte 57 chapitres, 2364 quêtes et 10 groupes. Les chapitres d'Histoire suivent les ères. Les autres chapitres portent le nom de leur mod (Create, Mekanism, Botania...) : une quête par machine ou par objet, rangées en lignes. Les petits mods sont regroupés dans « Divers ». Chaque chapitre s'ouvre quand une quête précise est faite. La « Feuille de route » donne une porte et un trophée par chapitre.
 
-| Groupe | Chapitre | Sujet | S'ouvre après la quête |
-|---|---|---|---|
-| Histoire | Ère 0 à Ère 6 | le fil du Cœur de Genèse (7 chapitres) | l'ère précédente |
-| Histoire | Ère finale : le Moteur Stellaire | rallumer l'étoile, boss final | `synthese:suite` |
-| Technologie | Mécanique | Create | `atmosphere:andesite` (alliage d'andésite) |
-| Technologie | Industrie | Immersive Engineering, PneumaticCraft | `hydrosphere:annonce` |
-| Technologie | Minerais | traitement des minerais | `hydrosphere:maille_fer` |
-| Technologie | Énergie | générateurs, réacteurs | `hydrosphere:courant` |
-| Technologie | Stockage | coffres, AE2 et suite | `atmosphere:exigences` |
-| Technologie | Haute technologie | Oritech, Alchemistry, NuclearCraft, réseaux neuronaux, Draconic Evolution | `magnetosphere:tempetes` |
-| Résonance | Le Chant de la Source | Ars Nouveau | `biosphere:livre` |
-| Résonance | Les Veilleurs | Occultism | `biosphere:echo` |
-| Résonance | Âmes et sortilèges | Malum, Iron's Spells | `magnetosphere:nether` |
-| Vie | Semer sur la cendre | serres, cuisine, élevage | `naufrage:spiruline` |
-| Vie | Poulets d'Ysora | poulets à ressources (Modern Chickens) | `agriculture:elevage` |
-| Exploration | Ysora | biomes, météorites, ruines | `naufrage:reveil` |
-| Exploration | L'Espace | fusées Ad Astra | `eveil:nasa` |
-| Exploration | Les Portes | Portes des Architectes | `eveil:calme` |
-| Combat | Équipement | armes, armures, raretés, reliques | `naufrage:fer` |
-| Combat | Gardiens | assauts Gateways, boss Cataclysm | `magnetosphere:tempetes` |
-| Hélion | Contrats Hélion | contrats répétables, crédits | `hydrosphere:courant` |
+| Groupe | Chapitre | Sujet | Quêtes | S'ouvre après |
+|---|---|---|---|---|
+| Commencer ici | Commencer ici | À lire d'abord : l'histoire, les commandes, la combinaison de secours, vos liens | 12 | début |
+| Commencer ici | Feuille de route | Une porte par chapitre, un trophée quand il est terminé | 60 | `mecanique:intro` |
+| Histoire | Ère 0 : Naufrage | Premier chapitre à ouvrir. Ysora est morte, vous pas encore. | 34 | début |
+| Histoire | Ère 0 : Respirer | Deuxième chapitre de l'ère 0 : l'air, l'arbre, la combinaison | 11 | `naufrage:reveil` |
+| Histoire | Ère 1 : Atmosphère | Un premier souffle d'air | 23 | `naufrage:coeur` |
+| Histoire | Ère 2 : Hydrosphère | Acier, courant et pression | 29 | `atmosphere:palier1` |
+| Histoire | Ère 3 : Biosphère | Faire naître la vie | 33 | `hydrosphere:palier2` |
+| Histoire | Ère 4 : Magnétosphère | Arrêter les tempêtes solaires | 36 | `biosphere:palier3` |
+| Histoire | Ère 5 : Éveil | Quitter Ysora, réveiller les Portes | 26 | `magnetosphere:palier4` |
+| Histoire | Ère 6 : Synthèse | Marier la science humaine et celle des Architectes | 20 | `eveil:palier5` |
+| Histoire | Ère finale : le Moteur | Rallumer l'étoile d'Ysora | 17 | `synthese:suite` |
+| Grandes œuvres | La Cuve glacée | Garder l'eau sur une planète qui la boit | 11 | `naufrage:coeur` |
+| Grandes œuvres | Le Moulin | Douze rotors pour brasser le ciel | 15 | `atmosphere:mecanisme` |
+| Grandes œuvres | La Mine d'ysorite | L'alliage d'Ysora, fondu au four à arc | 14 | `hydrosphere:circuit` |
+| Grandes œuvres | L'Arche verte | Huit clés de voûte, une graine, un arc de vie | 16 | `biosphere:appareil` |
+| Grandes œuvres | La Centrale | Quatre stabilisateurs pour retenir les tempêtes | 14 | `magnetosphere:bobine` |
+| Grandes œuvres | L'Archive ouverte | Lire enfin ce que les Architectes ont écrit | 14 | `eveil:decode` |
+| Grandes œuvres | Le Réacteur-Cœur | Un noyau forgé pour que le noyau d'Ysora réponde | 14 | `synthese:synthese` |
+| Guides pas à pas | Multiplier les minerais | Du morceau de minerai au cristal : x2, x3, x4, x5, puis métal par métal | 25 | `hydrosphere:maille_fer` |
+| Guides pas à pas | Les grosses machines | Multiblocs, mineur numérique, grands réservoirs : bâtir grand sans se perdre | 11 | `biosphere:circuit_meka` |
+| Guides pas à pas | Le nucléaire pas à pas | Du minerai d'uranium au réacteur de fission de Mekanism, avec les règles de sécurité | 15 | `magnetosphere:tempetes` |
+| Guides pas à pas | Minerais | Du caillou au lingot : doubler, tripler, multiplier | 25 | `hydrosphere:maille_fer` |
+| Guides pas à pas | Énergie | Du premier alternateur au réacteur : produire, stocker, choisir | 34 | `hydrosphere:courant` |
+| Résonance | Ars Nouveau | Ars Nouveau, la voix des Architectes | 69 | `biosphere:livre` |
+| Résonance | Occultism | Occultism, les esprits qui travaillent pour vous | 71 | `biosphere:echo` |
+| Résonance | Malum | Malum : les âmes, la Résonance de combat | 25 | `magnetosphere:nether` |
+| Résonance | Botania | Botania : fleurs magiques, mana, manasteel et terrasteel | 84 | `biosphere:bio` |
+| Résonance | Forbidden & Arcanus | Forbidden and Arcanus, Apothic Enchanting | 32 | `magnetosphere:arcane` |
+| Résonance | Psi | Psi : un appareil de lancement qu'on construit et programme | 23 | `magnetosphere:alliage` |
+| Résonance | EvilCraft | EvilCraft, Reliquary Reincarnations | 31 | `magnetosphere:nether` |
+| Résonance | Nature's Aura | Nature's Aura : autel, bouteilles, arbre ancien, caches et générateurs | 20 | `biosphere:circuit_org` |
+| Vie | Mystical Agriculture | Graines de ressources, serres et cultures | 81 | `naufrage:spiruline` |
+| Vie | Chickens | Une basse-cour qui pond des ressources | 69 | `agriculture:elevage` |
+| Technologie | Create | Create : la force qui tourne | 110 | `atmosphere:andesite` |
+| Technologie | Immersive Engineering | Immersive Engineering : l'acier, les fils et les multiblocs | 110 | `hydrosphere:annonce` |
+| Technologie | Applied Energistics 2 | Du coffre à la cellule quantique : ranger, trier, automatiser | 101 | `magnetosphere:reseau` |
+| Technologie | RFTools et XNet | XNet, Modular Routers, Entangled | 15 | `hydrosphere:circuit` |
+| Technologie | Ender IO | Alliages, conduits, condensateurs, âmes | 22 | `biosphere:circuit_meka` |
+| Technologie | Integrated Dynamics | Integrated Dynamics, tunnels, terminaux, scripts | 17 | `magnetosphere:circuits_av` |
+| Technologie | Extreme Reactors | Réacteur modulaire, turbine, accumulateur | 15 | `eveil:orbe` |
+| Technologie | CC: Tweaked | CC: Tweaked, Advanced Peripherals, pont avec Create | 20 | `eveil:decode` |
+| Technologie | Industrial Foregoing | Industrial Foregoing : cadres, champs, élevages, et foreuse laser | 39 | `biosphere:plastique` |
+| Technologie | Powah | Powah : panneaux, générateurs, cellules, câbles et réacteur | 39 | `magnetosphere:processeur` |
+| Technologie | Alchemistry | Alchemistry : dissolveur, combineur, compacteur, fission et fusion | 136 | `magnetosphere:processeur` |
+| Technologie | Draconic Evolution | L'énergie des dragons | 67 | `eveil:decode` |
+| Technologie | Mekanism | Machines et usines de Mekanism | 127 | `biosphere:circuit_meka` |
+| Technologie | Divers | Petits mods utiles : stockage, confort, outils, cuisine | 258 | `agriculture:serre` |
+| Technologie | Oritech | Machines lourdes et accélérateur | 20 | `magnetosphere:tempetes` |
+| Technologie | NuclearCraft | Fission, fusion et accélérateurs | 9 | `oritech:intro` |
+| Technologie | Hostile Neural Networks | Simuler les créatures pour leurs butins | 21 | `oritech:intro` |
+| Technologie | PneumaticCraft | Air comprimé, tubes et drones | 54 | `industrie:intro` |
+| Exploration | Ysora | Cratères, météorites, ruines | 22 | `naufrage:reveil` |
+| Exploration | Ad Astra | Fusées, oxygène, métaux d'ailleurs | 34 | `eveil:nasa` |
+| Exploration | Les Portes | Manteau, Sylve, Vide | 30 | `eveil:calme` |
+| Exploration | The Undergarden | Une dimension souterraine : minerais relégués et boss | 9 | `hydrosphere:circuit` |
+| Combat | Gardiens | Assauts, boss, Fragments d'Architecte | 39 | `magnetosphere:tempetes` |
+| Hélion | Contrats Hélion | Livrer, être payé, ne pas poser de questions | 36 | `hydrosphere:courant` |
 
-Le livre existe en français et en anglais. La Haute technologie sert la fin de partie. Elle mène à Draconic Evolution, dont les noyaux sont exigés au palier 6 et pour les anneaux du Moteur Stellaire.
+Le livre existe en français et en anglais. Oritech, NuclearCraft et Draconic Evolution servent la fin de partie. Les noyaux de Draconic Evolution sont exigés au palier 6 et pour les anneaux du Moteur Stellaire.
 
 ## 5. Les systèmes propres au pack
 
@@ -269,13 +307,13 @@ La première victoire rallume l'étoile d'Ysora pour toujours. VESTA conclut l'h
 
 ### Après la fin
 
-Le livre reste ouvert. Une nouvelle offrande relance le combat, plus dur : le niveau du Silence monte de 1 à chaque victoire, et chaque niveau ajoute 25 % de vie et de dégâts. À partir de la deuxième victoire, le Cœur lâche aussi un Trophée du Silence (bloc décoratif). La commande `/gscore silence level` (administrateur) donne le niveau. Les contrats Hélion restent disponibles, et le chapitre « Haute technologie » offre de quoi bâtir bien plus loin.
+Le livre reste ouvert. Une nouvelle offrande relance le combat, plus dur : le niveau du Silence monte de 1 à chaque victoire, et chaque niveau ajoute 25 % de vie et de dégâts. À partir de la deuxième victoire, le Cœur lâche aussi un Trophée du Silence (bloc décoratif). La commande `/gscore silence level` (administrateur) donne le niveau. Les contrats Hélion restent disponibles, et les chapitres Oritech, NuclearCraft et Draconic Evolution offrent de quoi bâtir bien plus loin.
 
 ## 8. Conseils
 
 **Énergie.**
 - Les paliers demandent beaucoup de FE, et les anneaux du Moteur encore plus (jusqu'à 2 milliards chacun). Prévoyez du stockage avant de lancer une montée.
-- Le chapitre « Énergie » propose plusieurs chemins : Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft. La Haute technologie en ajoute (Oritech, Draconic Evolution).
+- Le chapitre « Énergie » propose plusieurs chemins : Create Additions, Immersive Engineering, Mekanism, Powah, NuclearCraft. Les chapitres Oritech et Draconic Evolution en ajoutent.
 - Un pylône ne dépense de l'énergie que lorsqu'il change vraiment quelque chose.
 - Avant le palier 4, les tempêtes solaires reviennent en moyenne toutes les 30 minutes.
 

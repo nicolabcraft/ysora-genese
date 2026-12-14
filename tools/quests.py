@@ -210,15 +210,16 @@ QUEST_KEYS = {
     "id", "title", "subtitle", "description", "icon", "x", "y", "shape", "size",
     "dependencies", "dependency_requirement", "optional", "hide_until_deps_visible",
     "repeatable", "tasks", "rewards", "hide_until_deps_complete", "invisible", "invisible_until_tasks",
-    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown", "todo_text",
+    "min_width", "icon_scale", "hidden_lines", "repeat_cooldown", "todo_text", "legacy",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
-                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background", "layout"}
+                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background", "layout",
+                "hide_dependency_lines"}
 IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha", "color", "dependency", "url"}
 BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items", "background", "layout"}
 # Automatic placement of the chapters without x/y: sparse (planar columns, the historical default) or dense
 # (grid of 0.5, quests one cell apart, style Ragnamod VII). Key `layout` of book.yaml, overridable per chapter.
-LAYOUT_MODES = {"sparse", "dense"}
+LAYOUT_MODES = {"sparse", "dense", "rows", "ligne"}
 GROUP_KEYS = {"id", "title"}
 TABLE_KEYS = {"title", "icon", "loot_size", "rewards", "use_title", "hide_tooltip"}
 TABLE_REWARD_KEYS = {"item", "count", "components", "nbt", "weight", "credits", "random_bonus",
@@ -652,6 +653,11 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
             errs.add(w, "'hide_quest_details_until_startable' must be true or false")
         else:
             opts["hide_quest_details_until_startable"] = data["hide_quest_details_until_startable"]
+    if "hide_dependency_lines" in data:      # toutes les lignes masquées (fond dessiné qui porte la lecture, ex. pentacle)
+        if not isinstance(data["hide_dependency_lines"], bool):
+            errs.add(w, "'hide_dependency_lines' must be true or false")
+        else:
+            opts["hide_dependency_lines"] = data["hide_dependency_lines"]
     if "background" in data and not isinstance(data["background"], bool):
         errs.add(w, "'background' must be true or false")
     layout_explicit = data.get("layout")
@@ -983,14 +989,20 @@ def chapter_layout(c: dict) -> dict:
         out["error"] = "give 'x' and 'y' to every quest of the chapter, or to none (automatic layout)"
         return out
     if not placed:
-        if dense:
+        if c.get("layout_mode") == "rows":
+            out["mode"] = "rows"
+            pos, hidden = ql.rows_layout(ids, local, sizes)
+        elif c.get("layout_mode") == "ligne":
+            out["mode"] = "ligne"
+            pos, hidden = ql.ligne_layout(ids, local, sizes)
+        elif dense:
             out["mode"] = "dense"
             pos, hidden = ql.dense_layout(ids, local, sizes)
         else:
             pos, hidden = ql.planar_layout(ids, local, sizes)
     else:
         out["mode"] = "manual"
-        if c.get("layout_explicit") == "dense":
+        if c.get("layout_explicit") in ("dense", "rows", "ligne"):
             out["error"] = "'layout: dense' places the quests itself: remove 'x' and 'y' from the quests (or the 'layout' key)"
         pos = {q["id"]: (float(q["raw"]["x"]), float(q["raw"]["y"])) for q in qs}
         hidden = set()
@@ -1003,6 +1015,8 @@ def chapter_layout(c: dict) -> dict:
                     pass  # a line to another chapter is never drawn anyway
                 else:
                     out["error"] = f"quest '{q['id']}': hidden_lines '{ref}' is not one of its dependencies"
+    if c.get("opts", {}).get("hide_dependency_lines"):
+        hidden = {(d, q) for q in ids for d in local[q]}
     edges = [(d, q) for q in ids for d in local[q] if (d, q) not in hidden]
     out.update(pos=pos, hidden=hidden, report=ql.analyse(pos, sizes, edges), measures=ql.measures(pos))
     return out
@@ -1119,16 +1133,18 @@ def assign_ids(book: Book) -> dict[str, str]:
             paths[f"@chapter:{c['id']}:image:{i}"] = ""
         for q in c["quests"]:
             base = f"{c['id']}:{q['id']}"
-            paths[base] = ""
+            # a quest moved from another chapter keeps the ids of its old path (`legacy`): saves stay valid
+            src = q["raw"].get("legacy") or base
+            paths[base] = src
             for i in range(len(q["tasks"])):
-                paths[f"{base}:task:{i}"] = ""
+                paths[f"{base}:task:{i}"] = f"{src}:task:{i}"
             for i in range(len(q["rewards"])):
-                paths[f"{base}:reward:{i}"] = ""
+                paths[f"{base}:reward:{i}"] = f"{src}:reward:{i}"
     for tid, t in book.tables.items():
         paths[f"@table:{tid}"] = ""
         for i in range(len(t["rewards"])):
             paths[f"@table:{tid}:reward:{i}"] = ""
-    return {p: hex_id(stable_id(p)) for p in paths}
+    return {p: hex_id(stable_id(src or p)) for p, src in paths.items()}
 
 
 def _check_id_collisions(book: Book, errs: Errors) -> None:
@@ -1443,7 +1459,7 @@ def generate(book: Book) -> dict[str, str]:
             images_out.append(io)
         opts = ch["opts"]
         chapter_out = {
-            "default_hide_dependency_lines": False,
+            "default_hide_dependency_lines": bool(opts.get("hide_dependency_lines")),
             "default_min_width": opts.get("default_min_width", 250),
             "default_quest_shape": opts.get("default_quest_shape", ""),
             "filename": ch["id"],

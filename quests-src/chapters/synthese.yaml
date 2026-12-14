@@ -2,7 +2,7 @@ id: synthese
 group: histoire
 icon: gscore:synthesis_core
 order: 7
-layout: dense
+layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 6 : Synthèse", en: "Era 6: Synthesis"}
 subtitle: {fr: "Marier la science humaine et celle des Architectes", en: "Marrying human science with the Architects'"}
 quests:
@@ -76,9 +76,25 @@ quests:
         - "Their &etrophies&r are proof of your passage: one head of each, mounted for the Gate room. A long hunt, but an honest one."
     tasks:
       - {type: item, item: twilightforest:naga_trophy}
-      - {type: item, item: twilightforest:lich_trophy}
     rewards:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
+
+  - id: trophees_lich_trophy
+    dependencies: [trophees]
+    title: {fr: "Trophée de liche", en: "Lich trophy"}
+    description:
+      fr:
+        - "Le &etrophée de liche&r vient du boss Liche de la Forêt du Crépuscule, un trophée à exposer."
+        - ""
+        - "Vous l'obtenez après avoir vaincu les gardiens de Sylve, puis vous pouvez le poser dans votre base."
+      en:
+        - "The &elich trophy&r comes from the Lich boss of the Twilight Forest, a trophy to display."
+        - ""
+        - "You get it after defeating the Sylve guardians, and you can place it in your base."
+    tasks:
+      - {type: item, item: twilightforest:lich_trophy}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ardent
     dependencies: [trophees]
@@ -368,9 +384,25 @@ quests:
         - "The injectors must have the required tech level. JEI shows it on the recipe: read it before building."
     tasks:
       - {type: item, item: draconicevolution:crafting_core}
-      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 8}
     rewards:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
+
+  - id: injecteurs_awakened_crafting_injector
+    dependencies: [injecteurs]
+    title: {fr: "Injecteurs de fabrication éveillés", en: "Awakened crafting injectors"}
+    description:
+      fr:
+        - "L'&einjecteur de fabrication éveillé&r alimente le noyau d'assemblage en matériaux pour les recettes lourdes."
+        - ""
+        - "Il en faut huit : placez-les autour du noyau d'assemblage avant de lancer la fabrication."
+      en:
+        - "The &eawakened crafting injector&r feeds the crafting core with materials for heavy recipes."
+        - ""
+        - "You need eight: place them around the crafting core before starting the craft."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: nucleo
     dependencies: [antimatiere]

@@ -2,7 +2,7 @@ id: atmosphere
 group: histoire
 icon: create:cogwheel
 order: 2
-layout: dense
+layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 1 : Atmosphère", en: "Era 1: Atmosphere"}
 subtitle: {fr: "Un premier souffle d'air", en: "A first breath of air"}
 quests:
@@ -91,10 +91,26 @@ quests:
         - "Sixteen small, four large: the start of a real factory."
     tasks:
       - {type: item, item: create:cogwheel, count: 16}
-      - {type: item, item: create:large_cogwheel, count: 4}
     rewards:
       - {type: xp, amount: 20}
       - {type: loot, reward_table: caisse_ere1}
+
+  - id: engrenages_large_cogwheel
+    dependencies: [engrenages]
+    title: {fr: "La grande roue dentée", en: "The large cogwheel"}
+    description:
+      fr:
+        - "La &egrande roue dentée&r transmet la rotation de Create sur une plus longue distance."
+        - ""
+        - "Quatre suffisent pour cette étape : reliez-les à vos machines pour les faire tourner."
+      en:
+        - "The &elarge cogwheel&r carries Create rotation over a longer distance."
+        - ""
+        - "Four are enough for this step: link them to your machines to turn them."
+    tasks:
+      - {type: item, item: create:large_cogwheel, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: broyeur
     shape: octagon
@@ -151,10 +167,26 @@ quests:
         - "The basin also holds fluids. You will use it more than once."
     tasks:
       - {type: item, item: create:mechanical_mixer}
-      - {type: item, item: create:basin}
     rewards:
       - {type: item, item: create:andesite_casing, count: 2}
       - {type: loot, reward_table: caisse_ere1}
+
+  - id: melangeur_basin
+    dependencies: [melangeur]
+    title: {fr: "Le bassin", en: "The basin"}
+    description:
+      fr:
+        - "Le &ebassin&r reçoit les ingrédients du mélangeur pour réaliser une recette."
+        - ""
+        - "Placez-le sous le mélangeur, puis actionnez-le pour mélanger."
+      en:
+        - "The &ebasin&r receives the mixer ingredients to make a recipe."
+        - ""
+        - "Place it under the mixer, then run it to mix."
+    tasks:
+      - {type: item, item: create:basin}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: laiton
     dependencies: [melangeur, zinc]
@@ -306,9 +338,9 @@ quests:
     icon: createoreexcavation:drilling_machine
     description:
       fr:
-        - ["Veines, carters, trancheuse, enchantement : le chapitre facultatif des extensions de Create. ", {text: "Ouvrir le chapitre", quest: "create_extra:intro", color: "aqua", underlined: true}]
+        - ["Veines, carters, trancheuse, enchantement : les extensions de Create, rangées dans le chapitre Create. ", {text: "Ouvrir le chapitre", quest: "mecanique:create_extra_intro", color: "aqua", underlined: true}]
       en:
-        - ["Veins, casings, slicer, enchanting: the optional chapter on Create extensions. ", {text: "Open the chapter", quest: "create_extra:intro", color: "aqua", underlined: true}]
+        - ["Veins, casings, slicer, enchanting: the Create extensions, filed in the Create chapter. ", {text: "Open the chapter", quest: "mecanique:create_extra_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -390,10 +422,26 @@ quests:
         - "Bring the water from your crucibles to the mixer's basin, without carrying a bucket by hand."
     tasks:
       - {type: item, item: create:mechanical_pump}
-      - {type: item, item: create:fluid_pipe, count: 8}
     rewards:
       - {type: xp, amount: 25}
       - {credits: 1}
+
+  - id: pompe_fluid_pipe
+    dependencies: [pompe]
+    title: {fr: "Tuyau à fluide", en: "Fluid pipe"}
+    description:
+      fr:
+        - "Le &etuyau à fluide&r transporte les liquides entre les réservoirs et les machines."
+        - ""
+        - "Il en faut huit : reliez-les pour amener le fluide là où vous en avez besoin."
+      en:
+        - "The &efluid pipe&r carries liquids between tanks and machines."
+        - ""
+        - "You need eight: connect them to bring fluid where you need it."
+    tasks:
+      - {type: item, item: create:fluid_pipe, count: 8}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: foreuse
     size: 0.5

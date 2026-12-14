@@ -2,7 +2,8 @@ id: ordinateurs
 group: technologie
 icon: computercraft:computer_normal
 order: 11
-title: {fr: "Ordinateurs", en: "Computers"}
+layout: rows
+title: {fr: "CC: Tweaked", en: "CC: Tweaked"}
 subtitle: {fr: "CC: Tweaked, Advanced Peripherals, pont avec Create", en: "CC: Tweaked, Advanced Peripherals, Create bridge"}
 quests:
   - id: intro
@@ -43,9 +44,25 @@ quests:
         - "Place a &ecomputer&r and a &emonitor&r. Right click opens a terminal: you type Lua there."
     tasks:
       - {type: item, item: computercraft:computer_normal}
-      - {type: item, item: computercraft:monitor_normal}
     rewards:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+
+  - id: ordinateur_monitor_normal
+    dependencies: [ordinateur]
+    title: {fr: "Moniteur", en: "Monitor"}
+    description:
+      fr:
+        - "Le &emoniteur&r affiche l'écran de vos ordinateurs CC: Tweaked."
+        - ""
+        - "Placez-le à côté de l'ordinateur pour voir ce qu'il affiche."
+      en:
+        - "The &emonitor&r shows the screen of your CC: Tweaked computers."
+        - ""
+        - "Place it next to the computer to see what it displays."
+    tasks:
+      - {type: item, item: computercraft:monitor_normal}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tortue
     dependencies: [ordinateur]
@@ -72,9 +89,25 @@ quests:
         - "A &ewired modem&r links computers and peripherals by cable. A disk and drive carry a program from one machine to another."
     tasks:
       - {type: item, item: computercraft:wired_modem, count: 2}
-      - {type: item, item: computercraft:disk_drive}
     rewards:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
+
+  - id: modem_disk_drive
+    dependencies: [modem]
+    title: {fr: "Lecteur de disque", en: "Disk drive"}
+    description:
+      fr:
+        - "Le &electeur de disque&r lit et écrit les disquettes, pratiques pour partager un programme."
+        - ""
+        - "Insérez une disquette pour transporter vos fichiers d'un ordinateur à l'autre."
+      en:
+        - "The &edisk drive&r reads and writes floppy disks, handy to share a program."
+        - ""
+        - "Insert a disk to carry your files from one computer to another."
+    tasks:
+      - {type: item, item: computercraft:disk_drive}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: peripheriques
     dependencies: [modem]
@@ -87,11 +120,43 @@ quests:
         - "&eAdvanced Peripherals&r adds the &eenvironment detector&r, the &einventory manager&r and the &echat box&r. Each gives a program a new sense."
     tasks:
       - {type: item, item: advancedperipherals:environment_detector}
-      - {type: item, item: advancedperipherals:inventory_manager}
-      - {type: item, item: advancedperipherals:chat_box}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: peripheriques_inventory_manager
+    dependencies: [peripheriques]
+    title: {fr: "Gestionnaire d'inventaire", en: "Inventory manager"}
+    description:
+      fr:
+        - "Le &egestionnaire d'inventaire&r permet à un ordinateur de gérer l'inventaire d'un joueur."
+        - ""
+        - "Placez-le près d'un ordinateur, puis programmez-le pour trier ou déplacer vos objets."
+      en:
+        - "The &einventory manager&r lets a computer manage a player's inventory."
+        - ""
+        - "Place it near a computer, then script it to sort or move your items."
+    tasks:
+      - {type: item, item: advancedperipherals:inventory_manager}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: peripheriques_chat_box
+    dependencies: [peripheriques_inventory_manager]
+    title: {fr: "Boîte de chat", en: "Chat box"}
+    description:
+      fr:
+        - "La &eboîte de chat&r permet à un ordinateur de lire et d'envoyer des messages dans le chat."
+        - ""
+        - "Utilisez-la pour annoncer un événement ou répondre à des commandes simples."
+      en:
+        - "The &echat box&r lets a computer read and send messages in the chat."
+        - ""
+        - "Use it to announce an event or answer simple commands."
+    tasks:
+      - {type: item, item: advancedperipherals:chat_box}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: pont
     dependencies: [peripheriques]
@@ -120,9 +185,25 @@ quests:
         - "&eCC:C Bridge&r links computers to Create: the &eredstone router&r commands machines, the &esource block&r shows text on a display board."
     tasks:
       - {type: item, item: cccbridge:redrouter_block}
-      - {type: item, item: cccbridge:source_block}
     rewards:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
+
+  - id: create_source_block
+    dependencies: [create]
+    title: {fr: "Bloc source", en: "Source block"}
+    description:
+      fr:
+        - "Le &ebloc source&r fait le lien entre Create et ComputerCraft pour piloter les machines Create par programme."
+        - ""
+        - "Placez-le près de la machine Create à commander, puis écrivez votre programme."
+      en:
+        - "The &esource block&r bridges Create and ComputerCraft to drive Create machines by script."
+        - ""
+        - "Place it next to the Create machine you want to control, then write your program."
+    tasks:
+      - {type: item, item: cccbridge:source_block}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tortue_p
     dependencies: [intro]

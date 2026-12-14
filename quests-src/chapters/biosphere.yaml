@@ -2,7 +2,7 @@ id: biosphere
 group: histoire
 icon: farmersdelight:rich_soil
 order: 4
-layout: dense
+layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 3 : Biosphère", en: "Era 3: Biosphere"}
 subtitle: {fr: "Faire naître la vie", en: "Bringing life into being"}
 quests:
@@ -268,10 +268,26 @@ quests:
         - "Place the jar near a Source spot. It fills slowly: it is time you are buying, not watts."
     tasks:
       - {type: item, item: ars_nouveau:source_jar}
-      - {type: item, item: ars_nouveau:source_gem}
     rewards:
       - {type: item, item: immersiveengineering:ingot_lead, count: 4, random_bonus: 2}
       - {type: loot, reward_table: caisse_ere3}
+
+  - id: source_source_gem
+    dependencies: [source]
+    title: {fr: "Gemme source", en: "Source gem"}
+    description:
+      fr:
+        - "La &egemme source&r stocke la source d'Ars Nouveau et alimente les machines magiques."
+        - ""
+        - "Placez-la près du réseau de source pour la recharger."
+      en:
+        - "The &esource gem&r stores Ars Nouveau source and powers magic machines."
+        - ""
+        - "Place it near the source network to recharge it."
+    tasks:
+      - {type: item, item: ars_nouveau:source_gem}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: echo
     dependencies: [source]
@@ -447,9 +463,9 @@ quests:
     icon: mob_grinding_utils:spikes
     description:
       fr:
-        - ["Quand les animaux reviennent, apprenez à les récolter sans courir. ", {text: "Ouvrir le chapitre", quest: "fermes:intro", color: "aqua", underlined: true}]
+        - ["Quand les animaux reviennent, apprenez à les récolter sans courir. ", {text: "Ouvrir le chapitre", quest: "divers:fermes_intro", color: "aqua", underlined: true}]
       en:
-        - ["When animals return, learn to harvest them without running. ", {text: "Open the chapter", quest: "fermes:intro", color: "aqua", underlined: true}]
+        - ["When animals return, learn to harvest them without running. ", {text: "Open the chapter", quest: "divers:fermes_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -561,10 +577,26 @@ quests:
         - "They sit on a &emachine frame&r and need power. A chest at the end of the field receives the harvest."
     tasks:
       - {type: item, item: industrialforegoing:plant_sower}
-      - {type: item, item: industrialforegoing:plant_gatherer}
     rewards:
       - {type: xp, amount: 40}
       - {credits: 1}
+
+  - id: ferme_auto_plant_gatherer
+    dependencies: [ferme_auto]
+    title: {fr: "Récolteur de plantes", en: "Plant gatherer"}
+    description:
+      fr:
+        - "Le &erécolteur de plantes&r récolte automatiquement les plantes autour de lui, sans intervention."
+        - ""
+        - "Installez-le au milieu de vos cultures : il fait le travail du fermier."
+      en:
+        - "The &eplant gatherer&r harvests the plants around it automatically, without your help."
+        - ""
+        - "Set it in the middle of your crops: it does the farmer's work."
+    tasks:
+      - {type: item, item: industrialforegoing:plant_gatherer}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: livre_sorts
     dependencies: [livre]

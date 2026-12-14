@@ -36,7 +36,7 @@ groups:                          # l'ordre de la liste est l'ordre dans le livre
   - id: genese
     title: {fr: "&6Genèse", en: "&6Genesis"}
 # background: "ns:chemin.png"   # optionnel, NON utilisé par le livre (voir « Fond des chapitres »)
-layout: sparse                   # optionnel : placement automatique des chapitres, sparse (défaut) ou dense (voir « Placement dense »)
+layout: rows                     # optionnel : placement automatique des chapitres, sparse (défaut), dense ou rows (voir « Placement en lignes »)
 settings: {}                     # optionnel : surcharge de data.snbt (ex. emergency_items_cooldown: 900)
 emergency_items:                 # optionnel : objets du bouton « Objets de secours » natif de FTB Quests
   - {item: ad_astra:space_helmet}
@@ -55,7 +55,7 @@ subtitle: {fr: "...", en: "..."} # optionnel
 default_quest_shape: rsquare     # optionnel, forme des quêtes sans `shape` (défaut du livre : ysora_console)
 default_min_width: 250           # optionnel, largeur minimale du panneau d'une quête (250)
 progression_mode: linear         # optionnel : default, flexible ou linear
-layout: dense                    # optionnel : sparse ou dense, remplace celui de book.yaml pour ce chapitre
+layout: dense                    # optionnel : sparse, dense ou rows, remplace celui de book.yaml pour ce chapitre
 hide_quest_details_until_startable: true   # optionnel, détails cachés tant que la quête n'est pas démarrable
 images: [...]                    # optionnel, décors du chapitre (voir plus bas)
 background: false                # optionnel : pas de fond de chapitre pour celui-ci (défaut : fond du livre)
@@ -139,6 +139,30 @@ Définitions : la densité est le nombre de quêtes divisé par la surface `(lar
 
 Ordre de lecture : vers la droite, les chaînes restent sur une ligne et les branches se rangent dessous. Pour garder une dépendance verticale ou diagonale sur une quête précise, place le chapitre à la main (`x`/`y`).
 
+### Placement en lignes (`rows`, défaut du livre depuis 0.2.2-alpha)
+
+`layout: ligne` (`ligne_layout`) : style Destination Moon, pour les chapitres d'ère. La plus longue chaîne de dépendances forme une ligne horizontale qui finit sur le jalon de fin d'ère, les branches sont rangées en lignes au-dessus et au-dessous de cette colonne vertébrale, sans croisement. Même règle : seuls les chapitres sans `x`/`y`.
+
+`layout: rows` (`rows_layout` dans `tools/quests_layout.py`) range un chapitre comme les chapitres de mod de Ragnamod VII : de longues lignes horizontales, une colonne par palier sous la machine, des grilles pour les familles. Même règle que `dense` : seuls les chapitres sans `x`/`y` sont touchés.
+
+- L'épine (l'enfant au plus haut sous-arbre) continue vers la droite, à 1 case.
+- Une chaîne d'enfants (paliers d'une machine) devient une colonne verticale sous la quête (au-dessus si la quête a aussi des branches).
+- Cinq enfants simples ou plus forment une grille de famille (4 de large au plus) posée là où elle tient ; leurs lignes sont masquées si elles ne sont pas propres.
+- Les enfants qui ont des branches sont posés au plus près, à l'endroit le moins coûteux où la ligne reste propre ; sinon la ligne est masquée avec la note « autres prérequis ».
+- Plusieurs racines : les blocs sont rangés en étagères, environ 2,2 fois plus larges que hauts.
+- Toujours 0 croisement, 0 traversée, 0 chevauchement.
+
+### Outils de la refonte façon Ragnamod VII (issue #7)
+
+- Clé de quête `legacy: "<ancien_chapitre>:<ancien_id>"` : la quête a été déplacée ; ses ids FTB (quête, tâches, récompenses) sont calculés sur l'ancien chemin, la progression des joueurs est gardée. Ne jamais retirer cette clé.
+- `python tools/quests_rvii.py --copie-forte` : reprend des chapitres de mod de Ragnamod VII (positions, liens, formes, tailles, toutes les quêtes faisables) d'après `docs/mission-quetes/A1-rm7.json`. Les textes sont des `todo_text`, jamais ceux de MLDEG. Sans l'option, le comportement d'origine est gardé.
+- `python tools/quests_split.py` : une quête par objet. Une quête à plusieurs objets garde le premier ; chaque autre objet devient une quête `<id>_<objet>` en chaîne, avec un `todo_text`. Chapitres manuels, guides, œuvres et contrats non touchés.
+- `tools/quests_restructure.py` (passe unique, déjà appliquée) : range les quêtes par mod (`divers` pour les petits mods), pose `legacy:` sur chaque quête déplacée et met à jour toutes les références.
+- `python tools/quests_cadres.py` : dessine nos cadres (`kubejs/assets/gscore/textures/gui/quetes/cadres/`) et écrit les `images:` des chapitres (cadre autour des multiblocs avec une petite structure isométrique faite des textures du mod quand aucune quête ne la cache, panneaux titrés « MekaSuit », « Modules », bandes « Génératrices » et « Fonctionnelles » de Botania, pentacle d'Occultism). Les dessins sont à nous (`tools/quests_dessins.py`), rien n'est copié de Ragnamod VII.
+- `python tools/quests_panneaux.py` : range Divers en panneaux titrés (Stockage, Fermes, Cuisine, Confort, Machines, Boss, Équipement, Magie, Exploration), comme le chapitre Miscellaneous de Ragnamod VII. Une quête va dans le panneau de son plus proche ancêtre d'ancrage (`PANNEAUX`), chaque bloc est placé en lignes, les lignes entre blocs sont masquées. Écrit x, y, hidden_lines et images: de `divers.yaml`.
+- `python tools/quests_ajouts.py` : pour les chapitres de mod repris de Ragnamod VII (Stockage, Agriculture, Mécanique, Source, Poulets, PneumaticCraft, Powah, Arcanus, Hostile Neural Networks), garde à leur place les quêtes qui existent aussi dans le chapitre de Ragnamod VII (le cœur) et range nos quêtes ajoutées dans des panneaux titrés (`AJOUTS`, un panneau par famille de mods), à droite du cœur s'il est haut, dessous sinon. Les lignes entre cœur et panneaux sont masquées. Relançable : le cœur ne bouge pas.
+- Clé de chapitre `hide_dependency_lines: true` : aucune ligne tracée (le dessin de fond porte la lecture, ex. le pentacle d'Occultism).
+
 ### Texte à réécrire : `todo_text`
 
 `todo_text: "..."` sur une quête marque un texte provisoire (par exemple un repère repris d'un autre livre) à réécrire en français et en anglais. Le contenu est un repère pour l'humain : il n'est jamais écrit dans le livre ni dans les fichiers de langue. Tant qu'une quête en porte un, `check`, `build`, `stats`, `style` et `layout` échouent et listent chaque `chapitre:quete` concerné ; `--allow-todo` (sur les cinq commandes) les laisse passer, ce qui sert à travailler sur un livre en cours de réécriture. La clé doit être une chaîne non vide. Retirer la clé une fois le texte réécrit.
@@ -219,7 +243,7 @@ Chaque id FTB (16 caractères hexadécimaux en majuscules) est le début du SHA-
 | récompense | `<chapitre>:<quete>:reward:<n>` |
 | table | `@table:<table>` (récompenses : `@table:<table>:reward:<n>`) |
 
-Régénérer ne change donc aucun id tant que les ids lisibles et l'ordre des tâches et récompenses d'une quête restent les mêmes. **Renommer une quête, un chapitre, ou réordonner ses tâches change les ids et perd la progression des joueurs sur cet élément.** Deux chemins qui donnent le même id sont une erreur.
+Une quête qui porte `legacy: "c:q"` hashe `c:q` à la place de son chemin (déplacement sans perte). Régénérer ne change donc aucun id tant que les ids lisibles et l'ordre des tâches et récompenses d'une quête restent les mêmes. **Renommer une quête, un chapitre, ou réordonner ses tâches change les ids et perd la progression des joueurs sur cet élément.** Deux chemins qui donnent le même id sont une erreur.
 
 ## Contrôles bloquants
 
@@ -233,7 +257,7 @@ Chaque erreur indique le fichier et la quête. `build` n'écrit rien si une erre
 - lien de quête inconnu dans un texte ou une image, `{@pagebreak}` en nombre différent entre les langues, couleur ou lien invalide dans un segment
 - filtre sans `title` (hors tag unique), entrée de table sans `item`, `credits` ou `command`
 - tiret cadratin ou demi-cadratin dans un texte
-- quête qui porte encore un `todo_text` (sauf avec `--allow-todo`), valeur de `layout` inconnue, `layout: dense` sur un chapitre à positions manuelles
+- quête qui porte encore un `todo_text` (sauf avec `--allow-todo`), valeur de `layout` inconnue, `layout: dense`, `rows` ou `ligne` sur un chapitre à positions manuelles
 - collision d'identifiants
 
 ## Sortie

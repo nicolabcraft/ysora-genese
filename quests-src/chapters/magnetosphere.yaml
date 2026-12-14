@@ -2,7 +2,7 @@ id: magnetosphere
 group: histoire
 icon: gscore:magnetic_coil
 order: 5
-layout: dense
+layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 4 : Magnétosphère", en: "Era 4: Magnetosphere"}
 subtitle: {fr: "Arrêter les tempêtes solaires", en: "Stopping the solar storms"}
 quests:
@@ -409,9 +409,9 @@ quests:
     icon: expandedae:exp_pattern_provider
     description:
       fr:
-        - ["Cellules d'énergie, fabrication étendue, disques de fluides, demandeur ME. ", {text: "Ouvrir le chapitre", quest: "stockage_plus:intro", color: "aqua", underlined: true}]
+        - ["Cellules d'énergie, fabrication étendue, disques de fluides, demandeur ME. ", {text: "Ouvrir le chapitre", quest: "stockage:intro", color: "aqua", underlined: true}]
       en:
-        - ["Energy cells, extended crafting, fluid disks, ME requester. ", {text: "Open the chapter", quest: "stockage_plus:intro", color: "aqua", underlined: true}]
+        - ["Energy cells, extended crafting, fluid disks, ME requester. ", {text: "Open the chapter", quest: "stockage:intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -494,9 +494,9 @@ quests:
     icon: infernalexp:glowlight_lantern
     description:
       fr:
-        - ["De nouveaux biomes dans le Manteau d'Ysora. ", {text: "Ouvrir le chapitre", quest: "manteau:intro", color: "aqua", underlined: true}]
+        - ["De nouveaux biomes dans le Manteau d'Ysora. ", {text: "Ouvrir le chapitre", quest: "divers:manteau_intro", color: "aqua", underlined: true}]
       en:
-        - ["New biomes in the Mantle of Ysora. ", {text: "Open the chapter", quest: "manteau:intro", color: "aqua", underlined: true}]
+        - ["New biomes in the Mantle of Ysora. ", {text: "Open the chapter", quest: "divers:manteau_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -511,9 +511,9 @@ quests:
     icon: explorerscompass:explorerscompass
     description:
       fr:
-        - ["Boussoles, scanneur, tombes, Tempad. ", {text: "Ouvrir le chapitre", quest: "explorateur:intro", color: "aqua", underlined: true}]
+        - ["Boussoles, scanneur, tombes, Tempad. ", {text: "Ouvrir le chapitre", quest: "divers:explorateur_intro", color: "aqua", underlined: true}]
       en:
-        - ["Compasses, scanner, graves, Tempad. ", {text: "Open the chapter", quest: "explorateur:intro", color: "aqua", underlined: true}]
+        - ["Compasses, scanner, graves, Tempad. ", {text: "Open the chapter", quest: "divers:explorateur_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
@@ -606,10 +606,26 @@ quests:
         - "Cells grow with the components you master: start small."
     tasks:
       - {type: item, item: ae2:drive}
-      - {type: item, item: ae2:item_storage_cell_1k}
     rewards:
       - {type: xp, amount: 45}
       - {credits: 1}
+
+  - id: disque_item_storage_cell_1k
+    dependencies: [disque]
+    title: {fr: "Disque de stockage 1k", en: "1k storage cell"}
+    description:
+      fr:
+        - "Le &edisque de stockage 1k&r est une cellule de stockage pour le réseau AE2, qui range vos objets."
+        - ""
+        - "Insérez-le dans un lecteur de cellules : c'est la première capacité de stockage du réseau."
+      en:
+        - "The &e1k storage cell&r is an AE2 storage cell that holds your items."
+        - ""
+        - "Insert it into a cell drive: it is the network's first storage capacity."
+    tasks:
+      - {type: item, item: ae2:item_storage_cell_1k}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: terminal
     size: 0.5

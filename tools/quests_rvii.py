@@ -57,6 +57,14 @@ FEUILLE_ROW = 8            # portes par rangée dans la feuille de route
 NEW_ENTRY = {"mekanism": "biosphere:circuit_meka", "draconic_evolution": "eveil:decode"}
 FILTER_ITEMS = ("itemfilters:tag", "ftbfiltersystem:smart_filter")
 # Quêtes RVII à retenir d'abord (titre RVII) : l'accueil prend les consignes utiles aux joueurs, pas l'histoire du pack RVII
+QUOTA_ALL = bool(os.environ.get("RVII_QUOTA_ALL"))
+ALLOW_COVERED = bool(os.environ.get("RVII_ALLOW_COVERED"))   # chapitre de mod complet, même si l'objet est visé ailleurs
+REWIRE = bool(os.environ.get("RVII_REWIRE"))
+KEEP_MANUAL = bool(os.environ.get("RVII_KEEP_MANUAL"))   # les chapitres à positions manuelles ne reçoivent rien
+THEME_SHAPES = bool(os.environ.get("RVII_THEME_SHAPES"))  # carré, cercle : forme par défaut ; hexagone, octogone... : jalon
+JALON_SHAPES = ("hexagon", "octagon", "gear", "diamond", "pentagon", "heart")
+ANCHORS_OUT = bool(os.environ.get("RVII_ANCHORS_OUT"))    # ancres RVII (case à cocher sans titre ni texte) jamais importées
+AUTO_LAYOUT = os.environ.get("RVII_AUTO_LAYOUT", "dense")  # placement des chapitres sans source RVII        # copie forte : dépendances RVII pour les quêtes appariées   # reprise totale des quêtes RVII faisables (pas de quota A1)
 PREFER_TITLES = {"accueil": ("FTB Team", "Fake Player", "FTB Essentials", "Skyblock")}
 
 
@@ -255,7 +263,8 @@ def load_rvii(root: Path) -> dict[str, dict]:
             desc = q.get("description") or []
             quests.append({
                 "rid": q["id"], "idx": i, "x": float(q.get("x", 0)), "y": float(q.get("y", 0)),
-                "shape": q.get("shape") or "", "size": float(q.get("size", 1.0)),
+                "shape": q.get("shape") or "",
+                "size": max(0.5, float(q.get("size", 1.0))) if ANCHORS_OUT else float(q.get("size", 1.0)),
                 "title": q.get("title") or "", "desc": [str(x) for x in desc] if isinstance(desc, list) else [str(desc)],
                 "deps": [str(x) for x in q.get("dependencies", [])], "flag": bool(q.get("hide_dependency_lines")),
                 "hide": bool(q.get("hide")), "req": "one" if q.get("dependency_requirement") == "one_completed" else None,
@@ -388,6 +397,8 @@ class Converter:
         if rq["icon"] is not None:
             icon = self.item(item_ref(rq["icon"])[0])
         shape = rq["shape"] or default_shape or "circle"
+        if THEME_SHAPES:      # formes du thème Ysora : quête ordinaire (forme par défaut du livre) ou jalon
+            shape = "ysora_console_hex" if shape in JALON_SHAPES else ""
         title = clean_text(rq["title"])
         if not title:
             first = real[0] if real else None
@@ -406,7 +417,8 @@ class Converter:
         out.update(chapter=chapter, c_tasks=tasks, c_dropped=dropped, c_rewards=rewards, c_rdropped=rdropped,
                    c_keys=keys, c_main=keys[0] if keys else None, c_reading=reading, c_icon=icon, c_shape=shape,
                    c_title=title, c_todo=todo,
-                   c_feasible=bool(real) or reading, c_strict=(dropped == 0 and (bool(real) or reading)),
+                   c_feasible=(bool(real) or reading) and not (ANCHORS_OUT and reading and not clean_text(rq["title"])
+                                                                and not desc), c_strict=(dropped == 0 and (bool(real) or reading)),
                    c_partial_ok=bool(real) and len(real) >= dropped, c_ns=primary_ns(rq))
         return out
 
@@ -492,12 +504,14 @@ def load_ysora(src: Path) -> dict[str, YChapter]:
     return out
 
 
-_EDIT_KEYS = re.compile(r"^    (x|y|shape|size|hidden_lines):")
+_EDIT_KEYS = re.compile(r"^    (x|y|shape|size|hidden_lines|dependencies):")
 
 
-def edit_block(lines: list[str], x=None, y=None, shape=None, size=None, hidden=None) -> list[str]:
-    """Bloc d'une quête existante avec de nouveaux x, y (et shape, size, hidden_lines si donnés), le reste inchangé."""
+def edit_block(lines: list[str], x=None, y=None, shape=None, size=None, hidden=None, deps=None) -> list[str]:
+    """Bloc d'une quête existante avec de nouveaux x, y (et shape, size, hidden_lines, dependencies si donnés), le reste inchangé."""
     drop = {"hidden_lines"}
+    if deps is not None:
+        drop |= {"dependencies"}
     if x is not None:
         drop |= {"x", "y"}
     if shape is not None:
@@ -506,10 +520,12 @@ def edit_block(lines: list[str], x=None, y=None, shape=None, size=None, hidden=N
     add = []
     if x is not None:
         add += [f"    x: {fmt_num(x)}", f"    y: {fmt_num(y)}"]
-    if shape is not None:
+    if shape:
         add.append(f"    shape: {y_str(shape)}")
-        if size is not None and size != 1.0:
-            add.append(f"    size: {fmt_num(size)}")
+    if shape is not None and size is not None and size != 1.0:
+        add.append(f"    size: {fmt_num(size)}")
+    if deps is not None and deps:
+        add.append(f"    dependencies: {y_val(list(deps))}")
     if hidden:
         add.append(f"    hidden_lines: {y_val(list(hidden))}")
     return [lines[0]] + add + body
@@ -517,7 +533,7 @@ def edit_block(lines: list[str], x=None, y=None, shape=None, size=None, hidden=N
 
 def render_new_quest(nq: dict) -> list[str]:
     out = [f"  - id: {y_str(nq['id'])}", f"    x: {fmt_num(nq['x'])}", f"    y: {fmt_num(nq['y'])}",
-           f"    shape: {y_str(nq['shape'])}"]
+           ] + ([f"    shape: {y_str(nq['shape'])}"] if nq["shape"] else [])
     if nq["size"] != 1.0:
         out.append(f"    size: {fmt_num(nq['size'])}")
     if nq["deps"]:
@@ -792,7 +808,7 @@ def convert_chapter(ycid: str, lines: list[dict], ctx: Ctx) -> Plan:
                 if tier == "strict" and not c["c_strict"] or tier == "partial" and (c["c_strict"] or not c["c_partial_ok"]):
                     continue
                 covered = c["c_strict"] and c["c_keys"] and all(k in ctx.ys_items for k in c["c_keys"])
-                if covered:
+                if covered and not ALLOW_COVERED:
                     skip_reason[c["rid"]] = "déjà couverte par une quête Ysora"
                     continue
                 if c["c_main"] and c["c_main"] in used:
@@ -890,6 +906,57 @@ def convert_chapter(ycid: str, lines: list[dict], ctx: Ctx) -> Plan:
             plan.stats["tasks_dropped"] += c["c_dropped"]
             plan.stats["rewards_dropped"] += c["c_rdropped"]
 
+    # 6 bis. copie forte : une quête existante appariée prend les dépendances RVII (dans le chapitre) de sa quête RVII,
+    # ses dépendances vers d'autres chapitres sont gardées ; une quête « au choix » (dependency_requirement) garde les siennes
+    rewired: dict[str, list] = {}
+    if REWIRE and not fixed:
+        ex_by_id = {q["id"]: q for q in existing}
+        for ln, mats, pool in zip(lines, mat_lines, pools):
+            by_id = {c["rid"]: c for c in pool}
+            for eid, c in mats:
+                if ex_by_id[eid].get("dependency_requirement"):
+                    continue
+                deps, seen = [], set()
+
+                def visit2(rid: str) -> None:
+                    if rid in seen or rid not in by_id:
+                        return
+                    seen.add(rid)
+                    if rid in local:
+                        if local[rid] not in deps and local[rid] != eid:
+                            deps.append(local[rid])
+                    else:
+                        for d in by_id[rid]["deps"]:
+                            visit2(d)
+
+                for d in c["deps"]:
+                    visit2(d)
+                if deps:
+                    rewired[eid] = deps
+        # pas de cycle : une dépendance recopiée qui referme une boucle est retirée
+        def reach(a: str, b: str, graph: dict) -> bool:
+            stack, seen = [a], set()
+            while stack:
+                n = stack.pop()
+                if n == b:
+                    return True
+                if n in seen:
+                    continue
+                seen.add(n)
+                stack.extend(graph.get(n, ()))
+            return False
+        graph = {q["id"]: list(yc.local_deps(q)) if yc else [] for q in existing}
+        graph.update({i: [d for d in nq["deps"] if ":" not in d] for i, nq in new_q.items()})
+        for eid in sorted(rewired, key=lambda e: ex_ids.index(e)):
+            graph[eid] = []
+            keep = []
+            for d in rewired[eid]:
+                if not reach(d, eid, graph):
+                    keep.append(d)
+                    graph[eid].append(d)
+            rewired[eid] = keep
+    plan.rewired = rewired
+
     # 7. positions : RVII pour les existantes appariées et les importées, case libre pour les autres
     pos: dict[str, tuple] = {}
     sizes: dict[str, float] = {}
@@ -904,7 +971,7 @@ def convert_chapter(ycid: str, lines: list[dict], ctx: Ctx) -> Plan:
     if not fixed:
         for nq in new_q.values():
             pos[nq["id"]], sizes[nq["id"]] = (nq["x"], nq["y"]), nq["size"]
-    deps_of = {q["id"]: (yc.local_deps(q) if yc else []) for q in existing}
+    deps_of = {q["id"]: (rewired.get(q["id"]) or (yc.local_deps(q) if yc else [])) for q in existing}
     deps_of.update({i: [d for d in nq["deps"] if ":" not in d] for i, nq in new_q.items()})
     dependents: dict[str, list] = defaultdict(list)
     for k, ds in deps_of.items():
@@ -950,6 +1017,9 @@ def convert_chapter(ycid: str, lines: list[dict], ctx: Ctx) -> Plan:
     # 8. résultat
     for q in existing:
         e = {"hidden": hid.get(q["id"], [])}
+        if q["id"] in rewired and rewired[q["id"]]:
+            cross = [d for d in q.get("dependencies", []) if ":" in d and d.split(":", 1)[0] != ycid]
+            e["deps"] = cross + rewired[q["id"]]
         if q["id"] in shape_size:
             e.update(shape=shape_size[q["id"]][0], size=shape_size[q["id"]][1])
         if not fixed:
@@ -1074,6 +1144,8 @@ def a1_lines(a1: dict, rvii: dict, conv: dict) -> dict[str, list[dict]]:
                     tgt = routes.get(c["c_ns"]) if c["c_ns"] else None
                     share[rid] = (tgt or (default["ysora"] if default else None)) == row["ysora"]
             n_new = max(0, row["quetes_visees"] - (row["ysora_actuel"] if row.get("principal") else 0))
+            if QUOTA_ALL:
+                n_new = 10 ** 6
             out[row["ysora"]].append({"rvii": rname, "share": share, "n_new": n_new, "principal": bool(row.get("principal")),
                                       "order": list(rvii).index(rname)})
     for y in out:
@@ -1123,8 +1195,10 @@ def run(rvii_dir: Path, a1_path: Path, a2_path: Path, src: Path, out: Path, mods
         t = targets[ycid]
         if ycid == FEUILLE:
             continue
-        if ycid in ych and not t["sources_rvii"]:
+        if not t["sources_rvii"]:
             continue
+        if KEEP_MANUAL and ycid in ych and any(q.get("x") is not None for q in ych[ycid].quests):
+            continue        # chapitre placé à la main (accueil, histoire) : recopié tel quel
         plan = convert_chapter(ycid, lines[ycid], ctx)
         if ycid not in ych:
             meta = rvii[t["sources_rvii"][0]]["meta"]
@@ -1137,7 +1211,7 @@ def run(rvii_dir: Path, a1_path: Path, a2_path: Path, src: Path, out: Path, mods
             titles[ycid] = plan.meta["title"]
             titles[ycid + ":icon"] = icon
         plans[ycid] = plan
-    if FEUILLE in targets:
+    if FEUILLE in targets and not (KEEP_MANUAL and FEUILLE in ych):   # copie forte : feuille écrite à la main gardée
         plan = convert_feuille(ctx, a1, ych, vise, titles)
         plan.meta = {"id": FEUILLE, "group": targets[FEUILLE]["groupe"], "icon": "minecraft:map",
                      "order": 1 + max((y.order for y in ych.values() if y.group == targets[FEUILLE]["groupe"]), default=0),
@@ -1158,9 +1232,12 @@ def run(rvii_dir: Path, a1_path: Path, a2_path: Path, src: Path, out: Path, mods
     for cid, yc in sorted(ych.items()):
         plan = plans.get(cid)
         if plan is None:        # chapitre sans source RVII : recopié, avec la disposition dense
-            header = list(yc.header)
+            header = [f"layout: {AUTO_LAYOUT}" if KEEP_MANUAL and h.strip() == "layout: dense" else h for h in yc.header]
             at = next((i for i, ln in enumerate(header) if ln.startswith("order:")), len(header) - 1)
-            header.insert(at + 1, "layout: dense")
+            if not KEEP_MANUAL:
+                header.insert(at + 1, "layout: dense")
+            elif not any(q.get("x") is not None for q in yc.quests) and not any(h.startswith("layout:") for h in header):
+                header.insert(at + 1, f"layout: {AUTO_LAYOUT}")
             blocks = [b.lines for b in yc.blocks]
             (out / "chapters" / f"{cid}.yaml").write_bytes(join_blocks(header, blocks, yc.crlf))
             rows.append({"chapter": cid, "existing": len(yc.quests), "matched": 0, "imported": 0, "hidden": 0,
@@ -1169,9 +1246,11 @@ def run(rvii_dir: Path, a1_path: Path, a2_path: Path, src: Path, out: Path, mods
         blocks = []
         for b in yc.blocks:
             e = plan.edits[b.id]
-            blocks.append(edit_block(b.lines, e.get("x"), e.get("y"), e.get("shape"), e.get("size"), e["hidden"]))
+            blocks.append(edit_block(b.lines, e.get("x"), e.get("y"), e.get("shape"), e.get("size"), e["hidden"],
+                                     e.get("deps")))
         blocks += [render_new_quest(n) for n in plan.new]
-        (out / "chapters" / f"{cid}.yaml").write_bytes(join_blocks(yc.header, blocks, yc.crlf))
+        header = [h for h in yc.header if not (KEEP_MANUAL and h.startswith("layout:"))]
+        (out / "chapters" / f"{cid}.yaml").write_bytes(join_blocks(header, blocks, yc.crlf))
         rows.append({"chapter": cid, "existing": len(yc.quests), "matched": plan.stats["matched"],
                      "imported": len(plan.new), "hidden": plan.stats["hidden"], "vise": vise.get(cid, 0), "source": True})
     for cid, plan in sorted(plans.items()):
@@ -1275,8 +1354,15 @@ def main(argv=None) -> int:
     ap.add_argument("--src", type=Path, default=DEFAULT_SRC)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--mods", type=Path, default=None, help="dossier des jars (défaut : celui de quests_ids, s'il existe)")
+    ap.add_argument("--copie-forte", action="store_true",
+                    help="reprise totale des chapitres de mod RVII (quêtes, positions, dépendances, formes du thème), "
+                         "chapitres manuels intacts, placement rows ailleurs")
     ap.add_argument("--check", action="store_true", help="vérifie le brouillon écrit (chargeur, lignes, ères, objets)")
     args = ap.parse_args(argv)
+    if args.copie_forte:
+        global QUOTA_ALL, ALLOW_COVERED, REWIRE, KEEP_MANUAL, THEME_SHAPES, ANCHORS_OUT, AUTO_LAYOUT
+        QUOTA_ALL = ALLOW_COVERED = REWIRE = KEEP_MANUAL = THEME_SHAPES = ANCHORS_OUT = True
+        AUTO_LAYOUT = "rows"
     sys.stdout.reconfigure(encoding="utf-8")
     mods = args.mods
     if mods is None:

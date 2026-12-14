@@ -2,7 +2,7 @@ id: eveil
 group: histoire
 icon: gscore:gate_key
 order: 6
-layout: dense
+layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 5 : Éveil", en: "Era 5: Awakening"}
 subtitle: {fr: "Quitter Ysora, réveiller les Portes", en: "Leaving Ysora, waking the Gates"}
 quests:
@@ -94,12 +94,60 @@ quests:
         - "Without an oxygen tank, you will last only a few moments. Fill it before you go."
     tasks:
       - {type: item, item: ad_astra:space_helmet}
-      - {type: item, item: ad_astra:space_suit}
-      - {type: item, item: ad_astra:space_pants}
-      - {type: item, item: ad_astra:space_boots}
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 4}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: combinaison_space_suit
+    dependencies: [combinaison]
+    title: {fr: "La combinaison spatiale", en: "The space suit"}
+    description:
+      fr:
+        - "La &ecombinaison spatiale&r vous protège de l'air hostile et de la pression, indispensable pour quitter Ysora."
+        - ""
+        - "Portez-la avant de sortir de l'atmosphère, et gardez-la en bon état."
+      en:
+        - "The &espace suit&r protects you from hostile air and pressure, and is essential to leave Ysora."
+        - ""
+        - "Wear it before leaving the atmosphere, and keep it in good shape."
+    tasks:
+      - {type: item, item: ad_astra:space_suit}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: combinaison_space_pants
+    dependencies: [combinaison_space_suit]
+    title: {fr: "Le pantalon de l'espace", en: "The space pants"}
+    description:
+      fr:
+        - "Le &epantalon de l'espace&r complète la combinaison spatiale pour une protection totale."
+        - ""
+        - "Portez-le avec la combinaison et les bottes avant de sortir."
+      en:
+        - "The &espace pants&r complete the space suit for full protection."
+        - ""
+        - "Wear them with the suit and boots before going outside."
+    tasks:
+      - {type: item, item: ad_astra:space_pants}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: combinaison_space_boots
+    dependencies: [combinaison_space_pants]
+    title: {fr: "Les bottes spatiales", en: "The space boots"}
+    description:
+      fr:
+        - "Les &ebottes spatiales&r terminent la tenue et protègent les pieds sur les terrains dangereux."
+        - ""
+        - "Une fois la tenue complète, vous pouvez partir explorer."
+      en:
+        - "The &espace boots&r finish the outfit and protect your feet on dangerous ground."
+        - ""
+        - "Once the outfit is complete, you can go out and explore."
+    tasks:
+      - {type: item, item: ad_astra:space_boots}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: lune
     dependencies: [fusee, combinaison]

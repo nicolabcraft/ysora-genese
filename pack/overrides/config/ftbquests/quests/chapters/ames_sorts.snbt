@@ -39,8 +39,8 @@
 				item: { count: 1, id: "malum:crushed_soulstone" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -1.5d
+			x: -5.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["7F48617B7503288D"]
@@ -67,8 +67,8 @@
 				item: { count: 1, id: "malum:refined_soulstone" }
 				type: "item"
 			}]
-			x: 1.5d
-			y: -1.5d
+			x: -4.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["7F48617B7503288D"]
@@ -89,8 +89,8 @@
 				item: { count: 1, id: "malum:crushed_soulstone" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -3.0d
+			x: -5.5d
+			y: 1.5d
 		}
 		{
 			dependencies: [
@@ -122,8 +122,8 @@
 				item: { count: 1, id: "malum:encyclopedia_arcana" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: -1.5d
+			x: -2.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["3DD31ADED21252A5"]
@@ -139,8 +139,8 @@
 				item: { count: 1, id: "malum:runewood_sapling" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: 0.0d
+			x: -2.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["3DD31ADED21252A5"]
@@ -161,8 +161,8 @@
 				item: { count: 1, id: "malum:runewood_log" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -1.5d
+			x: -1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4576312CE12C7977"]
@@ -188,8 +188,8 @@
 				item: { count: 1, id: "malum:block_of_arcane_charcoal" }
 				type: "item"
 			}]
-			x: 4.5d
-			y: -0.5d
+			x: -1.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["3DD31ADED21252A5"]
@@ -215,8 +215,8 @@
 				item: { count: 1, id: "malum:crude_scythe" }
 				type: "item"
 			}]
-			x: 3.0d
-			y: -3.0d
+			x: -2.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["4225CD40FD2A9D2B"]
@@ -231,28 +231,48 @@
 				random_bonus: 4
 				type: "item"
 			}]
-			tasks: [
-				{
-					count: 8L
-					id: "4E1B42B169DF0E66"
-					item: { count: 1, id: "malum:earthen_spirit" }
-					type: "item"
-				}
-				{
-					count: 8L
-					id: "14856D7E3F1038B4"
-					item: { count: 1, id: "malum:aerial_spirit" }
-					type: "item"
-				}
-				{
-					count: 8L
-					id: "1ABBD853E5661EFC"
-					item: { count: 1, id: "malum:infernal_spirit" }
-					type: "item"
-				}
-			]
-			x: 4.0d
-			y: -3.0d
+			tasks: [{
+				count: 8L
+				id: "4E1B42B169DF0E66"
+				item: { count: 1, id: "malum:earthen_spirit" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["5EDB833FA65B87FF"]
+			id: "1838766C3A2377F5"
+			rewards: [{
+				id: "4071130B2EA0793D"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 8L
+				id: "75328B53E335B1C4"
+				item: { count: 1, id: "malum:aerial_spirit" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["1838766C3A2377F5"]
+			id: "38AA5CF0CDAD17E8"
+			rewards: [{
+				id: "3B06AAFB378014A9"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 8L
+				id: "0A4BA040E32FF698"
+				item: { count: 1, id: "malum:infernal_spirit" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -4.5d
 		}
 		{
 			dep_line_visibility: {
@@ -280,21 +300,30 @@
 				}
 			]
 			shape: "octagon"
-			tasks: [
-				{
-					id: "597060864D4650AB"
-					item: { count: 1, id: "malum:spirit_altar" }
-					type: "item"
-				}
-				{
-					count: 2L
-					id: "0F487ADEA7D81D8F"
-					item: { count: 1, id: "malum:runewood_item_pedestal" }
-					type: "item"
-				}
-			]
-			x: 5.5d
-			y: -1.5d
+			tasks: [{
+				id: "597060864D4650AB"
+				item: { count: 1, id: "malum:spirit_altar" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0794E479202D9538"]
+			id: "4FDDA96D3BDACBEA"
+			rewards: [{
+				id: "5D4B8344BCA903F6"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				count: 2L
+				id: "63ED09D1B7930F8A"
+				item: { count: 1, id: "malum:runewood_item_pedestal" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["0794E479202D9538"]
@@ -320,8 +349,8 @@
 				item: { count: 1, id: "malum:blighted_gunk" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: -0.5d
+			x: 0.0d
+			y: -1.0d
 		}
 		{
 			dep_line_visibility: {
@@ -348,10 +377,13 @@
 				item: { count: 1, id: "malum:hex_ash" }
 				type: "item"
 			}]
-			x: 6.5d
-			y: -1.5d
+			x: 2.5d
+			y: 0.0d
 		}
 		{
+			dep_line_visibility: {
+				5EDB833FA65B87FF: false
+			}
 			dependencies: [
 				"0794E479202D9538"
 				"5EDB833FA65B87FF"
@@ -379,8 +411,8 @@
 				item: { count: 1, id: "malum:hallowed_gold_ingot" }
 				type: "item"
 			}]
-			x: 5.5d
-			y: -2.5d
+			x: 1.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["7F667EAD686935FA"]
@@ -400,8 +432,8 @@
 				item: { count: 1, id: "malum:soul_stained_steel_scythe" }
 				type: "item"
 			}]
-			x: 7.5d
-			y: -1.5d
+			x: 2.5d
+			y: 1.0d
 		}
 		{
 			dependencies: [
@@ -439,8 +471,8 @@
 				item: { count: 1, id: "malum:soul_stained_steel_ingot" }
 				type: "item"
 			}]
-			x: 9.0d
-			y: -1.5d
+			x: 2.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["7F667EAD686935FA"]
@@ -462,20 +494,29 @@
 				}
 			]
 			shape: "octagon"
-			tasks: [
-				{
-					id: "261EC559D364905A"
-					item: { count: 1, id: "malum:spirit_crucible" }
-					type: "item"
-				}
-				{
-					id: "6AB264B9815B34EF"
-					item: { count: 1, id: "malum:spirit_catalyzer" }
-					type: "item"
-				}
-			]
-			x: 6.5d
-			y: -0.5d
+			tasks: [{
+				id: "261EC559D364905A"
+				item: { count: 1, id: "malum:spirit_crucible" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D2F7448768EA753"]
+			id: "15C07560873B090E"
+			rewards: [{
+				id: "0D35280D950F6E5A"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "7EFF0CFA26DED3E1"
+				item: { count: 1, id: "malum:spirit_catalyzer" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["729BC445BD4F2207"]
@@ -490,20 +531,29 @@
 				random_bonus: 2
 				type: "item"
 			}]
-			tasks: [
-				{
-					id: "456033A896CE40CF"
-					item: { count: 1, id: "malum:runic_workbench" }
-					type: "item"
-				}
-				{
-					id: "0884F893244AB8ED"
-					item: { count: 1, id: "malum:runic_brooch" }
-					type: "item"
-				}
-			]
-			x: 6.5d
-			y: -2.5d
+			tasks: [{
+				id: "456033A896CE40CF"
+				item: { count: 1, id: "malum:runic_workbench" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1C90A9B04D924A62"]
+			id: "53CC72823269FB48"
+			rewards: [{
+				id: "6C95206C635123D1"
+				type: "xp"
+				xp: 15
+			}]
+			tasks: [{
+				id: "7345EC5ABF73DF14"
+				item: { count: 1, id: "malum:runic_brooch" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 3.0d
 		}
 		{
 			dep_line_visibility: {
@@ -536,8 +586,8 @@
 				item: { count: 1, id: "malum:runewood_totem_base" }
 				type: "item"
 			}]
-			x: 7.5d
-			y: -0.5d
+			x: 4.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["37BA28DF0D152979"]
@@ -564,317 +614,10 @@
 				to_observe: "malum:soulwood_totem_base"
 				type: "observation"
 			}]
-			x: 8.5d
-			y: -0.5d
-		}
-		{
-			dependencies: ["7F48617B7503288D"]
-			icon: {
-				id: "irons_spellbooks:iron_spell_book"
-			}
-			id: "3AE8C226ADF8890B"
-			rewards: [
-				{
-					count: 8
-					id: "72A3641EF58B47CF"
-					item: { count: 1, id: "malum:blighted_gunk" }
-					type: "item"
-				}
-				{
-					exclude_from_claim_all: true
-					id: "3E1755256B2C67D2"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [{
-				id: "702AE07D7F9030D7"
-				item: { count: 1, id: "irons_spellbooks:iron_spell_book" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: 1.0d
-		}
-		{
-			dependencies: ["3AE8C226ADF8890B"]
-			icon: {
-				id: "irons_spellbooks:inscription_table"
-			}
-			id: "12DABB9EAE7A11DF"
-			rewards: [
-				{
-					id: "2B25F20A235A42CB"
-					type: "xp"
-					xp: 40
-				}
-				{
-					exclude_from_claim_all: true
-					id: "7FB93E30B0205986"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			shape: "octagon"
-			tasks: [{
-				id: "04039841B7C38381"
-				item: { count: 1, id: "irons_spellbooks:inscription_table" }
-				type: "item"
-			}]
-			x: 1.5d
-			y: 1.0d
-		}
-		{
-			dependencies: ["12DABB9EAE7A11DF"]
-			icon: {
-				id: "irons_spellbooks:alchemist_cauldron"
-			}
-			id: "3F277ACD10C8784D"
-			rewards: [{
-				count: 8
-				id: "6C9AF486AB882873"
-				item: { count: 1, id: "psi:psidust" }
-				random_bonus: 4
-				type: "item"
-			}]
-			tasks: [
-				{
-					id: "7E51C1D286F31FC2"
-					item: { count: 1, id: "irons_spellbooks:alchemist_cauldron" }
-					type: "item"
-				}
-				{
-					id: "06D88FCF99A9375C"
-					item: { count: 1, id: "irons_spellbooks:common_ink" }
-					type: "item"
-				}
-			]
-			x: 2.5d
-			y: 1.0d
-		}
-		{
-			dependencies: ["12DABB9EAE7A11DF"]
-			icon: {
-				id: "irons_spellbooks:scroll_forge"
-			}
-			id: "599537E4EB83C427"
-			rewards: [
-				{
-					id: "230E43658F7D95D7"
-					type: "xp"
-					xp: 45
-				}
-				{
-					exclude_from_claim_all: true
-					id: "2A1328BDCE67B59E"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			tasks: [{
-				id: "287A34F4703BFE45"
-				item: { count: 1, id: "irons_spellbooks:scroll_forge" }
-				type: "item"
-			}]
-			x: 1.5d
-			y: 2.0d
-		}
-		{
-			dependencies: ["12DABB9EAE7A11DF"]
-			icon: {
-				id: "irons_spellbooks:arcane_anvil"
-			}
-			id: "7BB17774B24A7C57"
-			rewards: [{
-				count: 4
-				id: "5462AFB65FA03945"
-				item: { count: 1, id: "occultism:iesnium_ingot" }
-				random_bonus: 2
-				type: "item"
-			}]
-			tasks: [{
-				id: "293056D27B4F3DE6"
-				item: { count: 1, id: "irons_spellbooks:arcane_anvil" }
-				type: "item"
-			}]
-			x: 1.5d
+			x: 5.5d
 			y: 0.0d
 		}
 		{
-			dep_line_visibility: {
-				7BB17774B24A7C57: false
-			}
-			dependencies: [
-				"3F277ACD10C8784D"
-				"7BB17774B24A7C57"
-			]
-			icon: {
-				id: "irons_spellbooks:arcane_essence"
-			}
-			id: "3A8E72F38B98F173"
-			rewards: [
-				{
-					count: 4
-					id: "6D73002A6799C027"
-					item: { count: 1, id: "forbidden_arcanus:arcane_crystal_dust" }
-					random_bonus: 2
-					type: "item"
-				}
-				{
-					exclude_from_claim_all: true
-					id: "6F94B20F70237D55"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			shape: "octagon"
-			tasks: [{
-				count: 40L
-				id: "716EF4DADBE09711"
-				item: { count: 1, id: "irons_spellbooks:arcane_essence" }
-				type: "item"
-			}]
-			x: 3.5d
-			y: 1.0d
-		}
-		{
-			dependencies: ["3A8E72F38B98F173"]
-			icon: {
-				id: "irons_spellbooks:arcane_ingot"
-			}
-			id: "6E82307CFA108374"
-			rewards: [
-				{
-					count: 32
-					id: "44403E7B55A2EE49"
-					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
-					type: "item"
-				}
-				{
-					id: "458ADF48B3D165F1"
-					type: "xp_levels"
-					xp_levels: 5
-				}
-				{
-					exclude_from_claim_all: true
-					id: "67D58FD086A738E4"
-					table_id: 2750474390661775549L
-					type: "choice"
-				}
-			]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				count: 16L
-				id: "4FC72A897D265317"
-				item: { count: 1, id: "irons_spellbooks:arcane_ingot" }
-				type: "item"
-			}]
-			x: 3.5d
-			y: 2.5d
-		}
-		{
-			dependencies: ["3A8E72F38B98F173"]
-			icon: {
-				id: "irons_spellbooks:pyromancer_helmet"
-			}
-			id: "4F72CEA68CED3BD6"
-			rewards: [
-				{
-					count: 8
-					id: "15F7580BF9109CB4"
-					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
-					type: "item"
-				}
-				{
-					id: "4E91E04D4B546F05"
-					type: "xp_levels"
-					xp_levels: 4
-				}
-			]
-			tasks: [{
-				entity: "irons_spellbooks:pyromancer"
-				id: "28EBE148563B1243"
-				type: "kill"
-				value: 1L
-			}]
-			x: 4.5d
-			y: 1.0d
-		}
-		{
-			dependencies: ["3A8E72F38B98F173"]
-			icon: {
-				id: "irons_spellbooks:cryomancer_helmet"
-			}
-			id: "00F55DD6B2129A3F"
-			rewards: [
-				{
-					count: 8
-					id: "517DB61910C2CB77"
-					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
-					random_bonus: 4
-					type: "item"
-				}
-				{
-					id: "1153E1E6051E9E01"
-					type: "xp_levels"
-					xp_levels: 4
-				}
-			]
-			tasks: [{
-				entity: "irons_spellbooks:cryomancer"
-				id: "4A93B5F923C654F7"
-				type: "kill"
-				value: 1L
-			}]
-			x: 5.0d
-			y: 2.5d
-		}
-		{
-			dependencies: [
-				"4F72CEA68CED3BD6"
-				"00F55DD6B2129A3F"
-			]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "irons_spellbooks:dead_king_phylactery"
-			}
-			id: "5932CB4C4BD39CA5"
-			rewards: [
-				{
-					count: 4
-					id: "7E4D2CB166FA4107"
-					item: { count: 1, id: "irons_spellbooks:arcane_ingot" }
-					type: "item"
-				}
-				{
-					id: "287EEC763616F88D"
-					type: "xp_levels"
-					xp_levels: 8
-				}
-				{
-					exclude_from_claim_all: true
-					id: "28E1CC9FE4505084"
-					table_id: 6877111261625782613L
-					type: "loot"
-				}
-			]
-			shape: "diamond"
-			size: 1.5d
-			tasks: [{
-				entity: "irons_spellbooks:dead_king"
-				id: "7B4B336CA369A63C"
-				type: "kill"
-				value: 1L
-			}]
-			x: 6.0d
-			y: 1.0d
-		}
-		{
-			dep_line_visibility: {
-				5932CB4C4BD39CA5: false
-			}
 			dependencies: [
 				"5932CB4C4BD39CA5"
 				"52CBAC4EB7473C49"
@@ -893,8 +636,8 @@
 				id: "2C1A9F45D063FC9E"
 				type: "checkmark"
 			}]
-			x: 10.5d
-			y: -1.5d
+			x: 2.5d
+			y: 4.0d
 		}
 	]
 }

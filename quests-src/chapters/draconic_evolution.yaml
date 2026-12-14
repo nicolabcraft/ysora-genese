@@ -4,13 +4,17 @@ icon: draconicevolution:chaotic_staff
 order: 17
 title: {fr: "Draconic Evolution", en: "Draconic Evolution"}
 subtitle: {fr: "L'énergie des dragons", en: "Draconic power"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_draconic_evolution_modules.png", x: 14, y: -0.5, width: 5.4, height: 9.4, order: -2}
 quests:
   - id: draconicevolution_draconium_dust
+    x: 0
+    y: 0
+    shape: ysora_console_hex
+    size: 2
     dependencies: [eveil:decode]
     title: {fr: "Poussière de draconium", en: "Draconium dust"}
     subtitle: {fr: "Départ", en: "Start"}
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &edraconium&r se tire d'un minerai présent dans le Monde, le Nether et l'End. Réduit en poussière, il sert de base à tout ce chapitre : outils, noyaux, modules."
@@ -25,9 +29,10 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_dislocator
+    x: 0.5
+    y: 1.5
     dependencies: [draconicevolution_draconium_dust]
     title: {fr: "Le dislocateur", en: "The dislocator"}
-    shape: octagon
     description:
       fr:
         - "Le &edislocateur&r garde une liste de positions et vous y renvoie : il consomme des &eperles d'Ender&r comme carburant et se règle en téléportation ou en saut court."
@@ -42,7 +47,9 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_crystal_binder
-    dependencies: [draconicevolution_draconium_dust]
+    x: 2.5
+    y: -2
+    dependencies: [de_wyvern_draconium_core]
     title: {fr: "Le lieur de cristaux", en: "The crystal binder"}
     description:
       fr:
@@ -55,9 +62,13 @@ quests:
       - {type: item, item: draconicevolution:draconium_core}
 
   - id: draconicevolution_module_core
-    dependencies: [draconicevolution_draconium_dust]
+    x: 11
+    y: 0
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [de_wyvern]
+    hidden_lines: [de_wyvern]
     title: {fr: "Le noyau de module", en: "The module core"}
-    shape: octagon
     description:
       fr:
         - "Le &enoyau de module&r est la pièce de base de tous les modules d'équipement : fer, or, redstone et un lingot de draconium. Faites-en plusieurs d'avance, chaque module en consomme un."
@@ -70,9 +81,11 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_dragon_heart
+    x: 4.5
+    y: -1
+    hidden_lines: [draconicevolution_draconium_dust]
     dependencies: [draconicevolution_draconium_dust]
     title: {fr: "Le cœur de dragon", en: "The dragon heart"}
-    shape: octagon
     description:
       fr:
         - "Le &ecœur de dragon&r tombe de l'Ender Dragon et sert de pivot aux fusions éveillées. Gardez-en un avant d'attaquer les fusions suivantes."
@@ -85,9 +98,11 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_end_draconium_ore
+    x: -1.5
+    y: 0
+    shape: ysora_console_hex
     dependencies: [draconicevolution_draconium_dust]
     title: {fr: "Le minerai de l'End", en: "End draconium ore"}
-    shape: diamond
     description:
       fr:
         - "L'End cache sa propre veine de draconium, en plus de celles du Monde et du Nether. Elle est plus riche, et vous évite de fouiller les profondeurs. Prenez des perles et un casque, ne vous attardez pas."
@@ -99,9 +114,12 @@ quests:
       - {type: item, item: draconicevolution:end_draconium_ore, random_bonus: 7}
 
   - id: draconicevolution_small_chaos_frag
+    x: 9
+    y: -2
+    shape: ysora_console_hex
+    hidden_lines: [draconicevolution_end_draconium_ore]
     dependencies: [draconicevolution_end_draconium_ore]
     title: {fr: "Les fragments du chaos", en: "Chaos fragments"}
-    shape: octagon
     description:
       fr:
         - "Un &epetit fragment de chaos&r s'obtient en décompressant un fragment plus gros. C'est la matière brute du chaos : fastidieuse à réunir, mais elle se compresse ensuite en éclats."
@@ -114,10 +132,10 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_chaos_shard
+    x: 9
+    y: -1
     dependencies: [draconicevolution_small_chaos_frag]
     title: {fr: "L'éclat du chaos", en: "The chaos shard"}
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "L'&eéclat du chaos&r se compresse à partir de neuf grands fragments, ou se prend sur l'île du chaos, tenue par le gardien du chaos. C'est l'ingrédient clé du noyau de réacteur : gardez-en une réserve."
@@ -130,6 +148,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_awakened_draconium_block
+    x: 6
+    y: -1
     dependencies: [draconicevolution_dragon_heart]
     title: {fr: "Le bloc de draconium éveillé", en: "Awakened draconium block"}
     description:
@@ -143,7 +163,10 @@ quests:
       - {type: item, item: draconicevolution:awakened_draconium_block}
 
   - id: draconicevolution_wyvern_crafting_injector
-    dependencies: [draconicevolution_dragon_heart]
+    x: 6
+    y: 2
+    dependencies: [de_fusion_basic_crafting_injector, de_wyvern_wyvern_core]
+    hidden_lines: [de_wyvern_wyvern_core]
     title: {fr: "L'injecteur wyvern", en: "The wyvern injector"}
     description:
       fr:
@@ -156,6 +179,8 @@ quests:
       - {type: item, item: draconicevolution:wyvern_crafting_injector, count: 2}
 
   - id: draconicevolution_grinder
+    x: 4.5
+    y: 3
     dependencies: [draconicevolution_wyvern_crafting_injector]
     title: {fr: "Le broyeur de monstres", en: "The mob grinder"}
     description:
@@ -169,6 +194,8 @@ quests:
       - {type: item, item: draconicevolution:draconium_core, count: 4}
 
   - id: draconicevolution_item_draconium_energy
+    x: 13
+    y: -0.5
     dependencies: [draconicevolution_module_core]
     title: {fr: "Les modules d'énergie", en: "Energy modules"}
     description:
@@ -178,14 +205,71 @@ quests:
         - "&eEnergy modules&r increase the reserve of your equipment. The first is made from a core and redstone; later tiers scale with the draconium level."
     tasks:
       - {type: item, item: draconicevolution:item_draconium_energy}
-      - {type: item, item: draconicevolution:item_wyvern_energy}
-      - {type: item, item: draconicevolution:item_draconic_energy}
-      - {type: item, item: draconicevolution:item_chaotic_energy}
     rewards:
       - {type: item, item: draconicevolution:awakened_core}
 
+  - id: draconicevolution_item_draconium_energy_item_wyvern_energy
+    x: 12
+    y: -1.5
+    dependencies: [draconicevolution_item_draconium_energy]
+    title: {fr: "Le module d'énergie wyvern", en: "The wyvern energy module"}
+    description:
+      fr:
+        - "Le &emodule d'énergie wyvern&r s'installe dans une pièce d'équipement draconique pour agrandir sa réserve d'énergie."
+        - ""
+        - "Plus la réserve est grande, plus le bouclier tient longtemps. Gardez toujours de quoi alimenter le vol."
+      en:
+        - "The &ewyvern energy module&r slots into a piece of draconic gear to widen its energy buffer."
+        - ""
+        - "The bigger the buffer, the longer the shield holds. Always keep enough to power your flight."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_energy}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: draconicevolution_item_draconium_energy_item_draconic_energy
+    x: 12
+    y: -2.5
+    dependencies: [draconicevolution_item_draconium_energy_item_wyvern_energy]
+    title: {fr: "Le module d'énergie draconique", en: "The draconic energy module"}
+    description:
+      fr:
+        - "Le &emodule d'énergie draconique&r reprend le module wyvern en plus dense et vise les équipements de haut palier."
+        - ""
+        - "Installez-le sur votre plastron principal avant de partir en expédition longue."
+      en:
+        - "The &edraconic energy module&r densifies the wyvern module and targets high tier gear."
+        - ""
+        - "Fit it to your main chestpiece before heading out on a long trip."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconic_energy}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: draconicevolution_item_draconium_energy_item_chaotic_energy
+    x: 12
+    y: -3.5
+    dependencies: [draconicevolution_item_draconium_energy_item_draconic_energy]
+    title: {fr: "Le module d'énergie chaotique", en: "The chaotic energy module"}
+    description:
+      fr:
+        - "Le &emodule d'énergie chaotique&r offre la plus grande réserve possible à votre équipement."
+        - ""
+        - "Il demande des matériaux chaotiques rares : gardez-le pour la pièce que vous portez tout le temps."
+      en:
+        - "The &echaotic energy module&r gives your gear the largest possible buffer."
+        - ""
+        - "It needs rare chaotic materials: save it for the piece you wear all the time."
+    tasks:
+      - {type: item, item: draconicevolution:item_chaotic_energy}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: draconicevolution_item_draconium_speed
+    x: 15
+    y: 0.5
     dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
     title: {fr: "Les modules de vitesse", en: "Speed modules"}
     description:
       fr:
@@ -194,13 +278,69 @@ quests:
         - "&eSpeed modules&r make you move faster once fitted in an armor piece. Mind their energy use: a starved module switches itself off."
     tasks:
       - {type: item, item: draconicevolution:item_draconium_speed}
-      - {type: item, item: draconicevolution:item_wyvern_speed}
-      - {type: item, item: draconicevolution:item_draconic_speed}
-      - {type: item, item: draconicevolution:item_chaotic_speed}
     rewards:
       - {type: item, item: draconicevolution:awakened_core}
 
+  - id: draconicevolution_item_draconium_speed_item_wyvern_speed
+    x: 16
+    y: 0.5
+    dependencies: [draconicevolution_item_draconium_speed]
+    title: {fr: "Le module de vitesse wyvern", en: "The wyvern speed module"}
+    description:
+      fr:
+        - "Le &emodule de vitesse wyvern&r accélère vos déplacements tant que l'armure est portée."
+        - ""
+        - "Combinez-le avec un bon condensateur pour que la vitesse ne vide pas votre énergie."
+      en:
+        - "The &ewyvern speed module&r speeds up your movement while the armour is worn."
+        - ""
+        - "Pair it with a good capacitor so speed does not drain your energy."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_speed}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: draconicevolution_item_draconium_speed_item_draconic_speed
+    x: 16
+    y: -0.5
+    dependencies: [draconicevolution_item_draconium_speed_item_wyvern_speed]
+    title: {fr: "Le module de vitesse draconique", en: "The draconic speed module"}
+    description:
+      fr:
+        - "Le &emodule de vitesse draconique&r pousse la cadence au-dessus du module wyvern."
+        - ""
+        - "En course longue, surveillez la réserve : le sprint draconique se paie en énergie."
+      en:
+        - "The &edraconic speed module&r pushes your pace beyond the wyvern module."
+        - ""
+        - "On long runs, watch the buffer: draconic sprinting costs energy."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconic_speed}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: draconicevolution_item_draconium_speed_item_chaotic_speed
+    x: 16
+    y: -1.5
+    dependencies: [draconicevolution_item_draconium_speed_item_draconic_speed]
+    title: {fr: "Le module de vitesse chaotique", en: "The chaotic speed module"}
+    description:
+      fr:
+        - "Le &emodule de vitesse chaotique&r atteint la vitesse la plus élevée de la gamme."
+        - ""
+        - "Prudence dans les couloirs étroits : à ce rythme, un mur arrive vite."
+      en:
+        - "The &echaotic speed module&r reaches the highest speed in the range."
+        - ""
+        - "Careful in tight corridors: at this pace a wall comes fast."
+    tasks:
+      - {type: item, item: draconicevolution:item_chaotic_speed}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: draconicevolution_item_wyvern_hill_step
+    x: 13
+    y: 1.5
     dependencies: [draconicevolution_module_core]
     title: {fr: "Le module de marche", en: "The step module"}
     description:
@@ -214,9 +354,11 @@ quests:
       - {type: item, item: draconicevolution:draconium_core}
 
   - id: draconicevolution_item_wyvern_auto_fire
+    x: 15
+    y: 3.5
     dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
     title: {fr: "Le module de tir automatique", en: "The auto fire module"}
-    size: 0.5
     description:
       fr:
         - "Le &emodule de tir automatique&r décoche votre arc à votre place tant que vous le tenez bandé. Un petit confort pour les longs affrontements à distance."
@@ -229,9 +371,11 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_item_draconic_proj_anti_immune
+    x: 15
+    y: 2.5
     dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
     title: {fr: "Le module anti-esquive", en: "The anti-dodge module"}
-    size: 0.5
     description:
       fr:
         - "Le &emodule d'annulation d'immunité aux projectiles&r empêche l'Enderman de se téléporter quand vous le visez. Utile pour la chasse aux perles, bien moins pour la discrétion."
@@ -244,6 +388,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: draconicevolution_magnet
+    x: -0.5
+    y: 2
     dependencies: [draconicevolution_dislocator]
     title: {fr: "L'aimant à objets", en: "The item magnet"}
     description:
@@ -257,9 +403,10 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot}
 
   - id: draconicevolution_advanced_magnet
+    x: 0
+    y: 3
     dependencies: [draconicevolution_magnet]
     title: {fr: "L'aimant éveillé", en: "The awakened magnet"}
-    size: 0.5
     description:
       fr:
         - "La version éveillée du même aimant : le rayon passe à trente-deux blocs. Pratique au-dessus d'un champ de loot, moins quand un coffre trop proche vous perd vos objets."
@@ -270,3 +417,915 @@ quests:
     rewards:
       - {type: item, item: draconicevolution:awakened_draconium_ingot}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: de_fusion
+    x: 3
+    y: 2
+    shape: ysora_console_hex
+    size: 2
+    legacy: "haute_technologie:de_fusion"
+    dependencies: [eveil:decode]
+    title: {fr: "La fusion draconique", en: "Draconic fusion"}
+    subtitle: {fr: "Tutoriel : noyau et injecteurs", en: "Tutorial: core and injectors"}
+    icon: draconicevolution:crafting_core
+    description:
+      fr:
+        - "&eDraconic Evolution&r fabrique ses objets en &efusion&r : un &enoyau de fusion&r au centre, des &einjecteurs&r autour de lui, chacun chargé d'un ingrédient. Le geste exact : posez les ingrédients dans les injecteurs, l'objet de base dans le noyau, puis faites un &eclic droit&r sur le noyau pour lancer la recette."
+        - ""
+        - "Le noyau est celui du pack : un fragment décodé y remplace un bloc de lapis. Les injecteurs ont des paliers (draconium, wyvern, draconique, chaotique) : le palier d'une recette dit lequel il faut."
+      en:
+        - "&eDraconic Evolution&r crafts its items by &efusion&r: a &efusion crafting core&r in the middle, &einjectors&r around it, each loaded with an ingredient. The exact motion: put the ingredients in the injectors, the base item in the core, then &eright click&r the core to start the recipe."
+        - ""
+        - "The core is the pack's: a decoded fragment replaces a lapis block. Injectors have tiers (draconium, wyvern, draconic, chaotic): a recipe's tier tells which one you need."
+    tasks:
+      - {type: item, item: draconicevolution:crafting_core}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_dust, count: 8}
+      - {type: xp, amount: 60}
+
+  - id: de_fusion_basic_crafting_injector
+    x: 4.5
+    y: 2
+    dependencies: [de_fusion, de_wyvern_draconium_core]
+    title: {fr: "Les injecteurs de base", en: "The basic injectors"}
+    description:
+      fr:
+        - "L'&einjecteur de fusion de draconium&r se place en cercle autour du cœur de fusion."
+        - ""
+        - "Les recettes simples demandent déjà quatre injecteurs : tracez le cercle avant de poser les blocs."
+      en:
+        - "The &edraconium fusion crafting injector&r sits in a circle around the fusion crafting core."
+        - ""
+        - "Simple recipes already need four injectors: lay out the circle before placing the blocks."
+    tasks:
+      - {type: item, item: draconicevolution:basic_crafting_injector, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: de_wyvern
+    x: 2.5
+    y: 0
+    dependencies: [synthese:draconium, draconicevolution_draconium_dust]
+    legacy: "haute_technologie:de_wyvern"
+    title: {fr: "Le cœur wyvern", en: "The wyvern core"}
+    subtitle: {fr: "Tutoriel : premier palier", en: "Tutorial: first tier"}
+    icon: draconicevolution:wyvern_core
+    description:
+      fr:
+        - "Le &ecœur de draconium&r devient &ecœur wyvern&r par fusion. C'est la brique de tout ce qui vient après : outils, armures, énergie. Il demande de l'&eingot de draconium&r, de l'énergie en quantité et un injecteur de bon palier."
+        - ""
+        - "Chaque fusion consomme de l'énergie au fil de son avancement. Alimentez le noyau par des &ecristaux relais&r ou un câble. Un coup d'œil à la jauge avant de lancer : une fusion interrompue perd tout."
+      en:
+        - "The &edraconium core&r becomes the &ewyvern core&r through fusion. It is the brick of everything that follows: tools, armour, energy. It needs &edraconium ingots&r, energy in quantity and an injector of the right tier."
+        - ""
+        - "Each fusion consumes energy as it progresses. Power the core with &erelay crystals&r or a cable. A look at the gauge before starting: an interrupted fusion loses everything."
+    tasks:
+      - {type: item, item: draconicevolution:draconium_ingot, count: 16}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_crafting_injector, count: 2}
+      - {type: xp, amount: 70}
+
+  - id: de_wyvern_draconium_core
+    x: 4.5
+    y: 0
+    dependencies: [de_wyvern]
+    title: {fr: "Le noyau de draconium", en: "The draconium core"}
+    description:
+      fr:
+        - "Le &enoyau de draconium&r est une pièce commune à presque toutes les fabrications draconiques."
+        - ""
+        - "Il se fabrique par fusion : préparez le cœur et quelques injecteurs avant de le tenter."
+      en:
+        - "The &edraconium core&r is a part shared by almost every draconic build."
+        - ""
+        - "It is made by fusion: set up the core and a few injectors before you try."
+    tasks:
+      - {type: item, item: draconicevolution:draconium_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: de_wyvern_wyvern_core
+    x: 6
+    y: 0
+    dependencies: [de_wyvern_draconium_core]
+    title: {fr: "Le noyau wyvern", en: "The wyvern core"}
+    description:
+      fr:
+        - "Le &enoyau wyvern&r assemble le draconium et les matériaux wyvern pour un palier supérieur."
+        - ""
+        - "Gardez-en plusieurs : il entre dans les armures, les outils et les blocs wyvern."
+      en:
+        - "The &ewyvern core&r combines draconium with wyvern materials for a higher tier."
+        - ""
+        - "Keep several: it goes into wyvern armour, tools and blocks."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: de_armure
+    x: 6
+    y: 4
+    dependencies: [draconicevolution_wyvern_crafting_injector]
+    hidden_lines: [draconicevolution_wyvern_crafting_injector]
+    legacy: "haute_technologie:de_armure"
+    title: {fr: "L'armure du dragon", en: "Dragon's armour"}
+    subtitle: {fr: "Tutoriel : plastron wyvern", en: "Tutorial: wyvern chestpiece"}
+    icon: draconicevolution:wyvern_chestpiece
+    description:
+      fr:
+        - "Le &eplastron wyvern&r est le premier équipement draconique : un objet qui stocke de l'énergie et accueille des &emodules&r (bouclier, vitesse, vol). Il se recharge, il se règle, il se perfectionne."
+        - ""
+        - "Un module change une fonction. Un bouclier absorbe les coups, la vitesse allonge la foulée, le vol vous laisse flotter. Chaque module coûte de l'énergie : emportez de quoi recharger avant de partir loin."
+      en:
+        - "The &ewyvern chestpiece&r is the first draconic gear: an item that stores energy and takes &emodules&r (shield, speed, flight). It recharges, it can be tuned, it improves."
+        - ""
+        - "A module changes a function. A shield absorbs hits, speed lengthens your stride, flight lets you float. Every module costs energy: bring something to recharge before going far."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_chestpiece}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_energy_core}
+      - {type: xp, amount: 80}
+
+  - id: de_armure_wyvern_capacitor
+    x: 6
+    y: 3
+    dependencies: [draconicevolution_wyvern_crafting_injector]
+    title: {fr: "Le condensateur wyvern", en: "The wyvern capacitor"}
+    description:
+      fr:
+        - "Le &econdensateur wyvern&r se clipse dans le plastron et lui donne de la réserve d'énergie."
+        - ""
+        - "C'est la première pièce à installer sur une armure neuve : sans réserve, pas de bouclier."
+      en:
+        - "The &ewyvern capacitor&r clips into the chestpiece and gives it an energy buffer."
+        - ""
+        - "It is the first part to add to fresh armour: without a buffer there is no shield."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_capacitor}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: de_eveil
+    x: 7.5
+    y: -1
+    dependencies: [synthese:noyau_eveille, draconicevolution_awakened_draconium_block]
+    legacy: "haute_technologie:de_eveil"
+    title: {fr: "Le draconium éveillé", en: "Awakened draconium"}
+    subtitle: {fr: "Tutoriel : palier draconique", en: "Tutorial: draconic tier"}
+    icon: draconicevolution:awakened_draconium_ingot
+    description:
+      fr:
+        - "Le draconium &eéveillé&r est la forme suivante. On le fond à partir du draconium, avec un noyau éveillé de la synthèse. Il porte une énergie si dense que ses blocs brillent dans le noir."
+        - ""
+        - "Il ouvre le palier &edraconique&r : une pioche, une armure, un capaciteur plus grand. Vous aurez besoin de beaucoup : seize lingots pour commencer, davantage pour le réacteur."
+      en:
+        - "&eAwakened&r draconium is the next form. You melt it from draconium, with an awakened core from the synthesis. It carries energy so dense its blocks glow in the dark."
+        - ""
+        - "It opens the &edraconic&r tier: a pickaxe, armour, a larger capacitor. You will need a lot: sixteen ingots to begin, more for the reactor."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_draconium_ingot, count: 16}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_capacitor}
+      - {type: xp, amount: 90}
+
+  - id: de_eveil_awakened_core
+    x: 7.5
+    y: 0
+    dependencies: [de_wyvern_wyvern_core, de_eveil]
+    title: {fr: "Le noyau draconique", en: "The draconic core"}
+    description:
+      fr:
+        - "Le &enoyau draconique&r exige du draconium éveillé, plus rare et bien plus puissant."
+        - ""
+        - "L'éveil du draconium demande une fusion lourde : prévoyez une grande réserve d'énergie."
+      en:
+        - "The &edraconic core&r needs awakened draconium, rarer and far stronger."
+        - ""
+        - "Awakening draconium needs heavy fusion: plan for a large energy supply."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: de_reacteur
+    x: 7.5
+    y: -3.5
+    hidden_lines: [de_eveil]
+    legacy: "haute_technologie:de_reacteur"
+    dependencies: [de_eveil]
+    title: {fr: "Le réacteur draconique", en: "The draconic reactor"}
+    subtitle: {fr: "Usine : une source d'énergie qui peut vous tuer", en: "Factory: an energy source that can kill you"}
+    icon: draconicevolution:reactor_core
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Le &eréacteur draconique&r est un cœur entouré de quatre &estabilisateurs&r, nourri de combustible par des &einjecteurs&r. Il produit une énergie sans commune mesure, et peut exploser s'il est mal tenu. La recette du cœur demande un noyau de synthèse : le pack n'a pas voulu qu'on l'ouvre trop tôt."
+        - ""
+        - "Le réacteur s'allume, chauffe, et un champ interne maintient sa température. Si le champ se vide plus vite qu'il ne se remplit, le cœur lâche. Surveillez la jauge, coupez à temps, et ne laissez aucun bloc précieux dans le rayon."
+        - ""
+        - "Ce n'est pas un jouet. C'est la dernière marche de cette branche."
+      en:
+        - "The &edraconic reactor&r is a core surrounded by four &estabilizers&r, fed fuel by &einjectors&r. It produces energy beyond compare, and can explode if poorly kept. The core's recipe needs a synthesis core: the pack did not want it opened too early."
+        - ""
+        - "The reactor ignites, heats, and an inner field holds its temperature. If the field drains faster than it fills, the core fails. Watch the gauge, shut down in time, and leave no precious block within the radius."
+        - ""
+        - "It is no toy. It is the last step of this branch."
+    tasks:
+      - {type: item, item: draconicevolution:reactor_core}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_draconium_ingot, count: 4}
+      - {type: xp_levels, amount: 15}
+      - {type: loot, reward_table: caisse_ere6}
+
+  - id: de_reacteur_reactor_stabilizer
+    x: 7.5
+    y: -5
+    dependencies: [de_reacteur]
+    title: {fr: "Les stabilisateurs du réacteur", en: "The reactor stabilizers"}
+    description:
+      fr:
+        - "Le &estabilisateur de réacteur&r se fixe autour du cœur du réacteur draconique."
+        - ""
+        - "Un réacteur mal stabilisé explose : suivez le schéma et faites un essai à vide avant de charger."
+      en:
+        - "The &ereactor stabilizer&r mounts around the draconic reactor core."
+        - ""
+        - "A badly stabilized reactor explodes: follow the layout and test empty before charging it."
+    tasks:
+      - {type: item, item: draconicevolution:reactor_stabilizer, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: de_reacteur_reactor_injector
+    x: 7.5
+    y: -6
+    dependencies: [de_reacteur_reactor_stabilizer]
+    title: {fr: "Les injecteurs du réacteur", en: "The reactor injectors"}
+    description:
+      fr:
+        - "L'&einjecteur d'énergie du réacteur&r alimente le cœur pour lancer et entretenir la réaction."
+        - ""
+        - "Le réacteur produit énormément mais chauffe : surveillez la stabilité pendant qu'il tourne."
+      en:
+        - "The &ereactor energy injector&r feeds the core to start and sustain the reaction."
+        - ""
+        - "The reactor makes a lot but runs hot: watch stability while it runs."
+    tasks:
+      - {type: item, item: draconicevolution:reactor_injector, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: draconicevolution_basic_io_crystal
+    x: 4.5
+    y: -2
+    dependencies: [draconicevolution_crystal_binder]
+    title: {fr: "Les cristaux de base", en: "The basic crystals"}
+    description:
+      fr:
+        - "Le &ecristal d'énergie de base&r transporte l'énergie à courte distance dans son réseau."
+        - ""
+        - "Un cristal d'entrée et sortie prend ou donne, un relais prolonge, un cristal sans fil saute l'obstacle. Appairez-les avec le lieur."
+      en:
+        - "The &ebasic energy crystal&r carries energy over short distances in its network."
+        - ""
+        - "An input and output crystal takes or gives, a relay extends, a wireless crystal leaps the gap. Link them with the binder."
+    tasks:
+      - {type: item, item: draconicevolution:basic_io_crystal}
+      - {type: item, item: draconicevolution:basic_relay_crystal}
+      - {type: item, item: draconicevolution:basic_wireless_crystal}
+    rewards:
+      - {type: item, item: draconicevolution:basic_relay_crystal, count: 4}
+
+  - id: draconicevolution_wyvern_io_crystal
+    x: 6
+    y: -2
+    dependencies: [draconicevolution_basic_io_crystal]
+    title: {fr: "Les cristaux wyvern", en: "The wyvern crystals"}
+    description:
+      fr:
+        - "Les &ecristaux wyvern&r portent l'énergie plus loin et plus fort que les cristaux de base."
+        - ""
+        - "Ils gardent le même trio entrée et sortie, relais et sans fil : remplacez les anciens dans la chaîne."
+      en:
+        - "The &ewyvern crystals&r carry energy farther and stronger than basic ones."
+        - ""
+        - "They keep the same trio of input and output, relay and wireless: swap out the old chain."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_io_crystal}
+      - {type: item, item: draconicevolution:wyvern_relay_crystal}
+      - {type: item, item: draconicevolution:wyvern_wireless_crystal}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_relay_crystal, count: 4}
+
+  - id: draconicevolution_draconic_io_crystal
+    x: 7.5
+    y: -2
+    dependencies: [draconicevolution_wyvern_io_crystal]
+    title: {fr: "Les cristaux draconiques", en: "The draconic crystals"}
+    description:
+      fr:
+        - "Les &ecristaux draconiques&r sont le meilleur maillon pour déplacer beaucoup d'énergie."
+        - ""
+        - "Réservez-les aux liaisons entre le réacteur et la sphère : ils coûtent cher mais ne faiblissent pas."
+      en:
+        - "The &edraconic crystals&r are the best link for moving large amounts of energy."
+        - ""
+        - "Save them for the lines between reactor and sphere: costly but tireless."
+    tasks:
+      - {type: item, item: draconicevolution:draconic_io_crystal}
+      - {type: item, item: draconicevolution:draconic_relay_crystal}
+      - {type: item, item: draconicevolution:draconic_wireless_crystal}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_relay_crystal, count: 4}
+
+  - id: draconicevolution_advanced_dislocator
+    x: 1.5
+    y: 2
+    dependencies: [draconicevolution_dislocator, de_fusion]
+    title: {fr: "Le dislocateur avancé", en: "The advanced dislocator"}
+    description:
+      fr:
+        - "Le &edislocateur avancé&r mémorise plusieurs points et vous téléporte à volonté."
+        - ""
+        - "Enregistrez votre base et vos avant-postes : vous ne marcherez plus jamais pour rentrer."
+      en:
+        - "The &eadvanced dislocator&r stores several points and teleports you at will."
+        - ""
+        - "Save your base and your outposts: you will never walk home again."
+    tasks:
+      - {type: item, item: draconicevolution:advanced_dislocator}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_core}
+
+  - id: draconicevolution_chaotic_core
+    x: 9
+    y: 0
+    dependencies: [de_eveil_awakened_core, draconicevolution_chaos_shard]
+    title: {fr: "Le noyau chaotique", en: "The chaotic core"}
+    description:
+      fr:
+        - "Le &enoyau chaotique&r est le sommet de la gamme, forgé avec de l'éclat du chaos."
+        - ""
+        - "Il ouvre les recettes chaotiques : gardez vos éclats pour lui, pas pour le décor."
+      en:
+        - "The &echaotic core&r tops the range, forged with chaotic shards."
+        - ""
+        - "It unlocks chaotic recipes: keep your shards for it, not for decoration."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_core}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_core}
+
+  - id: draconicevolution_energy_core
+    x: 0
+    y: -2
+    shape: ysora_console_hex
+    size: 2
+    dependencies: [de_wyvern_wyvern_core]
+    hidden_lines: [de_wyvern_wyvern_core]
+    title: {fr: "La sphère d'énergie", en: "The energy sphere"}
+    description:
+      fr:
+        - "La &esphère d'énergie&r garde une quantité colossale d'énergie dans un volume minuscule."
+        - ""
+        - "Avec ses &estabilisateurs&r et ses pylônes, elle alimente une base entière. Laissez de la place autour et reliez-la à votre réseau."
+      en:
+        - "The &eenergy sphere&r holds an enormous amount of energy in a tiny volume."
+        - ""
+        - "With its &estabilizers&r and pylons it powers a whole base. Leave room around it and tie it to your network."
+    tasks:
+      - {type: item, item: draconicevolution:energy_core}
+      - {type: item, item: draconicevolution:energy_pylon, count: 2}
+      - {type: item, item: draconicevolution:energy_core_stabilizer, count: 16}
+    rewards:
+      - {type: item, item: draconicevolution:energy_pylon, count: 4}
+
+  - id: draconicevolution_awakened_crafting_injector
+    x: 7.5
+    y: 2
+    dependencies: [draconicevolution_wyvern_crafting_injector]
+    title: {fr: "Les injecteurs draconiques", en: "The draconic injectors"}
+    description:
+      fr:
+        - "L'&einjecteur de fusion draconique&r remplace l'injecteur de base pour les fusions les plus lourdes."
+        - ""
+        - "Certaines recettes en réclament dix à la fois : prévoyez un grand cercle autour du cœur."
+      en:
+        - "The &edraconic fusion crafting injector&r replaces the basic one for the heaviest fusions."
+        - ""
+        - "Some recipes ask for ten at once: plan a wide circle around the core."
+    tasks:
+      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 10}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_crafting_injector, count: 2}
+
+  - id: draconicevolution_chaotic_crafting_injector
+    x: 9
+    y: 2
+    dependencies: [draconicevolution_awakened_crafting_injector, draconicevolution_chaos_shard]
+    hidden_lines: [draconicevolution_chaos_shard]
+    title: {fr: "Les injecteurs chaotiques", en: "The chaotic injectors"}
+    description:
+      fr:
+        - "L'&einjecteur de fusion chaotique&r ouvre les fabrications les plus puissantes, réservées au chaos."
+        - ""
+        - "Ils consomment beaucoup d'énergie : branchez une source solide avant de lancer une fusion."
+      en:
+        - "The &echaotic fusion crafting injector&r opens the mightiest builds, reserved for chaos."
+        - ""
+        - "They drink a lot of energy: hook up a strong source before starting a fusion."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_crafting_injector, count: 10}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_crafting_injector, count: 2}
+
+  - id: draconicevolution_energy_transfuser
+    x: 1.5
+    y: -2
+    dependencies: [draconicevolution_energy_core]
+    title: {fr: "Le transfuseur d'énergie", en: "The energy transfuser"}
+    description:
+      fr:
+        - "Le &etransfuseur d'énergie&r fait passer l'énergie d'un réseau vers les objets qui en manquent."
+        - ""
+        - "Posez-le près de votre atelier pour recharger l'équipement sans le manipuler sans cesse."
+      en:
+        - "The &eenergy transfuser&r passes energy from a network to items that lack it."
+        - ""
+        - "Put it near your workshop to recharge gear without handling it constantly."
+    tasks:
+      - {type: item, item: draconicevolution:energy_transfuser}
+    rewards:
+      - {type: item, item: draconicevolution:draconium_core, count: 4}
+
+  - id: draconicevolution_wyvern_shovel
+    x: 6
+    y: 1
+    dependencies: [draconicevolution_wyvern_crafting_injector]
+    title: {fr: "L'outillage wyvern", en: "The wyvern toolkit"}
+    description:
+      fr:
+        - "L'&eoutillage wyvern&r (pelle, pioche, épée et arc) se forge à la fusion draconique."
+        - ""
+        - "Ces outils acceptent des modules : installez un noyau de module pour les personnaliser."
+      en:
+        - "The &ewyvern toolkit&r (shovel, pickaxe, sword and bow) is forged by draconic fusion."
+        - ""
+        - "These tools take modules: fit a module core to customise them."
+    tasks:
+      - {type: item, item: draconicevolution:wyvern_shovel}
+      - {type: item, item: draconicevolution:wyvern_pickaxe}
+      - {type: item, item: draconicevolution:wyvern_sword}
+      - {type: item, item: draconicevolution:wyvern_bow}
+    rewards:
+      - {type: item, item: draconicevolution:wyvern_energy_core}
+
+  - id: draconicevolution_draconic_capacitor
+    x: 7.5
+    y: 3
+    dependencies: [draconicevolution_awakened_crafting_injector, de_armure_wyvern_capacitor]
+    title: {fr: "Le condensateur draconique", en: "The draconic capacitor"}
+    description:
+      fr:
+        - "Le &econdensateur draconique&r augmente nettement la réserve d'énergie du plastron."
+        - ""
+        - "Il se fabrique à la fusion draconique : posez-le avant les modules qui consomment beaucoup."
+      en:
+        - "The &edraconic capacitor&r clearly raises the chestpiece energy buffer."
+        - ""
+        - "It is made by draconic fusion: fit it before the modules that drain a lot."
+    tasks:
+      - {type: item, item: draconicevolution:draconic_capacitor}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_energy_core, count: 2}
+
+  - id: draconicevolution_draconic_shovel
+    x: 7.5
+    y: 1
+    dependencies: [draconicevolution_awakened_crafting_injector, draconicevolution_wyvern_shovel]
+    title: {fr: "L'outillage draconique", en: "The draconic toolkit"}
+    description:
+      fr:
+        - "L'&eoutillage draconique&r prolonge le wyvern avec de meilleurs matériaux de fusion."
+        - ""
+        - "Il frappe plus fort et encaisse plus : passez-y dès que le draconium éveillé le permet."
+      en:
+        - "The &edraconic toolkit&r extends the wyvern set with better fusion materials."
+        - ""
+        - "It hits harder and lasts longer: move up once awakened draconium allows."
+    tasks:
+      - {type: item, item: draconicevolution:draconic_shovel}
+      - {type: item, item: draconicevolution:draconic_pickaxe}
+      - {type: item, item: draconicevolution:draconic_sword}
+      - {type: item, item: draconicevolution:draconic_bow}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_energy_core}
+
+  - id: draconicevolution_draconic_chestpiece
+    x: 7.5
+    y: 4
+    dependencies: [draconicevolution_awakened_crafting_injector, de_armure]
+    hidden_lines: [draconicevolution_awakened_crafting_injector]
+    title: {fr: "Le plastron draconique", en: "The draconic chestpiece"}
+    description:
+      fr:
+        - "Le &eplastron draconique&r est le cœur de votre équipement : il porte le bouclier et les modules."
+        - ""
+        - "Installez d'abord un condensateur, puis les modules de bouclier et de vol."
+      en:
+        - "The &edraconic chestpiece&r is the heart of your gear: it carries the shield and the modules."
+        - ""
+        - "Fit a capacitor first, then the shield and flight modules."
+    tasks:
+      - {type: item, item: draconicevolution:draconic_chestpiece}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_energy_core}
+
+  - id: draconicevolution_draconic_staff
+    x: 10
+    y: 1.5
+    dependencies: [draconicevolution_awakened_crafting_injector, draconicevolution_draconic_shovel]
+    hidden_lines: [draconicevolution_awakened_crafting_injector, draconicevolution_draconic_shovel]
+    title: {fr: "Le bâton draconique", en: "The draconic staff"}
+    description:
+      fr:
+        - "Le &ebâton draconique de puissance&r réunit pioche, hache, pelle et épée en un seul outil."
+        - ""
+        - "Changez de mode selon le bloc visé : un seul objet remplace toute la boîte à outils."
+      en:
+        - "The &edraconic staff of power&r packs pickaxe, axe, shovel and sword into one tool."
+        - ""
+        - "Switch mode to suit the block: one item replaces the whole toolkit."
+    tasks:
+      - {type: item, item: draconicevolution:draconic_staff}
+    rewards:
+      - {type: item, item: draconicevolution:draconic_energy_core, count: 4}
+
+  - id: draconicevolution_chaotic_capacitor
+    x: 9
+    y: 3
+    dependencies: [draconicevolution_chaotic_crafting_injector, draconicevolution_draconic_capacitor]
+    title: {fr: "Le condensateur chaotique", en: "The chaotic capacitor"}
+    description:
+      fr:
+        - "Le &econdensateur chaotique&r pousse la réserve d'énergie du plastron à son maximum."
+        - ""
+        - "Il demande des injecteurs chaotiques : finissez la fusion avant de le monter."
+      en:
+        - "The &echaotic capacitor&r pushes the chestpiece buffer to its maximum."
+        - ""
+        - "It needs chaotic injectors: finish that fusion before fitting it."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_capacitor}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_energy_core, count: 2}
+
+  - id: draconicevolution_chaotic_shovel
+    x: 9
+    y: 1
+    dependencies: [draconicevolution_chaotic_crafting_injector, draconicevolution_draconic_shovel]
+    title: {fr: "L'outillage chaotique", en: "The chaotic toolkit"}
+    description:
+      fr:
+        - "L'&eoutillage chaotique&r est le dernier palier, taillé dans le chaos."
+        - ""
+        - "Il se forge avec dix injecteurs chaotiques : préparez un grand atelier."
+      en:
+        - "The &echaotic toolkit&r is the final tier, cut from chaos."
+        - ""
+        - "It is forged with ten chaotic injectors: set up a large workshop."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_shovel}
+      - {type: item, item: draconicevolution:chaotic_pickaxe}
+      - {type: item, item: draconicevolution:chaotic_sword}
+      - {type: item, item: draconicevolution:chaotic_bow}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_energy_core}
+
+  - id: draconicevolution_chaotic_chestpiece
+    x: 9
+    y: 4
+    dependencies: [draconicevolution_draconic_chestpiece, draconicevolution_chaotic_crafting_injector]
+    hidden_lines: [draconicevolution_chaotic_crafting_injector]
+    title: {fr: "Le plastron chaotique", en: "The chaotic chestpiece"}
+    description:
+      fr:
+        - "Le &eplastron chaotique&r offre le bouclier le plus solide de la gamme."
+        - ""
+        - "Portez-le avec les grands modules de capacité pour encaisser sans broncher."
+      en:
+        - "The &echaotic chestpiece&r offers the strongest shield in the range."
+        - ""
+        - "Wear it with the large capacity modules to soak hits without flinching."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_chestpiece}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_energy_core}
+
+  - id: draconicevolution_chaotic_staff
+    x: 11
+    y: 1.5
+    dependencies: [draconicevolution_chaotic_crafting_injector, draconicevolution_draconic_staff, draconicevolution_chaotic_shovel]
+    hidden_lines: [draconicevolution_chaotic_crafting_injector, draconicevolution_chaotic_shovel]
+    title: {fr: "Le bâton chaotique", en: "The chaotic staff"}
+    description:
+      fr:
+        - "Le &ebâton chaotique de puissance&r réunit tous les outils au sommet de la puissance."
+        - ""
+        - "Surveillez sa charge en mode large : frapper en zone consomme plus d'énergie."
+      en:
+        - "The &echaotic staff of power&r unites every tool at the peak of power."
+        - ""
+        - "Watch its charge in wide mode: hitting an area costs more energy."
+    tasks:
+      - {type: item, item: draconicevolution:chaotic_staff}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_energy_core, count: 4}
+
+  - id: draconicevolution_item_draconium_damage
+    x: 14
+    y: 3.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Les modules de dégâts", en: "The damage modules"}
+    description:
+      fr:
+        - "Les &emodules de dégâts&r augmentent la force de vos armes draconiques."
+        - ""
+        - "Chaque palier monte d'un cran, du draconium au chaotique : installez le meilleur que vous pouvez."
+      en:
+        - "The &edamage modules&r raise the strength of your draconic weapons."
+        - ""
+        - "Each tier steps up, from draconium to chaotic: fit the best you can afford."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconium_damage}
+      - {type: item, item: draconicevolution:item_wyvern_damage}
+      - {type: item, item: draconicevolution:item_draconic_damage}
+      - {type: item, item: draconicevolution:item_chaotic_damage}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_draconium_aoe
+    x: 14
+    y: 2.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Les modules de zone", en: "The area modules"}
+    description:
+      fr:
+        - "Les &emodules de zone&r font frapper l'outil sur plusieurs blocs d'un coup."
+        - ""
+        - "Attention près de vos machines et de vos cultures : la zone ne fait pas le tri."
+      en:
+        - "The &earea modules&r make the tool strike several blocks at once."
+        - ""
+        - "Careful near your machines and crops: the area does not sort."
+    tasks:
+      - {type: item, item: draconicevolution:item_draconium_aoe}
+      - {type: item, item: draconicevolution:item_wyvern_aoe}
+      - {type: item, item: draconicevolution:item_draconic_aoe}
+      - {type: item, item: draconicevolution:item_chaotic_aoe}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_core}
+
+  - id: draconicevolution_item_wyvern_shield_capacity
+    x: 15
+    y: -0.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Les modules de capacité", en: "The capacity modules"}
+    description:
+      fr:
+        - "Les &emodules de capacité de bouclier&r augmentent l'énergie que le bouclier peut absorber."
+        - ""
+        - "Ce sont les pièces à monter en premier sur le plastron : sans elles, le bouclier cède vite."
+      en:
+        - "The &ecapacity modules&r raise how much energy the shield can absorb."
+        - ""
+        - "These are the first parts to add to the chestpiece: without them the shield falls fast."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_shield_capacity}
+      - {type: item, item: draconicevolution:item_draconic_shield_capacity}
+      - {type: item, item: draconicevolution:item_chaotic_shield_capacity}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_core}
+
+  - id: draconicevolution_item_wyvern_shield_control
+    x: 14
+    y: 0.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Les modules de contrôle", en: "The control modules"}
+    description:
+      fr:
+        - "Les &emodules de contrôle du bouclier&r changent la façon dont le bouclier réagit aux coups."
+        - ""
+        - "Testez-les en arène avant un vrai combat : un mauvais réglage se paie cher."
+      en:
+        - "The &econtrol modules&r change how the shield reacts to hits."
+        - ""
+        - "Test them in an arena before a real fight: a bad setting costs dear."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_shield_control}
+      - {type: item, item: draconicevolution:item_draconic_shield_control}
+      - {type: item, item: draconicevolution:item_chaotic_shield_control}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_core}
+
+  - id: draconicevolution_item_wyvern_large_shield_capac
+    x: 13
+    y: 2.5
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "Les grands modules de capacité", en: "The large capacity modules"}
+    description:
+      fr:
+        - "Les &egrands modules de capacité&r offrent encore plus de réserve que les modules simples."
+        - ""
+        - "Ils prennent de la place dans le plastron : choisissez entre réserve et autres modules."
+      en:
+        - "The &elarge capacity modules&r offer even more buffer than the simple ones."
+        - ""
+        - "They take space in the chestpiece: choose between buffer and other modules."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_large_shield_capacity}
+      - {type: item, item: draconicevolution:item_draconic_large_shield_capacity}
+      - {type: item, item: draconicevolution:item_chaotic_large_shield_capacity}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_core}
+
+  - id: draconicevolution_item_wyvern_shield_recovery
+    x: 15
+    y: -1.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Les modules de recharge", en: "The recovery modules"}
+    description:
+      fr:
+        - "Les &emodules de recharge du bouclier&r accélèrent le retour de votre protection après un coup."
+        - ""
+        - "Associés aux modules de capacité, ils rendent le bouclier presque increvable."
+      en:
+        - "The &erecovery modules&r speed up your shield coming back after a hit."
+        - ""
+        - "Paired with capacity modules, they make the shield nearly unbreakable."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_shield_recovery}
+      - {type: item, item: draconicevolution:item_draconic_shield_recovery}
+      - {type: item, item: draconicevolution:item_chaotic_shield_recovery}
+    rewards:
+      - {type: item, item: draconicevolution:chaotic_core}
+
+  - id: draconicevolution_item_wyvern_flight
+    x: 13
+    y: -1.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Le vol", en: "Flight"}
+    description:
+      fr:
+        - "Le &emodule de vol&r fait décoller le porteur du plastron draconique."
+        - ""
+        - "Le vol vide la réserve en altitude : gardez un stock d'énergie avant de vous envoler loin."
+      en:
+        - "The &eflight module&r makes the chestpiece wearer take off."
+        - ""
+        - "Flight drains the buffer in the air: keep an energy stock before flying far."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_flight}
+      - {type: item, item: draconicevolution:item_draconic_flight}
+      - {type: item, item: draconicevolution:item_chaotic_flight}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_undying
+    x: 14
+    y: -0.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Le module d'immortalité", en: "The undying module"}
+    description:
+      fr:
+        - "Le &emodule d'immortalité&r vous sauve d'un coup fatal en vidant votre réserve d'énergie."
+        - ""
+        - "Il ne se déclenche que si le bouclier est chargé : ne le prenez pas pour une assurance gratuite."
+      en:
+        - "The &eundying module&r saves you from a fatal blow by draining your energy buffer."
+        - ""
+        - "It only triggers if the shield is charged: do not treat it as free insurance."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_undying}
+      - {type: item, item: draconicevolution:item_draconic_undying}
+      - {type: item, item: draconicevolution:item_chaotic_undying}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_proj_velocity
+    x: 13
+    y: 0.5
+    dependencies: [draconicevolution_module_core]
+    title: {fr: "La vitesse des flèches", en: "Arrow velocity"}
+    description:
+      fr:
+        - "Le &emodule de vitesse de projectile&r fait voler vos flèches draconiques plus vite."
+        - ""
+        - "Un arc vif touche plus loin, mais chaque tir consomme de l'énergie : visez juste."
+      en:
+        - "The &eprojectile velocity module&r sends your draconic arrows flying faster."
+        - ""
+        - "A fast bow reaches farther, but each shot spends energy: aim true."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_proj_velocity}
+      - {type: item, item: draconicevolution:item_draconic_proj_velocity}
+      - {type: item, item: draconicevolution:item_chaotic_proj_velocity}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_proj_penetration
+    x: 15
+    y: 1.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "La pénétration des flèches", en: "Arrow penetration"}
+    description:
+      fr:
+        - "Le &emodule de pénétration de projectile&r fait traverser plusieurs cibles à vos flèches."
+        - ""
+        - "Idéal contre une file d'ennemis : une seule flèche peut en toucher plusieurs."
+      en:
+        - "The &eprojectile penetration module&r lets your arrows pass through several targets."
+        - ""
+        - "Great against a line of foes: one arrow can strike several."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_proj_penetration}
+      - {type: item, item: draconicevolution:item_draconic_proj_penetration}
+      - {type: item, item: draconicevolution:item_chaotic_proj_penetration}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_proj_damage
+    x: 13
+    y: 3.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "Les dégâts des flèches", en: "Arrow damage"}
+    description:
+      fr:
+        - "Le &emodule de dégâts de projectile&r renforce l'impact de chaque flèche."
+        - ""
+        - "Combinez-le avec la vitesse pour un tir rapide et mordant."
+      en:
+        - "The &eprojectile damage module&r boosts the impact of each arrow."
+        - ""
+        - "Pair it with velocity for a fast, biting shot."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_proj_damage}
+      - {type: item, item: draconicevolution:item_draconic_proj_damage}
+      - {type: item, item: draconicevolution:item_chaotic_proj_damage}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_proj_grav_comp
+    x: 14
+    y: 1.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "La chute des flèches", en: "Arrow drop"}
+    description:
+      fr:
+        - "Le &emodule de compensation de gravité&r réduit la chute de vos flèches."
+        - ""
+        - "Utile pour les longs tirs : la flèche file droit vers une cible lointaine."
+      en:
+        - "The &egravity compensation module&r reduces the drop of your arrows."
+        - ""
+        - "Handy for long shots: the arrow flies straight at a distant target."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_proj_grav_comp}
+      - {type: item, item: draconicevolution:item_draconic_proj_grav_comp}
+      - {type: item, item: draconicevolution:item_chaotic_proj_grav_comp}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}
+
+  - id: draconicevolution_item_wyvern_proj_accuracy
+    x: 14
+    y: -1.5
+    dependencies: [draconicevolution_module_core]
+    hidden_lines: [draconicevolution_module_core]
+    title: {fr: "La précision des flèches", en: "Arrow accuracy"}
+    description:
+      fr:
+        - "Le &emodule de précision de projectile&r resserre le tir de l'arc draconique."
+        - ""
+        - "Combinez-le avec la compensation de gravité pour toucher de loin sans corriger."
+      en:
+        - "The &eprojectile accuracy module&r tightens the draconic bow's shot."
+        - ""
+        - "Pair it with gravity compensation to hit from afar without correcting."
+    tasks:
+      - {type: item, item: draconicevolution:item_wyvern_proj_accuracy}
+      - {type: item, item: draconicevolution:item_draconic_proj_accuracy}
+      - {type: item, item: draconicevolution:item_chaotic_proj_accuracy}
+    rewards:
+      - {type: item, item: draconicevolution:awakened_core}

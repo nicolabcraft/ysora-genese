@@ -2,11 +2,12 @@ id: espace
 group: exploration
 icon: ad_astra:tier_1_rocket
 order: 1
-layout: dense
-title: {fr: "L'Espace", en: "Space"}
+title: {fr: "Ad Astra", en: "Ad Astra"}
 subtitle: {fr: "Fusées, oxygène, métaux d'ailleurs", en: "Rockets, oxygen, metals from elsewhere"}
 quests:
   - id: intro
+    x: 0
+    y: 0
     dependencies: [eveil:nasa]
     title: {fr: "Au-delà du ciel", en: "Beyond the sky"}
     subtitle: {fr: "Ad Astra", en: "Ad Astra"}
@@ -33,6 +34,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: oxygene
+    x: 0
+    y: -1.5
     dependencies: [intro]
     title: {fr: "Fabriquer de l'air", en: "Making air"}
     icon: ad_astra:oxygen_loader
@@ -51,6 +54,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: distributeur
+    x: 0
+    y: -2.5
     dependencies: [oxygene]
     title: {fr: "Une pièce où respirer", en: "A room to breathe in"}
     icon: ad_astra:oxygen_distributor
@@ -70,6 +75,8 @@ quests:
       - {type: item, item: minecraft:emerald, count: 4}
 
   - id: capteur
+    x: 0
+    y: -3.5
     dependencies: [distributeur]
     optional: true
     title: {fr: "Un capteur d'air", en: "An air sensor"}
@@ -88,6 +95,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: gravite
+    x: -1
+    y: -2.5
     dependencies: [distributeur]
     title: {fr: "Peser comme chez soi", en: "Weighing like home"}
     icon: ad_astra:gravity_normalizer
@@ -106,6 +115,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: carburant
+    x: -1.5
+    y: 0
     dependencies: [intro]
     title: {fr: "Carburant de fusée", en: "Rocket fuel"}
     icon: ad_astra:fuel_refinery
@@ -125,6 +136,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: compresseur
+    x: -1.5
+    y: -1
     dependencies: [carburant]
     title: {fr: "Le compresseur", en: "The compressor"}
     icon: ad_astra:compressor
@@ -144,6 +157,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: raffinerie
+    x: -2.5
+    y: 0
     dependencies: [carburant]
     title: {fr: "Un raffineur de carburant", en: "A fuel refinery"}
     icon: ad_astra:fuel_refinery
@@ -163,6 +178,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: lanceur
+    x: -2.5
+    y: -1
     dependencies: [raffinerie]
     title: {fr: "La rampe de lancement", en: "The launch pad"}
     icon: ad_astra:launch_pad
@@ -182,6 +199,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: astrodux
+    x: 1.5
+    y: 0
     dependencies: [intro]
     title: {fr: "L'Astrodux", en: "The Astrodux"}
     icon: patchouli:guide_book
@@ -200,6 +219,8 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: cle
+    x: 1.5
+    y: -1
     dependencies: [astrodux]
     optional: true
     title: {fr: "La clé de l'ingénieur", en: "The engineer's wrench"}
@@ -218,6 +239,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: rover
+    x: 0
+    y: 1.5
     dependencies: [eveil:lune]
     title: {fr: "Le rover", en: "The rover"}
     icon: ad_astra:tier_1_rover
@@ -236,6 +259,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: jetpack
+    x: -1.5
+    y: 1
     dependencies: [eveil:lune]
     title: {fr: "Le jetpack", en: "The jetpack"}
     icon: mekanism:jetpack
@@ -254,6 +279,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: mobilite
+    x: 0
+    y: 2.5
     dependencies: [rover, jetpack]
     dependency_requirement: one
     title: {fr: "Rouler ou voler", en: "Roll or fly"}
@@ -274,6 +301,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: lunariens
+    x: 1.5
+    y: 1
     dependencies: [eveil:lune]
     title: {fr: "Les villages lunaires", en: "Lunar villages"}
     icon: ad_astra:lunarian_wandering_trader_spawn_egg
@@ -293,6 +322,8 @@ quests:
       - {type: "xp", amount: 80}
 
   - id: desh_usine
+    x: 1.5
+    y: -2.5
     dependencies: [eveil:desh]
     title: {fr: "Une mine de desh", en: "A desh mine"}
     icon: ad_astra:desh_block
@@ -317,6 +348,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_desh
+    x: 1.5
+    y: -4
     dependencies: [desh_usine]
     title: {fr: "Le moteur de desh", en: "The desh engine"}
     icon: ad_astra:desh_engine
@@ -336,6 +369,9 @@ quests:
       - {type: xp, amount: 60}
 
   - id: tier2
+    x: 3
+    y: -2.5
+    hidden_lines: [carburant]
     dependencies: [desh_usine, carburant]
     title: {fr: "Fusée de rang 2", en: "Tier 2 rocket"}
     icon: ad_astra:tier_2_rocket
@@ -357,6 +393,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: orbite
+    x: 3
+    y: -4
     dependencies: [tier2]
     optional: true
     title: {fr: "Une station en orbite", en: "A station in orbit"}
@@ -376,6 +414,8 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: mars
+    x: 4.5
+    y: -2.5
     dependencies: [tier2]
     title: {fr: "Mars, la planète rouge", en: "Mars, the red planet"}
     icon: ad_astra:mars_globe
@@ -397,6 +437,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mars_temple
+    x: 4.5
+    y: -4
     dependencies: [mars]
     optional: true
     title: {fr: "Le temple de Mars", en: "The Mars temple"}
@@ -417,6 +459,8 @@ quests:
       - {type: "xp", amount: 90}
 
   - id: ostrum_usine
+    x: 6
+    y: -2.5
     dependencies: [mars]
     title: {fr: "Le front d'ostrum", en: "The ostrum front"}
     icon: ad_astra:ostrum_ingot
@@ -441,6 +485,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_ostrum
+    x: 6
+    y: -4
     dependencies: [ostrum_usine]
     title: {fr: "Le moteur d'ostrum", en: "The ostrum engine"}
     icon: ad_astra:ostrum_engine
@@ -461,6 +507,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier3
+    x: 7.5
+    y: -2.5
     dependencies: [ostrum_usine]
     title: {fr: "Fusée de rang 3", en: "Tier 3 rocket"}
     icon: ad_astra:tier_3_rocket
@@ -482,6 +530,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: venus
+    x: 7.5
+    y: -4
     dependencies: [tier3]
     title: {fr: "Vénus, l'enfer acide", en: "Venus, the acid hell"}
     icon: ad_astra:venus_globe
@@ -503,6 +553,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mercure
+    x: 9
+    y: -2.5
     dependencies: [tier3]
     optional: true
     title: {fr: "Mercure, la forge nue", en: "Mercury, the naked forge"}
@@ -522,6 +574,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: calorite_usine
+    x: 7.5
+    y: -5.5
     dependencies: [venus]
     title: {fr: "La chaîne de calorite", en: "The calorite chain"}
     icon: ad_astra:calorite_ingot
@@ -546,6 +600,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_calorite
+    x: 7.5
+    y: -7
     dependencies: [calorite_usine]
     title: {fr: "Le moteur de calorite", en: "The calorite engine"}
     icon: ad_astra:calorite_engine
@@ -566,6 +622,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier4
+    x: 6
+    y: -5.5
     dependencies: [calorite_usine]
     title: {fr: "Fusée de rang 4", en: "Tier 4 rocket"}
     icon: ad_astra:tier_4_rocket
@@ -587,6 +645,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: cryo
+    x: 6
+    y: -7
     dependencies: [tier4]
     title: {fr: "Le froid qui pousse", en: "The cold that pushes"}
     icon: ad_astra:cryo_freezer
@@ -605,6 +665,8 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: glacio
+    x: 4.5
+    y: -5.5
     dependencies: [tier4]
     title: {fr: "Glacio, la lune gelée", en: "Glacio, the frozen moon"}
     icon: ad_astra:glacio_globe
@@ -626,6 +688,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: glace
+    x: 4.5
+    y: -7
     dependencies: [glacio]
     optional: true
     title: {fr: "Des éclats de glace", en: "Ice shards"}
@@ -648,6 +712,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: congelateur
+    x: 6
+    y: -8
     dependencies: [cryo, glace]
     title: {fr: "Le congélateur cryogénique", en: "The cryo freezer"}
     icon: ad_astra:cryo_freezer
@@ -667,6 +733,9 @@ quests:
       - {type: xp, amount: 70}
 
   - id: systeme
+    x: 4.5
+    y: -0.5
+    hidden_lines: [glacio, venus]
     dependencies: [mars, venus, glacio]
     title: {fr: "Le système d'Ysora", en: "The Ysora system"}
     icon: ad_astra:desh_block

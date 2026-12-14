@@ -1,5 +1,26 @@
 # Journal des versions / Changelog
 
+## 0.2.2-alpha (2026-12-14)
+
+Mod compagnon gscore 0.10.14. Minecraft 1.21.1, NeoForge 21.1.268. Livre de quêtes refait sur le modèle de Ragnamod VII (issue #7).
+
+### Amélioré
+- **Livre par mod** : un chapitre par mod (Create, Immersive Engineering, Mekanism, Botania, Ars Nouveau...) au lieu de chapitres par thème. Les petits mods sont rangés dans **Divers**. 57 chapitres, 2359 quêtes, rangés en 10 groupes.
+- **Feuille de route** : une porte et un trophée par chapitre de mod, pour voir d'un coup d'œil ce qui est ouvert et ce qui est fini.
+- **Placement en lignes** : quêtes rangées en colonnes et en lignes, sans croisement de liens. Cadres dessinés pour Ysora autour des multiblocs (Immersive Engineering, Mekanism) et des familles de quêtes.
+- **Fonds dessinés** : panneaux titrés en français (Stockage, Fermes, Machines, Boss... dans Divers, AE2, Extensions, Graines, Races... dans les chapitres de mod), pentacle d'Occultism, bandes de Botania, petites structures isométriques dans les cadres des multiblocs.
+- **Chapitres d'ère** façon Destination Moon : une grande ligne qui mène au jalon de fin d'ère, les branches au-dessus et au-dessous.
+- **Alchimie** : une quête par élément chimique.
+- **Textes** : titres et descriptions en français et en anglais pour toutes les quêtes. Récompenses pour toutes les quêtes.
+- Les quêtes déjà validées restent validées : les identifiants n'ont pas changé.
+
+### Corrigé
+- Quêtes retirées pour des mods absents du pack (Tinkers' Construct, Immersive Petroleum).
+
+### English
+- **Improved**: quest book rebuilt after Ragnamod VII. One chapter per mod instead of themed chapters, small mods in **Miscellaneous**, 57 chapters and 2359 quests in 10 groups. New **Roadmap** chapter with a gate and a trophy per mod chapter. Quests laid out in rows and columns with no crossing links, frames drawn for Ysora around multiblocks and quest families. Drawn backgrounds: French titled panels, Occultism pentacle, Botania bands, small isometric structures in multiblock frames. Era chapters follow one long line to the era milestone, branches above and below. Alchemy has one quest per chemical element. French and English titles and descriptions and a reward for every quest. Completed quests stay completed (ids unchanged).
+- **Fixed**: removed quests for mods not in the pack (Tinkers' Construct, Immersive Petroleum).
+
 ## 0.2.1-alpha (2026-12-13)
 
 Mod compagnon gscore 0.10.14. Minecraft 1.21.1, NeoForge 21.1.268. Retours des premiers joueurs.

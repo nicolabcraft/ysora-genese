@@ -2,7 +2,7 @@ id: hydrosphere
 group: histoire
 icon: immersiveengineering:ingot_steel
 order: 3
-layout: dense
+layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 2 : Hydrosphère", en: "Era 2: Hydrosphere"}
 subtitle: {fr: "Acier, courant et pression", en: "Steel, current and pressure"}
 quests:
@@ -106,9 +106,25 @@ quests:
         - "Four chunks of each. If the sieve is stingy, add a second one: patience can be run in parallel."
     tasks:
       - {type: item, item: exdeorum:nickel_ore_chunk, count: 4}
-      - {type: item, item: exdeorum:lead_ore_chunk, count: 4}
     rewards:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
+
+  - id: nickel_lead_ore_chunk
+    dependencies: [nickel]
+    title: {fr: "Morceau de minerai de plomb", en: "Lead ore chunk"}
+    description:
+      fr:
+        - "Le &emorceau de minerai de plomb&r se récolte avec Ex Deorum, puis se traite pour en tirer le plomb."
+        - ""
+        - "Il en faut quatre : rassemblez-les pour lancer vos premiers circuits de plomb."
+      en:
+        - "The &elead ore chunk&r is gathered with Ex Deorum, then processed to get lead."
+        - ""
+        - "You need four: gather them to start your first lead circuits."
+    tasks:
+      - {type: item, item: exdeorum:lead_ore_chunk, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: coke
     dependencies: [annonce]
@@ -203,10 +219,26 @@ quests:
         - "You want the &eComponents&r blueprint: it holds the recipe for the valve circuit, which the Core demands. Keep a copy."
     tasks:
       - {type: item, item: immersiveengineering:workbench}
-      - {type: item, item: immersiveengineering:blueprint}
     rewards:
       - {type: xp, amount: 30}
       - {type: loot, reward_table: caisse_ere2}
+
+  - id: etabli_blueprint
+    dependencies: [etabli]
+    title: {fr: "Le plan de l'ingénieur", en: "The engineer's blueprint"}
+    description:
+      fr:
+        - "Le &eplan de l'ingénieur&r guide l'établi d'ingénieur pour fabriquer les pièces qu'il connaît."
+        - ""
+        - "Gardez vos plans dans un coffre dédié : vous en aurez besoin pour les étapes suivantes."
+      en:
+        - "The &eengineer's blueprint&r guides the engineer's workbench to craft the pieces it knows."
+        - ""
+        - "Keep your blueprints in a dedicated chest: you will need them for the next steps."
+    tasks:
+      - {type: item, item: immersiveengineering:blueprint}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tubes
     dependencies: [etabli, nickel]

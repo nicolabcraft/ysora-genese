@@ -1,0 +1,403 @@
+id: oritech
+group: technologie
+icon: oritech:energy_pipe
+order: 20
+layout: rows
+title: {fr: "Oritech", en: "Oritech"}
+subtitle: {fr: "Machines lourdes et accélérateur", en: "Heavy machines and the accelerator"}
+quests:
+  - id: intro
+    legacy: "haute_technologie:intro"
+    dependencies: [magnetosphere:tempetes]
+    title: {fr: "Au-delà du métal", en: "Beyond metal"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: oritech:atomic_forge_block
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Le champ magnétique tient. Les électroniques fines n'ont plus peur du soleil, et avec elles reviennent des machines que les Méridiens n'avaient fait que rêver. Ce chapitre est l'étagère du haut."
+        - ""
+        - "&eOritech&r : des usines compactes, qui s'améliorent par modules. &eAlchemistry&r : dissoudre la matière en éléments, la recombiner autrement. &eNuclearCraft&r : accélérateurs et fusion. &eHostile Neural Networks&r : simuler des créatures plutôt que les chasser. &eDraconic Evolution&r : le dernier des grands noyaux."
+        - ""
+        - "Rien ici n'est nécessaire pour finir l'histoire. Tout ici y aide. Les quantités demandées par les chaînes d'usine sont des vrais volumes, pas des compteurs de patience."
+        - ""
+        - "Pour commencer, fabriquez des &etuyaux d'énergie d'Oritech&r : c'est le sang de ses machines."
+      en:
+        - "The magnetic field holds. Fine electronics no longer fear the sun, and with them come back machines the Meridians had only dreamed of. This chapter is the top shelf."
+        - ""
+        - "&eOritech&r: compact factories, improved by modules. &eAlchemistry&r: dissolving matter into elements, recombining it differently. &eNuclearCraft&r: accelerators and fusion. &eHostile Neural Networks&r: simulating creatures rather than hunting them. &eDraconic Evolution&r: the last of the great cores."
+        - ""
+        - "Nothing here is required to finish the story. Everything here helps. The quantities asked for factory chains are real volumes, not patience counters."
+        - ""
+        - "To begin, craft some &eOritech energy pipes&r: the lifeblood of its machines."
+    tasks:
+      - {type: item, item: oritech:energy_pipe, count: 8}
+    rewards:
+      - {type: item, item: gscore:ionic_processor, count: 2}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: or_pulv
+    legacy: "haute_technologie:or_pulv"
+    dependencies: [intro]
+    title: {fr: "Premières machines Oritech", en: "First Oritech machines"}
+    subtitle: {fr: "Tutoriel : pulvérisateur et fonderie", en: "Tutorial: pulverizer and foundry"}
+    icon: oritech:pulverizer_block
+    description:
+      fr:
+        - "Oritech remplace le four et le broyeur par des machines compactes. Le &epulvérisateur&r transforme un minerai en poussière, la &efonderie&r fond et mélange les métaux. Les deux consomment de l'énergie en continu."
+        - ""
+        - "Leur recette demande un circuit à lampes, un composant d'Ysora que le pack ajoute : c'est la porte d'entrée de la marque. Branchez-les avec un &econduit d'énergie&r, ou posez une batterie contre eux."
+      en:
+        - "Oritech replaces the furnace and crusher with compact machines. The &epulverizer&r turns ore into dust, the &efoundry&r melts and mixes metals. Both consume energy continuously."
+        - ""
+        - "Their recipe asks for a valve circuit, an Ysora component added by the pack: it is the mod's gateway. Connect them with an &eenergy conduit&r, or place a battery against them."
+    tasks:
+      - {type: item, item: oritech:pulverizer_block}
+    rewards:
+      - {type: item, item: oritech:energy_pipe, count: 8}
+
+  - id: or_pulv_foundry_block
+    dependencies: [or_pulv]
+    title: {fr: "La fonderie", en: "The foundry"}
+    description:
+      fr:
+        - "La &efonderie&r fond les minerais et les lingots grâce à l'énergie d'Oritech."
+        - ""
+        - "Placez-la près de votre stock de minerais pour garder une chaîne de fusion courte."
+      en:
+        - "The &efoundry&r melts ores and ingots using Oritech energy."
+        - ""
+        - "Place it near your ore stock to keep the smelting chain short."
+    tasks:
+      - {type: item, item: oritech:foundry_block}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_energie
+    legacy: "haute_technologie:or_energie"
+    dependencies: [or_pulv]
+    title: {fr: "Le courant d'Oritech", en: "Oritech power"}
+    subtitle: {fr: "Tutoriel : générateurs et stockage", en: "Tutorial: generators and storage"}
+    icon: oritech:fuel_generator_block
+    description:
+      fr:
+        - "Un &egénérateur à combustible&r brûle un carburant, un &egénérateur de base&r ce qu'on lui donne. Ils se placent contre les machines, ou se relient par &econduit d'énergie&r. Un &ecoffre à énergie&r stocke l'excédent."
+        - ""
+        - "Pour une usine, regroupez-les dans une salle à part, avec le stockage au centre. Un conduit qui se divise trop vite perd de la puissance en route : le plus court chemin est toujours le bon."
+      en:
+        - "A &efuel generator&r burns fuel, a &ebasic generator&r what you give it. They sit against machines, or link through &eenergy conduits&r. An &eenergy storage&r keeps the surplus."
+        - ""
+        - "For a factory, group them in a separate room, with storage in the middle. A conduit that splits too early loses power on the way: the shortest path is always the right one."
+    tasks:
+      - {type: item, item: oritech:fuel_generator_block}
+    rewards:
+      - {type: item, item: mekanism:alloy_reinforced, count: 3}
+
+  - id: or_energie_small_storage_block
+    dependencies: [or_energie]
+    title: {fr: "Stockage d'énergie portable", en: "Portable energy storage"}
+    description:
+      fr:
+        - "Le &estockage d'énergie portable&r garde une réserve de courant que vous emportez avec vous."
+        - ""
+        - "Rechargez-le avant une expédition : vous ne dépendrez pas d'une seule source sur le terrain."
+      en:
+        - "The &eportable energy storage&r keeps a power reserve that you can carry with you."
+        - ""
+        - "Charge it before a trip so you do not depend on a single power source in the field."
+    tasks:
+      - {type: item, item: oritech:small_storage_block}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_energie_energy_pipe
+    dependencies: [or_energie_small_storage_block]
+    title: {fr: "Câble d'énergie", en: "Energy cable"}
+    description:
+      fr:
+        - "Le &ecâble d'énergie&r transporte le courant entre les machines et les sources."
+        - ""
+        - "Reliez chaque machine à votre réseau avec ces câbles, en évitant les boucles inutiles."
+      en:
+        - "The &eenergy cable&r carries power between machines and sources."
+        - ""
+        - "Link each machine to your network with these cables, avoiding useless loops."
+    tasks:
+      - {type: item, item: oritech:energy_pipe, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_addons
+    legacy: "haute_technologie:or_addons"
+    dependencies: [or_energie]
+    title: {fr: "Les modules", en: "The addons"}
+    subtitle: {fr: "Tutoriel : améliorer une machine", en: "Tutorial: upgrading a machine"}
+    icon: oritech:machine_speed_addon
+    description:
+      fr:
+        - "Une machine d'Oritech se transforme avec des &emodules&r. Le module de &evitesse&r accélère le travail, celui d'&eefficacité&r réduit la consommation, celui de &erendement&r augmente la sortie. Chacun a un coût en énergie."
+        - ""
+        - "Le geste exact : posez le module contre la machine (une face libre), ou utilisez un &eextenseur&r pour ajouter des emplacements. Plus il y en a, plus la machine chauffe : les modules ne se cumulent pas sans limite."
+      en:
+        - "An Oritech machine is transformed with &eaddons&r. The &espeed&r addon speeds up work, the &eefficiency&r one cuts consumption, the &eyield&r one raises output. Each has an energy cost."
+        - ""
+        - "The exact motion: place the addon against the machine (a free face), or use an &eextender&r to add slots. The more there are, the hotter the machine runs: addons do not stack without limit."
+    tasks:
+      - {type: item, item: oritech:machine_speed_addon}
+    rewards:
+      - {type: item, item: oritech:machine_speed_addon}
+
+  - id: or_addons_machine_efficiency_addon
+    dependencies: [or_addons]
+    title: {fr: "Module d'efficacité", en: "Efficiency addon"}
+    description:
+      fr:
+        - "Le &emodule d'efficacité&r s'installe dans une machine Oritech pour la rendre plus économe."
+        - ""
+        - "Mettez-le dans les machines qui tournent en continu : c'est là qu'il rapporte le plus."
+      en:
+        - "The &eefficiency addon&r goes into an Oritech machine to make it more economical."
+        - ""
+        - "Put it in the machines that run non-stop, where it pays off the most."
+    tasks:
+      - {type: item, item: oritech:machine_efficiency_addon}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_addons_machine_yield_addon
+    dependencies: [or_addons_machine_efficiency_addon]
+    title: {fr: "Module de rendement", en: "Yield addon"}
+    description:
+      fr:
+        - "Le &emodule de rendement&r rend la production d'une machine plus généreuse."
+        - ""
+        - "Ajoutez-le une fois l'efficacité en place, pour tirer davantage de chaque minerai traité."
+      en:
+        - "The &eyield addon&r makes a machine's output more generous."
+        - ""
+        - "Add it once efficiency is in place, to get more from every ore processed."
+    tasks:
+      - {type: item, item: oritech:machine_yield_addon}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_addons_machine_extender
+    dependencies: [or_addons_machine_yield_addon]
+    title: {fr: "Extension de machine", en: "Machine addon extender"}
+    description:
+      fr:
+        - "L'&eextension de machine&r ajoute des emplacements pour les modules dans une machine Oritech."
+        - ""
+        - "Utile quand vous voulez cumuler efficacité et rendement sur une même machine."
+      en:
+        - "The &emachine addon extender&r adds slots for modules in an Oritech machine."
+        - ""
+        - "Useful when you want both efficiency and yield on one machine."
+    tasks:
+      - {type: item, item: oritech:machine_extender, count: 2}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_centrifugeuse
+    legacy: "haute_technologie:or_centrifugeuse"
+    dependencies: [or_addons]
+    title: {fr: "La centrifugeuse", en: "The centrifuge"}
+    subtitle: {fr: "Tutoriel : séparer les matières", en: "Tutorial: separating matter"}
+    icon: oritech:centrifuge_block
+    description:
+      fr:
+        - "La &ecentrifugeuse&r sépare : un minerai concassé donne ses métaux, un fluide donne ses composants. Elle est la plus lente des machines de la première gamme, parce qu'elle fait un travail que d'autres ne font pas."
+        - ""
+        - "Sa recette demande un circuit à lampes de plus. Avec un &erefroidisseur&r contre elle, elle accepte plus de modules sans surchauffer."
+      en:
+        - "The &ecentrifuge&r separates: a crushed ore gives its metals, a fluid gives its components. It is the slowest of the first range of machines, because it does a job others do not."
+        - ""
+        - "Its recipe asks for another valve circuit. With a &ecooler&r against it, it accepts more addons without overheating."
+    tasks:
+      - {type: item, item: oritech:centrifuge_block}
+    rewards:
+      - {type: item, item: chemlib:iron, count: 8}
+
+  - id: or_centrifugeuse_cooler_block
+    dependencies: [or_centrifugeuse]
+    title: {fr: "Refroidisseur industriel", en: "Industrial chiller"}
+    description:
+      fr:
+        - "Le &erefroidisseur industriel&r sert à refroidir les machines Oritech qui chauffent pendant un travail intensif."
+        - ""
+        - "Placez-le à côté de la centrifugeuse, surtout si elle tourne en permanence."
+      en:
+        - "The &eindustrial chiller&r cools Oritech machines that heat up during intense work."
+        - ""
+        - "Place it next to the centrifuge, especially if it runs all the time."
+    tasks:
+      - {type: item, item: oritech:cooler_block}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: matiere
+    legacy: "haute_technologie:matiere"
+    dependencies: [or_centrifugeuse, alchimie:al_dissolveur]
+    dependency_requirement: one
+    title: {fr: "Séparer la matière", en: "Separating matter"}
+    subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
+    icon: oritech:centrifuge_block
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "&eOritech&r sépare avec une centrifugeuse : concrète, lente, efficace sur les poudres. &eAlchemistry&r sépare avec un dissolveur : plus abstrait, il vous rend des éléments chimiques que vous recomposerez ailleurs."
+        - ""
+        - "Les deux mènent aux mêmes chaînes d'usine plus bas. Choisissez par goût pour la mécanique, ou par ce que vous avez déjà sous la main."
+      en:
+        - "&eOritech&r separates with a centrifuge: concrete, slow, effective on powders. &eAlchemistry&r separates with a dissolver: more abstract, it hands you chemical elements to recompose elsewhere."
+        - ""
+        - "Both lead to the same factory chains below. Choose by taste for the mechanics, or by what you already have at hand."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_ere4}
+
+  - id: or_assembleur
+    legacy: "haute_technologie:or_assembleur"
+    dependencies: [matiere]
+    title: {fr: "L'assembleur d'Oritech", en: "The Oritech assembler"}
+    subtitle: {fr: "Tutoriel : fabrication par machine", en: "Tutorial: machine crafting"}
+    icon: oritech:assembler_block
+    description:
+      fr:
+        - "L'&eassembleur&r fabrique des objets complexes à partir de plusieurs entrées : une bobine, un moteur, une batterie, et il rend un composant. Il sert aussi à créer les &eunités de traitement&r qui nourrissent les chaînes suivantes."
+        - ""
+        - "Sa recette demande un processeur ionique : l'assembleur est la première machine où l'on mélange l'électronique d'Ysora et celle d'Oritech. Alimentez-le avec un conduit pour chaque entrée, pas avec une seule file."
+      en:
+        - "The &eassembler&r crafts complex items from several inputs: a coil, a motor, a battery, and it returns a component. It also makes the &eprocessing units&r that feed the following chains."
+        - ""
+        - "Its recipe asks for an ionic processor: the assembler is the first machine where Ysora's electronics and Oritech's are mixed. Feed it with one conduit per input, not a single queue."
+    tasks:
+      - {type: item, item: oritech:assembler_block}
+    rewards:
+      - {type: item, item: oritech:magnetic_coil, count: 4}
+
+  - id: or_assembleur_processing_unit
+    dependencies: [or_assembleur]
+    title: {fr: "Unité de traitement", en: "Processing unit"}
+    description:
+      fr:
+        - "L'&eunité de traitement&r est un composant de base des machines avancées d'Oritech."
+        - ""
+        - "Vous en fabriquerez plusieurs : rassemblez assez de matériaux avant de lancer l'assemblage."
+      en:
+        - "The &eprocessing unit&r is a core component of advanced Oritech machines."
+        - ""
+        - "You will craft several: gather enough materials before starting the assembly."
+    tasks:
+      - {type: item, item: oritech:processing_unit, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_atome
+    legacy: "haute_technologie:or_atome"
+    dependencies: [or_assembleur]
+    title: {fr: "La forge atomique", en: "The atomic forge"}
+    subtitle: {fr: "Tutoriel : forge et bras laser", en: "Tutorial: forge and laser arm"}
+    icon: oritech:atomic_forge_block
+    description:
+      fr:
+        - "La &eforge atomique&r crée des matériaux que le feu seul ne fait pas : l'adamant, le duratium, l'énergite. Un &ebras laser&r posé à côté lui fournit l'énergie de fusion, et c'est lui qui décide de la vitesse."
+        - ""
+        - "Deux recettes de la chaîne demandent un processeur ionique chacune : la forge et le bras. L'ensemble est la porte vers l'équipement d'Oritech : armure exo, jetpack, outils. Vous ne le ferez pas en une soirée."
+      en:
+        - "The &eatomic forge&r creates materials fire alone does not make: adamant, duratium, energite. A &elaser arm&r placed next to it supplies the fusion energy, and it sets the speed."
+        - ""
+        - "Two recipes in the chain ask for an ionic processor each: the forge and the arm. The whole is the gateway to Oritech's gear: exo armour, jetpack, tools. You will not do it in an evening."
+    tasks:
+      - {type: item, item: oritech:atomic_forge_block}
+    rewards:
+      - {type: item, item: oritech:adamant_ingot, count: 4}
+      - {type: xp, amount: 60}
+
+  - id: or_atome_laser_arm_block
+    dependencies: [or_atome]
+    title: {fr: "Bras laser enderique", en: "Enderic laser arm"}
+    description:
+      fr:
+        - "Le &ebras laser enderique&r casse les blocs dans une zone que vous définissez."
+        - ""
+        - "Réglez sa zone avec soin : il casse tout ce qui s'y trouve."
+      en:
+        - "The &eenderic laser arm&r breaks blocks inside an area you set."
+        - ""
+        - "Set its area with care: it breaks everything inside it."
+    tasks:
+      - {type: item, item: oritech:laser_arm_block}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: or_usine
+    legacy: "haute_technologie:or_usine"
+    dependencies: [or_atome]
+    title: {fr: "La chaîne d'unités", en: "The unit chain"}
+    subtitle: {fr: "Usine : 32 unités et 16 supraconducteurs", en: "Factory: 32 units and 16 superconductors"}
+    icon: oritech:processing_unit
+    shape: ysora_console_hex
+    size: 1.5
+    description:
+      fr:
+        - "Trente-deux &eunités de traitement&r et seize &esupraconducteurs&r. Chaque unité demande plusieurs étapes (fil, silicium, résine), chaque supraconducteur une forge et un refroidissement. À la main, vous perdriez la journée."
+        - ""
+        - "Montez une ligne : pulvérisateur, fonderie, assembleur, chacun relié au suivant par conduit. Quand le premier lot sort sans que vous touchiez rien, vous avez une usine Oritech."
+      en:
+        - "Thirty-two &eprocessing units&r and sixteen &esuperconductors&r. Each unit needs several steps (wire, silicon, resin), each superconductor a forge and cooling. By hand, you would lose the day."
+        - ""
+        - "Build a line: pulverizer, foundry, assembler, each linked to the next by conduit. When the first batch comes out without you touching anything, you have an Oritech factory."
+    tasks:
+      - {type: item, item: oritech:processing_unit, count: 32}
+    rewards:
+      - {type: item, item: oritech:advanced_computing_engine, count: 2}
+      - {type: item, item: oritech:duratium_ingot, count: 4}
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: or_usine_superconductor
+    dependencies: [or_usine]
+    title: {fr: "Supraconducteur", en: "Superconductor"}
+    description:
+      fr:
+        - "Le &esupraconducteur&r est un matériau de haute technologie, utilisé dans les machines les plus avancées d'Oritech."
+        - ""
+        - "Vous en aurez besoin en quantité : lancez sa production dès que la chaîne d'unités tourne."
+      en:
+        - "The &esuperconductor&r is a high-tech material used in the most advanced Oritech machines."
+        - ""
+        - "You will need a lot of it: start producing it as soon as the unit chain runs."
+    tasks:
+      - {type: item, item: oritech:superconductor, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: convergence
+    legacy: "haute_technologie:convergence"
+    dependencies: [or_usine, nuclearcraft:fusion, nuclearcraft:nc_usine, hostilenetworks:hnn_usine, draconic_evolution:de_reacteur]
+    title: {fr: "Convergence", en: "Convergence"}
+    subtitle: {fr: "Fin de la branche", en: "End of the branch"}
+    icon: gscore:synthesis_core
+    shape: ysora_console_hex
+    size: 2
+    description:
+      fr:
+        - "Vous avez monté cinq arsenaux : des machines qui s'améliorent, des éléments qui se recomposent, des particules qui se heurtent, des créatures qu'on simule, un dragon qu'on a fini par comprendre."
+        - ""
+        - "Je ne peux pas vous dire lequel sauvera Ysora. Je peux dire qu'avec tout cela, le Cœur n'a plus de raison de dire non. Merci d'avoir cherché plus loin que ce que j'avais écrit."
+      en:
+        - "You have built five arsenals: machines that improve, elements that recompose, particles that collide, creatures that are simulated, a dragon that you have finally understood."
+        - ""
+        - "I cannot tell you which will save Ysora. I can say that with all this, the Core has no reason left to say no. Thank you for looking further than what I had written."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: gscore:ionic_processor, count: 4}
+      - {type: xp_levels, amount: 20}
+      - {type: loot, reward_table: caisse_ere6}

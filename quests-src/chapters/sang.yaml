@@ -2,10 +2,12 @@ id: sang
 group: resonance
 icon: evilcraft:blood_infuser
 order: 6
-title: {fr: "Sang et reliques", en: "Blood and relics"}
+title: {fr: "EvilCraft", en: "EvilCraft"}
 subtitle: {fr: "EvilCraft, Reliquary Reincarnations", en: "EvilCraft, Reliquary Reincarnations"}
 quests:
   - id: intro
+    x: -4
+    y: 0.5
     dependencies: [magnetosphere:nether]
     title: {fr: "Le prix du pouvoir", en: "The price of power"}
     subtitle: {fr: "Introduction", en: "Introduction"}
@@ -30,12 +32,13 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: gemme
+    x: 0
+    y: 0
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "La gemme sombre", en: "The dark gem"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
     icon: evilcraft:dark_gem
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "La &egemme sombre&r se tire d'un minerai du Manteau. Son éclat est la monnaie de toutes les machines d'EvilCraft."
@@ -48,6 +51,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_vengeance_ring
+    x: -1
+    y: -0.5
     dependencies: [gemme]
     title: {fr: "L'anneau de vengeance", en: "The vengeance ring"}
     description:
@@ -63,6 +68,8 @@ quests:
       - {type: item, item: evilcraft:dark_gem_crushed, count: 8}
 
   - id: evilcraft_weather_container
+    x: 1
+    y: -0.5
     dependencies: [gemme]
     title: {fr: "Le contenant de météo", en: "The weather container"}
     description:
@@ -78,9 +85,10 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4}
 
   - id: evilcraft_eternal_water
+    x: 1
+    y: -1.5
     dependencies: [evilcraft_weather_container]
     title: {fr: "L'eau éternelle", en: "Eternal water"}
-    size: 0.5
     description:
       fr:
         - "Un contenant rempli de pluie, entouré de vitres et posé sur un bloc sombre : vous obtenez une &esource d'eau infinie&r. Elle simplifie les fermes, les cuves et les refroidissements."
@@ -93,9 +101,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_vengeance_focus
+    x: -2
+    y: -1
     dependencies: [evilcraft_vengeance_ring]
     title: {fr: "Le focus de vengeance", en: "The vengeance focus"}
-    size: 0.5
     description:
       fr:
         - "Le &efocus&r se fabrique autour de l'anneau, avec du fer et des gemmes broyées. Un clic droit lance un rayon qui fige les esprits de vengeance : de quoi les contenir avant de les finir."
@@ -108,12 +117,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: extracteur
+    x: 1
+    y: 0.5
     dependencies: [gemme]
     title: {fr: "L'extracteur de sang", en: "The blood extractor"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: evilcraft:blood_infuser
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "L'&eextracteur&r recueille le sang des créatures proches. Le &einfuseur&r le transforme en objets utiles."
@@ -121,17 +130,36 @@ quests:
         - "The &eextractor&r gathers blood from nearby creatures. The &einfuser&r turns it into useful items."
     tasks:
       - {type: item, item: evilcraft:blood_extractor}
-      - {type: item, item: evilcraft:blood_infuser}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_magie_ere4}
 
+  - id: extracteur_blood_infuser
+    x: 6
+    y: 1.5
+    dependencies: [evilcraft_blood_infusion_core]
+    title: {fr: "L'infuseur de sang", en: "The blood infuser"}
+    description:
+      fr:
+        - "L'&einfuseur de sang&r imprègne des objets de sang pour leur donner des propriétés nouvelles."
+        - ""
+        - "Alimentez-le en sang par un tuyau et placez l'objet à transformer. C'est l'atelier central d'EvilCraft."
+      en:
+        - "The &eblood infuser&r soaks items in blood to give them new properties."
+        - ""
+        - "Feed it blood through a pipe and place the item to transform. It is EvilCraft's central workshop."
+    tasks:
+      - {type: item, item: evilcraft:blood_infuser}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: bouteille
-    dependencies: [extracteur]
+    x: 0
+    y: 1
+    dependencies: [gemme]
     optional: true
     title: {fr: "Le coffre d'éternité", en: "The eternal box"}
     icon: evilcraft:box_of_eternal_closure
-    size: 0.5
     description:
       fr:
         - "Le Une &eorbe de sang&r stocke du sang pour la route. Le &ecoffreecoffre d'éternité&r garde un objet à l'abri de la mort."
@@ -143,41 +171,9 @@ quests:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
       - {type: loot, reward_table: caisse_magie_ere4}
 
-  - id: tome
-    dependencies: [intro]
-    title: {fr: "Le tome d'alkahestrie", en: "The alkahestry tome"}
-    icon: reliquary:alkahestry_tome
-    shape: octagon
-    description:
-      fr:
-        - "Le &etome d'alkahestrie&r transmute la redstone et la poudre en quantités qui ne devraient pas exister. Reliquary commence par lui."
-      en:
-        - "The &ealkahestry tome&r transmutes redstone and powder in quantities that should not exist. Reliquary starts with it."
-    tasks:
-      - {type: item, item: reliquary:alkahestry_tome}
-    rewards:
-      - {type: item, item: malum:arcane_charcoal, count: 4, random_bonus: 2}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
-  - id: reliques
-    dependencies: [tome]
-    optional: true
-    title: {fr: "Reliques d'expédition", en: "Expedition relics"}
-    icon: reliquary:mercy_cross
-    size: 0.5
-    description:
-      fr:
-        - "La &ecroix de miséricorde&r, la &eplume angélique&r, le &emédaillon du héros&r : des reliques qui valent une sortie. Une à la fois."
-      en:
-        - "The &emercy cross&r, the &eangelic feather&r, the &ehero medallion&r: relics worth a trip. One at a time."
-    tasks:
-      - {type: item, item: reliquary:mercy_cross}
-      - {type: item, item: reliquary:angelic_feather}
-    rewards:
-      - {type: xp, amount: 60}
-      - {type: loot, reward_table: caisse_magie_ere4}
-
   - id: pomme
+    x: 0
+    y: -1
     dependencies: [gemme]
     title: {fr: "Pomme assombrie", en: "Darkened apple"}
     icon: evilcraft:darkened_apple
@@ -198,7 +194,9 @@ quests:
       - {type: item, item: "evilcraft:dark_gem", count: 4}
 
   - id: livre_ombres
-    dependencies: [gemme]
+    x: -1
+    y: -1.5
+    dependencies: [pomme]
     title: {fr: "Les origines des ténèbres", en: "Origins of Darkness"}
     icon: evilcraft:origins_of_darkness
     description:
@@ -217,6 +215,8 @@ quests:
       - {type: item, item: "evilcraft:dark_gem", count: 2}
 
   - id: sang_seau
+    x: 1
+    y: 1.5
     dependencies: [extracteur]
     title: {fr: "Sang en bouteille", en: "Bottled blood"}
     icon: evilcraft:bucket_blood
@@ -237,6 +237,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_dark_tank
+    x: 1
+    y: 2.5
     dependencies: [sang_seau]
     title: {fr: "Le réservoir sombre", en: "The dark tank"}
     icon: evilcraft:dark_tank
@@ -254,7 +256,10 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4}
 
   - id: sang_dur
-    dependencies: [extracteur]
+    x: 3
+    y: 1.5
+    dependencies: [sang_seau]
+    hidden_lines: [sang_seau]
     title: {fr: "Sang durci", en: "Hardened blood"}
     icon: evilcraft:hardened_blood
     description:
@@ -273,7 +278,9 @@ quests:
       - {type: item, item: "evilcraft:hardened_blood", count: 8}
 
   - id: orbe_sang
-    dependencies: [extracteur]
+    x: 5.5
+    y: 2.5
+    dependencies: [extracteur_blood_infuser]
     title: {fr: "Orbe de sang", en: "Blood orb"}
     icon: evilcraft:blood_orb_filled
     description:
@@ -292,11 +299,12 @@ quests:
       - {type: item, item: "evilcraft:dark_gem", count: 4}
 
   - id: sceptre
-    dependencies: [extracteur]
+    x: 6.5
+    y: 2.5
+    dependencies: [orbe_sang]
     optional: true
     title: {fr: "Le sceptre du tonnerre", en: "Sceptre of thunder"}
     icon: evilcraft:sceptre_of_thunder
-    size: 0.5
     description:
       fr:
         - "Le &esceptre du tonnerre&r appelle la foudre à la demande. Il consomme un conteneur de météo orageuse à chaque coup : gardez-en quelques-uns sur vous."
@@ -313,10 +321,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: promesses
-    dependencies: [extracteur]
+    x: 6
+    y: 0
+    dependencies: [extracteur_blood_infuser]
     title: {fr: "Les promesses", en: "Promises"}
     icon: evilcraft:promise_speed_0
-    shape: octagon
     description:
       fr:
         - "Les &epromesses&r améliorent l'infuseur, l'extracteur ou l'accumulateur en échange de ténèbres : vitesse, efficacité, niveau. Chaque palier supérieur coûte plus cher que le précédent."
@@ -335,11 +344,13 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: accumulateur
+    x: 2.5
+    y: 0.5
+    hidden_lines: [promesses]
     dependencies: [promesses]
     optional: true
     title: {fr: "L'accumulateur sanguin", en: "The sanguinary accumulator"}
     icon: evilcraft:sanguinary_environmental_accumulator
-    size: 0.5
     description:
       fr:
         - "L'&eaccumulateur d'environnement sanguin&r change la météo, le temps ou la matière des blocs autour de lui avec des cœurs d'accumulation. Un accumulateur à la lisière de la serre règle la pluie pour vous."
@@ -358,9 +369,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_sanguinary_pedestal_1
-    dependencies: [accumulateur]
+    x: 5
+    y: -0.5
+    dependencies: [gemme]
+    hidden_lines: [gemme]
     title: {fr: "Un piédestal sanguinaire amélioré", en: "An upgraded sanguinary pedestal"}
-    size: 0.5
     description:
       fr:
         - "Le second palier de &epiédestal sanguinaire&r tire plus de sang des taches alentour, grâce aux gemmes de puissance. Un seul suffit pour un enclos de monstres bien tenu."
@@ -372,24 +385,234 @@ quests:
       - {type: item, item: evilcraft:dark_power_gem, count: 4}
       - {type: loot, reward_table: caisse_magie_ere4}
 
-  - id: croix_reliquaire
-    dependencies: [tome]
-    optional: true
-    title: {fr: "Croix de la miséricorde", en: "Mercy cross"}
-    icon: reliquary:mercy_cross
-    size: 0.5
+  - id: evilcraft_piercing_vengeance_focus
+    x: -2
+    y: 0
+    dependencies: [evilcraft_vengeance_focus]
+    title: {fr: "Le focus de vengeance perçante", en: "The piercing vengeance focus"}
     description:
       fr:
-        - "La &ecroix de la miséricorde&r frappe les morts-vivants avec une force sacrée. Plus propre que l'épée de lumière, elle est une bonne arme de départ face aux zombies de nuit."
+        - "Le &efocus de vengeance perçante&r est un objet rituel qui vise les esprits de vengeance."
         - ""
-        - "Un petit sort d'alkahestie finit de la rendre utile."
+        - "Fabriquez-le puis gardez-le sous la main : il sert à récupérer l'essence qui suit."
       en:
-        - "The &emercy cross&r strikes the undead with sacred force. Cleaner than a light sword, it is a good starter weapon against night zombies."
+        - "The &epiercing vengeance focus&r is a ritual item that targets vengeance spirits."
         - ""
-        - "A small alkahestry spell finishes making it useful."
+        - "Craft it and keep it handy: it is used to get the essence that follows."
     tasks:
-      - {type: item, item: "reliquary:mercy_cross"}
+      - {type: item, item: evilcraft:piercing_vengeance_focus}
     rewards:
-      - {type: xp, amount: 40}
-      - {type: item, item: "reliquary:glowing_water", count: 2}
-      - {type: loot, reward_table: caisse_magie_ere4}
+      - {type: item, item: minecraft:end_crystal, count: 4}
+
+  - id: evilcraft_vengeance_essence_materialized
+    x: -1
+    y: 1.5
+    dependencies: [evilcraft_vengeance_essence]
+    title: {fr: "L'essence de vengeance matérialisée", en: "Materialized vengeance essence"}
+    description:
+      fr:
+        - "L'&eessence de vengeance matérialisée&r donne un corps solide à l'énergie des esprits de vengeance."
+        - ""
+        - "Conservez-la précieusement : on s'en sert pour des objets rares."
+      en:
+        - "&eMaterialized vengeance essence&r gives a solid body to the energy of vengeance spirits."
+        - ""
+        - "Store it carefully: it is used for rare items."
+    tasks:
+      - {type: item, item: evilcraft:vengeance_essence_materialized}
+    rewards:
+      - {type: item, item: evilcraft:dark_gem_crushed, count: 8, random_bonus: 16}
+
+  - id: evilcraft_vengeance_essence
+    x: -1
+    y: 0.5
+    dependencies: [evilcraft_piercing_vengeance_focus]
+    title: {fr: "L'essence de vengeance", en: "Vengeance essence"}
+    description:
+      fr:
+        - "L'&eessence de vengeance&r est la matière brute des esprits de vengeance."
+        - ""
+        - "Récupérez-la avec soin et passez ensuite à sa version matérialisée."
+      en:
+        - "&eVengeance essence&r is the raw matter of vengeance spirits."
+        - ""
+        - "Collect it with care and move on to its materialized version."
+    tasks:
+      - {type: item, item: evilcraft:vengeance_essence}
+    rewards:
+      - {type: item, item: evilcraft:vengeance_essence, random_bonus: 3}
+
+  - id: evilcraft_promise_tier_2
+    x: 7
+    y: 0.5
+    dependencies: [extracteur_blood_infuser]
+    title: {fr: "La promesse de ténacité II", en: "Promise of tenacity II"}
+    description:
+      fr:
+        - "La &epromesse de ténacité II&r est le deuxième niveau d'un objet qui se fabrique dans l'infuseur de sang."
+        - ""
+        - "Elle demande plus de sang et de matière que la première. Vérifiez vos réserves avant de lancer l'infusion."
+      en:
+        - "The &epromise of tenacity II&r is the second tier of an item made in the blood infuser."
+        - ""
+        - "It needs more blood and material than the first. Check your supplies before starting the infusion."
+    tasks:
+      - {type: item, item: evilcraft:promise_tier_2}
+    rewards:
+      - {type: item, item: evilcraft:promise_tier_2}
+
+  - id: evilcraft_promise_tier_3
+    x: 7
+    y: -0.5
+    dependencies: [evilcraft_promise_tier_2]
+    title: {fr: "La promesse de ténacité III", en: "Promise of tenacity III"}
+    description:
+      fr:
+        - "La &epromesse de ténacité III&r est le troisième niveau, le plus exigeant, de cette série."
+        - ""
+        - "Elle ouvre les recettes les plus avancées de l'infuseur. Prévoyez beaucoup de sang."
+      en:
+        - "The &epromise of tenacity III&r is the third and most demanding tier of this series."
+        - ""
+        - "It opens the most advanced recipes of the infuser. Plan for plenty of blood."
+    tasks:
+      - {type: item, item: evilcraft:promise_tier_3}
+    rewards:
+      - {type: item, item: evilcraft:promise_tier_3}
+
+  - id: evilcraft_dark_power_gem
+    x: 2
+    y: 1.5
+    dependencies: [sang_seau]
+    title: {fr: "La gemme de pouvoir sombre", en: "The dark power gem"}
+    description:
+      fr:
+        - "La &egemme de pouvoir sombre&r concentre l'énergie d'EvilCraft dans un petit cristal."
+        - ""
+        - "Elle entre dans la fabrication du noyau d'infusion de sang. Faites-en quelques-unes d'avance."
+      en:
+        - "The &edark power gem&r concentrates EvilCraft's energy in a small crystal."
+        - ""
+        - "It goes into making the blood infusion core. Make a few in advance."
+    tasks:
+      - {type: item, item: evilcraft:dark_power_gem}
+    rewards:
+      - {type: item, item: evilcraft:dark_power_gem, random_bonus: 7}
+
+  - id: evilcraft_garmonbozia
+    x: -2
+    y: 1
+    dependencies: [evilcraft_vengeance_essence_materialized]
+    title: {fr: "La garmonbozia", en: "Garmonbozia"}
+    description:
+      fr:
+        - "La &egarmonbozia&r est une matière rare née de l'essence de vengeance matérialisée."
+        - ""
+        - "Gardez-la pour les recettes les plus précieuses d'EvilCraft. Elle ne se gaspille pas."
+      en:
+        - "&eGarmonbozia&r is a rare matter born of materialized vengeance essence."
+        - ""
+        - "Save it for EvilCraft's most precious recipes. It is not to be wasted."
+    tasks:
+      - {type: item, item: evilcraft:garmonbozia}
+    rewards:
+      - {type: item, item: evilcraft:vengeance_essence_materialized, random_bonus: 7}
+
+  - id: evilcraft_blood_infusion_core
+    x: 4.5
+    y: 1.5
+    dependencies: [evilcraft_dark_power_gem, sang_dur]
+    hidden_lines: [evilcraft_dark_power_gem]
+    title: {fr: "Le noyau d'infusion de sang", en: "The blood infusion core"}
+    description:
+      fr:
+        - "Le &enoyau d'infusion de sang&r est le composant central de l'infuseur de sang."
+        - ""
+        - "Il demande une gemme de pouvoir sombre et du sang durci. Fabriquez-le avant de bâtir l'infuseur."
+      en:
+        - "The &eblood infusion core&r is the central component of the blood infuser."
+        - ""
+        - "It requires a dark power gem and hardened blood. Craft it before building the infuser."
+    tasks:
+      - {type: item, item: evilcraft:blood_infusion_core}
+    rewards:
+      - {type: item, item: evilcraft:blood_infusion_core, random_bonus: 3}
+
+  - id: evilcraft_blood_chest
+    x: 3
+    y: 2.5
+    dependencies: [evilcraft_blood_infusion_core]
+    title: {fr: "Le coffre de sang", en: "The blood chest"}
+    description:
+      fr:
+        - "Le &ecoffre de sang&r est un coffre au style EvilCraft, qui se fabrique avec le noyau d'infusion."
+        - ""
+        - "Posez-le dans votre repaire : il range vos affaires avec une touche sinistre."
+      en:
+        - "The &eblood chest&r is an EvilCraft-style chest, crafted with the infusion core."
+        - ""
+        - "Place it in your lair: it stores your belongings with a sinister touch."
+    tasks:
+      - {type: item, item: evilcraft:blood_chest}
+    rewards:
+      - {type: item, item: evilcraft:bucket_blood}
+
+  - id: evilcraft_spirit_reanimator
+    x: 0
+    y: 2.5
+    dependencies: [bouteille]
+    title: {fr: "Le réanimateur d'esprit", en: "The spirit reanimator"}
+    description:
+      fr:
+        - "Le &eréanimateur d'esprit&r rend vie à un esprit qui avait été capturé."
+        - ""
+        - "Installez-le dans une pièce isolée et fermée : ce qu'il réveille peut mal tourner."
+      en:
+        - "The &espirit reanimator&r brings a captured spirit back to life."
+        - ""
+        - "Install it in an isolated, closed room: what it wakes may turn nasty."
+    tasks:
+      - {type: item, item: evilcraft:spirit_reanimator}
+    rewards:
+      - {type: item, item: minecraft:egg, count: 8, random_bonus: 8}
+
+  - id: evilcraft_condensed_blood
+    x: 5
+    y: 0.5
+    dependencies: [extracteur_blood_infuser]
+    title: {fr: "Le sang condensé", en: "Condensed blood"}
+    description:
+      fr:
+        - "Le &esang condensé&r est du sang concentré sous forme solide, facile à ranger et à transporter."
+        - ""
+        - "On l'obtient avec l'infuseur de sang. Gardez-en pour vos recettes à venir."
+      en:
+        - "&eCondensed blood&r is blood concentrated in solid form, easy to store and carry."
+        - ""
+        - "It is obtained with the blood infuser. Keep some for your coming recipes."
+    tasks:
+      - {type: item, item: evilcraft:condensed_blood}
+    rewards:
+      - {type: item, item: evilcraft:condensed_blood, random_bonus: 3}
+
+  - id: custommachinery_custom_machine_item
+    x: 2.5
+    y: -2
+    shape: ysora_console_hex
+    size: 1.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le prix du pouvoir", en: "The price of power"}
+    description:
+      fr:
+        - "Vous avez payé en sang le droit de bâtir votre propre machine : la &emachine personnalisée&r est à vous."
+        - ""
+        - "Sa fonction dépend de sa configuration. Posez-la et voyez ce qu'elle sait faire."
+      en:
+        - "You paid in blood for the right to build your own machine: the &ecustom machine&r is yours."
+        - ""
+        - "Its function depends on its configuration. Place it and see what it can do."
+    tasks:
+      - {type: item, item: custommachinery:custom_machine_item}
+    rewards:
+      - {type: xp, amount: 15}

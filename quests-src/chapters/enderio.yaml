@@ -2,6 +2,7 @@ id: enderio
 group: technologie
 icon: enderio:alloy_smelter
 order: 8
+layout: rows
 title: {fr: "Ender IO", en: "Ender IO"}
 subtitle: {fr: "Alliages, conduits, condensateurs, âmes", en: "Alloys, conduits, capacitors, souls"}
 quests:
@@ -43,9 +44,25 @@ quests:
         - "The &ealloy smelter&r fuses two metals into one. The &eenergetic alloy&r is the base of conduits and capacitors."
     tasks:
       - {type: item, item: enderio:alloy_smelter}
-      - {type: item, item: enderio:energetic_alloy_ingot}
     rewards:
       - {type: item, item: farmersdelight:rich_soil, count: 4, random_bonus: 2}
+
+  - id: alliages_energetic_alloy_ingot
+    dependencies: [alliages]
+    title: {fr: "Lingot d'alliage énergétique", en: "Energetic alloy ingot"}
+    description:
+      fr:
+        - "Le &elingot d'alliage énergétique&r se fond au four à alliages à partir de poudres de minerai."
+        - ""
+        - "C'est le premier alliage de la chaîne d'Ender IO : fabriquez-le tôt pour les conduits et les machines."
+      en:
+        - "The &eenergetic alloy ingot&r is smelted in the alloy furnace from ore dusts."
+        - ""
+        - "It is the first alloy of the Ender IO chain, worth making early for conduits and machines."
+    tasks:
+      - {type: item, item: enderio:energetic_alloy_ingot}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: broyeur
     dependencies: [alliages]
@@ -77,10 +94,42 @@ quests:
         - "You tune them with the &econduit probe&r."
     tasks:
       - {type: item, item: enderio:conduit, count: 8}
-      - {type: item, item: enderio:conduit_binder}
-      - {type: item, item: enderio:conduit_probe}
     rewards:
       - {type: item, item: immersiveengineering:ingot_lead, count: 4, random_bonus: 2}
+
+  - id: conduits_conduit_binder
+    dependencies: [conduits]
+    title: {fr: "Liant pour conduits", en: "Conduit binder"}
+    description:
+      fr:
+        - "Le &eliant pour conduits&r sert à fabriquer les conduits d'Ender IO."
+        - ""
+        - "Préparez-en assez avant de vous lancer dans les réseaux de conduits."
+      en:
+        - "The &econduit binder&r is used to craft Ender IO conduits."
+        - ""
+        - "Prepare enough before you start building conduit networks."
+    tasks:
+      - {type: item, item: enderio:conduit_binder}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: conduits_conduit_probe
+    dependencies: [conduits_conduit_binder]
+    title: {fr: "Sonde de conduit", en: "Conduit probe"}
+    description:
+      fr:
+        - "La &esonde de conduit&r se pose sur un conduit pour surveiller ce qu'il transporte."
+        - ""
+        - "Utilisez-la pour vérifier vos tuyaux avant d'y brancher une machine."
+      en:
+        - "The &econduit probe&r attaches to a conduit to monitor what it carries."
+        - ""
+        - "Use it to check your pipes before connecting a machine to them."
+    tasks:
+      - {type: item, item: enderio:conduit_probe}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: condensateurs
     dependencies: [conduits]
@@ -113,9 +162,25 @@ quests:
         - "The &ephotovoltaic panel&r and the &eStirling generator&r produce without fossil fuel. Ysora's solar storms work against the first."
     tasks:
       - {type: item, item: enderio:energetic_photovoltaic_module}
-      - {type: item, item: enderio:stirling_generator}
     rewards:
       - {type: item, item: mekanism:ingot_osmium, count: 6, random_bonus: 3}
+
+  - id: soleil_stirling_generator
+    dependencies: [soleil]
+    title: {fr: "Générateur Stirling", en: "Stirling generator"}
+    description:
+      fr:
+        - "Le &egénérateur Stirling&r produit de l'énergie à partir de la chaleur, du soleil ou du feu selon l'installation."
+        - ""
+        - "Mettez-le en place dès que vous avez une source de chaleur stable."
+      en:
+        - "The &estirling generator&r makes power from heat, from sunlight or fire depending on the setup."
+        - ""
+        - "Build it as soon as you have a steady heat source."
+    tasks:
+      - {type: item, item: enderio:stirling_generator}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: cuve
     dependencies: [conduits]
@@ -128,9 +193,25 @@ quests:
         - "The &etank&r holds a fluid, the &evat&r ferments and mixes liquids. For brewing as for Ender IO recipes."
     tasks:
       - {type: item, item: enderio:fluid_tank}
-      - {type: item, item: enderio:vat}
     rewards:
       - {type: item, item: minecraft:bone_meal, count: 16, random_bonus: 8}
+
+  - id: cuve_vat
+    dependencies: [cuve]
+    title: {fr: "La cuve", en: "The vat"}
+    description:
+      fr:
+        - "La &ecuve&r traite des liquides dans plusieurs réservoirs pour fabriquer ses recettes."
+        - ""
+        - "Préparez vos réservoirs avant de la poser : elle en a besoin pour travailler."
+      en:
+        - "The &evat&r processes liquids across several tanks to make its recipes."
+        - ""
+        - "Prepare your tanks before placing it: it needs them to work."
+    tasks:
+      - {type: item, item: enderio:vat}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: ames
     dependencies: [alliages, eveil:decode]
@@ -143,10 +224,26 @@ quests:
         - "&eSoularium&r is forged with souls. The &esoul binder&r traps them; a captured creature can then be summoned in a spawner."
     tasks:
       - {type: item, item: enderio:soularium_ingot}
-      - {type: item, item: enderio:soul_binder}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: ames_soul_binder
+    dependencies: [ames]
+    title: {fr: "Lieur d'âme", en: "Soul binder"}
+    description:
+      fr:
+        - "Le &elieur d'âme&r fixe une âme dans un objet, pour les pièces qui en demandent une."
+        - ""
+        - "Il consomme du soularium : rassemblez-en avant d'essayer."
+      en:
+        - "The &esoul binder&r binds a soul into an item, for the pieces that need one."
+        - ""
+        - "It uses soularium: gather some before you try."
+    tasks:
+      - {type: item, item: enderio:soul_binder}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: xp
     dependencies: [ames]
@@ -178,10 +275,26 @@ quests:
         - "Make a stock, it goes into almost every machine that follows."
     tasks:
       - {type: item, item: enderio:dark_steel_ingot, count: 4}
-      - {type: item, item: enderio:dark_steel_bars, count: 4}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: enderio:dark_steel_ingot, count: 4}
+
+  - id: acier_noir_dark_steel_bars
+    dependencies: [acier_noir]
+    title: {fr: "Barres d'acier sombre", en: "Dark steel bars"}
+    description:
+      fr:
+        - "Les &ebarres d'acier sombre&r sont des barres solides, fabriquées à partir d'acier noir."
+        - ""
+        - "Quatre suffisent pour cette étape : gardez-en de côté pour les protections."
+      en:
+        - "The &edark steel bars&r are sturdy bars made from dark steel."
+        - ""
+        - "Four are enough for this step: keep some aside for protection."
+    tasks:
+      - {type: item, item: enderio:dark_steel_bars, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: station_agricole
     dependencies: [conduits]
@@ -254,7 +367,23 @@ quests:
         - "Set their range and filter with care: their zone covers a large area."
     tasks:
       - {type: item, item: enderio:attractor_obelisk}
-      - {type: item, item: enderio:aversion_obelisk}
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 4}
       - {type: loot, reward_table: caisse_ere5}
+
+  - id: obelisques_aversion_obelisk
+    dependencies: [obelisques]
+    title: {fr: "Obélisque d'aversion", en: "Aversion obelisk"}
+    description:
+      fr:
+        - "L'&eobélisque d'aversion&r éloigne les créatures hostiles dans une zone autour de lui."
+        - ""
+        - "Placez-le près de votre base ou de vos champs : il protège sans attirer l'attention."
+      en:
+        - "The &eaversion obelisk&r pushes hostile mobs away within an area around it."
+        - ""
+        - "Place it near your base or your fields: it guards them without drawing attention."
+    tasks:
+      - {type: item, item: enderio:aversion_obelisk}
+    rewards:
+      - {type: xp, amount: 15}

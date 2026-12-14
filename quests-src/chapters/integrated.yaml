@@ -2,7 +2,8 @@ id: integrated
 group: technologie
 icon: integrateddynamics:logic_programmer
 order: 9
-title: {fr: "Réseau logique", en: "Logic network"}
+layout: rows
+title: {fr: "Integrated Dynamics", en: "Integrated Dynamics"}
 subtitle: {fr: "Integrated Dynamics, tunnels, terminaux, scripts", en: "Integrated Dynamics, tunnels, terminals, scripts"}
 quests:
   - id: intro
@@ -43,9 +44,25 @@ quests:
         - "Lay &elogic cables&r, then a &elogic programmer&r: the screen where variables are composed."
     tasks:
       - {type: item, item: integrateddynamics:cable, count: 8}
-      - {type: item, item: integrateddynamics:logic_programmer}
     rewards:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
+
+  - id: cable_logic_programmer
+    dependencies: [cable]
+    title: {fr: "Programmeur logique", en: "Logic programmer"}
+    description:
+      fr:
+        - "Le &eprogrammeur logique&r sert à écrire les règles qui agissent sur le réseau du câble logique."
+        - ""
+        - "Commencez par une règle simple, vérifiez son effet, puis ajoutez-en d'autres."
+      en:
+        - "The &elogic programmer&r is used to write the rules that act on the logic cable network."
+        - ""
+        - "Start with one simple rule, check its effect, then add more."
+    tasks:
+      - {type: item, item: integrateddynamics:logic_programmer}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: lecteur
     dependencies: [cable]
@@ -58,9 +75,25 @@ quests:
         - "An &einventory reader&r and a &eblock reader&r expose what they see: item count, machine state, the block in front."
     tasks:
       - {type: item, item: integrateddynamics:part_inventory_reader}
-      - {type: item, item: integrateddynamics:part_block_reader}
     rewards:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
+
+  - id: lecteur_part_block_reader
+    dependencies: [lecteur]
+    title: {fr: "Lecteur de bloc", en: "Block reader"}
+    description:
+      fr:
+        - "Le &electeur de bloc&r lit l'état d'un bloc du monde et l'envoie dans votre réseau de données."
+        - ""
+        - "Placez-le face au bloc à surveiller, puis reliez-le à votre câble logique."
+      en:
+        - "The &eblock reader&r reads the state of a world block and sends it to your data network."
+        - ""
+        - "Place it facing the block to watch, then connect it to your logic cable."
+    tasks:
+      - {type: item, item: integrateddynamics:part_block_reader}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: variable
     dependencies: [lecteur]
@@ -74,9 +107,25 @@ quests:
         - "A &evariable card&r stores the result of a reader or a calculation. File it in a &evariable store&r for reuse."
     tasks:
       - {type: item, item: integrateddynamics:variable}
-      - {type: item, item: integrateddynamics:variablestore}
     rewards:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
+
+  - id: variable_variablestore
+    dependencies: [variable]
+    title: {fr: "Magasin de variables", en: "Variable store"}
+    description:
+      fr:
+        - "Le &emagasin de variables&r garde une valeur que vos règles peuvent lire et modifier."
+        - ""
+        - "Donnez-lui un nom clair : vous vous y retrouverez dans vos scripts."
+      en:
+        - "The &evariable store&r keeps a value that your rules can read and change."
+        - ""
+        - "Give it a clear name so you can find it again in your scripts."
+    tasks:
+      - {type: item, item: integrateddynamics:variablestore}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: tunnels
     dependencies: [variable]
@@ -92,10 +141,26 @@ quests:
         - "&eIntegrated Tunnels&r adds the importer and exporter: they move items when the variable says yes. That is where logic becomes transport."
     tasks:
       - {type: item, item: integratedtunnels:part_importer_item}
-      - {type: item, item: integratedtunnels:part_exporter_item}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: tunnels_part_exporter_item
+    dependencies: [tunnels]
+    title: {fr: "Exportateur d'objets", en: "Item exporter"}
+    description:
+      fr:
+        - "L'&eexportateur d'objets&r envoie les objets de votre réseau vers un coffre ou une machine voisine."
+        - ""
+        - "Réglez son filtre pour n'exporter que ce dont vous avez besoin."
+      en:
+        - "The &eitem exporter&r sends items from your network to a nearby chest or machine."
+        - ""
+        - "Set its filter to export only what you need."
+    tasks:
+      - {type: item, item: integratedtunnels:part_exporter_item}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: craft
     dependencies: [tunnels]
@@ -124,9 +189,25 @@ quests:
         - "A &escripting disk&r stores code a scripting terminal edits and runs. For those who like programming."
     tasks:
       - {type: item, item: integratedscripting:scripting_disk}
-      - {type: item, item: integratedscripting:part_terminal_scripting}
     rewards:
       - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
+
+  - id: scripts_part_terminal_scripting
+    dependencies: [scripts]
+    title: {fr: "Terminal de script", en: "Scripting terminal"}
+    description:
+      fr:
+        - "Le &eterminal de script&r permet d'écrire des scripts qui agissent sur votre réseau."
+        - ""
+        - "Commencez par des scripts courts, testez-les et corrigez-les avant d'aller plus loin."
+      en:
+        - "The &escripting terminal&r lets you write scripts that act on your network."
+        - ""
+        - "Start with short scripts, test them and fix them before going further."
+    tasks:
+      - {type: item, item: integratedscripting:part_terminal_scripting}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: terminal_stockage
     dependencies: [tunnels]
@@ -162,9 +243,25 @@ quests:
         - "One logic for everything: that is what makes this network so powerful."
     tasks:
       - {type: item, item: integratedtunnels:part_importer_fluid}
-      - {type: item, item: integratedtunnels:part_exporter_energy}
     rewards:
       - {type: item, item: ae2:printed_silicon, count: 3}
+
+  - id: fluides_energie_part_exporter_energy
+    dependencies: [fluides_energie]
+    title: {fr: "Exportateur d'énergie", en: "Energy exporter"}
+    description:
+      fr:
+        - "L'&eexportateur d'énergie&r envoie le courant de votre réseau vers une machine ou une batterie voisine."
+        - ""
+        - "Placez-le sur une face libre de la machine qui doit recevoir le courant."
+      en:
+        - "The &eenergy exporter&r sends power from your network to a nearby machine or battery."
+        - ""
+        - "Place it on a free side of the machine that needs the power."
+    tasks:
+      - {type: item, item: integratedtunnels:part_exporter_energy}
+    rewards:
+      - {type: xp, amount: 15}
 
   - id: generateur_charbon
     dependencies: [cable]
@@ -179,7 +276,23 @@ quests:
         - "The &ecoal generator&r feeds the cable network with power, and the &ebattery&r stores it. A small setup so your readers and tunnels never run flat."
     tasks:
       - {type: item, item: integrateddynamics:coal_generator}
-      - {type: item, item: integrateddynamics:energy_battery}
     rewards:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
       - {type: loot, reward_table: caisse_ere4}
+
+  - id: generateur_charbon_energy_battery
+    dependencies: [generateur_charbon]
+    title: {fr: "Batterie d'énergie", en: "Energy battery"}
+    description:
+      fr:
+        - "La &ebatterie d'énergie&r stocke le courant produit par votre générateur au charbon."
+        - ""
+        - "Placez-la sur le réseau pour garder une réserve quand le charbon manque."
+      en:
+        - "The &eenergy battery&r stores the power made by your coal generator."
+        - ""
+        - "Place it on the network to keep a reserve when coal runs short."
+    tasks:
+      - {type: item, item: integrateddynamics:energy_battery}
+    rewards:
+      - {type: xp, amount: 15}

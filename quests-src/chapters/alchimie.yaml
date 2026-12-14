@@ -2,15 +2,17 @@ id: alchimie
 group: technologie
 icon: alchemistry:dissolver
 order: 16
-title: {fr: "L'atome en main", en: "The atom in hand"}
+title: {fr: "Alchemistry", en: "Alchemistry"}
 subtitle: {fr: "Alchemistry : dissolveur, combineur, compacteur, fission et fusion", en: "Alchemistry: dissolver, combiner, compactor, fission and fusion"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/grille_21_5x13.png", x: -2, y: -6.75, width: 21.5, height: 13, order: -2}
 quests:
   - id: intro
+    x: -3.5
+    y: 0.5
     dependencies: [magnetosphere:processeur]
     title: {fr: "L'atome en main", en: "The atom in hand"}
     icon: alchemistry:dissolver
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Alchemistry décompose la matière en éléments et la recompose. Un bloc passe au &edissolveur&r et en sort des éléments (carbone, fer, silicium...), qui se recombinent ensuite dans le &ecombineur&r."
@@ -29,6 +31,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: dissolveur
+    x: -1.5
+    y: 4
     dependencies: [intro]
     title: {fr: "Le dissolveur", en: "The dissolver"}
     icon: alchemistry:dissolver
@@ -50,9 +54,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_iron
-    dependencies: [dissolveur]
+    x: -3.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le fer", en: "Iron"}
-    shape: octagon
     description:
       fr:
         - "Un lingot de fer passé au dissolveur rend seize atomes de fer. C'est l'élément le plus facile à obtenir : faites-en une réserve, beaucoup de composés en demandent."
@@ -65,7 +71,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_manganese
-    dependencies: [chemlib_iron]
+    x: -4.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le manganèse", en: "Manganese"}
     description:
       fr:
@@ -78,7 +87,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tungsten
-    dependencies: [chemlib_iron]
+    x: -5.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le tungstène", en: "Tungsten"}
     description:
       fr:
@@ -91,9 +103,11 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lutetium
-    dependencies: [chemlib_tungsten]
+    x: 5.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le lutécium", en: "Lutetium"}
-    size: 0.5
     description:
       fr:
         - "Le lutécium est une terre rare, la plus lourde de sa famille. Rare en pratique aussi : réservez-le pour les recettes qui le réclament."
@@ -106,9 +120,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_copper
-    dependencies: [dissolveur]
+    x: -0.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le cuivre", en: "Copper"}
-    shape: octagon
     description:
       fr:
         - "Même geste que pour le fer : un lingot de cuivre au dissolveur rend seize atomes. Le cuivre entre dans les oxydes, les sulfates et les carbonates du combineur."
@@ -121,7 +137,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_zinc
-    dependencies: [chemlib_copper]
+    x: 0.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le zinc", en: "Zinc"}
     description:
       fr:
@@ -134,6 +153,8 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: combineur
+    x: -1.5
+    y: 1.5
     dependencies: [dissolveur]
     title: {fr: "Le combineur", en: "The combiner"}
     icon: alchemistry:combiner
@@ -153,6 +174,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: compacteur
+    x: 0.5
+    y: 0.5
     dependencies: [dissolveur]
     title: {fr: "Le compacteur", en: "The compactor"}
     icon: alchemistry:compactor
@@ -171,10 +194,11 @@ quests:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
 
   - id: atomiseur
+    x: -0.5
+    y: 1
     dependencies: [dissolveur]
     title: {fr: "L'atomiseur et le liquéfacteur", en: "The atomizer and liquifier"}
     icon: alchemistry:atomizer
-    shape: octagon
     description:
       fr:
         - "L'&eatomiseur&r change un fluide en éléments et le &eliquéfacteur&r fait l'inverse. Utile pour passer d'un bidon d'eau à un stock d'hydrogène et d'oxygène."
@@ -192,7 +216,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_hydrogen
-    dependencies: [atomiseur]
+    x: -10.5
+    y: -10.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'hydrogène", en: "Hydrogen"}
     description:
       fr:
@@ -205,7 +232,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_oxygen
-    dependencies: [atomiseur]
+    x: 4.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'oxygène", en: "Oxygen"}
     description:
       fr:
@@ -218,7 +248,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_nitrogen
-    dependencies: [atomiseur]
+    x: 3.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'azote", en: "Nitrogen"}
     description:
       fr:
@@ -231,7 +264,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_xenon
-    dependencies: [atomiseur]
+    x: 6.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le xénon", en: "Xenon"}
     description:
       fr:
@@ -244,7 +280,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_radon
-    dependencies: [chemlib_xenon]
+    x: 6.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le radon", en: "Radon"}
     description:
       fr:
@@ -257,9 +296,11 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_oganesson
-    dependencies: [chemlib_radon]
+    x: 6.5
+    y: -4.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "L'oganesson", en: "Oganesson"}
-    size: 0.5
     description:
       fr:
         - "L'oganesson ferme la colonne des gaz rares, et le tableau avec elle. Un souffle de dragon au dissolveur en rend huit : un trophée de plus pour votre capsule d'éléments."
@@ -272,7 +313,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_sulfur
-    dependencies: [chemlib_oxygen]
+    x: 4.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le soufre", en: "Sulfur"}
     description:
       fr:
@@ -285,7 +329,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lithium
-    dependencies: [chemlib_hydrogen]
+    x: -10.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le lithium", en: "Lithium"}
     description:
       fr:
@@ -298,9 +345,11 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_magnesium
-    dependencies: [chemlib_lithium]
+    x: -9.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
     title: {fr: "Le magnésium", en: "Magnesium"}
-    size: 0.5
     description:
       fr:
         - "Léger, brillant et brûlant d'une flamme vive : le magnésium est un métal léger de plus à ranger près de son voisin lithium. Un lingot au dissolveur suffit."
@@ -313,11 +362,14 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fission_alch
+    x: 1.5
+    y: -0.75
+    shape: ysora_console_hex
+    size: 1.5
+    hidden_lines: [combineur]
     dependencies: [combineur, magnetosphere:bobine]
     title: {fr: "Fission atomique", en: "Atomic fission"}
     icon: alchemistry:fission_chamber_controller
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "La &echambre de fission&r est un multibloc : un contrôleur, un noyau, du verre de réacteur et des entrées/sorties. Elle sépare un noyau lourd en deux plus légers, avec de l'énergie à la clé."
@@ -335,12 +387,14 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fusion_alch
+    x: -4.5
+    y: -0.75
+    shape: ysora_console_hex
+    size: 1.5
     dependencies: [fission_alch]
     optional: true
     title: {fr: "Fusion atomique", en: "Atomic fusion"}
     icon: alchemistry:fusion_chamber_controller
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "La &echambre de fusion&r rejoint deux petits noyaux en un plus gros et rend de l'énergie. Plus chère à monter, elle crée les éléments lourds."
@@ -358,6 +412,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: boitier
+    x: 3
+    y: -0.75
     dependencies: [fission_alch]
     title: {fr: "Boîtiers et verre de réacteur", en: "Casings and reactor glass"}
     icon: alchemistry:reactor_casing
@@ -378,3 +434,2086 @@ quests:
       - {type: item, item: "alchemistry:reactor_energy"}
     rewards:
       - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
+
+  - id: al_dissolveur
+    x: -12.5
+    y: -5.5
+    legacy: "haute_technologie:al_dissolveur"
+    dependencies: [oritech:intro]
+    title: {fr: "Le dissolveur", en: "The dissolver"}
+    subtitle: {fr: "Tutoriel : de l'objet aux éléments", en: "Tutorial: from item to elements"}
+    icon: alchemistry:dissolver
+    description:
+      fr:
+        - "&eAlchemistry&r voit la matière comme des éléments. Le &edissolveur&r reçoit un objet (un lingot de fer, un bloc de pierre) et rend ses éléments sous forme d'items : du fer, du carbone, du silicium, selon sa composition."
+        - ""
+        - "La machine demande un processeur ionique au centre : le dissolveur ne se contente pas de broyer, il comprend ce qu'il défait. Branchez-le en énergie, glissez un objet, regardez le résultat dans la fenêtre de sortie."
+      en:
+        - "&eAlchemistry&r sees matter as elements. The &edissolver&r receives an item (an iron ingot, a block of stone) and returns its elements as items: iron, carbon, silicon, depending on composition."
+        - ""
+        - "The machine calls for an ionic processor at the centre: the dissolver does not simply grind, it understands what it undoes. Connect power, slide in an item, watch the result in the output window."
+    tasks:
+      - {type: item, item: alchemistry:dissolver}
+    rewards:
+      - {type: item, item: chemlib:iron, count: 8}
+
+  - id: al_combineur
+    x: -12.5
+    y: -6.5
+    legacy: "haute_technologie:al_combineur"
+    dependencies: [al_dissolveur]
+    title: {fr: "Le combineur", en: "The combiner"}
+    subtitle: {fr: "Tutoriel : recomposer", en: "Tutorial: recomposing"}
+    icon: alchemistry:combiner
+    description:
+      fr:
+        - "Le &ecombineur&r fait l'inverse : on lui donne des éléments disposés selon un motif, il rend l'objet. C'est une &erecette en grille&r à poser dans son menu, avec des éléments à la place des matières."
+        - ""
+        - "Le pack l'a restreint : il ne fabrique plus l'étoile du Nether, la perle de l'Ender, la carapace de shulker ni le crâne de wither. Ces matières se gagnent ailleurs. Pour tout le reste, il reste très généreux."
+      en:
+        - "The &ecombiner&r does the opposite: you give it elements laid out in a pattern, it returns the item. It is a &egrid recipe&r placed in its menu, with elements in place of materials."
+        - ""
+        - "The pack restricted it: it no longer makes the nether star, ender pearl, shulker shell or wither skeleton skull. Those are earned elsewhere. For everything else, it stays very generous."
+    tasks:
+      - {type: item, item: alchemistry:combiner}
+    rewards:
+      - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
+
+  - id: al_atomiseur
+    x: -2.5
+    y: 1
+    hidden_lines: [al_combineur]
+    legacy: "haute_technologie:al_atomiseur"
+    dependencies: [al_combineur]
+    title: {fr: "Changer d'état", en: "Changing state"}
+    subtitle: {fr: "Tutoriel : liquéfieur, atomiseur, compacteur", en: "Tutorial: liquifier, atomizer, compactor"}
+    icon: alchemistry:atomizer
+    description:
+      fr:
+        - "Trois machines pour changer la forme d'un élément. Le &eliquéfieur&r fond, l'&eatomiseur&r vaporise, le &ecompacteur&r presse. Elles ne changent pas la matière, seulement la façon dont on peut la transporter."
+        - ""
+        - "Un élément liquide passe par un tuyau, un élément pressé se range en bloc. Choisissez la forme qui convient au chemin de votre usine : le bon état évite un goulot."
+      en:
+        - "Three machines to change an element's shape. The &eliquifier&r melts, the &eatomizer&r vaporizes, the &ecompactor&r presses. They do not change matter, only how it can be carried."
+        - ""
+        - "A liquid element goes through a pipe, a pressed one is stored as a block. Pick the form that suits your factory's path: the right state avoids a bottleneck."
+    tasks:
+      - {type: item, item: alchemistry:liquifier}
+    rewards:
+      - {type: item, item: alchemistry:reactor_glass, count: 4, random_bonus: 2}
+
+  - id: al_atomiseur_atomizer
+    x: -2.5
+    y: 0
+    dependencies: [al_atomiseur]
+    title: {fr: "L'atomiseur", en: "The atomizer"}
+    description:
+      fr:
+        - "L'&eatomiseur&r découpe la matière en atomes isolés, point de départ de toute la chimie d'Alchemistry."
+        - ""
+        - "Installez-le tôt dans votre base : toutes les étapes suivantes en dépendent."
+      en:
+        - "The &eatomizer&r breaks matter down into isolated atoms, the starting point of all Alchemistry chemistry."
+        - ""
+        - "Build it early in your base: every later step depends on it."
+    tasks:
+      - {type: item, item: alchemistry:atomizer}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_atomiseur_compactor
+    x: -1.5
+    y: 0
+    dependencies: [al_atomiseur_atomizer]
+    title: {fr: "Le compacteur", en: "The compactor"}
+    description:
+      fr:
+        - "Le &ecompacteur&r presse la matière en blocs solides, plus faciles à stocker et à transporter."
+        - ""
+        - "Placez-le à la suite de l'atomiseur pour garder une chaîne courte et lisible."
+      en:
+        - "The &ecompactor&r presses matter into solid blocks that are easier to store and move."
+        - ""
+        - "Place it right after the atomizer to keep your chain short and readable."
+    tasks:
+      - {type: item, item: alchemistry:compactor}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_usine
+    x: 2.5
+    y: -9.5
+    dependencies: [oritech:matiere, intro]
+    hidden_lines: [intro]
+    legacy: "haute_technologie:al_usine"
+    title: {fr: "L'usine à éléments", en: "The element factory"}
+    subtitle: {fr: "Usine : 256 carbone et 256 silicium", en: "Factory: 256 carbon and 256 silicon"}
+    icon: chemlib:silicon
+    description:
+      fr:
+        - "Deux cent cinquante-six unités de carbone, deux cent cinquante-six de silicium. Le carbone vient du charbon, le silicium du sable : vous dissolvez les deux en continu et les stockez en pile."
+        - ""
+        - "Pourquoi autant ? Parce qu'un seul circuit de la haute technologie consomme plusieurs dizaines de ces éléments, et qu'une chaîne qui réclame deux cents pièces à la main finit abandonnée. Un dissolveur qui tourne et un tiroir qui se remplit règlent la question."
+      en:
+        - "Two hundred fifty-six units of carbon, two hundred fifty-six of silicon. Carbon comes from coal, silicon from sand: you dissolve both continuously and store them in a pile."
+        - ""
+        - "Why so many? Because a single high-tech circuit consumes dozens of these elements, and a chain asking for two hundred pieces by hand ends up abandoned. A running dissolver and a filling drawer settle the matter."
+    tasks:
+      - {type: item, item: chemlib:carbon, count: 256}
+    rewards:
+      - {type: item, item: chemlib:sulfur, count: 32}
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_ere4}
+      - {type: choice, reward_table: choix_lingots}
+
+  - id: al_usine_silicon
+    x: 2.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le silicium en masse", en: "Silicon in bulk"}
+    description:
+      fr:
+        - "Produisez 256 &esilicium&r pour prouver que votre usine tourne en continu, pas seulement qu'elle existe."
+        - ""
+        - "Gardez une réserve de silicium avant de passer à la suite, car ce matériau revient souvent."
+      en:
+        - "Produce 256 &esilicon&r to prove your factory runs continuously, not just that it exists."
+        - ""
+        - "Keep a stock of silicon before moving on, since this material comes up again and again."
+    tasks:
+      - {type: item, item: chemlib:silicon, count: 256}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_fission
+    x: 2.5
+    y: -10.5
+    legacy: "haute_technologie:al_fission"
+    dependencies: [al_usine]
+    title: {fr: "La chambre de fission", en: "The fission chamber"}
+    subtitle: {fr: "Tutoriel : réacteur d'Alchemistry", en: "Tutorial: Alchemistry reactor"}
+    icon: alchemistry:fission_chamber_controller
+    description:
+      fr:
+        - "La &echambre de fission&r d'Alchemistry coupe un élément en deux plus petits. Un multibloc : un &econtrôleur&r, un &ecœur de fission&r au milieu, des &eparois&r, une &eentrée&r d'éléments, une &esortie&r, et un &eport d'énergie&r."
+        - ""
+        - "Elle consomme de l'énergie au lieu d'en produire : c'est un outil pour fabriquer des éléments rares, pas une centrale. L'élément que vous voulez, vous le faites en découpant un plus gros."
+      en:
+        - "Alchemistry's &efission chamber&r splits an element into two smaller ones. A multiblock: a &econtroller&r, a &efission core&r in the middle, &ecasing&r, an element &einput&r, an &eoutput&r, and an &eenergy port&r."
+        - ""
+        - "It consumes energy instead of producing it: it is a tool for making rare elements, not a power plant. The element you want, you make by splitting a bigger one."
+    tasks:
+      - {type: item, item: alchemistry:fission_chamber_controller}
+    rewards:
+      - {type: item, item: alchemistry:reactor_glass, count: 4}
+      - {type: xp, amount: 55}
+
+  - id: al_fission_fission_core
+    x: 2.5
+    y: -11.5
+    dependencies: [al_fission]
+    title: {fr: "Le cœur de fission", en: "The fission core"}
+    description:
+      fr:
+        - "Le &ecœur de chambre à fission&r est la pièce centrale de la chambre de fission, à construire en premier."
+        - ""
+        - "Préparez-le avant l'enceinte du réacteur, qui en dépend dans ce livre."
+      en:
+        - "The &efission core&r is the central part of the fission chamber, to build first."
+        - ""
+        - "Prepare it before the reactor casing, which depends on it in this book."
+    tasks:
+      - {type: item, item: alchemistry:fission_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_fission_reactor_casing
+    x: 2.5
+    y: -12.5
+    dependencies: [al_fission_fission_core]
+    title: {fr: "L'enceinte du réacteur", en: "The reactor casing"}
+    description:
+      fr:
+        - "Il vous faut 16 &eenceintes de réacteur&r pour bâtir l'enveloppe de la chambre de fission."
+        - ""
+        - "Fabriquez-les en un seul lot, c'est une étape répétitive, et gardez-en quelques-unes en réserve."
+      en:
+        - "You need 16 &ereactor casings&r to build the outer shell of the fission chamber."
+        - ""
+        - "Craft them in one batch, since it is a repetitive step, and keep a few spares."
+    tasks:
+      - {type: item, item: alchemistry:reactor_casing, count: 16}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: al_fusion
+    x: 1.5
+    y: -10.5
+    legacy: "haute_technologie:al_fusion"
+    dependencies: [al_fission]
+    title: {fr: "La chambre de fusion", en: "The fusion chamber"}
+    subtitle: {fr: "Tutoriel : fusionner des éléments", en: "Tutorial: fusing elements"}
+    icon: alchemistry:fusion_chamber_controller
+    description:
+      fr:
+        - "La &echambre de fusion&r est la sœur de la fission : elle réunit deux éléments pour faire un plus gros. Même squelette de multibloc, avec un &econtrôleur de fusion&r et un &ecœur de fusion&r."
+        - ""
+        - "Elle consomme beaucoup plus d'énergie, et demande deux entrées bien réglées. C'est le chemin pour les éléments lourds : or, platine, uranium. Chaque réglage compte : vérifiez le menu avant d'allumer."
+      en:
+        - "The &efusion chamber&r is fission's sister: it joins two elements into a bigger one. Same multiblock skeleton, with a &efusion controller&r and a &efusion core&r."
+        - ""
+        - "It consumes far more energy, and needs two well-set inputs. It is the path for heavy elements: gold, platinum, uranium. Every setting counts: check the menu before you ignite."
+    tasks:
+      - {type: item, item: alchemistry:fusion_chamber_controller}
+    rewards:
+      - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
+
+  - id: al_fusion_fusion_core
+    x: 1.5
+    y: -11.5
+    dependencies: [al_fusion]
+    title: {fr: "Le cœur de fusion", en: "The fusion core"}
+    description:
+      fr:
+        - "Le &ecœur de chambre à fusion&r est la pièce centrale de la chambre de fusion, à construire après la fission."
+        - ""
+        - "Préparez-le une fois la chambre de fusion prête : c'est la suite logique de la fission."
+      en:
+        - "The &efusion core&r is the central part of the fusion chamber, to build after fission."
+        - ""
+        - "Prepare it once the fusion chamber is ready: it is the logical next step after fission."
+    tasks:
+      - {type: item, item: alchemistry:fusion_core}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: chemlib_sodium
+    x: -10.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le sodium", en: "The sodium"}
+    description:
+      fr:
+        - "Le &esodium&r est un métal mou et argenté qui réagit vivement avec l'eau."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &esodium&r is a soft silvery metal that reacts violently with water."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:sodium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_chlorine
+    x: 5.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le chlore", en: "The chlorine"}
+    description:
+      fr:
+        - "Le &echlore&r est un gaz jaune-vert toxique et très réactif, qui sert à désinfecter l'eau."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &echlorine&r is a toxic, very reactive yellow-green gas, used to disinfect water."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:chlorine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_strontium
+    x: -9.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le strontium", en: "The strontium"}
+    description:
+      fr:
+        - "Le &estrontium&r est un métal alcalino-terreux qui colore les flammes d'un rouge vif."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &estrontium&r is an alkaline earth metal that turns flames bright red."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:strontium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_helium
+    x: 6.5
+    y: -10.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'hélium", en: "The helium"}
+    description:
+      fr:
+        - "L'&ehélium&r est le plus léger des gaz nobles, inerte et incapable de brûler."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ehelium&r is the lightest noble gas, inert and unable to burn."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:helium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_beryllium
+    x: -9.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le béryllium", en: "The beryllium"}
+    description:
+      fr:
+        - "Le &ebéryllium&r est un métal léger et très rigide, toxique lorsqu'il se réduit en poussière."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eberyllium&r is a light, very stiff metal, toxic when it turns into dust."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:beryllium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_potassium
+    x: -10.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le potassium", en: "The potassium"}
+    description:
+      fr:
+        - "Le &epotassium&r est un métal alcalin très réactif avec l'eau, indispensable au vivant."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &epotassium&r is a highly reactive alkali metal, essential to life."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:potassium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_calcium
+    x: -9.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le calcium", en: "The calcium"}
+    description:
+      fr:
+        - "Le &ecalcium&r est un métal alcalino-terreux présent dans les os et les coquilles."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ecalcium&r is an alkaline earth metal found in bones and shells."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:calcium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_scandium
+    x: -8.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le scandium", en: "The scandium"}
+    description:
+      fr:
+        - "Le &escandium&r est un métal de transition léger et rare, qui ne se trouve qu'en traces."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &escandium&r is a light and rare transition metal, found only in trace amounts."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:scandium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_titanium
+    x: -7.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le titane", en: "The titanium"}
+    description:
+      fr:
+        - "Le &etitane&r est un métal solide et léger, qui résiste très bien à la corrosion."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &etitanium&r is a strong, light metal that resists corrosion very well."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:titanium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_vanadium
+    x: -6.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le vanadium", en: "The vanadium"}
+    description:
+      fr:
+        - "Le &evanadium&r est un métal de transition qui durcit l'acier et le rend plus résistant."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &evanadium&r is a transition metal that hardens steel and makes it stronger."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:vanadium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_chromium
+    x: -5.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le chrome", en: "The chromium"}
+    description:
+      fr:
+        - "Le &echrome&r est un métal dur qui protège de la rouille et rend l'acier inoxydable."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &echromium&r is a hard metal that protects against rust and makes stainless steel."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:chromium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cobalt
+    x: -2.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le cobalt", en: "The cobalt"}
+    description:
+      fr:
+        - "Le &ecobalt&r est un métal magnétique, employé dans les aimants et certaines batteries."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ecobalt&r is a magnetic metal, used in magnets and some batteries."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:cobalt}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nickel
+    x: -1.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le nickel", en: "The nickel"}
+    description:
+      fr:
+        - "Le &enickel&r est un métal de transition magnétique, présent dans beaucoup d'alliages d'acier."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &enickel&r is a magnetic transition metal, found in many steel alloys."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:nickel}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_neon
+    x: 6.5
+    y: -9.5
+    dependencies: [fusion_alch, fission_alch]
+    hidden_lines: [fusion_alch, fission_alch]
+    dependency_requirement: one
+    title: {fr: "Le néon", en: "The neon"}
+    description:
+      fr:
+        - "Le &enéon&r est un gaz noble qui luit d'un orange vif sous courant électrique."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &eneon&r is a noble gas that glows bright orange under an electric current."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:neon}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_fluorine
+    x: 5.5
+    y: -9.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le fluor", en: "The fluorine"}
+    description:
+      fr:
+        - "Le &efluor&r est l'halogène le plus réactif, un gaz jaune pâle qui attaque presque tout."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &efluorine&r is the most reactive halogen, a pale yellow gas that attacks almost everything."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:fluorine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_boron
+    x: 1.5
+    y: -9.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le bore", en: "The boron"}
+    description:
+      fr:
+        - "Le &ebore&r est un métalloïde utilisé dans les verres qui supportent bien la chaleur."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &eboron&r is a metalloid used in glass that handles heat well."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:boron}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_argon
+    x: 6.5
+    y: -8.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "L'argon", en: "The argon"}
+    description:
+      fr:
+        - "L'&eargon&r est un gaz noble inerte, présent en petite quantité dans l'air."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &eargon&r is an inert noble gas, present in small amounts in the air."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:argon}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_phosphorus
+    x: 3.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le phosphore", en: "The phosphorus"}
+    description:
+      fr:
+        - "Le &ephosphore&r est un non-métal qui existe sous plusieurs formes, dont une très réactive."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ephosphorus&r is a non-metal that exists in several forms, one of them very reactive."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:phosphorus}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_aluminum
+    x: 1.5
+    y: -8.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'aluminium", en: "The aluminum"}
+    description:
+      fr:
+        - "L'&ealuminium&r est un métal léger, très répandu dans la croûte terrestre, qui résiste à la rouille."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ealuminum&r is a light metal, very common in the Earth's crust, that resists rust."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:aluminum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rubidium
+    x: -10.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le rubidium", en: "The rubidium"}
+    description:
+      fr:
+        - "Le &erubidium&r est un métal alcalin mou qui réagit violemment avec l'eau."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &erubidium&r is a soft alkali metal that reacts violently with water."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:rubidium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_yttrium
+    x: -8.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'yttrium", en: "The yttrium"}
+    description:
+      fr:
+        - "L'&eyttrium&r est un métal de transition employé dans certains luminophores et céramiques."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eyttrium&r is a transition metal used in some phosphors and ceramics."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:yttrium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_gallium
+    x: 1.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le gallium", en: "The gallium"}
+    description:
+      fr:
+        - "Le &egallium&r est un métal qui fond dans la main, son point de fusion étant proche de 30 degrés Celsius."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &egallium&r is a metal that melts in your hand, its melting point being close to 30 degrees Celsius."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:gallium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_germanium
+    x: 2.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le germanium", en: "The germanium"}
+    description:
+      fr:
+        - "Le &egermanium&r est un métalloïde semi-conducteur, utilisé dans les premiers transistors."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &egermanium&r is a metalloid semiconductor, used in the first transistors."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:germanium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_arsenic
+    x: 3.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'arsenic", en: "The arsenic"}
+    description:
+      fr:
+        - "L'&earsenic&r est un métalloïde très toxique, connu depuis l'Antiquité."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &earsenic&r is a highly toxic metalloid, known since ancient times."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:arsenic}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_selenium
+    x: 4.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le sélénium", en: "The selenium"}
+    description:
+      fr:
+        - "Le &esélénium&r est un non-métal semi-conducteur, utile mais toxique à forte dose."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eselenium&r is a semiconducting non-metal, useful but toxic in high doses."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:selenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_bromine
+    x: 5.5
+    y: -7.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le brome", en: "The bromine"}
+    description:
+      fr:
+        - "Le &ebrome&r est le seul non-métal liquide à température ambiante, d'un rouge sombre."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ebromine&r is the only non-metal that is liquid at room temperature, dark red in color."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:bromine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_krypton
+    x: 6.5
+    y: -7.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le krypton", en: "The krypton"}
+    description:
+      fr:
+        - "Le &ekrypton&r est un gaz noble rare, présent en traces dans l'atmosphère."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &ekrypton&r is a rare noble gas, present in trace amounts in the atmosphere."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:krypton}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_zirconium
+    x: -7.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le zirconium", en: "The zirconium"}
+    description:
+      fr:
+        - "Le &ezirconium&r est un métal de transition qui résiste à la chaleur et gaine les combustibles nucléaires."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ezirconium&r is a transition metal that resists heat and sheathes nuclear fuel."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:zirconium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_niobium
+    x: -6.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le niobium", en: "The niobium"}
+    description:
+      fr:
+        - "Le &eniobium&r est un métal de transition qui renforce les aciers et les alliages."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eniobium&r is a transition metal that strengthens steels and alloys."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:niobium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_molybdenum
+    x: -5.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le molybdène", en: "The molybdenum"}
+    description:
+      fr:
+        - "Le &emolybdène&r est un métal dur et lourd qui renforce les aciers à haute résistance."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &emolybdenum&r is a hard, heavy metal that strengthens high strength steels."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:molybdenum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_technetium
+    x: -4.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le technétium", en: "The technetium"}
+    description:
+      fr:
+        - "Le &etechnétium&r est le premier élément produit artificiellement, sans isotope stable."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &etechnetium&r is the first artificially produced element, with no stable isotope."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:technetium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_ruthenium
+    x: -3.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le ruthénium", en: "The ruthenium"}
+    description:
+      fr:
+        - "Le &eruthénium&r est un métal dur du groupe du platine, qui durcit les alliages."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &eruthenium&r is a hard metal from the platinum group, used to harden alloys."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:ruthenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rhodium
+    x: -2.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le rhodium", en: "The rhodium"}
+    description:
+      fr:
+        - "Le &erhodium&r est un métal précieux et rare, utilisé comme catalyseur."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &erhodium&r is a rare precious metal, used as a catalyst."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:rhodium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_palladium
+    x: -1.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le palladium", en: "The palladium"}
+    description:
+      fr:
+        - "Le &epalladium&r est un métal précieux qui absorbe une grande quantité d'hydrogène."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &epalladium&r is a precious metal that absorbs a large amount of hydrogen."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:palladium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_silver
+    x: -0.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'argent", en: "The silver"}
+    description:
+      fr:
+        - "L'&eargent&r est le meilleur conducteur de l'électricité et de la chaleur parmi les métaux."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &esilver&r is the best conductor of electricity and heat among metals."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:silver}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cadmium
+    x: 0.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le cadmium", en: "The cadmium"}
+    description:
+      fr:
+        - "Le &ecadmium&r est un métal mou et toxique, longtemps utilisé dans les batteries."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ecadmium&r is a soft, toxic metal, once widely used in batteries."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:cadmium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tin
+    x: 2.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'étain", en: "The tin"}
+    description:
+      fr:
+        - "L'&eétain&r est un métal mou qui sert aux soudures et à recouvrir les boîtes de conserve."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &etin&r is a soft metal used in solder and to coat food cans."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:tin}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tellurium
+    x: 4.5
+    y: -6.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le tellure", en: "The tellurium"}
+    description:
+      fr:
+        - "Le &etellure&r est un métalloïde semi-conducteur, proche du soufre et du sélénium."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &etellurium&r is a semiconducting metalloid, close to sulfur and selenium."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:tellurium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_iodine
+    x: 5.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'iode", en: "The iodine"}
+    description:
+      fr:
+        - "L'&eiode&r est un halogène qui forme des cristaux violets, et la thyroïde l'utilise."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eiodine&r is a halogen that forms violet crystals, and the thyroid gland uses it."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:iodine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_indium
+    x: 1.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'indium", en: "The indium"}
+    description:
+      fr:
+        - "L'&eindium&r est un métal mou, utilisé dans les écrans tactiles et les couches conductrices transparentes."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eindium&r is a soft metal, used in touchscreens and transparent conductive layers."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:indium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_antimony
+    x: 3.5
+    y: -6.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'antimoine", en: "The antimony"}
+    description:
+      fr:
+        - "L'&eantimoine&r est un métalloïde qui durcit le plomb et entre dans certains alliages."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eantimony&r is a metalloid that hardens lead and goes into some alloys."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:antimony}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_hafnium
+    x: -7.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'hafnium", en: "The hafnium"}
+    description:
+      fr:
+        - "L'&ehafnium&r est un métal de transition qui absorbe bien les neutrons, utile dans les réacteurs."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ehafnium&r is a transition metal that absorbs neutrons well, useful in reactors."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:hafnium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tantalum
+    x: -6.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le tantale", en: "The tantalum"}
+    description:
+      fr:
+        - "Le &etantale&r est un métal très résistant à la corrosion, employé dans les condensateurs."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &etantalum&r is a metal highly resistant to corrosion, used in capacitors."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:tantalum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rhenium
+    x: -4.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le rhénium", en: "The rhenium"}
+    description:
+      fr:
+        - "Le &erhénium&r est un métal très dense, dont le point de fusion compte parmi les plus élevés."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &erhenium&r is a very dense metal, with one of the highest melting points."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:rhenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_osmium
+    x: -3.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'osmium", en: "The osmium"}
+    description:
+      fr:
+        - "L'&eosmium&r est le métal le plus dense connu, rare et très dur."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eosmium&r is the densest known metal, rare and very hard."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:osmium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_iridium
+    x: -2.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'iridium", en: "The iridium"}
+    description:
+      fr:
+        - "L'&eiridium&r est un métal très dense et très résistant à la corrosion, de la famille du platine."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eiridium&r is a very dense metal, very resistant to corrosion, from the platinum family."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:iridium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_platinum
+    x: -1.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le platine", en: "The platinum"}
+    description:
+      fr:
+        - "Le &eplatine&r est un métal précieux qui ne rouille pas, employé comme catalyseur."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eplatinum&r is a precious metal that does not rust, used as a catalyst."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:platinum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_gold
+    x: -0.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'or", en: "The gold"}
+    description:
+      fr:
+        - "L'&eor&r est un métal précieux qui ne s'oxyde pas et conduit bien l'électricité."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &egold&r is a precious metal that does not oxidize and conducts electricity well."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:gold}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_mercury
+    x: 0.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le mercure", en: "The mercury"}
+    description:
+      fr:
+        - "Le &emercure&r est le seul métal liquide à température ambiante, et il est toxique."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &emercury&r is the only metal that is liquid at room temperature, and it is toxic."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:mercury}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lead
+    x: 2.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le plomb", en: "The lead"}
+    description:
+      fr:
+        - "Le &eplomb&r est un métal lourd et mou, toxique, qui arrête bien les rayons X."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &elead&r is a heavy, soft and toxic metal that blocks X rays well."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:lead}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_bismuth
+    x: 3.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le bismuth", en: "The bismuth"}
+    description:
+      fr:
+        - "Le &ebismuth&r est un métal lourd peu toxique, qui forme des cristaux en escalier colorés."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ebismuth&r is a heavy metal with low toxicity, forming colorful stair step crystals."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:bismuth}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_polonium
+    x: 4.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le polonium", en: "The polonium"}
+    description:
+      fr:
+        - "Le &epolonium&r est un élément radioactif et très rare, découvert par Marie Curie."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &epolonium&r is a radioactive and very rare element, discovered by Marie Curie."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:polonium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_astatine
+    x: 5.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'astate", en: "The astatine"}
+    description:
+      fr:
+        - "L'&eastate&r est l'élément naturel le plus rare, et il est radioactif."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eastatine&r is the rarest naturally occurring element, and it is radioactive."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:astatine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_thallium
+    x: 1.5
+    y: -5.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le thallium", en: "The thallium"}
+    description:
+      fr:
+        - "Le &ethallium&r est un métal mou et très toxique, qui servait autrefois de mort-aux-rats."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ethallium&r is a soft, highly toxic metal, once used as rat poison."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:thallium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cesium
+    x: -10.5
+    y: -5.5
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le césium", en: "The cesium"}
+    description:
+      fr:
+        - "Le &ecésium&r est un métal alcalin qui réagit explosivement avec l'eau."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &ecesium&r is an alkali metal that reacts explosively with water."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:cesium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_barium
+    x: -9.5
+    y: -5.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le baryum", en: "The barium"}
+    description:
+      fr:
+        - "Le &ebaryum&r est un métal alcalino-terreux dense, dont le sulfate arrête les rayons X."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ebarium&r is a dense alkaline earth metal, whose sulfate blocks X rays."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:barium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_francium
+    x: -10.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le francium", en: "The francium"}
+    description:
+      fr:
+        - "Le &efrancium&r est un élément très radioactif, si rare qu'on ne le voit presque jamais."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &efrancium&r is a highly radioactive element, so rare that it is almost never seen."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:francium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_radium
+    x: -9.5
+    y: -4.5
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le radium", en: "The radium"}
+    description:
+      fr:
+        - "Le &eradium&r est un élément radioactif qui luit dans le noir, découvert par les Curie."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eradium&r is a radioactive element that glows in the dark, discovered by the Curies."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:radium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_rutherfordium
+    x: -7.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le rutherfordium", en: "The rutherfordium"}
+    description:
+      fr:
+        - "Le &erutherfordium&r est un élément superlourd, fabriqué en laboratoire et jamais trouvé dans la nature."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &erutherfordium&r is a superheavy element, made in laboratories and never found in nature."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:rutherfordium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_hassium
+    x: -3.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le hassium", en: "The hassium"}
+    description:
+      fr:
+        - "Le &ehassium&r est un élément superlourd, fabriqué en laboratoire et très radioactif."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ehassium&r is a superheavy element, made in laboratories and highly radioactive."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:hassium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_bohrium
+    x: -4.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le bohrium", en: "The bohrium"}
+    description:
+      fr:
+        - "Le &ebohrium&r est un élément superlourd, fabriqué en laboratoire et très instable."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ebohrium&r is a superheavy element, made in laboratories and very unstable."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:bohrium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_seaborgium
+    x: -5.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le seaborgium", en: "The seaborgium"}
+    description:
+      fr:
+        - "Le &eseaborgium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après Glenn Seaborg."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eseaborgium&r is a superheavy element, made in laboratories, named after Glenn Seaborg."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:seaborgium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_dubnium
+    x: -6.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le dubnium", en: "The dubnium"}
+    description:
+      fr:
+        - "Le &edubnium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après la ville de Doubna."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &edubnium&r is a superheavy element, made in laboratories, named after the town of Dubna."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:dubnium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_darmstadtium
+    x: -1.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le darmstadtium", en: "The darmstadtium"}
+    description:
+      fr:
+        - "Le &edarmstadtium&r est un élément superlourd, fabriqué en laboratoire et jamais trouvé dans la nature."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &edarmstadtium&r is a superheavy element, made in laboratories and never found in nature."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:darmstadtium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_meitnerium
+    x: -2.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le meitnérium", en: "The meitnerium"}
+    description:
+      fr:
+        - "Le &emeitnérium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après Lise Meitner."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &emeitnerium&r is a superheavy element, made in laboratories, named after Lise Meitner."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:meitnerium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_roentgenium
+    x: -0.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le röntgenium", en: "The roentgenium"}
+    description:
+      fr:
+        - "Le &eröntgenium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après Röntgen."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eroentgenium&r is a superheavy element, made in laboratories, named after Röntgen."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:roentgenium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_copernicium
+    x: 0.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le copernicium", en: "The copernicium"}
+    description:
+      fr:
+        - "Le &ecopernicium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après Copernic."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ecopernicium&r is a superheavy element, made in laboratories, named after Copernicus."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:copernicium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nihonium
+    x: 1.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le nihonium", en: "The nihonium"}
+    description:
+      fr:
+        - "Le &enihonium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après le Japon."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &enihonium&r is a superheavy element, made in laboratories, named after Japan."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:nihonium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_flerovium
+    x: 2.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le flérovium", en: "The flerovium"}
+    description:
+      fr:
+        - "Le &eflérovium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après un laboratoire russe."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eflerovium&r is a superheavy element, made in laboratories, named after a Russian lab."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:flerovium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_moscovium
+    x: 3.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le moscovium", en: "The moscovium"}
+    description:
+      fr:
+        - "Le &emoscovium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après la région de Moscou."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &emoscovium&r is a superheavy element, made in laboratories, named after the Moscow region."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:moscovium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_tennessine
+    x: 5.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "La tennessine", en: "The tennessine"}
+    description:
+      fr:
+        - "La &etennessine&r est un élément superlourd, fabriqué en laboratoire, nommé d'après le Tennessee."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &etennessine&r is a superheavy element, made in laboratories, named after Tennessee."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:tennessine}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_livermorium
+    x: 4.5
+    y: -4.5
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le livermorium", en: "The livermorium"}
+    description:
+      fr:
+        - "Le &elivermorium&r est un élément superlourd, fabriqué en laboratoire, nommé d'après un laboratoire américain."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &elivermorium&r is a superheavy element, made in laboratories, named after an American lab."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:livermorium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lanthanum
+    x: -8.5
+    y: -3
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le lanthane", en: "The lanthanum"}
+    description:
+      fr:
+        - "Le &elanthane&r est une terre rare utilisée dans les verres optiques et les objectifs."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &elanthanum&r is a rare earth used in optical glass and lenses."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:lanthanum}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_cerium
+    x: -7.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le cérium", en: "The cerium"}
+    description:
+      fr:
+        - "Le &ecérium&r est la terre rare la plus abondante, et il sert à polir le verre."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ecerium&r is the most abundant rare earth, and it is used to polish glass."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:cerium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_neodymium
+    x: -5.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le néodyme", en: "The neodymium"}
+    description:
+      fr:
+        - "Le &enéodyme&r est une terre rare qui fabrique les aimants les plus puissants."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eneodymium&r is a rare earth that makes the most powerful magnets."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:neodymium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_praseodymium
+    x: -6.5
+    y: -3
+    dependencies: [fission_alch, fusion_alch]
+    hidden_lines: [fission_alch, fusion_alch]
+    dependency_requirement: one
+    title: {fr: "Le praséodyme", en: "The praseodymium"}
+    description:
+      fr:
+        - "Le &epraséodyme&r est une terre rare qui teinte le verre en vert jaune."
+        - "Il s'obtient après la fission et la fusion atomiques, plus loin dans ce livre."
+      en:
+        - "The &epraseodymium&r is a rare earth that tints glass yellow green."
+        - "It is obtained after atomic fission and fusion, further along in this book."
+    tasks:
+      - {type: item, item: chemlib:praseodymium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_promethium
+    x: -4.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le prométhium", en: "The promethium"}
+    description:
+      fr:
+        - "Le &eprométhium&r est une terre rare radioactive, presque absente de la nature."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &epromethium&r is a radioactive rare earth, almost absent from nature."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:promethium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_samarium
+    x: -3.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le samarium", en: "The samarium"}
+    description:
+      fr:
+        - "Le &esamarium&r est une terre rare qui entre dans des aimants résistant bien à la chaleur."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &esamarium&r is a rare earth used in magnets that resist heat well."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:samarium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_europium
+    x: -2.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'europium", en: "The europium"}
+    description:
+      fr:
+        - "L'&eeuropium&r est une terre rare qui donnait le rouge des anciens écrans à tube cathodique."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eeuropium&r is a rare earth that gave the red of old cathode ray tube screens."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:europium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_gadolinium
+    x: -1.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le gadolinium", en: "The gadolinium"}
+    description:
+      fr:
+        - "Le &egadolinium&r est une terre rare qui absorbe fortement les neutrons, utilisée en imagerie médicale."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &egadolinium&r is a rare earth that absorbs neutrons strongly, used in medical imaging."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:gadolinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_dysprosium
+    x: 0.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le dysprosium", en: "The dysprosium"}
+    description:
+      fr:
+        - "Le &edysprosium&r est une terre rare qui aide les aimants à garder leur force à chaud."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &edysprosium&r is a rare earth that helps magnets keep their strength when hot."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:dysprosium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_holmium
+    x: 1.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'holmium", en: "The holmium"}
+    description:
+      fr:
+        - "L'&eholmium&r est une terre rare dont le moment magnétique compte parmi les plus forts connus."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eholmium&r is a rare earth with one of the strongest known magnetic moments."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:holmium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_terbium
+    x: -0.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le terbium", en: "The terbium"}
+    description:
+      fr:
+        - "Le &eterbium&r est une terre rare qui luit en vert, utilisée dans les poudres lumineuses."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &eterbium&r is a rare earth that glows green, used in light emitting powders."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:terbium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_erbium
+    x: 2.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'erbium", en: "The erbium"}
+    description:
+      fr:
+        - "L'&eerbium&r est une terre rare dont les sels prennent une couleur rose."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eerbium&r is a rare earth whose salts turn pink."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:erbium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_thulium
+    x: 3.5
+    y: -3
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le thulium", en: "The thulium"}
+    description:
+      fr:
+        - "Le &ethulium&r est l'une des terres rares les moins abondantes, et il sert de source de rayons X portable."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ethulium&r is one of the least abundant rare earths, and it serves as a portable X ray source."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:thulium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_ytterbium
+    x: 4.5
+    y: -3
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'ytterbium", en: "The ytterbium"}
+    description:
+      fr:
+        - "L'&eytterbium&r est une terre rare utilisée dans certaines horloges atomiques de haute précision."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eytterbium&r is a rare earth used in some high precision atomic clocks."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:ytterbium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_actinium
+    x: -8.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'actinium", en: "The actinium"}
+    description:
+      fr:
+        - "L'&eactinium&r est un élément radioactif qui dégage une lueur bleu pâle dans le noir."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eactinium&r is a radioactive element that gives off a pale blue glow in the dark."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:actinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_thorium
+    x: -7.5
+    y: -2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le thorium", en: "The thorium"}
+    description:
+      fr:
+        - "Le &ethorium&r est un élément faiblement radioactif, envisagé comme combustible nucléaire."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &ethorium&r is a weakly radioactive element, considered as a nuclear fuel."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:thorium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_protactinium
+    x: -6.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le protactinium", en: "The protactinium"}
+    description:
+      fr:
+        - "Le &eprotactinium&r est un élément radioactif très rare, étape intermédiaire vers l'uranium 233."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eprotactinium&r is a very rare radioactive element, an intermediate step toward uranium 233."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:protactinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_uranium
+    x: -5.5
+    y: -2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "L'uranium", en: "The uranium"}
+    description:
+      fr:
+        - "L'&euranium&r est un métal lourd et radioactif, le combustible nucléaire le plus connu."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &euranium&r is a heavy radioactive metal, the best known nuclear fuel."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:uranium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_neptunium
+    x: -4.5
+    y: -2
+    dependencies: [fusion_alch]
+    title: {fr: "Le neptunium", en: "The neptunium"}
+    description:
+      fr:
+        - "Le &eneptunium&r est le premier élément transuranien, plus lourd que l'uranium."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eneptunium&r is the first transuranic element, heavier than uranium."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:neptunium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_americium
+    x: -2.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'américium", en: "The americium"}
+    description:
+      fr:
+        - "L'&eaméricium&r est un élément radioactif que l'on retrouve dans les détecteurs de fumée."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eamericium&r is a radioactive element found in smoke detectors."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:americium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_plutonium
+    x: -3.5
+    y: -2
+    dependencies: [fusion_alch]
+    title: {fr: "Le plutonium", en: "The plutonium"}
+    description:
+      fr:
+        - "Le &eplutonium&r est un élément lourd et radioactif, fabriqué à partir de l'uranium."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eplutonium&r is a heavy radioactive element, made from uranium."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:plutonium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_curium
+    x: -1.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le curium", en: "The curium"}
+    description:
+      fr:
+        - "Le &ecurium&r est un élément radioactif, nommé en l'honneur des Curie."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ecurium&r is a radioactive element, named in honour of the Curies."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:curium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_berkelium
+    x: -0.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le berkélium", en: "The berkelium"}
+    description:
+      fr:
+        - "Le &eberkélium&r est un élément radioactif synthétique, fabriqué en très petites quantités."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eberkelium&r is a synthetic radioactive element, made in very small amounts."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:berkelium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_californium
+    x: 0.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le californium", en: "The californium"}
+    description:
+      fr:
+        - "Le &ecalifornium&r est un élément radioactif synthétique qui émet des neutrons."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &ecalifornium&r is a synthetic radioactive element that emits neutrons."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:californium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_nobelium
+    x: 4.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le nobélium", en: "The nobelium"}
+    description:
+      fr:
+        - "Le &enobélium&r est un élément synthétique très instable, nommé d'après Alfred Nobel."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &enobelium&r is a synthetic, very unstable element, named after Alfred Nobel."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:nobelium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_lawrencium
+    x: 5.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le lawrencium", en: "The lawrencium"}
+    description:
+      fr:
+        - "Le &elawrencium&r est un élément synthétique très instable, nommé d'après Ernest Lawrence."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &elawrencium&r is a synthetic, very unstable element, named after Ernest Lawrence."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:lawrencium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_mendelevium
+    x: 3.5
+    y: -2
+    dependencies: [intro]
+    hidden_lines: [intro]
+    title: {fr: "Le mendélévium", en: "The mendelevium"}
+    description:
+      fr:
+        - "Le &emendélévium&r est un élément synthétique, nommé d'après Dmitri Mendeleïev."
+        - "On le tire des composés traités au dissolveur, dès que vous avez l'atome en main."
+      en:
+        - "The &emendelevium&r is a synthetic element, named after Dmitri Mendeleev."
+        - "It comes from compounds processed in the dissolver, once you have the atom in hand."
+    tasks:
+      - {type: item, item: chemlib:mendelevium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_fermium
+    x: 2.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "Le fermium", en: "The fermium"}
+    description:
+      fr:
+        - "Le &efermium&r est un élément synthétique radioactif, nommé d'après Enrico Fermi."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &efermium&r is a synthetic radioactive element, named after Enrico Fermi."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:fermium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}
+
+  - id: chemlib_einsteinium
+    x: 1.5
+    y: -2
+    dependencies: [fusion_alch]
+    hidden_lines: [fusion_alch]
+    title: {fr: "L'einsteinium", en: "The einsteinium"}
+    description:
+      fr:
+        - "L'&eeinsteinium&r est un élément synthétique radioactif, nommé d'après Albert Einstein."
+        - "Il ne s'obtient qu'après la fusion atomique, dans la chambre de fusion."
+      en:
+        - "The &eeinsteinium&r is a synthetic radioactive element, named after Albert Einstein."
+        - "It is only obtained after atomic fusion, in the fusion chamber."
+    tasks:
+      - {type: item, item: chemlib:einsteinium}
+    rewards:
+      - {type: item, item: functionalstorage:framed_1}

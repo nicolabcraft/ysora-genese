@@ -2,16 +2,316 @@ id: source
 group: resonance
 icon: ars_nouveau:source_gem
 order: 0
-title: {fr: "Le Chant de la Source", en: "The Song of the Source"}
+title: {fr: "Ars Nouveau", en: "Ars Nouveau"}
 subtitle: {fr: "Ars Nouveau, la voix des Architectes", en: "Ars Nouveau, the voice of the Architects"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_source_ars_nouveau.png", x: 1.75, y: 10.43, width: 7.5, height: 10.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_source_extensions.png", x: 13.5, y: 10.55, width: 14, height: 11.1, order: -2}
 quests:
+  - id: ars_ext_intro
+    x: 10
+    y: 11.5
+    legacy: "ars_ext:intro"
+    dependencies: [maitrise]
+    title: {fr: "Des glyphes en plus", en: "More glyphs"}
+    subtitle: {fr: "Introduction", en: "Introduction"}
+    icon: ars_elemancy:elemancer_focus
+    shape: diamond
+    size: 1.5
+    description:
+      fr:
+        - "Un Écho, amusé : &e« Vous croyiez avoir tout lu. Le grimoire a des annexes. »&r Ce chapitre réunit des extensions d'Ars Nouveau : les spécialisations élémentaires, des objets pratiques, des glyphes de contrôle."
+        - ""
+        - "Aucune n'est obligatoire."
+        - "Pour commencer : fabriquez une &eessence d'élémancien&r."
+      en:
+        - "An Echo, amused: &e\"You thought you had read everything. The grimoire has appendices.\"&r This chapter gathers Ars Nouveau extensions: elemental specialisations, handy items, control glyphs."
+        - ""
+        - "None is mandatory."
+        - "To begin: craft an &eelemancer essence&r."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_essence}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: elemancie
+    x: 11.5
+    y: 11.5
+    legacy: "ars_ext:elemancie"
+    dependencies: [ars_ext_intro]
+    title: {fr: "L'élémancie", en: "Elemancy"}
+    subtitle: {fr: "Tutoriel", en: "Tutorial"}
+    icon: ars_elemancy:elemancer_focus
+    shape: octagon
+    size: 1.5
+    description:
+      fr:
+        - "&eArs Elemancy&r ajoute des écoles élémentaires : focus, tenues et sorts de feu, de lave, d'eau, d'air. Le &efocus&r change la façon dont vos glyphes frappent."
+      en:
+        - "&eArs Elemancy&r adds elemental schools: foci, outfits and spells of fire, lava, water, air. A &efocus&r changes how your glyphs hit."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_focus}
+    rewards:
+      - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: elemancie_lava_focus
+    x: 11.5
+    y: 13
+    dependencies: [elemancie]
+    title: {fr: "Le focus de lave", en: "The lava focus"}
+    description:
+      fr:
+        - "Le &efocus de lave&r renforce les sorts liés au feu et à la lave tant qu'il est dans votre inventaire."
+        - ""
+        - "Gardez-le sur vous quand vous lancez vos sorts d'élémancie de feu."
+      en:
+        - "The &elava focus&r strengthens fire and lava spells as long as it is in your inventory."
+        - ""
+        - "Keep it on you when you cast your fire elemancy spells."
+    tasks:
+      - {type: item, item: ars_elemancy:lava_focus}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: tenues
+    x: 13
+    y: 11.5
+    legacy: "ars_ext:tenues"
+    dependencies: [elemancie]
+    title: {fr: "Une tenue d'élémancien", en: "An elemancer's outfit"}
+    icon: ars_elemancy:elemancer_robes
+    description:
+      fr:
+        - "Le &echapeau&r, la &erobe&r et les &echaussons&r d'élémancien renforcent vos sorts d'école. Portez la tenue complète : chaque pièce compte pour l'ensemble."
+        - "Gardez le focus dans l'autre main pour que les deux se complètent."
+      en:
+        - "The elemancer's &ehat&r, &erobe&r and &eshoes&r strengthen your school spells. Wear the full set: each piece counts toward the whole."
+        - "Keep the focus in your other hand so the two complement each other."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_hat}
+    rewards:
+      - {type: item, item: ars_elemancy:elemancer_essence, count: 2}
+
+  - id: tenues_elemancer_robes
+    x: 14
+    y: 11.5
+    dependencies: [tenues]
+    title: {fr: "La robe d'élémancien", en: "The elemancer robes"}
+    description:
+      fr:
+        - "La &erobe d'élémancien&r est la tenue du mage qui manie les éléments."
+        - ""
+        - "Elle se porte avec le reste de la panoplie d'élémancie. Une bonne protection pour vos premiers sorts élémentaires."
+      en:
+        - "The &eelemancer robes&r are the outfit of the mage who wields the elements."
+        - ""
+        - "They are worn with the rest of the elemancy set. A good protection for your first elemental spells."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_robes}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: tenues_elemancer_shoes
+    x: 15
+    y: 11.5
+    dependencies: [tenues_elemancer_robes]
+    title: {fr: "Les chaussures d'élémancien", en: "The elemancer shoes"}
+    description:
+      fr:
+        - "Les &echaussures d'élémancien&r complètent la tenue de la robe, de la tête aux pieds."
+        - ""
+        - "Portez-les avec le reste de la panoplie pour profiter de tous ses effets."
+      en:
+        - "The &eelemancer shoes&r complete the outfit of the robe, from head to toe."
+        - ""
+        - "Wear them with the rest of the set to enjoy all its effects."
+    tasks:
+      - {type: item, item: ars_elemancy:elemancer_shoes}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: pratique
+    x: 10
+    y: 10
+    legacy: "ars_ext:pratique"
+    dependencies: [ars_ext_intro]
+    title: {fr: "Outils de voyage", en: "Travel tools"}
+    icon: ars_additions:handy_haversack
+    shape: octagon
+    description:
+      fr:
+        - "&eArs Additions&r apporte des objets utiles : un &esac à dos&r qui garde ses affaires, des charmes qui protègent des chutes et du feu."
+      en:
+        - "&eArs Additions&r brings useful items: a &ehaversack&r that keeps its contents, charms that protect from falls and fire."
+    tasks:
+      - {type: item, item: ars_additions:handy_haversack}
+    rewards:
+      - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: ars_ext_charmes
+    x: 10
+    y: 9
+    legacy: "ars_ext:charmes"
+    dependencies: [pratique]
+    title: {fr: "Des charmes contre les accidents", en: "Charms against accidents"}
+    icon: ars_additions:fall_prevention_charm
+    description:
+      fr:
+        - "Le &echarme de chute&r et le &echarme de résistance au feu&r tiennent dans l'inventaire et font leur travail sans rien demander. À glisser avant une expédition, pas après la première brûlure."
+      en:
+        - "The &efall prevention charm&r and the &efire resistance charm&r sit in your inventory and do their job unasked. Slip them in before an expedition, not after the first burn."
+    tasks:
+      - {type: item, item: ars_additions:fall_prevention_charm}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: ars_additions:golden_charm}
+
+  - id: ars_ext_charmes_fire_resistance_charm
+    x: 10
+    y: 8
+    dependencies: [ars_ext_charmes]
+    title: {fr: "Le charme contre le feu", en: "The charm against fire"}
+    description:
+      fr:
+        - "Le &echarme de protection contre le feu&r vous garde des flammes quand il est sur vous."
+        - ""
+        - "Pratique pour explorer le Nether ou travailler près de la lave : un accident de moins à craindre."
+      en:
+        - "The &efire resistance charm&r keeps you safe from flames while you carry it."
+        - ""
+        - "Handy for exploring the Nether or working near lava: one less accident to fear."
+    tasks:
+      - {type: item, item: ars_additions:fire_resistance_charm}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: controle
+    x: 12
+    y: 9
+    legacy: "ars_ext:controle"
+    dependencies: [ars_ext_intro]
+    title: {fr: "Contrôler ses sorts", en: "Controlling spells"}
+    icon: ars_controle:glyph_filter_not
+    shape: octagon
+    description:
+      fr:
+        - "&eArs Controle&r ajoute des glyphes de filtre et de délai : un sort qui choisit sa cible, qui attend, qui hésite. Le &eparchemin&r garde un sort prêt."
+      en:
+        - "&eArs Controle&r adds filter and delay glyphs: a spell that chooses its target, waits, hesitates. The &escroll holder&r keeps a spell ready."
+    tasks:
+      - {type: item, item: ars_controle:glyph_filter_not}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: controle_scroll_holder
+    x: 12
+    y: 10
+    dependencies: [controle]
+    title: {fr: "Le porte-parchemin", en: "The scroll holder"}
+    description:
+      fr:
+        - "Le &eporte-parchemin de téléportation&r range vos parchemins de téléportation au même endroit."
+        - ""
+        - "Plus besoin de les chercher dans l'inventaire : choisissez la destination et partez."
+      en:
+        - "The &ewarp scroll holder&r keeps your warp scrolls in one place."
+        - ""
+        - "No more digging through the inventory: pick the destination and go."
+    tasks:
+      - {type: item, item: ars_controle:scroll_holder}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: delai
+    x: 13
+    y: 9
+    legacy: "ars_ext:delai"
+    dependencies: [controle]
+    optional: true
+    title: {fr: "Un sort qui patiente", en: "A spell that waits"}
+    icon: ars_controle:glyph_precise_delay
+    description:
+      fr:
+        - "Le glyphe de &edélai précis&r laisse passer un temps réglé avant l'effet suivant, et le glyphe de &ehasard&r choisit parmi les cibles. Ensemble, ils donnent des sorts qui surprennent même leur auteur."
+      en:
+        - "The &eprecise delay&r glyph lets a set time pass before the next effect, and the &erandom&r glyph picks among the targets. Together they make spells that surprise even their caster."
+    tasks:
+      - {type: item, item: ars_controle:glyph_precise_delay}
+    rewards:
+      - {type: item, item: botania:manasteel_ingot, count: 4, random_bonus: 2}
+
+  - id: delai_glyph_filter_random
+    x: 14
+    y: 9
+    dependencies: [delai]
+    title: {fr: "Le filtre aléatoire", en: "The random filter"}
+    description:
+      fr:
+        - "Le &eglyphe de filtre aléatoire&r introduit une part de hasard dans le ciblage de vos sorts."
+        - ""
+        - "Utilisez-le avec précaution : un hasard mal placé peut viser un allié aussi bien qu'un ennemi."
+      en:
+        - "The &erandom filter glyph&r brings a touch of chance into how your spells target."
+        - ""
+        - "Use it with care: a misplaced bit of chance can hit an ally as easily as an enemy."
+    tasks:
+      - {type: item, item: ars_controle:glyph_filter_random}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: ars_ext_glyphes
+    x: 2.25
+    y: 8
+    hidden_lines: [controle]
+    legacy: "ars_ext:glyphes"
+    dependencies: [controle]
+    optional: true
+    title: {fr: "D'autres glyphes", en: "Other glyphs"}
+    icon: toomanyglyphs:glyph_ray
+    size: 0.5
+    description:
+      fr:
+        - "Not Enough Glyphs et Too Many Glyphs complètent la collection : glyphes de rayon, de propagation, de contingence. Chacun ouvre un sort de plus."
+      en:
+        - "Not Enough Glyphs and Too Many Glyphs complete the collection: ray, propagation and contingency glyphs. Each opens another spell."
+    tasks:
+      - {type: item, item: toomanyglyphs:glyph_ray}
+    rewards:
+      - {type: item, item: occultism:chalk_white, count: 4}
+      - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: ars_ext_glyphes_glyph_plow
+    x: 3.25
+    y: 8
+    dependencies: [ars_ext_glyphes]
+    title: {fr: "Le glyphe de labour", en: "The plow glyph"}
+    description:
+      fr:
+        - "Le &eglyphe de labour&r retourne la terre dans la zone visée par votre sort."
+        - ""
+        - "Combinez-le avec un glyphe d'étendue pour préparer d'un coup une grande parcelle."
+      en:
+        - "The &eplow glyph&r tills the soil in the area your spell targets."
+        - ""
+        - "Combine it with an area glyph to prepare a large plot in one go."
+    tasks:
+      - {type: item, item: not_enough_glyphs:glyph_plow}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: intro
+    x: 6
+    y: 0
+    shape: ysora_console_hex
+    size: 1.5
     dependencies: [biosphere:livre]
     title: {fr: "Nous chantions", en: "We used to sing"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: ars_nouveau:source_gem
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Vous m'entendez, n'est-ce pas ? Ne cherchez pas d'émetteur : je suis un &eÉcho&r, ce qu'un chant laisse dans la pierre quand la bouche s'est tue. Nous étions les Architectes, et nous chantions. Ce n'est pas une image."
@@ -34,6 +334,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: tag_c_logs_archwood
+    x: 0
+    y: 8.5
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Du bois d'archwood", en: "Archwood logs"}
     subtitle: {fr: "Premier matériau", en: "First material"}
@@ -53,7 +356,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: livre_sorts
-    dependencies: [intro]
+    x: -1.5
+    y: -1.5
+    dependencies: [welcome_to_ars_nouveau]
     title: {fr: "Un livre qui s'ouvre", en: "A book that opens"}
     icon: ars_nouveau:novice_spell_book
     description:
@@ -72,11 +377,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: scribe
-    dependencies: [livre_sorts]
+    x: 0
+    y: -1.5
+    size: 1.5
+    dependencies: [tag_c_logs_archwood_2, livre_sorts]
     title: {fr: "La table du scribe", en: "The scribe's table"}
     icon: ars_nouveau:scribes_table
-    shape: octagon
-    size: 1
     description:
       fr:
         - "On ne trouve pas les glyphes, on les &eapprend&r. La &etable du scribe&r se fait avec des dalles d'archibois, des pépites d'or et des bûches d'archibois."
@@ -93,6 +399,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: glyphes
+    x: -0.5
+    y: 10.75
+    hidden_lines: [scribe]
     dependencies: [scribe]
     title: {fr: "Trois glyphes pour une phrase", en: "Three glyphs for a sentence"}
     icon: ars_nouveau:blank_glyph
@@ -112,6 +421,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: premier_sort
+    x: 0.5
+    y: 10.75
     dependencies: [glyphes]
     title: {fr: "Une phrase, un effet", en: "A sentence, an effect"}
     icon: ars_nouveau:source_jar
@@ -130,6 +441,9 @@ quests:
       - {type: xp, amount: 40}
 
   - id: volcanique
+    x: 2.75
+    y: 2.75
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Le lien volcanique", en: "The volcanic sourcelink"}
     subtitle: {fr: "Source, voie 1", en: "Source, path 1"}
@@ -150,6 +464,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: agronomique
+    x: 0.25
+    y: 2.75
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Le lien agronomique", en: "The agronomic sourcelink"}
     subtitle: {fr: "Source, voie 2", en: "Source, path 2"}
@@ -169,7 +486,9 @@ quests:
       - {type: item, item: botania:mana_powder, count: 8, random_bonus: 4}
 
   - id: ars_nouveau_magebloom_crop
-    dependencies: [agronomique]
+    x: 7.5
+    y: -1.5
+    dependencies: [ars_nouveau_enchanting_apparatus]
     title: {fr: "Des graines de magebloom", en: "Magebloom seeds"}
     description:
       fr:
@@ -182,13 +501,14 @@ quests:
       - {type: item, item: ars_nouveau:magebloom_crop, random_bonus: 3}
 
   - id: reseau_source
+    x: 1.5
+    y: 1.5
+    size: 1.5
     dependencies: [volcanique, agronomique]
     dependency_requirement: one
     title: {fr: "L'un ou l'autre", en: "One or the other"}
     subtitle: {fr: "Choix : brûler ou cultiver", en: "Choice: burn or grow"}
     icon: ars_nouveau:source_jar
-    shape: octagon
-    size: 1
     description:
       fr:
         - "Deux manières de produire la Source, et vous n'avez besoin que d'une pour continuer. Le &evolcanique&r est brutal et rapide, il se nourrit de bois. L'&eagronomique&r est lent et vivant, il se nourrit de champs que vous entretiendrez de toute façon."
@@ -205,6 +525,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: relais
+    x: 0
+    y: 1.5
     dependencies: [reseau_source]
     title: {fr: "Le relais et la baguette", en: "The relay and the wand"}
     icon: ars_nouveau:relay
@@ -221,12 +543,34 @@ quests:
         - "It is configured with the &edominion wand&r: click the object to take Source from (a jar, a relay), then click the destination. Sneaking, the wand clears the relay's links. A redstone signal stops it."
     tasks:
       - {type: item, item: ars_nouveau:relay}
-      - {type: item, item: ars_nouveau:dominion_wand}
     rewards:
       - {type: xp, amount: 50}
       - {type: loot, reward_table: caisse_magie_ere3}
 
+  - id: relais_dominion_wand
+    x: 9.75
+    y: 0
+    shape: ysora_console_hex
+    dependencies: [ars_nouveau_enchanting_apparatus]
+    title: {fr: "La baguette du Dominion", en: "The dominion wand"}
+    description:
+      fr:
+        - "La &ebaguette du Dominion&r relie vos blocs de source entre eux et donne des ordres aux créatures qui vous servent."
+        - ""
+        - "Liez un bloc, puis visez sa destination. C'est l'outil central de tout réseau d'Ars Nouveau."
+      en:
+        - "The &edominion wand&r links your source blocks together and gives orders to the creatures serving you."
+        - ""
+        - "Bind one block, then aim at its destination. It is the central tool of every Ars Nouveau network."
+    tasks:
+      - {type: item, item: ars_nouveau:dominion_wand}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: usine_source
+    x: 2.5
+    y: 14.75
+    hidden_lines: [relais]
     dependencies: [relais, biosphere:imbuement]
     title: {fr: "Une mare de gemmes", en: "A pool of gems"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -250,7 +594,9 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: plantation
-    dependencies: [agronomique]
+    x: 8.5
+    y: -1.5
+    dependencies: [ars_nouveau_magebloom_crop]
     title: {fr: "Un champ qui chante", en: "A field that sings"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: ars_nouveau:magebloom_fiber
@@ -270,10 +616,11 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: brasier
-    dependencies: [relais]
+    x: 6.5
+    y: 2
+    dependencies: [ars_nouveau_enchanting_apparatus_arcane_pedestal]
     title: {fr: "Le brasier des rituels", en: "The ritual brazier"}
     icon: ars_nouveau:ritual_brazier
-    shape: octagon
     description:
       fr:
         - "Un rituel se fait dans un &ebrasier&r : un piédestal d'arcane, un bloc de gemmes de Source et trois lingots d'or, sans forme."
@@ -290,6 +637,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: rituel_recolte
+    x: 2.5
+    y: 10.75
+    hidden_lines: [brasier]
     dependencies: [brasier]
     title: {fr: "Le rituel de la récolte", en: "The ritual of harvest"}
     icon: ars_nouveau:ritual_harvest
@@ -309,6 +659,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: rituel_vie
+    x: -0.5
+    y: 12.75
+    hidden_lines: [brasier]
     dependencies: [brasier]
     title: {fr: "Croissance et élevage", en: "Growth and husbandry"}
     icon: ars_nouveau:ritual_overgrowth
@@ -323,11 +676,32 @@ quests:
         - "They burn Source continuously: a full jar nearby, and a relay behind it if the field is far."
     tasks:
       - {type: item, item: ars_nouveau:ritual_overgrowth}
-      - {type: item, item: ars_nouveau:ritual_fertility}
     rewards:
       - {type: item, item: naturesaura:gold_powder, count: 4, random_bonus: 2}
 
+  - id: rituel_vie_ritual_fertility
+    x: 0.5
+    y: 12.75
+    dependencies: [rituel_vie]
+    title: {fr: "Le rituel de fertilité", en: "The fertility ritual"}
+    description:
+      fr:
+        - "Le &erituel de fertilité&r stimule la vie autour du brasier qui le porte."
+        - ""
+        - "Posez-le près de vos champs et de vos enclos, puis laissez-le travailler."
+      en:
+        - "The &efertility ritual&r stimulates life around the brazier that carries it."
+        - ""
+        - "Place it near your fields and pens, then let it work."
+    tasks:
+      - {type: item, item: ars_nouveau:ritual_fertility}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: familier
+    x: 2.5
+    y: 12.75
+    hidden_lines: [brasier]
     dependencies: [brasier]
     title: {fr: "Un compagnon lié", en: "A bound companion"}
     icon: ars_nouveau:ritual_binding
@@ -348,6 +722,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: roue
+    x: 3.5
+    y: 12.75
     dependencies: [familier]
     title: {fr: "La roue du Starbuncle", en: "The Starbuncle wheel"}
     subtitle: {fr: "Ars Creo", en: "Ars Creo"}
@@ -367,6 +743,8 @@ quests:
       - {type: item, item: create:cogwheel, count: 8}
 
   - id: rotation
+    x: 4.5
+    y: 12.75
     dependencies: [roue, atmosphere:moulin]
     dependency_requirement: one
     title: {fr: "Une rotation, deux sources", en: "One rotation, two sources"}
@@ -387,10 +765,11 @@ quests:
       - {type: item, item: create:cogwheel, count: 8}
 
   - id: apprenti
-    dependencies: [premier_sort]
+    x: -1.5
+    y: 0
+    dependencies: [livre_sorts]
     title: {fr: "Le livre de l'apprenti", en: "The apprentice's book"}
     icon: ars_nouveau:apprentice_spell_book
-    shape: octagon
     description:
       fr:
         - "Le livre de novice est étroit. À l'&eappareil d'enchantement&r, posez-le au centre, et sur les piédestaux : &eune obsidienne&r, &etrois diamants&r, &edeux blocs de quartz&r et &edeux bâtons de blaze&r."
@@ -407,6 +786,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ecole_feu
+    x: 7.5
+    y: 11.5
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École du feu", en: "School of fire"}
     subtitle: {fr: "Ars Elemental, voie 1", en: "Ars Elemental, path 1"}
@@ -426,6 +808,9 @@ quests:
       - {type: item, item: naturesaura:infused_iron, count: 4}
 
   - id: ecole_eau
+    x: 17
+    y: 8
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École de l'eau", en: "School of water"}
     subtitle: {fr: "Ars Elemental, voie 2", en: "Ars Elemental, path 2"}
@@ -446,6 +831,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ecole_air
+    x: 19
+    y: 8
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École de l'air", en: "School of air"}
     subtitle: {fr: "Ars Elemental, voie 3", en: "Ars Elemental, path 3"}
@@ -465,6 +853,9 @@ quests:
       - {type: item, item: botania:livingrock, count: 8}
 
   - id: ecole_terre
+    x: 7.5
+    y: 15
+    hidden_lines: [apprenti]
     dependencies: [apprenti]
     title: {fr: "École de la terre", en: "School of earth"}
     subtitle: {fr: "Ars Elemental, voie 4", en: "Ars Elemental, path 4"}
@@ -485,6 +876,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: maitrise
+    x: 8.5
+    y: 11.5
+    hidden_lines: [ecole_air, ecole_eau, ecole_terre]
     dependencies: [ecole_feu, ecole_eau, ecole_air, ecole_terre]
     dependency_requirement: one
     title: {fr: "Une école maîtrisée", en: "A mastered school"}
@@ -507,6 +901,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: stockage
+    x: -0.5
+    y: 14.75
+    hidden_lines: [relais]
     dependencies: [relais]
     title: {fr: "Le lutrin et ses réserves", en: "The lectern and its stores"}
     icon: ars_nouveau:repository
@@ -521,16 +918,34 @@ quests:
         - "The &estorage lectern&r displays and crafts from several inventories at once, up to &e30 blocks&r away: one click of the dominion wand from each chest to the lectern. The number of inventories depends on the bound &eBookwyrms&r."
     tasks:
       - {type: item, item: ars_nouveau:repository, count: 4}
-      - {type: item, item: ars_nouveau:repository_controller}
     rewards:
       - {type: item, item: occultism:chalk_white, count: 4}
 
+  - id: stockage_repository_controller
+    x: 0.5
+    y: 14.75
+    dependencies: [stockage]
+    title: {fr: "Le catalogue des réserves", en: "The repository catalog"}
+    description:
+      fr:
+        - "Le &ecatalogue de réserves&r réunit les coffres reliés à vos lutrins en un seul accès."
+        - ""
+        - "Reliez-y vos réserves, puis cherchez un objet sans ouvrir chaque coffre."
+      en:
+        - "The &erepository catalog&r gathers the chests tied to your lecterns into a single access."
+        - ""
+        - "Link your repositories to it, then look for an item without opening each chest."
+    tasks:
+      - {type: item, item: ars_nouveau:repository_controller}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: archimage
-    dependencies: [apprenti, usine_source]
+    x: -1.5
+    y: 1.5
+    dependencies: [apprenti]
     title: {fr: "Le livre de l'archimage", en: "The archmage's book"}
     icon: ars_nouveau:archmage_spell_book
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le sommet du carnet : le &elivre de l'archimage&r. Il s'obtient à l'appareil d'enchantement, depuis le livre de l'apprenti, avec des matériaux rares que le carnet liste dans son entrée."
@@ -548,6 +963,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: couplet
+    x: 3.5
+    y: 10.75
+    hidden_lines: [archimage]
     dependencies: [archimage, rituel_recolte]
     dependency_requirement: one
     title: {fr: "Le dernier couplet", en: "The last verse"}
@@ -572,6 +990,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: ext_extensions
+    x: 8.5
+    y: 12.5
     dependencies: [maitrise]
     optional: true
     title: {fr: "Pour aller plus loin : Source, les extensions", en: "Going further: Source, the extensions"}
@@ -580,16 +1000,19 @@ quests:
     size: 0.5
     description:
       fr:
-        - ["Élémancie, outils de voyage, glyphes de contrôle. ", {text: "Ouvrir le chapitre", quest: "ars_ext:intro", color: "aqua", underlined: true}]
+        - ["Élémancie, outils de voyage, glyphes de contrôle. ", {text: "Ouvrir le chapitre", quest: "source:ars_ext_intro", color: "aqua", underlined: true}]
       en:
-        - ["Elemancy, travel tools, control glyphs. ", {text: "Open the chapter", quest: "ars_ext:intro", color: "aqua", underlined: true}]
+        - ["Elemancy, travel tools, control glyphs. ", {text: "Open the chapter", quest: "source:ars_ext_intro", color: "aqua", underlined: true}]
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 20}
 
   - id: charmes
-    dependencies: [familier]
+    x: 10.75
+    y: -1.5
+    shape: ysora_console_hex
+    dependencies: [relais_dominion_wand]
     title: {fr: "Charmes de familiers", en: "Familiar charms"}
     icon: ars_nouveau:starbuncle_charm
     description:
@@ -610,11 +1033,13 @@ quests:
       - {type: item, item: "ars_nouveau:source_gem", count: 4}
 
   - id: drygmy
-    dependencies: [charmes]
+    x: 10.75
+    y: 1.5
+    shape: ysora_console_hex
+    dependencies: [relais_dominion_wand]
     optional: true
     title: {fr: "Drygmy et golem", en: "Drygmy and golem"}
     icon: ars_nouveau:drygmy_charm
-    size: 0.5
     description:
       fr:
         - "Le &eDrygmy&r produit des gemmes de source à partir de la source ambiante, le &egolem d'améthyste&r protège votre base et récolte les amas d'améthyste."
@@ -632,6 +1057,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: sourcelinks
+    x: 3
+    y: 1.5
     dependencies: [reseau_source]
     title: {fr: "Plus de prises de source", en: "More sourcelinks"}
     icon: ars_nouveau:vitalic_sourcelink
@@ -653,11 +1080,11 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: apparatus_coeur
-    dependencies: [biosphere:appareil]
+    x: 4.25
+    y: 1.25
+    dependencies: [biosphere:appareil, ars_nouveau_imbuement_chamber]
     title: {fr: "Le cœur arcanique", en: "The arcane core"}
     icon: ars_nouveau:arcane_core
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &ecœur arcanique&r est un composant de l'appareil d'enchantement et de la chambre d'imprégnation. Il vous en faut un par machine."
@@ -674,7 +1101,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: ars_nouveau_enchanting_apparatus
-    dependencies: [apparatus_coeur]
+    x: 8
+    y: 0
+    size: 1.5
+    dependencies: [intro]
     title: {fr: "L'appareil d'enchantement", en: "The enchanting apparatus"}
     description:
       fr:
@@ -685,12 +1115,33 @@ quests:
         - "Four pedestals in a square are enough to start."
     tasks:
       - {type: item, item: ars_nouveau:enchanting_apparatus}
-      - {type: item, item: ars_nouveau:arcane_pedestal, count: 4}
     rewards:
       - {type: xp, amount: 40}
       - {type: item, item: ars_nouveau:source_gem, count: 8}
 
+  - id: ars_nouveau_enchanting_apparatus_arcane_pedestal
+    x: 5.5
+    y: 1.5
+    dependencies: [intro]
+    title: {fr: "Le piédestal arcanique", en: "The arcane pedestal"}
+    description:
+      fr:
+        - "Le &epiédestal arcanique&r porte les ingrédients d'un enchantement posé autour de l'appareil."
+        - ""
+        - "Placez-en quatre autour de l'appareil d'enchantement, chacun avec un objet de la recette, puis lancez l'opération."
+      en:
+        - "The &earcane pedestal&r holds the ingredients of an enchantment set around the apparatus."
+        - ""
+        - "Place four around the enchanting apparatus, each with an item from the recipe, then start the operation."
+    tasks:
+      - {type: item, item: ars_nouveau:arcane_pedestal, count: 4}
+    rewards:
+      - {type: xp, amount: 15}
+
   - id: ars_nouveau_alteration_table
+    x: 3.5
+    y: 14.75
+    hidden_lines: [ars_nouveau_enchanting_apparatus]
     dependencies: [ars_nouveau_enchanting_apparatus]
     title: {fr: "La table d'altération", en: "The alteration table"}
     size: 0.5
@@ -706,7 +1157,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: essences
-    dependencies: [biosphere:appareil]
+    x: 5.46866
+    y: -2.22185
+    dependencies: [biosphere:appareil, ars_nouveau_imbuement_chamber]
     title: {fr: "Les essences élémentaires", en: "Elemental essences"}
     icon: ars_nouveau:fire_essence
     description:
@@ -728,11 +1181,13 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: essences_hautes
-    dependencies: [essences]
+    x: 5.22729
+    y: -3.27936
+    hidden_lines: [ars_nouveau_imbuement_chamber]
+    dependencies: [ars_nouveau_imbuement_chamber]
     optional: true
     title: {fr: "Essences supérieures", en: "Higher essences"}
     icon: ars_nouveau:manipulation_essence
-    size: 0.5
     description:
       fr:
         - "Les &eessences de manipulation, de conjuration et d'abjuration&r servent aux glyphes puissants et aux charmes avancés."
@@ -751,7 +1206,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: anneaux
-    dependencies: [maitrise]
+    x: 8
+    y: 2.375
+    dependencies: [ars_nouveau_enchanting_apparatus]
     title: {fr: "Anneaux et amulettes", en: "Rings and amulets"}
     icon: ars_nouveau:ring_of_lesser_discount
     description:
@@ -772,6 +1229,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: anneaux_sup
+    x: 4.5
+    y: 14.75
+    hidden_lines: [anneaux]
     dependencies: [anneaux]
     optional: true
     title: {fr: "Anneaux supérieurs", en: "Greater rings"}
@@ -794,11 +1254,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: sourcier
-    dependencies: [livre_sorts]
+    x: 1.5
+    y: -1.5
+    dependencies: [tag_c_logs_archwood_2]
     optional: true
     title: {fr: "La baguette du sourcier", en: "The dowsing rod"}
     icon: ars_nouveau:dowsing_rod
-    size: 0.5
     description:
       fr:
         - "La &ebaguette du sourcier&r repère des blocs sous terre selon le glyphe gravé. Aucun détecteur n'est aussi discret."
@@ -816,11 +1277,12 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: gemme_xp
-    dependencies: [usine_source]
+    x: 7
+    y: 3
+    dependencies: [brasier]
     optional: true
     title: {fr: "Les gemmes d'expérience", en: "Experience gems"}
     icon: ars_nouveau:experience_gem
-    size: 0.5
     description:
       fr:
         - "La &egemme d'expérience&r stocke des niveaux sous forme d'objet : elle se plie en poche et se rend à la demande. Pratique pour déplacer ses niveaux entre deux mondes."
@@ -838,11 +1300,13 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: bookwyrm
-    dependencies: [charmes]
+    x: 11.25
+    y: 0.5
+    shape: ysora_console_hex
+    dependencies: [relais_dominion_wand]
     optional: true
     title: {fr: "Le ver de bibliothèque", en: "The bookwyrm"}
     icon: ars_nouveau:bookwyrm_charm
-    size: 0.5
     description:
       fr:
         - "Le &ever de bibliothèque&r organise un entrepôt de source : il trie les coffres liés au dépôt. Sa gemme se trouve dans la bibliothèque arcanique."
@@ -857,3 +1321,162 @@ quests:
     rewards:
       - {type: xp, amount: 60}
       - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: welcome_to_ars_nouveau
+    x: 0
+    y: 0
+    hidden_lines: [intro]
+    shape: ysora_console_hex
+    size: 1.5
+    dependencies: [intro]
+    title: {fr: "Bienvenue dans Ars Nouveau", en: "Welcome to Ars Nouveau"}
+    icon: ars_nouveau:worn_notebook
+    description:
+      fr:
+        - "Vous entrez dans le domaine des sorts : source, glyphes, parchemins et rituels vous attendent."
+        - ""
+        - "Lisez le Cahier du mage, c'est le guide de tout ce qui suit. Cochez cette quête pour ouvrir le chapitre."
+      en:
+        - "You are entering the realm of spells: source, glyphs, scrolls and rituals await."
+        - ""
+        - "Read the Worn Notebook, it is the guide to everything that follows. Check off this quest to open the chapter."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: ars_nouveau:worn_notebook}
+
+  - id: ars_nouveau_imbuement_chamber
+    x: 4.25
+    y: 0
+    dependencies: [tag_c_logs_archwood_2]
+    title: {fr: "La chambre d'imprégnation", en: "The imbuement chamber"}
+    description:
+      fr:
+        - "La &echambre d'imprégnation&r charge des objets de source et en tire de nouveaux matériaux magiques."
+        - ""
+        - "Posez les ingrédients sur les piédestaux voisins et alimentez-la en source. C'est une étape clé pour la suite."
+      en:
+        - "The &eimbuement chamber&r charges items with source and draws new magical materials from them."
+        - ""
+        - "Put the ingredients on the neighboring pedestals and feed it source. It is a key step for what follows."
+    tasks:
+      - {type: item, item: ars_nouveau:imbuement_chamber}
+    rewards:
+      - {type: item, item: ars_nouveau:imbuement_chamber}
+
+  - id: tag_c_logs_archwood_2
+    x: 1.5
+    y: 0
+    dependencies: [welcome_to_ars_nouveau]
+    title: {fr: "Les bûches d'arcbois", en: "Archwood logs"}
+    description:
+      fr:
+        - "Les &ebûches d'arcbois&r viennent de grands arbres magiques, qui poussent surtout dans les forêts enchantées."
+        - ""
+        - "Récupérez-en quelques-unes : elles servent à fabriquer plusieurs blocs d'Ars Nouveau."
+      en:
+        - "&eArchwood logs&r come from large magical trees, growing mostly in enchanted forests."
+        - ""
+        - "Collect a few: they are used to craft several Ars Nouveau blocks."
+    tasks:
+      - {type: filter, tag: c:logs/archwood}
+    rewards:
+      - {type: item, item: ars_nouveau:red_archwood_sapling}
+
+  - id: while_holding_your_spell_book_open_the
+    x: 0
+    y: -3
+    dependencies: [scribe]
+    title: {fr: "Le livre en main", en: "The book in hand"}
+    description:
+      fr:
+        - "Tenez votre livre de sorts, puis ouvrez le menu qui sert à composer vos sorts avec des glyphes."
+        - ""
+        - "Vous y combinez forme, effet et amplification. Les premiers essais coûtent peu : testez librement."
+      en:
+        - "Hold your spell book, then open the menu used to compose your spells with glyphs."
+        - ""
+        - "You combine form, effect and augmentation there. First tries cost little: test freely."
+    icon: ars_nouveau:spell_parchment
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: at_the_bottom_left_of_your_screen_you_can_see_a
+    x: -1.5
+    y: -3
+    dependencies: [livre_sorts]
+    title: {fr: "La jauge à surveiller", en: "The gauge to watch"}
+    description:
+      fr:
+        - "En bas à gauche de l'écran, une jauge indique votre réserve de mana."
+        - ""
+        - "Surveillez-la : un sort lancé à vide ne fonctionne pas. Cochez cette quête quand vous l'avez repérée."
+      en:
+        - "At the bottom left of the screen, a gauge shows your mana reserve."
+        - ""
+        - "Keep an eye on it: a spell cast on empty will not work. Check off this quest once you have spotted it."
+    icon: minecraft:potion
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: xp, amount: 15}
+
+  - id: ars_nouveau_wilden_tribute
+    x: 5.5
+    y: 2.5
+    dependencies: [brasier]
+    title: {fr: "L'hommage sauvage", en: "The wilden tribute"}
+    description:
+      fr:
+        - "L'&ehommage sauvage&r est l'offrande qui attire un puissant gardien des lieux, lors d'un rituel."
+        - ""
+        - "Préparez une arène, de la nourriture, des sorts de soin et une bonne armure avant de le déposer."
+      en:
+        - "The &ewilden tribute&r is the offering that draws a powerful guardian of the place, during a ritual."
+        - ""
+        - "Prepare an arena, food, healing spells and good armor before placing it."
+    tasks:
+      - {type: item, item: ars_nouveau:wilden_tribute}
+    rewards:
+      - {type: item, item: ars_nouveau:ritual_wilden_summon}
+
+  - id: ars_nouveau_summon_focus
+    x: 4.5
+    y: 3
+    dependencies: [ars_nouveau_wilden_tribute]
+    title: {fr: "Le focus d'invocation", en: "The summoning focus"}
+    description:
+      fr:
+        - "Le &efocus d'invocation&r renforce les créatures que vous invoquez avec vos sorts."
+        - ""
+        - "Gardez-le dans l'inventaire pendant que vous combattez : vos alliés magiques en profitent."
+      en:
+        - "The &esummoning focus&r strengthens the creatures you summon with your spells."
+        - ""
+        - "Keep it in your inventory while you fight: your magical allies benefit."
+    tasks:
+      - {type: item, item: ars_nouveau:summon_focus}
+    rewards:
+      - {type: item, item: ars_nouveau:summon_focus}
+
+  - id: as_explained_in_the_previous_quest_drigmy_can
+    x: 11
+    y: 2.5
+    dependencies: [drygmy]
+    title: {fr: "Les drygmies au travail", en: "Drygmies at work"}
+    description:
+      fr:
+        - "Comme l'explique la quête précédente, un drygmie produit des ressources tant qu'il a de la source à sa portée."
+        - ""
+        - "Offrez-lui un abri protégé par un golem. Cochez cette quête quand votre petite équipe est en place."
+      en:
+        - "As the previous quest explains, a drygmy produces resources as long as it has source within reach."
+        - ""
+        - "Give it a shelter guarded by a golem. Check off this quest once your little crew is in place."
+    icon: mob_grinding_utils:saw_upgrade_looting
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: ars_nouveau:drygmy_charm}
