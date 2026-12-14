@@ -40,8 +40,8 @@ PANNEAUX = [
     ("Exploration", (225, 200, 60), ["explorateur_intro", "manteau_intro"]),
 ]
 TITRE = 1.6          # hauteur de la bande du titre (cases)
-MARGE = 1.0          # marge intérieure autour des quêtes
-ECART = 1.0          # écart entre deux panneaux
+MARGE = 0.75         # marge intérieure autour des quêtes
+ECART = 0.0          # panneaux jointifs, comme Ragnamod VII
 LARGEUR = 62.0       # largeur visée d'une bande de panneaux
 
 
