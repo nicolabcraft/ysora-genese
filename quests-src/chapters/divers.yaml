@@ -4,10 +4,20 @@ icon: exdeorum:oak_barrel
 order: 19
 title: {fr: "Divers", en: "Miscellaneous"}
 subtitle: {fr: "Petits mods utiles : stockage, confort, outils, cuisine", en: "Handy small mods: storage, comfort, tools, cooking"}
+images:
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_stockage.png", x: -16.88, y: -8.18, width: 22, height: 16.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_fermes.png", x: 3.5, y: -8.18, width: 16.75, height: 16.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_cuisine.png", x: 20.38, y: -8.18, width: 15, height: 16.85, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_exploration.png", x: -27.5, y: 8.43, width: 11, height: 14.35, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_equipement.png", x: -14.88, y: 8.43, width: 12.25, height: 14.35, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_confort.png", x: -2.5, y: 8.43, width: 10.5, height: 14.35, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_machines.png", x: 9.25, y: 8.43, width: 11, height: 14.35, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_magie.png", x: 20.88, y: 8.43, width: 10.25, height: 14.35, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_boss.png", x: 30, y: 8.43, width: 6, height: 14.35, order: -2}
 quests:
   - id: batterie
-    x: -13
-    y: 2
+    x: 5.5
+    y: 6.9
     legacy: "agriculture:batterie"
     dependencies: [agriculture:intro]
     title: {fr: "Une batterie de tonneaux", en: "A battery of barrels"}
@@ -28,8 +38,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: terre_riche
-    x: -13
-    y: 1
+    x: 14.5
+    y: -8.1
     legacy: "agriculture:terre_riche"
     dependencies: [agriculture:premier_semis, biosphere:sol_riche]
     title: {fr: "Le compost avancé", en: "Advanced composting"}
@@ -49,8 +59,8 @@ quests:
       - {type: item, item: farmersdelight:rich_soil, count: 8, random_bonus: 4}
 
   - id: cuisine
-    x: -13
-    y: 0
+    x: 15.5
+    y: -8.1
     legacy: "agriculture:cuisine"
     dependencies: [terre_riche]
     title: {fr: "La marmite et le fourneau", en: "The pot and the stove"}
@@ -70,8 +80,8 @@ quests:
       - {type: item, item: minecraft:egg, count: 16}
 
   - id: cuisine_stove
-    x: -13
-    y: -1
+    x: 15.5
+    y: -9.1
     dependencies: [cuisine]
     title: {fr: "Le four de cuisine", en: "The kitchen stove"}
     description:
@@ -89,8 +99,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: riz_tomate
-    x: -14
-    y: 0
+    x: 15
+    y: -6.6
     legacy: "agriculture:riz_tomate"
     dependencies: [cuisine]
     title: {fr: "Du riz, des tomates", en: "Rice and tomatoes"}
@@ -111,8 +121,8 @@ quests:
       - {type: item, item: minecraft:wheat_seeds, count: 16, random_bonus: 8}
 
   - id: repas
-    x: -14
-    y: -1
+    x: 16
+    y: -6.6
     legacy: "agriculture:repas"
     dependencies: [riz_tomate]
     title: {fr: "Un vrai repas", en: "A proper meal"}
@@ -133,8 +143,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: repas_fried_rice
-    x: -14
-    y: -2
+    x: 17
+    y: -6.6
     dependencies: [repas]
     title: {fr: "Un bol de riz sauté", en: "A bowl of fried rice"}
     description:
@@ -152,8 +162,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: usine_cuisine
-    x: -15.5
-    y: -1
+    x: 16
+    y: -5.1
     legacy: "agriculture:usine_cuisine"
     dependencies: [repas, agriculture:usine_ble]
     title: {fr: "Une cantine automatique", en: "An automatic canteen"}
@@ -180,8 +190,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: ext_cuisine
-    x: -12
-    y: 0
+    x: 16.5
+    y: -9.1
     legacy: "agriculture:ext_cuisine"
     dependencies: [cuisine]
     optional: true
@@ -199,8 +209,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_botany
-    x: -14
-    y: 2
+    x: 10.25
+    y: -5.1
     legacy: "agriculture:ext_botany"
     dependencies: [agriculture:serre]
     optional: true
@@ -218,8 +228,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: livre_fer
-    x: -13
-    y: 3.5
+    x: 18
+    y: 7.4
     legacy: "ames_sorts:livre_fer"
     dependencies: [ames_sorts:intro]
     title: {fr: "Le livre de fer", en: "The iron book"}
@@ -243,8 +253,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: inscription
-    x: -14.5
-    y: 3.5
+    x: 19.5
+    y: 7.4
     legacy: "ames_sorts:inscription"
     dependencies: [livre_fer]
     title: {fr: "La table d'inscription", en: "The inscription table"}
@@ -266,8 +276,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: encres
-    x: -15.5
-    y: 3.5
+    x: 20.5
+    y: 7.4
     legacy: "ames_sorts:encres"
     dependencies: [inscription]
     title: {fr: "Le chaudron et les encres", en: "The cauldron and the inks"}
@@ -287,8 +297,8 @@ quests:
       - {type: item, item: psi:psidust, count: 8, random_bonus: 4}
 
   - id: encres_common_ink
-    x: -15.5
-    y: 2.5
+    x: 20.5
+    y: 8.4
     dependencies: [encres]
     title: {fr: "L'encre commune", en: "Common ink"}
     description:
@@ -306,8 +316,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: parchemin_forge
-    x: -14.5
-    y: 4.5
+    x: 19.5
+    y: 8.4
     legacy: "ames_sorts:parchemin_forge"
     dependencies: [inscription]
     title: {fr: "La forge à parchemins", en: "The scroll forge"}
@@ -328,8 +338,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: enclume
-    x: -15.5
-    y: 4.5
+    x: 19.5
+    y: 6.4
     legacy: "ames_sorts:enclume"
     dependencies: [inscription]
     title: {fr: "L'enclume arcanique", en: "The arcane anvil"}
@@ -349,8 +359,9 @@ quests:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
 
   - id: essence
-    x: -16.5
-    y: 3.5
+    x: 22
+    y: 7.4
+    hidden_lines: [enclume]
     legacy: "ames_sorts:essence"
     dependencies: [encres, enclume]
     title: {fr: "L'essence arcanique", en: "Arcane essence"}
@@ -372,8 +383,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: usine_essence
-    x: -18
-    y: 3.5
+    x: 22
+    y: 8.9
     legacy: "ames_sorts:usine_essence"
     dependencies: [essence]
     title: {fr: "Une fonderie d'arcanes", en: "An arcane foundry"}
@@ -398,8 +409,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: pyromancien
-    x: -16.5
-    y: 2.5
+    x: 23
+    y: 7.4
     legacy: "ames_sorts:pyromancien"
     dependencies: [essence]
     title: {fr: "Le duel du pyromancien", en: "The pyromancer's duel"}
@@ -421,8 +432,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: cryomancien
-    x: -16.5
-    y: 4.5
+    x: 22
+    y: 6.4
     legacy: "ames_sorts:cryomancien"
     dependencies: [essence]
     title: {fr: "Le duel du cryomancien", en: "The cryomancer's duel"}
@@ -444,8 +455,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: roi_mort
-    x: -16.5
-    y: 1
+    x: 24.5
+    y: 7.4
     hidden_lines: [cryomancien]
     legacy: "ames_sorts:roi_mort"
     dependencies: [pyromancien, cryomancien]
@@ -472,8 +483,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: bibliotheque
-    x: -12
-    y: 2
+    x: -8.5
+    y: -13.6
     legacy: "arcanus:bibliotheque"
     dependencies: [arcanus:intro]
     optional: true
@@ -492,8 +503,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: bibliotheque_weapon_tome
-    x: -12
-    y: 1
+    x: -7.5
+    y: -13.6
     dependencies: [bibliotheque]
     title: {fr: "Le livre des armes", en: "The tome of weaponry"}
     description:
@@ -511,8 +522,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: intro
-    x: -11
-    y: 4
+    x: -3
+    y: -4.6
     legacy: "botany:intro"
     dependencies: [agriculture:serre]
     title: {fr: "Un champ dans un pot", en: "A field in a pot"}
@@ -540,8 +551,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: pot
-    x: -9.5
-    y: 4
+    x: -1
+    y: -4.6
     legacy: "botany:pot"
     dependencies: [intro]
     title: {fr: "Un premier pot", en: "A first pot"}
@@ -558,8 +569,8 @@ quests:
       - {type: item, item: create:cogwheel, count: 6}
 
   - id: entonnoir
-    x: -8
-    y: 4
+    x: -1
+    y: -3.1
     legacy: "botany:entonnoir"
     dependencies: [pot]
     title: {fr: "Le pot à entonnoir", en: "The hopper pot"}
@@ -579,8 +590,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: paliers
-    x: -9.5
-    y: 3
+    x: 0.5
+    y: -4.6
     legacy: "botany:paliers"
     dependencies: [pot]
     title: {fr: "Les paliers", en: "Tiers"}
@@ -596,8 +607,9 @@ quests:
       - {type: item, item: create:zinc_ingot, count: 3}
 
   - id: entonnoir_elite
-    x: -8
-    y: 2.5
+    x: -1
+    y: -1.6
+    hidden_lines: [paliers]
     legacy: "botany:entonnoir_elite"
     dependencies: [entonnoir, paliers, magnetosphere:processeur]
     title: {fr: "Un entonnoir de gamme élite", en: "An elite-grade hopper"}
@@ -620,9 +632,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: mega
-    x: -9
-    y: 5.5
-    hidden_lines: [paliers]
+    x: 2
+    y: -4.6
     legacy: "botany:mega"
     dependencies: [paliers, eveil:decode]
     title: {fr: "L'amélioration méga", en: "The mega upgrade"}
@@ -645,9 +656,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: cire
-    x: -7
-    y: 2.5
-    hidden_lines: [paliers]
+    x: 0.5
+    y: -3.6
     legacy: "botany:cire"
     dependencies: [paliers]
     optional: true
@@ -671,8 +681,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: confort_intro
-    x: -13
-    y: 5.5
+    x: -6
+    y: 8.4
     legacy: "confort:intro"
     dependencies: [naufrage:four]
     title: {fr: "Ce qui rend la vie douce", en: "What makes life gentle"}
@@ -700,8 +710,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: sac
-    x: -14.5
-    y: 5.5
+    x: -6
+    y: 6.9
     legacy: "confort:sac"
     dependencies: [confort_intro]
     optional: true
@@ -718,8 +728,8 @@ quests:
       - {type: item, item: gscore:nutrient_bar, count: 2}
 
   - id: poubelle
-    x: -11.5
-    y: 5.5
+    x: -4.5
+    y: 6.9
     legacy: "confort:poubelle"
     dependencies: [confort_intro]
     optional: true
@@ -736,9 +746,8 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 3}
 
   - id: bouteille
-    x: 2.5
-    y: 6.5
-    hidden_lines: [confort_intro]
+    x: -4.5
+    y: 9.9
     legacy: "confort:bouteille"
     dependencies: [confort_intro]
     optional: true
@@ -755,8 +764,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, count: 6, random_bonus: 3}
 
   - id: jetpack
-    x: -15.5
-    y: 5.5
+    x: -6
+    y: 5.9
     legacy: "confort:jetpack"
     dependencies: [sac]
     optional: true
@@ -773,8 +782,8 @@ quests:
       - {type: item, item: gscore:regolith_glass, count: 8, random_bonus: 4}
 
   - id: poche
-    x: 2.5
-    y: 7.5
+    x: -4.5
+    y: 10.9
     legacy: "confort:poche"
     dependencies: [bouteille, magnetosphere:processeur]
     optional: true
@@ -791,9 +800,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 8, random_bonus: 4}
 
   - id: coeurs
-    x: -3
-    y: 6
-    hidden_lines: [confort_intro]
+    x: -6
+    y: 11.9
     legacy: "confort:coeurs"
     dependencies: [confort_intro]
     optional: true
@@ -810,8 +818,8 @@ quests:
       - {type: item, item: minecraft:coal, count: 12}
 
   - id: portes_auto
-    x: 5.5
-    y: -1.5
+    x: 0
+    y: 8.4
     legacy: "confort:portes_auto"
     dependencies: [cadres]
     optional: true
@@ -832,8 +840,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 6, random_bonus: 3}
 
   - id: lecteur_carte
-    x: 5.5
-    y: -2.5
+    x: 1
+    y: 8.4
     legacy: "confort:lecteur_carte"
     dependencies: [portes_auto]
     optional: true
@@ -854,9 +862,8 @@ quests:
       - {type: item, item: minecraft:torch, count: 16}
 
   - id: mannequin
-    x: 0.5
-    y: 1.5
-    hidden_lines: [tome]
+    x: -3
+    y: 9.4
     legacy: "confort:mannequin"
     dependencies: [tome]
     title: {fr: "Un mannequin d'entraînement", en: "A training dummy"}
@@ -876,8 +883,8 @@ quests:
       - {type: xp, amount: 30}
 
   - id: fourneau_fer
-    x: -5
-    y: 8.5
+    x: 1
+    y: -11.1
     dependencies: [ironfurnaces_copper_furnace]
     legacy: "confort:fourneau_fer"
     optional: true
@@ -898,9 +905,8 @@ quests:
       - {type: item, item: gscore:nutrient_bar, count: 2}
 
   - id: tome
-    x: -0.5
-    y: -1.5
-    hidden_lines: [confort_intro]
+    x: -3
+    y: 8.4
     legacy: "confort:tome"
     dependencies: [confort_intro]
     title: {fr: "Tout dans un livre", en: "Everything in one book"}
@@ -921,8 +927,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 6, random_bonus: 3}
 
   - id: tome_tool
-    x: 0.5
-    y: -1.5
+    x: -3
+    y: 7.4
     dependencies: [tome]
     title: {fr: "L'outil changeant", en: "The morphing tool"}
     description:
@@ -940,9 +946,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: snad
-    x: 1.5
-    y: 1.5
-    hidden_lines: [poubelle]
+    x: -4.5
+    y: 5.9
     legacy: "confort:snad"
     dependencies: [poubelle]
     optional: true
@@ -964,8 +969,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: pierres_dressees
-    x: 0.5
-    y: -2.5
+    x: -2
+    y: 9.4
     legacy: "confort:pierres_dressees"
     dependencies: [tome, eveil:decode]
     title: {fr: "Les pierres dressées", en: "The waystones"}
@@ -987,8 +992,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: pierres_dressees_warp_stone
-    x: 0.5
-    y: -3.5
+    x: -2
+    y: 10.4
     dependencies: [pierres_dressees]
     title: {fr: "La pierre de téléportation", en: "The warp stone"}
     description:
@@ -1006,8 +1011,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pierres_dressees_warp_plate
-    x: 0.5
-    y: -4.5
+    x: -2
+    y: 11.4
     dependencies: [pierres_dressees_warp_stone]
     title: {fr: "La plaque de téléportation", en: "The warp plate"}
     description:
@@ -1025,9 +1030,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cadres
-    x: 5.5
-    y: -0.5
-    hidden_lines: [tome]
+    x: -1
+    y: 8.4
     legacy: "confort:cadres"
     dependencies: [tome]
     optional: true
@@ -1048,8 +1052,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: cadres_framed_slope
-    x: 6.5
-    y: -0.5
+    x: -1
+    y: 9.4
     dependencies: [cadres]
     title: {fr: "La pente à cadre", en: "The framed slope"}
     description:
@@ -1067,8 +1071,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cadres_framed_hammer
-    x: 6.5
-    y: -1.5
+    x: -1
+    y: 10.4
     dependencies: [cadres_framed_slope]
     title: {fr: "Le marteau de cadre", en: "The framed hammer"}
     description:
@@ -1086,9 +1090,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: amulette
-    x: -1
-    y: 5.5
-    hidden_lines: [coeurs]
+    x: -6
+    y: 12.9
     legacy: "confort:amulette"
     dependencies: [coeurs]
     optional: true
@@ -1110,8 +1113,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: ascenseur
-    x: 5.5
-    y: 0.5
+    x: -1
+    y: 7.4
     legacy: "confort:ascenseur"
     dependencies: [cadres]
     optional: true
@@ -1135,9 +1138,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: cuisine_intro
-    x: -12.5
-    y: -2.5
-    hidden_lines: [cuisine]
+    x: 18
+    y: -8.1
     legacy: "cuisine:intro"
     dependencies: [cuisine]
     title: {fr: "Manger autrement", en: "Eating differently"}
@@ -1165,8 +1167,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: table
-    x: -12.5
-    y: -4
+    x: 19.5
+    y: -8.1
     legacy: "cuisine:table"
     dependencies: [cuisine_intro]
     title: {fr: "La table de cuisine", en: "The cooking table"}
@@ -1183,8 +1185,8 @@ quests:
       - {type: item, item: minecraft:golden_carrot, count: 8}
 
   - id: table_black_fridge
-    x: -12.5
-    y: -5
+    x: 19.5
+    y: -7.1
     dependencies: [table]
     title: {fr: "Le réfrigérateur noir", en: "The black fridge"}
     description:
@@ -1202,8 +1204,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: table_sink
-    x: -12.5
-    y: -6
+    x: 19.5
+    y: -6.1
     dependencies: [table_black_fridge]
     title: {fr: "L'évier", en: "The sink"}
     description:
@@ -1221,8 +1223,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: four
-    x: -13.5
-    y: -4
+    x: 19.5
+    y: -9.1
     legacy: "cuisine:four"
     dependencies: [table]
     title: {fr: "Le four et le comptoir", en: "The oven and the counter"}
@@ -1238,8 +1240,8 @@ quests:
       - {type: item, item: farmersdelight:rich_soil, count: 8, random_bonus: 4}
 
   - id: four_counter
-    x: -13.5
-    y: -5
+    x: 19.5
+    y: -10.1
     dependencies: [four]
     title: {fr: "Le comptoir de cuisine", en: "The kitchen counter"}
     description:
@@ -1257,9 +1259,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: marche
-    x: -1.5
-    y: -1.5
-    hidden_lines: [cuisine_intro]
+    x: 18
+    y: -6.6
     legacy: "cuisine:marche"
     dependencies: [cuisine_intro]
     title: {fr: "Le marché", en: "The market"}
@@ -1275,8 +1276,8 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 4, random_bonus: 2}
 
   - id: engrais
-    x: -2.5
-    y: -1.5
+    x: 18
+    y: -5.6
     legacy: "cuisine:engrais"
     dependencies: [marche]
     title: {fr: "Les engrais du marché", en: "Market fertilizers"}
@@ -1298,8 +1299,8 @@ quests:
       - {type: item, item: minecraft:bone_meal, count: 16}
 
   - id: engrais_yellow_fertilizer
-    x: -2.5
-    y: -2.5
+    x: 18
+    y: -4.6
     dependencies: [engrais]
     title: {fr: "L'engrais jaune", en: "Yellow fertilizer"}
     description:
@@ -1317,8 +1318,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: engrais_green_fertilizer
-    x: -2.5
-    y: -3.5
+    x: 18
+    y: -3.6
     dependencies: [engrais_yellow_fertilizer]
     title: {fr: "L'engrais vert", en: "Green fertilizer"}
     description:
@@ -1336,8 +1337,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: croptopia
-    x: -10.5
-    y: -6
+    x: 21
+    y: -8.1
     legacy: "cuisine:croptopia"
     dependencies: [table]
     title: {fr: "Les plats de Croptopia", en: "Croptopia dishes"}
@@ -1357,8 +1358,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: croptopia_cooking_pot
-    x: -10.5
-    y: -7.5
+    x: 21
+    y: -6.6
     dependencies: [croptopia]
     title: {fr: "La marmite", en: "The cooking pot"}
     description:
@@ -1376,8 +1377,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: croptopia_food_press
-    x: -10.5
-    y: -8.5
+    x: 21
+    y: -5.6
     dependencies: [croptopia_cooking_pot]
     title: {fr: "Le pressoir à aliments", en: "The food press"}
     description:
@@ -1395,8 +1396,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: boulange
-    x: -9
-    y: -6
+    x: 24
+    y: -8.1
     legacy: "cuisine:boulange"
     dependencies: [croptopia]
     title: {fr: "De la farine au pain", en: "From flour to bread"}
@@ -1420,8 +1421,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: boulange_dough
-    x: -9
-    y: -7.5
+    x: 25.5
+    y: -8.1
     dependencies: [boulange]
     title: {fr: "La pâte", en: "The dough"}
     description:
@@ -1439,8 +1440,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: boulange_pizza
-    x: -9
-    y: -8.5
+    x: 26.5
+    y: -8.1
     dependencies: [boulange_dough]
     title: {fr: "Une pizza maison", en: "A homemade pizza"}
     description:
@@ -1458,8 +1459,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cafe
-    x: -7.5
-    y: -6
+    x: 24
+    y: -6.6
     legacy: "cuisine:cafe"
     dependencies: [boulange]
     optional: true
@@ -1484,8 +1485,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: cafe_tea
-    x: -7.5
-    y: -7
+    x: 24
+    y: -5.6
     dependencies: [cafe]
     title: {fr: "Une tasse de thé", en: "A cup of tea"}
     description:
@@ -1503,8 +1504,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: livre
-    x: -10
-    y: -4.5
+    x: 21
+    y: -9.6
     legacy: "cuisine:livre"
     dependencies: [croptopia]
     optional: true
@@ -1521,9 +1522,8 @@ quests:
       - {type: item, item: minecraft:egg, count: 16}
 
   - id: cuisine_reseau
-    x: -7.5
-    y: -4.5
-    hidden_lines: [livre]
+    x: 21
+    y: -11.1
     legacy: "cuisine:cuisine_reseau"
     dependencies: [livre, stockage:interface_ae]
     title: {fr: "La cuisine en réseau", en: "The networked kitchen"}
@@ -1547,8 +1547,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: culturel
-    x: -11.5
-    y: -7.5
+    x: 22.5
+    y: -6.6
     legacy: "cuisine:culturel"
     dependencies: [croptopia]
     optional: true
@@ -1565,8 +1565,8 @@ quests:
       - {type: item, item: mysticalagriculture:inferium_essence, count: 8, random_bonus: 4}
 
   - id: culturel_eggplant
-    x: -11.5
-    y: -8.5
+    x: 22.5
+    y: -5.6
     dependencies: [culturel]
     title: {fr: "L'aubergine", en: "The eggplant"}
     description:
@@ -1584,8 +1584,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: table_cuisson_p
-    x: -14
-    y: -3
+    x: 18
+    y: -9.6
     legacy: "cuisine:table_cuisson_p"
     dependencies: [cuisine_intro]
     title: {fr: "La table de cuisson", en: "The cooking table"}
@@ -1606,8 +1606,8 @@ quests:
       - {type: item, item: "minecraft:bread", count: 8}
 
   - id: equipement_intro
-    x: -15
-    y: 7
+    x: -19
+    y: 6.9
     legacy: "equipement:intro"
     dependencies: [naufrage:fer]
     title: {fr: "L'armurerie de la Méridienne", en: "The Meridian armory"}
@@ -1635,8 +1635,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: fer_armure
-    x: -16.5
-    y: 7
+    x: -16
+    y: 6.9
     legacy: "equipement:fer_armure"
     dependencies: [equipement_intro]
     title: {fr: "Cotte de fer", en: "Iron mail"}
@@ -1660,8 +1660,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: fer_arme
-    x: -13.5
-    y: 7
+    x: -19
+    y: 8.4
     legacy: "equipement:fer_arme"
     dependencies: [equipement_intro]
     title: {fr: "L'épée et le bouclier", en: "Sword and shield"}
@@ -1684,8 +1684,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: enchant
-    x: -16.5
-    y: 6
+    x: -15
+    y: 6.9
     legacy: "equipement:enchant"
     dependencies: [fer_armure]
     title: {fr: "Enchanter", en: "Enchanting"}
@@ -1706,8 +1706,8 @@ quests:
       - {type: "xp", amount: 70}
 
   - id: raretes
-    x: -17.5
-    y: 6
+    x: -14
+    y: 6.9
     legacy: "equipement:raretes"
     dependencies: [enchant]
     title: {fr: "Les raretés", en: "Rarities"}
@@ -1728,9 +1728,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: salvage
-    x: -1.5
-    y: 2.5
-    hidden_lines: [raretes]
+    x: -13
+    y: 6.9
     legacy: "equipement:salvage"
     dependencies: [raretes]
     title: {fr: "Démonter pour récupérer", en: "Break down to reclaim"}
@@ -1750,8 +1749,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, count: 6, random_bonus: 3}
 
   - id: taille
-    x: -17.5
-    y: 5
+    x: -14
+    y: 7.9
     legacy: "equipement:taille"
     dependencies: [raretes]
     title: {fr: "Tailler une gemme", en: "Cutting a gem"}
@@ -1772,8 +1771,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: socket
-    x: -18.5
-    y: 5
+    x: -14
+    y: 8.9
     legacy: "equipement:socket"
     dependencies: [taille]
     title: {fr: "Creuser des alvéoles", en: "Carving sockets"}
@@ -1793,9 +1792,8 @@ quests:
       - {type: item, item: apotheosis:gem_dust, count: 8, random_bonus: 4}
 
   - id: reforge
-    x: 0.5
-    y: 2.5
-    hidden_lines: [salvage]
+    x: -12
+    y: 6.9
     legacy: "equipement:reforge"
     dependencies: [salvage, magnetosphere:alliage]
     title: {fr: "Reforger", en: "Reforging"}
@@ -1815,9 +1813,8 @@ quests:
       - {type: item, item: minecraft:experience_bottle, count: 8}
 
   - id: dust_usine
-    x: 0.5
-    y: 4
-    hidden_lines: [socket]
+    x: -10.5
+    y: 6.9
     legacy: "equipement:dust_usine"
     dependencies: [reforge, socket]
     title: {fr: "La chaîne de poussière", en: "The dust chain"}
@@ -1843,8 +1840,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: mimic
-    x: -15
-    y: 8.5
+    x: -19
+    y: 5.4
     legacy: "equipement:mimic"
     dependencies: [equipement_intro]
     title: {fr: "Le coffre qui mord", en: "The chest that bites"}
@@ -1864,8 +1861,8 @@ quests:
       - {type: item, item: gscore:regolith_glass, count: 8, random_bonus: 4}
 
   - id: reliques
-    x: -16.5
-    y: 8
+    x: -17.5
+    y: 8.4
     legacy: "equipement:reliques"
     dependencies: [equipement_intro]
     title: {fr: "La table de recherche", en: "The researching table"}
@@ -1885,8 +1882,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 6, random_bonus: 3}
 
   - id: totem
-    x: -17.5
-    y: 7
+    x: -16
+    y: 7.9
     legacy: "equipement:totem"
     dependencies: [fer_armure, contrats:achat_totem]
     title: {fr: "Le totem d'immortalité", en: "The totem of undying"}
@@ -1907,8 +1904,8 @@ quests:
       - {type: "xp_levels", amount: 4}
 
   - id: armure_sylve
-    x: -14
-    y: 1
+    x: -19.5
+    y: 11.9
     legacy: "equipement:armure_sylve"
     dependencies: [eveil:palier5]
     title: {fr: "Armure de chevalier", en: "Knightmetal armor"}
@@ -1929,8 +1926,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: armure_naga
-    x: -15
-    y: 1
+    x: -19.5
+    y: 12.9
     legacy: "equipement:armure_naga"
     dependencies: [armure_sylve]
     optional: true
@@ -1955,9 +1952,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: epee_feu
-    x: -17.5
-    y: -1
-    hidden_lines: [armure_sylve]
+    x: -19.5
+    y: 10.9
     legacy: "equipement:epee_feu"
     dependencies: [armure_sylve]
     optional: true
@@ -1977,8 +1973,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: armure_ignitium
-    x: -12
-    y: -1
+    x: 31.5
+    y: 12.4
     legacy: "equipement:armure_ignitium"
     dependencies: [eveil:palier5]
     title: {fr: "Armure d'ignitium", en: "Ignitium armor"}
@@ -1999,9 +1995,9 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 2}
 
   - id: armure5
-    x: -15
-    y: -2.5
-    hidden_lines: [armure_ignitium, armure_sylve]
+    x: -18.5
+    y: 11.9
+    hidden_lines: [armure_ignitium]
     legacy: "equipement:armure5"
     dependencies: [armure_sylve, armure_ignitium]
     dependency_requirement: one
@@ -2023,8 +2019,8 @@ quests:
       - {type: "xp_levels", amount: 6}
 
   - id: arsenal
-    x: -15.5
-    y: -4
+    x: -17
+    y: 11.9
     hidden_lines: [dust_usine]
     legacy: "equipement:arsenal"
     dependencies: [armure5, dust_usine, industrie:railgun]
@@ -2050,8 +2046,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: explorateur_intro
-    x: -11
-    y: 7
+    x: -31
+    y: 7.4
     legacy: "explorateur:intro"
     dependencies: [magnetosphere:tempetes]
     title: {fr: "Savoir où aller", en: "Knowing where to go"}
@@ -2075,9 +2071,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: boussole
-    x: -0.5
-    y: -2.5
-    hidden_lines: [explorateur_intro]
+    x: -29
+    y: 7.4
     legacy: "explorateur:boussole"
     dependencies: [explorateur_intro, eveil:decode]
     title: {fr: "La boussole des structures", en: "The structure compass"}
@@ -2094,9 +2089,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: caveau
-    x: -2.5
-    y: -5
-    hidden_lines: [boussole]
+    x: -29
+    y: 8.9
     legacy: "explorateur:caveau"
     dependencies: [boussole]
     title: {fr: "Le caveau des Architectes", en: "The Architects' vault"}
@@ -2121,9 +2115,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: nature
-    x: -1.5
-    y: -2.5
-    hidden_lines: [explorateur_intro]
+    x: -31
+    y: 8.9
     legacy: "explorateur:nature"
     dependencies: [explorateur_intro]
     title: {fr: "La boussole des biomes", en: "The biome compass"}
@@ -2139,9 +2132,8 @@ quests:
       - {type: item, item: minecraft:glowstone_dust, count: 16, random_bonus: 8}
 
   - id: scanneur
-    x: 0.5
-    y: 0.5
-    hidden_lines: [boussole]
+    x: -27.5
+    y: 7.4
     legacy: "explorateur:scanneur"
     dependencies: [boussole]
     title: {fr: "Le scanneur", en: "The scanner"}
@@ -2158,8 +2150,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: scanneur_common_ores_module
-    x: 0.5
-    y: -0.5
+    x: -27.5
+    y: 8.4
     dependencies: [scanneur]
     title: {fr: "Le module de minerais communs", en: "The common ores module"}
     description:
@@ -2177,8 +2169,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: modules
-    x: 2
-    y: -1
+    x: -26
+    y: 7.4
     legacy: "explorateur:modules"
     dependencies: [scanneur]
     title: {fr: "Un module par cible", en: "One module per target"}
@@ -2201,8 +2193,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: modules_chest_module
-    x: 3.5
-    y: -1
+    x: -24.5
+    y: 7.4
     dependencies: [modules]
     title: {fr: "Le module de coffres", en: "The chests module"}
     description:
@@ -2220,8 +2212,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: modules_hostile_entity_module
-    x: 3.5
-    y: -2
+    x: -23.5
+    y: 7.4
     dependencies: [modules_chest_module]
     title: {fr: "Le module de monstres", en: "The monsters module"}
     description:
@@ -2239,8 +2231,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tombe
-    x: -12.5
-    y: 7
+    x: -31
+    y: 5.9
     legacy: "explorateur:tombe"
     dependencies: [explorateur_intro]
     title: {fr: "Les tombes", en: "Graves"}
@@ -2256,9 +2248,8 @@ quests:
       - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: tempad
-    x: 1.5
-    y: -2.5
-    hidden_lines: [boussole]
+    x: -29
+    y: 6.4
     legacy: "explorateur:tempad"
     dependencies: [boussole]
     optional: true
@@ -2276,8 +2267,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: chronon
-    x: 1.5
-    y: -3.5
+    x: -29
+    y: 5.4
     legacy: "explorateur:chronon"
     dependencies: [tempad]
     optional: true
@@ -2301,8 +2292,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: chronon_player_teleport_upgrade
-    x: 2.5
-    y: -3.5
+    x: -29
+    y: 4.4
     dependencies: [chronon]
     title: {fr: "L'amélioration de téléportation", en: "The teleport upgrade"}
     description:
@@ -2320,8 +2311,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: fermes_intro
-    x: -18.5
-    y: 1.5
+    x: -3
+    y: -11.1
     legacy: "fermes:intro"
     dependencies: [biosphere:bio]
     title: {fr: "Une ferme sans effort", en: "An effortless farm"}
@@ -2349,8 +2340,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: pointes
-    x: -18.5
-    y: 0
+    x: 1
+    y: -9.1
+    hidden_lines: [fermes_intro]
     legacy: "fermes:pointes"
     dependencies: [fermes_intro]
     title: {fr: "Les pointes", en: "Spikes"}
@@ -2367,8 +2359,8 @@ quests:
       - {type: item, item: farmersdelight:rich_soil, count: 4, random_bonus: 2}
 
   - id: pointes_entity_conveyor
-    x: -18.5
-    y: -1
+    x: 1
+    y: -8.1
     dependencies: [pointes]
     title: {fr: "Le convoyeur de créatures", en: "The entity conveyor"}
     description:
@@ -2386,8 +2378,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: aspirateur
-    x: -19.5
-    y: 0
+    x: 1
+    y: -10.1
     legacy: "fermes:aspirateur"
     dependencies: [pointes]
     title: {fr: "L'aspirateur", en: "The vacuum"}
@@ -2403,8 +2395,8 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 3}
 
   - id: experience
-    x: -19.5
-    y: -1
+    x: 2
+    y: -8.1
     legacy: "fermes:experience"
     dependencies: [pointes]
     title: {fr: "L'expérience en robinet", en: "Experience on tap"}
@@ -2421,8 +2413,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: experience_xpsolidifier
-    x: -19.5
-    y: -2
+    x: 2
+    y: -7.1
     dependencies: [experience]
     title: {fr: "Le solidificateur d'expérience", en: "The XP solidifier"}
     description:
@@ -2440,9 +2432,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: scie
-    x: -1.5
-    y: 1.5
-    hidden_lines: [pointes]
+    x: 3
+    y: -9.1
     legacy: "fermes:scie"
     dependencies: [pointes]
     optional: true
@@ -2459,8 +2450,8 @@ quests:
       - {type: item, item: mob_grinding_utils:absorption_upgrade}
 
   - id: scie_saw_upgrade_looting
-    x: -2.5
-    y: 2.5
+    x: 3
+    y: -8.1
     dependencies: [scie]
     title: {fr: "La scie à butin", en: "The looting saw upgrade"}
     description:
@@ -2478,9 +2469,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: collecteur
-    x: 1.5
-    y: 0.5
-    hidden_lines: [fermes_intro]
+    x: -3
+    y: -12.6
     legacy: "fermes:collecteur"
     dependencies: [fermes_intro]
     optional: true
@@ -2497,8 +2487,8 @@ quests:
       - {type: item, item: mekanism:ingot_osmium, count: 6, random_bonus: 3}
 
   - id: ironfurnaces_iron_furnace
-    x: -6
-    y: 7.5
+    x: 0
+    y: -10.1
     legacy: "fermes:ironfurnaces_iron_furnace"
     dependencies: [ironfurnaces_copper_furnace]
     title: {fr: "Le four en fer", en: "The iron furnace"}
@@ -2514,9 +2504,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, random_bonus: 7}
 
   - id: ironfurnaces_copper_furnace
-    x: -6
-    y: 8.5
-    hidden_lines: [fermes_intro]
+    x: 0
+    y: -11.1
     legacy: "fermes:ironfurnaces_copper_furnace"
     dependencies: [fermes_intro]
     title: {fr: "Le four en cuivre", en: "The copper furnace"}
@@ -2532,9 +2521,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, random_bonus: 7}
 
   - id: mob_grinding_utils_gm_chicken_feed_cursed
-    x: -0.5
-    y: 0.5
-    hidden_lines: [fermes_intro]
+    x: -1.5
+    y: -12.6
     legacy: "fermes:mob_grinding_utils_gm_chicken_feed_cursed"
     dependencies: [fermes_intro]
     title: {fr: "La nourriture maudite", en: "Cursed feed"}
@@ -2555,9 +2543,8 @@ quests:
       - {type: item, item: mob_grinding_utils:gm_chicken_feed_cursed}
 
   - id: mob_grinding_utils_gm_chicken_feed_cursed_rotten_egg
-    x: -0.5
-    y: 2.5
-    hidden_lines: [mob_grinding_utils_gm_chicken_feed_cursed]
+    x: -1.5
+    y: -13.6
     dependencies: [mob_grinding_utils_gm_chicken_feed_cursed]
     title: {fr: "L'œuf pourri", en: "The rotten egg"}
     description:
@@ -2576,8 +2563,7 @@ quests:
 
   - id: mob_grinding_utils_nutritious_chicken_feed
     x: -1.5
-    y: 0.5
-    hidden_lines: [fermes_intro]
+    y: -9.6
     legacy: "fermes:mob_grinding_utils_nutritious_chicken_feed"
     dependencies: [fermes_intro]
     title: {fr: "La nourriture nutritive", en: "Nutritious feed"}
@@ -2598,9 +2584,8 @@ quests:
       - {type: item, item: mob_grinding_utils:nutritious_chicken_feed}
 
   - id: mob_grinding_utils_nutritious_chicken_feed_golden_egg
-    x: -3.5
-    y: -1.5
-    hidden_lines: [mob_grinding_utils_nutritious_chicken_feed]
+    x: -1.5
+    y: -8.6
     dependencies: [mob_grinding_utils_nutritious_chicken_feed]
     title: {fr: "L'œuf d'or", en: "The golden egg"}
     description:
@@ -2618,8 +2603,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mob_grinding_utils_absorption_upgrade
-    x: -0.5
-    y: 1.5
+    x: 4
+    y: -9.1
     legacy: "fermes:mob_grinding_utils_absorption_upgrade"
     dependencies: [scie]
     title: {fr: "Les améliorations de scie et d'aspirateur", en: "Saw and hopper upgrades"}
@@ -2639,9 +2624,8 @@ quests:
       - {type: item, item: mob_grinding_utils:absorption_upgrade, random_bonus: 5}
 
   - id: mob_grinding_utils_absorption_upgrade_saw_upgrade_beheading
-    x: -1
-    y: 3.5
-    hidden_lines: [mob_grinding_utils_absorption_upgrade]
+    x: 5
+    y: -9.1
     dependencies: [mob_grinding_utils_absorption_upgrade]
     title: {fr: "La décapitation", en: "Beheading"}
     description:
@@ -2659,8 +2643,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mob_grinding_utils_absorption_upgrade_saw_upgrade_looting
-    x: -2
-    y: 3.5
+    x: 6
+    y: -9.1
     dependencies: [mob_grinding_utils_absorption_upgrade_saw_upgrade_beheading]
     title: {fr: "Le butin du broyeur", en: "The masher's looting"}
     description:
@@ -2678,8 +2662,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mob_grinding_utils_absorption_upgrade_saw_upgrade_sharpness
-    x: -3
-    y: 3.5
+    x: 7
+    y: -9.1
     dependencies: [mob_grinding_utils_absorption_upgrade_saw_upgrade_looting]
     title: {fr: "L'affûtage du broyeur", en: "Sharpening the masher"}
     description:
@@ -2697,8 +2681,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: important_message_regarding_the_hostile_neural
-    x: -10.5
-    y: 5.5
+    x: 10.5
+    y: 11.9
     legacy: "haute_technologie:important_message_regarding_the_hostile_neural"
     dependencies: [hostilenetworks:hnn_chambre]
     title: {fr: "Faire monter un modèle", en: "Raising a model"}
@@ -2720,8 +2704,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: routeur
-    x: -3.5
-    y: 1.5
+    x: 10
+    y: 6.9
     legacy: "logistique:routeur"
     dependencies: [logistique:intro]
     title: {fr: "Le routeur modulaire", en: "The modular router"}
@@ -2742,8 +2726,8 @@ quests:
       - {type: item, item: pneumaticcraft:plastic, count: 4}
 
   - id: routeur_puller_module_1
-    x: -3.5
-    y: -0.5
+    x: 12.5
+    y: 6.9
     dependencies: [ameliorations]
     title: {fr: "Le module d'extraction", en: "The puller module"}
     description:
@@ -2761,8 +2745,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: routeur_sender_module_1
-    x: -4.5
-    y: -0.5
+    x: 13.5
+    y: 6.9
     dependencies: [routeur_puller_module_1]
     title: {fr: "Le module expéditeur", en: "The sender module"}
     description:
@@ -2780,8 +2764,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ameliorations
-    x: -3.5
-    y: 0.5
+    x: 11.5
+    y: 6.9
     dependencies: [routeur]
     legacy: "logistique:ameliorations"
     optional: true
@@ -2798,8 +2782,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: ameliorations_stack_upgrade
-    x: -4.5
-    y: 0.5
+    x: 11.5
+    y: 7.9
     dependencies: [ameliorations]
     title: {fr: "L'amélioration de pile", en: "The stack upgrade"}
     description:
@@ -2817,8 +2801,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ameliorations_void_module
-    x: -5.5
-    y: 0.5
+    x: 11.5
+    y: 8.9
     dependencies: [ameliorations_stack_upgrade]
     title: {fr: "Le module de vide", en: "The void module"}
     description:
@@ -2836,8 +2820,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: choix
-    x: -5
-    y: 2
+    x: 10
+    y: 8.4
     legacy: "logistique:choix"
     dependencies: [logistique:xnet, routeur]
     dependency_requirement: one
@@ -2858,9 +2842,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: lien
-    x: -0.5
-    y: -3.5
-    hidden_lines: [choix]
+    x: 10
+    y: 9.9
     legacy: "logistique:lien"
     dependencies: [choix, magnetosphere:bobine]
     title: {fr: "Deux blocs, un inventaire", en: "Two blocks, one inventory"}
@@ -2882,8 +2865,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: manteau_intro
-    x: -17.5
-    y: -2.5
+    x: -31
+    y: 12.15
     legacy: "manteau:intro"
     dependencies: [magnetosphere:nether]
     title: {fr: "Plus de feu à explorer", en: "More fire to explore"}
@@ -2911,8 +2894,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: lumiere
-    x: -17.5
-    y: -4
+    x: -29.5
+    y: 12.15
     legacy: "manteau:lumiere"
     dependencies: [manteau_intro]
     title: {fr: "La lumière du Manteau", en: "Mantle light"}
@@ -2929,8 +2912,8 @@ quests:
       - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: lumiere_glowlight_lantern
-    x: -17.5
-    y: -5
+    x: -29.5
+    y: 13.15
     dependencies: [lumiere]
     title: {fr: "La lanterne lumineuse", en: "The glowlight lantern"}
     description:
@@ -2948,8 +2931,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: soie
-    x: -18.5
-    y: -4
+    x: -27.5
+    y: 12.15
     legacy: "manteau:soie"
     dependencies: [lumiere]
     title: {fr: "La soie lumineuse", en: "Glowsilk"}
@@ -2965,8 +2948,8 @@ quests:
       - {type: item, item: gscore:survival_ration, count: 6, random_bonus: 3}
 
   - id: soie_glowsilk_bow
-    x: -18.5
-    y: -5
+    x: -26.5
+    y: 12.15
     dependencies: [soie]
     title: {fr: "L'arc de soie lumineuse", en: "The glowsilk bow"}
     description:
@@ -2984,8 +2967,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: fouet
-    x: -16
-    y: -5.5
+    x: -29.5
+    y: 11.15
     legacy: "manteau:fouet"
     dependencies: [lumiere]
     optional: true
@@ -3003,9 +2986,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: canyon
-    x: -19
-    y: -3
-    hidden_lines: [lumiere]
+    x: -28.5
+    y: 13.15
     legacy: "manteau:canyon"
     dependencies: [lumiere]
     title: {fr: "Le canyon de glowstone", en: "The glowstone canyon"}
@@ -3026,8 +3008,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: delta
-    x: -20
-    y: -3
+    x: -28.5
+    y: 14.15
     legacy: "manteau:delta"
     dependencies: [canyon]
     title: {fr: "Les rives du delta", en: "The delta shores"}
@@ -3048,8 +3030,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: brasero
-    x: -19.5
-    y: -4
+    x: -27.5
+    y: 13.15
     legacy: "manteau:brasero"
     dependencies: [soie]
     optional: true
@@ -3069,8 +3051,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: tamis_meca
-    x: -9
-    y: 7
+    x: 4.75
+    y: -4.6
     legacy: "mecanique:tamis_meca"
     dependencies: [mecanique:courant_ca, mecanique:courant_ie]
     dependency_requirement: one
@@ -3096,8 +3078,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: mine_regolithe
-    x: -7.5
-    y: 7
+    x: 6.25
+    y: -4.6
     legacy: "mecanique:mine_regolithe"
     dependencies: [tamis_meca, mecanique:broyage_usine]
     title: {fr: "La mine de régolithe", en: "The regolith mine"}
@@ -3120,8 +3102,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: mine_regolithe_copper_ore_chunk
-    x: -7.5
-    y: 6
+    x: 7.25
+    y: -4.6
     dependencies: [mine_regolithe]
     title: {fr: "Des blocs de cuivre", en: "Chunks of copper"}
     description:
@@ -3139,8 +3121,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mine_regolithe_zinc_ore_chunk
-    x: -6.5
-    y: 6
+    x: 8.25
+    y: -4.6
     dependencies: [mine_regolithe_copper_ore_chunk]
     title: {fr: "Des blocs de zinc", en: "Chunks of zinc"}
     description:
@@ -3158,8 +3140,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sang_tome
-    x: -16
-    y: -2.5
+    x: 17.5
+    y: 11.15
     legacy: "sang:tome"
     dependencies: [sang:intro]
     title: {fr: "Le tome d'alkahestrie", en: "The alkahestry tome"}
@@ -3177,8 +3159,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: sang_reliques
-    x: -16.5
-    y: -1
+    x: 18.5
+    y: 11.15
     legacy: "sang:reliques"
     dependencies: [sang_tome]
     optional: true
@@ -3197,9 +3179,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: sang_reliques_angelic_feather
-    x: -20.5
-    y: -1
-    hidden_lines: [sang_reliques]
+    x: 19.5
+    y: 11.15
     dependencies: [sang_reliques]
     title: {fr: "La plume angélique", en: "The angelic feather"}
     description:
@@ -3217,9 +3198,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: croix_reliquaire
-    x: -16.5
-    y: -0.5
-    hidden_lines: [sang_tome]
+    x: 17.5
+    y: 12.15
     legacy: "sang:croix_reliquaire"
     dependencies: [sang_tome]
     optional: true
@@ -3243,8 +3223,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: stockage_intro
-    x: -10
-    y: -3.5
+    x: -25.5
+    y: -8.6
     legacy: "stockage:intro"
     dependencies: [atmosphere:exigences]
     title: {fr: "Ranger le monde", en: "Putting the world away"}
@@ -3274,8 +3254,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: coffre
-    x: -9
-    y: -4.5
+    x: -24.5
+    y: -7.6
     legacy: "stockage:coffre"
     dependencies: [stockage_intro]
     title: {fr: "Le coffre perfectionné", en: "The better chest"}
@@ -3296,8 +3276,8 @@ quests:
       - {type: item, item: sophisticatedstorage:filter_upgrade}
 
   - id: coffre_upgrade_base
-    x: -6.5
-    y: -2.5
+    x: -24.5
+    y: -8.6
     dependencies: [coffre]
     title: {fr: "La base d'amélioration", en: "The upgrade base"}
     description:
@@ -3315,8 +3295,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: coffre_stack_upgrade_tier_1
-    x: -5.5
-    y: -2.5
+    x: -24.5
+    y: -9.6
     dependencies: [coffre_upgrade_base]
     title: {fr: "L'amélioration de pile I", en: "Stack upgrade I"}
     description:
@@ -3334,9 +3314,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: stockage_sac
-    x: -3.5
-    y: 7.5
-    hidden_lines: [coffre]
+    x: -18.5
+    y: -9.6
     legacy: "stockage:sac"
     dependencies: [coffre]
     title: {fr: "Un sac sur le dos", en: "A pack on your back"}
@@ -3357,8 +3336,8 @@ quests:
       - {type: item, item: sophisticatedbackpacks:pickup_upgrade}
 
   - id: stockage_sac_magnet_upgrade
-    x: -4.5
-    y: 7.5
+    x: -18.5
+    y: -8.6
     dependencies: [stockage_sac]
     title: {fr: "L'aimant du sac", en: "The bag magnet"}
     description:
@@ -3376,8 +3355,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tiroirs
-    x: -6
-    y: -3.5
+    x: -22.5
+    y: -11.1
     hidden_lines: [stockage_intro]
     legacy: "stockage:tiroirs"
     dependencies: [stockage_intro]
@@ -3399,8 +3378,8 @@ quests:
       - {type: item, item: functionalstorage:oak_2, count: 4}
 
   - id: compacteur
-    x: -6
-    y: -4.5
+    x: -22.5
+    y: -10.1
     legacy: "stockage:compacteur"
     dependencies: [tiroirs, biosphere:circuit_org]
     title: {fr: "Le tiroir compacteur", en: "The compacting drawer"}
@@ -3425,9 +3404,8 @@ quests:
       - {type: item, item: mekanism:bio_fuel, count: 16}
 
   - id: compacteur_storage_controller
-    x: -7.5
-    y: -2.5
-    hidden_lines: [compacteur]
+    x: -22.5
+    y: -9.1
     dependencies: [compacteur]
     title: {fr: "Le contrôleur de stockage", en: "The storage controller"}
     description:
@@ -3445,9 +3423,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: entrepot
-    x: -6
-    y: -6
-    hidden_lines: [coffre, tiroirs]
+    x: -23.5
+    y: -6.1
+    hidden_lines: [tiroirs]
     legacy: "stockage:entrepot"
     dependencies: [coffre, tiroirs]
     dependency_requirement: one
@@ -3472,8 +3450,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: acier
-    x: -6
-    y: -7.5
+    x: -23.5
+    y: -4.6
     legacy: "stockage:acier"
     dependencies: [entrepot, hydrosphere:acier]
     title: {fr: "Un coffre d'acier", en: "A steel chest"}
@@ -3495,8 +3473,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: acier_gold_backpack
-    x: -0.5
-    y: 6.5
+    x: -15.5
+    y: -9.6
     dependencies: [sophisticatedbackpacks_iron_backpack]
     title: {fr: "Le sac à dos en or", en: "The gold backpack"}
     description:
@@ -3514,8 +3492,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: acier_gold_upgrade
-    x: -0.5
-    y: 7.5
+    x: -15.5
+    y: -8.6
     dependencies: [acier_gold_backpack]
     title: {fr: "La mise à niveau en or", en: "The gold upgrade"}
     description:
@@ -3533,8 +3511,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: usine_entrepot
-    x: -4.5
-    y: -6.5
+    x: -23.5
+    y: -3.1
+    hidden_lines: [compacteur]
     legacy: "stockage:usine_entrepot"
     dependencies: [acier, compacteur]
     title: {fr: "L'entrepôt", en: "The warehouse"}
@@ -3561,8 +3540,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: usine_entrepot_stack_upgrade_tier_2
-    x: -4.5
-    y: -8
+    x: -23.5
+    y: -1.6
     dependencies: [usine_entrepot]
     title: {fr: "L'amélioration de pile II", en: "Stack upgrade II"}
     description:
@@ -3580,8 +3559,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pipez
-    x: -2.5
-    y: 0.5
+    x: -21
+    y: -4.6
     hidden_lines: [stockage_intro]
     legacy: "stockage:pipez"
     dependencies: [stockage_intro]
@@ -3603,9 +3582,8 @@ quests:
       - {type: item, item: pipez:basic_upgrade, count: 2}
 
   - id: pipez_wrench
-    x: -3.5
-    y: 2.5
-    hidden_lines: [pipez]
+    x: -21
+    y: -3.6
     dependencies: [pipez]
     title: {fr: "La clé à tuyaux", en: "The pipe wrench"}
     description:
@@ -3623,9 +3601,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pipez_fluide
-    x: -4.5
-    y: -1.5
-    hidden_lines: [pipez]
+    x: -19.5
+    y: -4.6
     legacy: "stockage:pipez_fluide"
     dependencies: [pipez]
     title: {fr: "Fluides, énergie, gaz", en: "Fluids, energy, gas"}
@@ -3646,8 +3623,8 @@ quests:
       - {type: item, item: pipez:basic_upgrade, count: 2}
 
   - id: pipez_fluide_energy_pipe
-    x: -4.5
-    y: -2.5
+    x: -18.5
+    y: -4.6
     dependencies: [pipez_fluide]
     title: {fr: "Le tuyau d'énergie", en: "The energy pipe"}
     description:
@@ -3665,8 +3642,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pipez_fluide_gas_pipe
-    x: -4.5
-    y: -3.5
+    x: -17.5
+    y: -4.6
     dependencies: [pipez_fluide_energy_pipe]
     title: {fr: "Le tuyau de gaz", en: "The gas pipe"}
     description:
@@ -3684,8 +3661,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pipez_fluide_universal_pipe
-    x: -4.5
-    y: -4.5
+    x: -16.5
+    y: -4.6
     dependencies: [pipez_fluide_gas_pipe]
     title: {fr: "Le tuyau universel", en: "The universal pipe"}
     description:
@@ -3703,8 +3680,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: laserio
-    x: 4
-    y: 4.5
+    x: -17.5
+    y: -11.6
     hidden_lines: [stockage_intro]
     legacy: "stockage:laserio"
     dependencies: [stockage_intro, biosphere:circuit_org]
@@ -3727,8 +3704,8 @@ quests:
       - {type: item, item: laserio:card_energy}
 
   - id: laserio_laser_connector
-    x: 4
-    y: 3.5
+    x: -17.5
+    y: -10.6
     dependencies: [laserio]
     title: {fr: "Le connecteur laser", en: "The laser connector"}
     description:
@@ -3746,8 +3723,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: laserio_card_item
-    x: 4
-    y: 5.5
+    x: -17.5
+    y: -12.6
     dependencies: [laserio]
     title: {fr: "La carte d'objets", en: "The item card"}
     description:
@@ -3765,8 +3742,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: laserio_laser_wrench
-    x: 3
-    y: 5
+    x: -17.5
+    y: -13.6
     dependencies: [laserio_card_item]
     title: {fr: "La clé laser", en: "The laser wrench"}
     description:
@@ -3784,8 +3761,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: laser_filtre
-    x: 5
-    y: 4.5
+    x: -15.5
+    y: -11.6
     legacy: "stockage:laser_filtre"
     dependencies: [laserio]
     title: {fr: "Filtres et logique", en: "Filters and logic"}
@@ -3806,8 +3783,8 @@ quests:
       - {type: item, item: laserio:filter_mod, count: 2}
 
   - id: laser_filtre_filter_count
-    x: 5
-    y: 3.5
+    x: -14.5
+    y: -11.6
     dependencies: [laser_filtre]
     title: {fr: "Le filtre de comptage", en: "The counting filter"}
     description:
@@ -3825,8 +3802,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: laser_filtre_logic_chip
-    x: 6
-    y: 3.5
+    x: -13.5
+    y: -11.6
     dependencies: [laser_filtre_filter_count]
     title: {fr: "La puce logique", en: "The logic chip"}
     description:
@@ -3844,8 +3821,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: logistique
-    x: -6
-    y: -1
+    x: -19.5
+    y: -3.1
     hidden_lines: [laser_filtre]
     legacy: "stockage:logistique"
     dependencies: [pipez_fluide, laser_filtre]
@@ -3871,9 +3848,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: usine_tri
-    x: -6.5
-    y: 4
-    hidden_lines: [logistique]
+    x: -19.5
+    y: -1.6
     legacy: "stockage:usine_tri"
     shape: ysora_console_hex
     size: 1.5
@@ -3899,10 +3875,9 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: usine_tri_overclocker_card
-    x: 4
-    y: 6.5
+    x: -16.5
+    y: -10.6
     dependencies: [laserio, "magnetosphere:processeur"]
-    hidden_lines: [laserio]
     title: {fr: "La carte de surcadençage", en: "The overclocker card"}
     description:
       fr:
@@ -3919,8 +3894,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: flux
-    x: -13
-    y: 8
+    x: 5.5
+    y: 11.9
     legacy: "stockage:flux"
     dependencies: [stockage:reseau, eveil:decode]
     title: {fr: "Flux Networks", en: "Flux Networks"}
@@ -3942,8 +3917,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: flux_flux_point
-    x: -13
-    y: 9
+    x: 6.5
+    y: 11.9
     dependencies: [flux]
     title: {fr: "Le point de flux", en: "The flux point"}
     description:
@@ -3961,9 +3936,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: flux_flux_plug
-    x: -3.5
-    y: -2.5
-    hidden_lines: [flux_flux_point]
+    x: 7.5
+    y: 11.9
     dependencies: [flux_flux_point]
     title: {fr: "La prise de flux", en: "The flux plug"}
     description:
@@ -3981,8 +3955,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: flux_flux_configurator
-    x: -3.5
-    y: -3.5
+    x: 8.5
+    y: 11.9
     dependencies: [flux_flux_plug]
     title: {fr: "Le configurateur de flux", en: "The flux configurator"}
     description:
@@ -4000,9 +3974,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sophisticatedstorage_barrel
-    x: -11
-    y: -4.5
-    hidden_lines: [coffre]
+    x: -22
+    y: -7.6
     legacy: "stockage:sophisticatedstorage_barrel"
     dependencies: [coffre]
     title: {fr: "Le tonneau", en: "The barrel"}
@@ -4022,9 +3995,8 @@ quests:
       - {type: item, item: minecraft:oak_log, random_bonus: 15}
 
   - id: sophisticatedstorage_limited_barrel_1
-    x: -11
-    y: 1.5
-    hidden_lines: [sophisticatedstorage_barrel]
+    x: -22
+    y: -6.6
     legacy: "stockage:sophisticatedstorage_limited_barrel_1"
     dependencies: [sophisticatedstorage_barrel]
     title: {fr: "Les tonneaux limités", en: "Limited barrels"}
@@ -4044,9 +4016,8 @@ quests:
       - {type: item, item: sophisticatedstorage:limited_barrel_1}
 
   - id: sophisticatedstorage_limited_barrel_1_limited_barrel_2
-    x: -6.5
-    y: 1.5
-    hidden_lines: [sophisticatedstorage_limited_barrel_1]
+    x: -22
+    y: -5.6
     dependencies: [sophisticatedstorage_limited_barrel_1]
     title: {fr: "Le tonneau limité II", en: "Limited barrel II"}
     description:
@@ -4064,8 +4035,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sophisticatedstorage_limited_barrel_1_limited_barrel_3
-    x: -6.5
-    y: 0.5
+    x: -22
+    y: -4.6
     dependencies: [sophisticatedstorage_limited_barrel_1_limited_barrel_2]
     title: {fr: "Le tonneau limité III", en: "Limited barrel III"}
     description:
@@ -4083,9 +4054,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sophisticatedstorage_limited_barrel_1_limited_barrel_4
-    x: -5
-    y: 3.5
-    hidden_lines: [sophisticatedstorage_limited_barrel_1_limited_barrel_3]
+    x: -22
+    y: -3.6
     dependencies: [sophisticatedstorage_limited_barrel_1_limited_barrel_3]
     title: {fr: "Le tonneau limité IV", en: "Limited barrel IV"}
     description:
@@ -4103,8 +4073,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sophisticatedstorage_shulker_box
-    x: -9
-    y: -3.5
+    x: -23.5
+    y: -8.6
     legacy: "stockage:sophisticatedstorage_shulker_box"
     dependencies: [coffre]
     title: {fr: "La boîte de shulker", en: "The shulker box"}
@@ -4124,9 +4094,8 @@ quests:
       - {type: item, item: sophisticatedstorage:upgrade_base, count: 4}
 
   - id: sophisticatedstorage_packing_tape
-    x: -7.5
-    y: 1.5
-    hidden_lines: [coffre]
+    x: -25.5
+    y: -7.6
     legacy: "stockage:sophisticatedstorage_packing_tape"
     dependencies: [coffre]
     title: {fr: "Le ruban d'emballage", en: "Packing tape"}
@@ -4144,9 +4113,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: entangled_block
-    x: -1.5
-    y: -3.5
-    hidden_lines: [pipez_fluide]
+    x: -19.5
+    y: -5.6
     legacy: "stockage:entangled_block"
     dependencies: [pipez_fluide, magnetosphere:bobine]
     title: {fr: "Le bloc intriqué", en: "The entangled block"}
@@ -4167,8 +4135,8 @@ quests:
       - {type: item, item: entangled:block, random_bonus: 31}
 
   - id: entangled_block_item
-    x: -1
-    y: -4.5
+    x: -19.5
+    y: -6.6
     dependencies: [entangled_block]
     title: {fr: "Le bloc intriqué", en: "The entangled block"}
     description:
@@ -4186,9 +4154,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: functionalstorage_linking_tool
-    x: -7.5
-    y: -1.5
-    hidden_lines: [tiroirs]
+    x: -21.5
+    y: -11.1
     legacy: "stockage:functionalstorage_linking_tool"
     dependencies: [tiroirs]
     title: {fr: "Les outils de rangement fonctionnel", en: "The functional storage tools"}
@@ -4208,9 +4175,8 @@ quests:
       - {type: item, item: functionalstorage:oak_1, random_bonus: 7}
 
   - id: functionalstorage_linking_tool_configuration_tool
-    x: -4
-    y: 3.5
-    hidden_lines: [functionalstorage_linking_tool]
+    x: -21.5
+    y: -10.1
     dependencies: [functionalstorage_linking_tool]
     title: {fr: "L'outil de configuration", en: "The configuration tool"}
     description:
@@ -4228,9 +4194,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: functionalstorage_collector_upgrade
-    x: -7.5
-    y: 0.5
-    hidden_lines: [functionalstorage_linking_tool]
+    x: -20.5
+    y: -11.1
     legacy: "stockage:functionalstorage_collector_upgrade"
     dependencies: [functionalstorage_linking_tool]
     title: {fr: "Les améliorations spéciales", en: "Special upgrades"}
@@ -4251,9 +4216,8 @@ quests:
       - {type: item, item: functionalstorage:copper_upgrade, random_bonus: 4}
 
   - id: functionalstorage_collector_upgrade_puller_upgrade
-    x: -5
-    y: 4.5
-    hidden_lines: [functionalstorage_collector_upgrade]
+    x: -19.5
+    y: -11.1
     dependencies: [functionalstorage_collector_upgrade]
     title: {fr: "L'amélioration d'extraction", en: "The puller upgrade"}
     description:
@@ -4271,8 +4235,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: functionalstorage_collector_upgrade_pusher_upgrade
-    x: -4
-    y: 4.5
+    x: -18.5
+    y: -11.1
     dependencies: [functionalstorage_collector_upgrade_puller_upgrade]
     title: {fr: "L'amélioration d'expulsion", en: "The pusher upgrade"}
     description:
@@ -4290,9 +4254,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: functionalstorage_framed_1
-    x: -7.5
-    y: -0.5
-    hidden_lines: [tiroirs]
+    x: -22.5
+    y: -12.1
     legacy: "stockage:functionalstorage_framed_1"
     dependencies: [tiroirs]
     title: {fr: "Le tiroir à cadre", en: "The framed drawer"}
@@ -4310,9 +4273,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: sophisticatedstorage_controller
-    x: -11
-    y: 2.5
-    hidden_lines: [coffre]
+    x: -26.5
+    y: -4.6
     legacy: "stockage:sophisticatedstorage_controller"
     dependencies: [coffre, biosphere:circuit_org]
     title: {fr: "Le contrôleur de stockage", en: "The storage controller"}
@@ -4333,9 +4295,8 @@ quests:
       - {type: item, item: sophisticatedstorage:storage_link, random_bonus: 7}
 
   - id: sophisticatedstorage_controller_storage_link
-    x: -11
-    y: 8.5
-    hidden_lines: [sophisticatedstorage_controller]
+    x: -25.5
+    y: -4.6
     dependencies: [sophisticatedstorage_controller]
     title: {fr: "Le lien de stockage", en: "The storage link"}
     description:
@@ -4353,8 +4314,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sophisticatedstorage_controller_storage_tool
-    x: -12
-    y: 8.5
+    x: -24.5
+    y: -4.6
     dependencies: [sophisticatedstorage_controller_storage_link]
     title: {fr: "L'outil de stockage", en: "The storage tool"}
     description:
@@ -4372,8 +4333,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: sophisticatedbackpacks_copper_backpack
-    x: -2.5
-    y: 7
+    x: -17.5
+    y: -9.6
     dependencies: [stockage_sac]
     legacy: "stockage:sophisticatedbackpacks_copper_backpack"
     title: {fr: "Le sac en cuivre", en: "The copper backpack"}
@@ -4391,8 +4352,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: sophisticatedstorage_copper_barrel
-    x: -11
-    y: -3.5
+    x: -21
+    y: -7.6
     dependencies: [sophisticatedstorage_barrel]
     legacy: "stockage:sophisticatedstorage_copper_barrel"
     title: {fr: "Le tonneau en cuivre", en: "The copper barrel"}
@@ -4410,8 +4371,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: sophisticatedstorage_copper_chest
-    x: -10
-    y: -2.5
+    x: -25.5
+    y: -9.6
     dependencies: [stockage_intro]
     legacy: "stockage:sophisticatedstorage_copper_chest"
     title: {fr: "Le coffre en cuivre", en: "The copper chest"}
@@ -4429,8 +4390,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: ender
-    x: -19.5
-    y: 3
+    x: -11.5
+    y: -13.6
     legacy: "stockage_plus:ender"
     dependencies: [stockage:intro]
     optional: true
@@ -4447,8 +4408,8 @@ quests:
       - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
 
   - id: ender_ender_tank
-    x: -20.5
-    y: 3
+    x: -10.5
+    y: -13.6
     dependencies: [ender]
     title: {fr: "Le réservoir du Néant", en: "The ender tank"}
     description:
@@ -4466,8 +4427,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pochette
-    x: -19.5
-    y: 4
+    x: -11.5
+    y: -12.6
     legacy: "stockage_plus:pochette"
     dependencies: [ender]
     title: {fr: "La pochette d'Ender", en: "The Ender pouch"}
@@ -4486,8 +4447,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: sophisticatedbackpacks_iron_backpack
-    x: -1.5
-    y: 6.5
+    x: -16.5
+    y: -9.6
     dependencies: [sophisticatedbackpacks_copper_backpack]
     title: {fr: "Le sac en fer", en: "The iron backpack"}
     description:
@@ -4505,8 +4466,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, random_bonus: 7}
 
   - id: sophisticatedbackpacks_diamond_backpack
-    x: 0.5
-    y: 7
+    x: -14.5
+    y: -9.6
     dependencies: [acier_gold_backpack]
     title: {fr: "Le sac en diamant", en: "The diamond backpack"}
     description:
@@ -4524,8 +4485,8 @@ quests:
       - {type: item, item: minecraft:diamond, random_bonus: 7}
 
   - id: sophisticatedbackpacks_netherite_backpack
-    x: 1.5
-    y: 7.5
+    x: -13.5
+    y: -9.6
     dependencies: [sophisticatedbackpacks_diamond_backpack]
     title: {fr: "Le sac en netherite", en: "The netherite backpack"}
     description:
@@ -4543,8 +4504,8 @@ quests:
       - {type: item, item: minecraft:netherite_scrap, count: 4, random_bonus: 4}
 
   - id: ironfurnaces_silver_furnace
-    x: -4
-    y: 8.5
+    x: 2
+    y: -11.1
     dependencies: [fourneau_fer]
     title: {fr: "Le four en argent", en: "The silver furnace"}
     description:
@@ -4562,8 +4523,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ironfurnaces_gold_furnace
-    x: -3
-    y: 8.5
+    x: 3
+    y: -11.1
     dependencies: [ironfurnaces_silver_furnace]
     title: {fr: "Le four en or", en: "The gold furnace"}
     description:
@@ -4581,8 +4542,8 @@ quests:
       - {type: item, item: minecraft:gold_ingot, random_bonus: 7}
 
   - id: ironfurnaces_diamond_furnace
-    x: -2
-    y: 8.5
+    x: 4
+    y: -11.1
     dependencies: [ironfurnaces_gold_furnace]
     title: {fr: "Le four en diamant", en: "The diamond furnace"}
     description:
@@ -4600,10 +4561,9 @@ quests:
       - {type: item, item: minecraft:diamond, random_bonus: 7}
 
   - id: ironfurnaces_emerald_furnace
-    x: 0
-    y: 8.5
+    x: 4
+    y: -10.1
     dependencies: [ironfurnaces_diamond_furnace]
-    hidden_lines: [ironfurnaces_diamond_furnace]
     title: {fr: "Le four en émeraude", en: "The emerald furnace"}
     description:
       fr:
@@ -4620,10 +4580,10 @@ quests:
       - {type: item, item: minecraft:emerald, random_bonus: 7}
 
   - id: ironfurnaces_obsidian_furnace
-    x: 1
-    y: 8.5
+    x: 6
+    y: -11.1
+    hidden_lines: [ironfurnaces_emerald_furnace]
     dependencies: [ironfurnaces_crystal_furnace, ironfurnaces_emerald_furnace]
-    hidden_lines: [ironfurnaces_crystal_furnace]
     dependency_requirement: one
     title: {fr: "Le four en obsidienne", en: "The obsidian furnace"}
     description:
@@ -4641,8 +4601,8 @@ quests:
       - {type: item, item: minecraft:obsidian, random_bonus: 7}
 
   - id: ironfurnaces_crystal_furnace
-    x: -1
-    y: 8.5
+    x: 5
+    y: -11.1
     dependencies: [ironfurnaces_diamond_furnace]
     title: {fr: "Le four en cristal", en: "The crystal furnace"}
     description:
@@ -4660,8 +4620,8 @@ quests:
       - {type: item, item: minecraft:tinted_glass, random_bonus: 7}
 
   - id: ironfurnaces_netherite_furnace
-    x: 2
-    y: 8.5
+    x: 7
+    y: -11.1
     dependencies: [ironfurnaces_obsidian_furnace]
     title: {fr: "Le four en netherite", en: "The netherite furnace"}
     description:
@@ -4679,10 +4639,10 @@ quests:
       - {type: item, item: minecraft:netherite_ingot, random_bonus: 3}
 
   - id: ironfurnaces_million_furnace
-    x: 3
-    y: 8.5
+    x: 8
+    y: -11.1
+    hidden_lines: [fourneau_fer, ironfurnaces_copper_furnace, ironfurnaces_crystal_furnace, ironfurnaces_diamond_furnace, ironfurnaces_emerald_furnace, ironfurnaces_gold_furnace, ironfurnaces_obsidian_furnace]
     dependencies: [ironfurnaces_copper_furnace, ironfurnaces_crystal_furnace, ironfurnaces_diamond_furnace, ironfurnaces_emerald_furnace, ironfurnaces_gold_furnace, fourneau_fer, ironfurnaces_netherite_furnace, ironfurnaces_obsidian_furnace]
-    hidden_lines: [ironfurnaces_copper_furnace, ironfurnaces_crystal_furnace, ironfurnaces_diamond_furnace, ironfurnaces_emerald_furnace, ironfurnaces_gold_furnace, fourneau_fer, ironfurnaces_obsidian_furnace]
     title: {fr: "Le four arc-en-ciel", en: "The rainbow furnace"}
     description:
       fr:
@@ -4699,10 +4659,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ironfurnaces_item_heater
-    x: 4
-    y: 8.5
+    x: 0
+    y: -12.1
     dependencies: [ironfurnaces_copper_furnace]
-    hidden_lines: [ironfurnaces_copper_furnace]
     title: {fr: "La chaleur sans fil", en: "Wireless heat"}
     description:
       fr:
@@ -4720,8 +4679,8 @@ quests:
       - {type: item, item: ironfurnaces:item_heater}
 
   - id: sophisticatedstorage_iron_barrel
-    x: -11
-    y: -2.5
+    x: -20
+    y: -7.6
     dependencies: [sophisticatedstorage_copper_barrel]
     title: {fr: "Le tonneau en fer", en: "The iron barrel"}
     description:
@@ -4739,8 +4698,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, random_bonus: 15}
 
   - id: sophisticatedstorage_gold_barrel
-    x: -11
-    y: -1.5
+    x: -19
+    y: -7.6
     dependencies: [sophisticatedstorage_iron_barrel]
     title: {fr: "Le tonneau en or", en: "The gold barrel"}
     description:
@@ -4758,8 +4717,8 @@ quests:
       - {type: item, item: minecraft:gold_ingot, random_bonus: 15}
 
   - id: sophisticatedstorage_diamond_barrel
-    x: -11
-    y: -0.5
+    x: -18
+    y: -7.6
     dependencies: [sophisticatedstorage_gold_barrel]
     title: {fr: "Le tonneau en diamant", en: "The diamond barrel"}
     description:
@@ -4777,8 +4736,8 @@ quests:
       - {type: item, item: minecraft:diamond, random_bonus: 15}
 
   - id: sophisticatedstorage_netherite_barrel
-    x: -11
-    y: 0.5
+    x: -17
+    y: -7.6
     dependencies: [sophisticatedstorage_diamond_barrel]
     title: {fr: "Le tonneau en netherite", en: "The netherite barrel"}
     description:
@@ -4796,8 +4755,8 @@ quests:
       - {type: item, item: minecraft:netherite_ingot}
 
   - id: sophisticatedstorage_iron_chest
-    x: -10
-    y: -1.5
+    x: -25.5
+    y: -10.6
     dependencies: [sophisticatedstorage_copper_chest]
     title: {fr: "Le coffre en fer", en: "The iron chest"}
     description:
@@ -4815,8 +4774,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, random_bonus: 15}
 
   - id: sophisticatedstorage_gold_chest
-    x: -10
-    y: -0.5
+    x: -25.5
+    y: -11.6
     dependencies: [sophisticatedstorage_iron_chest]
     title: {fr: "Le coffre en or", en: "The gold chest"}
     description:
@@ -4834,8 +4793,8 @@ quests:
       - {type: item, item: minecraft:gold_ingot, random_bonus: 15}
 
   - id: sophisticatedstorage_diamond_chest
-    x: -10
-    y: 0.5
+    x: -25.5
+    y: -12.6
     dependencies: [sophisticatedstorage_gold_chest]
     title: {fr: "Le coffre en diamant", en: "The diamond chest"}
     description:
@@ -4853,8 +4812,8 @@ quests:
       - {type: item, item: minecraft:diamond, random_bonus: 15}
 
   - id: sophisticatedstorage_netherite_chest
-    x: -10
-    y: 1.5
+    x: -25.5
+    y: -13.6
     dependencies: [sophisticatedstorage_diamond_chest]
     title: {fr: "Le coffre en netherite", en: "The netherite chest"}
     description:
@@ -4872,8 +4831,8 @@ quests:
       - {type: item, item: minecraft:netherite_ingot}
 
   - id: sophisticatedstorage_iron_shulker_box
-    x: -9
-    y: -1.5
+    x: -23.5
+    y: -10.6
     dependencies: [sophisticatedstorage_copper_shulker_box]
     title: {fr: "La boîte de shulker en fer", en: "The iron shulker box"}
     description:
@@ -4891,8 +4850,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, random_bonus: 15}
 
   - id: sophisticatedstorage_gold_shulker_box
-    x: -9
-    y: -0.5
+    x: -23.5
+    y: -11.6
     dependencies: [sophisticatedstorage_iron_shulker_box]
     title: {fr: "La boîte de shulker en or", en: "The gold shulker box"}
     description:
@@ -4910,8 +4869,8 @@ quests:
       - {type: item, item: minecraft:gold_ingot, random_bonus: 15}
 
   - id: sophisticatedstorage_diamond_shulker_box
-    x: -9
-    y: 0.5
+    x: -23.5
+    y: -12.6
     dependencies: [sophisticatedstorage_gold_shulker_box]
     title: {fr: "La boîte de shulker en diamant", en: "The diamond shulker box"}
     description:
@@ -4929,8 +4888,8 @@ quests:
       - {type: item, item: minecraft:diamond, random_bonus: 15}
 
   - id: sophisticatedstorage_netherite_shulker_box
-    x: -9
-    y: 1.5
+    x: -23.5
+    y: -13.6
     dependencies: [sophisticatedstorage_diamond_shulker_box]
     title: {fr: "La boîte de shulker en netherite", en: "The netherite shulker box"}
     description:
@@ -4948,10 +4907,9 @@ quests:
       - {type: item, item: minecraft:netherite_ingot}
 
   - id: chipped_alchemy_bench
-    x: 4.5
-    y: -0.5
+    x: 5.5
+    y: 7.9
     dependencies: [batterie]
-    hidden_lines: [batterie]
     title: {fr: "Les établis décoratifs", en: "The decorative benches"}
     description:
       fr:
@@ -4975,8 +4933,8 @@ quests:
       - {type: item, item: chipped:creeper_raw_gold_block_carving, count: 8, random_bonus: 8}
 
   - id: bhc_yellow_heart_canister
-    x: -2
-    y: 5.5
+    x: -5
+    y: 11.9
     dependencies: [coeurs]
     title: {fr: "Les réservoirs de cœur jaunes", en: "Yellow heart canisters"}
     description:
@@ -4994,10 +4952,9 @@ quests:
       - {type: item, item: bhc:yellow_heart_canister, random_bonus: 3}
 
   - id: bhc_green_heart_canister
-    x: 0
-    y: 5.5
+    x: -4
+    y: 11.9
     dependencies: [bhc_yellow_heart_canister]
-    hidden_lines: [bhc_yellow_heart_canister]
     title: {fr: "Les réservoirs de cœur verts", en: "Green heart canisters"}
     description:
       fr:
@@ -5014,8 +4971,8 @@ quests:
       - {type: item, item: bhc:green_heart_canister, random_bonus: 2}
 
   - id: bhc_blue_heart_canister
-    x: 1
-    y: 6
+    x: -3
+    y: 11.9
     dependencies: [bhc_green_heart_canister]
     title: {fr: "Les réservoirs de cœur bleus", en: "Blue heart canisters"}
     description:
@@ -5034,9 +4991,8 @@ quests:
 
   - id: compactmachines_personal_shrinking_device
     x: 6.5
-    y: -3.75
+    y: 7.9
     dependencies: [batterie, eveil:decode]
-    hidden_lines: [batterie]
     title: {fr: "Le réducteur personnel", en: "The personal shrinking device"}
     description:
       fr:
@@ -5054,10 +5010,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tag_comforts_sleeping_bags
-    x: -2.5
-    y: 1.5
-    dependencies: [batterie]
+    x: 7.5
+    y: 7.9
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "Dormir où l'on veut", en: "Sleeping anywhere"}
     description:
       fr:
@@ -5077,10 +5033,10 @@ quests:
       - {type: item, item: minecraft:white_wool, random_bonus: 63}
 
   - id: clickmachine_click_machine
-    x: -2.5
-    y: -0.5
-    dependencies: [batterie]
+    x: 5.5
+    y: 8.9
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "La machine à clics", en: "The click machine"}
     description:
       fr:
@@ -5097,10 +5053,10 @@ quests:
       - {type: item, item: clickmachine:click_machine, random_bonus: 3}
 
   - id: kill_cataclysm_netherite_monstrosity
-    x: 4
-    y: 2.5
-    dependencies: [batterie]
+    x: 28.5
+    y: 6.4
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "La monstruosité du Nether", en: "The netherite monstrosity"}
     description:
       fr:
@@ -5117,8 +5073,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cataclysm_monstrous_horn
-    x: 4
-    y: 1.5
+    x: 29.5
+    y: 6.4
     dependencies: [kill_cataclysm_netherite_monstrosity]
     title: {fr: "La witherite", en: "Witherite"}
     description:
@@ -5139,10 +5095,10 @@ quests:
       - {type: item, item: cataclysm:witherite_ingot, random_bonus: 3}
 
   - id: kill_cataclysm_ignited_revenant
-    x: 5
-    y: 1.5
-    dependencies: [batterie]
+    x: 28.5
+    y: 8.4
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "Le revenant enflammé", en: "The ignited revenant"}
     description:
       fr:
@@ -5159,8 +5115,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cataclysm_burning_ashes
-    x: 5.5
-    y: 2.5
+    x: 29.5
+    y: 8.4
     dependencies: [kill_cataclysm_ignited_revenant]
     title: {fr: "Les cendres ardentes", en: "Burning ashes"}
     description:
@@ -5178,8 +5134,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cataclysm_ignitium_ingot
-    x: 6.5
-    y: 1.5
+    x: 31.5
+    y: 8.4
     dependencies: [kill_cataclysm_ignis]
     title: {fr: "Le lingot d'ignitium", en: "The ignitium ingot"}
     description:
@@ -5197,8 +5153,8 @@ quests:
       - {type: item, item: cataclysm:ignitium_ingot, random_bonus: 3}
 
   - id: kill_cataclysm_ignis
-    x: 6.5
-    y: 2.5
+    x: 30.5
+    y: 8.4
     dependencies: [cataclysm_burning_ashes]
     title: {fr: "Ignis, le brasier", en: "Ignis, the blaze"}
     description:
@@ -5216,8 +5172,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cataclysm_void_core
-    x: 7.5
-    y: 2.5
+    x: 29.5
+    y: 10.4
     dependencies: [kill_cataclysm_ender_golem]
     title: {fr: "Le cœur du vide", en: "The void core"}
     description:
@@ -5235,10 +5191,10 @@ quests:
       - {type: item, item: cataclysm:void_stone, count: 32, random_bonus: 32}
 
   - id: kill_cataclysm_ender_golem
-    x: 8
-    y: 1.5
-    dependencies: [batterie]
+    x: 28.5
+    y: 10.4
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "Le golem de l'Ender", en: "The ender golem"}
     description:
       fr:
@@ -5255,8 +5211,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cataclysm_gauntlet_of_guard
-    x: 9
-    y: 1.5
+    x: 29.5
+    y: 12.4
     dependencies: [kill_cataclysm_ender_guardian]
     title: {fr: "L'enderite", en: "Enderite"}
     description:
@@ -5276,10 +5232,10 @@ quests:
       - {type: item, item: cataclysm:enderite_ingot, random_bonus: 3}
 
   - id: kill_cataclysm_ender_guardian
-    x: 9
-    y: 2.5
-    dependencies: [batterie]
+    x: 28.5
+    y: 12.4
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "Le gardien de l'Ender", en: "The ender guardian"}
     description:
       fr:
@@ -5296,10 +5252,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: torchmaster_megatorch
-    x: -0.5
-    y: -0.5
-    dependencies: [batterie]
+    x: 6.5
+    y: 8.9
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "La méga torche", en: "The mega torch"}
     description:
       fr:
@@ -5318,10 +5274,10 @@ quests:
       - {type: item, item: torchmaster:megatorch, random_bonus: 3}
 
   - id: custommachinery_custom_machine_item
-    x: -1.5
-    y: -0.5
-    dependencies: [batterie]
+    x: 7.5
+    y: 8.9
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "La machine sur mesure", en: "The custom machine"}
     description:
       fr:
@@ -5338,8 +5294,8 @@ quests:
       - {type: item, item: minecraft:writable_book}
 
   - id: sophisticatedstorage_copper_shulker_box
-    x: -9
-    y: -2.5
+    x: -23.5
+    y: -9.6
     dependencies: [sophisticatedstorage_shulker_box]
     title: {fr: "La boîte de shulker en cuivre", en: "The copper shulker box"}
     description:
@@ -5357,10 +5313,10 @@ quests:
       - {type: item, item: minecraft:copper_ingot, random_bonus: 15}
 
   - id: architects_palette_unobtanium
-    x: 1.5
-    y: -4.5
-    dependencies: [batterie]
+    x: 5.5
+    y: 9.9
     hidden_lines: [batterie]
+    dependencies: [batterie]
     title: {fr: "L'unobtanium", en: "Unobtanium"}
     description:
       fr:

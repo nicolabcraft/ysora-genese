@@ -14,7 +14,10 @@ import math
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import yaml
+import quests_dessins as dessins
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,13 +45,16 @@ IE = [(12.5, 4.0, "immersiveengineering:item/graphite_electrode"), (20.5, -2.0, 
       (16.5, -2.0, "immersiveengineering:item/sawblade"), (14.5, 4.0, IE_HEAVY),
       (6.5, 4.0, IE_HEAVY)]
 CADRES = {
-    "mekanism": [("cadre", x, 3.0, 2.0, 2.5, t) for x, t in MEKA.values()] + [("cadre", -3.0, 4.84, 4.0, 9.0, None)],
+    "mekanism": [("cadre", x, 3.0, 2.0, 2.5, t) for x, t in MEKA.values()]
+                + [("panneau", -3.0, 5.1, 4.0, 8.5, {"titre": "MekaSuit", "couleur": (90, 225, 150)})],
     "industrie": [("cadre", x, y, 2.0, 2.5, t) for x, y, t in IE],
-    "botania": [("bande", 9.0, -4.5, 27.0, 1.5, None), ("bande", 9.0, 5.0, 27.0, 3.0, None)],
-    "draconic_evolution": [("cadre", 14.0, 0.83, 4.0, 8.0, None)],
+    "botania": [("panneau", 9.0, -4.5, 27.0, 1.5, {"titre": "Génératrices", "couleur": (70, 190, 80), "gauche": True}),
+                ("panneau", 9.0, 5.0, 27.0, 3.0, {"titre": "Fonctionnelles", "couleur": (70, 190, 80), "gauche": True})],
+    "draconic_evolution": [("panneau", 14.0, -0.5, 5.4, 9.4, {"titre": "Modules", "couleur": (170, 80, 235)})],
     "alchimie": [("grille", -2.0, -6.75, 21.5, 13.0, None)],
-    "esprits": [("cercle", 0.0, -1.0, 30.0, 30.0, None)],
+    "esprits": [("pentacle", 0.0, 0.4, 22.0, 22.0, None)],   # étoile et anneau calés sur les quêtes (rayon ~9,5),
 }
+# structures isométriques des cadres de multiblocs : texture du bloc -> structure 3 x 3 x 3 de ce bloc
 ICON = 1.25                                # taille (cases) de la texture du mod au centre d'un cadre
 
 
@@ -114,6 +120,28 @@ def write_images(f: Path, specs: list) -> None:
 
     block = ["images:"]
     for style, x, y, w, h, tex in specs:
+        if style == "panneau":
+            nom = f"panneau_{f.stem}_{dessins.slug(tex['titre'])}"
+            if tex.get("gauche"):
+                ref = dessins.save(dessins.bande(w, h, tex["titre"], tex["couleur"]), TEX, nom)
+            else:
+                ref = dessins.save(dessins.panneau(w, h, tex["titre"], tex["couleur"]), TEX, nom)
+            block.append(f'  - {{image: "{ref}", x: {fmt(x)}, y: {fmt(y)}, width: {fmt(w)}, height: {fmt(h)}, order: -2}}')
+            continue
+        if style == "pentacle":
+            ref = dessins.save(dessins.pentacle(w, h), TEX, f"pentacle_{fmt(w).replace('.', '_')}")
+            block.append(f'  - {{image: "{ref}", x: {fmt(x)}, y: {fmt(y)}, width: {fmt(w)}, height: {fmt(h)}, order: -2}}')
+            continue
+        if style == "cadre" and tex and ":block/" in tex and not couvert(x, y + 0.25):
+            import icons_jar
+            t = icons_jar.texture(tex)
+            if t is not None:
+                faces = {"c": (t, t, t)}
+                plan = [(a, b, c, "c") for a in range(3) for b in range(3) for c in range(3)]
+                nom = "multibloc_" + dessins.slug(tex.split(":")[1])
+                ref = dessins.save(dessins.multibloc(w, h, faces, plan, nom), TEX, nom)
+                block.append(f'  - {{image: "{ref}", x: {fmt(x)}, y: {fmt(y)}, width: {fmt(w)}, height: {fmt(h)}, order: -2}}')
+                continue
         block.append(f'  - {{image: "{texture(style, w, h)}", x: {fmt(x)}, y: {fmt(y)}, width: {fmt(w)}, '
                      f'height: {fmt(h)}, order: -2}}')
         if tex and not couvert(x, y + 0.25):

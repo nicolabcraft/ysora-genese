@@ -213,7 +213,8 @@ QUEST_KEYS = {
     "min_width", "icon_scale", "hidden_lines", "repeat_cooldown", "todo_text", "legacy",
 }
 CHAPTER_KEYS = {"id", "group", "icon", "title", "subtitle", "order", "quests", "images", "default_quest_shape",
-                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background", "layout"}
+                "default_min_width", "progression_mode", "hide_quest_details_until_startable", "background", "layout",
+                "hide_dependency_lines"}
 IMAGE_KEYS = {"image", "x", "y", "width", "height", "rotation", "order", "alpha", "color", "dependency", "url"}
 BOOK_KEYS = {"title", "icon", "groups", "settings", "emergency_items", "background", "layout"}
 # Automatic placement of the chapters without x/y: sparse (planar columns, the historical default) or dense
@@ -652,6 +653,11 @@ def _load_chapter(fname: str, data: dict, book: Book, chap_ids: dict, errs: Erro
             errs.add(w, "'hide_quest_details_until_startable' must be true or false")
         else:
             opts["hide_quest_details_until_startable"] = data["hide_quest_details_until_startable"]
+    if "hide_dependency_lines" in data:      # toutes les lignes masquées (fond dessiné qui porte la lecture, ex. pentacle)
+        if not isinstance(data["hide_dependency_lines"], bool):
+            errs.add(w, "'hide_dependency_lines' must be true or false")
+        else:
+            opts["hide_dependency_lines"] = data["hide_dependency_lines"]
     if "background" in data and not isinstance(data["background"], bool):
         errs.add(w, "'background' must be true or false")
     layout_explicit = data.get("layout")
@@ -1006,6 +1012,8 @@ def chapter_layout(c: dict) -> dict:
                     pass  # a line to another chapter is never drawn anyway
                 else:
                     out["error"] = f"quest '{q['id']}': hidden_lines '{ref}' is not one of its dependencies"
+    if c.get("opts", {}).get("hide_dependency_lines"):
+        hidden = {(d, q) for q in ids for d in local[q]}
     edges = [(d, q) for q in ids for d in local[q] if (d, q) not in hidden]
     out.update(pos=pos, hidden=hidden, report=ql.analyse(pos, sizes, edges), measures=ql.measures(pos))
     return out
@@ -1448,7 +1456,7 @@ def generate(book: Book) -> dict[str, str]:
             images_out.append(io)
         opts = ch["opts"]
         chapter_out = {
-            "default_hide_dependency_lines": False,
+            "default_hide_dependency_lines": bool(opts.get("hide_dependency_lines")),
             "default_min_width": opts.get("default_min_width", 250),
             "default_quest_shape": opts.get("default_quest_shape", ""),
             "filename": ch["id"],

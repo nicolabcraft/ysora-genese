@@ -156,7 +156,9 @@ Ordre de lecture : vers la droite, les chaînes restent sur une ligne et les bra
 - `python tools/quests_rvii.py --copie-forte` : reprend des chapitres de mod de Ragnamod VII (positions, liens, formes, tailles, toutes les quêtes faisables) d'après `docs/mission-quetes/A1-rm7.json`. Les textes sont des `todo_text`, jamais ceux de MLDEG. Sans l'option, le comportement d'origine est gardé.
 - `python tools/quests_split.py` : une quête par objet. Une quête à plusieurs objets garde le premier ; chaque autre objet devient une quête `<id>_<objet>` en chaîne, avec un `todo_text`. Chapitres manuels, guides, œuvres et contrats non touchés.
 - `tools/quests_restructure.py` (passe unique, déjà appliquée) : range les quêtes par mod (`divers` pour les petits mods), pose `legacy:` sur chaque quête déplacée et met à jour toutes les références.
-- `python tools/quests_cadres.py` : dessine nos cadres (`kubejs/assets/gscore/textures/gui/quetes/cadres/`) et écrit les `images:` des chapitres (cadre autour des multiblocs, texture du mod référencée par son chemin, rien n'est copié).
+- `python tools/quests_cadres.py` : dessine nos cadres (`kubejs/assets/gscore/textures/gui/quetes/cadres/`) et écrit les `images:` des chapitres (cadre autour des multiblocs avec une petite structure isométrique faite des textures du mod quand aucune quête ne la cache, panneaux titrés « MekaSuit », « Modules », bandes « Génératrices » et « Fonctionnelles » de Botania, pentacle d'Occultism). Les dessins sont à nous (`tools/quests_dessins.py`), rien n'est copié de Ragnamod VII.
+- `python tools/quests_panneaux.py` : range Divers en panneaux titrés (Stockage, Fermes, Cuisine, Confort, Machines, Boss, Équipement, Magie, Exploration), comme le chapitre Miscellaneous de Ragnamod VII. Une quête va dans le panneau de son plus proche ancêtre d'ancrage (`PANNEAUX`), chaque bloc est placé en lignes, les lignes entre blocs sont masquées. Écrit x, y, hidden_lines et images: de `divers.yaml`.
+- Clé de chapitre `hide_dependency_lines: true` : aucune ligne tracée (le dessin de fond porte la lecture, ex. le pentacle d'Occultism).
 
 ### Texte à réécrire : `todo_text`
 

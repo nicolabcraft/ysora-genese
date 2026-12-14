@@ -6,18 +6,14 @@ title: {fr: "Mekanism", en: "Mekanism"}
 subtitle: {fr: "Machines et usines de Mekanism", en: "Mekanism machines and factories"}
 images:
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 12, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 15, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanism:textures/block/sps_casing.png", x: 15, y: 3.25, width: 1.25, height: 1.25, order: -1}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 0, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanism:textures/block/thermal_evaporation_controller.png", x: 0, y: 3.25, width: 1.25, height: 1.25, order: -1}
+  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_sps_casing.png", x: 15, y: 3, width: 2, height: 2.5, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_thermal_evaporation_controller.png", x: 0, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 3, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 6, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 18, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanism:textures/block/boiler_casing.png", x: 18, y: 3.25, width: 1.25, height: 1.25, order: -1}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 21, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "mekanism:textures/block/dynamic_tank.png", x: 21, y: 3.25, width: 1.25, height: 1.25, order: -1}
+  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_boiler_casing.png", x: 18, y: 3, width: 2, height: 2.5, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_dynamic_tank.png", x: 21, y: 3, width: 2, height: 2.5, order: -2}
   - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 9, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_4x9.png", x: -3, y: 4.84, width: 4, height: 9, order: -2}
+  - {image: "gscore:textures/gui/quetes/cadres/panneau_mekanism_mekasuit.png", x: -3, y: 5.1, width: 4, height: 8.5, order: -2}
 quests:
   - id: hazmat
     x: 6.5
@@ -197,7 +193,8 @@ quests:
 
   - id: mekanism_module_magnetic_attraction_unit
     x: -2
-    y: 7
+    y: 8
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module d'attraction magnétique", en: "Magnetic attraction module"}
@@ -214,7 +211,8 @@ quests:
 
   - id: mekanism_module_nutritional_injection_unit
     x: -2
-    y: 6
+    y: 7
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module d'injection nutritive", en: "Nutritional injection module"}
@@ -231,7 +229,8 @@ quests:
 
   - id: mekanism_module_dosimeter_unit
     x: -2
-    y: 5
+    y: 6
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module dosimètre", en: "Dosimeter module"}
@@ -248,7 +247,8 @@ quests:
 
   - id: mekanism_module_gravitational_modulating_unit
     x: -3
-    y: 4
+    y: 5
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [guide_machines:sps, mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de modulation gravitationnelle", en: "Gravitational modulating module"}
@@ -269,7 +269,8 @@ quests:
 
   - id: mekanism_module_energy_unit
     x: -2
-    y: 3
+    y: 4
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module d'énergie", en: "Energy module"}
@@ -286,7 +287,8 @@ quests:
 
   - id: mekanism_module_locomotive_boosting_unit
     x: -4
-    y: 7
+    y: 8
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de propulsion de course", en: "Locomotive boosting module"}
@@ -303,7 +305,8 @@ quests:
 
   - id: mekanism_module_hydraulic_propulsion_unit
     x: -3
-    y: 6
+    y: 7
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de propulsion hydraulique", en: "Hydraulic propulsion module"}
@@ -320,7 +323,8 @@ quests:
 
   - id: mekanism_module_radiation_shielding_unit
     x: -3
-    y: 7
+    y: 8
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de blindage anti-radiations", en: "Radiation shielding module"}
@@ -337,7 +341,8 @@ quests:
 
   - id: mekanismgenerators_module_solar_recharging_unit
     x: -4
-    y: 3
+    y: 4
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de recharge solaire", en: "Solar recharging module"}
@@ -354,7 +359,8 @@ quests:
 
   - id: mekanism_module_vision_enhancement_unit
     x: -2
-    y: 2
+    y: 3
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     title: {fr: "Module de vision augmentée", en: "Vision enhancement module"}
     subtitle: {fr: "MekaSuit : confort", en: "MekaSuit: comfort"}
@@ -1438,7 +1444,8 @@ quests:
 
   - id: mekanism_module_electrolytic_breathing_unit
     x: -4
-    y: 5
+    y: 6
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Respirer sous l'eau", en: "Breathing underwater"}
@@ -1458,7 +1465,8 @@ quests:
 
   - id: mekanism_module_charge_distribution_unit
     x: -4
-    y: 6
+    y: 7
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Recharger en marchant", en: "Charging on the move"}
@@ -2395,7 +2403,8 @@ quests:
 
   - id: mekanismgenerators_module_geothermal_generator_u
     x: -4
-    y: 2
+    y: 3
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     title: {fr: "L'énergie de la chaleur", en: "Energy from heat"}
     description:
@@ -2414,7 +2423,8 @@ quests:
 
   - id: mekanism_module_laser_dissipation_unit
     x: -3
-    y: 2
+    y: 3
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     title: {fr: "Dissiper les lasers", en: "Dissipating lasers"}
     description:
@@ -2433,7 +2443,8 @@ quests:
 
   - id: mekanism_module_geiger_unit
     x: -2
-    y: 4
+    y: 5
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Le détecteur intégré", en: "The built-in detector"}
@@ -2453,7 +2464,8 @@ quests:
 
   - id: mekanism_module_elytra_unit
     x: -3
-    y: 3
+    y: 4
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Voler en MekaSuit", en: "Flying in a MekaSuit"}
@@ -2473,7 +2485,8 @@ quests:
 
   - id: mekanism_module_frost_walker_unit
     x: -4
-    y: 4
+    y: 5
+    hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Marcher sur l'eau", en: "Walking on water"}
