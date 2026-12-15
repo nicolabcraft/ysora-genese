@@ -386,7 +386,7 @@ def cmd_server(args) -> int:
         if not extra.name.endswith(("-sources.jar", "-javadoc.jar")):
             shutil.copy2(extra, mods_dir / extra.name)
             n += 1
-    for d in ("kubejs", "defaultconfigs"):
+    for d in ("kubejs", "defaultconfigs", "config/ftbquests/quests"):
         if (srv / d).exists():
             shutil.rmtree(srv / d)
     for d in ("config", "kubejs", "defaultconfigs"):
@@ -613,7 +613,8 @@ def cmd_prism(args) -> int:
         if not extra.name.endswith(("-sources.jar", "-javadoc.jar")):
             shutil.copy2(extra, mods / extra.name)
             n += 1
-    for d in ("kubejs", "defaultconfigs"):
+    # Le livre de quêtes est remplacé en entier : un chapitre retiré du pack resterait sinon affiché « Unnamed ».
+    for d in ("kubejs", "defaultconfigs", "config/ftbquests/quests"):
         if (mc / d).exists():
             shutil.rmtree(mc / d)
     for d in ("config", "kubejs", "defaultconfigs"):

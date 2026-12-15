@@ -56,7 +56,7 @@ public final class OxygenAlarmHud {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || minecraft.isPaused() || player.isSpectator() || player.isCreative() || IntroCinematic.isActive()) {
+        if (player == null || minecraft.isPaused() || player.isDeadOrDying() || player.isSpectator() || player.isCreative() || IntroCinematic.isActive()) {
             level = 0;
             return;
         }
@@ -78,6 +78,13 @@ public final class OxygenAlarmHud {
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        level = 0;
+        glow = 0.0F;
+    }
+
+    /** A new world starts without the alert of the last one (the server sends the present one again if there is one). */
+    @SubscribeEvent
+    public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
         level = 0;
         glow = 0.0F;
     }

@@ -99,8 +99,16 @@ public final class AirAlarmHud {
         stopSound();
     }
 
+    /** A new world starts without the alert of the last one (the server sends the present one again if there is one). */
+    @SubscribeEvent
+    public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        level = 0;
+        glow = 0.0F;
+        stopSound();
+    }
+
     private static boolean quiet(Minecraft minecraft) {
-        return minecraft.player == null || minecraft.player.isSpectator() || IntroCinematic.isActive();
+        return minecraft.player == null || minecraft.player.isDeadOrDying() || minecraft.player.isSpectator() || IntroCinematic.isActive();
     }
 
     @SubscribeEvent

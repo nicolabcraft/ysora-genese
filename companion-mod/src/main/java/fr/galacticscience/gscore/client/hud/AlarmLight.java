@@ -18,13 +18,14 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
  * The light of the room during an air alarm. While the player stands in the room of an alert (see {@link AirAlarmHud#level()}), the
  * light map of the game (the 16 x 16 table that turns a block light and a sky light into a colour, see the {@code LightTextureMixin})
- * is turned red, or amber for low oxygen, and swells with the pulse of the alert ({@link AlarmPulse}, read from the game time like the
+ * is turned red, or amber for low oxygen, and flashes with the pulse of the alert ({@link AlarmPulse}, read from the game time like the
  * alarm lamps of the server, so the room and the lamps flash together). Two things happen to every pixel of the table: what is lit
  * is tinted (green and blue fall, so white light turns red), and a red light is added on top, so that even a dark corner of the
  * room glows red at the top of the pulse and goes back to dark at the bottom of it: the whole room blinks, lamps or not. Walls, floor,
@@ -41,10 +42,10 @@ public final class AlarmLight {
 
     /** How strong the tint gets at the top of the pulse, by level (1 low, 2 leak, 3 out). */
     private static final float[] PEAK = {0.0F, 0.6F, 0.9F, 0.95F};
-    /** The tint never drops under this share of its peak: the room stays red in the dim half of the pulse. */
-    private static final float FLOOR = 0.15F;
-    /** How much darker the room is at the dim moment of the pulse, at the peak strength. */
-    private static final float DIP = 0.35F;
+    /** The tint between two flashes, as a share of its peak: none, the room blinks like the alarm of a film instead of turning red. */
+    private static final float FLOOR = 0.0F;
+    /** How much darker the room is between two flashes, at the peak strength (the white light is cut, the red one blinks). */
+    private static final float DIP = 0.25F;
     /** Light that is added at the top of the pulse, at the peak strength: red for a leak, amber for low oxygen. */
     private static final float[] ADD_RED = {0.0F, 0.30F, 0.34F, 0.36F};
     private static final float[] ADD_GREEN = {0.0F, 0.15F, 0.01F, 0.01F};
@@ -74,8 +75,8 @@ public final class AlarmLight {
             wasOn = on;
             LOGGER.info("[GS-ALARM] room light {} (alert level {})", on ? "tinted" : "back to normal", on ? level : lastLevel);
         }
-        // smooth in and out when the alert starts and stops (the lightmap is rebuilt each tick)
-        fade += ((on ? 1.0F : 0.0F) - fade) * 0.25F;
+        // quick in and out when the alert starts and stops (the lightmap is rebuilt each tick): the first flash is a full one
+        fade += ((on ? 1.0F : 0.0F) - fade) * 0.6F;
         if (fade < 0.01F) {
             fade = 0.0F;
             washStrength = 0.0F;
@@ -88,7 +89,7 @@ public final class AlarmLight {
         }
         level = Mth.clamp(level, 1, 3);
         double time = minecraft.level == null ? 0.0 : minecraft.level.getGameTime() + partialTicks;
-        float swell = AlarmPulse.swell(level, time);
+        float swell = AlarmPulse.flash(level, time);
         float strength = PEAK[level] * fade;
         float t = strength * (FLOOR + (1.0F - FLOOR) * swell);
         washStrength = t;
@@ -142,6 +143,24 @@ public final class AlarmLight {
             irisInstance = null;
             return false;
         }
+    }
+
+    /** Leaving or joining a world forgets the last alert: no red or amber light is carried into the next world. */
+    public static void reset() {
+        fade = 0.0F;
+        washStrength = 0.0F;
+        wasOn = false;
+        lastLevel = 2;
+    }
+
+    @SubscribeEvent
+    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        reset();
+    }
+
+    @SubscribeEvent
+    public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        reset();
     }
 
     @SubscribeEvent

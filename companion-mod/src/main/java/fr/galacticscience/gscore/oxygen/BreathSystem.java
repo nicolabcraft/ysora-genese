@@ -47,6 +47,11 @@ public final class BreathSystem {
         if (ticking != entity) {
             return entity.hurt(source, adAstraDamage);
         }
+        // a dead player stays in the world until he respawns: no more rasp nor damage on the death screen
+        if (entity.isDeadOrDying()) {
+            lackedAir = true; // and end() leaves the breath alone: no "air is back" over a corpse
+            return false;
+        }
         lackedAir = true;
         int configured = OxygenConfig.BREATH_RESERVE_SECONDS.get();
         BreathState state = entity.hasData(OxygenAttachments.BREATH.get())

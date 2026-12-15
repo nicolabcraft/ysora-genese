@@ -27,6 +27,30 @@ public final class AlarmPulse {
         return (float) (0.5 - 0.5 * Math.cos(phase * Math.PI * 2.0));
     }
 
+    /**
+     * The same pulse as a flash, like the alarm lights of a film: 0 outside the bright half, 1 inside it, with a ramp of
+     * {@value #RAMP} ticks on each side so the edges do not tear. The room is normal between two flashes, not half red.
+     */
+    public static float flash(int level, double gameTime) {
+        int period = period(level);
+        double tick = gameTime - Math.floor(gameTime / period) * period;
+        double start = period / 4;
+        double end = period * 3 / 4;
+        if (tick < start - RAMP || tick >= end + RAMP) {
+            return 0.0F;
+        }
+        if (tick < start) {
+            return (float) ((tick - (start - RAMP)) / RAMP);
+        }
+        if (tick >= end) {
+            return (float) (1.0 - (tick - end) / RAMP);
+        }
+        return 1.0F;
+    }
+
+    /** Ticks of the soft edge of a {@link #flash}. */
+    private static final double RAMP = 1.5;
+
     private AlarmPulse() {
     }
 }
