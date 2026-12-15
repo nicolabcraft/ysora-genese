@@ -122,6 +122,20 @@ ServerEvents.recipes(event => {
     C: '#minecraft:coals'
   }).id(ID('carbon_filter'))
 
+  // ---------------------------------------------------------------- bonbonnes d'oxygène
+  // Réserve d'air portée en plus de la combinaison, remplie au collecteur (#15).
+  event.shaped('gscore:small_oxygen_tank', ['ICI', 'IGI', 'III'], {
+    I: 'minecraft:iron_ingot',
+    C: 'minecraft:copper_ingot',
+    G: 'minecraft:glass_pane'
+  }).id(ID('small_oxygen_tank'))
+
+  event.shaped('gscore:large_oxygen_tank', ['III', 'TCT', 'III'], {
+    I: 'minecraft:iron_ingot',
+    C: 'minecraft:copper_ingot',
+    T: 'gscore:small_oxygen_tank'
+  }).id(ID('large_oxygen_tank'))
+
   // Le premier tamis utilise la plaque de coque : on ne trouve pas de bois en quantité sur Ysora.
   event.remove({ id: 'exdeorum:oak_sieve' })
   event.shaped('exdeorum:oak_sieve', ['P P', 'PHP', 'S S'], {

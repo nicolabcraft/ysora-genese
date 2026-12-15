@@ -24,7 +24,8 @@ const GS_K1_RECETTES = [
   'gscore:mods/occultism/miner_diamond_ore', 'gscore:mods/occultism/miner_emerald_ore',
   'gscore:mods/occultism/miner_uranium_ore', 'gscore:mods/occultism/miner_osmium_ore', 'gscore:mods/occultism/miner_draconium_ore',
   'gscore:mods/occultism/ritual_craft_miner_djinni_ores', 'gscore:mods/occultism/ritual_craft_miner_afrit_deeps',
-  'gscore:mods/occultism/ritual_craft_miner_marid_master'
+  'gscore:mods/occultism/ritual_craft_miner_marid_master',
+  'gscore:era0/small_oxygen_tank', 'gscore:era0/large_oxygen_tank'
 ]
 
 // Minerais réservés à un rang d'esprit supérieur au foliot : aucune recette de mineur du rang 3 ne doit les sortir.
