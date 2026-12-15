@@ -5,12 +5,19 @@ import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import fr.galacticscience.gscore.menu.CollectorMenu;
+import fr.galacticscience.gscore.suit.SuitTankItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -51,6 +58,28 @@ public class OxygenCollectorBlock extends BaseEntityBlock {
         }
         return createTickerHelper(type, OxygenRegistry.OXYGEN_COLLECTOR_BE.get(),
                 (tickLevel, pos, tickState, collector) -> collector.serverTick((ServerLevel) tickLevel));
+    }
+
+    /** Right click with an oxygen tank of the space suit: it is filled from the tank of the collector. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, BlockHitResult hit) {
+        if (!(stack.getItem() instanceof SuitTankItem)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof OxygenCollectorBlockEntity collector) {
+            int capacity = SuitTankItem.capacityOf(stack);
+            int moved = SuitTankItem.fillFrom(stack, collector.getTank());
+            if (moved > 0) {
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 0.8F);
+                player.displayClientMessage(Component.translatable("message.gscore.tank.filled", SuitTankItem.content(stack), capacity), true);
+            } else if (SuitTankItem.content(stack) >= capacity) {
+                player.displayClientMessage(Component.translatable("message.gscore.tank.full"), true);
+            } else {
+                player.displayClientMessage(Component.translatable("message.gscore.tank.source_empty"), true);
+            }
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /** Right click: opens the screen (leaves seen, flow, energy and tank). */

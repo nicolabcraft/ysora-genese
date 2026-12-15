@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import earth.terrarium.adastra.api.systems.PlanetData;
 import earth.terrarium.adastra.client.utils.ClientData;
+import fr.galacticscience.gscore.suit.SuitTanks;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,8 +26,11 @@ import net.minecraft.world.item.ItemStack;
  * <p>{@code SpaceSuitItem} implements an interface of Common Storage Lib, which the mod does not compile against, so the three
  * members used are reached by method handles. If one of them is missing in another Ad Astra version the suit part of the
  * alert simply stays off.
+ *
+ * <p>The oxygen tanks worn in the space equipment page count as part of the reserve: they feed the suit once its own tank is
+ * empty, so the level and the seconds left are those of the suit and the tanks together.
  */
-final class SuitReader {
+public final class SuitReader {
     private static final String SUIT_CLASS = "earth.terrarium.adastra.common.items.armor.SpaceSuitItem";
     /** One unit of oxygen is used every 12 ticks outside the air (Ad Astra), that is 0.6 s per unit. */
     private static final double SECONDS_PER_UNIT = 0.6;
@@ -62,13 +66,16 @@ final class SuitReader {
         TANK_SIZE = tankSize;
     }
 
-    /** What the suit holds: fraction of the tank (0 to 1) and seconds of oxygen left outside the air. */
-    record Suit(float level, int seconds) {
+    /**
+     * What the suit holds: fraction of everything it can use (its own tank and the oxygen tanks, 0 to 1), fraction of its own tank
+     * alone, seconds of oxygen left outside the air, the units and the size of the tank of the suit, and the units the oxygen tanks hold.
+     */
+    public record Suit(float level, float suitLevel, int seconds, int suitUnits, int suitCapacity, int tankUnits) {
     }
 
     /** The suit worn by the player (full set), or null. */
     @Nullable
-    static Suit read(Player player) {
+    public static Suit read(Player player) {
         if (HAS_FULL_SET == null || OXYGEN_AMOUNT == null) {
             return null;
         }
@@ -79,15 +86,21 @@ final class SuitReader {
             ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
             long amount = (long) OXYGEN_AMOUNT.invoke((Entity) player);
             long capacity = capacityOf(chest);
-            float level = capacity > 0 ? Math.min(1.0F, (float) amount / capacity) : chest.getBarWidth() / 13.0F;
-            return new Suit(level, (int) Math.ceil(amount * SECONDS_PER_UNIT * 100.0 / fr.galacticscience.gscore.oxygen.OxygenConfig.suitConsumptionPercent()));
+            float suitLevel = capacity > 0 ? Math.min(1.0F, (float) amount / capacity) : chest.getBarWidth() / 13.0F;
+            SuitTanks tanks = SuitTanks.peek(player);
+            int tankUnits = tanks.units();
+            long totalCapacity = capacity + tanks.capacity();
+            float level = capacity > 0 && totalCapacity > 0 ? Math.min(1.0F, (float) (amount + tankUnits) / totalCapacity) : suitLevel;
+            return new Suit(level, suitLevel, (int) Math.ceil((amount + tankUnits) * SECONDS_PER_UNIT * 100.0
+                    / fr.galacticscience.gscore.oxygen.OxygenConfig.suitConsumptionPercent()), (int) Math.min(amount, Integer.MAX_VALUE),
+                    (int) Math.min(capacity, Integer.MAX_VALUE), tankUnits);
         } catch (Throwable e) {
             return null;
         }
     }
 
     /** True when Ad Astra told the client that the air where the player stands is breathable. */
-    static boolean breathableHere() {
+    public static boolean breathableHere() {
         PlanetData data = ClientData.getLocalData();
         return data != null && data.oxygen();
     }
