@@ -471,6 +471,15 @@ def process(yc: "qr.YChapter", zpath, report: list) -> bytes:
             if math.dist(pos[d], pos[q]) > 2.3:
                 visible.remove((d, q))
                 hidden.add((d, q))
+    if mode == "auto" and images:
+        # décor (logo) posé juste au-dessus de la grappe, centré sur elle
+        top = min(p[1] - sizes[q] / 2 for q, p in pos.items())
+        cx = (min(p[0] - sizes[q] / 2 for q, p in pos.items()) + max(p[0] + sizes[q] / 2 for q, p in pos.items())) / 2
+        y = top - 0.5
+        for im in images:
+            if "x" in im:
+                im["x"], im["y"] = cx, y - im["height"] / 2
+                y -= im["height"]
     # centrage : milieu de la boîte englobante (images comprises) sur l'origine
     xs = [p[0] - sizes[q] / 2 for q, p in pos.items()] + [p[0] + sizes[q] / 2 for q, p in pos.items()]
     ys = [p[1] - sizes[q] / 2 for q, p in pos.items()] + [p[1] + sizes[q] / 2 for q, p in pos.items()]
