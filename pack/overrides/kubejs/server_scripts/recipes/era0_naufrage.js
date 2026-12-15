@@ -103,6 +103,8 @@ ServerEvents.recipes(event => {
   // ---------------------------------------------------------------- pierre et verre
   event.shaped('gscore:cobbled_regolith_stone', ['PP', 'PP'], { P: 'exdeorum:stone_pebble' }).id(ID('cobbled_regolith_stone'))
   event.smelting('gscore:regolith_glass', 'gscore:regolith').xp(0.1).id(ID('regolith_glass'))
+  // Pierre pavée -> pierre, comme le galet vanilla : la meule de Create (#c:stones) devient faisable dès l'ère 0 (#8).
+  event.smelting('gscore:regolith_stone', 'gscore:cobbled_regolith_stone').xp(0.1).id(ID('regolith_stone'))
 
   // ---------------------------------------------------------------- ferraille
   event.smelting('3x minecraft:iron_nugget', 'gscore:meridian_scrap').xp(0.2).id(ID('scrap_to_nuggets'))

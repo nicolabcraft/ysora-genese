@@ -80,7 +80,7 @@ final class SuitReader {
             long amount = (long) OXYGEN_AMOUNT.invoke((Entity) player);
             long capacity = capacityOf(chest);
             float level = capacity > 0 ? Math.min(1.0F, (float) amount / capacity) : chest.getBarWidth() / 13.0F;
-            return new Suit(level, (int) Math.ceil(amount * SECONDS_PER_UNIT));
+            return new Suit(level, (int) Math.ceil(amount * SECONDS_PER_UNIT * 100.0 / fr.galacticscience.gscore.oxygen.OxygenConfig.suitConsumptionPercent()));
         } catch (Throwable e) {
             return null;
         }

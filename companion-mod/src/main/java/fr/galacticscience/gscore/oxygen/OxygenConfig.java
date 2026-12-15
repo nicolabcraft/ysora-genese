@@ -17,6 +17,7 @@ public final class OxygenConfig {
     public static final ModConfigSpec.IntValue BREATH_DAMAGE_STEP_SECONDS;
     public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_STEP;
     public static final ModConfigSpec.DoubleValue BREATH_DAMAGE_MAX;
+    public static final ModConfigSpec.IntValue SUIT_CONSUMPTION_PERCENT;
 
     public static final ModConfigSpec.BooleanValue ALARM_ENABLED;
     public static final ModConfigSpec.IntValue ALARM_LOW_SECONDS;
@@ -57,7 +58,7 @@ public final class OxygenConfig {
                 .define("enabled", true);
         BREATH_RESERVE_SECONDS = builder
                 .comment("Seconds of breath a creature holds outside the air before it starts to suffocate. 0 means no reserve.")
-                .defineInRange("reserveSeconds", 20, 0, 600);
+                .defineInRange("reserveSeconds", 60, 0, 600);
         BREATH_REFILL_SECONDS = builder
                 .comment("Seconds needed to fill an empty reserve back up once the air is breathable again.")
                 .defineInRange("refillSeconds", 4, 1, 120);
@@ -66,13 +67,17 @@ public final class OxygenConfig {
                 .defineInRange("damageStart", 1.0, 0.5, 100.0);
         BREATH_DAMAGE_STEP_SECONDS = builder
                 .comment("Every this many seconds of suffocation the damage per second grows by damageStep.")
-                .defineInRange("damageStepSeconds", 5, 1, 120);
+                .defineInRange("damageStepSeconds", 8, 1, 120);
         BREATH_DAMAGE_STEP = builder
                 .comment("Hit points added to the damage per second at each step.")
                 .defineInRange("damageStep", 1.0, 0.0, 100.0);
         BREATH_DAMAGE_MAX = builder
-                .comment("Highest damage per second. With the defaults a player with 20 hit points and a full reserve dies in about 32 seconds.")
+                .comment("Highest damage per second. With the defaults a player with 20 hit points and a full reserve dies in about 100 seconds.")
                 .defineInRange("damageMax", 4.0, 0.5, 1000.0);
+        SUIT_CONSUMPTION_PERCENT = builder
+                .comment("Share of the oxygen the Ad Astra space suit normally burns outside the air, in percent. Ad Astra empties a full tank",
+                        "in 10 minutes: 50 makes it last 20 minutes, 100 gives back the behaviour of Ad Astra.")
+                .defineInRange("suitConsumptionPercent", 50, 10, 100);
         builder.pop();
 
         builder.comment("Alarm of an air zone (the room an Oxygen Distributor fills): flashes and a siren on the screen of the players",
@@ -84,7 +89,7 @@ public final class OxygenConfig {
         ALARM_LOW_SECONDS = builder
                 .comment("Oxygen low: the tank of the distributor is losing oxygen (the production does not cover the consumption) and, at that",
                         "rate, would be empty in less than this many seconds. A distributor whose tank holds steady never raises it.")
-                .defineInRange("lowSeconds", 120, 10, 3600);
+                .defineInRange("lowSeconds", 300, 10, 3600);
         ALARM_REMINDER_SECONDS = builder
                 .comment("VESTA speaks once when an alert starts, then repeats it after this many seconds while it lasts (never in a loop).")
                 .defineInRange("reminderSeconds", 90, 20, 3600);
@@ -108,7 +113,7 @@ public final class OxygenConfig {
                 .defineInRange("energyPerTick", 2, 0, 10_000);
         COLLECTOR_TANK = builder
                 .comment("Size of the internal oxygen tank, in mB.")
-                .defineInRange("tank", 2000, 100, 1_000_000);
+                .defineInRange("tank", 6000, 100, 1_000_000);
         builder.pop();
 
         builder.comment("Stellar Harvester and Star Shard.").push("harvester");
@@ -120,11 +125,16 @@ public final class OxygenConfig {
                 .defineInRange("maxOutputPerTick", 200, 1, 1_000_000);
         SHARD_TOTAL_ENERGY = builder
                 .comment("Total FE a new Star Shard gives before it dies. The harvester only burns what machines take.",
-                        "Default: about 3 game days of the collector and the distributor of the wreck bay running without a break.")
-                .defineInRange("shardTotalEnergy", 2_800_000, 1000, 2_000_000_000);
+                        "Default: about 6 game days of the collector and the distributor of the wreck bay running without a break.")
+                .defineInRange("shardTotalEnergy", 5_600_000, 1000, 2_000_000_000);
         builder.pop();
 
         SPEC = builder.build();
+    }
+
+    /** {@code suitConsumptionPercent}, or its default while the server config is not loaded (client before joining). */
+    public static int suitConsumptionPercent() {
+        return SPEC.isLoaded() ? SUIT_CONSUMPTION_PERCENT.get() : 50;
     }
 
     private OxygenConfig() {

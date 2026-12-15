@@ -1,5 +1,22 @@
 # Journal des versions / Changelog
 
+## 0.2.3-alpha (à venir)
+
+Mod compagnon gscore 0.10.15. Minecraft 1.21.1, NeoForge 21.1.268. Retours des joueurs (issues #2, #3, #8).
+
+### Amélioré
+- **Plus de temps dehors** (#3) : la combinaison tient environ 20 minutes au lieu de 10, le souffle hors de l'air dure une minute au lieu de 20 secondes, et la suffocation monte moins vite. Le collecteur garde trois fois plus d'oxygène en réserve, l'alarme « oxygène bas » prévient plus tôt, et l'éclat stellaire tient environ six jours de jeu au lieu de trois.
+  Sur un monde déjà créé, ces réglages restent ceux d'avant : supprimer `serverconfig/gscore-oxygen-server.toml` dans le dossier du monde pour prendre les nouveaux.
+- **VESTA parle davantage** : un petit récit à chaque palier du Cœur de Genèse (Atmosphère à Synthèse), une présentation du Cœur quand on le pose, des explications sur le pylône de terraformation, la sortie du dôme, le tamis, l'eau, le collecteur et l'éclat stellaire.
+
+### Corrigé
+- **Meule de Create** (#8) : la pierre de régolithe pavée se cuit au four pour donner de la pierre de régolithe, qu'exige la meule. Indication ajoutée dans la quête et dans JEI.
+- **Arbres du dôme** (#2) : VESTA prévient en entrant dans le dôme que le premier chêne nourrit le collecteur. Couper un arbre qui nourrit un collecteur d'oxygène est refusé une première fois, avec un avertissement ; frapper de nouveau dans les deux minutes le coupe quand même.
+
+### English
+- **Improved**: more time outside (#3). The suit lasts about 20 minutes instead of 10, the breath reserve lasts one minute instead of 20 seconds and suffocation ramps up more slowly. The collector stores three times more oxygen, the low oxygen alarm warns earlier, the star shard lasts about six game days instead of three. VESTA speaks more: a short story at each stage of the Genesis Core, an introduction to the Core when placed, explanations about the terraforming pylon, leaving the dome, the sieve, water, the collector and the star shard.
+- **Fixed**: Create millstone (#8): smelt cobbled regolith stone to get the regolith stone it needs, hint added to the quest and JEI. Dome trees (#2): VESTA warns on entering the dome that the first oak feeds the collector; cutting a tree that feeds an oxygen collector is refused once with a warning, striking again within two minutes cuts it anyway.
+
 ## 0.2.2-alpha (2026-12-14)
 
 Mod compagnon gscore 0.10.14. Minecraft 1.21.1, NeoForge 21.1.268. Livre de quêtes refait sur le modèle de Ragnamod VII (issue #7).
