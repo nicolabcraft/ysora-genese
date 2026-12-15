@@ -6,6 +6,7 @@ Mod compagnon gscore 0.10.15. Minecraft 1.21.1, NeoForge 21.1.268. Retours des j
 
 ### Nouveau
 - **Page Équipement spatial** (#15) : un bouton dans l'inventaire ouvre une page avec les 4 pièces de la combinaison, 2 emplacements de bonbonnes d'oxygène, un aperçu du joueur et un afficheur (pièces portées, air restant, durée). Petite bonbonne (500 unités) et grande bonbonne (1500 unités), rechargées par clic droit sur le collecteur d'oxygène. Quand la combinaison est vide, les bonbonnes prennent le relais.
+- **Succès « Respirations difficiles »** (#18) : nouvel onglet de 8 succès pour rire, dont 5 cachés : mourir asphyxié, couper un arbre malgré VESTA, sortir sans combinaison, mourir à deux pas du dôme, survivre de justesse, ouvrir les deux portes du sas...
 
 ### Amélioré
 - **Plus de temps dehors** (#3) : la combinaison tient environ 20 minutes au lieu de 10, le souffle hors de l'air dure une minute au lieu de 20 secondes, et la suffocation monte moins vite. Le collecteur garde trois fois plus d'oxygène en réserve, l'alarme « oxygène bas » prévient plus tôt, et l'éclat stellaire tient environ six jours de jeu au lieu de trois.
@@ -24,12 +25,16 @@ Mod compagnon gscore 0.10.15. Minecraft 1.21.1, NeoForge 21.1.268. Retours des j
 - **Teinte d'alerte gardée** (#12) : quitter le monde pendant une alerte ne laisse plus l'écran rouge ou jaune.
 - **« Unnamed »** (#16) : les anciens chapitres retirés du pack ne restent plus dans le livre après une mise à jour.
 - **Râle après la mort** (#19) : plus de son d'asphyxie ni d'alarme sur l'écran de mort.
+- **L'air quitte la base** (#14) : au démarrage du dôme, le distributeur manquait d'énergie et d'oxygène prêt et coupait l'air quelques secondes. Le chêne perdait alors des feuilles, le collecteur ne suivait plus et le réservoir se vidait. Le dôme démarre maintenant plein, et les feuilles vues par un collecteur ne meurent plus si l'air se coupe un moment. En cas de vraie fuite, la position de la porte ouverte ou de la vitre cassée est donnée dans le chat avec la distance, et une colonne de fumée la marque.
+  Sur un monde déjà créé, le dôme garde son démarrage d'avant, mais les feuilles protégées et l'indication de la fuite s'appliquent.
 
 ### English
 - **New**: space equipment page (#15). A button in the inventory opens a page with the 4 suit pieces, 2 oxygen tank slots, a player preview and a readout (pieces worn, air left, time left). Small tank (500 units) and large tank (1500 units), refilled by right clicking the oxygen collector. Once the suit is empty, the tanks take over.
+- **New**: "Breathing Difficulties" achievements tab (#18), 8 humorous achievements, 5 of them hidden (death by asphyxia, cutting a tree despite VESTA, going out without a suit, dying a few steps from the dome, airlock with both doors open...).
 - **Improved**: more time outside (#3). The suit lasts about 20 minutes instead of 10, the breath reserve lasts one minute instead of 20 seconds and suffocation ramps up more slowly. The collector stores three times more oxygen, the low oxygen alarm warns earlier, the star shard lasts about six game days instead of three. VESTA speaks more: a short story at each stage of the Genesis Core, an introduction to the Core when placed, explanations about the terraforming pylon, leaving the dome, the sieve, water, the collector and the star shard.
 - **Improved**: quest book in Ragnamod VII style (#10): tiles touching each other, hexagon milestones, short links, every chapter centered; the 17 chapters that exist in Ragnamod VII reuse each quest's place; chickens in rings; fake multiblock pictures removed; letter recipes replaced by sentences or JEI; 21 new quests and a "Who is VESTA?" quest (57 chapters, 2380 quests, completed quests stay completed). VESTA introduces herself on waking and announces that the Méridienne is destroyed, then gives the goal (#11). Film-like flashing alert (#13). Zone sirens: blue alert style for an air leak, red alert style when oxygen is gone, original sounds (#17).
 - **Fixed**: chapter title with "&" showed "Invalid formatting" (#9). Alert tint no longer stays after leaving a world during an alert (#12). Old chapters removed from the pack no longer show as "Unnamed" (#16). No more choking sound or alarm on the death screen (#19).
+- **Fixed**: air leaving the base (#14). The dome now starts with full tanks and enough energy, leaves seen by a collector no longer die when the air cuts out for a moment, and a real leak is located for the player (chat with distance, smoke column).
 - **Fixed**: Create millstone (#8): smelt cobbled regolith stone to get the regolith stone it needs, hint added to the quest and JEI. Dome trees (#2): VESTA warns on entering the dome that the first oak feeds the collector; cutting a tree that feeds an oxygen collector is refused once with a warning, striking again within two minutes cuts it anyway.
 
 ## 0.2.2-alpha (2026-12-14)
