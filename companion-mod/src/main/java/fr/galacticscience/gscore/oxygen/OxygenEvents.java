@@ -7,6 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Remembers where animals come from. Animals that appear on their own are wildlife (adapted to the air of Ysora);
@@ -33,6 +34,11 @@ public final class OxygenEvents {
         if (event.getChild() != null) {
             event.getChild().setData(OxygenAttachments.ORIGIN.get(), OxygenAttachments.BRED);
         }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        OxygenCollectorBlockEntity.forgetAll();
     }
 
     private OxygenEvents() {

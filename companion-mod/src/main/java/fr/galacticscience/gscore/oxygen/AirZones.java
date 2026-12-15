@@ -1,5 +1,6 @@
 package fr.galacticscience.gscore.oxygen;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -15,14 +16,20 @@ import com.mojang.logging.LogUtils;
 
 import earth.terrarium.adastra.api.systems.OxygenApi;
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.advancement.HumorAdvancements;
 import fr.galacticscience.gscore.vesta.VestaVoice;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -40,7 +47,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * {@code OxygenDistributorMixin} hands each distributor to {@link #sample} once per second, and this class keeps one state per zone:
  * <ul>
  * <li>{@link Alert#LEAK}: the flooded room reached the block limit. A closed room is far smaller, so the air runs out through an
- * open door or a breach into the open (the same condition under which Ad Astra spawns its air vortex);</li>
+ * open door or a breach into the open (the same condition under which Ad Astra spawns its air vortex). The zone then looks for
+ * the spots where the air gets out ({@link #findLeaks}) and shows them to the players inside: coordinates in the chat and on the
+ * action bar, a column of white smoke on each spot;</li>
  * <li>{@link Alert#OUT}: the distributor ran before and has stopped (no oxygen left in its tank, no power, or switched off):
  * the room is airless again;</li>
  * <li>{@link Alert#LOW}: the tank loses oxygen (the production does not cover the consumption) and, at the rate it is losing it
@@ -93,6 +102,10 @@ public final class AirZones {
         int roomSize;
         long roomTime;
         boolean roomIsLeak;
+        /** Where the air gets out, nearest to the distributor first (at most {@link #LEAK_SPOTS}); empty while the room holds or the spot is unknown. */
+        List<BlockPos> leaks = List.of();
+        /** Game time the spots were last searched, -1 when they never were. */
+        long leakTime = -1;
         int blocks;
         int limit;
         long tank = -1;
@@ -125,6 +138,12 @@ public final class AirZones {
     private static final double STEADY = 0.2;
     /** An alert of low oxygen ends only when the autonomy is back over this many times the threshold. */
     private static final double LOW_EXIT = 1.5;
+    /** Most spots of leak kept for one zone (a door, a window, a hole: more than that is a ruin, not a leak). */
+    private static final int LEAK_SPOTS = 3;
+    /** Two spots of leak closer than this many blocks are one and the same hole. */
+    private static final int LEAK_APART = 6;
+    /** The spots of leak are searched again at most this often, in ticks (the flood is a few thousand blocks). */
+    private static final int LEAK_REFRESH = 100;
 
     /**
      * Called every tick at the end of the distributor's own tick, with the time Ad Astra gives it, its set of flooded blocks (Ad Astra's
@@ -161,6 +180,10 @@ public final class AirZones {
             if (leak) {
                 next = Alert.LEAK;
                 zone.why = "the flood reached the block limit";
+                if (zone.leakTime < 0 || time - zone.leakTime >= LEAK_REFRESH) {
+                    zone.leaks = findLeaks(level, pos, flooded, zone.roomIsLeak ? null : zone.room);
+                    zone.leakTime = time;
+                }
             } else if (isLow(zone)) {
                 next = Alert.LOW;
                 zone.why = String.format("tank %d mB, losing %.1f mB/s, empty in %.0f s", zone.tank, zone.drain, zone.tank / zone.drain);
@@ -176,6 +199,10 @@ public final class AirZones {
             zone.why = tank < 1 ? "no oxygen left in the tank" : "no power, or switched off (tank " + tank + " mB)";
         } else {
             next = Alert.NONE;
+        }
+        if (next != Alert.LEAK && zone.leakTime >= 0) {
+            zone.leaks = List.of();
+            zone.leakTime = -1;
         }
         if (next != zone.alert) {
             LOGGER.info("[GS-ALARM] zone {} {}: {} -> {} ({} blocks of {}, {})", level.dimension().location(), pos.toShortString(),
@@ -200,6 +227,106 @@ public final class AirZones {
             zone.windowTank = tank;
             zone.windowTime = time;
         }
+    }
+
+    /**
+     * Where the air of a leaking room gets out. The flood of the distributor is walked from the machine, nearest block first. With the
+     * room as it was when it held ({@code sealed}), a mouth is a flooded block that was not in that room and touches it: the open door, the
+     * broken pane. Without it (the room never held), or when nothing of the kind is found, a mouth is a flooded block under open sky.
+     * At most {@link #LEAK_SPOTS} spots come back, the nearest to the machine first, none closer than {@link #LEAK_APART} blocks to another.
+     */
+    private static List<BlockPos> findLeaks(ServerLevel level, BlockPos distributor, Set<BlockPos> flooded, @Nullable LongOpenHashSet sealed) {
+        Long2IntOpenHashMap seen = new Long2IntOpenHashMap(flooded.size() * 2);
+        seen.defaultReturnValue(-1);
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        seen.put(distributor.asLong(), 0);
+        queue.add(distributor);
+        List<BlockPos> doors = new ArrayList<>();
+        List<BlockPos> sky = new ArrayList<>();
+        while (!queue.isEmpty()) {
+            BlockPos at = queue.poll();
+            int depth = seen.get(at.asLong());
+            if (sealed != null && !sealed.contains(at.asLong())) {
+                for (Direction side : Direction.values()) {
+                    if (sealed.contains(at.relative(side).asLong())) {
+                        doors.add(at);
+                        break;
+                    }
+                }
+            }
+            if (level.isLoaded(at) && level.canSeeSky(at)) {
+                sky.add(at);
+            }
+            for (Direction side : Direction.values()) {
+                BlockPos next = at.relative(side);
+                if (!seen.containsKey(next.asLong()) && flooded.contains(next)) {
+                    seen.put(next.asLong(), depth + 1);
+                    queue.add(next);
+                }
+            }
+        }
+        List<BlockPos> spots = new ArrayList<>();
+        for (BlockPos candidate : doors.isEmpty() ? sky : doors) {
+            boolean apart = true;
+            for (BlockPos spot : spots) {
+                apart &= spot.distSqr(candidate) >= LEAK_APART * LEAK_APART;
+            }
+            if (apart) {
+                spots.add(candidate.immutable());
+                if (spots.size() >= LEAK_SPOTS) {
+                    break;
+                }
+            }
+        }
+        return List.copyOf(spots);
+    }
+
+    /** The spots of leak of the zone that raises the leak alert for someone whose eyes are at {@code eye} and feet at {@code feet}. */
+    private static List<BlockPos> leaksAt(ServerLevel level, BlockPos eye, BlockPos feet) {
+        long eyeKey = eye.asLong();
+        long feetKey = feet.asLong();
+        for (Map.Entry<GlobalPos, Zone> entry : ZONES.entrySet()) {
+            Zone zone = entry.getValue();
+            if (zone.alert == Alert.LEAK && entry.getKey().dimension() == level.dimension() && zone.room != null
+                    && (zone.room.contains(eyeKey) || zone.room.contains(feetKey))) {
+                return zone.leaks;
+            }
+        }
+        return List.of();
+    }
+
+    /**
+     * Shows a player inside a leaking room where the air gets out: once in the chat when the alert starts, then every second on the action bar
+     * and as a column of white smoke on each spot. Nothing but a line in the chat when the spot is unknown.
+     */
+    private static void showLeak(ServerPlayer player, boolean start) {
+        ServerLevel level = player.serverLevel();
+        List<BlockPos> spots = leaksAt(level, BlockPos.containing(player.getX(), player.getEyeY(), player.getZ()), player.blockPosition());
+        if (spots.isEmpty()) {
+            if (start) {
+                player.sendSystemMessage(Component.translatable("message.gscore.leak.unknown").withStyle(ChatFormatting.GOLD));
+            }
+            return;
+        }
+        BlockPos nearest = spots.get(0);
+        double best = Double.MAX_VALUE;
+        for (BlockPos spot : spots) {
+            double distance = player.distanceToSqr(Vec3.atCenterOf(spot));
+            if (distance < best) {
+                best = distance;
+                nearest = spot;
+            }
+            level.sendParticles(player, ParticleTypes.CLOUD, true, spot.getX() + 0.5, spot.getY() + 0.5, spot.getZ() + 0.5, 12, 0.4, 0.7, 0.4, 0.03);
+            for (int step = 0; step < 6; step++) {
+                level.sendParticles(player, ParticleTypes.END_ROD, true, spot.getX() + 0.5, spot.getY() + 0.5 + step * 0.5, spot.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0);
+            }
+        }
+        Component where = Component.literal(nearest.getX() + " " + nearest.getY() + " " + nearest.getZ()).withStyle(ChatFormatting.YELLOW);
+        long meters = Math.round(Math.sqrt(best));
+        if (start) {
+            player.sendSystemMessage(Component.translatable("message.gscore.leak.found", where, meters).withStyle(ChatFormatting.GOLD));
+        }
+        player.displayClientMessage(Component.translatable("message.gscore.leak.bar", where, meters).withStyle(ChatFormatting.RED), true);
     }
 
     private static boolean isLow(Zone zone) {
@@ -362,6 +489,9 @@ public final class AirZones {
                     if (alert.voiceLine() != null) {
                         VestaVoice.say(player, alert.voiceLine());
                     }
+                    if (alert == Alert.LEAK) {
+                        HumorAdvancements.grant(player, HumorAdvancements.LEAK);
+                    }
                 }
                 if (alert == Alert.NONE) {
                     SEEN.remove(player.getUUID());
@@ -373,6 +503,9 @@ public final class AirZones {
                     VestaVoice.say(player, alert.voiceLine());
                 }
                 SEEN.put(player.getUUID(), new Seen(alert, now));
+            }
+            if (alert == Alert.LEAK && real) {
+                showLeak(player, alert != previous);
             }
         }
     }
@@ -398,6 +531,7 @@ public final class AirZones {
             lines.add(entry.getKey().dimension().location() + " " + entry.getKey().pos().toShortString() + ": " + zone.alert
                     + " blocks=" + zone.blocks + "/" + zone.limit + " room=" + (zone.room == null ? "-" : zone.room.size() + (zone.roomIsLeak ? "(leak)" : ""))
                     + " tank=" + zone.tank + "/" + zone.capacity + "mB drain=" + String.format("%.1f", zone.drain) + "/s ran=" + zone.everRan
+                    + (zone.leaks.isEmpty() ? "" : " leaks=" + zone.leaks.stream().map(BlockPos::toShortString).toList())
                     + (zone.why.isEmpty() ? "" : " why=" + zone.why));
         }
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {

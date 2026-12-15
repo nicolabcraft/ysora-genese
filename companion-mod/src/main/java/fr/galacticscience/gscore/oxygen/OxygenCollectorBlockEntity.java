@@ -1,6 +1,9 @@
 package fr.galacticscience.gscore.oxygen;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -15,10 +18,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -42,6 +47,9 @@ public class OxygenCollectorBlockEntity extends BlockEntity implements SideHost 
     /** Most oxygen pushed to the neighbours per tick, in mB. */
     private static final int PUSH_PER_TICK = 200;
 
+    /** The collectors of the server that are loaded, by dimension (see {@link #sees}). */
+    private static final Map<ResourceKey<Level>, Set<BlockPos>> LOADED = new ConcurrentHashMap<>();
+
     private final FluidTank tank = new FluidTank(OxygenConfig.COLLECTOR_TANK.get());
     private final Energy energy = new Energy();
     private final IFluidHandler output = new OutputOnly(tank);
@@ -60,6 +68,51 @@ public class OxygenCollectorBlockEntity extends BlockEntity implements SideHost 
 
     public IFluidHandler getTank() {
         return output;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level instanceof ServerLevel server) {
+            LOADED.computeIfAbsent(server.dimension(), key -> ConcurrentHashMap.newKeySet()).add(worldPosition.immutable());
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level instanceof ServerLevel server) {
+            Set<BlockPos> collectors = LOADED.get(server.dimension());
+            if (collectors != null) {
+                collectors.remove(worldPosition);
+            }
+        }
+        super.setRemoved();
+    }
+
+    /** Forgets every collector (the server stops: the next world starts with none). */
+    public static void forgetAll() {
+        LOADED.clear();
+    }
+
+    /**
+     * True when a loaded Oxygen Collector counts this block among its leaves (inside the cube of its radius). The planet tick of Ad
+     * Astra spares such a leaf even while no bubble holds, see {@link OxygenRules}: the air of a base comes from these leaves, so
+     * a bubble that goes out for a moment (the distributor restarting, a power cut, a door left open) must not take them with it, or
+     * the base could never breathe again.
+     */
+    public static boolean sees(Level level, BlockPos leaf) {
+        Set<BlockPos> collectors = LOADED.get(level.dimension());
+        if (collectors == null || collectors.isEmpty()) {
+            return false;
+        }
+        int radius = OxygenConfig.COLLECTOR_RADIUS.get();
+        for (BlockPos collector : collectors) {
+            if (Math.abs(collector.getX() - leaf.getX()) <= radius && Math.abs(collector.getY() - leaf.getY()) <= radius
+                    && Math.abs(collector.getZ() - leaf.getZ()) <= radius) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public IEnergyStorage getEnergy() {

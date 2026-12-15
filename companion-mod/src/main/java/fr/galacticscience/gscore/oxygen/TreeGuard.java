@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import fr.galacticscience.gscore.GsCore;
+import fr.galacticscience.gscore.advancement.HumorAdvancements;
 import fr.galacticscience.gscore.vesta.VestaVoice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -44,6 +45,8 @@ public final class TreeGuard {
         long now = level.getGameTime();
         Long until = CONFIRMED_UNTIL.get(player.getUUID());
         if (until != null && now <= until) {
+            // the warning was heard and the blow comes anyway: VESTA will remember it (advancement of the humor tab)
+            HumorAdvancements.grant(player, HumorAdvancements.TREE);
             return;
         }
         CONFIRMED_UNTIL.put(player.getUUID(), now + CONFIRM_SECONDS * 20L);
