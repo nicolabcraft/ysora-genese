@@ -39,6 +39,10 @@ public final class VestaTriggers {
         PlanetState state = PlanetState.get(player.server);
         BlockPos wake = state.getWakePos();
         BlockPos dome = state.getDomePos();
+        // Issue #11: right after waking up, VESTA tells why the player is here and what to do (queued behind "wake").
+        if (VestaVoice.hasHeard(player, "wake") && !VestaVoice.hasHeard(player, "vesta_intro")) {
+            VestaVoice.say(player, "vesta_intro");
+        }
         if (wake != null && VestaVoice.hasHeard(player, "wake") && !VestaVoice.hasHeard(player, "exit_wreck")
                 && player.distanceToSqr(wake.getX() + 0.5, wake.getY(), wake.getZ() + 0.5) > LEFT_WRECK * LEFT_WRECK) {
             VestaVoice.say(player, "exit_wreck");
