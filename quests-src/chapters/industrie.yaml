@@ -4,33 +4,18 @@ icon: immersiveengineering:ingot_steel
 order: 1
 title: {fr: "Immersive Engineering", en: "Immersive Engineering"}
 subtitle: {fr: "Immersive Engineering : l'acier, les fils et les multiblocs", en: "Immersive Engineering: steel, wires and multiblocks"}
-images:
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 12.5, y: 4, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_light_engineering.png", x: 20.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_light_engineering.png", x: 6.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 14.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_steel_scaffolding.png", x: 12.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_generator.png", x: 18.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_heavy_engineering.png", x: 4.5, y: 4, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_radiator.png", x: 16.5, y: 4, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 10.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "immersiveengineering:textures/item/mold_plate.png", x: 10.5, y: -1.75, width: 1.25, height: 1.25, order: -1}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_light_engineering.png", x: 20.5, y: 4, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_radiator.png", x: 18.5, y: 4, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 16.5, y: -2, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_heavy_engineering.png", x: 14.5, y: 4, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_metal_decoration_heavy_engineering.png", x: 6.5, y: 4, width: 2, height: 2.5, order: -2}
+default_quest_shape: square
 quests:
   - id: acier_armure
-    x: -4.5
-    y: 0.5
+    x: -12
+    y: 3.75
+    shape: octagon
+    size: 1.5
     legacy: "equipement:acier_armure"
     dependencies: [divers:fer_armure, hydrosphere:acier]
     title: {fr: "Armure d'acier", en: "Steel armor"}
     subtitle: {fr: "Immersive Engineering", en: "Immersive Engineering"}
     icon: immersiveengineering:armor_steel_chestplate
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Le fer ne tient plus longtemps face à ce qui rôde au-delà des plaines. L'&eacier&r, coulé au haut fourneau, donne une armure plus dense : casque, plastron, jambières et bottes d'&eImmersive Engineering&r."
@@ -50,8 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: revolver
-    x: -4.5
-    y: -1
+    x: -12
+    y: 2.25
     legacy: "equipement:revolver"
     dependencies: [hydrosphere:etabli]
     title: {fr: "Le revolver", en: "The revolver"}
@@ -71,13 +56,13 @@ quests:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: balles
-    x: -4.5
-    y: -2
+    x: -12
+    y: 1.25
+    shape: gear
     legacy: "equipement:balles"
     dependencies: [revolver]
     title: {fr: "Cartouches du revolver", en: "Revolver cartridges"}
     icon: immersiveengineering:bullet_casull
-    shape: gear
     description:
       fr:
         - "Un revolver vide ne sert à rien. La &ecartouche Casull&r est la balle de base, forte et lente. Le &echargeur rapide&r remplit le barillet d'un seul geste : gardez-en un chargé en réserve."
@@ -93,8 +78,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: balles_speedloader
-    x: -4.5
-    y: -3
+    x: -12
+    y: 0.25
     dependencies: [balles]
     title: {fr: "Le chargeur rapide", en: "The speedloader"}
     description:
@@ -112,15 +97,14 @@ quests:
       - {type: xp, amount: 15}
 
   - id: lance_flammes
-    x: -5.5
-    y: -2
+    x: -13
+    y: 1.25
+    shape: diamond
     legacy: "equipement:lance_flammes"
     dependencies: [balles]
     optional: true
     title: {fr: "Le lanceur de fluides", en: "The fluid thrower"}
     icon: immersiveengineering:chemthrower
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Le &elanceur de fluides&r d'Immersive Engineering projette ce qu'on met dans son réservoir : de l'eau pour éteindre un feu, une huile pour en allumer un autre."
@@ -137,8 +121,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: faraday
-    x: -1.5
-    y: 1
+    x: -9
+    y: 4.25
     dependencies: [intro]
     legacy: "equipement:faraday"
     title: {fr: "La combinaison Faraday", en: "The Faraday suit"}
@@ -162,8 +146,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: railgun
-    x: -6
-    y: 0.5
+    x: -13.5
+    y: 3.75
     legacy: "equipement:railgun"
     dependencies: [magnetosphere:palier4]
     title: {fr: "Le canon électrique", en: "The railgun"}
@@ -183,8 +167,8 @@ quests:
       - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: intro
-    x: 0
-    y: 1
+    x: -7.5
+    y: 4.25
     size: 2
     dependencies: [hydrosphere:annonce]
     title: {fr: "L'âge de l'acier", en: "The age of steel"}
@@ -214,8 +198,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: manuel
-    x: -2
-    y: 0
+    x: -9.5
+    y: 3.25
     dependencies: [intro]
     title: {fr: "Le manuel de l'ingénieur", en: "The engineer's manual"}
     subtitle: {fr: "Tutoriel : multiblocs", en: "Tutorial: multiblocks"}
@@ -235,8 +219,8 @@ quests:
       - {type: item, item: immersiveengineering:conveyor_basic, count: 8}
 
   - id: fils
-    x: 0
-    y: -7
+    x: -7.5
+    y: -3.75
     hidden_lines: [manuel]
     dependencies: [manuel]
     title: {fr: "Fils et connecteurs", en: "Wires and connectors"}
@@ -257,8 +241,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: fils_connector_lv
-    x: 0
-    y: -0.5
+    x: -7.5
+    y: 2.75
     dependencies: [intro]
     title: {fr: "Le connecteur basse tension", en: "The low voltage connector"}
     description:
@@ -276,8 +260,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: fils_wirecutter
-    x: -0.5
-    y: -1.5
+    x: -8
+    y: 1.75
     dependencies: [fils_connector_lv]
     title: {fr: "La coupe-fils de l'ingénieur", en: "The engineer's wire cutters"}
     description:
@@ -295,8 +279,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: fils_voltmeter
-    x: -0.5
-    y: -2.5
+    x: -8
+    y: 0.75
     dependencies: [fils_wirecutter]
     title: {fr: "Le multimètre de l'ingénieur", en: "The engineer's multimeter"}
     description:
@@ -314,8 +298,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: convoyeurs
-    x: 10.5
-    y: -3.5
+    x: 3
+    y: -0.25
     hidden_lines: [fils]
     dependencies: [fils]
     title: {fr: "Convoyeurs d'usine", en: "Factory conveyors"}
@@ -336,8 +320,8 @@ quests:
       - {type: item, item: immersiveengineering:conveyor_basic, count: 8}
 
   - id: convoyeurs_sorter
-    x: 10.5
-    y: -4.5
+    x: 3
+    y: -1.25
     dependencies: [convoyeurs]
     title: {fr: "Le routeur d'objets", en: "The item router"}
     description:
@@ -355,8 +339,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: presse
-    x: 0
-    y: -8
+    x: -7.5
+    y: -4.75
     dependencies: [fils]
     title: {fr: "La presse à métal", en: "The metal press"}
     subtitle: {fr: "Multibloc : plaques", en: "Multiblock: plates"}
@@ -378,8 +362,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: alliages
-    x: -1
-    y: -7
+    x: -8.5
+    y: -3.75
     dependencies: [fils]
     title: {fr: "Le four d'alliages", en: "The alloy smelter"}
     subtitle: {fr: "Électrum et constantan", en: "Electrum and constantan"}
@@ -399,8 +383,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_electrum, count: 8, random_bonus: 4}
 
   - id: alliages_ingot_electrum
-    x: -1
-    y: -8
+    x: -8.5
+    y: -4.75
     dependencies: [alliages]
     title: {fr: "Le lingot d'électrum", en: "The electrum ingot"}
     description:
@@ -418,8 +402,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: alliages_ingot_constantan
-    x: -1
-    y: -9
+    x: -8.5
+    y: -5.75
     dependencies: [alliages_ingot_electrum]
     title: {fr: "Le lingot de constantan", en: "The constantan ingot"}
     description:
@@ -437,8 +421,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: arc
-    x: 0
-    y: -9
+    x: -7.5
+    y: -5.75
     dependencies: [presse]
     title: {fr: "Le four à arc", en: "The arc furnace"}
     subtitle: {fr: "Multibloc : fonte électrique", en: "Multiblock: electric smelting"}
@@ -458,8 +442,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: acier_usine
-    x: 1
-    y: -8
+    x: -6.5
+    y: -4.75
     dependencies: [presse, arc]
     title: {fr: "Aciérie", en: "Steelworks"}
     subtitle: {fr: "Usine : acier", en: "Factory: steel"}
@@ -482,8 +466,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: assembleur
-    x: -1
-    y: -6
+    x: -8.5
+    y: -2.75
     dependencies: [alliages, fils]
     dependency_requirement: one
     title: {fr: "L'électronique d'IE", en: "IE electronics"}
@@ -504,8 +488,8 @@ quests:
       - {type: item, item: immersiveengineering:electron_tube, count: 8}
 
   - id: carburant
-    x: 1
-    y: -9
+    x: -6.5
+    y: -5.75
     dependencies: [acier_usine]
     title: {fr: "Huile et éthanol", en: "Oil and ethanol"}
     subtitle: {fr: "Multiblocs : pressoir et fermenteur", en: "Multiblocks: squeezer and fermenter"}
@@ -526,8 +510,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: raffinerie_ie
-    x: 1
-    y: -10
+    x: -6.5
+    y: -6.75
     dependencies: [carburant]
     title: {fr: "La raffinerie d'IE", en: "IE's refinery"}
     subtitle: {fr: "Multibloc : biodiesel", en: "Multiblock: biodiesel"}
@@ -547,8 +531,8 @@ quests:
       - {type: item, item: immersiveengineering:fluid_pipe, count: 8}
 
   - id: reservoirs
-    x: 2
-    y: -9
+    x: -5.5
+    y: -5.75
     dependencies: [carburant]
     title: {fr: "Silos et réservoirs", en: "Silos and tanks"}
     subtitle: {fr: "Multiblocs : stockage", en: "Multiblocks: storage"}
@@ -569,8 +553,8 @@ quests:
       - {type: item, item: immersiveengineering:component_steel, count: 4}
 
   - id: diesel
-    x: 1
-    y: -11
+    x: -6.5
+    y: -7.75
     dependencies: [raffinerie_ie]
     title: {fr: "Le générateur diesel", en: "The diesel generator"}
     subtitle: {fr: "L'un ou l'autre : courant", en: "One or the other: power"}
@@ -590,8 +574,8 @@ quests:
       - {type: item, item: immersiveengineering:capacitor_lv, count: 2}
 
   - id: centrale
-    x: 0.5
-    y: -1.5
+    x: -7
+    y: 1.75
     hidden_lines: [diesel]
     dependencies: [diesel, pneumaticcraft:dynamo_pneu]
     dependency_requirement: one
@@ -616,15 +600,15 @@ quests:
       - {type: xp, amount: 50}
 
   - id: excavatrice
-    x: 0.5
-    y: -4
+    x: -7
+    y: -0.75
+    shape: hexagon
+    size: 1.5
     hidden_lines: [centrale]
     dependencies: [centrale, magnetosphere:processeur]
     title: {fr: "L'excavatrice", en: "The excavator"}
     subtitle: {fr: "Multibloc : la grande mine", en: "Multiblock: the great mine"}
     icon: immersiveengineering:bucket_wheel
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "La &eroue-pelle&r de l'excavatrice creuse un puits de minerai dans le sol, par veines : chaque veine contient un type de minerai, plusieurs milliers de blocs. Un multibloc immense, qui consomme beaucoup de courant."
@@ -642,15 +626,15 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: usine_circuits
-    x: -2.5
-    y: -6
+    x: -10
+    y: -2.75
+    shape: hexagon
+    size: 1.5
     dependencies: [assembleur, pneumaticcraft:circuits]
     dependency_requirement: one
     title: {fr: "Circuits à lampes en série", en: "Valve circuits in series"}
     subtitle: {fr: "Usine : circuits à lampes", en: "Factory: valve circuits"}
     icon: gscore:valve_circuit
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Que vous ayez choisi l'électronique d'Immersive Engineering ou les circuits imprimés de PneumaticCraft, la suite se joue sur le même composant : le &ecircuit à lampes&r. Mekanism le réclame pour chaque circuit de contrôle de base."
@@ -670,8 +654,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: cables_ie
-    x: 1
-    y: -7
+    x: -6.5
+    y: -3.75
     dependencies: [fils]
     title: {fr: "Câbles et relais", en: "Cables and relays"}
     icon: immersiveengineering:connector_lv_relay
@@ -693,8 +677,8 @@ quests:
       - {type: item, item: "immersiveengineering:wirecoil_copper", count: 4}
 
   - id: cables_hv
-    x: 1
-    y: -2.5
+    x: -6.5
+    y: 0.75
     dependencies: [centrale]
     optional: true
     title: {fr: "Haute tension", en: "High voltage"}
@@ -717,8 +701,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: moules
-    x: 2
-    y: -3
+    x: -5.5
+    y: 0.25
     dependencies: [immersiveengineering_blueprint]
     title: {fr: "Les moules", en: "Molds"}
     icon: immersiveengineering:mold_plate
@@ -741,10 +725,10 @@ quests:
       - {type: item, item: "immersiveengineering:plate_steel", count: 4}
 
   - id: cloche
-    x: -2.5
-    y: 1
-    dependencies: [intro]
+    x: -10
+    y: 4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "La cloche à culture", en: "The cloche"}
     icon: immersiveengineering:cloche
     description:
@@ -764,8 +748,8 @@ quests:
       - {type: item, item: "immersiveengineering:cloche"}
 
   - id: chargeur_ie
-    x: -1
-    y: 2.5
+    x: -8.5
+    y: 5.75
     dependencies: [intro]
     optional: true
     title: {fr: "Poste de recharge", en: "Charging station"}
@@ -785,8 +769,8 @@ quests:
       - {type: item, item: immersiveengineering:capacitor_lv, count: 2}
 
   - id: bois_traite
-    x: 2.5
-    y: 0
+    x: -5
+    y: 3.25
     dependencies: [immersiveengineering_concrete]
     title: {fr: "Le bois traité", en: "Treated wood"}
     icon: immersiveengineering:treated_wood_horizontal
@@ -806,8 +790,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: marteau_tournevis
-    x: -3
-    y: 0
+    x: -10.5
+    y: 3.25
     dependencies: [manuel]
     title: {fr: "Tournevis et outils", en: "Screwdriver and tools"}
     icon: immersiveengineering:screwdriver
@@ -826,8 +810,8 @@ quests:
       - {type: item, item: immersiveengineering:watermill, count: 3}
 
   - id: graphite
-    x: 13.5
-    y: 1.5
+    x: 6
+    y: 4.75
     dependencies: [immersiveengineering_radiator_rs_engineering]
     optional: true
     title: {fr: "Graphite et lingots chauds", en: "Graphite and hot ingots"}
@@ -848,10 +832,10 @@ quests:
       - {type: item, item: "immersiveengineering:ingot_steel", count: 4}
 
   - id: immersiveengineering_windmill
-    x: 2
-    y: 3
-    dependencies: [immersiveengineering_dynamo, bois_traite]
+    x: -5.5
+    y: 6.25
     hidden_lines: [bois_traite]
+    dependencies: [immersiveengineering_dynamo, bois_traite]
     title: {fr: "Le moulin à vent", en: "The windmill"}
     subtitle: {fr: "Courant : le vent", en: "Power: wind"}
     description:
@@ -869,8 +853,8 @@ quests:
       - {type: item, item: immersiveengineering:seed, count: 8}
 
   - id: immersiveengineering_windmill_windmill_sail
-    x: 2
-    y: 4
+    x: -5.5
+    y: 7.25
     dependencies: [immersiveengineering_windmill]
     title: {fr: "La voile d'éolienne", en: "The windmill sail"}
     description:
@@ -888,10 +872,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_watermill
-    x: 3
-    y: 3.5
+    x: -4.5
+    y: 6.75
+    hidden_lines: [immersiveengineering_dynamo, bois_traite]
     dependencies: [immersiveengineering_dynamo, bois_traite]
-    hidden_lines: [bois_traite, immersiveengineering_dynamo]
     title: {fr: "La roue à aubes", en: "The water wheel"}
     subtitle: {fr: "Courant : l'eau", en: "Power: water"}
     description:
@@ -909,8 +893,8 @@ quests:
       - {type: item, item: immersiveengineering:watermill, count: 3}
 
   - id: immersiveengineering_alloybrick
-    x: -2
-    y: 2
+    x: -9.5
+    y: 5.25
     dependencies: [intro]
     title: {fr: "Le four d'alliages en briques", en: "The alloy kiln"}
     subtitle: {fr: "Alliages : sans courant", en: "Alloys: no power"}
@@ -930,8 +914,8 @@ quests:
       - {type: item, item: minecraft:charcoal, count: 16}
 
   - id: immersiveengineering_blastbrick_reinforced
-    x: 4.5
-    y: -0.5
+    x: -3
+    y: 2.75
     dependencies: [immersiveengineering_blastbrick]
     title: {fr: "Le haut-fourneau amélioré", en: "The improved blast furnace"}
     subtitle: {fr: "Acier : la vitesse", en: "Steel: speed"}
@@ -951,8 +935,8 @@ quests:
       - {type: item, item: minecraft:charcoal, count: 32, random_bonus: 32}
 
   - id: immersiveengineering_wirecoil_copper_ins
-    x: 1
-    y: -0.5
+    x: -6.5
+    y: 2.75
     dependencies: [fils_connector_lv]
     title: {fr: "Câbles isolés", en: "Insulated wires"}
     subtitle: {fr: "Sécurité", en: "Safety"}
@@ -972,8 +956,8 @@ quests:
       - {type: item, item: immersiveengineering:wirecoil_electrum_ins}
 
   - id: immersiveengineering_wirecoil_copper_ins_wirecoil_electrum_ins
-    x: 1.5
-    y: -1.5
+    x: -6
+    y: 1.75
     dependencies: [immersiveengineering_wirecoil_copper_ins]
     title: {fr: "La bobine moyenne tension", en: "The medium voltage coil"}
     description:
@@ -991,8 +975,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sample_drill
-    x: 5
-    y: 1
+    x: -2.5
+    y: 4.25
     dependencies: [magnetosphere:processeur, immersiveengineering_blastbrick]
     title: {fr: "Le foreur d'échantillons", en: "The core sample drill"}
     subtitle: {fr: "Prospection", en: "Prospecting"}
@@ -1012,10 +996,10 @@ quests:
       - {type: item, item: minecraft:copper_ore, count: 8}
 
   - id: immersiveengineering_craftingtable
-    x: 3.5
-    y: -2
-    dependencies: [bois_traite]
+    x: -4
+    y: 1.25
     hidden_lines: [bois_traite]
+    dependencies: [bois_traite]
     title: {fr: "L'établi d'ingénieur", en: "The engineer's workbench"}
     subtitle: {fr: "Atelier", en: "Workshop"}
     description:
@@ -1033,9 +1017,9 @@ quests:
       - {type: item, item: immersiveengineering:reinforced_crate}
 
   - id: immersiveengineering_radiator
-    x: 18.5
-    y: -3.5
-    hidden_lines: [immersiveengineering_heavy_engineering, diesel]
+    x: 11
+    y: -0.25
+    hidden_lines: [diesel, immersiveengineering_heavy_engineering]
     dependencies: [diesel, immersiveengineering_heavy_engineering]
     title: {fr: "La structure du groupe diesel", en: "The diesel generator structure"}
     subtitle: {fr: "Multibloc : générateur", en: "Multiblock: generator"}
@@ -1056,8 +1040,8 @@ quests:
       - {type: item, item: immersiveengineering:fluid_pipe, count: 4}
 
   - id: immersiveengineering_radiator_steel_scaffolding_standard
-    x: 12.5
-    y: -3.5
+    x: 5
+    y: -0.25
     hidden_lines: [immersiveengineering_radiator]
     dependencies: [immersiveengineering_radiator]
     title: {fr: "L'échafaudage en acier", en: "The steel scaffolding"}
@@ -1076,8 +1060,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_radiator_generator
-    x: 12.5
-    y: -4.5
+    x: 5
+    y: -1.25
     dependencies: [immersiveengineering_radiator_steel_scaffolding_standard]
     title: {fr: "Le bloc générateur", en: "The generator block"}
     description:
@@ -1095,10 +1079,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_radiator_heavy_engineering
-    x: 6.5
-    y: 2.5
-    dependencies: [immersiveengineering_blastbrick]
+    x: -1
+    y: 5.75
     hidden_lines: [immersiveengineering_blastbrick]
+    dependencies: [immersiveengineering_blastbrick]
     title: {fr: "Le bloc d'ingénierie lourd", en: "The heavy engineering block"}
     description:
       fr:
@@ -1115,8 +1099,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_radiator_rs_engineering
-    x: 14.5
-    y: 2.5
+    x: 7
+    y: 5.75
     hidden_lines: [immersiveengineering_radiator_heavy_engineering]
     dependencies: [immersiveengineering_radiator_heavy_engineering]
     title: {fr: "Le bloc d'ingénierie à redstone", en: "The redstone engineering block"}
@@ -1135,8 +1119,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_radiator_fluid_pipe
-    x: 20.5
-    y: 2.5
+    x: 13
+    y: 5.75
     hidden_lines: [immersiveengineering_radiator_rs_engineering]
     dependencies: [immersiveengineering_radiator_rs_engineering]
     title: {fr: "Le tuyau à liquide", en: "The fluid pipe"}
@@ -1155,8 +1139,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_steel_scaffolding_standard
-    x: 16.5
-    y: -3.5
+    x: 9
+    y: -0.25
     hidden_lines: [carburant, immersiveengineering_heavy_engineering]
     dependencies: [carburant, immersiveengineering_heavy_engineering]
     title: {fr: "La structure du fermenteur", en: "The fermenter structure"}
@@ -1178,8 +1162,8 @@ quests:
       - {type: item, item: minecraft:sugar_cane, count: 16}
 
   - id: immersiveengineering_steel_scaffolding_standard_light_engineering
-    x: 6.5
-    y: -3.5
+    x: -1
+    y: -0.25
     dependencies: [immersiveengineering_workbench]
     title: {fr: "Le bloc d'ingénierie léger", en: "The light engineering block"}
     description:
@@ -1197,8 +1181,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_steel_scaffolding_standard_cauldron
-    x: 6.5
-    y: -4.5
+    x: -1
+    y: -1.25
     dependencies: [immersiveengineering_steel_scaffolding_standard_light_engineering]
     title: {fr: "Le chaudron", en: "The cauldron"}
     description:
@@ -1216,8 +1200,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_steel_scaffolding_standard_rs_engineering
-    x: 4.5
-    y: 2.5
+    x: -3
+    y: 5.75
     dependencies: [immersiveengineering_sample_drill]
     title: {fr: "Le relais à redstone", en: "The redstone relay"}
     description:
@@ -1235,8 +1219,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_steel_scaffolding_standard_sheetmetal_iron
-    x: 14.5
-    y: -3.5
+    x: 7
+    y: -0.25
     hidden_lines: [immersiveengineering_steel_scaffolding_standard_rs_engineering]
     dependencies: [immersiveengineering_steel_scaffolding_standard_rs_engineering]
     title: {fr: "La tôle en fer", en: "The iron sheetmetal"}
@@ -1255,8 +1239,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_steel_scaffolding_standard_fluid_pipe
-    x: 8.5
-    y: -3.5
+    x: 1
+    y: -0.25
     hidden_lines: [immersiveengineering_steel_scaffolding_standard_sheetmetal_iron]
     dependencies: [immersiveengineering_steel_scaffolding_standard_sheetmetal_iron]
     title: {fr: "Le tuyau sous pression", en: "The pressurized pipe"}
@@ -1275,8 +1259,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_iron
-    x: 8.5
-    y: 2.5
+    x: 1
+    y: 5.75
     dependencies: [immersiveengineering_radiator_heavy_engineering]
     title: {fr: "La structure de la mise en bouteille", en: "The bottling machine structure"}
     subtitle: {fr: "Multibloc : remplissage", en: "Multiblock: filling"}
@@ -1297,8 +1281,8 @@ quests:
       - {type: item, item: minecraft:glass_bottle, count: 8}
 
   - id: immersiveengineering_sheetmetal_iron_steel_scaffolding_standard
-    x: 20.5
-    y: -3.5
+    x: 13
+    y: -0.25
     hidden_lines: [immersiveengineering_sheetmetal_iron]
     dependencies: [immersiveengineering_sheetmetal_iron]
     title: {fr: "Le support d'acier", en: "The steel support"}
@@ -1317,8 +1301,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_iron_rs_engineering
-    x: 10.5
-    y: 2.5
+    x: 3
+    y: 5.75
     dependencies: [immersiveengineering_sheetmetal_iron]
     title: {fr: "Le relais de contrôle", en: "The control relay"}
     description:
@@ -1336,8 +1320,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_iron_light_engineering
-    x: 10.5
-    y: 1.5
+    x: 3
+    y: 4.75
     dependencies: [immersiveengineering_sheetmetal_iron_rs_engineering]
     title: {fr: "Le socle d'appareil", en: "The device base"}
     description:
@@ -1355,8 +1339,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_iron_conveyor_basic
-    x: 10.5
-    y: 0.5
+    x: 3
+    y: 3.75
     dependencies: [immersiveengineering_sheetmetal_iron_light_engineering]
     title: {fr: "Le tapis roulant", en: "The conveyor belt"}
     description:
@@ -1374,8 +1358,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_iron_fluid_pump
-    x: 9.5
-    y: 0.5
+    x: 2
+    y: 3.75
     dependencies: [immersiveengineering_sheetmetal_iron_conveyor_basic]
     title: {fr: "La pompe à fluide", en: "The fluid pump"}
     description:
@@ -1393,8 +1377,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel
-    x: 12.5
-    y: 2.5
+    x: 5
+    y: 5.75
     dependencies: [immersiveengineering_graphite_electrode]
     title: {fr: "La structure du four à arc", en: "The arc furnace structure"}
     subtitle: {fr: "Multibloc : fonderie", en: "Multiblock: smelter"}
@@ -1415,8 +1399,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 8}
 
   - id: immersiveengineering_sheetmetal_steel_storage_steel
-    x: 11.5
-    y: 2.5
+    x: 4
+    y: 5.75
     dependencies: [immersiveengineering_sheetmetal_steel]
     title: {fr: "Le bloc d'acier", en: "The block of steel"}
     description:
@@ -1434,8 +1418,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_slab_sheetmetal_steel
-    x: 12
-    y: 4
+    x: 5
+    y: 7.25
+    size: 2
     dependencies: [immersiveengineering_sheetmetal_steel_storage_steel]
     title: {fr: "La dalle de tôle en acier", en: "The steel sheetmetal slab"}
     description:
@@ -1453,8 +1438,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_steel_scaffolding_standard
-    x: 16.5
-    y: 2.5
+    x: 9
+    y: 5.75
     hidden_lines: [immersiveengineering_sheetmetal_steel_slab_sheetmetal_steel]
     dependencies: [immersiveengineering_sheetmetal_steel_slab_sheetmetal_steel]
     title: {fr: "La passerelle d'acier", en: "The steel walkway"}
@@ -1473,8 +1458,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_heavy_engineering
-    x: 15.5
-    y: 2.5
+    x: 8
+    y: 5.75
     dependencies: [immersiveengineering_sheetmetal_steel_steel_scaffolding_standard]
     title: {fr: "La carcasse lourde", en: "The heavy frame"}
     description:
@@ -1492,8 +1477,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_cauldron
-    x: 15.5
-    y: 1.5
+    x: 8
+    y: 4.75
     dependencies: [immersiveengineering_sheetmetal_steel_heavy_engineering]
     title: {fr: "Le chaudron d'atelier", en: "The workshop cauldron"}
     description:
@@ -1511,8 +1496,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_rs_engineering
-    x: 15.5
-    y: 0.5
+    x: 8
+    y: 3.75
     dependencies: [immersiveengineering_sheetmetal_steel_cauldron]
     title: {fr: "Le déclencheur à redstone", en: "The redstone trigger"}
     description:
@@ -1530,8 +1515,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_light_engineering
-    x: 15.5
-    y: -0.5
+    x: 8
+    y: 2.75
     dependencies: [immersiveengineering_sheetmetal_steel_rs_engineering]
     title: {fr: "La brique d'appareil", en: "The device brick"}
     description:
@@ -1549,8 +1534,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_sheetmetal_steel_blastbrick_reinforced
-    x: 15.5
-    y: -1.5
+    x: 8
+    y: 1.75
     dependencies: [immersiveengineering_sheetmetal_steel_light_engineering]
     title: {fr: "La brique de four renforcée", en: "The reinforced blast brick"}
     description:
@@ -1568,12 +1553,11 @@ quests:
       - {type: xp, amount: 15}
 
   - id: quest_000765
-    x: 2.5
-    y: -2
+    x: -5
+    y: 1.25
     dependencies: [immersiveengineering_craftingtable]
     title: {fr: "Les caisses d'ingénieur", en: "Engineer's crates"}
     subtitle: {fr: "Rangement", en: "Storage"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -1587,8 +1571,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: quest_000765_reinforced_crate
-    x: 2.5
-    y: -1
+    x: -5
+    y: 2.25
     dependencies: [quest_000765]
     title: {fr: "La caisse de rangement renforcée", en: "The reinforced storage crate"}
     description:
@@ -1606,13 +1590,12 @@ quests:
       - {type: xp, amount: 15}
 
   - id: assembler_quest
-    x: 0
-    y: -10
+    x: -7.5
+    y: -6.75
     hidden_lines: [presse]
     dependencies: [presse]
     title: {fr: "Le foret d'ingénieur", en: "The engineer's drill"}
     subtitle: {fr: "Outil à moteur", en: "Powered tool"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -1630,8 +1613,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: assembler_quest_drillhead_iron
-    x: 0
-    y: -11
+    x: -7.5
+    y: -7.75
     dependencies: [assembler_quest]
     title: {fr: "La tête de foreuse en fer", en: "The iron drill head"}
     description:
@@ -1649,8 +1632,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_concrete
-    x: 1.5
-    y: 1
+    x: -6
+    y: 4.25
     dependencies: [intro]
     title: {fr: "Le four à coke", en: "The coke oven"}
     subtitle: {fr: "Multibloc : carbone", en: "Multiblock: carbon"}
@@ -1669,14 +1652,14 @@ quests:
       - {type: item, item: immersiveengineering:coke, count: 8}
 
   - id: immersiveengineering_heavy_engineering
-    x: -2.5
-    y: -8
+    x: -10
+    y: -4.75
+    shape: octagon
+    size: 1.5
     hidden_lines: [presse]
     dependencies: [presse]
     title: {fr: "Ingénierie lourde", en: "Heavy engineering"}
     subtitle: {fr: "Les briques des multiblocs", en: "The bricks of multiblocks"}
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Presque tous les multiblocs d'IE se bâtissent avec les mêmes briques : ingénierie lourde, légère, redstone et échafaudages d'acier. Faites-en d'avance une belle réserve."
@@ -1694,8 +1677,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_heavy_engineering_light_engineering
-    x: -2.5
-    y: -9.5
+    x: -10
+    y: -6.25
     dependencies: [immersiveengineering_heavy_engineering]
     title: {fr: "La pièce d'atelier", en: "The workshop part"}
     description:
@@ -1713,8 +1696,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_heavy_engineering_rs_engineering
-    x: -2.5
-    y: -10.5
+    x: -10
+    y: -7.25
     dependencies: [immersiveengineering_heavy_engineering_light_engineering]
     title: {fr: "Le module de redstone", en: "The redstone module"}
     description:
@@ -1732,8 +1715,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_heavy_engineering_steel_scaffolding_standard
-    x: 18.5
-    y: 2.5
+    x: 11
+    y: 5.75
     hidden_lines: [immersiveengineering_heavy_engineering_rs_engineering]
     dependencies: [immersiveengineering_heavy_engineering_rs_engineering]
     title: {fr: "L'ossature de l'usine", en: "The factory frame"}
@@ -1752,8 +1735,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_concrete_bucket
-    x: 20.5
-    y: 1
+    x: 13
+    y: 4.25
     dependencies: [immersiveengineering_radiator_fluid_pipe]
     title: {fr: "Un seau de béton", en: "A bucket of concrete"}
     subtitle: {fr: "Fluide : béton", en: "Fluid: concrete"}
@@ -1770,10 +1753,10 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_biodiesel_bucket
-    x: 18.5
-    y: 1
-    dependencies: [immersiveengineering_heavy_engineering_steel_scaffolding_standard, immersiveengineering_ethanol_bucket, immersiveengineering_plantoil_bucket]
+    x: 11
+    y: 4.25
     hidden_lines: [immersiveengineering_plantoil_bucket]
+    dependencies: [immersiveengineering_heavy_engineering_steel_scaffolding_standard, immersiveengineering_ethanol_bucket, immersiveengineering_plantoil_bucket]
     title: {fr: "Un seau de biodiesel", en: "A bucket of biodiesel"}
     subtitle: {fr: "Fluide : carburant", en: "Fluid: fuel"}
     optional: true
@@ -1789,8 +1772,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: immersiveengineering_plantoil_bucket
-    x: 14.5
-    y: 1
+    x: 7
+    y: 4.25
     dependencies: [immersiveengineering_radiator_rs_engineering]
     title: {fr: "Un seau d'huile végétale", en: "A bucket of plant oil"}
     subtitle: {fr: "Fluide : huile", en: "Fluid: oil"}
@@ -1809,8 +1792,8 @@ quests:
       - {type: item, item: immersiveengineering:plantoil_bucket}
 
   - id: immersiveengineering_ethanol_bucket
-    x: 16.5
-    y: 1
+    x: 9
+    y: 4.25
     dependencies: [immersiveengineering_sheetmetal_steel_steel_scaffolding_standard]
     title: {fr: "Un seau d'éthanol", en: "A bucket of ethanol"}
     subtitle: {fr: "Fluide : alcool", en: "Fluid: alcohol"}
@@ -1825,8 +1808,8 @@ quests:
       - {type: item, item: immersiveengineering:ethanol_bucket}
 
   - id: immersiveengineering_dynamo
-    x: 1
-    y: 2.5
+    x: -6.5
+    y: 5.75
     dependencies: [intro]
     title: {fr: "La dynamo cinétique", en: "The kinetic dynamo"}
     description:
@@ -1844,8 +1827,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_workbench
-    x: 4.5
-    y: -3.5
+    x: -3
+    y: -0.25
     dependencies: [immersiveengineering_craftingtable]
     title: {fr: "L'établi de l'ingénieur", en: "The engineer's workbench"}
     description:
@@ -1863,8 +1846,8 @@ quests:
       - {type: item, item: immersiveengineering:treated_wood_horizontal, count: 16, random_bonus: 16}
 
   - id: immersiveengineering_blueprint
-    x: 3
-    y: -3.5
+    x: -4.5
+    y: -0.25
     dependencies: [immersiveengineering_workbench]
     title: {fr: "Le plan de l'ingénieur", en: "The engineer's blueprint"}
     description:
@@ -1882,8 +1865,8 @@ quests:
       - {type: item, item: immersiveengineering:blueprint}
 
   - id: immersiveengineering_capacitor_lv
-    x: 0
-    y: 2.5
+    x: -7.5
+    y: 5.75
     dependencies: [intro]
     title: {fr: "Le condensateur basse tension", en: "The low voltage accumulator"}
     description:
@@ -1901,8 +1884,8 @@ quests:
       - {type: item, item: minecraft:redstone, count: 8}
 
   - id: immersiveengineering_capacitor_mv
-    x: 0.5
-    y: 3.5
+    x: -7
+    y: 6.75
     dependencies: [immersiveengineering_capacitor_lv]
     title: {fr: "Le condensateur moyenne tension", en: "The medium voltage accumulator"}
     description:
@@ -1920,8 +1903,8 @@ quests:
       - {type: item, item: minecraft:redstone, count: 16}
 
   - id: immersiveengineering_graphite_electrode
-    x: 12.5
-    y: 0.5
+    x: 5
+    y: 3.75
     dependencies: [graphite]
     title: {fr: "L'électrode en graphite", en: "The graphite electrode"}
     description:
@@ -1939,8 +1922,8 @@ quests:
       - {type: item, item: immersiveengineering:graphite_electrode, count: 3}
 
   - id: immersiveengineering_thermoelectric_generator
-    x: -1
-    y: -0.5
+    x: -8.5
+    y: 2.75
     dependencies: [intro]
     title: {fr: "Le générateur thermoélectrique", en: "The thermoelectric generator"}
     description:
@@ -1958,11 +1941,12 @@ quests:
       - {type: item, item: immersiveengineering:thermoelectric_generator, random_bonus: 3}
 
   - id: assembler_quest_2
-    x: 20.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:assembler
+    x: 13
+    y: 1.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "L'assembleur", en: "The assembler"}
     description:
       fr:
@@ -1973,18 +1957,18 @@ quests:
         - "The &eassembler&r crafts the bench's items on its own while you stay away."
         - ""
         - "Feed it power and items, then pull the output: the workshop runs by itself."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: automated_workbench_quest
-    x: 6.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:auto_workbench
+    x: -1
+    y: 1.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "L'établi automatique", en: "The automated workbench"}
     description:
       fr:
@@ -1995,18 +1979,18 @@ quests:
         - "The &eautomated workbench&r repeats a workshop recipe in a loop, hands free."
         - ""
         - "Set the recipe once, hook up input and output: the part makes itself."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: bottling_machine_quest
-    x: 14.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:bottling_machine
+    x: 6.5
+    y: 1.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "La machine à remplir", en: "The bottling machine"}
     description:
       fr:
@@ -2017,18 +2001,18 @@ quests:
         - "The &ebottling machine&r fills buckets, bottles and flasks with the liquid you choose."
         - ""
         - "Hook an input pipe and let it run: it bottles faster than by hand."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: crusher_quest
-    x: 12.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:crusher
+    x: 4.5
+    y: 1.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "Le concasseur", en: "The crusher"}
     description:
       fr:
@@ -2039,18 +2023,18 @@ quests:
         - "The &ecrusher&r grinds ores and blocks to double their powder yield."
         - ""
         - "Add one to your mine: each ore gives two powders instead of a single ingot."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: diesel_generator_quest
-    x: 18.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:diesel_generator
+    x: 11
+    y: 1.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "Le groupe électrogène diesel", en: "The diesel generator"}
     description:
       fr:
@@ -2061,18 +2045,18 @@ quests:
         - "The &ediesel generator&r supplies high, steady power from fuel."
         - ""
         - "Keep the tank full: an entire factory can run on one well fed set."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: excavator_quest
-    x: 4.5
-    y: 5
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:excavator
+    x: -3
+    y: 7.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "L'excavatrice", en: "The excavator"}
     description:
       fr:
@@ -2083,18 +2067,18 @@ quests:
         - "The &eexcavator&r keeps mining the ore of a vein found by core sampling."
         - ""
         - "Take a core sample first to find the vein, then place the excavator on it."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: fermenter_quest
-    x: 16.5
-    y: 5
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:fermenter
+    x: 9
+    y: 7.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "Le fermenteur", en: "The fermenter"}
     description:
       fr:
@@ -2105,18 +2089,18 @@ quests:
         - "The &efermenter&r turns plants into ethanol, the base fuel for the machines."
         - ""
         - "Fill it with cane or wheat and supply power: the ethanol then goes to the refinery."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: metal_press_quest
-    x: 10.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:metal_press
+    x: 2.5
+    y: 1.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "La presse à métaux", en: "The metal press"}
     description:
       fr:
@@ -2127,18 +2111,18 @@ quests:
         - "The &emetal press&r flattens ingots into plates, wires or gears, depending on the mold."
         - ""
         - "Swap the mold for each shape: a well set press replaces half the bench."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: mixer_quest
-    x: 20.5
-    y: 5
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:mixer
+    x: 13
+    y: 7.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "Le mélangeur", en: "The mixer"}
     description:
       fr:
@@ -2149,18 +2133,18 @@ quests:
         - "The &emixer&r blends two liquids into one mixture, such as biodiesel."
         - ""
         - "Feed both inputs at once: running dry, it spins for nothing."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: refinery_quest
-    x: 18.5
-    y: 5
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:refinery
+    x: 11
+    y: 7.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "La raffinerie", en: "The refinery"}
     description:
       fr:
@@ -2171,18 +2155,18 @@ quests:
         - "The &erefinery&r distills oil into several fuels depending on its outputs."
         - ""
         - "Stack several output blocks: each layer adds a refined product to the list."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: squeezer_quest
-    x: 14.5
-    y: 5
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:squeezer
+    x: 7
+    y: 7.25
+    size: 2
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "Le presseur d'huile", en: "The oil press"}
     description:
       fr:
@@ -2193,18 +2177,18 @@ quests:
         - "The &esqueezer&r crushes seeds to press out plant oil."
         - ""
         - "That oil feeds biodiesel and some plastics: wire it upstream of the mixer."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: sawmill_quest
-    x: 16.5
-    y: -1
-    size: 0.5
-    dependencies: [acier_armure]
+    icon: immersiveengineering:sawmill
+    x: 9.25
+    y: 1.25
+    size: 1.5
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "La scierie", en: "The sawmill"}
     description:
       fr:
@@ -2215,17 +2199,16 @@ quests:
         - "The &esawmill&r cuts logs into planks without wasting wood."
         - ""
         - "Feed it power and logs: a sawmill soon saves hours of axe work."
-    icon: immersiveengineering:hammer
     tasks:
       - {type: checkmark}
     rewards:
       - {type: xp, amount: 15}
 
   - id: immersiveengineering_blastbrick
-    x: 2.5
-    y: 1.5
-    dependencies: [acier_armure]
+    x: -5
+    y: 4.75
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "La brique du haut fourneau", en: "The blast brick"}
     description:
       fr:
@@ -2243,10 +2226,10 @@ quests:
       - {type: item, item: minecraft:charcoal, count: 64}
 
   - id: caution
-    x: 5.5
-    y: 0
-    dependencies: [acier_armure]
+    x: -2
+    y: 3.25
     hidden_lines: [acier_armure]
+    dependencies: [acier_armure]
     title: {fr: "Prudence", en: "Caution"}
     description:
       fr:

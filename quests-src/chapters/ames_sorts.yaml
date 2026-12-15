@@ -2,17 +2,19 @@ id: ames_sorts
 group: resonance
 icon: malum:soul_stained_steel_ingot
 order: 2
-layout: rows
 title: {fr: "Malum", en: "Malum"}
 subtitle: {fr: "Malum : les âmes, la Résonance de combat", en: "Malum: souls, the Resonance of battle"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: 1
+    y: 0.5
+    shape: diamond
+    size: 2
     dependencies: [magnetosphere:nether]
     title: {fr: "Ce qui reste d'un souffle", en: "What remains of a breath"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: malum:soul_stained_steel_ingot
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Frères et sœurs des étoiles, écoutez le &eDernier Sermon&r. Je suis ce qui reste d'une prière dite deux fois : par celui qui la prononçait, puis par la pierre qui l'a retenue. Les Architectes n'ont pas voulu mourir sans laisser de trace."
@@ -35,6 +37,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: pierre_four
+    x: -0.5
+    y: 0
     dependencies: [intro]
     title: {fr: "La pierre d'âme au four", en: "Soulstone in the furnace"}
     subtitle: {fr: "Malum, voie 1", en: "Malum, path 1"}
@@ -55,6 +59,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: pierre_create
+    x: 2.5
+    y: 0
     dependencies: [intro]
     title: {fr: "La pierre d'âme à la roue", en: "Soulstone at the wheel"}
     subtitle: {fr: "Malum, voie 2", en: "Malum, path 2"}
@@ -74,13 +80,15 @@ quests:
       - {type: item, item: forbidden_arcanus:arcane_crystal_dust, count: 4, random_bonus: 2}
 
   - id: encyclopedie
+    x: 1
+    y: -1.5
+    shape: hexagon
+    size: 2
     dependencies: [pierre_four, pierre_create]
     dependency_requirement: one
     title: {fr: "L'Encyclopédie des arcanes", en: "The Encyclopedia Arcana"}
     subtitle: {fr: "Choix : four ou roue", en: "Choice: furnace or wheel"}
     icon: malum:encyclopedia_arcana
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Sans forme : un &elivre&r et une &epierre d'âme raffinée&r. L'&eEncyclopédie des arcanes&r est le carnet d'un mage qui voulait tout noter de la magie des âmes, et qui n'y est pas tout à fait arrivé."
@@ -97,6 +105,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: malum_runewood_sapling
+    x: -0.5
+    y: -1
     dependencies: [encyclopedie]
     title: {fr: "Une pousse de bois de rune", en: "A runewood sapling"}
     description:
@@ -110,6 +120,8 @@ quests:
       - {type: item, item: malum:runewood_log, count: 4}
 
   - id: runebois
+    x: 2.5
+    y: -1
     dependencies: [encyclopedie]
     title: {fr: "Le bois de rune", en: "Runewood"}
     icon: malum:runewood_log
@@ -128,9 +140,10 @@ quests:
       - {type: item, item: malum:arcane_charcoal, count: 4, random_bonus: 2}
 
   - id: malum_block_of_arcane_charcoal
+    x: 3.5
+    y: 0
     dependencies: [runebois]
     title: {fr: "Le bloc de charbon arcanique", en: "The block of arcane charcoal"}
-    size: 0.5
     description:
       fr:
         - "Cuites au four, les bûches de bois de rune donnent du &echarbon arcanique&r ; neuf morceaux se compressent en un bloc. C'est un combustible qui tient longtemps : un bon début pour alimenter vos fours d'âme."
@@ -143,16 +156,18 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: faux
+    x: -0.5
+    y: -2
     dependencies: [encyclopedie]
     title: {fr: "La faux brute", en: "The crude scythe"}
     icon: malum:crude_scythe
     description:
       fr:
-        - "Sur la grille : deux lingots de fer et une &epierre d'âme raffinée&r en haut, un bâton et un lingot de fer au milieu, un bâton en bas. La &efaux brute&r a une longue lame, qui laisse au corps le temps de mourir avant que la pierre ne frappe l'âme."
+        - "Trois lingots de fer, deux bâtons et une &epierre d'âme raffinée&r à l'établi. La &efaux brute&r a une longue lame, qui laisse au corps le temps de mourir avant que la pierre ne frappe l'âme."
         - ""
         - "Elle ne coupe pas mieux qu'une épée. Mais quand une créature tombe sous ses coups, son âme se brise et lâche des &ecristaux d'esprit&r, la matière de tout ce qui suit."
       en:
-        - "In the grid: two iron ingots and a &erefined soulstone&r on top, a stick and an iron ingot in the middle, a stick below. The &ecrude scythe&r has a long blade, which gives the body time to die before the stone strikes the soul."
+        - "Three iron ingots, two sticks and a &erefined soulstone&r at the crafting table. The &ecrude scythe&r has a long blade, which gives the body time to die before the stone strikes the soul."
         - ""
         - "It cuts no better than a sword. But when a creature falls to its blows, its soul shatters and releases &espirit crystals&r, the matter of everything that follows."
     tasks:
@@ -162,6 +177,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chasse
+    x: -1.5
+    y: -1
     dependencies: [faux]
     title: {fr: "La moisson des esprits", en: "Reaping the spirits"}
     icon: malum:earthen_spirit
@@ -180,6 +197,8 @@ quests:
       - {type: item, item: psi:psidust, count: 8, random_bonus: 4}
 
   - id: chasse_aerial_spirit
+    x: -1.5
+    y: 0
     dependencies: [chasse]
     title: {fr: "Esprit aérien", en: "Aerial spirit"}
     description:
@@ -197,6 +216,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: chasse_infernal_spirit
+    x: -0.5
+    y: 1
     dependencies: [chasse_aerial_spirit]
     title: {fr: "Esprit infernal", en: "Infernal spirit"}
     description:
@@ -214,10 +235,13 @@ quests:
       - {type: xp, amount: 15}
 
   - id: autel
+    x: 3.5
+    y: -1
+    shape: octagon
+    hidden_lines: [encyclopedie]
     dependencies: [runebois, encyclopedie]
     title: {fr: "L'autel des esprits", en: "The spirit altar"}
     icon: malum:spirit_altar
-    shape: octagon
     description:
       fr:
         - "En haut, une &epierre d'âme raffinée&r ; au milieu, une planche de rune entre deux lingots d'or ; en bas, trois planches de rune. L'&eautel des esprits&r est la base de la magie de Malum."
@@ -234,6 +258,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: autel_runewood_item_pedestal
+    x: 4.5
+    y: 0
     dependencies: [autel]
     title: {fr: "Piédestal en bois runique", en: "Runewood pedestal"}
     description:
@@ -251,9 +277,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: malum_blighted_gunk
+    x: 2.5
+    y: -2
     dependencies: [autel]
     title: {fr: "La gangue de souillure", en: "Blighted gunk"}
-    size: 0.5
     description:
       fr:
         - "La &egangue de souillure&r est une matière de Malum. Une masse se décompresse en neuf morceaux ; gardez-en pour les recettes qui la demandent, elle ne se fabrique pas à partir de rien."
@@ -266,6 +293,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: cendres
+    x: -2.5
+    y: 0
+    hidden_lines: [autel]
     dependencies: [autel, chasse]
     title: {fr: "Cendre de sortilège", en: "Hex ash"}
     icon: malum:hex_ash
@@ -284,6 +314,9 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
 
   - id: or_sacre
+    x: -2.5
+    y: -1
+    hidden_lines: [autel]
     dependencies: [autel, chasse]
     title: {fr: "L'or sacré", en: "Hallowed gold"}
     icon: malum:hallowed_gold_ingot
@@ -303,6 +336,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: faux_acier
+    x: -1.5
+    y: 1
     dependencies: [cendres]
     title: {fr: "La faux d'acier d'âme", en: "The soul steel scythe"}
     icon: malum:soul_stained_steel_scythe
@@ -321,12 +356,13 @@ quests:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
 
   - id: usine_acier
+    x: -0.5
+    y: 2
+    shape: gear
     dependencies: [faux_acier, magnetosphere:ames]
     title: {fr: "Une forge qui ne s'arrête pas", en: "A forge that never stops"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: malum:soul_stained_steel_ingot
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "L'alliage de Résonance consomme un lingot d'acier d'âme à chaque fonte, et la suite de l'histoire en exige par vingtaines. Or l'autel est lent : un lingot d'acier, c'est quatre pierres, des esprits, et des minutes."
@@ -344,10 +380,12 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: creuset
+    x: -2.5
+    y: 1
+    shape: octagon
     dependencies: [cendres]
     title: {fr: "Le creuset des esprits", en: "The spirit crucible"}
     icon: malum:spirit_crucible
-    shape: octagon
     description:
       fr:
         - "Le &ecreuset&r s'infuse à l'autel depuis un four, avec de la cendre et de la roche de deux espèces. Il concentre les esprits dans un &ecatalyseur&r pour en tirer des matières nouvelles : quartz ardent, noyaux de vent, nœuds de métal."
@@ -364,6 +402,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: creuset_spirit_catalyzer
+    x: -3.5
+    y: 1
     dependencies: [creuset]
     title: {fr: "Catalyseur d'esprits", en: "Spirit catalyzer"}
     description:
@@ -381,6 +421,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: runique
+    x: -3.5
+    y: 0
     dependencies: [or_sacre]
     title: {fr: "Les runes sur le cœur", en: "Runes over the heart"}
     icon: malum:runic_brooch
@@ -399,6 +441,8 @@ quests:
       - {type: item, item: malum:runewood_log, count: 4, random_bonus: 2}
 
   - id: runique_runic_brooch
+    x: -4.5
+    y: 0
     dependencies: [runique]
     title: {fr: "Broche runique", en: "Runic brooch"}
     description:
@@ -416,6 +460,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: totems
+    x: -1.5
+    y: 2
+    hidden_lines: [runique]
     dependencies: [creuset, runique]
     dependency_requirement: one
     title: {fr: "Les totems", en: "Totems"}
@@ -436,9 +483,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: obs_malum_soulwood_totem_base
+    x: -2.5
+    y: 2
     dependencies: [totems]
     title: {fr: "Un totem de bois d'âme", en: "A soulwood totem"}
-    size: 0.5
     description:
       fr:
         - "Posez une base de totem en &ebois d'âme&r et regardez-la de près. Le bois d'âme est le cousin du bois de rune : il se cuit aussi en charbon arcanique, et les totems se montent en colonne à partir d'une base."
@@ -451,6 +499,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: couplet
+    x: 0.5
+    y: 2
     dependencies: [divers:roi_mort, usine_acier]
     dependency_requirement: one
     title: {fr: "Le dernier sermon", en: "The last sermon"}

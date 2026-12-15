@@ -2,17 +2,19 @@ id: portes
 group: exploration
 icon: gscore:gate_controller
 order: 2
-layout: rows
 title: {fr: "Les Portes", en: "The Gates"}
 subtitle: {fr: "Manteau, Sylve, Vide", en: "Mantle, Sylve, Void"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: -2
+    y: 1
+    shape: hexagon
+    size: 2
     dependencies: [eveil:calme]
     title: {fr: "Serrures sous la planète", en: "Locks beneath the planet"}
     subtitle: {fr: "Les Portes des Architectes", en: "The Architects' Gates"}
     icon: gscore:gate_controller
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Les &ePortes des Architectes&r sont des serrures plus que des passages. Chacune ferme une salle du grand mécanisme enfoui, et chacune mène ailleurs : au &eManteau&r d'Ysora, à &eSylve&r, au &eVide&r."
@@ -33,6 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: pierre
+    x: -3.5
+    y: 0.5
     dependencies: [intro]
     title: {fr: "Pierre gravée", en: "Engraved stone"}
     icon: gscore:gate_frame
@@ -52,12 +56,13 @@ quests:
       - {type: "xp", amount: 80}
 
   - id: cle
+    x: -2.5
+    y: -0.5
+    shape: octagon
     dependencies: [pierre, eveil:decode]
     title: {fr: "La Clé de Porte", en: "The Gate Key"}
     subtitle: {fr: "Le composant pivot de l'Éveil", en: "The Awakening's pivot component"}
     icon: gscore:gate_key
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Rien ne s'ouvre sans la &eClé de Porte&r. Elle se forge à l'établi avec &equatre fragments décodés&r, deux plaques de desh, deux alliages de Résonance et une bobine magnétique."
@@ -74,6 +79,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: energie_meka
+    x: -0.5
+    y: 0.5
     dependencies: [intro]
     title: {fr: "Réserve Mekanism", en: "Mekanism reserve"}
     icon: mekanism:elite_energy_cube
@@ -92,6 +99,8 @@ quests:
       - {type: item, item: mekanism:basic_universal_cable, count: 16}
 
   - id: energie_powah
+    x: -3.5
+    y: 1.5
     dependencies: [intro]
     title: {fr: "Réserve Powah", en: "Powah reserve"}
     icon: powah:energy_cell_blazing
@@ -110,6 +119,9 @@ quests:
       - {type: item, item: minecraft:polished_deepslate, count: 16}
 
   - id: reserve
+    x: -0.5
+    y: 1.5
+    hidden_lines: [energie_powah]
     dependencies: [energie_meka, energie_powah]
     dependency_requirement: one
     title: {fr: "Une réserve pour la Porte", en: "A reserve for the Gate"}
@@ -130,11 +142,13 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: controleur
+    x: -1.5
+    y: -0.5
+    shape: octagon
+    hidden_lines: [pierre]
     dependencies: [pierre, cle]
     title: {fr: "Le contrôleur", en: "The controller"}
     icon: gscore:gate_controller
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le &econtrôleur&r est le cœur de la Porte : il décide de la destination et reçoit l'énergie. Il se fabrique avec des cadres, un fragment décodé, une bobine magnétique, un processeur ionique, et une &eClé de Porte&r."
@@ -151,6 +165,9 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: dresser
+    x: 0.5
+    y: 0.5
+    hidden_lines: [controleur]
     dependencies: [controleur, reserve]
     title: {fr: "Dresser le cadre", en: "Raising the frame"}
     icon: gscore:gate_frame
@@ -173,11 +190,12 @@ quests:
       - {type: "xp", amount: 70}
 
   - id: accords
+    x: -0.5
+    y: -0.5
+    shape: gear
     dependencies: [controleur]
     title: {fr: "Trois objets d'accord", en: "Three attunement items"}
     icon: minecraft:ender_eye
-    shape: gear
-    size: 1
     description:
       fr:
         - "Une Porte ne s'accorde qu'avec un objet, consommé au clic droit sur le contrôleur : l'&eobsidienne&r pour le Manteau, le &ediamant&r pour Sylve, l'&eœil d'ender&r pour le Vide."
@@ -193,6 +211,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: accords_diamond
+    x: -1.5
+    y: -1.5
     dependencies: [accords]
     title: {fr: "Le diamant", en: "The diamond"}
     description:
@@ -210,6 +230,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: accords_ender_eye
+    x: -2.5
+    y: -1.5
     dependencies: [accords_diamond]
     title: {fr: "L'œil d'Ender", en: "The Eye of Ender"}
     description:
@@ -227,6 +249,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: manteau
+    x: 0.5
+    y: 1.5
     dependencies: [dresser]
     title: {fr: "Ouvrir vers le Manteau", en: "Opening to the Mantle"}
     icon: minecraft:obsidian
@@ -246,6 +270,8 @@ quests:
       - {type: "xp_levels", amount: 4}
 
   - id: retour
+    x: -0.5
+    y: 2.5
     dependencies: [manteau]
     title: {fr: "La Porte de retour", en: "The return Gate"}
     icon: minecraft:ender_pearl
@@ -264,11 +290,12 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: quartz_usine
+    x: -1.5
+    y: 2.5
+    shape: octagon
     dependencies: [retour]
     title: {fr: "Un avant-poste au Manteau", en: "A Mantle outpost"}
     icon: minecraft:quartz
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "La Porte se referme après une minute. Un ravitaillement à la main, au rythme d'une ouverture par expédition, n'est pas tenable. Il faut un &eavant-poste&r : une ferme de quartz, un coffre, une énergie autonome, de l'autre côté."
@@ -288,11 +315,12 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: sylve
+    x: 1.5
+    y: 0.5
+    shape: octagon
     dependencies: [dresser, eveil:palier5]
     title: {fr: "Sylve : le crépuscule", en: "Sylve: the twilight"}
     icon: twilightforest:twilight_oak_sapling
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Au palier 5, les Portes répondent aussi pour Sylve et le Vide. Pour &eSylve&r, l'objet d'accord est le &ediamant&r. Cette fois, le cadre doit être vide, la réserve pleine, et vous prêt : Sylve n'a pas de soleil."
@@ -310,6 +338,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: naga
+    x: 0.5
+    y: -0.5
     dependencies: [sylve]
     title: {fr: "Le Naga", en: "The Naga"}
     icon: twilightforest:naga_trophy
@@ -329,6 +359,8 @@ quests:
       - {type: "xp_levels", amount: 5}
 
   - id: lich
+    x: -0.5
+    y: -1.5
     dependencies: [naga]
     title: {fr: "Le Liche", en: "The Lich"}
     icon: twilightforest:lich_trophy
@@ -348,6 +380,8 @@ quests:
       - {type: "xp_levels", amount: 6}
 
   - id: minoshroom
+    x: -1.5
+    y: -2.5
     dependencies: [lich]
     title: {fr: "Le Minoshroom", en: "The Minoshroom"}
     icon: twilightforest:minoshroom_trophy
@@ -366,12 +400,13 @@ quests:
       - {type: item, item: twilightforest:knightmetal_ingot, count: 2}
 
   - id: carte
+    x: -2.5
+    y: -2.5
+    shape: diamond
     dependencies: [minoshroom]
     optional: true
     title: {fr: "La carte du labyrinthe", en: "The maze map"}
     icon: twilightforest:maze_map
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Les couloirs du Minoshroom se ressemblent tous. La &ecarte du labyrinthe&r dessine les murs que vous avez vus et vous évite de tourner en rond."
@@ -388,6 +423,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: hydra
+    x: 0.5
+    y: -1.5
     dependencies: [lich]
     title: {fr: "L'Hydre", en: "The Hydra"}
     icon: twilightforest:hydra_trophy
@@ -407,6 +444,9 @@ quests:
       - {type: "xp_levels", amount: 6}
 
   - id: chevalier
+    x: 1.5
+    y: -1.5
+    hidden_lines: [minoshroom]
     dependencies: [minoshroom, hydra]
     dependency_requirement: one
     title: {fr: "Le Chevalier fantôme", en: "The Knight Phantom"}
@@ -427,11 +467,12 @@ quests:
       - {type: "xp_levels", amount: 7}
 
   - id: ur_ghast
+    x: 2.5
+    y: -0.5
+    shape: octagon
     dependencies: [chevalier]
     title: {fr: "L'Ur-Ghast", en: "The Ur-Ghast"}
     icon: twilightforest:ur_ghast_trophy
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Au sommet d'une tour de ténèbres, un &eUr-Ghast&r flotte, énorme, pleurant du feu. Il tire des boules de plasma, et chaque coup au front vous demande du sang-froid."
@@ -449,12 +490,13 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: piedestal
+    x: 3.5
+    y: 0.5
+    shape: diamond
     dependencies: [ur_ghast]
     optional: true
     title: {fr: "Un piédestal pour les trophées", en: "A pedestal for the trophies"}
     icon: twilightforest:trophy_pedestal
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Chaque gardien de Sylve vaincu laisse un &etrophée&r. Le &epiédestal&r les expose : posez-le près de la Porte, le salon de l'équipage en sera plus fier."
@@ -467,6 +509,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: yeti
+    x: -0.5
+    y: -2.5
     dependencies: [lich]
     optional: true
     title: {fr: "Le Yéti alpha", en: "The Alpha Yeti"}
@@ -487,6 +531,8 @@ quests:
       - {type: "xp_levels", amount: 6}
 
   - id: reine
+    x: -1.5
+    y: -3.5
     dependencies: [yeti]
     title: {fr: "La Reine des neiges", en: "The Snow Queen"}
     icon: twilightforest:snow_queen_trophy
@@ -506,11 +552,12 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: vide
+    x: 1.5
+    y: 1.5
+    shape: octagon
     dependencies: [dresser, eveil:palier5]
     title: {fr: "Le Vide", en: "The Void"}
     icon: minecraft:ender_eye
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Pour le &eVide&r, l'objet d'accord est l'&eœil d'ender&r. Le plateau d'arrivée est une plateforme d'obsidienne, avec la Porte de retour à côté, comme pour le combat du dragon."
@@ -528,11 +575,12 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: dragon
+    x: 2.5
+    y: 0.5
+    shape: octagon
     dependencies: [vide]
     title: {fr: "Le Gardien du Vide", en: "The Void Guardian"}
     icon: minecraft:dragon_head
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le dragon d'ender n'est plus celui de nos jeux d'enfance : pour les Architectes, c'était un &egardien&r, posé sur un nœud d'énergie qu'ils craignaient. Détruisez les cristaux, évitez le souffle, restez mobile."
@@ -549,6 +597,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: oeuf
+    x: 1.5
+    y: -0.5
     dependencies: [dragon]
     title: {fr: "L'œuf du Gardien", en: "The Guardian's egg"}
     icon: minecraft:dragon_egg
@@ -567,6 +617,8 @@ quests:
       - {type: item, item: minecraft:obsidian, count: 4}
 
   - id: cite
+    x: 2.5
+    y: 1.5
     dependencies: [vide]
     optional: true
     title: {fr: "Cité du Vide", en: "Void city"}
@@ -587,11 +639,14 @@ quests:
       - {type: "xp_levels", amount: 8}
 
   - id: maitre
+    x: 1
+    y: 3
+    shape: hexagon
+    size: 2
+    hidden_lines: [ur_ghast, dragon]
     dependencies: [ur_ghast, dragon, manteau]
     title: {fr: "Maître des Portes", en: "Gatekeeper"}
     icon: gscore:gate_controller
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Le Manteau, Sylve, le Vide. Trois destinations, trois gardiens, une Porte qui tient. Les Échos se taisent : ils ont l'air d'attendre."

@@ -2,20 +2,18 @@ id: arcanus
 group: resonance
 icon: forbidden_arcanus:rune_block
 order: 4
-title: {fr: "Forbidden & Arcanus", en: "Forbidden & Arcanus"}
+title: {fr: "Forbidden et Arcanus", en: "Forbidden and Arcanus"}
 subtitle: {fr: "Forbidden and Arcanus, Apothic Enchanting", en: "Forbidden and Arcanus, Apothic Enchanting"}
-images:
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_arcanus_arcanes.png", x: 2.25, y: 9.43, width: 6.5, height: 10.85, order: -2}
+default_quest_shape: square
 quests:
   - id: intro
-    x: 1
-    y: 7.5
+    x: -0.25
+    y: 0
+    shape: octagon
     dependencies: [magnetosphere:arcane]
     title: {fr: "Ce qu'on ne devrait pas savoir", en: "What we should not know"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: forbidden_arcanus:rune_block
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Un Écho murmure : &e« Il y a des savoirs qu'on a cachés pour de bonnes raisons. »&r Forbidden and Arcanus ouvre la &eforge d'Héphaïstos&r, les cristaux arcaniques et le bois d'edelwood."
@@ -34,14 +32,15 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: cristaux
-    x: 2.5
-    y: 7.5
+    x: -2.75
+    y: -0.5
+    shape: hexagon
+    size: 2
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Les cristaux arcaniques", en: "Arcane crystals"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
     icon: forbidden_arcanus:arcane_crystal_ore
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &eminerai de cristal arcanique&r se trouve en profondeur. Sa poudre alimente la forge et les rituels."
@@ -54,8 +53,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: edelwood
-    x: 4
-    y: 7.5
+    x: -2.25
+    y: 1
     dependencies: [cristaux]
     title: {fr: "Le bois d'edelwood", en: "Edelwood"}
     icon: forbidden_arcanus:edelwood_log
@@ -70,8 +69,8 @@ quests:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 8, random_bonus: 4}
 
   - id: forbidden_arcanus_dark_matter
-    x: 1.5
-    y: -1
+    x: -4.25
+    y: -2
     dependencies: [poussiere]
     title: {fr: "La matière noire", en: "Dark matter"}
     description:
@@ -85,9 +84,9 @@ quests:
       - {type: item, item: forbidden_arcanus:arcane_crystal_dust, count: 4}
 
   - id: forge
-    x: 11
-    y: 1.75
-    shape: ysora_console_hex
+    x: 5.25
+    y: 0.75
+    shape: gear
     size: 1.5
     dependencies: [piedestal]
     title: {fr: "La forge d'Héphaïstos", en: "The Hephaestus forge"}
@@ -105,8 +104,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: forbidden_arcanus_obsidian_skull
-    x: 8
-    y: 0.5
+    x: 2.25
+    y: -0.5
     hidden_lines: [forge]
     dependencies: [forge]
     title: {fr: "Le crâne d'obsidienne", en: "The obsidian skull"}
@@ -122,8 +121,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: forbidden_arcanus_quantum_catcher
-    x: 0
-    y: 1.5
+    x: -5.75
+    y: 0.5
     hidden_lines: [forge]
     dependencies: [forge]
     title: {fr: "Le receveur quantique", en: "The quantum catcher"}
@@ -139,9 +138,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: deorum
-    x: 0.5
-    y: 13.75
-    hidden_lines: [forge]
+    x: 4.75
+    y: 2
     dependencies: [forge]
     title: {fr: "Le deorum", en: "Deorum"}
     icon: forbidden_arcanus:deorum_ingot
@@ -156,9 +154,8 @@ quests:
       - {type: item, item: forbidden_arcanus:obsidiansteel_ingot, count: 2}
 
   - id: poussiere
-    x: 1.5
-    y: 0
-    hidden_lines: [cristaux]
+    x: -4.25
+    y: -1
     dependencies: [cristaux]
     title: {fr: "Poudre de cristal", en: "Crystal dust"}
     icon: forbidden_arcanus:arcane_crystal_dust
@@ -179,8 +176,8 @@ quests:
       - {type: item, item: "forbidden_arcanus:arcane_crystal_dust", count: 4}
 
   - id: forbidden_arcanus_mundabitur_dust
-    x: 1.5
-    y: 1
+    x: -4.25
+    y: 0
     dependencies: [poussiere]
     title: {fr: "La poudre de Mundabitur", en: "Mundabitur dust"}
     description:
@@ -194,9 +191,8 @@ quests:
       - {type: item, item: minecraft:phantom_membrane, count: 4}
 
   - id: rune
-    x: 4.5
-    y: -1
-    hidden_lines: [cristaux]
+    x: -1.25
+    y: -2
     dependencies: [cristaux]
     title: {fr: "Les runes", en: "Runes"}
     icon: forbidden_arcanus:rune
@@ -217,10 +213,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: piedestal
-    x: 11
-    y: 0
-    hidden_lines: [forbidden_arcanus_mundabitur_dust, poussiere]
+    x: 5.25
+    y: -1
     size: 2
+    hidden_lines: [forbidden_arcanus_mundabitur_dust, poussiere]
     dependencies: [forbidden_arcanus_mundabitur_dust, poussiere]
     title: {fr: "Piédestaux et rituels", en: "Pedestals and rituals"}
     icon: forbidden_arcanus:darkstone_pedestal
@@ -241,8 +237,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: ame
-    x: 6.5
-    y: -1
+    x: 0.75
+    y: -2
     hidden_lines: [forge]
     dependencies: [forge]
     title: {fr: "Âmes et extracteur", en: "Souls and extractor"}
@@ -264,9 +260,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: forbidden_arcanus_alliage_famille
-    x: 0.5
-    y: 9.75
-    hidden_lines: [ame]
+    x: 1.75
+    y: -2
     dependencies: [ame, magnetosphere:alliage]
     title: {fr: "Pépites et blocs d'alliage", en: "Alloy nuggets and blocks"}
     icon: gscore:resonance_alloy_block
@@ -282,8 +277,8 @@ quests:
       - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
 
   - id: forbidden_arcanus_alliage_famille_resonance_alloy_block
-    x: 1.5
-    y: 9.75
+    x: 2.75
+    y: -2
     dependencies: [forbidden_arcanus_alliage_famille]
     title: {fr: "Bloc d'alliage de résonance", en: "Resonance alloy block"}
     description:
@@ -301,9 +296,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: forbidden_arcanus_rituel_ignis
-    x: 3.5
-    y: 9.75
-    hidden_lines: [ame]
+    x: -0.25
+    y: -2
     dependencies: [ame, magnetosphere:alliage]
     title: {fr: "Le rituel d'Ignis", en: "The Ignis ritual"}
     description:
@@ -320,8 +314,8 @@ quests:
       - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
 
   - id: forbidden_arcanus_rituel_monstrosity
-    x: 4.5
-    y: 9.75
+    x: -0.25
+    y: -3
     dependencies: [forbidden_arcanus_rituel_ignis]
     title: {fr: "Le rituel de la Monstruosité", en: "The Monstrosity ritual"}
     description:
@@ -336,9 +330,8 @@ quests:
       - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
 
   - id: forbidden_arcanus_rituel_maledictus
-    x: 5
-    y: 0
-    hidden_lines: [forbidden_arcanus_rituel_ignis]
+    x: -0.75
+    y: -1
     dependencies: [forbidden_arcanus_rituel_ignis]
     title: {fr: "Le rituel de Maledictus", en: "The Maledictus ritual"}
     description:
@@ -353,12 +346,11 @@ quests:
       - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
 
   - id: forbidden_arcanus_rituel_gardien_ender
-    x: 1.5
-    y: 13.75
+    x: -2.25
+    y: -2
     hidden_lines: [forbidden_arcanus_rituel_maledictus]
     dependencies: [forbidden_arcanus_rituel_maledictus, eveil:decode]
     title: {fr: "Le rituel du Gardien de l'Ender", en: "The Ender Guardian ritual"}
-    size: 0.5
     description:
       fr:
         - "Le dernier rituel exige une forge de niveau 4 et l'âme du Gardien de l'Ender. C'est le plus coûteux en essences, et le seul qui demande d'avoir franchi l'éveil : un dernier doublement avant la synthèse."
@@ -371,8 +363,8 @@ quests:
       - {type: item, item: gscore:resonance_alloy_nugget, count: 3}
 
   - id: stella
-    x: 9
-    y: 0
+    x: 3.25
+    y: -1
     dependencies: [piedestal]
     optional: true
     title: {fr: "L'étoile éternelle", en: "The eternal stella"}
@@ -393,8 +385,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: orbe_xp
-    x: 2.5
-    y: -1
+    x: -3.25
+    y: -2
     dependencies: [forbidden_arcanus_dark_matter]
     optional: true
     title: {fr: "L'orbe d'expérience pétrifiée", en: "The xpetrified orb"}
@@ -416,8 +408,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: armure_tyr
-    x: 6
-    y: 2
+    x: 0.25
+    y: 1
     dependencies: [forbidden_arcanus_dragon_scale]
     optional: true
     title: {fr: "Armure de Tyr", en: "Tyr armour"}
@@ -441,8 +433,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: armure_draco
-    x: 7
-    y: 2
+    x: 1.25
+    y: 1
     hidden_lines: [forbidden_arcanus_dragon_scale]
     dependencies: [forbidden_arcanus_dragon_scale]
     optional: true
@@ -467,9 +459,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: orchidee
-    x: 2.5
-    y: 2
-    hidden_lines: [cristaux]
+    x: -3.25
+    y: 1
     dependencies: [cristaux]
     optional: true
     title: {fr: "L'orchidée jaune", en: "The yellow orchid"}
@@ -491,8 +482,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: etoile_sombre
-    x: 6
-    y: 0
+    x: 0.25
+    y: -1
     hidden_lines: [forge]
     dependencies: [forge, eveil:decode]
     optional: true
@@ -514,9 +505,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere5}
 
   - id: forbidden_arcanus_dragon_scale
-    x: 5
-    y: 2
-    hidden_lines: [rune]
+    x: -0.75
+    y: 1
+    hidden_lines: [rune, etoile_sombre]
     dependencies: [rune, etoile_sombre]
     title: {fr: "L'écaille de dragon", en: "The dragon scale"}
     description:
@@ -530,9 +521,8 @@ quests:
       - {type: item, item: minecraft:dragon_head}
 
   - id: forbidden_arcanus_scale_variants
-    x: 0.5
-    y: 11.75
-    hidden_lines: [forbidden_arcanus_dragon_scale]
+    x: -0.25
+    y: 2
     dependencies: [forbidden_arcanus_dragon_scale]
     title: {fr: "Écailles dorées, aquatiques et argentées", en: "Golden, aquatic and silver scales"}
     icon: forbidden_arcanus:golden_dragon_scale
@@ -548,8 +538,8 @@ quests:
       - {type: item, item: forbidden_arcanus:deorum_ingot, count: 4}
 
   - id: forbidden_arcanus_scale_variants_aquatic_dragon_scale
-    x: 1.5
-    y: 11.75
+    x: -1.25
+    y: 2
     dependencies: [forbidden_arcanus_scale_variants]
     title: {fr: "Écaille de dragon aquatique", en: "Aquatic dragon scale"}
     description:
@@ -567,8 +557,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: forbidden_arcanus_scale_variants_silver_dragon_scale
-    x: 2.5
-    y: 11.75
+    x: -0.25
+    y: 3
     dependencies: [forbidden_arcanus_scale_variants_aquatic_dragon_scale]
     title: {fr: "Écaille de dragon d'argent", en: "Silver dragon scale"}
     description:
@@ -586,8 +576,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: forbidden_arcanus_arcane_dragon_egg
-    x: 4.5
-    y: 1
+    x: -1.25
+    y: 0
+    hidden_lines: [forbidden_arcanus_mundabitur_dust, poussiere]
     dependencies: [forbidden_arcanus_dragon_scale, forbidden_arcanus_mundabitur_dust, poussiere]
     title: {fr: "L'œuf de dragon arcanique", en: "The arcane dragon egg"}
     description:
@@ -602,8 +593,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere5}
 
   - id: forbidden_arcanus_draco_arcanus_scepter
-    x: 6.5
-    y: 1
+    x: 0.75
+    y: 0
     dependencies: [etoile_sombre]
     title: {fr: "Sceptre Draco Arcanus", en: "Draco Arcanus scepter"}
     description:
@@ -621,8 +612,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: forbidden_arcanus_arcane_crystal_obelisk
-    x: 9.5
-    y: 1
+    x: 3.75
+    y: 0
     dependencies: [piedestal]
     title: {fr: "Obélisque de cristal arcanique", en: "Arcane crystal obelisk"}
     description:

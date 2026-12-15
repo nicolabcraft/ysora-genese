@@ -4,16 +4,17 @@ icon: exdeorum:oak_barrel
 order: 19
 title: {fr: "Divers", en: "Miscellaneous"}
 subtitle: {fr: "Petits mods utiles : stockage, confort, outils, cuisine", en: "Handy small mods: storage, comfort, tools, cooking"}
+default_quest_shape: square
 images:
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_stockage.png", x: -15.38, y: -6.93, width: 21.5, height: 16.35, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_fermes.png", x: 3.5, y: -6.93, width: 16.25, height: 16.35, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_cuisine.png", x: 18.88, y: -6.93, width: 14.5, height: 16.35, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_exploration.png", x: -23.75, y: 8.18, width: 10.5, height: 13.85, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_equipement.png", x: -12.62, y: 8.18, width: 11.75, height: 13.85, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_confort.png", x: -1.75, y: 8.18, width: 10, height: 13.85, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_machines.png", x: 8.5, y: 8.18, width: 10.5, height: 13.85, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_magie.png", x: 18.62, y: 8.18, width: 9.75, height: 13.85, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_divers_boss.png", x: 26.25, y: 8.18, width: 5.5, height: 13.85, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_stockage.png, x: -15.38, y: -6.93, width: 21.5, height: 16.35, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_fermes.png, x: 3.5, y: -6.93, width: 16.25, height: 16.35, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_cuisine.png, x: 18.88, y: -6.93, width: 14.5, height: 16.35, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_exploration.png, x: -23.75, y: 8.18, width: 10.5, height: 13.85, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_equipement.png, x: -12.62, y: 8.18, width: 11.75, height: 13.85, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_confort.png, x: -1.75, y: 8.18, width: 10, height: 13.85, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_machines.png, x: 8.5, y: 8.18, width: 10.5, height: 13.85, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_magie.png, x: 18.62, y: 8.18, width: 9.75, height: 13.85, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_divers_boss.png, x: 26.25, y: 8.18, width: 5.5, height: 13.85, order: -2}
 quests:
   - id: batterie
     x: 4.5
@@ -164,13 +165,13 @@ quests:
   - id: usine_cuisine
     x: 14.5
     y: -3.6
+    shape: gear
+    size: 1.5
     legacy: "agriculture:usine_cuisine"
     dependencies: [repas, agriculture:usine_ble]
     title: {fr: "Une cantine automatique", en: "An automatic canteen"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: farmersdelight:stove
-    shape: gear
-    size: 1.5
     optional: true
     description:
       fr:
@@ -230,13 +231,13 @@ quests:
   - id: livre_fer
     x: 15.5
     y: 7.4
+    shape: hexagon
+    size: 1.5
     legacy: "ames_sorts:livre_fer"
     dependencies: [ames_sorts:intro]
     title: {fr: "Le livre de fer", en: "The iron book"}
     subtitle: {fr: "Iron's Spells", en: "Iron's Spells"}
     icon: irons_spellbooks:iron_spell_book
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le premier livre de sorts d'&eIron's Spells&r se fait avec trois &echaînes&r, quatre &ecuirs&r et deux &epapiers&r. Il tient quelques sorts, s'équipe à l'emplacement d'accessoire dédié, et ouvre l'interface de lancer."
@@ -255,18 +256,18 @@ quests:
   - id: inscription
     x: 17
     y: 7.4
+    shape: octagon
     legacy: "ames_sorts:inscription"
     dependencies: [livre_fer]
     title: {fr: "La table d'inscription", en: "The inscription table"}
     icon: irons_spellbooks:inscription_table
-    shape: octagon
     description:
       fr:
-        - "Sur la grille : un &elivre&r à droite en haut, trois &edalles en bois&r au milieu, deux &eclôtures&r en bas. La table d'inscription grave les sorts d'un parchemin dans les emplacements du livre."
+        - "Un &elivre&r, trois &edalles en bois&r et deux &eclôtures&r à l'établi. La table d'inscription grave les sorts d'un parchemin dans les emplacements du livre."
         - ""
         - "Posez le livre, puis un parchemin de sort : le sort rejoint un emplacement. Vous pouvez en changer, mais un parchemin gravé est perdu. Chaque livre a un nombre fini d'emplacements : les orbes d'amélioration les augmentent."
       en:
-        - "In the grid: a &ebook&r top right, three &ewooden slabs&r in the middle, two &efences&r below. The inscription table engraves a scroll's spells into the book's slots."
+        - "A &ebook&r, three &ewooden slabs&r and two &efences&r at the crafting table. The inscription table engraves a scroll's spells into the book's slots."
         - ""
         - "Place the book, then a spell scroll: the spell joins a slot. You may swap them, but an engraved scroll is lost. Each book has a finite number of slots: upgrade orbs increase them."
     tasks:
@@ -361,12 +362,12 @@ quests:
   - id: essence
     x: 19.5
     y: 7.4
+    shape: octagon
     hidden_lines: [enclume]
     legacy: "ames_sorts:essence"
     dependencies: [encres, enclume]
     title: {fr: "L'essence arcanique", en: "Arcane essence"}
     icon: irons_spellbooks:arcane_essence
-    shape: octagon
     description:
       fr:
         - "L'&eessence arcanique&r est de la magie brute, solidifiée. Elle tombe des mages hostiles, des donjons, des ruines de la Résonance. Le Cœur vous en a déjà demandé seize ; l'enclume et l'alliage en voudront bien plus."
@@ -385,13 +386,13 @@ quests:
   - id: usine_essence
     x: 19.5
     y: 8.9
+    shape: gear
+    size: 1.5
     legacy: "ames_sorts:usine_essence"
     dependencies: [essence]
     title: {fr: "Une fonderie d'arcanes", en: "An arcane foundry"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: irons_spellbooks:arcane_ingot
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Un &elingot arcanique&r se fabrique avec huit essences autour d'un lingot de base. C'est l'ingrédient des armes, des armures et des recettes les plus rares du pack. À la main, seize lingots coûtent cent vingt-huit essences."
@@ -457,6 +458,8 @@ quests:
   - id: roi_mort
     x: 22
     y: 7.4
+    shape: diamond
+    size: 1.5
     hidden_lines: [cryomancien]
     legacy: "ames_sorts:roi_mort"
     dependencies: [pyromancien, cryomancien]
@@ -464,8 +467,6 @@ quests:
     title: {fr: "Le Roi Mort", en: "The Dead King"}
     subtitle: {fr: "Boss d'Iron's Spells", en: "Iron's Spells boss"}
     icon: irons_spellbooks:dead_king_phylactery
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Dans les catacombes, un seigneur qui n'a pas voulu partir. Le &eRoi Mort&r commande aux ossements et invoque des squelettes. Il laisse un &ephylactère&r : c'est ce qui le gardait ici."
@@ -490,7 +491,6 @@ quests:
     optional: true
     title: {fr: "La bibliothèque", en: "The library"}
     icon: apothic_enchanting:library
-    size: 0.5
     description:
       fr:
         - "La &ebibliothèque&r d'Apothic Enchanting range les enchantements et les monte au-delà du niveau 5. Les &etomes&r transmettent un enchantement précis à une pièce."
@@ -524,13 +524,13 @@ quests:
   - id: intro
     x: -3
     y: -3.1
+    shape: hexagon
+    size: 2
     legacy: "botany:intro"
     dependencies: [agriculture:serre]
     title: {fr: "Un champ dans un pot", en: "A field in a pot"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: botanypots:terracotta_botany_pot
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Un &epot botanique&r cultive une plante sur un bloc de terre, et la récolte tombe toute seule. Sur Ysora, où le sol est rare, c'est la serre la plus économe."
@@ -571,13 +571,13 @@ quests:
   - id: entonnoir
     x: -1
     y: -1.6
+    shape: gear
+    size: 1.5
     legacy: "botany:entonnoir"
     dependencies: [pot]
     title: {fr: "Le pot à entonnoir", en: "The hopper pot"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: botanypots:terracotta_hopper_botany_pot
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Le &epot à entonnoir&r pousse sa récolte vers un coffre. Une rangée de pots devient une usine."
@@ -609,13 +609,13 @@ quests:
   - id: entonnoir_elite
     x: -1
     y: -0.1
+    shape: gear
     hidden_lines: [paliers]
     legacy: "botany:entonnoir_elite"
     dependencies: [entonnoir, paliers, magnetosphere:processeur]
     title: {fr: "Un entonnoir de gamme élite", en: "An elite-grade hopper"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: botanypotstiers:elite_terracotta_hopper_botany_pot
-    shape: gear
     description:
       fr:
         - "Le pot à entonnoir existe aussi en &eélite&r : même récolte automatique, mais un multiplicateur et une vitesse plus hauts. Quatre d'entre eux au-dessus d'un coffre remplacent une dizaine de pots simples."
@@ -634,12 +634,12 @@ quests:
   - id: mega
     x: 2
     y: -3.1
+    shape: octagon
+    size: 1.5
     legacy: "botany:mega"
     dependencies: [paliers, eveil:decode]
     title: {fr: "L'amélioration méga", en: "The mega upgrade"}
     icon: botanypotstiers:mega_upgrade
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Au-dessus de l'élite, la &eamélioration méga&r : de la netherite, une pomme dorée enchantée et un &efragment décodé&r. C'est cher, c'est voulu : un pot méga est un investissement d'Éveil."
@@ -658,13 +658,12 @@ quests:
   - id: cire
     x: 0.5
     y: -2.1
+    shape: diamond
     legacy: "botany:cire"
     dependencies: [paliers]
     optional: true
     title: {fr: "Un pot ciré", en: "A waxed pot"}
     icon: botanypotstiers:elite_terracotta_waxed_botany_pot
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Un rayon de miel et un pot élite font un &epot ciré&r. La recette est dans JEI : le cirage se fait à l'établi, sans machine."
@@ -683,13 +682,13 @@ quests:
   - id: confort_intro
     x: -5
     y: 7.9
+    shape: hexagon
+    size: 2
     legacy: "confort:intro"
     dependencies: [naufrage:four]
     title: {fr: "Ce qui rend la vie douce", en: "What makes life gentle"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: comforts:sleeping_bag_white
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Rien d'indispensable ici. Mais une base où l'on dort bien, où l'on jette sans y penser, où l'on porte ses outils sur le dos, se garde plus longtemps."
@@ -1115,13 +1114,12 @@ quests:
   - id: ascenseur
     x: 0
     y: 6.9
+    shape: diamond
     legacy: "confort:ascenseur"
     dependencies: [cadres]
     optional: true
     title: {fr: "Un ascenseur de base", en: "A base elevator"}
     icon: elevatorid:elevator_white
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Les &eascenseurs&r se posent en colonne : sautez pour monter, accroupissez-vous pour descendre. Dans une base à plusieurs étages sous cloche, c'est plus sûr qu'une échelle."
@@ -1140,13 +1138,13 @@ quests:
   - id: cuisine_intro
     x: 16.5
     y: -6.6
+    shape: hexagon
+    size: 2
     legacy: "cuisine:intro"
     dependencies: [cuisine]
     title: {fr: "Manger autrement", en: "Eating differently"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: cookingforblockheads:cooking_table
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Des rations, des barres, de la spiruline : vous tenez. Mais l'équipage mange mieux quand la cuisine est belle. Ce chapitre réunit les mods de cuisine du pack."
@@ -1339,13 +1337,13 @@ quests:
   - id: croptopia
     x: 19.5
     y: -6.6
+    shape: gear
+    size: 1.5
     legacy: "cuisine:croptopia"
     dependencies: [table]
     title: {fr: "Les plats de Croptopia", en: "Croptopia dishes"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
     icon: croptopia:frying_pan
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "&eCroptopia&r ajoute des dizaines de cultures et de plats. La &epoêle&r, la &emarmite&r et la &epresse&r sont les trois ustensiles de base."
@@ -1398,13 +1396,13 @@ quests:
   - id: boulange
     x: 22.5
     y: -6.6
+    shape: octagon
+    size: 1.5
     legacy: "cuisine:boulange"
     dependencies: [croptopia]
     title: {fr: "De la farine au pain", en: "From flour to bread"}
     subtitle: {fr: "Croptopia", en: "Croptopia"}
     icon: croptopia:dough
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Le blé ne se mange pas cru. Le &emortier&r fait la farine, la farine fait la &epâte&r, et la pâte cuite à la poêle ou au four devient pizza, pain ou beignet."
@@ -1461,13 +1459,12 @@ quests:
   - id: cafe
     x: 22.5
     y: -5.1
+    shape: diamond
     legacy: "cuisine:cafe"
     dependencies: [boulange]
     optional: true
     title: {fr: "Un café pour la veille", en: "A coffee for the night watch"}
     icon: croptopia:coffee
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Les quarts de nuit sont longs sous les étoiles d'Ysora. Le &ecafé&r et le &ethé&r de Croptopia demandent des graines, de la patience et une marmite : de quoi occuper une serre."
@@ -1524,13 +1521,13 @@ quests:
   - id: cuisine_reseau
     x: 19.5
     y: -9.6
+    shape: octagon
+    size: 1.5
     legacy: "cuisine:cuisine_reseau"
     dependencies: [livre, stockage:interface_ae]
     title: {fr: "La cuisine en réseau", en: "The networked kitchen"}
     subtitle: {fr: "Applied Cooking", en: "Applied Cooking"}
     icon: appliedcooking:kitchen_station
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Quand les vivres dorment dans un réseau AE2, la &estation de cuisine&r d'Applied Cooking cuisine avec ce qu'il contient, sans qu'on sorte rien à la main. Le frigo devient un détail."
@@ -1608,13 +1605,13 @@ quests:
   - id: equipement_intro
     x: -17
     y: 6.9
+    shape: hexagon
+    size: 2
     legacy: "equipement:intro"
     dependencies: [naufrage:fer]
     title: {fr: "L'armurerie de la Méridienne", en: "The Meridian armory"}
     subtitle: {fr: "Équipement", en: "Gear"}
     icon: minecraft:iron_chestplate
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Le fer est là, et avec lui la question qu'on se pose toujours trop tard : &ede quoi vous défendrez-vous ?&r Ysora a ses ombres, ses bêtes, et bientôt ses gardiens. Il est temps de s'équiper avec méthode."
@@ -1815,12 +1812,12 @@ quests:
   - id: dust_usine
     x: -8.5
     y: 6.9
+    shape: hexagon
+    size: 1.5
     legacy: "equipement:dust_usine"
     dependencies: [reforge, socket]
     title: {fr: "La chaîne de poussière", en: "The dust chain"}
     icon: apotheosis:gem_dust
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Tailler, reforger, améliorer : tout consomme de la &epoussière de gemme&r, qui ne tombe que du démontage. Vous en aurez besoin par centaines, et la collecter à la main est un ennui à la chaîne."
@@ -1928,13 +1925,12 @@ quests:
   - id: armure_naga
     x: -17.5
     y: 12.9
+    shape: diamond
     legacy: "equipement:armure_naga"
     dependencies: [armure_sylve]
     optional: true
     title: {fr: "Écailles de Naga", en: "Naga scales"}
     icon: twilightforest:naga_chestplate
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Les &eécailles du Naga&r, ramassées sur le serpent de pierre, se cousent en plastron et en jambières. Légères, elles protègent moins que le métal de chevalier, mais elles ne pèsent presque rien."
@@ -1954,13 +1950,12 @@ quests:
   - id: epee_feu
     x: -17.5
     y: 10.9
+    shape: diamond
     legacy: "equipement:epee_feu"
     dependencies: [armure_sylve]
     optional: true
     title: {fr: "L'épée de feu", en: "The fiery sword"}
     icon: twilightforest:fiery_sword
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Le sang de l'Hydre, forgé en &elingot de feu&r, donne une épée qui enflamme ce qu'elle touche. Gardez-la pour les créatures de glace et de bois."
@@ -2021,13 +2016,13 @@ quests:
   - id: arsenal
     x: -15
     y: 11.9
+    shape: hexagon
+    size: 2
     hidden_lines: [dust_usine]
     legacy: "equipement:arsenal"
     dependencies: [armure5, dust_usine, industrie:railgun]
     title: {fr: "Arsenal complet", en: "Complete arsenal"}
     icon: minecraft:netherite_sword
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Armure d'ère, armes à distance, poussière en réserve, reliques en recherche : vous avez de quoi tenir. Les gardiens vous attendent."
@@ -2048,13 +2043,13 @@ quests:
   - id: explorateur_intro
     x: -27
     y: 6.9
+    shape: hexagon
+    size: 2
     legacy: "explorateur:intro"
     dependencies: [magnetosphere:tempetes]
     title: {fr: "Savoir où aller", en: "Knowing where to go"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: explorerscompass:explorerscompass
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Explorer Ysora à l'aveugle use le sac et les nerfs. Quelques outils changent ça : des boussoles qui cherchent, un scanneur qui voit à travers la roche, une carte qui se souvient."
@@ -2091,13 +2086,13 @@ quests:
   - id: caveau
     x: -25
     y: 8.4
+    shape: octagon
+    size: 1.5
     legacy: "explorateur:caveau"
     dependencies: [boussole]
     title: {fr: "Le caveau des Architectes", en: "The Architects' vault"}
     subtitle: {fr: "Un Gardien sous la roche", en: "A Warden under the rock"}
     icon: gscore:silent_glyph
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Réglez la &eboussole des structures&r sur le &eCaveau scellé&r : il y en a un tous les 2 500 blocs environ, sous un bouchon d'obsidienne de trois blocs. Il faut une pioche en diamant pour l'ouvrir."
@@ -2171,12 +2166,12 @@ quests:
   - id: modules
     x: -22
     y: 6.9
+    shape: gear
+    size: 1.5
     legacy: "explorateur:modules"
     dependencies: [scanneur]
     title: {fr: "Un module par cible", en: "One module per target"}
     icon: scannable:rare_ores_module
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Le scanneur ne voit que ce que ses &emodules&r savent chercher : minerais rares, coffres, créatures hostiles. Un module se glisse dans le scanneur, on active et on garde le bouton enfoncé."
@@ -2269,13 +2264,12 @@ quests:
   - id: chronon
     x: -25
     y: 4.9
+    shape: diamond
     legacy: "explorateur:chronon"
     dependencies: [tempad]
     optional: true
     title: {fr: "Les batteries du temps", en: "Time batteries"}
     icon: tempad:chronon_battery
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Le Tempad se recharge en &echronons&r. La &ebatterie de chronons&r tient plus de réserve, et l'amélioration de téléportation permet d'emmener un autre joueur avec vous."
@@ -2313,13 +2307,13 @@ quests:
   - id: fermes_intro
     x: -3
     y: -9.6
+    shape: hexagon
+    size: 2
     legacy: "fermes:intro"
     dependencies: [biosphere:bio]
     title: {fr: "Une ferme sans effort", en: "An effortless farm"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: mob_grinding_utils:spikes
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Quand les animaux reviennent, ils ne servent à rien si on court derrière. Mob Grinding Utils ramasse, tue et récolte à votre place."
@@ -2683,12 +2677,12 @@ quests:
   - id: important_message_regarding_the_hostile_neural
     x: 9.5
     y: 11.4
+    shape: gear
     legacy: "haute_technologie:important_message_regarding_the_hostile_neural"
     dependencies: [hostilenetworks:hnn_chambre]
     title: {fr: "Faire monter un modèle", en: "Raising a model"}
     subtitle: {fr: "Réseaux neuronaux : les niveaux", en: "Neural networks: tiers"}
     icon: architects_palette:hazard_sign
-    shape: gear
     description:
       fr:
         - "Un modèle de données naît défectueux. En tuant des créatures du type visé avec le Deep Learner dans l'inventaire, il passe au niveau basique, puis avancé, supérieur, et enfin conscient de lui-même."
@@ -2822,14 +2816,14 @@ quests:
   - id: choix
     x: 9
     y: 7.9
+    shape: hexagon
+    size: 1.5
     legacy: "logistique:choix"
     dependencies: [logistique:xnet, routeur]
     dependency_requirement: one
     title: {fr: "XNet ou routeur", en: "XNet or router"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: modularrouters:modular_router
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Les câbles XNet portent loin et trient bien ; les routeurs s'installent en deux gestes. Un seul chemin suffit pour continuer."
@@ -2867,13 +2861,13 @@ quests:
   - id: manteau_intro
     x: -27
     y: 11.65
+    shape: hexagon
+    size: 2
     legacy: "manteau:intro"
     dependencies: [magnetosphere:nether]
     title: {fr: "Plus de feu à explorer", en: "More fire to explore"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: infernalexp:glowlight_lantern
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Le Manteau d'Ysora ne se résume plus à de la lave et de la roche rouge. Infernal Expansion y ajoute des &ebiomes&r : champignons luminescents, caverne de basalte, forêt de cendre."
@@ -3032,13 +3026,12 @@ quests:
   - id: brasero
     x: -23.5
     y: 12.65
+    shape: diamond
     legacy: "manteau:brasero"
     dependencies: [soie]
     optional: true
     title: {fr: "Un feu qui ne meurt pas", en: "A fire that does not die"}
     icon: infernalexp:glowlight_campfire
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Le &efeu de camp luminescent&r éclaire une base du Manteau avec la lueur des champignons de là-bas. Posez-en un à chaque sas : on retrouve plus facilement son chemin au retour."
@@ -3053,14 +3046,14 @@ quests:
   - id: tamis_meca
     x: 4.75
     y: -3.1
+    shape: hexagon
+    size: 1.5
     legacy: "mecanique:tamis_meca"
     dependencies: [mecanique:courant_ca, mecanique:courant_ie]
     dependency_requirement: one
     title: {fr: "Le tamis mécanique", en: "The mechanical sieve"}
     subtitle: {fr: "Tutoriel : tamisage automatique", en: "Tutorial: automatic sifting"}
     icon: exdeorum:mechanical_sieve
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le &etamis mécanique&r d'&eEx Deorum&r tamise seul, jour et nuit. Mettez une &emaille&r dans son emplacement, du régolithe dans son entrée, de l'électricité par un câble. Les débris sortent dans un coffre ou une goulotte voisine."
@@ -3142,11 +3135,11 @@ quests:
   - id: sang_tome
     x: 15
     y: 11.15
+    shape: octagon
     legacy: "sang:tome"
     dependencies: [sang:intro]
     title: {fr: "Le tome d'alkahestrie", en: "The alkahestry tome"}
     icon: reliquary:alkahestry_tome
-    shape: octagon
     description:
       fr:
         - "Le &etome d'alkahestrie&r transmute la redstone et la poudre en quantités qui ne devraient pas exister. Reliquary commence par lui."
@@ -3166,7 +3159,6 @@ quests:
     optional: true
     title: {fr: "Reliques d'expédition", en: "Expedition relics"}
     icon: reliquary:mercy_cross
-    size: 0.5
     description:
       fr:
         - "La &ecroix de miséricorde&r, la &eplume angélique&r, le &emédaillon du héros&r : des reliques qui valent une sortie. Une à la fois."
@@ -3205,7 +3197,6 @@ quests:
     optional: true
     title: {fr: "Croix de la miséricorde", en: "Mercy cross"}
     icon: reliquary:mercy_cross
-    size: 0.5
     description:
       fr:
         - "La &ecroix de la miséricorde&r frappe les morts-vivants avec une force sacrée. Plus propre que l'épée de lumière, elle est une bonne arme de départ face aux zombies de nuit."
@@ -3316,6 +3307,7 @@ quests:
   - id: stockage_sac
     x: -17
     y: -8.1
+    hidden_lines: [coffre]
     legacy: "stockage:sac"
     dependencies: [coffre]
     title: {fr: "Un sac sur le dos", en: "A pack on your back"}
@@ -3425,6 +3417,8 @@ quests:
   - id: entrepot
     x: -22
     y: -4.6
+    shape: hexagon
+    size: 1.5
     hidden_lines: [tiroirs]
     legacy: "stockage:entrepot"
     dependencies: [coffre, tiroirs]
@@ -3432,8 +3426,6 @@ quests:
     title: {fr: "Coffre ou tiroir", en: "Chest or drawer"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: functionalstorage:storage_controller
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Les &ecoffres&r gardent tout, mais en vrac, avec une taille limitée. Les &etiroirs&r gardent un seul objet par case, mais énormément. Les premiers sont souples, les seconds sont des silos."
@@ -3513,14 +3505,14 @@ quests:
   - id: usine_entrepot
     x: -22
     y: -1.6
+    shape: hexagon
+    size: 1.5
     hidden_lines: [compacteur]
     legacy: "stockage:usine_entrepot"
     dependencies: [acier, compacteur]
     title: {fr: "L'entrepôt", en: "The warehouse"}
     subtitle: {fr: "Usine : un mur de tiroirs qui range seul", en: "Factory: a wall of drawers that stores on its own"}
     icon: functionalstorage:compacting_drawer
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Un entrepôt n'est pas un tas de lingots : c'est un mur de &etiroirs compacteurs&r qui avale ce qu'on lui apporte et le range sans qu'on y pense. Quatre tiroirs, deux améliorations de pile, et votre fer, votre cuivre et votre acier cessent de déborder des coffres."
@@ -3823,6 +3815,8 @@ quests:
   - id: logistique
     x: -18
     y: -1.6
+    shape: hexagon
+    size: 1.5
     hidden_lines: [laser_filtre]
     legacy: "stockage:logistique"
     dependencies: [pipez_fluide, laser_filtre]
@@ -3830,8 +3824,6 @@ quests:
     title: {fr: "Tuyau ou laser", en: "Pipe or laser"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: laserio:laser_connector_advanced
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "&ePipez&r : des tuyaux visibles, simples à comprendre, un par ressource. &eLaserIO&r : des connecteurs et des cartes, plus de réglages, moins de fouillis."
@@ -3850,9 +3842,9 @@ quests:
   - id: usine_tri
     x: -18
     y: -0.1
-    legacy: "stockage:usine_tri"
-    shape: ysora_console_hex
+    shape: hexagon
     size: 1.5
+    legacy: "stockage:usine_tri"
     dependencies: [logistique, magnetosphere:processeur]
     title: {fr: "Un flux qui ne s'arrête pas", en: "A flow that never stops"}
     subtitle: {fr: "Usine : améliorations de débit", en: "Factory: throughput upgrades"}
@@ -4433,7 +4425,6 @@ quests:
     dependencies: [ender]
     title: {fr: "La pochette d'Ender", en: "The Ender pouch"}
     subtitle: {fr: "Coffre portable", en: "Portable chest"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -4641,7 +4632,7 @@ quests:
   - id: ironfurnaces_million_furnace
     x: 8
     y: -9.6
-    hidden_lines: [fourneau_fer, ironfurnaces_copper_furnace, ironfurnaces_crystal_furnace, ironfurnaces_diamond_furnace, ironfurnaces_emerald_furnace, ironfurnaces_gold_furnace, ironfurnaces_obsidian_furnace]
+    hidden_lines: [ironfurnaces_copper_furnace, ironfurnaces_crystal_furnace, ironfurnaces_diamond_furnace, ironfurnaces_emerald_furnace, ironfurnaces_gold_furnace, fourneau_fer, ironfurnaces_obsidian_furnace]
     dependencies: [ironfurnaces_copper_furnace, ironfurnaces_crystal_furnace, ironfurnaces_diamond_furnace, ironfurnaces_emerald_furnace, ironfurnaces_gold_furnace, fourneau_fer, ironfurnaces_netherite_furnace, ironfurnaces_obsidian_furnace]
     title: {fr: "Le four arc-en-ciel", en: "The rainbow furnace"}
     description:

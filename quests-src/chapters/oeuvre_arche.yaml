@@ -2,17 +2,19 @@ id: oeuvre_arche
 group: oeuvres
 icon: gscore:green_ark
 order: 3
-layout: rows
 title: {fr: "L'Arche verte", en: "The Green Ark"}
 subtitle: {fr: "Huit clés de voûte, une graine, un arc de vie", en: "Eight keystones, one seed, an arch of life"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 1
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [biosphere:appareil]
     title: {fr: "L'Arche verte", en: "The Green Ark"}
     subtitle: {fr: "Grande œuvre de l'ère 3", en: "Great work of era 3"}
     icon: gscore:green_ark
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 61.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 1}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: -0.5
+    y: 0
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan de l'Arche", en: "The Ark's plan"}
     subtitle: {fr: "Huit clés, une graine", en: "Eight keystones, one seed"}
@@ -56,6 +59,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: pylones
+    x: -0.5
+    y: 1
     dependencies: [plan]
     title: {fr: "Huit pylônes", en: "Eight pylons"}
     subtitle: {fr: "Le même pylône qu'à l'ère 1", en: "The same pylon as in era 1"}
@@ -72,6 +77,8 @@ quests:
       - {type: "item", item: "gscore:carbon_filter", count: 4}
 
   - id: autel
+    x: 0.5
+    y: -1
     shape: octagon
     dependencies: [plan]
     title: {fr: "L'autel de la nature", en: "The nature altar"}
@@ -94,6 +101,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: aura
+    x: 1.5
+    y: -1
     dependencies: [autel]
     title: {fr: "Fer infusé et feuilles d'or", en: "Infused iron and gold leaves"}
     subtitle: {fr: "Seize et seize", en: "Sixteen and sixteen"}
@@ -111,6 +120,8 @@ quests:
       - {type: "item", item: "minecraft:gold_ingot", count: 4}
 
   - id: source
+    x: -1.5
+    y: 0
     shape: octagon
     dependencies: [plan]
     title: {fr: "Seize gemmes de source", en: "Sixteen source gems"}
@@ -129,6 +140,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: pots
+    x: -1.5
+    y: 1
     shape: octagon
     dependencies: [plan]
     title: {fr: "Seize pots de culture", en: "Sixteen growing pots"}
@@ -147,6 +160,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: piedestaux
+    x: -0.5
+    y: -1
     dependencies: [plan]
     title: {fr: "L'appareil et ses piédestaux", en: "The apparatus and its pedestals"}
     subtitle: {fr: "Huit offrandes à la fois", en: "Eight offerings at once"}
@@ -164,6 +179,9 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: cles
+    x: 0.5
+    y: 2
+    hidden_lines: [aura, source, pots, piedestaux]
     dependencies: [pylones, aura, source, pots, piedestaux]
     title: {fr: "Huit clés de voûte", en: "Eight keystones"}
     subtitle: {fr: "Huit compositions", en: "Eight compositions"}
@@ -180,6 +198,8 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: graine
+    x: -1.5
+    y: -1
     dependencies: [plan]
     title: {fr: "Une graine de biosphère", en: "One biosphere seed"}
     subtitle: {fr: "Le cœur vivant de l'Arche", en: "The Ark's living heart"}
@@ -196,6 +216,9 @@ quests:
       - {type: "item", item: "farmersdelight:rich_soil", count: 4}
 
   - id: oeuvre
+    x: 1.5
+    y: 2
+    hidden_lines: [graine]
     dependencies: [cles, graine]
     title: {fr: "Assembler l'Arche", en: "Assemble the Ark"}
     subtitle: {fr: "Huit clés autour d'une graine", en: "Eight keystones around a seed"}
@@ -220,11 +243,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:arche"}}
 
   - id: offrande
+    x: 2.5
+    y: 1
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir l'Arche au Cœur", en: "Offer the Ark to the Core"}
     subtitle: {fr: "Palier 4 : Magnétosphère", en: "Stage 4: Magnetosphere"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
     description:
       fr:
         - "L'Arche verte est l'un des ingrédients du palier Magnétosphère. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Magnétosphère)."
@@ -242,12 +267,14 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: journal
+    x: 2.5
+    y: 0
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : le vert", en: "VESTA log: the green"}
     subtitle: {fr: "Ce que la vie a répondu", en: "What life answered"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 3.&r"
@@ -265,7 +292,9 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: pot_hopper
-    size: 0.5
+    x: -2.5
+    y: 0
+    hidden_lines: [pots]
     dependencies: [pots]
     title: {fr: "Un pot à entonnoir", en: "A hopper pot"}
     icon: botanypots:terracotta_hopper_botany_pot
@@ -287,6 +316,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: generateur
+    x: 0.5
+    y: -2
     dependencies: [autel]
     title: {fr: "Un générateur de chênes", en: "An oak generator"}
     icon: naturesaura:oak_generator
@@ -306,7 +337,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: bocal
-    size: 0.5
+    x: -2.5
+    y: 1
     dependencies: [source]
     title: {fr: "Un bocal de source", en: "A source jar"}
     icon: ars_nouveau:source_jar

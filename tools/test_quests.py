@@ -159,6 +159,15 @@ class QuestTests(Helpers):
         q = quest("a", title=T("Un " + chr(0x2014) + " tiret", "Title"))
         self.assertError([chapter(quests_=[q])], "dash")
 
+    def test_ampersand_space_forbidden(self):
+        q = quest("a", title=T("Forbidden & Arcanus", "Title"))
+        self.assertError([chapter(quests_=[q])], "Invalid formatting")
+        q = quest("a", description=T(["Fin &"], ["End"]))
+        self.assertError([chapter(quests_=[q])], "Invalid formatting")
+        q = quest("a", title=T("&eJaune&r et &6or", "Title"))
+        _, errs = self.load([chapter(quests_=[q])])
+        self.assertFalse(errs, errs.items)
+
     def test_missing_group(self):
         self.assertError([chapter(group="zzz")], "unknown or missing group")
 
@@ -911,26 +920,31 @@ class DenseLayoutTests(Helpers):
         self.assertEqual((row["mode"], row["density"], row["nn"]), ("dense", 1.0, 1.0))
 
     # --- the real book ---------------------------------------------------------
-    def test_real_book_is_clean_and_dense_in_dense_mode(self):
+    def test_real_book_is_rvii_style(self):
+        """Livre réel au style Ragnamod VII (docs/outils/quetes-rvii-style.md) : positions écrites partout,
+        tuiles jointives (voisin le plus proche à une case), chapitre centré sur l'origine, formes de RVII."""
         import statistics
         import quests_layout as ql
         book, errs = quests.load(quests.DEFAULT_SRC, allow_todo=True)
         self.assertFalse(errs, errs.items)
-        dens, nns = [], []
+        nns = []
         for c in book.chapters:
-            if c["layout"]["mode"] == "manual":
-                continue
-            order = [q["id"] for q in c["quests"]]
+            self.assertEqual(c["layout"]["mode"], "manual", c["id"])
+            pos = c["layout"]["pos"]
             sizes = {q["id"]: float(q["raw"].get("size") or 1.0) for q in c["quests"]}
-            local = {q["id"]: [n for cc, n in q["dep_keys"] if cc == c["id"]] for q in c["quests"]}
-            pos, hidden = ql.dense_layout(order, local, sizes)
-            self.assertClean(order, local, sizes, pos, hidden)
             m = ql.measures(pos)
-            dens.append(m["density"])
             if m["nn"] is not None:
                 nns.append(m["nn"])
-        self.assertTrue(0.30 <= statistics.median(dens) <= 0.65, statistics.median(dens))
-        self.assertTrue(1.0 <= statistics.median(nns) <= 1.5, statistics.median(nns))
+            xs = [p[0] + k * sizes[q] / 2 for q, p in pos.items() for k in (-1, 1)]
+            ys = [p[1] + k * sizes[q] / 2 for q, p in pos.items() for k in (-1, 1)]
+            for im in c.get("images", []):
+                xs += [im["x"] - im["width"] / 2, im["x"] + im["width"] / 2]
+                ys += [im["y"] - im["height"] / 2, im["y"] + im["height"] / 2]
+            self.assertLessEqual(abs(min(xs) + max(xs)) / 2, 0.25, f"{c['id']} : pas centré en x")
+            self.assertLessEqual(abs(min(ys) + max(ys)) / 2, 0.25, f"{c['id']} : pas centré en y")
+            for q in c["quests"]:
+                self.assertNotIn(q["raw"].get("shape"), ("ysora_console", "ysora_console_hex"), (c["id"], q["id"]))
+        self.assertTrue(1.0 <= statistics.median(nns) <= 1.25, statistics.median(nns))
 
 
 class StyleTests(unittest.TestCase):

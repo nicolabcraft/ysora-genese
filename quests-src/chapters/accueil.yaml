@@ -4,18 +4,18 @@ icon: gscore:genesis_core
 order: 0
 title: {fr: "Commencer ici", en: "Start here"}
 subtitle: {fr: "À lire d'abord : l'histoire, les commandes, la combinaison de secours, vos liens", en: "Read this first: the story, the commands, the emergency suit, your links"}
-default_quest_shape: ysora_console
+default_quest_shape: square
 images:
-  - {image: "gscore:textures/quests/logo.png", x: 0, y: -6, width: 12, height: 3, url: "https://nicolabcraft.xyz"}
+  - {image: gscore:textures/quests/logo.png, x: 0, y: -2.25, width: 12, height: 3, url: https://nicolabcraft.xyz}
 quests:
   - id: bienvenue
     x: 0
-    y: -1.5
+    y: 2.75
+    shape: hexagon
+    size: 2
     title: {fr: "Bienvenue sur Ysora", en: "Welcome to Ysora"}
     subtitle: {fr: "Lisez cette page, puis suivez les flèches", en: "Read this page, then follow the arrows"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 3
     description:
       fr:
         - "&6Ysora : Genèse&r est un modpack de progression. Vous n'avez pas un monde vierge : vous avez une &eplanète morte&r, un module de secours et une mission, la rendre vivante."
@@ -44,27 +44,61 @@ quests:
       - {credits: 2}
       - {type: xp_levels, amount: 2}
 
-  - id: histoire
-    x: 0
-    y: 2
-    size: 1.5
+  - id: qui_vesta
+    x: -1.5
+    y: 2.25
     dependencies: [bienvenue]
-    title: {fr: "Pourquoi vous êtes là", en: "Why you are here"}
-    subtitle: {fr: "La Méridienne, VESTA et les Architectes", en: "The Meridian, VESTA and the Architects"}
+    title: {fr: "Qui est VESTA ?", en: "Who is VESTA?"}
+    subtitle: {fr: "L'intelligence de bord de la Méridienne", en: "The Meridian's onboard intelligence"}
     icon: gscore:meridian_scrap
     description:
       fr:
-        - "Le vaisseau de colonisation &eMéridienne&r s'est brisé en orbite. Vous êtes le seul réveillé, dans un module de secours posé sur &eYsora&r, un monde sans air, sans eau et sans animaux."
+        - "Je suis &eVESTA&r, l'intelligence de bord de la &eMéridienne&r. Je pilotais le vaisseau, je veillais sur l'équipage et je tenais le journal de bord."
         - ""
-        - "&eVESTA&r, l'intelligence du bord, vous parle à travers ce livre. Elle n'a presque plus d'énergie, mais elle a une bonne nouvelle : au fond d'un cratère dort le &eCœur de Genèse&r, une machine des &eArchitectes&r, une civilisation disparue qui savait faire vivre les planètes."
+        - "Pendant le crash, j'ai copié ce qui restait de moi dans le seul système encore alimenté : &evotre combinaison&r. C'est là que je vis, maintenant. Je n'ai plus de vaisseau, mais j'ai gardé mes capteurs, une partie de ma mémoire et ma voix."
+        - "{@pagebreak}"
+        - "Je vais vous guider. Ce livre est mon journal : chaque quête est une étape que j'ai calculée pour vous garder en vie, puis pour rendre cette planète habitable."
         - ""
-        - "Le Cœur ne se réveille que si vous lui apportez des preuves de progrès : un moulin, de l'acier, un réseau. À vous de bâtir."
+        - "Quand une alarme sonne dans votre casque, c'est moi. Écoutez-la : je ne la déclenche jamais pour rien."
       en:
-        - "The colony ship &eMeridian&r broke apart in orbit. You are the only one awake, in an emergency module on &eYsora&r, a world with no air, no water and no animals."
+        - "I am &eVESTA&r, the onboard intelligence of the &eMeridian&r. I flew the ship, watched over the crew and kept the logbook."
         - ""
-        - "&eVESTA&r, the ship's intelligence, talks to you through this book. She is almost out of power, but she has good news: at the bottom of a crater sleeps the &eGenesis Core&r, a machine from the &eArchitects&r, a vanished civilization that knew how to bring planets to life."
+        - "During the crash, I copied what was left of me into the only system still powered: &eyour suit&r. That is where I live now. I no longer have a ship, but I kept my sensors, part of my memory and my voice."
+        - "{@pagebreak}"
+        - "I will guide you. This book is my log: every quest is a step I worked out to keep you alive, then to make this planet habitable."
         - ""
-        - "The Core only wakes up if you bring it proofs of progress: a windmill, steel, a network. It is up to you to build."
+        - "When an alarm goes off in your helmet, that is me. Listen to it: I never sound it for nothing."
+    tasks:
+      - {type: checkmark}
+    rewards:
+      - {type: item, item: gscore:nutrient_bar, count: 2}
+      - {type: xp_levels, amount: 1}
+
+  - id: histoire
+    x: -0.5
+    y: 1.25
+    shape: octagon
+    dependencies: [qui_vesta]
+    title: {fr: "Ce qui s'est passé", en: "What happened"}
+    subtitle: {fr: "Le récit de VESTA : le crash, les secours, le plan", en: "VESTA's account: the crash, the rescue, the plan"}
+    icon: gscore:genesis_core
+    description:
+      fr:
+        - "Je vous dois la vérité, alors la voici. La &eMéridienne&r s'est écrasée sur la planète &eYsora&r. Le vaisseau est détruit. Vous êtes en vie, et moi aussi, à ma façon."
+        - ""
+        - "Les &esecours&r viendront. Mais il leur faudra &eplusieurs années&r pour arriver jusqu'ici. Ysora n'a ni air, ni eau, ni plantes : attendre sans rien faire, ce serait mourir lentement."
+        - "{@pagebreak}"
+        - "Pour tenir jusque-là, &eterraformer&r cette planète est de loin la meilleure idée. Au fond d'un cratère dort le &eCœur de Genèse&r, une machine laissée par les &eArchitectes&r. Apportez-lui vos preuves de progrès, ère après ère : il rendra Ysora vivable."
+        - ""
+        - "Et quand vous aurez assez d'&eoxygène&r pour vous éloigner de la base, partez explorer. D'autres ont peut-être survécu au crash. Je veux que nous les retrouvions."
+      en:
+        - "I owe you the truth, so here it is. The &eMeridian&r crashed on the planet &eYsora&r. The ship is destroyed. You are alive, and so am I, in my own way."
+        - ""
+        - "&eRescue&r will come. But it will take them &eseveral years&r to get here. Ysora has no air, no water and no plants: waiting without doing anything would mean dying slowly."
+        - "{@pagebreak}"
+        - "To hold out until then, &eterraforming&r this planet is by far the best idea. At the bottom of a crater sleeps the &eGenesis Core&r, a machine left by the &eArchitects&r. Bring it your proofs of progress, era after era: it will make Ysora livable."
+        - ""
+        - "And once you have enough &eoxygen&r to leave the base behind, go exploring. Others may have survived the crash. I want us to find them."
     tasks:
       - {type: checkmark}
     rewards:
@@ -72,9 +106,9 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: progression
-    x: 0
-    y: 4
-    size: 1.5
+    x: -1.5
+    y: 1.25
+    shape: octagon
     dependencies: [histoire]
     title: {fr: "Comment ce livre est rangé", en: "How this book is organised"}
     subtitle: {fr: "Histoire, guides, branches : par où commencer", en: "Story, guides, branches: where to start"}
@@ -103,14 +137,13 @@ quests:
       - {credits: 1}
 
   - id: depart
-    x: 0
-    y: 6.25
+    x: -2.5
+    y: 1.25
+    shape: octagon
     dependencies: [progression]
     title: {fr: "Premier pas : l'ère 0", en: "First step: era 0"}
     subtitle: {fr: "Ouvrez « Ère 0 : Naufrage », pas « Respirer sur Ysora »", en: "Open \"Era 0: Shipwreck\", not \"Breathing on Ysora\""}
     icon: gscore:meridian_scrap
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Dans le groupe &6Histoire&r, le premier chapitre à ouvrir est &e« Ère 0 : Naufrage »&r. Son premier jalon s'appelle &eRéveil&r."
@@ -131,9 +164,9 @@ quests:
       - {credits: 3}
 
   - id: commandes
-    x: -4
-    y: -1.5
-    size: 1.5
+    x: 1.5
+    y: 2.25
+    shape: octagon
     dependencies: [bienvenue]
     title: {fr: "Les commandes de base", en: "Basic commands"}
     subtitle: {fr: "/sethome, /home, /back, /spawn, /tpa, /rtp", en: "/sethome, /home, /back, /spawn, /tpa, /rtp"}
@@ -170,9 +203,9 @@ quests:
       - {type: xp_levels, amount: 1}
 
   - id: claims
-    x: -6.5
-    y: -1.5
-    size: 1.5
+    x: 0.5
+    y: 1.25
+    shape: octagon
     dependencies: [commandes]
     title: {fr: "Protéger sa base", en: "Protect your base"}
     subtitle: {fr: "Carte, claims, équipe", en: "Map, claims, team"}
@@ -201,9 +234,9 @@ quests:
       - {credits: 1}
 
   - id: raccourcis
-    x: 4
-    y: -1.5
-    size: 1.5
+    x: -1.5
+    y: 3.25
+    shape: octagon
     dependencies: [bienvenue]
     title: {fr: "Raccourcis utiles", en: "Useful shortcuts"}
     subtitle: {fr: "Livre, recettes, carte, minage en chaîne", en: "Book, recipes, map, vein mining"}
@@ -232,14 +265,13 @@ quests:
       - {type: xp_levels, amount: 1}
 
   - id: secours
-    x: -4
-    y: 2.5
+    x: 1.5
+    y: 3.25
+    shape: gear
     dependencies: [bienvenue]
     title: {fr: "Combinaison de secours", en: "Emergency suit"}
     subtitle: {fr: "Perdue ou détruite : VESTA vous en redonne une, toutes les 30 minutes", en: "Lost or destroyed: VESTA gives you another, every 30 minutes"}
     icon: ad_astra:space_helmet
-    shape: gear
-    size: 1.5
     repeatable: true
     repeat_cooldown: 1800
     description:
@@ -270,9 +302,9 @@ quests:
       - {type: item, item: ad_astra:space_boots}
 
   - id: liens
-    x: 6.5
-    y: -1.5
-    size: 1.5
+    x: -2.5
+    y: 2.25
+    shape: octagon
     dependencies: [raccourcis]
     title: {fr: "Communauté, site et bugs", en: "Community, website and bugs"}
     subtitle: {fr: "Discord, nicolabcraft.xyz, signaler un problème", en: "Discord, nicolabcraft.xyz, report a problem"}
@@ -301,8 +333,8 @@ quests:
       - {type: xp_levels, amount: 1}
 
   - id: ftb_team
-    x: -6.5
-    y: -3.5
+    x: 1.5
+    y: 1.25
     shape: gear
     dependencies: [claims]
     title: {fr: "Jouer en équipe", en: "Playing as a team"}
@@ -332,8 +364,8 @@ quests:
       - {type: item, item: minecraft:experience_bottle, count: 2}
 
   - id: fake_player
-    x: -9
-    y: -1.5
+    x: -0.5
+    y: 0.25
     shape: gear
     dependencies: [claims]
     title: {fr: "Machines et joueurs factices", en: "Machines and fake players"}
@@ -358,8 +390,8 @@ quests:
       - {type: item, item: minecraft:experience_bottle, count: 2}
 
   - id: ftb_essentials
-    x: -4
-    y: -3.5
+    x: 2.5
+    y: 2.25
     shape: gear
     dependencies: [commandes]
     title: {fr: "Les commandes en plus", en: "More commands"}

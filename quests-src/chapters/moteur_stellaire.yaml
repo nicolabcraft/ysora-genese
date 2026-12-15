@@ -2,20 +2,22 @@ id: moteur_stellaire
 group: histoire
 icon: gscore:stellar_engine_core
 order: 8
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title:
   fr: "Ère finale : le Moteur"
   en: "Final era: the Engine"
 subtitle:
   fr: "Rallumer l'étoile d'Ysora"
   en: "Relight Ysora's star"
+default_quest_shape: square
 quests:
   - id: etoile
+    x: 1.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [synthese:suite]
     title: {fr: "L'étoile qui faiblit", en: "The fading star"}
     icon: minecraft:nether_star
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "J'ai enfin décodé la dernière archive des Architectes. Leur soleil ne s'est pas éteint de vieillesse : quelque chose le vide de son énergie, lentement, depuis des millénaires. Ils l'appelaient le &5Silence&r."
@@ -36,6 +38,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: socle
+    x: 0
+    y: 0
     shape: hexagon
     dependencies: [etoile]
     title: {fr: "Le socle", en: "The base"}
@@ -58,6 +62,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau1
+    x: 0
+    y: 1
     shape: octagon
     dependencies: [socle]
     title: {fr: "Premier anneau", en: "First ring"}
@@ -78,6 +84,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau2
+    x: -1
+    y: 1
     dependencies: [anneau1]
     title: {fr: "Deuxième anneau", en: "Second ring"}
     icon: gscore:stellar_ring
@@ -97,6 +105,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau3
+    x: -2
+    y: 0
     dependencies: [anneau2]
     title: {fr: "Troisième anneau : l'Aube", en: "Third ring: the Dawn"}
     icon: gscore:stellar_ring
@@ -115,6 +125,8 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: anneau4
+    x: -2
+    y: 1
     shape: octagon
     dependencies: [anneau3]
     title: {fr: "Quatrième anneau", en: "Fourth ring"}
@@ -135,11 +147,12 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: anneau5
+    x: -3
+    y: 0
+    shape: octagon
     dependencies: [anneau4, oeuvre_reacteur:oeuvre]
     title: {fr: "Cinquième anneau : la Faille", en: "Fifth ring: the Rift"}
     icon: gscore:stellar_ring
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Huit noyaux de Synthèse, quatre noyaux chaotiques, seize étoiles du Nether, huit Clés de Porte et un Réacteur-Cœur (grande œuvre de l'ère 6). Le dernier anneau ne vise pas l'étoile : il vise ce qui la vide."
@@ -156,6 +169,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: silence
+    x: -2
+    y: -1
     dependencies: [anneau5]
     title: {fr: "Le Silence", en: "The Silence"}
     icon: gscore:silent_stone
@@ -174,6 +189,8 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: preparation
+    x: -1
+    y: -1
     dependencies: [silence]
     title: {fr: "Se préparer", en: "Prepare"}
     subtitle: {fr: "Le combat final se joue à plusieurs", en: "The final fight is a team effort"}
@@ -195,6 +212,8 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: offrande
+    x: 0
+    y: -1
     dependencies: [preparation]
     title: {fr: "L'offrande", en: "The offering"}
     icon: gscore:synthesis_core
@@ -213,11 +232,12 @@ quests:
       - {type: item, item: minecraft:golden_apple, count: 8}
 
   - id: coeur_silence
+    x: 1
+    y: -2
+    shape: gear
     dependencies: [offrande]
     title: {fr: "Le Cœur du Silence", en: "The Heart of the Silence"}
     icon: gscore:star_heart
-    shape: gear
-    size: 2
     description:
       fr:
         - "Vainquez le Cœur du Silence."
@@ -234,11 +254,13 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: fin
+    x: 2.5
+    y: -1.5
+    shape: hexagon
+    size: 2
     dependencies: [coeur_silence]
     title: {fr: "L'étoile rallumée", en: "The star relit"}
     icon: gscore:star_heart
-    shape: ysora_console_hex
-    size: 2.5
     description:
       fr:
         - "Le soleil d'Ysora brûle de nouveau. Les tempêtes ne reviendront pas."
@@ -259,6 +281,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: retour_silence
+    x: 3
+    y: 0
     dependencies: [fin]
     repeatable: true
     title: {fr: "Le Silence se reforme", en: "The Silence reforms"}
@@ -280,8 +304,9 @@ quests:
       - {type: xp_levels, amount: 20}
 
   - id: salle
+    x: 1
+    y: -1
     shape: octagon
-    size: 1.5
     dependencies: [socle]
     title: {fr: "La salle de contrôle", en: "The control room"}
     subtitle: {fr: "Lumière et liaisons", en: "Light and links"}
@@ -305,6 +330,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: servos
+    x: -1
+    y: 0
     dependencies: [socle]
     title: {fr: "Seize servo-actionneurs", en: "Sixteen servo actuators"}
     icon: gscore:servo_actuator
@@ -324,6 +351,8 @@ quests:
       - {credits: 2}
 
   - id: polonium
+    x: 1
+    y: 2
     dependencies: [anneau1]
     title: {fr: "Seize pastilles de polonium", en: "Sixteen polonium pellets"}
     icon: mekanism:pellet_polonium
@@ -343,6 +372,8 @@ quests:
       - {credits: 2}
 
   - id: noyaux_chaotiques
+    x: -3
+    y: 1
     dependencies: [anneau4]
     title: {fr: "Quatre noyaux chaotiques", en: "Four chaotic cores"}
     icon: draconicevolution:chaotic_core

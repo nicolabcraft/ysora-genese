@@ -2,18 +2,20 @@ id: oritech
 group: technologie
 icon: oritech:energy_pipe
 order: 20
-layout: rows
 title: {fr: "Oritech", en: "Oritech"}
 subtitle: {fr: "Machines lourdes et accélérateur", en: "Heavy machines and the accelerator"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: 1.5
+    y: 2
+    shape: hexagon
+    size: 2
     legacy: "haute_technologie:intro"
     dependencies: [magnetosphere:tempetes]
     title: {fr: "Au-delà du métal", en: "Beyond metal"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: oritech:atomic_forge_block
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Le champ magnétique tient. Les électroniques fines n'ont plus peur du soleil, et avec elles reviennent des machines que les Méridiens n'avaient fait que rêver. Ce chapitre est l'étagère du haut."
@@ -38,6 +40,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: or_pulv
+    x: 0
+    y: 1.5
     legacy: "haute_technologie:or_pulv"
     dependencies: [intro]
     title: {fr: "Premières machines Oritech", en: "First Oritech machines"}
@@ -58,6 +62,8 @@ quests:
       - {type: item, item: oritech:energy_pipe, count: 8}
 
   - id: or_pulv_foundry_block
+    x: 0
+    y: 2.5
     dependencies: [or_pulv]
     title: {fr: "La fonderie", en: "The foundry"}
     description:
@@ -75,6 +81,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_energie
+    x: 1
+    y: 0.5
     legacy: "haute_technologie:or_energie"
     dependencies: [or_pulv]
     title: {fr: "Le courant d'Oritech", en: "Oritech power"}
@@ -95,6 +103,8 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: or_energie_small_storage_block
+    x: 2
+    y: 0.5
     dependencies: [or_energie]
     title: {fr: "Stockage d'énergie portable", en: "Portable energy storage"}
     description:
@@ -112,6 +122,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_energie_energy_pipe
+    x: 3
+    y: 1.5
     dependencies: [or_energie_small_storage_block]
     title: {fr: "Câble d'énergie", en: "Energy cable"}
     description:
@@ -129,6 +141,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_addons
+    x: 0
+    y: 0.5
     legacy: "haute_technologie:or_addons"
     dependencies: [or_energie]
     title: {fr: "Les modules", en: "The addons"}
@@ -149,6 +163,8 @@ quests:
       - {type: item, item: oritech:machine_speed_addon}
 
   - id: or_addons_machine_efficiency_addon
+    x: -1
+    y: 1.5
     dependencies: [or_addons]
     title: {fr: "Module d'efficacité", en: "Efficiency addon"}
     description:
@@ -166,6 +182,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_addons_machine_yield_addon
+    x: -1
+    y: 2.5
     dependencies: [or_addons_machine_efficiency_addon]
     title: {fr: "Module de rendement", en: "Yield addon"}
     description:
@@ -183,6 +201,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_addons_machine_extender
+    x: -2
+    y: 1.5
     dependencies: [or_addons_machine_yield_addon]
     title: {fr: "Extension de machine", en: "Machine addon extender"}
     description:
@@ -200,6 +220,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_centrifugeuse
+    x: 1
+    y: -0.5
     legacy: "haute_technologie:or_centrifugeuse"
     dependencies: [or_addons]
     title: {fr: "La centrifugeuse", en: "The centrifuge"}
@@ -220,6 +242,8 @@ quests:
       - {type: item, item: chemlib:iron, count: 8}
 
   - id: or_centrifugeuse_cooler_block
+    x: 2
+    y: -0.5
     dependencies: [or_centrifugeuse]
     title: {fr: "Refroidisseur industriel", en: "Industrial chiller"}
     description:
@@ -237,14 +261,15 @@ quests:
       - {type: xp, amount: 15}
 
   - id: matiere
+    x: 0
+    y: -0.5
+    shape: octagon
     legacy: "haute_technologie:matiere"
     dependencies: [or_centrifugeuse, alchimie:al_dissolveur]
     dependency_requirement: one
     title: {fr: "Séparer la matière", en: "Separating matter"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: oritech:centrifuge_block
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "&eOritech&r sépare avec une centrifugeuse : concrète, lente, efficace sur les poudres. &eAlchemistry&r sépare avec un dissolveur : plus abstrait, il vous rend des éléments chimiques que vous recomposerez ailleurs."
@@ -261,6 +286,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: or_assembleur
+    x: -1
+    y: 0.5
     legacy: "haute_technologie:or_assembleur"
     dependencies: [matiere]
     title: {fr: "L'assembleur d'Oritech", en: "The Oritech assembler"}
@@ -281,6 +308,8 @@ quests:
       - {type: item, item: oritech:magnetic_coil, count: 4}
 
   - id: or_assembleur_processing_unit
+    x: -2
+    y: 0.5
     dependencies: [or_assembleur]
     title: {fr: "Unité de traitement", en: "Processing unit"}
     description:
@@ -298,6 +327,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_atome
+    x: -1
+    y: -0.5
     legacy: "haute_technologie:or_atome"
     dependencies: [or_assembleur]
     title: {fr: "La forge atomique", en: "The atomic forge"}
@@ -319,6 +350,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: or_atome_laser_arm_block
+    x: 0
+    y: -1.5
     dependencies: [or_atome]
     title: {fr: "Bras laser enderique", en: "Enderic laser arm"}
     description:
@@ -336,13 +369,14 @@ quests:
       - {type: xp, amount: 15}
 
   - id: or_usine
+    x: -2
+    y: -0.5
+    shape: octagon
     legacy: "haute_technologie:or_usine"
     dependencies: [or_atome]
     title: {fr: "La chaîne d'unités", en: "The unit chain"}
     subtitle: {fr: "Usine : 32 unités et 16 supraconducteurs", en: "Factory: 32 units and 16 superconductors"}
     icon: oritech:processing_unit
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Trente-deux &eunités de traitement&r et seize &esupraconducteurs&r. Chaque unité demande plusieurs étapes (fil, silicium, résine), chaque supraconducteur une forge et un refroidissement. À la main, vous perdriez la journée."
@@ -362,6 +396,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: or_usine_superconductor
+    x: -3
+    y: 0.5
     dependencies: [or_usine]
     title: {fr: "Supraconducteur", en: "Superconductor"}
     description:
@@ -379,13 +415,15 @@ quests:
       - {type: xp, amount: 15}
 
   - id: convergence
+    x: -1.5
+    y: -2
+    shape: hexagon
+    size: 2
     legacy: "haute_technologie:convergence"
     dependencies: [or_usine, nuclearcraft:fusion, nuclearcraft:nc_usine, hostilenetworks:hnn_usine, draconic_evolution:de_reacteur]
     title: {fr: "Convergence", en: "Convergence"}
     subtitle: {fr: "Fin de la branche", en: "End of the branch"}
     icon: gscore:synthesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Vous avez monté cinq arsenaux : des machines qui s'améliorent, des éléments qui se recomposent, des particules qui se heurtent, des créatures qu'on simule, un dragon qu'on a fini par comprendre."

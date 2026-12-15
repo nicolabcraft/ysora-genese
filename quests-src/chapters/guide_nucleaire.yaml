@@ -2,18 +2,19 @@ id: guide_nucleaire
 group: guides
 icon: mekanismgenerators:fission_reactor_casing
 order: 1
-layout: rows
 title: {fr: "Le nucléaire pas à pas", en: "Nuclear step by step"}
 subtitle: {fr: "Du minerai d'uranium au réacteur de fission de Mekanism, avec les règles de sécurité", en: "From uranium ore to the Mekanism fission reactor, with safety rules"}
-default_quest_shape: ysora_console
+default_quest_shape: square
 quests:
   - id: intro
+    x: 2.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [magnetosphere:tempetes]
     title: {fr: "L'atome, mode d'emploi", en: "The atom, a user guide"}
     subtitle: {fr: "Ce que fait un réacteur et ce qu'il demande", en: "What a reactor does and what it asks"}
     icon: mekanismgenerators:fission_reactor_casing
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Un réacteur à fission de &eMekanism&r brûle du &ecombustible fissile&r et chauffe de l'eau : l'eau devient de la &evapeur&r, la vapeur fait tourner une &eturbine&r, la turbine fait du courant. Peu de blocs, énormément d'énergie."
@@ -42,6 +43,8 @@ quests:
       - {credits: 3}
 
   - id: protection
+    x: 1
+    y: 0
     dependencies: [intro]
     title: {fr: "S'équiper contre les rayons", en: "Gear up against radiation"}
     subtitle: {fr: "Tenue de protection, compteur Geiger, dosimètre", en: "Protective suit, Geiger counter, dosimeter"}
@@ -70,6 +73,8 @@ quests:
       - {credits: 2}
 
   - id: gateau
+    x: 1
+    y: 1
     dependencies: [protection]
     title: {fr: "Étape 1 : le gâteau jaune", en: "Step 1: yellowcake"}
     subtitle: {fr: "Lingot d'uranium, chambre d'enrichissement", en: "Uranium ingot, enrichment chamber"}
@@ -97,6 +102,8 @@ quests:
       - {credits: 2}
 
   - id: fluor
+    x: 0
+    y: 0
     dependencies: [gateau]
     title: {fr: "Étape 2 : l'acide fluorhydrique", en: "Step 2: hydrofluoric acid"}
     subtitle: {fr: "Fluorite et acide sulfurique", en: "Fluorite and sulfuric acid"}
@@ -117,6 +124,8 @@ quests:
       - {credits: 2}
 
   - id: hexafluorure
+    x: 0
+    y: 1
     dependencies: [fluor]
     title: {fr: "Étape 3 : l'hexafluorure d'uranium", en: "Step 3: uranium hexafluoride"}
     subtitle: {fr: "L'infuseur chimique mélange les deux gaz", en: "The chemical infuser blends the two gases"}
@@ -138,6 +147,8 @@ quests:
       - {credits: 2}
 
   - id: centrifugeuse
+    x: -1
+    y: 0
     dependencies: [hexafluorure]
     title: {fr: "Étape 4 : la centrifugeuse isotopique", en: "Step 4: the isotopic centrifuge"}
     subtitle: {fr: "Hexafluorure, puis combustible fissile", en: "Hexafluoride, then fissile fuel"}
@@ -158,6 +169,8 @@ quests:
       - {credits: 3}
 
   - id: plan
+    x: -1
+    y: 1
     dependencies: [centrifugeuse]
     title: {fr: "Étape 5 : le plan du réacteur", en: "Step 5: the reactor blueprint"}
     subtitle: {fr: "Un cube de 5 x 5 x 6 avec une colonne centrale", en: "A 5 x 5 x 6 cube with a central column"}
@@ -188,12 +201,13 @@ quests:
       - {credits: 2}
 
   - id: construire
+    x: -2
+    y: 0
+    shape: gear
     dependencies: [plan]
     title: {fr: "Étape 6 : construire le réacteur", en: "Step 6: build the reactor"}
     subtitle: {fr: "Coques, ports, adaptateur, assemblages, tige", en: "Casings, ports, adapter, assemblies, rod"}
     icon: mekanismgenerators:control_rod_assembly
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Pour le plan de 5 x 5 x 6, il faut &e111 coques&r, &e2 ports&r, &e1 adaptateur logique&r, &e3 assemblages de combustible&r et &e1 tige de contrôle&r."
@@ -223,6 +237,8 @@ quests:
       - {credits: 4}
 
   - id: refroidir
+    x: -2
+    y: 1
     dependencies: [construire]
     title: {fr: "Étape 7 : l'eau, la vapeur, la turbine", en: "Step 7: water, steam, turbine"}
     subtitle: {fr: "Une boucle fermée qui ne s'arrête jamais", en: "A closed loop that never stops"}
@@ -249,6 +265,8 @@ quests:
       - {credits: 3}
 
   - id: demarrer
+    x: -3
+    y: 0
     dependencies: [refroidir]
     title: {fr: "Étape 8 : démarrer petit", en: "Step 8: start small"}
     subtitle: {fr: "Un débit de combustible de 1 mB par tick", en: "A fuel rate of 1 mB per tick"}
@@ -277,6 +295,8 @@ quests:
       - {credits: 3}
 
   - id: securite
+    x: -3
+    y: 1
     dependencies: [demarrer]
     title: {fr: "Étape 9 : l'arrêt d'urgence", en: "Step 9: the emergency shutdown"}
     subtitle: {fr: "Adaptateur logique et signal de redstone", en: "Logic adapter and redstone signal"}
@@ -302,6 +322,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: dechets
+    x: -2
+    y: -1
     dependencies: [demarrer]
     title: {fr: "Les déchets nucléaires", en: "Nuclear waste"}
     subtitle: {fr: "Un baril, puis la centrifugeuse", en: "A barrel, then the centrifuge"}
@@ -326,9 +348,11 @@ quests:
       - {credits: 3}
 
   - id: autres
+    x: 4
+    y: 0
+    shape: diamond
     dependencies: [intro]
     optional: true
-    shape: diamond
     title: {fr: "Autres voies : Powah et NuclearCraft", en: "Other routes: Powah and NuclearCraft"}
     subtitle: {fr: "Moins de chimie, d'autres règles", en: "Less chemistry, other rules"}
     icon: powah:reactor_starter
@@ -348,12 +372,14 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: centrale
+    x: -1
+    y: -1
+    shape: octagon
+    hidden_lines: [securite]
     dependencies: [securite, dechets]
     title: {fr: "La centrale atomique", en: "The atomic power plant"}
     subtitle: {fr: "Un cycle complet : combustible, vapeur, courant, déchets", en: "A full cycle: fuel, steam, power, waste"}
     icon: mekanismgenerators:fission_fuel_assembly
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Vous avez fait le tour complet : minerai, combustible, réacteur, boucle de refroidissement, arrêt d'urgence, déchets. Une centrale propre est une centrale qui ne demande pas d'attention à chaque minute."
@@ -375,10 +401,11 @@ quests:
       - {credits: 10}
 
   - id: alarme
+    x: -4
+    y: 0
     dependencies: [securite]
     title: {fr: "L'alarme industrielle", en: "The industrial alarm"}
     subtitle: {fr: "Prévenir à temps", en: "Warning in time"}
-    size: 0.5
     optional: true
     description:
       fr:

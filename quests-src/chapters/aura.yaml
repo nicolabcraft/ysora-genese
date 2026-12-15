@@ -4,10 +4,11 @@ icon: naturesaura:nature_altar
 order: 8
 title: {fr: "Nature's Aura", en: "Nature's Aura"}
 subtitle: {fr: "Nature's Aura : autel, bouteilles, arbre ancien, caches et générateurs", en: "Nature's Aura: altar, bottles, ancient tree, caches and generators"}
+default_quest_shape: square
 quests:
   - id: intro
     x: 0
-    y: 0
+    y: -1
     dependencies: [biosphere:circuit_org]
     title: {fr: "L'aura des choses vivantes", en: "The aura of living things"}
     icon: naturesaura:nature_altar
@@ -30,7 +31,7 @@ quests:
 
   - id: naturesaura_gold_fiber
     x: 0
-    y: -1.5
+    y: -2.5
     size: 1.5
     dependencies: [intro]
     title: {fr: "La fibre d'or", en: "Gold fiber"}
@@ -47,7 +48,7 @@ quests:
 
   - id: feuille
     x: -1
-    y: 0
+    y: -1
     dependencies: [intro]
     title: {fr: "Feuilles et poudre d'or", en: "Gold leaf and powder"}
     icon: naturesaura:gold_leaf
@@ -69,7 +70,7 @@ quests:
 
   - id: autel
     x: -1
-    y: 2
+    y: 1
     hidden_lines: [feuille]
     dependencies: [feuille]
     title: {fr: "L'autel de la nature", en: "The nature altar"}
@@ -92,7 +93,7 @@ quests:
 
   - id: bouteille
     x: 0
-    y: 4
+    y: 3
     hidden_lines: [autel]
     dependencies: [autel]
     title: {fr: "L'aura en bouteille", en: "Aura in a bottle"}
@@ -114,7 +115,7 @@ quests:
 
   - id: fer_infuse
     x: 0
-    y: 3
+    y: 2
     dependencies: [autel]
     title: {fr: "Fer infusé", en: "Infused iron"}
     icon: naturesaura:infused_iron
@@ -136,7 +137,7 @@ quests:
 
   - id: or_corrompu
     x: -2
-    y: 1
+    y: 0
     dependencies: [jetons]
     title: {fr: "Or corrompu", en: "Tainted gold"}
     icon: naturesaura:tainted_gold
@@ -157,7 +158,7 @@ quests:
 
   - id: lingot_ciel
     x: 1
-    y: 3
+    y: 2
     dependencies: [fer_infuse]
     title: {fr: "Lingot du ciel", en: "Sky ingot"}
     icon: naturesaura:sky_ingot
@@ -179,7 +180,7 @@ quests:
 
   - id: arbre_ancien
     x: 0
-    y: 1
+    y: 0
     dependencies: [intro]
     title: {fr: "L'arbre ancien", en: "The ancient tree"}
     icon: naturesaura:ancient_sapling
@@ -202,7 +203,7 @@ quests:
 
   - id: generateur_mousse
     x: 0
-    y: 2
+    y: 1
     dependencies: [fer_infuse, arbre_ancien, jetons]
     title: {fr: "Générateurs de pierre et mousse", en: "Stone and moss generators"}
     icon: naturesaura:moss_generator
@@ -224,7 +225,7 @@ quests:
 
   - id: cache
     x: -1
-    y: 4
+    y: 3
     dependencies: [fer_infuse, naturesaura_infused_stone]
     title: {fr: "Caches d'aura", en: "Aura caches"}
     icon: naturesaura:aura_cache
@@ -246,7 +247,7 @@ quests:
 
   - id: jetons
     x: -1
-    y: 1
+    y: 0
     dependencies: [arbre_ancien]
     optional: true
     title: {fr: "Les jetons d'émotion", en: "Emotion tokens"}
@@ -269,7 +270,7 @@ quests:
 
   - id: oeil
     x: 1
-    y: 1
+    y: 0
     dependencies: [arbre_ancien]
     optional: true
     title: {fr: "L'œil de la nature", en: "The nature eye"}
@@ -292,7 +293,7 @@ quests:
 
   - id: catalyseurs_a
     x: -2
-    y: 2
+    y: 1
     dependencies: [autel]
     optional: true
     title: {fr: "Catalyseurs d'aura", en: "Aura catalysts"}
@@ -315,7 +316,7 @@ quests:
 
   - id: poudres
     x: 1
-    y: 4
+    y: 3
     dependencies: [lingot_ciel]
     optional: true
     title: {fr: "Poudres d'effet", en: "Effect powders"}
@@ -339,12 +340,11 @@ quests:
 
   - id: chargeur
     x: -1
-    y: 3
+    y: 2
     dependencies: [cache, magnetosphere:bobine]
     optional: true
     title: {fr: "Chargeur de chunks et convertisseur RF", en: "Chunk loader and RF converter"}
     icon: naturesaura:chunk_loader
-    size: 0.5
     description:
       fr:
         - "Le &echargeur de chunks&r garde une zone chargée sans joueur, le &econvertisseur RF&r change l'aura en énergie. Les deux demandent un composant avancé dans notre pack."
@@ -363,7 +363,7 @@ quests:
 
   - id: animaux
     x: 2
-    y: 1
+    y: 0
     hidden_lines: [cache]
     dependencies: [cache]
     optional: true
@@ -386,7 +386,7 @@ quests:
 
   - id: naturesaura_birth_spirit
     x: 1
-    y: 0
+    y: -1
     dependencies: [oeil]
     title: {fr: "L'esprit de naissance", en: "Birth spirit"}
     description:
@@ -402,12 +402,11 @@ quests:
 
   - id: meteo
     x: -2
-    y: 4
+    y: 3
     dependencies: [cache, magnetosphere:processeur]
     optional: true
     title: {fr: "Maîtres du temps et de la météo", en: "Masters of time and weather"}
     icon: naturesaura:weather_changer
-    size: 0.5
     description:
       fr:
         - "Le &emodificateur de météo&r fait pleuvoir ou clair, le &emodificateur de temps&r accélère ou ralentit le jour. Ils demandent un processeur ionique."
@@ -426,7 +425,7 @@ quests:
 
   - id: naturesaura_infused_stone
     x: -2
-    y: 3
+    y: 2
     dependencies: [autel]
     title: {fr: "Roche et brique infusées", en: "Infused stone and brick"}
     description:

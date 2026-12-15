@@ -2,17 +2,19 @@ id: oeuvre_moulin
 group: oeuvres
 icon: gscore:atmosphere_mill
 order: 1
-layout: rows
 title: {fr: "Le Moulin", en: "The Mill"}
 subtitle: {fr: "Douze rotors pour brasser le ciel", en: "Twelve rotors to stir the sky"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 1
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [atmosphere:mecanisme]
     title: {fr: "Le Moulin de l'atmosphère", en: "The Atmosphere Mill"}
     subtitle: {fr: "Grande œuvre de l'ère 1", en: "Great work of era 1"}
     icon: gscore:atmosphere_mill
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 9.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 1}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: -0.5
+    y: 0
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan du Moulin", en: "The Mill's plan"}
     subtitle: {fr: "Rotors, carters, réseau", en: "Rotors, casings, grid"}
@@ -56,6 +59,8 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: roulements
+    x: -0.5
+    y: 1
     dependencies: [plan]
     title: {fr: "Douze paliers de moulin", en: "Twelve windmill bearings"}
     subtitle: {fr: "Une dalle, une pierre, un arbre", en: "A slab, a stone, a shaft"}
@@ -72,6 +77,8 @@ quests:
       - {type: "item", item: "create:shaft", count: 16}
 
   - id: voiles
+    x: 0.5
+    y: -1
     dependencies: [plan]
     title: {fr: "Vingt-quatre voiles", en: "Twenty-four sails"}
     subtitle: {fr: "Des cadres, pas de laine", en: "Frames, no wool"}
@@ -88,6 +95,8 @@ quests:
       - {type: "item", item: "create:andesite_alloy", count: 16}
 
   - id: laiton
+    x: -1.5
+    y: 0
     dependencies: [plan]
     title: {fr: "Vingt-quatre plaques de laiton", en: "Twenty-four brass sheets"}
     subtitle: {fr: "Le laiton de l'ère 1", en: "Era 1 brass"}
@@ -104,6 +113,8 @@ quests:
       - {type: "item", item: "create:zinc_ingot", count: 6}
 
   - id: machines
+    x: -1.5
+    y: 1
     shape: octagon
     dependencies: [plan]
     title: {fr: "Le déployeur et la presse", en: "The deployer and the press"}
@@ -127,6 +138,9 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: rotors
+    x: 0.5
+    y: 2
+    hidden_lines: [voiles, laiton, machines]
     dependencies: [roulements, voiles, laiton, machines]
     title: {fr: "Douze rotors éoliens", en: "Twelve wind rotors"}
     subtitle: {fr: "La chaîne tourne", en: "The line is running"}
@@ -147,6 +161,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: carters
+    x: -0.5
+    y: -1
     dependencies: [plan]
     title: {fr: "Vingt-quatre carters", en: "Twenty-four casings"}
     subtitle: {fr: "Laiton et andésite", en: "Brass and andesite"}
@@ -168,8 +184,9 @@ quests:
       - {type: "item", item: "create:cogwheel", count: 8}
 
   - id: assembleurs
-    shape: hexagon
-    size: 1.5
+    x: 0.5
+    y: -2
+    shape: octagon
     dependencies: [carters]
     title: {fr: "Le réseau de 6 x 6", en: "The 6 x 6 grid"}
     subtitle: {fr: "Trente-six assembleurs mécaniques", en: "Thirty-six mechanical crafters"}
@@ -192,19 +209,20 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: oeuvre
+    x: 1.5
+    y: -1
+    hidden_lines: [rotors]
     dependencies: [rotors, assembleurs]
     title: {fr: "Assembler le Moulin", en: "Assemble the Mill"}
     subtitle: {fr: "Un clic sur le réseau", en: "One click on the grid"}
     icon: gscore:atmosphere_mill
     description:
       fr:
-        - "Chargez les trente-six assembleurs : rotors (R), carters de laiton (B) et carters d'andésite (A), en suivant la grille :"
-        - "&eRBARBA / BARBAR / RBARBA / BARBAR / RBARBA / BARBAR&r"
+        - "Chargez les trente-six assembleurs avec des &erotors&r, des &ecarters de laiton&r et des &ecarters d'andésite&r. La disposition exacte est dans JEI : regardez la recette du Moulin."
         - ""
         - "Faites tourner le réseau. Le &eMoulin de l'atmosphère&r sort par la dernière case. &aVotre ciel s'éclaircit déjà.&r"
       en:
-        - "Load the thirty-six crafters: rotors (R), brass gearboxes (B) and andesite casings (A), following the grid:"
-        - "&eRBARBA / BARBAR / RBARBA / BARBAR / RBARBA / BARBAR&r"
+        - "Load the thirty-six crafters with &erotors&r, &ebrass gearboxes&r and &eandesite casings&r. The exact layout is in JEI: look up the Mill's recipe."
         - ""
         - "Run the grid. The &eAtmosphere Mill&r comes out of the last cell. &aYour sky is already clearing.&r"
     tasks:
@@ -217,11 +235,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:moulin"}}
 
   - id: offrande
+    x: 2.5
+    y: 0
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir le Moulin au Cœur", en: "Offer the Mill to the Core"}
     subtitle: {fr: "Palier 2 : Hydrosphère", en: "Stage 2: Hydrosphere"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
     description:
       fr:
         - "Le Moulin de l'atmosphère est l'un des ingrédients du palier Hydrosphère. Déposez-le dans le &eCœur de Genèse&r avec le reste (chapitre Hydrosphère)."
@@ -239,12 +259,14 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: journal
+    x: 2.5
+    y: 1
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : le vent", en: "VESTA log: the wind"}
     subtitle: {fr: "Ce que le ciel a répondu", en: "What the sky answered"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 1.&r"
@@ -262,7 +284,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: rotor_essai
-    size: 0.5
+    x: -2.5
+    y: 0
     dependencies: [machines]
     title: {fr: "Un rotor d'essai", en: "A trial rotor"}
     icon: gscore:wind_rotor
@@ -284,6 +307,8 @@ quests:
       - {type: loot, reward_table: caisse_ere1}
 
   - id: entonnoirs
+    x: 1.5
+    y: -2
     dependencies: [assembleurs]
     title: {fr: "Alimenter le réseau", en: "Feeding the grid"}
     icon: create:brass_funnel
@@ -303,7 +328,8 @@ quests:
       - {type: xp, amount: 30}
 
   - id: embrayage
-    size: 0.5
+    x: -0.5
+    y: -2
     dependencies: [assembleurs]
     title: {fr: "Couper et inverser", en: "Cut and reverse"}
     icon: create:clutch

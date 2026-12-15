@@ -2,18 +2,19 @@ id: guide_machines
 group: guides
 icon: mekanism:digital_miner
 order: 1
-layout: rows
 title: {fr: "Les grosses machines", en: "The big machines"}
 subtitle: {fr: "Multiblocs, mineur numérique, grands réservoirs : bâtir grand sans se perdre", en: "Multiblocks, digital miner, big tanks: build big without getting lost"}
-default_quest_shape: ysora_console
+default_quest_shape: square
 quests:
   - id: intro
+    x: 1
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Voir grand", en: "Think big"}
     subtitle: {fr: "Pourquoi les grosses machines et comment les aborder", en: "Why big machines and how to approach them"}
     icon: mekanism:digital_miner
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Les machines de fin de partie ne tiennent pas dans un seul bloc. Ce sont des &emultiblocs&r : des dizaines ou des centaines de blocs qui, une fois bien assemblés, forment une seule machine."
@@ -39,6 +40,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: regles
+    x: -0.5
+    y: 0
     dependencies: [intro]
     title: {fr: "Les règles d'un multibloc", en: "The rules of a multiblock"}
     subtitle: {fr: "Une coque fermée, un intérieur vide, des ports", en: "A closed shell, an empty inside, ports"}
@@ -67,9 +70,11 @@ quests:
       - {credits: 2}
 
   - id: outils
+    x: -0.5
+    y: 1
+    shape: diamond
     dependencies: [regles]
     optional: true
-    shape: diamond
     title: {fr: "Bâtir vite : les gadgets", en: "Build fast: gadgets"}
     subtitle: {fr: "Building Gadgets et Ultimine", en: "Building Gadgets and Ultimine"}
     icon: buildinggadgets2:gadget_building
@@ -94,6 +99,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: reservoir
+    x: 0.5
+    y: -1
     dependencies: [regles]
     title: {fr: "Le bassin dynamique", en: "The dynamic tank"}
     subtitle: {fr: "Un réservoir de 3 x 3 x 3 à 18 x 18 x 18", en: "A tank from 3 x 3 x 3 to 18 x 18 x 18"}
@@ -119,6 +126,8 @@ quests:
       - {credits: 3}
 
   - id: evaporation
+    x: 1.5
+    y: -1
     dependencies: [reservoir]
     title: {fr: "L'usine d'évaporation", en: "The evaporation plant"}
     subtitle: {fr: "Eau en saumure, saumure en sel", en: "Water into brine, brine into salt"}
@@ -151,12 +160,13 @@ quests:
       - {credits: 3}
 
   - id: mineur
+    x: -1.5
+    y: 0
+    shape: gear
     dependencies: [regles]
     title: {fr: "Le mineur numérique", en: "The digital miner"}
     subtitle: {fr: "Les veines profondes sans creuser un seul bloc", en: "Deep veins without digging a single block"}
     icon: mekanism:digital_miner
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Sur Ysora, les minerais de mods sont dans la &edeepslate&r, sous y = 0. Le &emineur numérique&r est une grosse machine qui les mine à votre place, dans un grand carré autour de lui."
@@ -183,6 +193,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: matrice
+    x: -1.5
+    y: 1
     dependencies: [regles]
     title: {fr: "La matrice d'induction", en: "The induction matrix"}
     subtitle: {fr: "Un réservoir d'énergie géant", en: "A giant energy tank"}
@@ -210,6 +222,9 @@ quests:
       - {credits: 4}
 
   - id: sps
+    x: 2.5
+    y: 0
+    hidden_lines: [matrice]
     dependencies: [matrice, evaporation, synthese:synthese]
     title: {fr: "Le déphaseur supercritique", en: "The supercritical phase shifter"}
     subtitle: {fr: "De l'antimatière, avec du polonium et de l'énergie", en: "Antimatter, with polonium and power"}
@@ -236,12 +251,14 @@ quests:
       - {credits: 8}
 
   - id: convergence
+    x: 2.5
+    y: 1
+    shape: octagon
+    hidden_lines: [mineur, evaporation]
     dependencies: [sps, mineur, evaporation]
     title: {fr: "Une usine qui tourne seule", en: "A factory that runs by itself"}
     subtitle: {fr: "Mineur, évaporateur, réserve et SPS reliés", en: "Miner, evaporator, reserve and SPS linked"}
     icon: mekanism:digital_miner
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Un mineur qui alimente votre chaîne de minerais, une usine d'évaporation qui nourrit vos acides, une matrice qui encaisse l'énergie, un SPS qui fait l'antimatière : une usine entière, sans que vous la touchiez."
@@ -259,6 +276,8 @@ quests:
       - {credits: 10}
 
   - id: laser
+    x: -2.5
+    y: 0
     dependencies: [mineur]
     title: {fr: "Le laser", en: "The laser"}
     subtitle: {fr: "Énergie dirigée", en: "Directed energy"}
@@ -279,10 +298,11 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 4}
 
   - id: stabilisateur
+    x: -0.5
+    y: -1
     dependencies: [regles]
     title: {fr: "Le stabilisateur dimensionnel", en: "The dimensional stabilizer"}
     subtitle: {fr: "Garder la machine chargée", en: "Keeping the machine loaded"}
-    size: 0.5
     optional: true
     description:
       fr:

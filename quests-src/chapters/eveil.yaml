@@ -2,17 +2,19 @@ id: eveil
 group: histoire
 icon: gscore:gate_key
 order: 6
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 5 : Éveil", en: "Era 5: Awakening"}
 subtitle: {fr: "Quitter Ysora, réveiller les Portes", en: "Leaving Ysora, waking the Gates"}
+default_quest_shape: square
 quests:
   - id: calme
+    x: 0.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [magnetosphere:palier4]
     title: {fr: "Le calme", en: "The calm"}
     subtitle: {fr: "Palier 5", en: "Stage 5"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Plus de tempête depuis trois jours. J'en ai profité pour lire le ciel avec des instruments qui ne fondent plus, et j'ai vu ce que les nuages de poussière cachaient : des &elunes&r. Et, entre elles, des structures trop régulières pour être naturelles."
@@ -37,8 +39,10 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: nasa
+    x: -1.5
+    y: 0.5
     shape: hexagon
-    size: 1.5
+    size: 2
     dependencies: [calme]
     title: {fr: "La table de la NASA", en: "The NASA workbench"}
     icon: ad_astra:nasa_workbench
@@ -58,11 +62,12 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: fusee
+    x: -1
+    y: -1
+    shape: octagon
     dependencies: [nasa]
     title: {fr: "Fusée de rang 1", en: "Tier 1 rocket"}
     icon: ad_astra:tier_1_rocket
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Construire une fusée, c'est empiler les pièces sur la table : une pointe, des flancs, un moteur, des ailerons. Elle brûle un &ecarburant&r et peut atteindre l'orbite et la &eLune&r."
@@ -79,6 +84,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: combinaison
+    x: -3
+    y: 0
     shape: octagon
     dependencies: [nasa]
     title: {fr: "Respirer ailleurs", en: "Breathing elsewhere"}
@@ -99,6 +106,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: combinaison_space_suit
+    x: -4
+    y: 0
     dependencies: [combinaison]
     title: {fr: "La combinaison spatiale", en: "The space suit"}
     description:
@@ -116,6 +125,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: combinaison_space_pants
+    x: -5
+    y: 0
     dependencies: [combinaison_space_suit]
     title: {fr: "Le pantalon de l'espace", en: "The space pants"}
     description:
@@ -133,6 +144,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: combinaison_space_boots
+    x: -5
+    y: 1
     dependencies: [combinaison_space_pants]
     title: {fr: "Les bottes spatiales", en: "The space boots"}
     description:
@@ -150,11 +163,13 @@ quests:
       - {type: xp, amount: 15}
 
   - id: lune
+    x: 0
+    y: -2
+    shape: octagon
+    hidden_lines: [combinaison]
     dependencies: [fusee, combinaison]
     title: {fr: "La première lune", en: "The first moon"}
     icon: ad_astra:desh_block
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Allumage. Les réservoirs grondent, et la planète que nous avons rendue vivante rapetisse sous la fusée."
@@ -171,6 +186,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: desh
+    x: 0
+    y: -3
     dependencies: [lune]
     title: {fr: "Le desh", en: "Desh"}
     icon: ad_astra:desh_ingot
@@ -189,8 +206,9 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: orbe
-    shape: hexagon
-    size: 1.5
+    x: 2
+    y: 0
+    shape: octagon
     dependencies: [calme]
     title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
     icon: powah:energizing_orb
@@ -210,6 +228,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: chasse_ignis
+    x: 2
+    y: 1
     dependencies: [calme]
     optional: true
     title: {fr: "Chasse : Ignis", en: "Hunt: Ignis"}
@@ -229,6 +249,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: chasse_monstrosity
+    x: 0
+    y: -1
     dependencies: [calme]
     optional: true
     title: {fr: "Chasse : la Monstruosité", en: "Hunt: the Monstrosity"}
@@ -248,6 +270,8 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: chasse_harbinger
+    x: 1
+    y: -1
     dependencies: [calme]
     optional: true
     title: {fr: "Chasse : le Messager", en: "Hunt: the Harbinger"}
@@ -267,12 +291,14 @@ quests:
       - {type: item, item: minecraft:ender_pearl, count: 4}
 
   - id: gardien
+    x: 3
+    y: 0
+    shape: octagon
+    hidden_lines: [chasse_ignis, chasse_monstrosity, chasse_harbinger]
     dependencies: [chasse_ignis, chasse_monstrosity, chasse_harbinger]
     dependency_requirement: one
     title: {fr: "Les gardiens", en: "The guardians"}
     icon: cataclysm:ignis_spawn_egg
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Les Architectes n'ont pas laissé leurs ruines sans défense. Des &egardiens&r, énormes et très anciens, veillent encore, et leur corps est taillé dans des fragments de leur propre science."
@@ -293,11 +319,12 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: fragment
+    x: 4
+    y: 0
+    shape: octagon
     dependencies: [gardien]
     title: {fr: "Fragment d'Architecte", en: "Architect fragment"}
     icon: gscore:architect_fragment
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Un &efragment d'Architecte&r est une écaille de mémoire, translucide et tiède. Elle tombe des gardiens, du Manteau aux lunes, et vous en trouverez peut-être un jour dans les ruines."
@@ -314,11 +341,13 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: decode
+    x: 4
+    y: 1
+    shape: octagon
+    hidden_lines: [orbe]
     dependencies: [fragment, orbe]
     title: {fr: "Décoder les Archives", en: "Decoding the Archives"}
     icon: gscore:decoded_fragment
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Dans l'&eorbe d'énergie&r de Powah : un &efragment d'Architecte&r et un &eprocesseur ionique&r. Deux millions de FE, et le fragment s'éclaire d'une écriture que mes systèmes savent enfin lire."
@@ -339,11 +368,13 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: cle
+    x: 5
+    y: 0
+    shape: octagon
+    hidden_lines: [desh]
     dependencies: [decode, desh]
     title: {fr: "Clé de Porte", en: "Gate key"}
     icon: gscore:gate_key
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "À l'établi : &equatre fragments décodés&r aux coins, &edeux plaques de desh&r en haut et en bas du centre, &edeux alliages de Résonance&r sur les côtés et une &ebobine magnétique&r au milieu."
@@ -364,6 +395,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: elite
+    x: 0
+    y: 2
     dependencies: [calme]
     title: {fr: "Circuits élites", en: "Elite circuits"}
     icon: mekanism:elite_control_circuit
@@ -382,12 +415,15 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: palier5
+    x: 1.5
+    y: 2.5
+    shape: hexagon
+    size: 2
+    hidden_lines: [cle]
     dependencies: [cle, elite, oeuvre_centrale:oeuvre]
     title: {fr: "Éveil", en: "Awakening"}
     subtitle: {fr: "Palier 5 du Cœur", en: "Core stage 5"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Déposez au Cœur &e4 clés de Porte&r, &e8 fragments décodés&r, &e16 circuits élites&r, &e16 blocs de desh&r et &e1 centrale de la Magnétosphère&r, puis donnez-lui &e100 000 000 FE&r. Il travaille dix minutes."
@@ -411,6 +447,8 @@ quests:
       - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:eveil"}}
 
   - id: ext_ordinateurs
+    x: 5
+    y: 1
     shape: gear
     dependencies: [decode]
     optional: true
@@ -428,6 +466,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_reacteurs
+    x: 3
+    y: 1
     shape: gear
     dependencies: [orbe]
     optional: true
@@ -445,6 +485,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: raffinerie
+    x: -3
+    y: 1
     dependencies: [nasa]
     title: {fr: "La raffinerie de carburant", en: "The fuel refinery"}
     icon: ad_astra:fuel_refinery
@@ -464,6 +506,8 @@ quests:
       - {credits: 1}
 
   - id: chargeur
+    x: -4
+    y: 1
     dependencies: [combinaison]
     title: {fr: "Le chargeur d'oxygène", en: "The oxygen loader"}
     icon: ad_astra:oxygen_loader
@@ -483,6 +527,8 @@ quests:
       - {credits: 1}
 
   - id: tiges
+    x: 2
+    y: -1
     dependencies: [orbe]
     title: {fr: "Les tiges d'énergisation", en: "The energizing rods"}
     icon: powah:energizing_rod_basic
@@ -502,6 +548,8 @@ quests:
       - {credits: 1}
 
   - id: cellule_powah
+    x: 1
+    y: -2
     dependencies: [tiges]
     title: {fr: "Une cellule d'énergie", en: "An energy cell"}
     icon: powah:energy_cell_basic
@@ -521,7 +569,8 @@ quests:
       - {credits: 1}
 
   - id: rover
-    size: 0.5
+    x: 1
+    y: -3
     dependencies: [lune]
     title: {fr: "Un rover pour la Lune", en: "A rover for the Moon"}
     icon: ad_astra:tier_1_rover
@@ -540,4 +589,130 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: cadre_moteur
+    x: -1
+    y: 2
+    dependencies: [nasa]
+    title: {fr: "Le cadre du moteur", en: "The engine frame"}
+    icon: ad_astra:engine_frame
+    description:
+      fr:
+        - "Un moteur de fusée commence par un &ecadre&r : des plaques et des tiges d'acier qui tiendront la poussée sans se tordre."
+        - ""
+        - "Rien de compliqué, mais rien d'improvisé non plus. La Méridienne avait les siens ; il faut refaire les vôtres."
+      en:
+        - "A rocket engine starts with a &eframe&r: steel plates and rods that will hold the thrust without bending."
+        - ""
+        - "Nothing complicated, but nothing improvised either. The Meridian had its own; you have to make yours again."
+    tasks:
+      - {type: item, item: ad_astra:engine_frame}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4}
+
+  - id: moteur_acier
+    x: 0
+    y: 3
+    dependencies: [cadre_moteur]
+    title: {fr: "Le moteur d'acier", en: "The steel engine"}
+    icon: ad_astra:steel_engine
+    description:
+      fr:
+        - "Le cadre, un ventilateur et des plaques d'acier : voilà le &emoteur d'acier&r, celui de la fusée de rang 1."
+        - ""
+        - "Il ne vous emmènera pas loin, mais il vous emmènera là-haut. C'est déjà beaucoup."
+      en:
+        - "The frame, a fan and steel plates: here is the &esteel engine&r, the one of the tier 1 rocket."
+        - ""
+        - "It will not take you far, but it will take you up there. That is already a lot."
+    tasks:
+      - {type: item, item: ad_astra:steel_engine}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: reservoir_gaz
+    x: -2
+    y: -1
+    dependencies: [nasa]
+    title: {fr: "Le réservoir à gaz", en: "The gas tank"}
+    icon: ad_astra:gas_tank
+    description:
+      fr:
+        - "Le &eréservoir à gaz&r est une petite bouteille de fer. Il sert partout : dans les réservoirs de fusée, dans les pompes, dans les combinaisons plus lourdes."
+        - ""
+        - "Fabriquez-en d'avance, vous en manquerez."
+      en:
+        - "The &egas tank&r is a small iron bottle. It is used everywhere: in rocket tanks, in pumps, in heavier suits."
+        - ""
+        - "Make a few in advance, you will run short."
+    tasks:
+      - {type: item, item: ad_astra:gas_tank}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:iron_ingot, count: 8}
+
+  - id: reservoir_acier
+    x: -1
+    y: -2
+    dependencies: [reservoir_gaz]
+    title: {fr: "Le réservoir d'acier", en: "The steel tank"}
+    icon: ad_astra:steel_tank
+    description:
+      fr:
+        - "Deux &eréservoirs d'acier&r porteront le carburant de la fusée. Un réservoir à gaz gainé d'acier, une tige pour le tenir."
+        - ""
+        - "Il en faut deux par fusée de rang 1."
+      en:
+        - "Two &esteel tanks&r will carry the rocket's fuel. A gas tank sheathed in steel, a rod to hold it."
+        - ""
+        - "A tier 1 rocket needs two of them."
+    tasks:
+      - {type: item, item: ad_astra:steel_tank, count: 2}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: coiffe
+    x: -2
+    y: 2
+    dependencies: [nasa]
+    title: {fr: "La coiffe", en: "The nose cone"}
+    icon: ad_astra:rocket_nose_cone
+    description:
+      fr:
+        - "La &ecoiffe&r ferme le haut de la fusée. Un paratonnerre la surmonte : sur Ysora, les orages ne préviennent pas."
+        - ""
+        - "Elle se pose en tête de la recette de la table de la NASA."
+      en:
+        - "The &enose cone&r closes the top of the rocket. A lightning rod sits on it: on Ysora, storms give no warning."
+        - ""
+        - "It goes at the head of the NASA workbench recipe."
+    tasks:
+      - {type: item, item: ad_astra:rocket_nose_cone}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:copper_ingot, count: 8}
+
+  - id: ailerons
+    x: -3
+    y: -1
+    dependencies: [nasa]
+    title: {fr: "Les ailerons", en: "The fins"}
+    icon: ad_astra:rocket_fin
+    description:
+      fr:
+        - "Quatre &eailerons&r gardent la fusée droite pendant la montée. Sans eux, elle tourne sur elle-même et retombe."
+        - ""
+        - "Ce sont de simples plaques d'acier, mais je ne veux pas en voir un seul de travers."
+      en:
+        - "Four &efins&r keep the rocket straight during the climb. Without them, it spins on itself and falls back."
+        - ""
+        - "They are simple steel plates, but I do not want to see a single one crooked."
+    tasks:
+      - {type: item, item: ad_astra:rocket_fin, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
       - {type: loot, reward_table: caisse_ere5}

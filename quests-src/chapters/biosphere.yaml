@@ -2,17 +2,19 @@ id: biosphere
 group: histoire
 icon: farmersdelight:rich_soil
 order: 4
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 3 : Biosphère", en: "Era 3: Biosphere"}
 subtitle: {fr: "Faire naître la vie", en: "Bringing life into being"}
+default_quest_shape: square
 quests:
   - id: pluie
+    x: -0.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:palier2]
     title: {fr: "Il pleut sur Ysora", en: "It rains on Ysora"}
     subtitle: {fr: "Palier 3", en: "Stage 3"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "L'eau reste. Les machines, elles, ont soif de plus que de l'eau. Pour son troisième palier, la &eBiosphère&r, le &eCœur de Genèse&r réclame :"
@@ -33,6 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: eau
+    x: 1
+    y: 0
     dependencies: [pluie]
     title: {fr: "L'eau partout", en: "Water everywhere"}
     icon: minecraft:water_bucket
@@ -53,6 +57,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: osmium
+    x: -2
+    y: 1
     dependencies: [pluie]
     title: {fr: "L'osmium", en: "Osmium"}
     icon: exdeorum:osmium_ore_chunk
@@ -71,6 +77,8 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 3}
 
   - id: infuseur
+    x: -3
+    y: 1
     dependencies: [osmium]
     title: {fr: "Infuseur métallurgique", en: "Metallurgic infuser"}
     icon: mekanism:metallurgic_infuser
@@ -90,8 +98,10 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: circuit_meka
+    x: -1.5
+    y: 2.5
     shape: hexagon
-    size: 1.5
+    size: 2
     dependencies: [infuseur, hydrosphere:circuit]
     title: {fr: "Circuit de contrôle", en: "Control circuit"}
     icon: mekanism:basic_control_circuit
@@ -111,6 +121,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: enrichissement
+    x: 0
+    y: 2
     shape: octagon
     dependencies: [circuit_meka]
     title: {fr: "Doubler le minerai", en: "Doubling ore"}
@@ -131,8 +143,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: cadre
-    shape: hexagon
-    size: 1.5
+    x: -2
+    y: 0
+    shape: octagon
     dependencies: [hydrosphere:cellule]
     title: {fr: "Cadre de machine", en: "Machine frame"}
     icon: industrialforegoing:machine_frame_pity
@@ -152,6 +165,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: latex
+    x: -1
+    y: -1
     dependencies: [cadre]
     title: {fr: "Le caoutchouc", en: "Rubber"}
     icon: industrialforegoing:fluid_extractor
@@ -171,6 +186,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: plastique
+    x: -2
+    y: -1
     shape: octagon
     dependencies: [latex]
     title: {fr: "Plastique", en: "Plastic"}
@@ -191,6 +208,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: sol_riche
+    x: 1
+    y: 1
     shape: octagon
     dependencies: [pluie]
     title: {fr: "Sol riche", en: "Rich soil"}
@@ -211,8 +230,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: bio
-    shape: hexagon
-    size: 1.5
+    x: 1
+    y: 2
+    shape: octagon
     dependencies: [enrichissement]
     title: {fr: "Biocarburant", en: "Biofuel"}
     icon: mekanism:bio_fuel
@@ -232,6 +252,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: livre
+    x: 0
+    y: -1
     shape: octagon
     dependencies: [pluie]
     title: {fr: "Le carnet de la Résonance", en: "The Resonance notebook"}
@@ -252,8 +274,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: source
-    shape: hexagon
-    size: 1.5
+    x: 1
+    y: -1
+    shape: octagon
     dependencies: [livre]
     title: {fr: "La source", en: "Source"}
     icon: ars_nouveau:source_jar
@@ -273,6 +296,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: source_source_gem
+    x: 0
+    y: -2
     dependencies: [source]
     title: {fr: "Gemme source", en: "Source gem"}
     description:
@@ -290,6 +315,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: echo
+    x: 2
+    y: -1
     dependencies: [source]
     title: {fr: "Le premier Écho", en: "The first Echo"}
     icon: minecraft:echo_shard
@@ -313,6 +340,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: appareil
+    x: 1
+    y: -2
     dependencies: [source]
     title: {fr: "L'appareil d'enchantement", en: "The enchanting apparatus"}
     icon: ars_nouveau:enchanting_apparatus
@@ -331,6 +360,8 @@ quests:
       - {type: item, item: mekanism:bio_fuel, count: 16}
 
   - id: imbuement
+    x: 2
+    y: -2
     dependencies: [source]
     title: {fr: "Chambre d'imprégnation", en: "Imbuement chamber"}
     icon: ars_nouveau:imbuement_chamber
@@ -349,11 +380,13 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 3}
 
   - id: circuit_org
+    x: 0
+    y: -3
+    shape: octagon
+    hidden_lines: [plastique]
     dependencies: [appareil, plastique]
     title: {fr: "Circuit organique", en: "Organic circuit"}
     icon: gscore:organic_circuit
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Sur l'appareil d'enchantement : un &ecircuit à lampes&r au centre, et sur les piédestaux deux &egemmes de Source&r, deux &eplastiques&r et deux &etapis de spiruline&r."
@@ -370,11 +403,13 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: graine
+    x: 2
+    y: 1
+    shape: octagon
+    hidden_lines: [imbuement, circuit_org]
     dependencies: [imbuement, circuit_org, sol_riche, bio]
     title: {fr: "Graine de biosphère", en: "Biosphere seed"}
     icon: gscore:biosphere_seed
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Dans la chambre d'imprégnation, une &egraine de blé&r au centre, et sur les piédestaux : un &ecircuit organique&r, un bloc de &eterre riche&r et du &ebiocarburant&r. Deux mille de Source."
@@ -391,12 +426,15 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: palier3
+    x: 3.5
+    y: 1.5
+    shape: hexagon
+    size: 2
+    hidden_lines: [circuit_meka, cadre]
     dependencies: [graine, circuit_meka, cadre, oeuvre_mine:oeuvre]
     title: {fr: "Biosphère", en: "Biosphere"}
     subtitle: {fr: "Palier 3 du Cœur", en: "Core stage 3"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Déposez au Cœur &e8 graines&r, &e4 circuits organiques&r, &e16 circuits de contrôle&r, &e2 cadres&r, &e16 seaux d'eau&r et &e1 grande mine d'ysorite&r, puis donnez-lui &e1 000 000 FE&r. Il travaille trois minutes."
@@ -421,6 +459,8 @@ quests:
       - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:biosphere"}}
 
   - id: ext_enderio
+    x: -3
+    y: 2
     shape: gear
     dependencies: [circuit_meka]
     optional: true
@@ -438,6 +478,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_botania
+    x: 2
+    y: 2
     shape: gear
     dependencies: [bio]
     optional: true
@@ -455,6 +497,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_fermes
+    x: 2
+    y: 3
     shape: gear
     dependencies: [bio]
     optional: true
@@ -472,6 +516,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_industrial
+    x: -3
+    y: -1
     shape: gear
     dependencies: [plastique]
     optional: true
@@ -489,6 +535,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_aura
+    x: -1
+    y: -3
     shape: gear
     dependencies: [circuit_org]
     optional: true
@@ -506,6 +554,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: robit
+    x: 0
+    y: 3
     dependencies: [circuit_meka, hydrosphere:servo]
     title: {fr: "Le Robit", en: "The Robit"}
     icon: mekanism:robit
@@ -525,6 +575,8 @@ quests:
       - {credits: 1}
 
   - id: purification
+    x: 1
+    y: 3
     dependencies: [enrichissement]
     title: {fr: "La chambre de purification", en: "The purification chamber"}
     icon: mekanism:purification_chamber
@@ -544,6 +596,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: bio_generator
+    x: 3
+    y: 0
+    hidden_lines: [bio]
     dependencies: [bio]
     title: {fr: "Brûler la biomasse", en: "Burning biomass"}
     icon: mekanismgenerators:bio_generator
@@ -563,6 +618,8 @@ quests:
       - {credits: 1}
 
   - id: ferme_auto
+    x: -3
+    y: 0
     dependencies: [cadre]
     title: {fr: "La ferme sans les mains", en: "The hands-free farm"}
     icon: industrialforegoing:plant_gatherer
@@ -582,6 +639,8 @@ quests:
       - {credits: 1}
 
   - id: ferme_auto_plant_gatherer
+    x: -4
+    y: 0
     dependencies: [ferme_auto]
     title: {fr: "Récolteur de plantes", en: "Plant gatherer"}
     description:
@@ -599,6 +658,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: livre_sorts
+    x: -1
+    y: -2
     dependencies: [livre]
     title: {fr: "Le livre de sorts", en: "The spell book"}
     icon: ars_nouveau:novice_spell_book
@@ -618,7 +679,8 @@ quests:
       - {credits: 1}
 
   - id: table_scribe
-    size: 0.5
+    x: -2
+    y: -2
     dependencies: [livre_sorts]
     title: {fr: "La table du scribe", en: "The scribe's table"}
     icon: ars_nouveau:scribes_table
@@ -640,7 +702,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: marmite
-    size: 0.5
+    x: 2
+    y: 0
     dependencies: [sol_riche]
     title: {fr: "La marmite", en: "The cooking pot"}
     icon: farmersdelight:cooking_pot

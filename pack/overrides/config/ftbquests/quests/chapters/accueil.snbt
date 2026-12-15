@@ -1,7 +1,7 @@
 {
 	default_hide_dependency_lines: false
 	default_min_width: 250
-	default_quest_shape: "ysora_console"
+	default_quest_shape: "square"
 	filename: "accueil"
 	group: "78FF081C96337D75"
 	icon: {
@@ -16,7 +16,7 @@
 		rotation: 0.0d
 		width: 12.0d
 		x: 0.0d
-		y: -6.0d
+		y: -2.25d
 	}]
 	order_index: 0
 	quest_links: [ ]
@@ -45,19 +45,45 @@
 					xp_levels: 2
 				}
 			]
-			shape: "ysora_console_hex"
-			size: 3.0d
+			shape: "hexagon"
+			size: 2.0d
 			tasks: [{
 				id: "70DA1BE602974BBC"
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: -1.5d
+			y: 2.75d
 		}
 		{
 			dependencies: ["3CB72CCD57EB7B45"]
 			icon: {
 				id: "gscore:meridian_scrap"
+			}
+			id: "2281DC721ED534C6"
+			rewards: [
+				{
+					count: 2
+					id: "55667E66A768DB0F"
+					item: { count: 1, id: "gscore:nutrient_bar" }
+					type: "item"
+				}
+				{
+					id: "05C835FAEBBFCFE7"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			tasks: [{
+				id: "28D53A57270C9DD3"
+				type: "checkmark"
+			}]
+			x: -1.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["2281DC721ED534C6"]
+			icon: {
+				id: "gscore:genesis_core"
 			}
 			id: "439A6147A43A5064"
 			rewards: [
@@ -73,13 +99,13 @@
 					xp_levels: 2
 				}
 			]
-			size: 1.5d
+			shape: "octagon"
 			tasks: [{
 				id: "70C2B5AE75B792FB"
 				type: "checkmark"
 			}]
-			x: 0.0d
-			y: 2.0d
+			x: -0.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["439A6147A43A5064"]
@@ -100,13 +126,13 @@
 					type: "item"
 				}
 			]
-			size: 1.5d
+			shape: "octagon"
 			tasks: [{
 				id: "1E973E0B7E3E32D4"
 				type: "checkmark"
 			}]
-			x: 0.0d
-			y: 4.0d
+			x: -1.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["7775AC735F98397B"]
@@ -128,14 +154,13 @@
 					type: "item"
 				}
 			]
-			shape: "ysora_console_hex"
-			size: 2.0d
+			shape: "octagon"
 			tasks: [{
 				id: "38307F0913523999"
 				type: "checkmark"
 			}]
-			x: 0.0d
-			y: 6.25d
+			x: -2.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["3CB72CCD57EB7B45"]
@@ -156,13 +181,13 @@
 					xp_levels: 1
 				}
 			]
-			size: 1.5d
+			shape: "octagon"
 			tasks: [{
 				id: "5DBB86921CBFF4CF"
 				type: "checkmark"
 			}]
-			x: -4.0d
-			y: -1.5d
+			x: 1.5d
+			y: 2.25d
 		}
 		{
 			dependencies: ["3C5E9E10BE183378"]
@@ -183,13 +208,13 @@
 					type: "item"
 				}
 			]
-			size: 1.5d
+			shape: "octagon"
 			tasks: [{
 				id: "702BB7820AF9625A"
 				type: "checkmark"
 			}]
-			x: -6.5d
-			y: -1.5d
+			x: 0.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["3CB72CCD57EB7B45"]
@@ -210,13 +235,13 @@
 					xp_levels: 1
 				}
 			]
-			size: 1.5d
+			shape: "octagon"
 			tasks: [{
 				id: "31F848C9355F47B5"
 				type: "checkmark"
 			}]
-			x: 4.0d
-			y: -1.5d
+			x: -1.5d
+			y: 3.25d
 		}
 		{
 			can_repeat: true
@@ -258,13 +283,12 @@
 				}
 			]
 			shape: "gear"
-			size: 1.5d
 			tasks: [{
 				id: "14DEE6E48EFB4329"
 				type: "checkmark"
 			}]
-			x: -4.0d
-			y: 2.5d
+			x: 1.5d
+			y: 3.25d
 		}
 		{
 			dependencies: ["75DA45ABF26FF5FB"]
@@ -285,13 +309,13 @@
 					xp_levels: 1
 				}
 			]
-			size: 1.5d
+			shape: "octagon"
 			tasks: [{
 				id: "1BA7A5BCF38AFABA"
 				type: "checkmark"
 			}]
-			x: 6.5d
-			y: -1.5d
+			x: -2.5d
+			y: 2.25d
 		}
 		{
 			dependencies: ["022B59D701213E81"]
@@ -317,8 +341,8 @@
 				id: "3DFE1AF64CC45095"
 				type: "checkmark"
 			}]
-			x: -6.5d
-			y: -3.5d
+			x: 1.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["022B59D701213E81"]
@@ -337,8 +361,8 @@
 				id: "11B3CC4D897734BB"
 				type: "checkmark"
 			}]
-			x: -9.0d
-			y: -1.5d
+			x: -0.5d
+			y: 0.25d
 		}
 		{
 			dependencies: ["3C5E9E10BE183378"]
@@ -356,8 +380,8 @@
 				id: "6655B08DFA2EB25E"
 				type: "checkmark"
 			}]
-			x: -4.0d
-			y: -3.5d
+			x: 2.5d
+			y: 2.25d
 		}
 	]
 }

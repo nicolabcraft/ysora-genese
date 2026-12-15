@@ -2,17 +2,19 @@ id: oxygene
 group: histoire
 icon: gscore:oxygen_collector
 order: 1
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 0 : Respirer", en: "Era 0: Breathing"}
 subtitle: {fr: "Deuxième chapitre de l'ère 0 : l'air, l'arbre, la combinaison", en: "Second chapter of era 0: the air, the tree, the suit"}
+default_quest_shape: square
 quests:
   - id: jauge
+    x: 1.5
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [naufrage:reveil]
     title: {fr: "Une bulle d'air", en: "A bubble of air"}
     subtitle: {fr: "Comprendre l'alerte de VESTA", en: "Understanding the VESTA alert"}
     icon: ad_astra:oxygen_distributor
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Dernière précision de &eVESTA&r, et la plus urgente : l'&eair d'Ysora est irrespirable&r. Vous vivez parce que le module de secours est un &edôme de verre scellé&r, avec un &edistributeur d'oxygène&r d'Ad Astra en marche."
@@ -38,6 +40,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: arbre
+    x: 0
+    y: -0.5
     dependencies: [jauge]
     title: {fr: "L'arbre qui respire", en: "The tree that breathes"}
     subtitle: {fr: "Ne coupez pas le premier chêne", en: "Do not cut the first oak"}
@@ -63,6 +67,8 @@ quests:
       - {type: item, item: minecraft:dirt, count: 8}
 
   - id: collecteur
+    x: 0
+    y: 0.5
     dependencies: [arbre]
     title: {fr: "Le collecteur d'oxygène", en: "The oxygen collector"}
     icon: gscore:oxygen_collector
@@ -86,6 +92,8 @@ quests:
       - {type: command, command: "gscore vesta q_collector {p}", elevate_perms: true, silent: true, title: {fr: "VESTA vous parle", en: "VESTA speaks to you"}}
 
   - id: eclat
+    x: -1
+    y: -0.5
     dependencies: [collecteur]
     title: {fr: "L'éclat d'étoile", en: "The star shard"}
     subtitle: {fr: "Une énergie qui s'épuise", en: "Energy that runs out"}
@@ -114,6 +122,8 @@ quests:
       - {type: command, command: "gscore vesta q_shard {p}", elevate_perms: true, silent: true, title: {fr: "VESTA vous parle", en: "VESTA speaks to you"}}
 
   - id: energie_durable
+    x: -1
+    y: 0.5
     dependencies: [eclat]
     title: {fr: "Une énergie qui dure", en: "Power that lasts"}
     icon: ad_astra:coal_generator
@@ -141,6 +151,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 8}
 
   - id: energie_durable_solar_panel
+    x: -2
+    y: -0.5
     dependencies: [energie_durable]
     title: {fr: "Panneau solaire", en: "Solar panel"}
     description:
@@ -158,8 +170,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: second_distributeur
-    shape: hexagon
-    size: 1.5
+    x: -2
+    y: 0.5
+    shape: octagon
     dependencies: [energie_durable]
     title: {fr: "Un second distributeur", en: "A second distributor"}
     subtitle: {fr: "Une pièce close, un air à vous", en: "A closed room, air of your own"}
@@ -185,6 +198,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: combinaison
+    x: 3
+    y: -0.5
     dependencies: [jauge]
     title: {fr: "Porter la combinaison", en: "Wear the suit"}
     subtitle: {fr: "Quatre pièces, un réservoir", en: "Four pieces, one tank"}
@@ -209,12 +224,14 @@ quests:
       - {type: item, item: gscore:carbon_filter, count: 2}
 
   - id: air_respirable
+    x: 3
+    y: 0.5
+    shape: octagon
+    hidden_lines: [second_distributeur]
     dependencies: [second_distributeur, combinaison]
     title: {fr: "L'air revient", en: "The air returns"}
     subtitle: {fr: "Palier 1 : Atmosphère", en: "Stage 1: Atmosphere"}
     icon: gscore:terraforming_pylon
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Quand le Cœur de Genèse monte la planète au palier 1, l'&eAtmosphère&r, l'air devient &erespirable dans les biomes terraformés&r, ceux que vos pylônes de terraformation transforment en steppe. Plus besoin de combinaison ni de bulle dans ces zones."
@@ -236,6 +253,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: ecran
+    x: -3
+    y: -0.5
     dependencies: [second_distributeur]
     title: {fr: "Un écran d'oxygène", en: "An oxygen screen"}
     icon: gscore:oxygen_screen
@@ -255,7 +274,8 @@ quests:
       - {type: item, item: gscore:regolith_glass, count: 4}
 
   - id: alarme
-    size: 0.5
+    x: -3
+    y: 0.5
     dependencies: [second_distributeur]
     title: {fr: "Une lampe d'alarme", en: "An alarm lamp"}
     icon: gscore:alarm_lamp

@@ -2,17 +2,19 @@ id: synthese
 group: histoire
 icon: gscore:synthesis_core
 order: 7
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 6 : Synthèse", en: "Era 6: Synthesis"}
 subtitle: {fr: "Marier la science humaine et celle des Architectes", en: "Marrying human science with the Architects'"}
+default_quest_shape: square
 quests:
   - id: portes
+    x: -0.5
+    y: 1
+    shape: hexagon
+    size: 2
     dependencies: [eveil:palier5]
     title: {fr: "Les Portes s'ouvrent", en: "The Gates open"}
     subtitle: {fr: "Palier 6", en: "Stage 6"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Les Fragments décodés ont parlé, et les &eÉchos&r avec eux. Voici ce que sont les &ePortes&r : pas des passages, des &eserrures&r. Chacune ferme une salle d'un grand mécanisme enfoui sous la planète, et les Architectes l'ont scellé de l'intérieur."
@@ -41,11 +43,12 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: sylve
+    x: -2
+    y: 0.5
+    shape: octagon
     dependencies: [portes]
     title: {fr: "Sylve", en: "Sylve"}
     icon: twilightforest:twilight_oak_sapling
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "La première Porte ouverte donne sur &eSylve&r : un crépuscule éternel, des arbres hauts comme des tours, une forêt qui n'existe nulle part ailleurs."
@@ -62,6 +65,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: trophees
+    x: -1
+    y: -0.5
     dependencies: [sylve]
     title: {fr: "Les gardiens de Sylve", en: "The guardians of Sylve"}
     icon: twilightforest:naga_trophy
@@ -80,6 +85,8 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: trophees_lich_trophy
+    x: -2
+    y: -0.5
     dependencies: [trophees]
     title: {fr: "Trophée de liche", en: "Lich trophy"}
     description:
@@ -97,6 +104,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ardent
+    x: -1
+    y: -1.5
     dependencies: [trophees]
     title: {fr: "Lingot ardent", en: "Fiery ingot"}
     icon: twilightforest:fiery_ingot
@@ -115,6 +124,8 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: carminite
+    x: -3
+    y: 0.5
     dependencies: [sylve]
     title: {fr: "Carminite", en: "Carminite"}
     icon: twilightforest:carminite
@@ -133,11 +144,12 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: vide
+    x: 1
+    y: 0.5
+    shape: octagon
     dependencies: [portes]
     title: {fr: "Le Vide", en: "The Void"}
     icon: minecraft:end_stone
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "La deuxième Porte donne sur le &eVide&r : de la pierre pâle suspendue au néant, des îles dérivantes et, loin, un dragon qui n'a pas dormi."
@@ -155,6 +167,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: draconium
+    x: 0
+    y: -0.5
     shape: octagon
     dependencies: [vide]
     title: {fr: "Draconium", en: "Draconium"}
@@ -175,11 +189,12 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: noyau_eveille
+    x: 1
+    y: -0.5
+    shape: octagon
     dependencies: [draconium]
     title: {fr: "Noyau éveillé", en: "Awakened core"}
     icon: draconicevolution:awakened_core
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le &enoyau éveillé&r se fabrique par fusion : des &enoyaux wyvern&r, des lingots de draconium éveillé et une étoile du Nether comme catalyseur."
@@ -196,6 +211,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: antimatiere
+    x: -2
+    y: 1.5
     shape: octagon
     dependencies: [portes]
     title: {fr: "Antimatière", en: "Antimatter"}
@@ -216,6 +233,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: ultime
+    x: 1
+    y: 1.5
     dependencies: [portes]
     title: {fr: "Circuits ultimes", en: "Ultimate circuits"}
     icon: mekanism:ultimate_control_circuit
@@ -234,11 +253,14 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: synthese
+    x: 2.5
+    y: 1
+    shape: hexagon
+    size: 2
+    hidden_lines: [ardent, carminite, antimatiere]
     dependencies: [ardent, carminite, noyau_eveille, antimatiere, ultime]
     title: {fr: "Noyau de Synthèse", en: "Synthesis core"}
     icon: gscore:synthesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Dans le &ecœur de fusion&r de Draconic Evolution : le &enoyau éveillé&r en catalyseur, et sur les injecteurs &edeux alliages de Résonance&r, &edeux fragments décodés&r, &eune pastille d'antimatière&r, &eun lingot ardent&r, &ede la carminite&r et &eun circuit ultime&r."
@@ -259,11 +281,12 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: chaos
+    x: 2
+    y: -0.5
+    shape: octagon
     dependencies: [noyau_eveille]
     title: {fr: "Le noyau chaotique", en: "The chaotic core"}
     icon: draconicevolution:chaotic_core
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le &enoyau chaotique&r est le dernier composant draconique. Il se fusionne autour d'un &egrand éclat du chaos&r, que seul le &eGardien du Chaos&r a laissé."
@@ -280,12 +303,14 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: palier6
+    x: 1
+    y: 2.5
+    shape: octagon
+    hidden_lines: [chaos]
     dependencies: [synthese, chaos, oeuvre_archive:oeuvre]
     title: {fr: "Synthèse", en: "Synthesis"}
     subtitle: {fr: "Palier 6 du Cœur", en: "Core stage 6"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Déposez au Cœur &e4 noyaux de Synthèse&r, &e1 noyau chaotique&r, &e8 clés de Porte&r et &e1 archive ouverte&r, puis donnez-lui &e1 000 000 000 FE&r. Il travaille vingt minutes."
@@ -309,6 +334,8 @@ quests:
       - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:synthese"}}
 
   - id: suite
+    x: 0
+    y: 2.5
     dependencies: [palier6]
     title: {fr: "Le Moteur Stellaire", en: "The Stellar Engine"}
     subtitle: {fr: "Vers la fin", en: "Towards the end"}
@@ -332,6 +359,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: ironwood
+    x: -3
+    y: 1.5
     dependencies: [sylve]
     title: {fr: "Le bois de fer", en: Ironwood}
     icon: twilightforest:ironwood_ingot
@@ -351,6 +380,8 @@ quests:
       - {credits: 1}
 
   - id: wyverne
+    x: 0
+    y: -1.5
     dependencies: [draconium]
     title: {fr: "Le noyau wyverne", en: "The wyvern core"}
     icon: draconicevolution:wyvern_core
@@ -370,6 +401,8 @@ quests:
       - {credits: 1}
 
   - id: injecteurs
+    x: 1
+    y: -1.5
     dependencies: [noyau_eveille]
     title: {fr: "Le noyau d'assemblage et ses injecteurs", en: "The crafting core and its injectors"}
     icon: draconicevolution:crafting_core
@@ -388,6 +421,8 @@ quests:
       - {type: item, item: draconicevolution:draconium_ingot, count: 2}
 
   - id: injecteurs_awakened_crafting_injector
+    x: 0
+    y: -2.5
     dependencies: [injecteurs]
     title: {fr: "Injecteurs de fabrication éveillés", en: "Awakened crafting injectors"}
     description:
@@ -405,6 +440,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: nucleo
+    x: -1
+    y: 2.5
     dependencies: [antimatiere]
     title: {fr: "Une usine d'antimatière", en: "An antimatter plant"}
     icon: mekanism:antiprotonic_nucleosynthesizer

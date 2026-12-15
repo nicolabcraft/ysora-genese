@@ -4,12 +4,11 @@ icon: hostilenetworks:sim_chamber
 order: 22
 title: {fr: "Hostile Neural Networks", en: "Hostile Neural Networks"}
 subtitle: {fr: "Simuler les créatures pour leurs butins", en: "Simulate creatures for their loot"}
-images:
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_hostilenetworks_modeles.png", x: 2.62, y: 8.3, width: 7.25, height: 10.6, order: -2}
+default_quest_shape: square
 quests:
   - id: hnn_chambre
-    x: 1.5
-    y: 0
+    x: -0.5
+    y: 1
     legacy: "haute_technologie:hnn_chambre"
     dependencies: [oritech:intro, eveil:decode]
     title: {fr: "La chambre de simulation", en: "The simulation chamber"}
@@ -31,8 +30,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: hnn_chambre_blank_data_model
-    x: 5.5
-    y: -1
+    x: 3.5
+    y: 0
     hidden_lines: [hnn_chambre]
     dependencies: [hnn_chambre]
     title: {fr: "Cadre de modèle", en: "Blank data model"}
@@ -51,9 +50,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: hnn_chambre_deep_learner
-    x: 0.5
-    y: 6
-    hidden_lines: [hnn_chambre_blank_data_model]
+    x: 2.5
+    y: 0
     dependencies: [hnn_chambre_blank_data_model]
     title: {fr: "Apprenant profond", en: "Deep learner"}
     description:
@@ -71,8 +69,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: hnn_fabricateur
-    x: 0
-    y: -1.5
+    x: -2
+    y: -0.5
     legacy: "haute_technologie:hnn_fabricateur"
     dependencies: [hnn_chambre]
     title: {fr: "Le fabricateur de butin", en: "The loot fabricator"}
@@ -93,9 +91,8 @@ quests:
       - {type: item, item: hostilenetworks:overworld_prediction, count: 8}
 
   - id: hnn_fabricateur_fab_directive
-    x: 1.5
-    y: 6
-    hidden_lines: [hnn_fabricateur]
+    x: -1.5
+    y: 1
     dependencies: [hnn_fabricateur]
     title: {fr: "Directive de fabrication", en: "Fabrication directive"}
     description:
@@ -113,8 +110,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: hnn_fabricateur_overworld_prediction
-    x: 3
-    y: 1
+    x: 1
+    y: 2
     dependencies: [hnn_modeles]
     title: {fr: "Prédiction générale du monde supérieur", en: "Overworld general prediction"}
     description:
@@ -132,16 +129,14 @@ quests:
       - {type: xp, amount: 15}
 
   - id: hnn_usine
-    x: 1
-    y: 9.5
-    hidden_lines: [hnn_fabricateur]
+    x: -2.5
+    y: 1
+    shape: octagon
     legacy: "haute_technologie:hnn_usine"
     dependencies: [hnn_fabricateur]
     title: {fr: "L'élevage virtuel", en: "Virtual farming"}
     subtitle: {fr: "Usine : 128 perles d'Ender", en: "Factory: 128 ender pearls"}
     icon: minecraft:ender_pearl
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Cent vingt-huit perles d'Ender. Le combineur d'Alchemistry n'en fabrique plus : les enderman restent sur Ysora, mais personne n'a envie d'en chasser des centaines. La simulation oui."
@@ -160,8 +155,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: hnn_matrice
-    x: 1.5
-    y: 1
+    x: -0.5
+    y: 2
     legacy: "haute_technologie:hnn_matrice"
     dependencies: [hnn_chambre]
     title: {fr: "La matrice de prédiction", en: "The prediction matrix"}
@@ -182,8 +177,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: hnn_modeles
-    x: 3
-    y: 0
+    x: 1
+    y: 1
     hidden_lines: [hnn_chambre_blank_data_model]
     dependencies: [hnn_chambre_blank_data_model, hnn_chambre]
     legacy: "haute_technologie:hnn_modeles"
@@ -206,9 +201,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: hnn_centre
-    x: 2.5
-    y: 6
-    hidden_lines: [hnn_fabricateur]
+    x: -0.5
+    y: -1
     legacy: "haute_technologie:hnn_centre"
     dependencies: [hnn_fabricateur]
     optional: true
@@ -231,9 +225,9 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: hnn_predictions
-    x: 4
-    y: 1
-    hidden_lines: [hnn_chambre, hnn_chambre_blank_data_model]
+    x: 2
+    y: 2
+    hidden_lines: [hnn_chambre_blank_data_model, hnn_chambre]
     dependencies: [hnn_chambre_blank_data_model, hnn_chambre]
     legacy: "haute_technologie:hnn_predictions"
     optional: true
@@ -258,14 +252,12 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: custommachinery_custom_machine_item
-    x: 3.5
-    y: 6
-    hidden_lines: [hnn_chambre]
+    x: 0.5
+    y: 0
     legacy: "haute_technologie:custommachinery_custom_machine_item"
     dependencies: [hnn_chambre]
     title: {fr: "Le Deep Learner", en: "The Deep Learner"}
     subtitle: {fr: "Réseaux neuronaux : le boîtier", en: "Neural networks: the case"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -279,9 +271,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: hnn_paisibles
-    x: 0.5
-    y: 7
-    hidden_lines: [hnn_modeles]
+    x: 1.5
+    y: 0
     legacy: "haute_technologie:hnn_paisibles"
     dependencies: [hnn_modeles]
     title: {fr: "Les modèles paisibles", en: "Peaceful models"}
@@ -302,15 +293,15 @@ quests:
       - {type: xp, amount: 40}
 
   - id: hnn_undergarden
-    x: 3.75
-    y: 9.5
+    x: 1
+    y: -1.5
+    shape: hexagon
+    size: 2
     hidden_lines: [hnn_modeles]
     legacy: "haute_technologie:hnn_undergarden"
     dependencies: [hnn_modeles]
     title: {fr: "Les modèles de l'Undergarden", en: "Undergarden models"}
     subtitle: {fr: "Douze créatures des profondeurs", en: "Twelve creatures of the deep"}
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "L'Undergarden compte douze modèles de données propres à Ysora : rotlings, munchers, gloompers, mogs, sploogies et leurs cousins. Leur simulation produit une &eprédiction de l'Undergarden&r, que le fabricant de butin consomme."
@@ -329,8 +320,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: hnn_undergarden_gardiens
-    x: 5.25
-    y: 9.5
+    x: 2.5
+    y: -1
     legacy: "haute_technologie:hnn_undergarden_gardiens"
     dependencies: [hnn_undergarden]
     title: {fr: "Brutes et gardiens des profondeurs", en: "Brutes and guardians of the deep"}
@@ -349,8 +340,8 @@ quests:
       - {type: xp, amount: 80}
 
   - id: hnn_infernal
-    x: 4
-    y: 0
+    x: 2
+    y: 1
     legacy: "haute_technologie:hnn_infernal"
     dependencies: [hnn_modeles]
     title: {fr: "Les modèles d'Infernal Expansion", en: "Infernal Expansion models"}
@@ -373,15 +364,13 @@ quests:
       - {type: xp, amount: 60}
 
   - id: hnn_cataclysm
-    x: 1
-    y: 12.25
-    hidden_lines: [hnn_fabricateur]
+    x: -3.5
+    y: 1
+    shape: octagon
     legacy: "haute_technologie:hnn_cataclysm"
     dependencies: [hnn_fabricateur]
     title: {fr: "Les modèles de Cataclysm", en: "Cataclysm models"}
     subtitle: {fr: "Les boss infernaux", en: "The infernal bosses"}
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Les boss de Cataclysm ont eux aussi un modèle : Ignis, la Monstruosité de Netherite et leurs semblables. Leur simulation donne une &eprédiction de Cataclysm&r, matière rare du fabricant de butin."
@@ -399,13 +388,12 @@ quests:
       - {type: xp, amount: 100}
 
   - id: hnn_gardien_ender
-    x: 2
-    y: 12.25
+    x: -2.5
+    y: 2
     legacy: "haute_technologie:hnn_gardien_ender"
     dependencies: [hnn_cataclysm]
     title: {fr: "Le Gardien de l'Ender", en: "The Ender Guardian"}
     subtitle: {fr: "Boss du bout de l'Ender", en: "Boss at the End"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -418,14 +406,12 @@ quests:
       - {type: item, item: hostilenetworks:end_prediction, count: 4}
 
   - id: hnn_gaia
-    x: 1.5
-    y: 7
-    hidden_lines: [hnn_fabricateur]
+    x: -3.5
+    y: 0
     legacy: "haute_technologie:hnn_gaia"
     dependencies: [hnn_fabricateur]
     title: {fr: "Le gardien de Botania", en: "The Botania guardian"}
     subtitle: {fr: "Un boss de fleurs", en: "A boss of flowers"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -438,8 +424,9 @@ quests:
       - {type: item, item: hostilenetworks:overworld_prediction, count: 4}
 
   - id: custommachinery_custom_machine_item_2
-    x: 1.5
-    y: -1
+    x: -0.5
+    y: 0
+    shape: circle
     dependencies: [hnn_chambre]
     title: {fr: "Objet de machine personnalisée", en: "Custom machine item"}
     description:
@@ -457,10 +444,10 @@ quests:
       - {type: item, item: custommachinery:custom_machine_item}
 
   - id: important_message_regarding_the_hostile_neural
-    x: 5.5
-    y: -2
+    x: 3.5
+    y: -1
+    shape: octagon
     hidden_lines: [hnn_chambre]
-    shape: ysora_console_hex
     dependencies: [hnn_chambre]
     title: {fr: "Un message important", en: "An important message"}
     description:

@@ -2,17 +2,19 @@ id: hydrosphere
 group: histoire
 icon: immersiveengineering:ingot_steel
 order: 3
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 2 : Hydrosphère", en: "Era 2: Hydrosphere"}
 subtitle: {fr: "Acier, courant et pression", en: "Steel, current and pressure"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: -0.5
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [atmosphere:palier1]
     title: {fr: "La promesse de la pluie", en: "The promise of rain"}
     subtitle: {fr: "Palier 2", en: "Stage 2"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "L'air tient. Il reste à le charger d'eau. Pour son deuxième palier, l'&eHydrosphère&r, le &eCœur de Genèse&r réclame :"
@@ -33,6 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: pylone
+    x: -2
+    y: -0.5
     dependencies: [annonce]
     title: {fr: "Une bulle d'air", en: "A bubble of air"}
     icon: gscore:terraforming_pylon
@@ -52,8 +56,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: courant
-    shape: hexagon
-    size: 1.5
+    x: 1
+    y: -0.5
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le premier courant", en: "The first current"}
     icon: createaddition:alternator
@@ -73,6 +78,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: maille_fer
+    x: -2
+    y: 0.5
     dependencies: [annonce]
     title: {fr: "Maille de fer", en: "Iron mesh"}
     icon: exdeorum:iron_mesh
@@ -92,6 +99,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: nickel
+    x: -3
+    y: -0.5
     dependencies: [maille_fer]
     title: {fr: "Nickel et plomb", en: "Nickel and lead"}
     icon: exdeorum:nickel_ore_chunk
@@ -110,6 +119,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: nickel_lead_ore_chunk
+    x: -3
+    y: 0.5
     dependencies: [nickel]
     title: {fr: "Morceau de minerai de plomb", en: "Lead ore chunk"}
     description:
@@ -127,6 +138,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: coke
+    x: 1
+    y: 0.5
     dependencies: [annonce]
     title: {fr: "Four à coke", en: "Coke oven"}
     icon: immersiveengineering:cokebrick
@@ -146,6 +159,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: haut_fourneau
+    x: 2
+    y: -0.5
+    hidden_lines: [coke]
     dependencies: [coke]
     title: {fr: "Haut fourneau", en: "Blast furnace"}
     icon: immersiveengineering:blastbrick
@@ -164,8 +180,9 @@ quests:
       - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
 
   - id: acier
-    shape: hexagon
-    size: 1.5
+    x: 3
+    y: -0.5
+    shape: octagon
     dependencies: [haut_fourneau]
     title: {fr: "L'acier", en: "Steel"}
     icon: immersiveengineering:ingot_steel
@@ -185,6 +202,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: marteau_ie
+    x: 3
+    y: 0.5
     shape: octagon
     dependencies: [acier]
     title: {fr: "Le marteau d'ingénieur", en: "The engineer's hammer"}
@@ -205,6 +224,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: etabli
+    x: 4
+    y: 0.5
     dependencies: [marteau_ie]
     title: {fr: "L'établi d'ingénieur", en: "The engineer's workbench"}
     icon: immersiveengineering:workbench
@@ -224,6 +245,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: etabli_blueprint
+    x: 5
+    y: -0.5
     dependencies: [etabli]
     title: {fr: "Le plan de l'ingénieur", en: "The engineer's blueprint"}
     description:
@@ -241,6 +264,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tubes
+    x: -4
+    y: -0.5
+    hidden_lines: [etabli]
     dependencies: [etabli, nickel]
     title: {fr: "Tubes électroniques", en: "Electron tubes"}
     icon: immersiveengineering:electron_tube
@@ -259,11 +285,12 @@ quests:
       - {type: item, item: pneumaticcraft:plastic, count: 4}
 
   - id: circuit
+    x: -4
+    y: 0.5
+    shape: octagon
     dependencies: [tubes, atmosphere:toles]
     title: {fr: "Circuit à lampes", en: "Valve circuit"}
     icon: gscore:valve_circuit
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Sur l'&eétabli d'ingénieur&r, avec le plan &eComposants&r : une &etôle d'acier&r, deux &etubes électroniques&r, un &efil de cuivre&r, une &eplaque de coque&r et une &etôle de laiton&r."
@@ -280,6 +307,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: compresseur
+    x: -1
+    y: -1.5
     dependencies: [annonce]
     title: {fr: "Air comprimé", en: "Compressed air"}
     icon: pneumaticcraft:air_compressor
@@ -299,6 +328,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: fer_comprime
+    x: 0
+    y: -1.5
     dependencies: [compresseur]
     title: {fr: "Fer comprimé", en: "Compressed iron"}
     icon: pneumaticcraft:ingot_iron_compressed
@@ -317,6 +348,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
   - id: chambre
+    x: -1
+    y: -2.5
     dependencies: [fer_comprime]
     title: {fr: "Chambre de pression", en: "Pressure chamber"}
     icon: pneumaticcraft:pressure_chamber_valve
@@ -335,11 +368,12 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 8, random_bonus: 4}
 
   - id: cellule
+    x: -2
+    y: -1.5
+    shape: octagon
     dependencies: [chambre]
     title: {fr: "Cellule de pression", en: "Pressure cell"}
     icon: gscore:pressure_cell
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Dans la chambre, à &e2 bars&r : &e2 lingots de fer comprimé&r, une &eplaque de coque&r et un &everre de régolithe&r. Fermez, laissez monter la pression, ouvrez."
@@ -356,6 +390,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: energie
+    x: 2
+    y: 0.5
     dependencies: [courant]
     title: {fr: "Stocker l'énergie", en: "Storing energy"}
     icon: immersiveengineering:capacitor_lv
@@ -374,11 +410,13 @@ quests:
       - {type: item, item: pneumaticcraft:plastic, count: 4}
 
   - id: livraison
+    x: 1
+    y: 1.5
+    shape: octagon
+    hidden_lines: [circuit, cellule, acier]
     dependencies: [circuit, cellule, acier, energie, oeuvre_moulin:oeuvre]
     title: {fr: "Nourrir le Cœur", en: "Feeding the Core"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Tout est prêt. Déposez au Cœur &e6 circuits à lampes&r, &e4 cellules de pression&r, &e32 lingots d'acier&r, &e16 blindages&r et &e1 Moulin de l'atmosphère&r, puis alimentez-le en courant : &e100 000 FE&r."
@@ -395,12 +433,14 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: palier2
+    x: -0.5
+    y: 2
+    shape: hexagon
+    size: 2
     dependencies: [livraison]
     title: {fr: "Hydrosphère", en: "Hydrosphere"}
     subtitle: {fr: "Palier 2 du Cœur", en: "Core stage 2"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Un grondement. Puis, sur la vitre de mon module, une goutte. Une deuxième. &eIl pleut sur Ysora.&r"
@@ -423,6 +463,8 @@ quests:
       - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:hydrosphere"}}
 
   - id: ext_logistique
+    x: -5
+    y: -0.5
     shape: gear
     dependencies: [circuit]
     optional: true
@@ -440,6 +482,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_undergarden
+    x: -5
+    y: 0.5
     shape: gear
     dependencies: [circuit]
     optional: true
@@ -457,6 +501,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: createaddition_iron_wire
+    x: 1
+    y: -1.5
     dependencies: [courant]
     title: {fr: "Fil de fer", en: "Iron wire"}
     icon: createaddition:iron_wire
@@ -475,6 +521,8 @@ quests:
       - {type: item, item: minecraft:iron_ingot, count: 2}
 
   - id: immersiveengineering_alloybrick
+    x: 2
+    y: 1.5
     dependencies: [marteau_ie]
     title: {fr: "Le four à alliages", en: "The alloy kiln"}
     icon: immersiveengineering:alloy_smelter
@@ -493,6 +541,8 @@ quests:
       - {type: item, item: minecraft:coal_block, count: 1}
 
   - id: roulement
+    x: 4
+    y: -0.5
     dependencies: [acier, atmosphere:toles]
     title: {fr: "Roulements de précision", en: "Precision bearings"}
     icon: gscore:precision_bearing
@@ -512,6 +562,8 @@ quests:
       - {credits: 1}
 
   - id: bobine
+    x: 2
+    y: -1.5
     dependencies: [courant]
     title: {fr: "Bobine de cuivre", en: "Copper spool"}
     icon: createaddition:copper_spool
@@ -531,8 +583,10 @@ quests:
       - {credits: 1}
 
   - id: servo
-    shape: hexagon
-    size: 1.5
+    x: 1
+    y: -2.5
+    shape: octagon
+    hidden_lines: [roulement, circuit]
     dependencies: [roulement, bobine, circuit]
     title: {fr: "Le servo-actionneur", en: "The servo actuator"}
     subtitle: {fr: "Assemblage séquencé", en: "Sequenced assembly"}
@@ -553,6 +607,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: bras
+    x: 0
+    y: -2.5
     dependencies: [servo]
     title: {fr: "Le bras mécanique", en: "The mechanical arm"}
     icon: create:mechanical_arm

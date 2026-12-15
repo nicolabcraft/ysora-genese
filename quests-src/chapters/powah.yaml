@@ -4,13 +4,12 @@ icon: powah:energizing_rod_nitro
 order: 15
 title: {fr: "Powah", en: "Powah"}
 subtitle: {fr: "Powah : panneaux, générateurs, cellules, câbles et réacteur", en: "Powah: panels, generators, cells, cables and reactor"}
-images:
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_powah_cristaux.png", x: 2.5, y: 9.05, width: 7, height: 10.1, order: -2}
+default_quest_shape: square
 quests:
   - id: intro
-    x: 0
+    x: -4
     y: 0
-    shape: ysora_console_hex
+    shape: hexagon
     size: 2
     dependencies: [magnetosphere:processeur]
     title: {fr: "L'énergie en cristaux", en: "Energy in crystals"}
@@ -33,7 +32,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: pate
-    x: 1.5
+    x: -2.5
     y: 0
     dependencies: [intro]
     title: {fr: "Pâte diélectrique", en: "Dielectric paste"}
@@ -56,7 +55,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: uraninite
-    x: 3
+    x: -1
     y: -1.5
     hidden_lines: [intro]
     dependencies: [intro]
@@ -78,7 +77,7 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: acier_energise
-    x: 5.5
+    x: 1.5
     y: 0
     hidden_lines: [baton]
     dependencies: [baton]
@@ -99,11 +98,11 @@ quests:
       - {type: item, item: irons_spellbooks:arcane_essence, count: 4, random_bonus: 2}
 
   - id: baton
-    x: 3
+    x: -1
     y: 0
-    hidden_lines: [intro]
-    shape: ysora_console_hex
+    shape: octagon
     size: 2
+    hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Le bâton d'énergisation", en: "The energizing rod"}
     icon: powah:energizing_rod_starter
@@ -125,7 +124,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: cristaux_p
-    x: 6.5
+    x: 2.5
     y: 0
     hidden_lines: [baton]
     dependencies: [baton]
@@ -150,13 +149,13 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: solaire
-    x: 4.25
-    y: 10.25
+    x: -4
+    y: -2
+    shape: octagon
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Panneaux solaires", en: "Solar panels"}
     icon: powah:solar_panel_starter
-    shape: octagon
     description:
       fr:
         - "Les &epanneaux solaires&r produisent de jour comme de nuit sur une planète proche d'une étoile qui se rallume. Sur Ysora ils se couplent bien à la couverture orbitale."
@@ -175,7 +174,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: powah_photoelectric_pane
-    x: 1
+    x: -3
     y: 1.5
     dependencies: [intro]
     title: {fr: "Le panneau photoélectrique", en: "The photoelectric pane"}
@@ -190,11 +189,10 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8}
 
   - id: tag_powah_solar_panels
-    x: 5.25
-    y: 10.25
+    x: -3
+    y: -3
     dependencies: [solaire]
     title: {fr: "N'importe quel panneau solaire", en: "Any solar panel"}
-    size: 0.5
     description:
       fr:
         - "Quel que soit le palier, un panneau posé en plein jour produit de l'énergie. Placez-le sous le ciel, sans toit : l'ombre d'un bloc au-dessus suffit à l'éteindre."
@@ -207,8 +205,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: thermo
-    x: 0.5
-    y: 10.25
+    x: -4
+    y: 2
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Le thermo-générateur", en: "The thermo generator"}
@@ -229,8 +227,8 @@ quests:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: magmator
-    x: 1.5
-    y: 10.25
+    x: 0
+    y: -2
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Magmator et fournateur", en: "Magmator and furnator"}
@@ -252,13 +250,12 @@ quests:
       - {type: item, item: "minecraft:coal", count: 16}
 
   - id: cellules
-    x: 3
+    x: -1
     y: 1.5
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Les cellules d'énergie", en: "Energy cells"}
     icon: powah:energy_cell_starter
-    shape: octagon
     description:
       fr:
         - "La &ecellule d'énergie&r stocke l'énergie et la partage avec ses voisines en la poussant dans les blocs adjacents. Les paliers supérieurs stockent de plus en plus."
@@ -277,12 +274,10 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_energy_cells
-    x: 2.5
-    y: 10.25
-    hidden_lines: [cellules]
+    x: 0
+    y: 2
     dependencies: [cellules]
     title: {fr: "Une cellule d'énergie, quel que soit le palier", en: "Any energy cell"}
-    size: 0.5
     description:
       fr:
         - "Une cellule stocke l'énergie des générateurs et la rend aux machines voisines. Collez-la à un générateur et à un câble : elle fait tampon entre les deux."
@@ -295,8 +290,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: cables
-    x: 0.5
-    y: 13
+    x: -5
+    y: -2
     hidden_lines: [pate]
     dependencies: [pate]
     title: {fr: "Les câbles d'énergie", en: "Energy cables"}
@@ -317,11 +312,10 @@ quests:
       - {type: item, item: ae2:printed_silicon, count: 3}
 
   - id: tag_powah_energy_cables
-    x: 1.5
-    y: 13
+    x: -6
+    y: -1
     dependencies: [cables]
     title: {fr: "Un câble d'énergie, quel que soit le palier", en: "Any energy cable"}
-    size: 0.5
     description:
       fr:
         - "Un câble transporte l'énergie jusqu'à son débit maximal, puis plus rien : les paliers élevés ne servent qu'à passer plus de puissance. Ne mélangez pas les paliers sur une même ligne."
@@ -334,9 +328,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ender_cell
-    x: 4.25
-    y: 7
-    hidden_lines: [cellules]
+    x: -1
+    y: 3
     dependencies: [cellules]
     title: {fr: "La cellule de l'Ender", en: "The Ender cell"}
     icon: powah:ender_cell_starter
@@ -357,11 +350,10 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_ender_cells
-    x: 5.25
-    y: 7
+    x: 0
+    y: 3
     dependencies: [ender_cell]
     title: {fr: "Une cellule de l'Ender, quel que soit le palier", en: "Any ender cell"}
-    size: 0.5
     description:
       fr:
         - "Une cellule de l'Ender se règle par canaux et se vide à distance par des portes de l'Ender. Chaque palier augmente le nombre de canaux et le débit."
@@ -374,7 +366,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: powah_binding_card
-    x: 1
+    x: -3
     y: -1.5
     dependencies: [intro]
     title: {fr: "La carte de liaison", en: "The binding card"}
@@ -389,13 +381,12 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 16}
 
   - id: emetteur
-    x: 4.25
-    y: 8
+    x: 0
+    y: 4
     dependencies: [ender_cell]
     optional: true
     title: {fr: "Émetteur de joueur", en: "Player transmitter"}
     icon: powah:player_transmitter_starter
-    size: 0.5
     description:
       fr:
         - "L'&eémetteur de joueur&r charge ce que vous portez à distance. Pour la combinaison de secours et le jetpack, il évite le retour à la base."
@@ -413,14 +404,14 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reacteur
-    x: 1
-    y: 7.5
-    hidden_lines: [cristaux_p, uraninite]
+    x: -0.5
+    y: -3.5
+    shape: hexagon
+    size: 2
+    hidden_lines: [cristaux_p]
     dependencies: [uraninite, cristaux_p]
     title: {fr: "Le réacteur Powah", en: "The Powah reactor"}
     icon: powah:reactor_starter
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Le &eréacteur&r est un multibloc de 36 blocs : posez-le d'un clic droit sur le sol avec les blocs en main. Il brûle de l'uraninite avec un refroidissant solide (glace sèche) et de l'eau."
@@ -438,11 +429,10 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_reactors
-    x: 2.5
-    y: 7.5
+    x: 1
+    y: -2
     dependencies: [reacteur]
     title: {fr: "Un réacteur Powah, quel que soit le palier", en: "Any Powah reactor"}
-    size: 0.5
     description:
       fr:
         - "Le réacteur Powah brûle de l'uraninite et produit beaucoup d'énergie en un seul bloc. Prévoyez son alimentation en uraninite et un stockage assez grand pour sa production."
@@ -456,12 +446,11 @@ quests:
 
   - id: reacteur_haut
     x: 1
-    y: 8.5
+    y: -3
     dependencies: [reacteur]
     optional: true
     title: {fr: "Réacteurs de haut palier", en: "High-tier reactors"}
     icon: powah:reactor_blazing
-    size: 0.5
     description:
       fr:
         - "Les réacteurs &eflamboyant&r, &eniotique&r, &espirituel&r et &enitro&r produisent des milliers de fois plus. Chaque palier consomme moins d'uraninite pour la même puissance."
@@ -479,14 +468,12 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: batteries_p
-    x: 0.5
-    y: 11.25
-    hidden_lines: [cellules]
+    x: -2
+    y: 3
     dependencies: [cellules]
     optional: true
     title: {fr: "Batteries Powah", en: "Powah batteries"}
     icon: powah:battery_starter
-    size: 0.5
     description:
       fr:
         - "Les &ebatteries&r sont des objets portables qui stockent l'énergie : vos outils et votre jetpack peuvent s'y recharger par l'établi."
@@ -504,14 +491,13 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: condensateurs
-    x: 1.5
-    y: 11.25
+    x: 1
+    y: 2
     hidden_lines: [cellules]
     dependencies: [cellules]
     optional: true
     title: {fr: "Condensateurs", en: "Capacitors"}
     icon: powah:capacitor_basic
-    size: 0.5
     description:
       fr:
         - "Le &econdensateur&r est un composant à part : posé sur un panneau, il augmente son débit. Les versions &egrande&r et &epetite&r servent à régler la production au poil."
@@ -529,7 +515,7 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: tag_powah_solar_panels_2
-    x: 8
+    x: 4
     y: -1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -549,7 +535,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_reactors_2
-    x: 9
+    x: 5
     y: -1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -569,7 +555,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_energy_cells_2
-    x: 7
+    x: 3
     y: -1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -589,7 +575,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_ender_cells_2
-    x: 6
+    x: 2
     y: 1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -609,7 +595,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_energy_cables_2
-    x: 7
+    x: 3
     y: 1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -629,7 +615,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_energizing_rods
-    x: 4.5
+    x: 0.5
     y: 0
     hidden_lines: [intro]
     dependencies: [intro]
@@ -649,7 +635,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_thermo_generators
-    x: 5
+    x: 1
     y: 1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -669,7 +655,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_magmators
-    x: 9
+    x: 5
     y: 1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -689,7 +675,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_furnators
-    x: 5
+    x: 1
     y: -1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -709,7 +695,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: powah_binding_card_dim
-    x: 2
+    x: -2
     y: -1.5
     dependencies: [powah_binding_card]
     title: {fr: "La carte de liaison dimensionnelle", en: "The dimensional binding card"}
@@ -728,7 +714,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 16}
 
   - id: tag_powah_ender_gates
-    x: 8
+    x: 4
     y: 1
     hidden_lines: [intro]
     dependencies: [tag_powah_energy_cables_2, intro]
@@ -748,7 +734,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_player_transmitters
-    x: 6
+    x: 2
     y: -1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -768,7 +754,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: powah_lens_of_ender
-    x: 2
+    x: -2
     y: 1.5
     dependencies: [powah_photoelectric_pane]
     title: {fr: "La lentille de l'End", en: "The lens of ender"}
@@ -787,7 +773,7 @@ quests:
       - {type: item, item: powah:lens_of_ender}
 
   - id: tag_powah_energy_hoppers
-    x: 10
+    x: 6
     y: -1
     hidden_lines: [intro]
     dependencies: [intro]
@@ -807,7 +793,7 @@ quests:
       - {type: item, item: powah:dielectric_paste, count: 8, random_bonus: 8}
 
   - id: tag_powah_energy_dischargers
-    x: 10
+    x: 6
     y: 1
     hidden_lines: [intro]
     dependencies: [intro]

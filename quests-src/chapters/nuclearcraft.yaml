@@ -2,11 +2,13 @@ id: nuclearcraft
 group: technologie
 icon: nuclearcraft:linear_accelerator_controller
 order: 21
-layout: rows
 title: {fr: "NuclearCraft", en: "NuclearCraft"}
 subtitle: {fr: "Fission, fusion et accélérateurs", en: "Fission, fusion and accelerators"}
+default_quest_shape: square
 quests:
   - id: nc_acc
+    x: -1
+    y: 0.5
     legacy: "haute_technologie:nc_acc"
     dependencies: [oritech:intro]
     title: {fr: "Les accélérateurs", en: "The accelerators"}
@@ -28,6 +30,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: nc_acc_ring_accelerator_controller
+    x: -2
+    y: 0.5
     dependencies: [nc_acc]
     title: {fr: "Contrôleur d'anneau accélérateur", en: "Ring accelerator controller"}
     description:
@@ -45,6 +49,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: nc_acc_basic_electromagnet
+    x: -1
+    y: -0.5
     dependencies: [nc_acc_ring_accelerator_controller]
     title: {fr: "Électro-aimants basiques", en: "Basic electromagnets"}
     description:
@@ -62,6 +68,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: nc_fusion
+    x: 0
+    y: 0.5
     legacy: "haute_technologie:nc_fusion"
     dependencies: [nc_acc]
     title: {fr: "Le cœur de fusion", en: "The fusion core"}
@@ -83,6 +91,8 @@ quests:
       - {type: xp, amount: 70}
 
   - id: nc_fusion_fusion_reactor_connector
+    x: 1
+    y: 0.5
     dependencies: [nc_fusion]
     title: {fr: "Connecteur de réacteur à fusion", en: "Fusion reactor connector"}
     description:
@@ -100,6 +110,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: nc_fusion_fusion_reactor_casing
+    x: 2
+    y: 0.5
     dependencies: [nc_fusion_fusion_reactor_connector]
     title: {fr: "Enveloppe de réacteur à fusion", en: "Fusion reactor casing"}
     description:
@@ -117,14 +129,15 @@ quests:
       - {type: xp, amount: 15}
 
   - id: fusion
+    x: -1
+    y: 1.5
+    shape: octagon
     legacy: "haute_technologie:fusion"
     dependencies: [alchimie:al_fusion, nc_fusion]
     dependency_requirement: one
     title: {fr: "Deux fusions", en: "Two fusions"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: nuclearcraft:fusion_reactor_core
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "&eAlchemistry&r fusionne des éléments pour en produire de nouveaux. &eNuclearCraft&r fusionne des noyaux pour en tirer de l'énergie. Le mot est le même, le but est opposé."
@@ -141,13 +154,15 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: nc_usine
+    x: 0.5
+    y: -1
+    shape: hexagon
+    size: 2
     legacy: "haute_technologie:nc_usine"
     dependencies: [nc_fusion]
     title: {fr: "L'usine de NuclearCraft", en: "The NuclearCraft factory"}
     subtitle: {fr: "Usine : 32 processeurs avancés", en: "Factory: 32 advanced processors"}
     icon: nuclearcraft:advanced_processor
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Trente-deux &eprocesseurs avancés&r de NuclearCraft, et seize &ebobines de BSCCO&r pour les aimants. Une machine par étape : l'atelier d'usinage, le fondeur d'alliages, l'assembleur."
@@ -166,6 +181,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: nc_usine_coil_bscco
+    x: -1
+    y: -1.5
     dependencies: [nc_usine]
     title: {fr: "Bobine BSCCO", en: "BSCCO coil"}
     description:
