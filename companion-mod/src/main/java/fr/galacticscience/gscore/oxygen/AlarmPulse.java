@@ -6,8 +6,8 @@ package fr.galacticscience.gscore.oxygen;
  * those of {@link AirAlarmNetwork}: 1 oxygen low, 2 air leak, 3 oxygen out. Nothing here touches the client.
  */
 public final class AlarmPulse {
-    /** Ticks of one full pulse, by level: about one per second for the red alerts, a slow one (2.4 s) for low oxygen. */
-    private static final int[] PERIOD = {20, 48, 20, 20};
+    /** Ticks of one full pulse, by level: 2 s for a leak, 1.5 s with no oxygen left (the length of their sirens), 2.4 s for low oxygen. */
+    private static final int[] PERIOD = {20, 48, 40, 30};
 
     public static int period(int level) {
         return PERIOD[Math.max(0, Math.min(level, PERIOD.length - 1))];

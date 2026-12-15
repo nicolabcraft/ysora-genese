@@ -33,8 +33,10 @@ public final class OxygenSounds {
     /** The soft two-pulse alarm the client loops slowly while the breath reserve is under half (client side, see OxygenAlarmHud). */
     public static final DeferredHolder<SoundEvent, SoundEvent> ALARM = register("oxygen.alarm");
 
-    /** The zone alarm in red (air leak, oxygen out): a two-note klaxon the client repeats while the alert lasts (see AirAlarmHud). */
+    /** The zone alarm for an air leak: two deep pulsing tones, like a blue alert, repeated by the client while it lasts (see AirAlarmHud). */
     public static final DeferredHolder<SoundEvent, SoundEvent> ZONE_ALARM = register("oxygen.zone_alarm");
+    /** The zone alarm when no oxygen is left: a rising klaxon, like a red alert, repeated by the client (and the breath alarm at its end). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZONE_OUT = register("oxygen.zone_out");
     /** The zone alarm in orange (oxygen low): three soft beeps, repeated slowly while the alert lasts. */
     public static final DeferredHolder<SoundEvent, SoundEvent> ZONE_WARNING = register("oxygen.zone_warning");
 

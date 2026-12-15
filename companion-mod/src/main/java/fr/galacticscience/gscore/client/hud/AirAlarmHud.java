@@ -41,7 +41,7 @@ public final class AirAlarmHud {
     private static final ResourceLocation TEXT_LAYER = ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "air_alarm_text");
 
     /** Alert levels, as sent by the server: 1 oxygen low, 2 air leak, 3 oxygen out. Milliseconds between two pulses, by level. */
-    private static final long[] PERIOD_MS = {1000, 2400, 1100, 1100};
+    private static final long[] PERIOD_MS = {1000, 2400, 2000, 1500};
     /** Strength of the light at the peak of a pulse, by level. */
     private static final float[] PEAK = {0.0F, 0.42F, 0.55F, 0.62F};
     private static final int[][] COLOR = {{205, 20, 18}, {255, 168, 20}, {205, 20, 18}, {205, 20, 18}};
@@ -125,7 +125,7 @@ public final class AirAlarmHud {
         long time = Util.getMillis();
         if (lastPulse == 0 || time - lastPulse >= PERIOD_MS[level]) {
             lastPulse = time;
-            SoundEvent sound = (level == 1 ? OxygenSounds.ZONE_WARNING : OxygenSounds.ZONE_ALARM).get();
+            SoundEvent sound = (level == 1 ? OxygenSounds.ZONE_WARNING : level == 3 ? OxygenSounds.ZONE_OUT : OxygenSounds.ZONE_ALARM).get();
             playing = new SimpleSoundInstance(sound.getLocation(), SoundSource.VOICE, 0.8F, 1.0F, RandomSource.create(), false, 0,
                     SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true);
             minecraft.getSoundManager().play(playing);

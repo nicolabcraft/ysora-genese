@@ -3,10 +3,14 @@
 
 Usage : python -P tools/gen_zone_alarm_sounds.py
 
-  - oxygen/zone_alarm.ogg   : alerte rouge (fuite d'air, oxygène épuisé), klaxon de vaisseau sci-fi en boucle (une unité de 1,1 s :
-                              montée rapide puis longue plainte descendante 880 -> 440 Hz, dents de scie désaccordées, écho
-                              circulaire), rejoué à chaque unité par le jeu, plus présent que l'alarme personnelle `oxygen/alarm.ogg` ;
+Modèles donnés par Nicolas (#17) : l'alerte bleue et l'alerte rouge de Star Trek Voyager. Ces sons sont protégés, aucun n'est
+repris : ce sont des sons synthétisés dans le même esprit.
+  - oxygen/zone_alarm.ogg   : fuite d'air (niveau 2), façon alerte bleue : deux pulsations graves et chaudes qui ondulent
+                              (tremolo rapide), une unité de 2,0 s rejouée par le jeu ;
+  - oxygen/zone_out.ogg     : plus d'oxygène (niveau 3), façon alerte rouge : un klaxon qui monte (« whoop ») 420 -> 950 Hz,
+                              dents de scie désaccordées, écho, une unité de 1,5 s rejouée par le jeu ;
   - oxygen/zone_warning.ogg : alerte orange (oxygène bas), trois bips doux à 990 Hz, 0,62 s, plus discret.
+Les durées sont celles de AirAlarmHud.PERIOD_MS (une unité par période).
 Ogg Vorbis mono 44,1 kHz qualité 4, crête à -2 dBFS (rouge) et -4 dBFS (orange), via ffmpeg (libvorbis).
 Les événements de sons et les sous-titres sont dans assets/gscore/sounds.json et les fichiers de langue (écrits à la main,
 pour ne pas réordonner ces fichiers partagés).
@@ -40,8 +44,6 @@ def normalise(x, peak_db):
     return x / max(1e-9, np.max(np.abs(x))) * 10 ** (peak_db / 20)
 
 
-ALARM_SECONDS = 1.1
-
 
 def saw_bank(phase, fc, partials=40):
     """Band limited saw: the partials fall as 1/k and are rolled off above the (moving) cutoff fc, so the filter can sweep."""
@@ -54,30 +56,47 @@ def saw_bank(phase, fc, partials=40):
 FUNDAMENTAL_HZ = 600.0
 
 
+def echo(dry, taps):
+    out = dry.copy()
+    for delay, gain in taps:
+        out += gain * np.roll(dry, int(delay * SR))
+    return out
+
+
 def zone_alarm():
-    """Sci-fi ship klaxon, one loop unit of ALARM_SECONDS: a fast rise then a long falling wail (880 -> 440 Hz) on two detuned
-    saws and a sub, a filter that closes with the pitch, a light digital tremolo and a circular echo, so that the tail wraps
-    around the unit and the siren repeats without a seam (the game plays it again every unit)."""
-    n = int(ALARM_SECONDS * SR)
-    t = np.arange(n) / SR
-    rise, fall = 0.10, 0.80
-    freq = np.where(t < rise, 700.0 + (880.0 - 700.0) * (t / rise),
-                    880.0 * (440.0 / 880.0) ** np.clip((t - rise) / fall, 0.0, 1.0))
-    phase = 2 * np.pi * np.cumsum(freq) / SR
-    cutoff = 900.0 + 2600.0 * (freq - 440.0) / 440.0
+    """Fuite d'air, façon alerte bleue : deux pulsations de 0,62 s sur un ton grave (330 Hz qui glisse vers 300 Hz), sinus et
+    harmoniques impaires douces, tremolo de 11 Hz qui fait onduler le son, écho court ; 2,0 s par unité."""
+    n = int(2.0 * SR)
+    out = np.zeros(n)
+    for start in (0.0, 0.8):
+        d = 0.62
+        t = np.arange(int(d * SR)) / SR
+        freq = 330.0 * (300.0 / 330.0) ** (t / d)
+        phase = 2 * np.pi * np.cumsum(freq) / SR
+        voice = np.sin(phase) + 0.35 * np.sin(3 * phase) + 0.12 * np.sin(5 * phase) + 0.25 * np.sin(2 * phase * 1.003)
+        env = np.minimum(1.0, t / 0.05) * np.minimum(1.0, (d - t) / 0.12)
+        env *= 0.62 + 0.38 * np.sin(2 * np.pi * 11.0 * t) ** 2
+        place(out, start, voice * env)
+    out = echo(out, ((0.12, 0.30), (0.24, 0.14)))
+    out = np.tanh(1.4 * out / max(1e-9, np.max(np.abs(out))))
+    return normalise(out, -3.0)
+
+
+def zone_out():
+    """Plus d'oxygène, façon alerte rouge : un klaxon qui monte de 420 à 950 Hz en 0,85 s, tient 0,15 s puis s'éteint, sur deux
+    scies désaccordées et une sous-octave, filtre qui s'ouvre avec la note, écho circulaire ; 1,5 s par unité."""
     global FUNDAMENTAL_HZ
     FUNDAMENTAL_HZ = 600.0
-    voice = saw_bank(phase, cutoff) + 0.8 * saw_bank(phase * 1.006, cutoff) + 0.9 * np.sin(phase * 0.5)
-    env = np.minimum(1.0, t / 0.008) * np.where(t < rise + fall, 1.0, np.exp(-(t - rise - fall) / 0.035))
-    env *= 1.0 - 0.10 * np.sin(2 * np.pi * 16.0 * t) ** 2
-    dry = voice * env
-    # a short thump on the downbeat, like a bulkhead hum
-    thump = np.sin(2 * np.pi * 70.0 * t) * np.exp(-t / 0.09) * 0.55
-    dry += thump
-    out = dry.copy()
-    for delay, gain in ((0.19, 0.34), (0.37, 0.18), (0.55, 0.09)):
-        out += gain * np.roll(dry, int(delay * SR))
-    out = np.tanh(1.7 * out / max(1e-9, np.max(np.abs(out))))
+    n = int(1.5 * SR)
+    t = np.arange(n) / SR
+    rise, hold = 0.85, 0.15
+    freq = np.where(t < rise, 420.0 * (950.0 / 420.0) ** (t / rise), 950.0)
+    phase = 2 * np.pi * np.cumsum(freq) / SR
+    cutoff = 800.0 + 3000.0 * (freq - 420.0) / 530.0
+    voice = saw_bank(phase, cutoff) + 0.8 * saw_bank(phase * 1.007, cutoff) + 0.7 * np.sin(phase * 0.5)
+    env = np.minimum(1.0, t / 0.02) * np.where(t < rise + hold, 1.0, np.exp(-(t - rise - hold) / 0.05))
+    out = echo(voice * env, ((0.21, 0.30), (0.42, 0.15)))
+    out = np.tanh(1.8 * out / max(1e-9, np.max(np.abs(out))))
     return normalise(out, -2.0)
 
 
@@ -104,6 +123,6 @@ def encode(samples, dst: Path):
 
 
 if __name__ == "__main__":
-    for name, samples in (("zone_alarm", zone_alarm()), ("zone_warning", zone_warning())):
+    for name, samples in (("zone_alarm", zone_alarm()), ("zone_out", zone_out()), ("zone_warning", zone_warning())):
         encode(samples, OUT / f"{name}.ogg")
         print(f"{name}.ogg : {len(samples) / SR:.2f} s")

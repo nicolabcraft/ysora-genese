@@ -34,7 +34,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 public final class OxygenAlarmHud {
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(GsCore.MOD_ID, "oxygen_alarm");
     /** Milliseconds between two pulses, by alarm level (1 to 3). */
-    private static final long[] INTERVAL = {0, 3000, 1800, 1200};
+    private static final long[] INTERVAL = {0, 3000, 1800, 1500};
     /** Strength of the red light at the peak of a pulse, by level. */
     private static final float[] PEAK = {0.0F, 0.42F, 0.62F, 0.85F};
 
@@ -69,7 +69,7 @@ public final class OxygenAlarmHud {
         if (level == 0 || time - lastPulse >= INTERVAL[now]) {
             lastPulse = time;
             if (SoundSettings.alarmSound()) {
-                minecraft.getSoundManager().play(new SimpleSoundInstance(OxygenSounds.ALARM.get().getLocation(), SoundSource.VOICE,
+                minecraft.getSoundManager().play(new SimpleSoundInstance((now == 3 ? OxygenSounds.ZONE_OUT : OxygenSounds.ALARM).get().getLocation(), SoundSource.VOICE,
                         0.8F, 1.0F, RandomSource.create(), false, 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true));
             }
         }
