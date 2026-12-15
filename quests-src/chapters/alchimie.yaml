@@ -4,12 +4,13 @@ icon: alchemistry:dissolver
 order: 16
 title: {fr: "Alchemistry", en: "Alchemistry"}
 subtitle: {fr: "Alchemistry : dissolveur, combineur, compacteur, fission et fusion", en: "Alchemistry: dissolver, combiner, compactor, fission and fusion"}
+default_quest_shape: square
 images:
-  - {image: "gscore:textures/gui/quetes/cadres/grille_21_5x13.png", x: -2, y: -6.75, width: 21.5, height: 13, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/grille_21_5x13.png, x: 0, y: -2.5, width: 21.5, height: 13, order: -2}
 quests:
   - id: intro
-    x: -3.5
-    y: 0.5
+    x: -1.5
+    y: 4.75
     dependencies: [magnetosphere:processeur]
     title: {fr: "L'atome en main", en: "The atom in hand"}
     icon: alchemistry:dissolver
@@ -31,13 +32,13 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: dissolveur
-    x: -1.5
-    y: 4
+    x: 0.5
+    y: 8.25
+    shape: hexagon
+    size: 1.5
     dependencies: [intro]
     title: {fr: "Le dissolveur", en: "The dissolver"}
     icon: alchemistry:dissolver
-    shape: hexagon
-    size: 1.5
     description:
       fr:
         - "Le &edissolveur&r reçoit un objet et rend ses éléments, selon une table interne. Un bloc de pierre rend un mélange d'oxygène et de silicium."
@@ -54,10 +55,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_iron
-    x: -3.5
-    y: -7.5
-    dependencies: [intro]
+    x: -1.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le fer", en: "Iron"}
     description:
       fr:
@@ -71,10 +72,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_manganese
-    x: -4.5
-    y: -7.5
-    dependencies: [intro]
+    x: -2.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le manganèse", en: "Manganese"}
     description:
       fr:
@@ -87,10 +88,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tungsten
-    x: -5.5
-    y: -5.5
-    dependencies: [intro]
+    x: -3.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le tungstène", en: "Tungsten"}
     description:
       fr:
@@ -103,10 +104,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lutetium
-    x: 5.5
-    y: -3
-    dependencies: [intro]
+    x: 7.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le lutécium", en: "Lutetium"}
     description:
       fr:
@@ -120,10 +121,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_copper
-    x: -0.5
-    y: -7.5
-    dependencies: [intro]
+    x: 1.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le cuivre", en: "Copper"}
     description:
       fr:
@@ -137,10 +138,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_zinc
-    x: 0.5
-    y: -7.5
-    dependencies: [intro]
+    x: 2.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le zinc", en: "Zinc"}
     description:
       fr:
@@ -153,8 +154,8 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: combineur
-    x: -1.5
-    y: 1.5
+    x: 0.5
+    y: 5.75
     dependencies: [dissolveur]
     title: {fr: "Le combineur", en: "The combiner"}
     icon: alchemistry:combiner
@@ -174,8 +175,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: compacteur
-    x: 0.5
-    y: 0.5
+    x: 2.5
+    y: 4.75
     dependencies: [dissolveur]
     title: {fr: "Le compacteur", en: "The compactor"}
     icon: alchemistry:compactor
@@ -194,8 +195,8 @@ quests:
       - {type: item, item: occultism:iesnium_ingot, count: 4, random_bonus: 2}
 
   - id: atomiseur
-    x: -0.5
-    y: 1
+    x: 1.5
+    y: 5.25
     dependencies: [dissolveur]
     title: {fr: "L'atomiseur et le liquéfacteur", en: "The atomizer and liquifier"}
     icon: alchemistry:atomizer
@@ -216,10 +217,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_hydrogen
-    x: -10.5
-    y: -10.5
-    dependencies: [intro]
+    x: -8.5
+    y: -6.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'hydrogène", en: "Hydrogen"}
     description:
       fr:
@@ -232,10 +233,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_oxygen
-    x: 4.5
-    y: -9.5
-    dependencies: [intro]
+    x: 6.5
+    y: -5.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'oxygène", en: "Oxygen"}
     description:
       fr:
@@ -248,10 +249,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_nitrogen
-    x: 3.5
-    y: -9.5
-    dependencies: [intro]
+    x: 5.5
+    y: -5.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'azote", en: "Nitrogen"}
     description:
       fr:
@@ -264,10 +265,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_xenon
-    x: 6.5
-    y: -6.5
-    dependencies: [intro]
+    x: 8.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le xénon", en: "Xenon"}
     description:
       fr:
@@ -280,10 +281,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_radon
-    x: 6.5
-    y: -5.5
-    dependencies: [intro]
+    x: 8.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le radon", en: "Radon"}
     description:
       fr:
@@ -296,10 +297,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_oganesson
-    x: 6.5
-    y: -4.5
-    dependencies: [intro]
+    x: 8.5
+    y: -0.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'oganesson", en: "Oganesson"}
     description:
       fr:
@@ -313,10 +314,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: chemlib_sulfur
-    x: 4.5
-    y: -8.5
-    dependencies: [intro]
+    x: 6.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le soufre", en: "Sulfur"}
     description:
       fr:
@@ -329,10 +330,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lithium
-    x: -10.5
-    y: -9.5
-    dependencies: [intro]
+    x: -8.5
+    y: -5.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le lithium", en: "Lithium"}
     description:
       fr:
@@ -345,10 +346,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_magnesium
-    x: -9.5
-    y: -8.5
-    dependencies: [intro]
+    x: -7.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le magnésium", en: "Magnesium"}
     description:
       fr:
@@ -362,9 +363,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fission_alch
-    x: 1.5
-    y: -0.75
-    shape: ysora_console_hex
+    x: 3.5
+    y: 3.5
+    shape: hexagon
     size: 1.5
     hidden_lines: [combineur]
     dependencies: [combineur, magnetosphere:bobine]
@@ -387,9 +388,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: fusion_alch
-    x: -4.5
-    y: -0.75
-    shape: ysora_console_hex
+    x: -2.5
+    y: 3.5
+    shape: hexagon
     size: 1.5
     dependencies: [fission_alch]
     optional: true
@@ -412,8 +413,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: boitier
-    x: 3
-    y: -0.75
+    x: 5
+    y: 3.5
     dependencies: [fission_alch]
     title: {fr: "Boîtiers et verre de réacteur", en: "Casings and reactor glass"}
     icon: alchemistry:reactor_casing
@@ -436,8 +437,8 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4, random_bonus: 2}
 
   - id: al_dissolveur
-    x: -12.5
-    y: -5.5
+    x: -10.5
+    y: -1.25
     legacy: "haute_technologie:al_dissolveur"
     dependencies: [oritech:intro]
     title: {fr: "Le dissolveur", en: "The dissolver"}
@@ -458,8 +459,8 @@ quests:
       - {type: item, item: chemlib:iron, count: 8}
 
   - id: al_combineur
-    x: -12.5
-    y: -6.5
+    x: -10.5
+    y: -2.25
     legacy: "haute_technologie:al_combineur"
     dependencies: [al_dissolveur]
     title: {fr: "Le combineur", en: "The combiner"}
@@ -480,8 +481,8 @@ quests:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: al_atomiseur
-    x: -2.5
-    y: 1
+    x: -0.5
+    y: 5.25
     hidden_lines: [al_combineur]
     legacy: "haute_technologie:al_atomiseur"
     dependencies: [al_combineur]
@@ -503,8 +504,8 @@ quests:
       - {type: item, item: alchemistry:reactor_glass, count: 4, random_bonus: 2}
 
   - id: al_atomiseur_atomizer
-    x: -2.5
-    y: 0
+    x: -0.5
+    y: 4.25
     dependencies: [al_atomiseur]
     title: {fr: "L'atomiseur", en: "The atomizer"}
     description:
@@ -522,8 +523,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: al_atomiseur_compactor
-    x: -1.5
-    y: 0
+    x: 0.5
+    y: 4.25
     dependencies: [al_atomiseur_atomizer]
     title: {fr: "Le compacteur", en: "The compactor"}
     description:
@@ -541,10 +542,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: al_usine
-    x: 2.5
-    y: -9.5
-    dependencies: [oritech:matiere, intro]
+    x: 4.5
+    y: -5.25
     hidden_lines: [intro]
+    dependencies: [oritech:matiere, intro]
     legacy: "haute_technologie:al_usine"
     title: {fr: "L'usine à éléments", en: "The element factory"}
     subtitle: {fr: "Usine : 256 carbone et 256 silicium", en: "Factory: 256 carbon and 256 silicon"}
@@ -567,10 +568,10 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: al_usine_silicon
-    x: 2.5
-    y: -8.5
-    dependencies: [intro]
+    x: 4.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le silicium en masse", en: "Silicon in bulk"}
     description:
       fr:
@@ -587,8 +588,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: al_fission
-    x: 2.5
-    y: -10.5
+    x: 4.5
+    y: -6.25
     legacy: "haute_technologie:al_fission"
     dependencies: [al_usine]
     title: {fr: "La chambre de fission", en: "The fission chamber"}
@@ -610,8 +611,8 @@ quests:
       - {type: xp, amount: 55}
 
   - id: al_fission_fission_core
-    x: 2.5
-    y: -11.5
+    x: 4.5
+    y: -7.25
     dependencies: [al_fission]
     title: {fr: "Le cœur de fission", en: "The fission core"}
     description:
@@ -629,8 +630,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: al_fission_reactor_casing
-    x: 2.5
-    y: -12.5
+    x: 4.5
+    y: -8.25
     dependencies: [al_fission_fission_core]
     title: {fr: "L'enceinte du réacteur", en: "The reactor casing"}
     description:
@@ -648,8 +649,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: al_fusion
-    x: 1.5
-    y: -10.5
+    x: 3.5
+    y: -6.25
     legacy: "haute_technologie:al_fusion"
     dependencies: [al_fission]
     title: {fr: "La chambre de fusion", en: "The fusion chamber"}
@@ -670,8 +671,8 @@ quests:
       - {type: item, item: minecraft:amethyst_shard, count: 8, random_bonus: 4}
 
   - id: al_fusion_fusion_core
-    x: 1.5
-    y: -11.5
+    x: 3.5
+    y: -7.25
     dependencies: [al_fusion]
     title: {fr: "Le cœur de fusion", en: "The fusion core"}
     description:
@@ -689,10 +690,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: chemlib_sodium
-    x: -10.5
-    y: -8.5
-    dependencies: [intro]
+    x: -8.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le sodium", en: "The sodium"}
     description:
       fr:
@@ -707,10 +708,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_chlorine
-    x: 5.5
-    y: -8.5
-    dependencies: [intro]
+    x: 7.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le chlore", en: "The chlorine"}
     description:
       fr:
@@ -725,10 +726,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_strontium
-    x: -9.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: -7.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le strontium", en: "The strontium"}
     description:
@@ -744,10 +745,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_helium
-    x: 6.5
-    y: -10.5
-    dependencies: [intro]
+    x: 8.5
+    y: -6.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'hélium", en: "The helium"}
     description:
       fr:
@@ -762,10 +763,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_beryllium
-    x: -9.5
-    y: -9.5
-    dependencies: [intro]
+    x: -7.5
+    y: -5.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le béryllium", en: "The beryllium"}
     description:
       fr:
@@ -780,10 +781,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_potassium
-    x: -10.5
-    y: -7.5
-    dependencies: [intro]
+    x: -8.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le potassium", en: "The potassium"}
     description:
       fr:
@@ -798,10 +799,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_calcium
-    x: -9.5
-    y: -7.5
-    dependencies: [intro]
+    x: -7.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le calcium", en: "The calcium"}
     description:
       fr:
@@ -816,10 +817,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_scandium
-    x: -8.5
-    y: -7.5
-    dependencies: [intro]
+    x: -6.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le scandium", en: "The scandium"}
     description:
       fr:
@@ -834,10 +835,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_titanium
-    x: -7.5
-    y: -7.5
-    dependencies: [intro]
+    x: -5.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le titane", en: "The titanium"}
     description:
       fr:
@@ -852,10 +853,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_vanadium
-    x: -6.5
-    y: -7.5
-    dependencies: [intro]
+    x: -4.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le vanadium", en: "The vanadium"}
     description:
       fr:
@@ -870,10 +871,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_chromium
-    x: -5.5
-    y: -7.5
-    dependencies: [intro]
+    x: -3.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le chrome", en: "The chromium"}
     description:
       fr:
@@ -888,10 +889,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_cobalt
-    x: -2.5
-    y: -7.5
-    dependencies: [intro]
+    x: -0.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le cobalt", en: "The cobalt"}
     description:
       fr:
@@ -906,10 +907,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_nickel
-    x: -1.5
-    y: -7.5
-    dependencies: [intro]
+    x: 0.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le nickel", en: "The nickel"}
     description:
       fr:
@@ -924,10 +925,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_neon
-    x: 6.5
-    y: -9.5
-    dependencies: [fusion_alch, fission_alch]
+    x: 8.5
+    y: -5.25
     hidden_lines: [fusion_alch, fission_alch]
+    dependencies: [fusion_alch, fission_alch]
     dependency_requirement: one
     title: {fr: "Le néon", en: "The neon"}
     description:
@@ -943,10 +944,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_fluorine
-    x: 5.5
-    y: -9.5
-    dependencies: [intro]
+    x: 7.5
+    y: -5.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le fluor", en: "The fluorine"}
     description:
       fr:
@@ -961,10 +962,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_boron
-    x: 1.5
-    y: -9.5
-    dependencies: [fission_alch, fusion_alch]
+    x: 3.5
+    y: -5.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le bore", en: "The boron"}
     description:
@@ -980,10 +981,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_argon
-    x: 6.5
-    y: -8.5
-    dependencies: [fission_alch, fusion_alch]
+    x: 8.5
+    y: -4.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "L'argon", en: "The argon"}
     description:
@@ -999,10 +1000,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_phosphorus
-    x: 3.5
-    y: -8.5
-    dependencies: [intro]
+    x: 5.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le phosphore", en: "The phosphorus"}
     description:
       fr:
@@ -1017,10 +1018,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_aluminum
-    x: 1.5
-    y: -8.5
-    dependencies: [intro]
+    x: 3.5
+    y: -4.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'aluminium", en: "The aluminum"}
     description:
       fr:
@@ -1035,10 +1036,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_rubidium
-    x: -10.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: -8.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le rubidium", en: "The rubidium"}
     description:
@@ -1054,10 +1055,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_yttrium
-    x: -8.5
-    y: -6.5
-    dependencies: [intro]
+    x: -6.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'yttrium", en: "The yttrium"}
     description:
       fr:
@@ -1072,10 +1073,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_gallium
-    x: 1.5
-    y: -7.5
-    dependencies: [intro]
+    x: 3.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le gallium", en: "The gallium"}
     description:
       fr:
@@ -1090,10 +1091,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_germanium
-    x: 2.5
-    y: -7.5
-    dependencies: [intro]
+    x: 4.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le germanium", en: "The germanium"}
     description:
       fr:
@@ -1108,10 +1109,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_arsenic
-    x: 3.5
-    y: -7.5
-    dependencies: [intro]
+    x: 5.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'arsenic", en: "The arsenic"}
     description:
       fr:
@@ -1126,10 +1127,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_selenium
-    x: 4.5
-    y: -7.5
-    dependencies: [intro]
+    x: 6.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le sélénium", en: "The selenium"}
     description:
       fr:
@@ -1144,10 +1145,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_bromine
-    x: 5.5
-    y: -7.5
-    dependencies: [intro]
+    x: 7.5
+    y: -3.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le brome", en: "The bromine"}
     description:
       fr:
@@ -1162,10 +1163,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_krypton
-    x: 6.5
-    y: -7.5
-    dependencies: [fission_alch, fusion_alch]
+    x: 8.5
+    y: -3.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le krypton", en: "The krypton"}
     description:
@@ -1181,10 +1182,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_zirconium
-    x: -7.5
-    y: -6.5
-    dependencies: [intro]
+    x: -5.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le zirconium", en: "The zirconium"}
     description:
       fr:
@@ -1199,10 +1200,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_niobium
-    x: -6.5
-    y: -6.5
-    dependencies: [intro]
+    x: -4.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le niobium", en: "The niobium"}
     description:
       fr:
@@ -1217,10 +1218,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_molybdenum
-    x: -5.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: -3.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le molybdène", en: "The molybdenum"}
     description:
@@ -1236,10 +1237,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_technetium
-    x: -4.5
-    y: -6.5
-    dependencies: [intro]
+    x: -2.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le technétium", en: "The technetium"}
     description:
       fr:
@@ -1254,10 +1255,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_ruthenium
-    x: -3.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: -1.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le ruthénium", en: "The ruthenium"}
     description:
@@ -1273,10 +1274,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_rhodium
-    x: -2.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: -0.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le rhodium", en: "The rhodium"}
     description:
@@ -1292,10 +1293,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_palladium
-    x: -1.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: 0.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le palladium", en: "The palladium"}
     description:
@@ -1311,10 +1312,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_silver
-    x: -0.5
-    y: -6.5
-    dependencies: [intro]
+    x: 1.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'argent", en: "The silver"}
     description:
       fr:
@@ -1329,10 +1330,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_cadmium
-    x: 0.5
-    y: -6.5
-    dependencies: [intro]
+    x: 2.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le cadmium", en: "The cadmium"}
     description:
       fr:
@@ -1347,10 +1348,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tin
-    x: 2.5
-    y: -6.5
-    dependencies: [intro]
+    x: 4.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'étain", en: "The tin"}
     description:
       fr:
@@ -1365,10 +1366,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tellurium
-    x: 4.5
-    y: -6.5
-    dependencies: [fission_alch, fusion_alch]
+    x: 6.5
+    y: -2.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le tellure", en: "The tellurium"}
     description:
@@ -1384,10 +1385,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_iodine
-    x: 5.5
-    y: -6.5
-    dependencies: [intro]
+    x: 7.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'iode", en: "The iodine"}
     description:
       fr:
@@ -1402,10 +1403,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_indium
-    x: 1.5
-    y: -6.5
-    dependencies: [intro]
+    x: 3.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'indium", en: "The indium"}
     description:
       fr:
@@ -1420,10 +1421,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_antimony
-    x: 3.5
-    y: -6.5
-    dependencies: [intro]
+    x: 5.5
+    y: -2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'antimoine", en: "The antimony"}
     description:
       fr:
@@ -1438,10 +1439,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_hafnium
-    x: -7.5
-    y: -5.5
-    dependencies: [fusion_alch]
+    x: -5.5
+    y: -1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'hafnium", en: "The hafnium"}
     description:
       fr:
@@ -1456,10 +1457,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tantalum
-    x: -6.5
-    y: -5.5
-    dependencies: [fusion_alch]
+    x: -4.5
+    y: -1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le tantale", en: "The tantalum"}
     description:
       fr:
@@ -1474,10 +1475,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_rhenium
-    x: -4.5
-    y: -5.5
-    dependencies: [fusion_alch]
+    x: -2.5
+    y: -1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le rhénium", en: "The rhenium"}
     description:
       fr:
@@ -1492,10 +1493,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_osmium
-    x: -3.5
-    y: -5.5
-    dependencies: [intro]
+    x: -1.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'osmium", en: "The osmium"}
     description:
       fr:
@@ -1510,10 +1511,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_iridium
-    x: -2.5
-    y: -5.5
-    dependencies: [intro]
+    x: -0.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'iridium", en: "The iridium"}
     description:
       fr:
@@ -1528,10 +1529,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_platinum
-    x: -1.5
-    y: -5.5
-    dependencies: [intro]
+    x: 0.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le platine", en: "The platinum"}
     description:
       fr:
@@ -1546,10 +1547,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_gold
-    x: -0.5
-    y: -5.5
-    dependencies: [intro]
+    x: 1.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'or", en: "The gold"}
     description:
       fr:
@@ -1564,10 +1565,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_mercury
-    x: 0.5
-    y: -5.5
-    dependencies: [intro]
+    x: 2.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le mercure", en: "The mercury"}
     description:
       fr:
@@ -1582,10 +1583,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lead
-    x: 2.5
-    y: -5.5
-    dependencies: [intro]
+    x: 4.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le plomb", en: "The lead"}
     description:
       fr:
@@ -1600,10 +1601,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_bismuth
-    x: 3.5
-    y: -5.5
-    dependencies: [fusion_alch]
+    x: 5.5
+    y: -1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le bismuth", en: "The bismuth"}
     description:
       fr:
@@ -1618,10 +1619,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_polonium
-    x: 4.5
-    y: -5.5
-    dependencies: [intro]
+    x: 6.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le polonium", en: "The polonium"}
     description:
       fr:
@@ -1636,10 +1637,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_astatine
-    x: 5.5
-    y: -5.5
-    dependencies: [fusion_alch]
+    x: 7.5
+    y: -1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'astate", en: "The astatine"}
     description:
       fr:
@@ -1654,10 +1655,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_thallium
-    x: 1.5
-    y: -5.5
-    dependencies: [fusion_alch]
+    x: 3.5
+    y: -1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le thallium", en: "The thallium"}
     description:
       fr:
@@ -1672,10 +1673,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_cesium
-    x: -10.5
-    y: -5.5
-    dependencies: [fission_alch, fusion_alch]
+    x: -8.5
+    y: -1.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le césium", en: "The cesium"}
     description:
@@ -1691,10 +1692,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_barium
-    x: -9.5
-    y: -5.5
-    dependencies: [intro]
+    x: -7.5
+    y: -1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le baryum", en: "The barium"}
     description:
       fr:
@@ -1709,10 +1710,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_francium
-    x: -10.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -8.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le francium", en: "The francium"}
     description:
       fr:
@@ -1727,10 +1728,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_radium
-    x: -9.5
-    y: -4.5
-    dependencies: [intro]
+    x: -7.5
+    y: -0.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le radium", en: "The radium"}
     description:
       fr:
@@ -1745,10 +1746,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_rutherfordium
-    x: -7.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -5.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le rutherfordium", en: "The rutherfordium"}
     description:
       fr:
@@ -1763,10 +1764,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_hassium
-    x: -3.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -1.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le hassium", en: "The hassium"}
     description:
       fr:
@@ -1781,10 +1782,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_bohrium
-    x: -4.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -2.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le bohrium", en: "The bohrium"}
     description:
       fr:
@@ -1799,10 +1800,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_seaborgium
-    x: -5.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -3.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le seaborgium", en: "The seaborgium"}
     description:
       fr:
@@ -1817,10 +1818,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_dubnium
-    x: -6.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -4.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le dubnium", en: "The dubnium"}
     description:
       fr:
@@ -1835,10 +1836,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_darmstadtium
-    x: -1.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 0.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le darmstadtium", en: "The darmstadtium"}
     description:
       fr:
@@ -1853,10 +1854,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_meitnerium
-    x: -2.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: -0.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le meitnérium", en: "The meitnerium"}
     description:
       fr:
@@ -1871,10 +1872,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_roentgenium
-    x: -0.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 1.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le röntgenium", en: "The roentgenium"}
     description:
       fr:
@@ -1889,10 +1890,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_copernicium
-    x: 0.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 2.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le copernicium", en: "The copernicium"}
     description:
       fr:
@@ -1907,10 +1908,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_nihonium
-    x: 1.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 3.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le nihonium", en: "The nihonium"}
     description:
       fr:
@@ -1925,10 +1926,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_flerovium
-    x: 2.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 4.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le flérovium", en: "The flerovium"}
     description:
       fr:
@@ -1943,10 +1944,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_moscovium
-    x: 3.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 5.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le moscovium", en: "The moscovium"}
     description:
       fr:
@@ -1961,10 +1962,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_tennessine
-    x: 5.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 7.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "La tennessine", en: "The tennessine"}
     description:
       fr:
@@ -1979,10 +1980,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_livermorium
-    x: 4.5
-    y: -4.5
-    dependencies: [fusion_alch]
+    x: 6.5
+    y: -0.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le livermorium", en: "The livermorium"}
     description:
       fr:
@@ -1997,10 +1998,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lanthanum
-    x: -8.5
-    y: -3
-    dependencies: [fission_alch, fusion_alch]
+    x: -6.5
+    y: 1.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le lanthane", en: "The lanthanum"}
     description:
@@ -2016,10 +2017,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_cerium
-    x: -7.5
-    y: -3
-    dependencies: [intro]
+    x: -5.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le cérium", en: "The cerium"}
     description:
       fr:
@@ -2034,10 +2035,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_neodymium
-    x: -5.5
-    y: -3
-    dependencies: [intro]
+    x: -3.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le néodyme", en: "The neodymium"}
     description:
       fr:
@@ -2052,10 +2053,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_praseodymium
-    x: -6.5
-    y: -3
-    dependencies: [fission_alch, fusion_alch]
+    x: -4.5
+    y: 1.25
     hidden_lines: [fission_alch, fusion_alch]
+    dependencies: [fission_alch, fusion_alch]
     dependency_requirement: one
     title: {fr: "Le praséodyme", en: "The praseodymium"}
     description:
@@ -2071,10 +2072,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_promethium
-    x: -4.5
-    y: -3
-    dependencies: [fusion_alch]
+    x: -2.5
+    y: 1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le prométhium", en: "The promethium"}
     description:
       fr:
@@ -2089,10 +2090,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_samarium
-    x: -3.5
-    y: -3
-    dependencies: [fusion_alch]
+    x: -1.5
+    y: 1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le samarium", en: "The samarium"}
     description:
       fr:
@@ -2107,10 +2108,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_europium
-    x: -2.5
-    y: -3
-    dependencies: [intro]
+    x: -0.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'europium", en: "The europium"}
     description:
       fr:
@@ -2125,10 +2126,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_gadolinium
-    x: -1.5
-    y: -3
-    dependencies: [fusion_alch]
+    x: 0.5
+    y: 1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le gadolinium", en: "The gadolinium"}
     description:
       fr:
@@ -2143,10 +2144,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_dysprosium
-    x: 0.5
-    y: -3
-    dependencies: [intro]
+    x: 2.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le dysprosium", en: "The dysprosium"}
     description:
       fr:
@@ -2161,10 +2162,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_holmium
-    x: 1.5
-    y: -3
-    dependencies: [fusion_alch]
+    x: 3.5
+    y: 1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'holmium", en: "The holmium"}
     description:
       fr:
@@ -2179,10 +2180,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_terbium
-    x: -0.5
-    y: -3
-    dependencies: [intro]
+    x: 1.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le terbium", en: "The terbium"}
     description:
       fr:
@@ -2197,10 +2198,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_erbium
-    x: 2.5
-    y: -3
-    dependencies: [fusion_alch]
+    x: 4.5
+    y: 1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'erbium", en: "The erbium"}
     description:
       fr:
@@ -2215,10 +2216,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_thulium
-    x: 3.5
-    y: -3
-    dependencies: [intro]
+    x: 5.5
+    y: 1.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le thulium", en: "The thulium"}
     description:
       fr:
@@ -2233,10 +2234,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_ytterbium
-    x: 4.5
-    y: -3
-    dependencies: [fusion_alch]
+    x: 6.5
+    y: 1.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'ytterbium", en: "The ytterbium"}
     description:
       fr:
@@ -2251,10 +2252,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_actinium
-    x: -8.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: -6.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'actinium", en: "The actinium"}
     description:
       fr:
@@ -2269,10 +2270,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_thorium
-    x: -7.5
-    y: -2
-    dependencies: [intro]
+    x: -5.5
+    y: 2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le thorium", en: "The thorium"}
     description:
       fr:
@@ -2287,10 +2288,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_protactinium
-    x: -6.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: -4.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le protactinium", en: "The protactinium"}
     description:
       fr:
@@ -2305,10 +2306,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_uranium
-    x: -5.5
-    y: -2
-    dependencies: [intro]
+    x: -3.5
+    y: 2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "L'uranium", en: "The uranium"}
     description:
       fr:
@@ -2323,8 +2324,8 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_neptunium
-    x: -4.5
-    y: -2
+    x: -2.5
+    y: 2.25
     dependencies: [fusion_alch]
     title: {fr: "Le neptunium", en: "The neptunium"}
     description:
@@ -2340,10 +2341,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_americium
-    x: -2.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: -0.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'américium", en: "The americium"}
     description:
       fr:
@@ -2358,8 +2359,8 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_plutonium
-    x: -3.5
-    y: -2
+    x: -1.5
+    y: 2.25
     dependencies: [fusion_alch]
     title: {fr: "Le plutonium", en: "The plutonium"}
     description:
@@ -2375,10 +2376,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_curium
-    x: -1.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 0.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le curium", en: "The curium"}
     description:
       fr:
@@ -2393,10 +2394,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_berkelium
-    x: -0.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 1.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le berkélium", en: "The berkelium"}
     description:
       fr:
@@ -2411,10 +2412,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_californium
-    x: 0.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 2.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le californium", en: "The californium"}
     description:
       fr:
@@ -2429,10 +2430,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_nobelium
-    x: 4.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 6.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le nobélium", en: "The nobelium"}
     description:
       fr:
@@ -2447,10 +2448,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_lawrencium
-    x: 5.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 7.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le lawrencium", en: "The lawrencium"}
     description:
       fr:
@@ -2465,10 +2466,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_mendelevium
-    x: 3.5
-    y: -2
-    dependencies: [intro]
+    x: 5.5
+    y: 2.25
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le mendélévium", en: "The mendelevium"}
     description:
       fr:
@@ -2483,10 +2484,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_fermium
-    x: 2.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 4.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "Le fermium", en: "The fermium"}
     description:
       fr:
@@ -2501,10 +2502,10 @@ quests:
       - {type: item, item: functionalstorage:framed_1}
 
   - id: chemlib_einsteinium
-    x: 1.5
-    y: -2
-    dependencies: [fusion_alch]
+    x: 3.5
+    y: 2.25
     hidden_lines: [fusion_alch]
+    dependencies: [fusion_alch]
     title: {fr: "L'einsteinium", en: "The einsteinium"}
     description:
       fr:

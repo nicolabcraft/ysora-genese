@@ -2,17 +2,19 @@ id: oeuvre_centrale
 group: oeuvres
 icon: gscore:magnetosphere_plant
 order: 4
-layout: rows
 title: {fr: "La Centrale", en: "The Power Plant"}
 subtitle: {fr: "Quatre stabilisateurs pour retenir les tempêtes", en: "Four stabilizers to hold back the storms"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 0.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [magnetosphere:bobine]
     title: {fr: "La centrale de la Magnétosphère", en: "The Magnetosphere Plant"}
     subtitle: {fr: "Grande œuvre de l'ère 4", en: "Great work of era 4"}
     icon: gscore:magnetosphere_plant
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 140.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 1}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: -1
+    y: 0
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan de la centrale", en: "The plant's plan"}
     subtitle: {fr: "Stabiliser, alimenter, charger", en: "Stabilize, fuel, charge"}
@@ -56,6 +59,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: bobines
+    x: -1
+    y: 1
     dependencies: [plan]
     title: {fr: "Quatre bobines de plus", en: "Four more coils"}
     subtitle: {fr: "Électro-aimants et résonance", en: "Electromagnets and resonance"}
@@ -72,6 +77,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: diamant
+    x: 0
+    y: -1
     dependencies: [plan]
     title: {fr: "Du diamant enrichi", en: "Enriched diamond"}
     subtitle: {fr: "L'infusion qui sature", en: "The infusion that saturates"}
@@ -93,6 +100,9 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: stabilisateurs
+    x: 1
+    y: -1
+    hidden_lines: [bobines]
     dependencies: [bobines, diamant]
     title: {fr: "Quatre stabilisateurs de champ", en: "Four field stabilizers"}
     subtitle: {fr: "Une bobine, une infusion", en: "One coil, one infusion"}
@@ -109,6 +119,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: reacteur
+    x: -2
+    y: 0
     shape: octagon
     dependencies: [plan]
     title: {fr: "Le multibloc de fission", en: "The fission multiblock"}
@@ -132,6 +144,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: turbines
+    x: -1
+    y: -1
     dependencies: [reacteur]
     title: {fr: "Deux turbines", en: "Two turbines"}
     subtitle: {fr: "La vapeur devient courant", en: "Steam becomes current"}
@@ -149,6 +163,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: orbe
+    x: -2
+    y: 1
     dependencies: [plan]
     title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
     subtitle: {fr: "Vingt millions de FE", en: "Twenty million FE"}
@@ -165,6 +181,9 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: oeuvre
+    x: 2
+    y: 0
+    hidden_lines: [turbines, orbe]
     dependencies: [stabilisateurs, turbines, orbe]
     title: {fr: "Forger la centrale", en: "Forge the plant"}
     subtitle: {fr: "L'orbe fait tout", en: "The orb does the rest"}
@@ -189,11 +208,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:centrale"}}
 
   - id: offrande
+    x: 2
+    y: 1
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir la centrale au Cœur", en: "Offer the plant to the Core"}
     subtitle: {fr: "Palier 5 : Éveil", en: "Stage 5: Awakening"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
     description:
       fr:
         - "La centrale de la Magnétosphère est l'un des ingrédients du palier Éveil. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Éveil)."
@@ -211,12 +232,14 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: journal
+    x: 3
+    y: 0
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : le champ", en: "VESTA log: the field"}
     subtitle: {fr: "Un silence nouveau", en: "A new silence"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 4.&r"
@@ -234,6 +257,8 @@ quests:
       - {type: xp_levels, amount: 8}
 
   - id: carcasse
+    x: -3
+    y: 0
     shape: octagon
     dependencies: [reacteur]
     title: {fr: "La carcasse du réacteur", en: "The reactor shell"}
@@ -255,6 +280,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: barres
+    x: -3
+    y: 1
     dependencies: [carcasse]
     title: {fr: "Les barres de contrôle", en: "The control rods"}
     icon: mekanismgenerators:control_rod_assembly
@@ -274,7 +301,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: adaptateur
-    size: 0.5
+    x: -2
+    y: -1
     dependencies: [carcasse]
     title: {fr: "L'arrêt d'urgence", en: "The emergency stop"}
     icon: mekanismgenerators:fission_reactor_logic_adapter

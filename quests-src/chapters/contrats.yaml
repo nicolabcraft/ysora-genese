@@ -2,17 +2,19 @@ id: contrats
 group: helion
 icon: gscore:helion_credit
 order: 0
-layout: rows
 title: {fr: "Contrats Hélion", en: "Helion Contracts"}
 subtitle: {fr: "Livrer, être payé, ne pas poser de questions", en: "Deliver, get paid, ask no questions"}
+default_quest_shape: square
 quests:
   - id: balise
+    x: 2.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:courant]
     title: {fr: "La balise répond", en: "The beacon answers"}
     subtitle: {fr: "Consortium Hélion", en: "Helion Consortium"}
     icon: gscore:helion_credit
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eConsortium Hélion, Division Logistique Coloniale.&r Signal reçu sur la fréquence de service. Nous accusons réception de votre alimentation électrique, ce qui indique une présence humaine active sur Ysora. Nous nous en réjouissons."
@@ -33,8 +35,9 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: reglement
-    shape: hexagon
-    size: 1.5
+    x: 1
+    y: 0
+    shape: octagon
     dependencies: [balise]
     title: {fr: "Règlement des contrats", en: "Contract rules"}
     icon: minecraft:writable_book
@@ -57,6 +60,8 @@ quests:
       - {type: "item", item: "gscore:helion_credit", count: 3}
 
   - id: c_fer
+    x: 1
+    y: 1
     dependencies: [reglement]
     repeatable: true
     title: {fr: "Contrat : fer", en: "Contract: iron"}
@@ -77,6 +82,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_cuivre
+    x: 2
+    y: -1
     dependencies: [reglement]
     repeatable: true
     title: {fr: "Contrat : cuivre", en: "Contract: copper"}
@@ -97,6 +104,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_nourriture
+    x: 0
+    y: 0
     dependencies: [reglement]
     repeatable: true
     title: {fr: "Contrat : rations", en: "Contract: rations"}
@@ -117,6 +126,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_verre
+    x: 0
+    y: 1
     dependencies: [reglement]
     repeatable: true
     title: {fr: "Contrat : verre de régolithe", en: "Contract: regolith glass"}
@@ -137,11 +148,13 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_bronze
+    x: 0.5
+    y: -1.5
+    shape: hexagon
+    size: 2
     dependencies: [reglement]
     title: {fr: "Réputation : Bronze", en: "Reputation: Bronze"}
     icon: minecraft:copper_ingot
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le Consortium consulte votre dossier. Vous avez rempli &e10 contrats&r. Il note votre solvabilité : le niveau &eBronze&r est accordé, avec accès aux contrats de seconde catégorie et à une première gamme de biens."
@@ -159,6 +172,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: c_acier
+    x: -1
+    y: 0
     dependencies: [rep_bronze]
     repeatable: true
     title: {fr: "Contrat : acier", en: "Contract: steel"}
@@ -179,6 +194,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_laiton
+    x: 2
+    y: -2
     dependencies: [rep_bronze]
     repeatable: true
     title: {fr: "Contrat : laiton", en: "Contract: brass"}
@@ -199,6 +216,9 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_metal
+    x: -1
+    y: 1
+    hidden_lines: [c_laiton]
     dependencies: [c_acier, c_laiton]
     dependency_requirement: one
     title: {fr: "Négoce de métaux", en: "Metal trading"}
@@ -218,6 +238,8 @@ quests:
       - {type: "item", item: "gscore:helion_credit", count: 3}
 
   - id: c_plastique
+    x: -1
+    y: -1
     dependencies: [rep_bronze]
     repeatable: true
     title: {fr: "Contrat : plastique", en: "Contract: plastic"}
@@ -238,6 +260,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_circuit
+    x: 2
+    y: -3
     dependencies: [rep_bronze]
     repeatable: true
     title: {fr: "Contrat : circuits de base", en: "Contract: basic circuits"}
@@ -258,11 +282,13 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_argent
+    x: -2.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [c_metal, c_plastique]
     title: {fr: "Réputation : Argent", en: "Reputation: Silver"}
     icon: minecraft:iron_ingot
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Vous avez rempli &e40 contrats&r. Le niveau &eArgent&r est accordé : les contrats de troisième catégorie, plus lourds, mieux payés, s'ouvrent."
@@ -280,6 +306,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: c_valve
+    x: -1
+    y: 2
     dependencies: [rep_argent]
     repeatable: true
     title: {fr: "Contrat : circuits à lampes", en: "Contract: valve circuits"}
@@ -300,6 +328,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_pression
+    x: -2
+    y: -1
     dependencies: [rep_argent]
     repeatable: true
     title: {fr: "Contrat : cellules de pression", en: "Contract: pressure cells"}
@@ -320,6 +350,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_organique
+    x: -4
+    y: 0
     dependencies: [rep_argent, biosphere:circuit_org]
     repeatable: true
     title: {fr: "Contrat : circuits organiques", en: "Contract: organic circuits"}
@@ -340,6 +372,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_circuit_av
+    x: -4
+    y: 1
     dependencies: [rep_argent]
     repeatable: true
     title: {fr: "Contrat : circuits avancés", en: "Contract: advanced circuits"}
@@ -360,11 +394,13 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: rep_or
+    x: 0
+    y: 2
+    shape: octagon
+    hidden_lines: [c_pression, c_organique]
     dependencies: [c_valve, c_pression, c_organique]
     title: {fr: "Réputation : Or", en: "Reputation: Gold"}
     icon: minecraft:gold_ingot
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Vous avez rempli &e100 contrats&r. Le niveau &eOr&r est accordé : contrats de haut niveau, accès aux grosses commandes. Pour un partenaire de ce rang, le Consortium offre une vraie ligne directe."
@@ -382,6 +418,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: c_processeur
+    x: 1
+    y: 2
     dependencies: [rep_or, magnetosphere:processeur]
     repeatable: true
     title: {fr: "Contrat : processeurs ioniques", en: "Contract: ionic processors"}
@@ -402,6 +440,8 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_alliage
+    x: 1
+    y: 3
     dependencies: [rep_or, magnetosphere:alliage]
     repeatable: true
     title: {fr: "Contrat : alliage de Résonance", en: "Contract: resonance alloy"}
@@ -422,8 +462,10 @@ quests:
       - {type: "command", command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: boutique
-    shape: hexagon
-    size: 1.5
+    x: 3
+    y: -1
+    shape: octagon
+    hidden_lines: [reglement]
     dependencies: [reglement]
     title: {fr: "La boutique du Consortium", en: "The Consortium shop"}
     icon: minecraft:chest
@@ -442,6 +484,8 @@ quests:
       - {type: "item", item: "gscore:helion_credit", count: 2}
 
   - id: achat_vivres
+    x: 4
+    y: 0
     dependencies: [boutique]
     repeatable: true
     title: {fr: "Achat : vivres", en: "Purchase: provisions"}
@@ -457,6 +501,8 @@ quests:
       - {type: "item", item: "minecraft:cooked_beef", count: 16}
 
   - id: achat_xp
+    x: 4
+    y: -1
     dependencies: [boutique]
     repeatable: true
     title: {fr: "Achat : flacons d'expérience", en: "Purchase: experience bottles"}
@@ -472,6 +518,8 @@ quests:
       - {type: "item", item: "minecraft:experience_bottle", count: 16}
 
   - id: achat_pommes
+    x: 3
+    y: -2
     dependencies: [boutique]
     repeatable: true
     title: {fr: "Achat : pommes d'or", en: "Purchase: golden apples"}
@@ -487,6 +535,9 @@ quests:
       - {type: "item", item: "minecraft:golden_apple", count: 4}
 
   - id: achat_coffre
+    x: 4
+    y: -2
+    hidden_lines: [rep_bronze]
     dependencies: [rep_bronze, boutique]
     repeatable: true
     title: {fr: "Achat : coffre en fer", en: "Purchase: iron chest"}
@@ -502,6 +553,9 @@ quests:
       - {type: "item", item: "sophisticatedstorage:iron_chest"}
 
   - id: achat_sac
+    x: 1
+    y: -3
+    hidden_lines: [boutique]
     dependencies: [rep_bronze, boutique]
     repeatable: true
     title: {fr: "Achat : sac à dos", en: "Purchase: backpack"}
@@ -517,6 +571,9 @@ quests:
       - {type: "item", item: "sophisticatedbackpacks:backpack"}
 
   - id: achat_totem
+    x: -2
+    y: 2
+    hidden_lines: [boutique]
     dependencies: [rep_argent, boutique]
     repeatable: true
     title: {fr: "Achat : totem d'immortalité", en: "Purchase: totem of undying"}
@@ -532,6 +589,9 @@ quests:
       - {type: "item", item: "minecraft:totem_of_undying"}
 
   - id: achat_gemmes
+    x: -3
+    y: -1
+    hidden_lines: [boutique]
     dependencies: [rep_argent, boutique]
     repeatable: true
     title: {fr: "Achat : poussière de gemme", en: "Purchase: gem dust"}
@@ -547,6 +607,8 @@ quests:
       - {type: "item", item: "apotheosis:gem_dust", count: 16, random_bonus: 8}
 
   - id: c_zinc
+    x: -1
+    y: -2
     dependencies: [rep_bronze]
     title: {fr: "Contrat : zinc", en: "Contract: zinc"}
     icon: create:zinc_ingot
@@ -567,6 +629,8 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_roulements
+    x: 0
+    y: -3
     dependencies: [rep_bronze, hydrosphere:roulement]
     title: {fr: "Contrat : roulements de précision", en: "Contract: precision bearings"}
     icon: gscore:precision_bearing
@@ -587,6 +651,8 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_osmium
+    x: -3
+    y: 2
     dependencies: [rep_argent, biosphere:osmium]
     title: {fr: "Contrat : osmium", en: "Contract: osmium"}
     icon: mekanism:ingot_osmium
@@ -607,6 +673,8 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_servo
+    x: -4
+    y: -1
     dependencies: [rep_argent, hydrosphere:servo]
     title: {fr: "Contrat : servo-actionneurs", en: "Contract: servo actuators"}
     icon: gscore:servo_actuator
@@ -627,6 +695,8 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_ysorite
+    x: -4
+    y: 2
     dependencies: [rep_argent, oeuvre_mine:ysorite]
     title: {fr: "Contrat : ysorite", en: "Contract: ysorite"}
     icon: gscore:ysorite_ingot
@@ -647,6 +717,8 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_graine
+    x: 0
+    y: 3
     dependencies: [rep_or, biosphere:graine]
     title: {fr: "Contrat : graines de biosphère", en: "Contract: biosphere seeds"}
     icon: gscore:biosphere_seed
@@ -667,6 +739,8 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: c_bobine
+    x: -1
+    y: 3
     dependencies: [rep_or, magnetosphere:bobine]
     title: {fr: "Contrat : bobines magnétiques", en: "Contract: magnetic coils"}
     icon: gscore:magnetic_coil
@@ -687,6 +761,9 @@ quests:
       - {type: command, command: "scoreboard players add {p} helion_rep 1", elevate_perms: true, silent: true, title: {fr: "+1 réputation Hélion", en: "+1 Helion reputation"}}
 
   - id: achat_diamant
+    x: 4
+    y: 1
+    hidden_lines: [rep_argent, boutique]
     dependencies: [rep_argent, boutique]
     title: {fr: "Achat : diamants", en: "Purchase: diamonds"}
     icon: minecraft:diamond

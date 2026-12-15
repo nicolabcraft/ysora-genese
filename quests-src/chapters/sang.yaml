@@ -4,16 +4,17 @@ icon: evilcraft:blood_infuser
 order: 6
 title: {fr: "EvilCraft", en: "EvilCraft"}
 subtitle: {fr: "EvilCraft, Reliquary Reincarnations", en: "EvilCraft, Reliquary Reincarnations"}
+default_quest_shape: square
 quests:
   - id: intro
-    x: -4
-    y: 0.5
+    x: -1
+    y: 2.5
+    shape: hexagon
+    size: 2
     dependencies: [magnetosphere:nether]
     title: {fr: "Le prix du pouvoir", en: "The price of power"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: evilcraft:blood_infuser
-    shape: diamond
-    size: 1.5
     description:
       fr:
         - "Un Écho, bas : &e« Certaines puissances se paient. EvilCraft prend du sang. Reliquary prend du temps. »&r Deux mods sombres, à n'aborder qu'une fois le Manteau d'Ysora visité."
@@ -32,8 +33,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: gemme
-    x: 0
-    y: 0
+    x: -2.5
+    y: -0.5
     hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "La gemme sombre", en: "The dark gem"}
@@ -51,8 +52,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_vengeance_ring
-    x: -1
-    y: -0.5
+    x: -3.5
+    y: -1
     dependencies: [gemme]
     title: {fr: "L'anneau de vengeance", en: "The vengeance ring"}
     description:
@@ -68,8 +69,8 @@ quests:
       - {type: item, item: evilcraft:dark_gem_crushed, count: 8}
 
   - id: evilcraft_weather_container
-    x: 1
-    y: -0.5
+    x: -1.5
+    y: -1
     dependencies: [gemme]
     title: {fr: "Le contenant de météo", en: "The weather container"}
     description:
@@ -85,8 +86,8 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4}
 
   - id: evilcraft_eternal_water
-    x: 1
-    y: -1.5
+    x: -1.5
+    y: -2
     dependencies: [evilcraft_weather_container]
     title: {fr: "L'eau éternelle", en: "Eternal water"}
     description:
@@ -101,8 +102,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_vengeance_focus
-    x: -2
-    y: -1
+    x: -4.5
+    y: -1.5
     dependencies: [evilcraft_vengeance_ring]
     title: {fr: "Le focus de vengeance", en: "The vengeance focus"}
     description:
@@ -117,8 +118,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: extracteur
-    x: 1
-    y: 0.5
+    x: -1.5
+    y: 0
     dependencies: [gemme]
     title: {fr: "L'extracteur de sang", en: "The blood extractor"}
     subtitle: {fr: "Quête d'usine", en: "Factory quest"}
@@ -135,8 +136,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: extracteur_blood_infuser
-    x: 6
-    y: 1.5
+    x: 3.5
+    y: 1
     dependencies: [evilcraft_blood_infusion_core]
     title: {fr: "L'infuseur de sang", en: "The blood infuser"}
     description:
@@ -154,8 +155,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: bouteille
-    x: 0
-    y: 1
+    x: -2.5
+    y: 0.5
     dependencies: [gemme]
     optional: true
     title: {fr: "Le coffre d'éternité", en: "The eternal box"}
@@ -172,8 +173,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: pomme
-    x: 0
-    y: -1
+    x: -2.5
+    y: -1.5
     dependencies: [gemme]
     title: {fr: "Pomme assombrie", en: "Darkened apple"}
     icon: evilcraft:darkened_apple
@@ -194,8 +195,8 @@ quests:
       - {type: item, item: "evilcraft:dark_gem", count: 4}
 
   - id: livre_ombres
-    x: -1
-    y: -1.5
+    x: -3.5
+    y: -2
     dependencies: [pomme]
     title: {fr: "Les origines des ténèbres", en: "Origins of Darkness"}
     icon: evilcraft:origins_of_darkness
@@ -215,8 +216,8 @@ quests:
       - {type: item, item: "evilcraft:dark_gem", count: 2}
 
   - id: sang_seau
-    x: 1
-    y: 1.5
+    x: -1.5
+    y: 1
     dependencies: [extracteur]
     title: {fr: "Sang en bouteille", en: "Bottled blood"}
     icon: evilcraft:bucket_blood
@@ -237,8 +238,9 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_dark_tank
-    x: 1
-    y: 2.5
+    x: -0.5
+    y: -1
+    hidden_lines: [sang_seau]
     dependencies: [sang_seau]
     title: {fr: "Le réservoir sombre", en: "The dark tank"}
     icon: evilcraft:dark_tank
@@ -256,10 +258,10 @@ quests:
       - {type: item, item: evilcraft:dark_gem, count: 4}
 
   - id: sang_dur
-    x: 3
-    y: 1.5
-    dependencies: [sang_seau]
+    x: 0.5
+    y: 1
     hidden_lines: [sang_seau]
+    dependencies: [sang_seau]
     title: {fr: "Sang durci", en: "Hardened blood"}
     icon: evilcraft:hardened_blood
     description:
@@ -278,8 +280,8 @@ quests:
       - {type: item, item: "evilcraft:hardened_blood", count: 8}
 
   - id: orbe_sang
-    x: 5.5
-    y: 2.5
+    x: 3
+    y: 2
     dependencies: [extracteur_blood_infuser]
     title: {fr: "Orbe de sang", en: "Blood orb"}
     icon: evilcraft:blood_orb_filled
@@ -299,8 +301,8 @@ quests:
       - {type: item, item: "evilcraft:dark_gem", count: 4}
 
   - id: sceptre
-    x: 6.5
-    y: 2.5
+    x: 4
+    y: 2
     dependencies: [orbe_sang]
     optional: true
     title: {fr: "Le sceptre du tonnerre", en: "Sceptre of thunder"}
@@ -321,8 +323,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: promesses
-    x: 6
-    y: 0
+    x: 3.5
+    y: -0.5
     dependencies: [extracteur_blood_infuser]
     title: {fr: "Les promesses", en: "Promises"}
     icon: evilcraft:promise_speed_0
@@ -344,8 +346,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: accumulateur
-    x: 2.5
-    y: 0.5
+    x: 0
+    y: 0
     hidden_lines: [promesses]
     dependencies: [promesses]
     optional: true
@@ -369,10 +371,10 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_sanguinary_pedestal_1
-    x: 5
-    y: -0.5
-    dependencies: [gemme]
+    x: 2.5
+    y: -1
     hidden_lines: [gemme]
+    dependencies: [gemme]
     title: {fr: "Un piédestal sanguinaire amélioré", en: "An upgraded sanguinary pedestal"}
     description:
       fr:
@@ -386,8 +388,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere4}
 
   - id: evilcraft_piercing_vengeance_focus
-    x: -2
-    y: 0
+    x: -4.5
+    y: -0.5
     dependencies: [evilcraft_vengeance_focus]
     title: {fr: "Le focus de vengeance perçante", en: "The piercing vengeance focus"}
     description:
@@ -405,8 +407,8 @@ quests:
       - {type: item, item: minecraft:end_crystal, count: 4}
 
   - id: evilcraft_vengeance_essence_materialized
-    x: -1
-    y: 1.5
+    x: -3.5
+    y: 1
     dependencies: [evilcraft_vengeance_essence]
     title: {fr: "L'essence de vengeance matérialisée", en: "Materialized vengeance essence"}
     description:
@@ -424,8 +426,8 @@ quests:
       - {type: item, item: evilcraft:dark_gem_crushed, count: 8, random_bonus: 16}
 
   - id: evilcraft_vengeance_essence
-    x: -1
-    y: 0.5
+    x: -3.5
+    y: 0
     dependencies: [evilcraft_piercing_vengeance_focus]
     title: {fr: "L'essence de vengeance", en: "Vengeance essence"}
     description:
@@ -443,8 +445,8 @@ quests:
       - {type: item, item: evilcraft:vengeance_essence, random_bonus: 3}
 
   - id: evilcraft_promise_tier_2
-    x: 7
-    y: 0.5
+    x: 4.5
+    y: 0
     dependencies: [extracteur_blood_infuser]
     title: {fr: "La promesse de ténacité II", en: "Promise of tenacity II"}
     description:
@@ -462,8 +464,8 @@ quests:
       - {type: item, item: evilcraft:promise_tier_2}
 
   - id: evilcraft_promise_tier_3
-    x: 7
-    y: -0.5
+    x: 4.5
+    y: -1
     dependencies: [evilcraft_promise_tier_2]
     title: {fr: "La promesse de ténacité III", en: "Promise of tenacity III"}
     description:
@@ -481,8 +483,8 @@ quests:
       - {type: item, item: evilcraft:promise_tier_3}
 
   - id: evilcraft_dark_power_gem
-    x: 2
-    y: 1.5
+    x: -0.5
+    y: 1
     dependencies: [sang_seau]
     title: {fr: "La gemme de pouvoir sombre", en: "The dark power gem"}
     description:
@@ -500,8 +502,8 @@ quests:
       - {type: item, item: evilcraft:dark_power_gem, random_bonus: 7}
 
   - id: evilcraft_garmonbozia
-    x: -2
-    y: 1
+    x: -4.5
+    y: 0.5
     dependencies: [evilcraft_vengeance_essence_materialized]
     title: {fr: "La garmonbozia", en: "Garmonbozia"}
     description:
@@ -519,10 +521,10 @@ quests:
       - {type: item, item: evilcraft:vengeance_essence_materialized, random_bonus: 7}
 
   - id: evilcraft_blood_infusion_core
-    x: 4.5
-    y: 1.5
-    dependencies: [evilcraft_dark_power_gem, sang_dur]
+    x: 2
+    y: 1
     hidden_lines: [evilcraft_dark_power_gem]
+    dependencies: [evilcraft_dark_power_gem, sang_dur]
     title: {fr: "Le noyau d'infusion de sang", en: "The blood infusion core"}
     description:
       fr:
@@ -539,8 +541,8 @@ quests:
       - {type: item, item: evilcraft:blood_infusion_core, random_bonus: 3}
 
   - id: evilcraft_blood_chest
-    x: 3
-    y: 2.5
+    x: 0.5
+    y: 2
     dependencies: [evilcraft_blood_infusion_core]
     title: {fr: "Le coffre de sang", en: "The blood chest"}
     description:
@@ -558,8 +560,8 @@ quests:
       - {type: item, item: evilcraft:bucket_blood}
 
   - id: evilcraft_spirit_reanimator
-    x: 0
-    y: 2.5
+    x: -2.5
+    y: 2
     dependencies: [bouteille]
     title: {fr: "Le réanimateur d'esprit", en: "The spirit reanimator"}
     description:
@@ -577,8 +579,8 @@ quests:
       - {type: item, item: minecraft:egg, count: 8, random_bonus: 8}
 
   - id: evilcraft_condensed_blood
-    x: 5
-    y: 0.5
+    x: 2.5
+    y: 0
     dependencies: [extracteur_blood_infuser]
     title: {fr: "Le sang condensé", en: "Condensed blood"}
     description:
@@ -596,12 +598,12 @@ quests:
       - {type: item, item: evilcraft:condensed_blood, random_bonus: 3}
 
   - id: custommachinery_custom_machine_item
-    x: 2.5
-    y: -2
-    shape: ysora_console_hex
+    x: 0
+    y: -2.5
+    shape: gear
     size: 1.5
-    dependencies: [intro]
     hidden_lines: [intro]
+    dependencies: [intro]
     title: {fr: "Le prix du pouvoir", en: "The price of power"}
     description:
       fr:

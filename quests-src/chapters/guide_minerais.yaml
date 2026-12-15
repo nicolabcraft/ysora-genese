@@ -2,18 +2,19 @@ id: guide_minerais
 group: guides
 icon: mekanism:crystal_iron
 order: 0
-layout: rows
 title: {fr: "Multiplier les minerais", en: "Multiply every ore"}
 subtitle: {fr: "Du morceau de minerai au cristal : x2, x3, x4, x5, puis métal par métal", en: "From ore chunk to crystal: x2, x3, x4, x5, then metal by metal"}
-default_quest_shape: ysora_console
+default_quest_shape: square
 quests:
   - id: intro
+    x: 0.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:maille_fer]
     title: {fr: "Un minerai, plusieurs lingots", en: "One ore, several ingots"}
     subtitle: {fr: "Pourquoi et comment multiplier", en: "Why and how to multiply"}
     icon: mekanism:crystal_iron
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Sur Ysora, le minerai est rare : au début il vient du &etamisage&r du régolithe, puis de veines &eprofondes&r (sous y = 0) qui s'ouvrent ère après ère. Chaque morceau compte, alors on apprend à lui faire rendre &edeux, trois, quatre, cinq fois plus&r."
@@ -45,6 +46,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: morceaux
+    x: -1
+    y: 0
     dependencies: [intro]
     title: {fr: "D'où viennent les morceaux", en: "Where the chunks come from"}
     subtitle: {fr: "Le tamis, les mailles, les morceaux de minerai", en: "The sieve, the meshes, the ore chunks"}
@@ -70,12 +73,13 @@ quests:
       - {credits: 1}
 
   - id: comparer
+    x: -1
+    y: 1
+    shape: gear
     dependencies: [morceaux]
     title: {fr: "Doubler : quelle machine choisir", en: "Doubling: which machine to pick"}
     subtitle: {fr: "Create, Immersive Engineering, Mekanism ou Oritech", en: "Create, Immersive Engineering, Mekanism or Oritech"}
     icon: create:crushing_wheel
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "Quatre mods savent doubler un minerai. Choisissez selon ce que vous avez déjà :"
@@ -102,6 +106,8 @@ quests:
       - {credits: 1}
 
   - id: create_x2
+    x: -2
+    y: 0
     dependencies: [comparer]
     title: {fr: "x2 avec Create", en: "x2 with Create"}
     subtitle: {fr: "Deux roues broyeuses, un lavage", en: "Two crushing wheels, one wash"}
@@ -126,9 +132,11 @@ quests:
       - {credits: 1}
 
   - id: ie_x2
+    x: -2
+    y: 1
+    shape: diamond
     dependencies: [comparer]
     optional: true
-    shape: diamond
     title: {fr: "x2 avec le broyeur d'IE", en: "x2 with the IE crusher"}
     subtitle: {fr: "Un multibloc, beaucoup de débit", en: "One multiblock, lots of throughput"}
     icon: immersiveengineering:crusher
@@ -152,9 +160,11 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: or_x2
+    x: 0
+    y: 2
+    shape: diamond
     dependencies: [comparer]
     optional: true
-    shape: diamond
     title: {fr: "x2 avec Oritech", en: "x2 with Oritech"}
     subtitle: {fr: "Le pulvérisateur, puis la centrifugeuse", en: "The pulverizer, then the centrifuge"}
     icon: oritech:pulverizer_block
@@ -174,6 +184,8 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: meka_x2
+    x: -1
+    y: 2
     dependencies: [comparer]
     title: {fr: "Mekanism x2 : l'enrichissement", en: "Mekanism x2: enrichment"}
     subtitle: {fr: "Chambre d'enrichissement, la base de la chaîne", en: "Enrichment chamber, the base of the chain"}
@@ -198,6 +210,8 @@ quests:
       - {credits: 1}
 
   - id: gaz
+    x: -2
+    y: 2
     dependencies: [meka_x2]
     title: {fr: "Les gaz de la chaîne", en: "The chain's gases"}
     subtitle: {fr: "Oxygène, hydrogène, acide chlorhydrique, acide sulfurique", en: "Oxygen, hydrogen, hydrochloric acid, sulfuric acid"}
@@ -229,6 +243,9 @@ quests:
       - {credits: 2}
 
   - id: meka_x3
+    x: 0
+    y: 3
+    hidden_lines: [gaz]
     dependencies: [meka_x2, gaz]
     title: {fr: "Mekanism x3 : la purification", en: "Mekanism x3: purification"}
     subtitle: {fr: "Minerai + oxygène, trois grumeaux", en: "Ore + oxygen, three clumps"}
@@ -254,6 +271,8 @@ quests:
       - {credits: 2}
 
   - id: meka_x4
+    x: 1
+    y: 2
     dependencies: [meka_x3, magnetosphere:processeur]
     title: {fr: "Mekanism x4 : l'injection", en: "Mekanism x4: injection"}
     subtitle: {fr: "Minerai + acide chlorhydrique, quatre éclats", en: "Ore + hydrochloric acid, four shards"}
@@ -279,12 +298,13 @@ quests:
       - {credits: 3}
 
   - id: meka_x5
+    x: 2
+    y: 1
+    shape: octagon
     dependencies: [meka_x4]
     title: {fr: "Mekanism x5 : la cristallisation", en: "Mekanism x5: crystallization"}
     subtitle: {fr: "Dissolution, lavage, cristal, cinq lingots", en: "Dissolution, washing, crystal, five ingots"}
     icon: mekanism:chemical_crystallizer
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le sommet de la chaîne, en quatre machines :"
@@ -312,6 +332,8 @@ quests:
       - {credits: 4}
 
   - id: fer
+    x: 2
+    y: 0
     dependencies: [meka_x5]
     title: {fr: "Fer : cinq lingots par minerai", en: "Iron: five ingots per ore"}
     subtitle: {fr: "La voie royale de Mekanism", en: "Mekanism's royal road"}
@@ -332,6 +354,8 @@ quests:
       - {credits: 1}
 
   - id: cuivre
+    x: 3
+    y: 0
     dependencies: [meka_x5]
     title: {fr: "Cuivre", en: "Copper"}
     subtitle: {fr: "Chaîne complète, ou Create", en: "Full chain, or Create"}
@@ -352,6 +376,8 @@ quests:
       - {credits: 1}
 
   - id: or
+    x: 3
+    y: 1
     dependencies: [meka_x5]
     title: {fr: "Or", en: "Gold"}
     subtitle: {fr: "Moins de morceaux, plus de soin", en: "Fewer chunks, more care"}
@@ -372,6 +398,8 @@ quests:
       - {credits: 1}
 
   - id: etain
+    x: 2
+    y: 2
     dependencies: [meka_x5]
     title: {fr: "Étain", en: "Tin"}
     subtitle: {fr: "Mekanism, Create et le bronze", en: "Mekanism, Create and bronze"}
@@ -392,6 +420,8 @@ quests:
       - {credits: 1}
 
   - id: plomb
+    x: 3
+    y: 2
     dependencies: [meka_x5]
     title: {fr: "Plomb", en: "Lead"}
     subtitle: {fr: "Mekanism, IE et Create", en: "Mekanism, IE and Create"}
@@ -412,6 +442,9 @@ quests:
       - {credits: 1}
 
   - id: osmium
+    x: 0
+    y: -1
+    hidden_lines: [meka_x5]
     dependencies: [meka_x5]
     title: {fr: "Osmium", en: "Osmium"}
     subtitle: {fr: "Le métal de Mekanism", en: "Mekanism's own metal"}
@@ -432,6 +465,9 @@ quests:
       - {credits: 1}
 
   - id: uranium
+    x: 1
+    y: -1
+    hidden_lines: [meka_x5]
     dependencies: [meka_x5]
     title: {fr: "Uranium", en: "Uranium"}
     subtitle: {fr: "Même chaîne, mais radioactif", en: "Same chain, but radioactive"}
@@ -452,6 +488,8 @@ quests:
       - {credits: 2}
 
   - id: zinc
+    x: -1
+    y: -1
     dependencies: [create_x2]
     title: {fr: "Zinc", en: "Zinc"}
     subtitle: {fr: "Create, pour le laiton", en: "Create, for brass"}
@@ -472,6 +510,8 @@ quests:
       - {credits: 1}
 
   - id: nickel
+    x: -3
+    y: 0
     dependencies: [create_x2]
     title: {fr: "Nickel", en: "Nickel"}
     subtitle: {fr: "Create, IE ou Oritech", en: "Create, IE or Oritech"}
@@ -492,6 +532,8 @@ quests:
       - {credits: 1}
 
   - id: argent
+    x: -3
+    y: 1
     dependencies: [create_x2]
     title: {fr: "Argent", en: "Silver"}
     subtitle: {fr: "Create ou IE", en: "Create or IE"}
@@ -512,6 +554,8 @@ quests:
       - {credits: 1}
 
   - id: aluminium
+    x: -2
+    y: -1
     dependencies: [create_x2]
     title: {fr: "Aluminium", en: "Aluminum"}
     subtitle: {fr: "Create ou IE", en: "Create or IE"}
@@ -532,12 +576,15 @@ quests:
       - {credits: 1}
 
   - id: maitre
+    x: 0.5
+    y: -2.5
+    shape: hexagon
+    size: 2
+    hidden_lines: [fer, cuivre, or, etain, plomb, nickel, argent, aluminium]
     dependencies: [fer, cuivre, or, etain, plomb, osmium, uranium, zinc, nickel, argent, aluminium]
     title: {fr: "Maître des filons", en: "Master of the veins"}
     subtitle: {fr: "Onze métaux multipliés", en: "Eleven metals multiplied"}
     icon: mekanism:crystal_osmium
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Onze métaux, chacun avec sa meilleure voie. Vous savez maintenant tirer de chaque morceau tout ce qu'il peut donner."
@@ -559,10 +606,11 @@ quests:
       - {credits: 10}
 
   - id: bronze
+    x: 1
+    y: 3
     dependencies: [etain]
     title: {fr: "Bronze", en: "Bronze"}
     subtitle: {fr: "Alliage : cuivre et étain", en: "Alloy: copper and tin"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -577,10 +625,11 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: acier
+    x: 2
+    y: -1
     dependencies: [fer]
     title: {fr: "Acier", en: "Steel"}
     subtitle: {fr: "Alliage : fer et carbone", en: "Alloy: iron and carbon"}
-    size: 0.5
     optional: true
     description:
       fr:

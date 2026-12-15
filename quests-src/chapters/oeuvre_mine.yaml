@@ -2,17 +2,19 @@ id: oeuvre_mine
 group: oeuvres
 icon: gscore:ysorite_drillhead
 order: 2
-layout: rows
 title: {fr: "La Mine d'ysorite", en: "The Ysorite Mine"}
 subtitle: {fr: "L'alliage d'Ysora, fondu au four à arc", en: "Ysora's alloy, melted in the arc furnace"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 1.5
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:circuit]
     title: {fr: "La grande mine d'ysorite", en: "The Great Ysorite Mine"}
     subtitle: {fr: "Grande œuvre de l'ère 2", en: "Great work of era 2"}
     icon: gscore:ysorite_drillhead
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 24.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 1}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: 0
+    y: -0.5
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan de la mine", en: "The mine's plan"}
     subtitle: {fr: "Acier, fours, ysorite, ingénierie", en: "Steel, furnaces, ysorite, engineering"}
@@ -60,6 +63,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: acier
+    x: 0
+    y: 0.5
     dependencies: [plan]
     title: {fr: "Vingt-quatre lingots d'acier", en: "Twenty-four steel ingots"}
     subtitle: {fr: "Du fer, du coke, un haut-fourneau", en: "Iron, coke, a blast furnace"}
@@ -76,6 +81,8 @@ quests:
       - {type: "item", item: "immersiveengineering:coal_coke", count: 8}
 
   - id: poudres
+    x: 1
+    y: -1.5
     dependencies: [plan]
     title: {fr: "Nickel et coke en poudre", en: "Nickel and coke dust"}
     subtitle: {fr: "Douze et douze", en: "Twelve and twelve"}
@@ -97,6 +104,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: fours
+    x: -1
+    y: -0.5
     dependencies: [plan]
     title: {fr: "Quatre fours à arc", en: "Four arc furnaces"}
     subtitle: {fr: "Un multibloc, quatre fois", en: "One multiblock, four times"}
@@ -118,6 +127,9 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: ysorite
+    x: 1
+    y: 1.5
+    hidden_lines: [poudres, fours]
     dependencies: [acier, poudres, fours]
     title: {fr: "Douze lingots d'ysorite", en: "Twelve ysorite ingots"}
     subtitle: {fr: "L'alliage d'Ysora", en: "Ysora's alloy"}
@@ -138,6 +150,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: ingenierie
+    x: -1
+    y: 0.5
     dependencies: [plan]
     title: {fr: "L'ingénierie lourde", en: "Heavy engineering"}
     subtitle: {fr: "Pompes, composants, blocs, circuits", en: "Pumps, components, blocks, circuits"}
@@ -158,12 +172,14 @@ quests:
       - {type: "item", item: "immersiveengineering:steel_scaffolding_standard", count: 8}
 
   - id: excavatrice
+    x: 0
+    y: -1.5
+    shape: diamond
     dependencies: [plan]
     title: {fr: "L'excavatrice", en: "The excavator"}
     subtitle: {fr: "Facultatif : creuser pour de vrai", en: "Optional: dig for real"}
     icon: immersiveengineering:bucket_wheel
     optional: true
-    shape: diamond
     description:
       fr:
         - "Si vous voulez de vrais gisements de nickel, montez l'&eexcavatrice&r (voir le chapitre Industrie). Une veine de &epentlandite&r vous donne du nickel et du fer par milliers."
@@ -176,6 +192,8 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: oeuvre
+    x: 0
+    y: 1.5
     dependencies: [ysorite, ingenierie]
     title: {fr: "Assembler la tête de la mine", en: "Assemble the mine's head"}
     subtitle: {fr: "L'établi d'ingénieur", en: "The engineer's workbench"}
@@ -200,11 +218,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:mine"}}
 
   - id: offrande
+    x: -1
+    y: 1.5
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir la mine au Cœur", en: "Offer the mine to the Core"}
     subtitle: {fr: "Palier 3 : Biosphère", en: "Stage 3: Biosphere"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
     description:
       fr:
         - "La tête de la grande mine est l'un des ingrédients du palier Biosphère. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Biosphère)."
@@ -222,12 +242,14 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: journal
+    x: -2
+    y: 0.5
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : la profondeur", en: "VESTA log: the deep"}
     subtitle: {fr: "Sous la poussière", en: "Under the dust"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 2.&r"
@@ -245,6 +267,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: foret
+    x: -1
+    y: -1.5
     dependencies: [plan]
     title: {fr: "Le foret d'ingénieur", en: "The engineer's drill"}
     icon: immersiveengineering:drill
@@ -265,6 +289,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: roue_pelle
+    x: -2
+    y: -0.5
     dependencies: [foret]
     title: {fr: "La roue-pelle", en: "The bucket wheel"}
     icon: immersiveengineering:bucket_wheel
@@ -284,7 +310,9 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: concasseur
-    size: 0.5
+    x: 2
+    y: -1.5
+    hidden_lines: [plan]
     dependencies: [plan]
     title: {fr: "Le concasseur", en: "The crusher"}
     icon: immersiveengineering:crusher

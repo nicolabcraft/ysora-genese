@@ -2,17 +2,19 @@ id: oeuvre_archive
 group: oeuvres
 icon: gscore:open_archive
 order: 5
-layout: rows
 title: {fr: "L'Archive ouverte", en: "The Open Archive"}
 subtitle: {fr: "Lire enfin ce que les Architectes ont écrit", en: "Finally reading what the Architects wrote"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 0.5
+    y: 1
+    shape: hexagon
+    size: 2
     dependencies: [eveil:decode]
     title: {fr: "L'archive ouverte", en: "The Open Archive"}
     subtitle: {fr: "Grande œuvre de l'ère 5", en: "Great work of era 5"}
     icon: gscore:open_archive
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 310.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 2}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: -1
+    y: 0.5
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan de l'archive", en: "The archive's plan"}
     subtitle: {fr: "Décoder, graver, calculer", en: "Decode, engrave, compute"}
@@ -60,6 +63,8 @@ quests:
       - {type: xp_levels, amount: 5}
 
   - id: fragments
+    x: -1
+    y: 1.5
     dependencies: [plan]
     title: {fr: "Quatre fragments décodés", en: "Four decoded fragments"}
     subtitle: {fr: "L'orbe de Powah, encore", en: "The Powah orb, again"}
@@ -76,6 +81,8 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: impressions
+    x: 0
+    y: -0.5
     shape: octagon
     dependencies: [plan]
     title: {fr: "Imprimés de l'inscripteur", en: "Inscriber prints"}
@@ -95,6 +102,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: inscripteur
+    x: -2
+    y: 0.5
     dependencies: [plan]
     title: {fr: "L'inscripteur", en: "The inscriber"}
     subtitle: {fr: "Presser au lieu de tailler", en: "Press instead of cut"}
@@ -111,6 +120,9 @@ quests:
       - {type: xp_levels, amount: 4}
 
   - id: plaques
+    x: 1
+    y: -0.5
+    hidden_lines: [fragments, inscripteur]
     dependencies: [fragments, impressions, inscripteur]
     title: {fr: "Quatre plaques d'archive", en: "Four archive plates"}
     subtitle: {fr: "Du bronze et des lignes cyan", en: "Bronze and cyan lines"}
@@ -127,8 +139,9 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: ordinateurs
-    shape: hexagon
-    size: 1.5
+    x: -2
+    y: 1.5
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Deux ordinateurs avancés", en: "Two advanced computers"}
     subtitle: {fr: "CC: Tweaked", en: "CC: Tweaked"}
@@ -146,6 +159,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: boitiers
+    x: -1
+    y: -0.5
     dependencies: [plan]
     title: {fr: "Boîtiers et alliage quantique", en: "Casings and quantum alloy"}
     subtitle: {fr: "Advanced Peripherals, Advanced AE", en: "Advanced Peripherals, Advanced AE"}
@@ -163,6 +178,9 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: oeuvre
+    x: 2
+    y: 0.5
+    hidden_lines: [ordinateurs, boitiers]
     dependencies: [plaques, ordinateurs, boitiers]
     title: {fr: "Ouvrir l'archive", en: "Open the archive"}
     subtitle: {fr: "À l'établi", en: "At the crafting table"}
@@ -186,11 +204,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:archive"}}
 
   - id: offrande
+    x: 2
+    y: 1.5
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir l'archive au Cœur", en: "Offer the archive to the Core"}
     subtitle: {fr: "Palier 6 : Synthèse", en: "Stage 6: Synthesis"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
     description:
       fr:
         - "L'archive ouverte est l'un des ingrédients du palier Synthèse. Déposez-la dans le &eCœur de Genèse&r avec le reste (chapitre Synthèse)."
@@ -208,12 +228,14 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: journal
+    x: 3
+    y: 0.5
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : les Architectes", en: "VESTA log: the Architects"}
     subtitle: {fr: "Ce que disent les dalles", en: "What the slabs say"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 5.&r"
@@ -235,6 +257,8 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: ecran
+    x: -3
+    y: 0.5
     dependencies: [ordinateurs]
     title: {fr: "Un mur d'écrans", en: "A wall of screens"}
     icon: computercraft:monitor_advanced
@@ -254,7 +278,8 @@ quests:
       - {type: xp, amount: 40}
 
   - id: lecteur
-    size: 0.5
+    x: -3
+    y: 1.5
     dependencies: [ordinateurs]
     title: {fr: "Un lecteur de disquettes", en: "A disk drive"}
     icon: computercraft:disk_drive
@@ -277,6 +302,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: logique
+    x: 0
+    y: -1.5
     dependencies: [impressions]
     title: {fr: "Les processeurs logiques", en: "The logic processors"}
     icon: ae2:logic_processor

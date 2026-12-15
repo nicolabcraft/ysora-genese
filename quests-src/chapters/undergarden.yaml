@@ -2,17 +2,19 @@ id: undergarden
 group: exploration
 icon: undergarden:catalyst
 order: 4
-layout: rows
 title: {fr: "The Undergarden", en: "The Undergarden"}
 subtitle: {fr: "Une dimension souterraine : minerais relégués et boss", en: "An underground dimension: relegated ores and bosses"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: 1.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:circuit]
     title: {fr: "Sous la croûte", en: "Beneath the crust"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: undergarden:catalyst
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Mes sondes captent une cavité qui n'a rien à faire sous Ysora : un &emonde enterré&r, accessible par un catalyseur. Des minerais inconnus, des créatures qui n'ont jamais vu le ciel."
@@ -33,6 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: catalyseur
+    x: 0
+    y: 0
     dependencies: [intro]
     title: {fr: "Le catalyseur", en: "The catalyst"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
@@ -48,6 +52,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
   - id: minerais
+    x: -1
+    y: 0
     dependencies: [portail]
     title: {fr: "Les minerais d'en bas", en: "The ores below"}
     icon: undergarden:cloggrum_ingot
@@ -63,6 +69,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: minerais_froststeel_ingot
+    x: 0
+    y: -1
     dependencies: [minerais]
     title: {fr: "Lingot de givracier", en: "Froststeel ingot"}
     description:
@@ -80,6 +88,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: minerais_regalium_crystal
+    x: 1
+    y: -1
     dependencies: [minerais_froststeel_ingot]
     title: {fr: "Cristal de régalium", en: "Regalium crystal"}
     description:
@@ -97,6 +107,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: utherium
+    x: -2
+    y: 0
     dependencies: [minerais]
     title: {fr: "L'utherium", en: "Utherium"}
     icon: undergarden:utherium_crystal
@@ -111,6 +123,8 @@ quests:
       - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
 
   - id: oublie
+    x: -2
+    y: 1
     dependencies: [minerais]
     optional: true
     title: {fr: "Le Oublié", en: "The Forgotten"}
@@ -127,6 +141,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: cloggrum_p
+    x: -1
+    y: 1
     dependencies: [portail]
     title: {fr: "Le cloggrum", en: "Cloggrum"}
     icon: undergarden:cloggrum_ingot
@@ -147,12 +163,13 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: portail
+    x: 0
+    y: 1
+    shape: octagon
     dependencies: [catalyseur]
     title: {fr: "Le portail du Sous-Jardin", en: "The Undergarden portal"}
     subtitle: {fr: "Descendre", en: "Going down"}
     icon: undergarden:catalyst
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Montez un cadre de &ebriques de pierre&r comme pour un portail du Manteau, puis clic droit dedans avec le catalyseur : le vide s'allume et mène au Sous-Jardin."

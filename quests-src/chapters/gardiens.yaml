@@ -2,17 +2,19 @@ id: gardiens
 group: combat
 icon: cataclysm:ignis_spawn_egg
 order: 1
-layout: rows
 title: {fr: "Gardiens", en: "Guardians"}
 subtitle: {fr: "Assauts, boss, Fragments d'Architecte", en: "Assaults, bosses, Architect Fragments"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: 1.5
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [magnetosphere:tempetes]
     title: {fr: "Ceux qui veillent", en: "Those who watch"}
     subtitle: {fr: "Combat", en: "Combat"}
     icon: cataclysm:ignis_spawn_egg
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Sous Ysora, dans le Manteau, dans les ruines du Vide, des gardiens attendent depuis des siècles. Ils portent les &eFragments d'Architecte&r, et sans eux, pas de décodeur, pas de clé, pas de Porte."
@@ -37,6 +39,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: prepa
+    x: 0
+    y: -0.5
     dependencies: [intro]
     title: {fr: "Se préparer", en: "Getting ready"}
     icon: minecraft:golden_apple
@@ -56,6 +60,8 @@ quests:
       - {type: item, item: minecraft:glowstone_dust, count: 16, random_bonus: 8}
 
   - id: arene
+    x: 0
+    y: 0.5
     dependencies: [prepa]
     title: {fr: "Dresser une arène", en: "Building an arena"}
     icon: minecraft:obsidian
@@ -74,6 +80,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: perle
+    x: 3
+    y: -0.5
     dependencies: [intro]
     title: {fr: "La perle de porte", en: "The gate pearl"}
     icon: gateways:gate_pearl
@@ -92,6 +100,8 @@ quests:
       - {type: item, item: minecraft:slime_ball, count: 8}
 
   - id: slime
+    x: 3
+    y: 0.5
     dependencies: [perle]
     title: {fr: "Assaut : la gelée", en: "Assault: the jelly"}
     icon: minecraft:slime_ball
@@ -111,6 +121,8 @@ quests:
       - {type: "xp_levels", amount: 3}
 
   - id: nuits
+    x: 4
+    y: 0.5
     dependencies: [slime]
     title: {fr: "Assaut : les nuits d'Ysora", en: "Assault: Ysora nights"}
     icon: minecraft:zombie_head
@@ -130,6 +142,8 @@ quests:
       - {type: "xp_levels", amount: 4}
 
   - id: forteresse
+    x: 2
+    y: 1.5
     dependencies: [slime]
     title: {fr: "Assaut : la forteresse infernale", en: "Assault: the hellish fortress"}
     icon: minecraft:wither_skeleton_skull
@@ -149,6 +163,8 @@ quests:
       - {type: "xp_levels", amount: 6}
 
   - id: assauts
+    x: 3
+    y: 1.5
     dependencies: [nuits, forteresse]
     dependency_requirement: one
     title: {fr: "Tenir un grand assaut", en: "Holding a great assault"}
@@ -169,6 +185,8 @@ quests:
       - {type: "xp_levels", amount: 5}
 
   - id: oeil_feu
+    x: 1
+    y: -1.5
     dependencies: [prepa]
     title: {fr: "L'œil de flamme", en: "The flame eye"}
     icon: cataclysm:flame_eye
@@ -187,11 +205,12 @@ quests:
       - {type: item, item: minecraft:experience_bottle, count: 8}
 
   - id: ignis
+    x: 1
+    y: -2.5
+    shape: octagon
     dependencies: [oeil_feu]
     title: {fr: "Ignis", en: "Ignis"}
     icon: cataclysm:ignis_spawn_egg
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "&eIgnis&r a la forme d'un chevalier de flamme, armé d'un bouclier, d'une épée, et d'une patience que les boss n'ont pas toujours. Il vous poursuit, il vous cloue au sol, il vous brûle. Une première phase en armure, une seconde en feu."
@@ -209,6 +228,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: oeil_monstre
+    x: -1
+    y: -0.5
     dependencies: [prepa]
     title: {fr: "L'œil monstrueux", en: "The monstrous eye"}
     icon: cataclysm:monstrous_eye
@@ -227,11 +248,12 @@ quests:
       - {type: item, item: minecraft:blaze_rod, count: 4, random_bonus: 2}
 
   - id: monstrosity
+    x: -2
+    y: -0.5
+    shape: octagon
     dependencies: [oeil_monstre]
     title: {fr: "La Monstruosité de netherite", en: "The Netherite Monstrosity"}
     icon: cataclysm:netherite_monstrosity_spawn_egg
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Un colosse de netherite qui crache de la lave et vous écrase d'un poing. Gardez vos distances, et ne comptez pas sur un bouclier pour tout encaisser."
@@ -248,6 +270,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: oeil_meca
+    x: -1
+    y: 0.5
     dependencies: [prepa]
     title: {fr: "L'œil mécanique", en: "The mechanical eye"}
     icon: cataclysm:mech_eye
@@ -266,11 +290,12 @@ quests:
       - {type: item, item: minecraft:glowstone_dust, count: 16, random_bonus: 8}
 
   - id: harbinger
+    x: -2
+    y: 0.5
+    shape: octagon
     dependencies: [oeil_meca]
     title: {fr: "Le Messager", en: "The Harbinger"}
     icon: cataclysm:the_harbinger_spawn_egg
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le &eMessager&r est un robot de combat : rayons, missiles, séquences longues à apprendre. Il ne tient pas debout longtemps quand on les connaît."
@@ -287,6 +312,9 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: trio
+    x: -3
+    y: -0.5
+    hidden_lines: [ignis, harbinger]
     dependencies: [ignis, monstrosity, harbinger]
     dependency_requirement: one
     title: {fr: "Un gardien est tombé", en: "A guardian has fallen"}
@@ -307,11 +335,12 @@ quests:
       - {type: "xp_levels", amount: 5}
 
   - id: fragments
+    x: -4
+    y: -0.5
+    shape: octagon
     dependencies: [trio]
     title: {fr: "La collecte de fragments", en: "Gathering fragments"}
     icon: gscore:architect_fragment
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le décodeur réclame beaucoup : quatre fragments décodés par clé, plus ceux qu'exige le Cœur lui-même, plus ceux du contrôleur. Un compte simple donne près de &etrente fragments&r. Un seul boss en donne trois."
@@ -330,6 +359,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: oeil_vide
+    x: 0
+    y: -1.5
     dependencies: [prepa, portes:vide]
     title: {fr: "L'œil du Vide", en: "The Void eye"}
     icon: cataclysm:void_eye
@@ -348,11 +379,12 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: ender_guardian
+    x: -1
+    y: -1.5
+    shape: octagon
     dependencies: [oeil_vide]
     title: {fr: "Le gardien de l'ombre", en: "The shadow guardian"}
     icon: cataclysm:ender_guardian_spawn_egg
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "L'&eEnder Guardian&r est un colosse de pierre noire et d'ombre, qui lance des ondes, des rayons et vous projette dans le vide. Il porte deux fragments d'Architecte."
@@ -369,11 +401,14 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: veilleur
+    x: 1.5
+    y: 3
+    shape: hexagon
+    size: 2
+    hidden_lines: [fragments]
     dependencies: [fragments, assauts]
     title: {fr: "Le dernier veilleur", en: "The last watcher"}
     icon: gscore:decoded_fragment
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Des assauts tenus, des gardiens abattus, des fragments par dizaines. Je lis dans vos relevés une chose que je n'ose pas nommer : de la confiance."
@@ -392,12 +427,13 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: witherite
+    x: -3
+    y: 0.5
+    shape: octagon
     dependencies: [monstrosity]
     title: {fr: "La forge infernale", en: "The infernal forge"}
     subtitle: {fr: "Butin de la Monstruosité", en: "The Monstrosity's loot"}
     icon: cataclysm:witherite_ingot
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "La Monstruosité de netherite laisse derrière elle une &ecorne monstrueuse&r. Elle ouvre la voie à la &eforge infernale&r, et la forge livre la &ewitherite&r, un métal noir propre à Cataclysm."
@@ -415,6 +451,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: witherite_infernal_forge
+    x: -4
+    y: 0.5
     dependencies: [witherite]
     title: {fr: "La forge infernale", en: "The infernal forge"}
     description:
@@ -432,6 +470,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: witherite_witherite_ingot
+    x: -5
+    y: -0.5
     dependencies: [witherite_infernal_forge]
     title: {fr: "Le lingot de witherite", en: "The witherite ingot"}
     description:
@@ -449,12 +489,13 @@ quests:
       - {type: xp, amount: 15}
 
   - id: cendres
+    x: 2
+    y: -2.5
+    shape: diamond
     dependencies: [oeil_feu]
     optional: true
     title: {fr: "Les cendres ardentes", en: "Burning ashes"}
     icon: cataclysm:burning_ashes
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Un revenant embrasé du Manteau laisse parfois des &ecendres ardentes&r. À défaut, quatre &ebraises mourantes&r se tassent en une cendre, à l'établi."
@@ -471,6 +512,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere4}
 
   - id: catalyseur_moyen
+    x: 2
+    y: -1.5
     dependencies: [perle]
     title: {fr: "Le catalyseur moyen", en: "The medium catalyst"}
     icon: gscore:catalyst_medium
@@ -490,11 +533,13 @@ quests:
       - {credits: 2}
 
   - id: catalyseur_grand
+    x: 3.5
+    y: -2
+    shape: octagon
+    size: 2
     dependencies: [catalyseur_moyen]
     title: {fr: "Le grand catalyseur", en: "The large catalyst"}
     icon: gscore:catalyst_large
-    shape: octagon
-    size: 1.5
     description:
       fr:
         - "Le &egrand catalyseur de brèche&r est le plus exigeant : l'orbe d'énergie de Powah y verse quatre millions d'énergie sur un catalyseur moyen, un processeur ionique et un alliage de Résonance."
@@ -511,12 +556,13 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: perle_maree
+    x: 4
+    y: -0.5
+    shape: diamond
     dependencies: [perle]
     optional: true
     title: {fr: "Assaut : la marée", en: "Assault: the tide"}
     icon: minecraft:rotten_flesh
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Première perle des Dériveurs faite pour Ysora : l'assaut de la &emarée&r, petit format, trois vagues de noyés. À l'établi : un petit catalyseur au centre, de la chair putréfiée, du cuivre et un circuit à lampes."
@@ -533,12 +579,14 @@ quests:
       - {credits: 2}
 
   - id: perle_gouffre
+    x: 0
+    y: -2.5
+    shape: diamond
+    hidden_lines: [catalyseur_moyen]
     dependencies: [catalyseur_moyen]
     optional: true
     title: {fr: "Assaut : le gouffre", en: "Assault: the chasm"}
     icon: undergarden:raw_dweller_meat
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "L'assaut du &egouffre&r fait sortir les habitants de l'Undergarden en quatre vagues. La perle moyenne demande un catalyseur moyen, de la viande crue d'habitant, du cloggrum et un circuit organique."
@@ -555,12 +603,13 @@ quests:
       - {credits: 2}
 
   - id: perle_arcanes
+    x: 5
+    y: -0.5
+    shape: diamond
     dependencies: [catalyseur_grand]
     optional: true
     title: {fr: "Assaut : les arcanes", en: "Assault: the arcane"}
     icon: irons_spellbooks:arcane_essence
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Cinq vagues de &epyromanciens&r, la plus grande épreuve de lanceurs de sorts. La perle de grande taille demande un grand catalyseur, de l'essence arcanique, de l'étoffe magique et deux alliages de Résonance."
@@ -577,12 +626,13 @@ quests:
       - {credits: 3}
 
   - id: perle_vide
+    x: 5
+    y: -1.5
+    shape: diamond
     dependencies: [catalyseur_grand, eveil:decode]
     optional: true
     title: {fr: "Assaut : le vide", en: "Assault: the void"}
     icon: minecraft:ender_pearl
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Cinq vagues d'&eendermen&r. La perle de grande taille demande un grand catalyseur, des perles d'ender, des fruits de chorus et deux fragments décodés : c'est le seul assaut des Dériveurs qui réclame des composants de l'Éveil."
@@ -599,6 +649,8 @@ quests:
       - {credits: 3}
 
   - id: perle_boss_ignis
+    x: 2
+    y: -3.5
     dependencies: [catalyseur_grand, ignis]
     optional: true
     title: {fr: "L'âme d'Ignis", en: "Ignis's soul"}
@@ -619,6 +671,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: perle_boss_ignis_gate_pearl
+    x: 1
+    y: -3.5
     dependencies: [perle_boss_ignis]
     title: {fr: "Perle d'Ignis", en: "Ignis gate pearl"}
     description:
@@ -636,6 +690,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: perle_boss_monstrosity
+    x: -2
+    y: -1.5
+    hidden_lines: [catalyseur_grand]
     dependencies: [catalyseur_grand, monstrosity]
     optional: true
     title: {fr: "L'âme de la Monstruosité", en: "The Monstrosity's soul"}
@@ -656,6 +713,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: perle_boss_monstrosity_gate_pearl
+    x: -3
+    y: -1.5
     dependencies: [perle_boss_monstrosity]
     title: {fr: "Perle de la Monstruosité", en: "Monstrosity gate pearl"}
     description:
@@ -673,6 +732,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: perle_boss_harbinger
+    x: -1
+    y: 1.5
+    hidden_lines: [catalyseur_grand]
     dependencies: [catalyseur_grand, harbinger, eveil:decode]
     optional: true
     title: {fr: "L'âme de l'Annonciateur", en: "The Harbinger's soul"}
@@ -693,6 +755,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: perle_boss_harbinger_gate_pearl
+    x: 0
+    y: 1.5
     dependencies: [perle_boss_harbinger]
     title: {fr: "Perle de l'Annonciateur", en: "Harbinger gate pearl"}
     description:
@@ -710,6 +774,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: perle_boss_ender
+    x: -1
+    y: -2.5
+    hidden_lines: [catalyseur_grand]
     dependencies: [catalyseur_grand, ender_guardian, eveil:decode]
     optional: true
     title: {fr: "L'âme du gardien de l'ombre", en: "The shadow guardian's soul"}
@@ -730,6 +797,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: perle_boss_ender_gate_pearl
+    x: 0
+    y: -3.5
     dependencies: [perle_boss_ender]
     title: {fr: "Perle du gardien de l'ombre", en: "Ender Guardian gate pearl"}
     description:
@@ -747,12 +816,13 @@ quests:
       - {type: xp, amount: 15}
 
   - id: ames_autres
+    x: -4
+    y: -1.5
+    shape: diamond
     dependencies: [trio, eveil:decode]
     optional: true
     title: {fr: "Les deux âmes oubliées", en: "The two forgotten souls"}
     icon: gscore:soul_maledictus
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Cataclysm compte deux autres boss qui laissent une &eâme&r : &eMaledictus&r (ère 4) et l'&eAncient Remnant&r (ère 5). Aucune quête de ce chapitre ne vous les envoie, mais leurs âmes ouvrent aussi un assaut de boss."
@@ -769,6 +839,8 @@ quests:
       - {credits: 3}
 
   - id: ames_autres_soul_ancient_remnant
+    x: -3
+    y: -2.5
     dependencies: [ames_autres]
     title: {fr: "L'âme du Vestige antique", en: "The Ancient Remnant soul"}
     description:

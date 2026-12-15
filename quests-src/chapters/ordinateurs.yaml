@@ -2,17 +2,19 @@ id: ordinateurs
 group: technologie
 icon: computercraft:computer_normal
 order: 11
-layout: rows
 title: {fr: "CC: Tweaked", en: "CC: Tweaked"}
 subtitle: {fr: "CC: Tweaked, Advanced Peripherals, pont avec Create", en: "CC: Tweaked, Advanced Peripherals, Create bridge"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: 1
+    y: 1
+    shape: hexagon
+    size: 2
     dependencies: [eveil:decode]
     title: {fr: "Parler à la machine", en: "Talking to the machine"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: computercraft:computer_normal
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Les archives des Architectes se lisent avec un décodeur, mais un ordinateur programmable fait mieux : il lit, il trie, il commande."
@@ -33,6 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: ordinateur
+    x: -0.5
+    y: 0.5
     dependencies: [intro]
     title: {fr: "Un ordinateur", en: "A computer"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
@@ -48,6 +52,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: ordinateur_monitor_normal
+    x: -1.5
+    y: 0.5
     dependencies: [ordinateur]
     title: {fr: "Moniteur", en: "Monitor"}
     description:
@@ -65,6 +71,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tortue
+    x: -1.5
+    y: 1.5
     dependencies: [ordinateur]
     title: {fr: "La tortue", en: "The turtle"}
     icon: computercraft:turtle_normal
@@ -79,6 +87,8 @@ quests:
       - {type: item, item: minecraft:ender_pearl, count: 4}
 
   - id: modem
+    x: -0.5
+    y: -0.5
     dependencies: [ordinateur]
     title: {fr: "Un réseau d'ordinateurs", en: "A computer network"}
     icon: computercraft:wired_modem
@@ -93,6 +103,8 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: modem_disk_drive
+    x: 0.5
+    y: -1.5
     dependencies: [modem]
     title: {fr: "Lecteur de disque", en: "Disk drive"}
     description:
@@ -110,6 +122,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: peripheriques
+    x: -0.5
+    y: -1.5
     dependencies: [modem]
     title: {fr: "Les périphériques", en: "Peripherals"}
     icon: advancedperipherals:environment_detector
@@ -125,6 +139,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: peripheriques_inventory_manager
+    x: 0.5
+    y: -2.5
     dependencies: [peripheriques]
     title: {fr: "Gestionnaire d'inventaire", en: "Inventory manager"}
     description:
@@ -142,6 +158,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: peripheriques_chat_box
+    x: 1.5
+    y: -1.5
     dependencies: [peripheriques_inventory_manager]
     title: {fr: "Boîte de chat", en: "Chat box"}
     description:
@@ -159,6 +177,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: pont
+    x: -1.5
+    y: -1.5
     dependencies: [peripheriques]
     optional: true
     title: {fr: "Le pont avec le réseau ME", en: "The ME bridge"}
@@ -174,6 +194,8 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: create
+    x: -1.5
+    y: -0.5
     dependencies: [ordinateur]
     optional: true
     title: {fr: "Create et ordinateurs", en: "Create and computers"}
@@ -189,6 +211,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: create_source_block
+    x: -2.5
+    y: 0.5
     dependencies: [create]
     title: {fr: "Bloc source", en: "Source block"}
     description:
@@ -206,6 +230,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: tortue_p
+    x: 2.5
+    y: 0.5
     dependencies: [intro]
     title: {fr: "La tortue", en: "The turtle"}
     icon: computercraft:turtle_normal
@@ -225,6 +251,8 @@ quests:
       - {type: item, item: "minecraft:coal", count: 8}
 
   - id: moniteur_p
+    x: -0.5
+    y: 1.5
     dependencies: [intro]
     title: {fr: "Moniteurs et haut-parleurs", en: "Monitors and speakers"}
     icon: computercraft:monitor_advanced
@@ -245,6 +273,8 @@ quests:
       - {type: item, item: "computercraft:cable", count: 8}
 
   - id: modem_p
+    x: 2.5
+    y: 1.5
     dependencies: [intro]
     title: {fr: "Modems et réseau", en: "Modems and networks"}
     icon: computercraft:wired_modem
@@ -264,6 +294,8 @@ quests:
       - {type: item, item: computercraft:cable, count: 8}
 
   - id: detecteurs_ap_p
+    x: 0.5
+    y: -0.5
     dependencies: [intro]
     title: {fr: "Détecteurs", en: "Detectors"}
     icon: advancedperipherals:player_detector
@@ -285,6 +317,9 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: imprimante
+    x: 1.5
+    y: -0.5
+    hidden_lines: [ordinateur]
     dependencies: [ordinateur]
     title: {fr: "L'imprimante", en: "The printer"}
     subtitle: {fr: "Sortie papier", en: "Paper output"}
@@ -304,10 +339,12 @@ quests:
       - {type: item, item: minecraft:paper, count: 16}
 
   - id: pocket
+    x: 0.5
+    y: 2.5
+    hidden_lines: [ordinateur]
     dependencies: [ordinateur]
     title: {fr: "L'ordinateur de poche", en: "The pocket computer"}
     subtitle: {fr: "Programmes portables", en: "Portable programs"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -321,6 +358,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: integrateur
+    x: -0.5
+    y: -2.5
     dependencies: [peripheriques]
     title: {fr: "Le relais de redstone", en: "The redstone relay"}
     subtitle: {fr: "Signaux : lire et émettre", en: "Signals: read and emit"}
@@ -340,10 +379,11 @@ quests:
       - {type: item, item: minecraft:redstone, count: 16}
 
   - id: geo_scanner
+    x: -1.5
+    y: -2.5
     dependencies: [peripheriques]
     title: {fr: "Le scanner géologique", en: "The geo scanner"}
     subtitle: {fr: "Minerais à distance", en: "Ores at range"}
-    size: 0.5
     optional: true
     description:
       fr:

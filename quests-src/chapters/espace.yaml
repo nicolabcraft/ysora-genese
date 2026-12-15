@@ -4,16 +4,17 @@ icon: ad_astra:tier_1_rocket
 order: 1
 title: {fr: "Ad Astra", en: "Ad Astra"}
 subtitle: {fr: "Fusées, oxygène, métaux d'ailleurs", en: "Rockets, oxygen, metals from elsewhere"}
+default_quest_shape: square
 quests:
   - id: intro
-    x: 0
-    y: 0
+    x: 0.5
+    y: -0.75
+    shape: hexagon
+    size: 2
     dependencies: [eveil:nasa]
     title: {fr: "Au-delà du ciel", en: "Beyond the sky"}
     subtitle: {fr: "Ad Astra", en: "Ad Astra"}
     icon: ad_astra:tier_1_rocket
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Ysora n'est pas seule. Autour d'elle tournent une lune, deux mondes brûlants, une planète rouge et un monde de glace. Chacun cache un métal que la Méridienne n'avait pas dans ses soutes : &edesh&r, &eostrum&r, &ecalorite&r."
@@ -34,8 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: oxygene
-    x: 0
-    y: -1.5
+    x: 0.5
+    y: -2.25
     dependencies: [intro]
     title: {fr: "Fabriquer de l'air", en: "Making air"}
     icon: ad_astra:oxygen_loader
@@ -54,8 +55,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: distributeur
-    x: 0
-    y: -2.5
+    x: 0.5
+    y: -3.25
     dependencies: [oxygene]
     title: {fr: "Une pièce où respirer", en: "A room to breathe in"}
     icon: ad_astra:oxygen_distributor
@@ -75,14 +76,13 @@ quests:
       - {type: item, item: minecraft:emerald, count: 4}
 
   - id: capteur
-    x: 0
-    y: -3.5
+    x: -1
+    y: -2.75
+    shape: diamond
     dependencies: [distributeur]
     optional: true
     title: {fr: "Un capteur d'air", en: "An air sensor"}
     icon: ad_astra:oxygen_sensor
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Le &ecapteur d'oxygène&r vérifie qu'il reste de l'air là où il est posé et le dit au redstone. Reliez-le à une alarme ou à une porte : une fuite se voit avant qu'on étouffe."
@@ -95,8 +95,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: gravite
-    x: -1
-    y: -2.5
+    x: 2
+    y: -2.75
     dependencies: [distributeur]
     title: {fr: "Peser comme chez soi", en: "Weighing like home"}
     icon: ad_astra:gravity_normalizer
@@ -115,8 +115,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: carburant
-    x: -1.5
-    y: 0
+    x: -1
+    y: -0.75
     dependencies: [intro]
     title: {fr: "Carburant de fusée", en: "Rocket fuel"}
     icon: ad_astra:fuel_refinery
@@ -136,12 +136,11 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: compresseur
-    x: -1.5
-    y: -1
+    x: -1
+    y: -1.75
     dependencies: [carburant]
     title: {fr: "Le compresseur", en: "The compressor"}
     icon: ad_astra:compressor
-    shape: gear
     description:
       fr:
         - "Les lingots ne vont pas dans une fusée tels quels : le &ecompresseur&r les presse en plaques, et ce sont les plaques d'acier, de desh, d'ostrum puis de calorite qui forment coque et moteurs."
@@ -157,12 +156,12 @@ quests:
       - {type: xp, amount: 50}
 
   - id: raffinerie
-    x: -2.5
-    y: 0
+    x: -2
+    y: -0.75
+    shape: gear
     dependencies: [carburant]
     title: {fr: "Un raffineur de carburant", en: "A fuel refinery"}
     icon: ad_astra:fuel_refinery
-    shape: gear
     description:
       fr:
         - "Un seau de carburant prouve que la chaîne marche, mais une fusée en réclame des centaines. Le &eraffineur&r tourne en continu : pétrole en entrée, carburant en sortie, du courant pour l'alimenter."
@@ -178,8 +177,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: lanceur
-    x: -2.5
-    y: -1
+    x: -2
+    y: -1.75
     dependencies: [raffinerie]
     title: {fr: "La rampe de lancement", en: "The launch pad"}
     icon: ad_astra:launch_pad
@@ -199,8 +198,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: astrodux
-    x: 1.5
-    y: 0
+    x: 2
+    y: -0.75
     dependencies: [intro]
     title: {fr: "L'Astrodux", en: "The Astrodux"}
     icon: patchouli:guide_book
@@ -219,14 +218,12 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: cle
-    x: 1.5
-    y: -1
+    x: 2
+    y: -1.75
     dependencies: [astrodux]
     optional: true
     title: {fr: "La clé de l'ingénieur", en: "The engineer's wrench"}
     icon: ad_astra:wrench
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "La &eclé&r d'Ad Astra règle les côtés d'entrée et de sortie d'une machine et la ramasse sans la casser. Utile dès que vous alignez trois machines sur la même rangée."
@@ -239,8 +236,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: rover
-    x: 0
-    y: 1.5
+    x: 0.5
+    y: 0.75
     dependencies: [eveil:lune]
     title: {fr: "Le rover", en: "The rover"}
     icon: ad_astra:tier_1_rover
@@ -259,8 +256,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: jetpack
-    x: -1.5
-    y: 1
+    x: -1
+    y: 0.25
     dependencies: [eveil:lune]
     title: {fr: "Le jetpack", en: "The jetpack"}
     icon: mekanism:jetpack
@@ -279,8 +276,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: mobilite
-    x: 0
-    y: 2.5
+    x: -1
+    y: 1.25
     dependencies: [rover, jetpack]
     dependency_requirement: one
     title: {fr: "Rouler ou voler", en: "Roll or fly"}
@@ -301,8 +298,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: lunariens
-    x: 1.5
-    y: 1
+    x: 2
+    y: 0.25
     dependencies: [eveil:lune]
     title: {fr: "Les villages lunaires", en: "Lunar villages"}
     icon: ad_astra:lunarian_wandering_trader_spawn_egg
@@ -322,13 +319,12 @@ quests:
       - {type: "xp", amount: 80}
 
   - id: desh_usine
-    x: 1.5
-    y: -2.5
+    x: 3
+    y: -0.75
+    shape: octagon
     dependencies: [eveil:desh]
     title: {fr: "Une mine de desh", en: "A desh mine"}
     icon: ad_astra:desh_block
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le Cœur de Genèse veut &e16 blocs de desh&r au palier Éveil : cent quarante-quatre lingots. Les fusées de rang 2 en consomment aussi, en plaques, en moteurs et en réservoirs."
@@ -348,12 +344,12 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_desh
-    x: 1.5
-    y: -4
+    x: 3
+    y: -1.75
+    shape: gear
     dependencies: [desh_usine]
     title: {fr: "Le moteur de desh", en: "The desh engine"}
     icon: ad_astra:desh_engine
-    shape: gear
     description:
       fr:
         - "Chaque rang de fusée a son moteur. Celui du rang 2 se forge en &edesh&r : plaques, un cadre de moteur et du courant dans la chaîne. Le compresseur fait les plaques, le moteur les assemble."
@@ -370,13 +366,12 @@ quests:
 
   - id: tier2
     x: 3
-    y: -2.5
+    y: 0.25
+    shape: octagon
     hidden_lines: [carburant]
     dependencies: [desh_usine, carburant]
     title: {fr: "Fusée de rang 2", en: "Tier 2 rocket"}
     icon: ad_astra:tier_2_rocket
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Avec le desh, le moteur et le réservoir de rang 2 deviennent possibles. Cette fusée monte plus haut, tient plus de carburant et ouvre Mars."
@@ -393,8 +388,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: orbite
-    x: 3
-    y: -4
+    x: 4
+    y: -0.75
     dependencies: [tier2]
     optional: true
     title: {fr: "Une station en orbite", en: "A station in orbit"}
@@ -414,13 +409,13 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: mars
-    x: 4.5
-    y: -2.5
+    x: 2.5
+    y: 1.75
+    shape: hexagon
+    size: 2
     dependencies: [tier2]
     title: {fr: "Mars, la planète rouge", en: "Mars, the red planet"}
     icon: ad_astra:mars_globe
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Mars : une poussière rouge, un ciel rose, des raptors qui vous guettent. Le gisement d'&eostrum&r y est partout, le diamant aussi, la glace de gel en bordure des cratères."
@@ -437,8 +432,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mars_temple
-    x: 4.5
-    y: -4
+    x: 4
+    y: 0.25
     dependencies: [mars]
     optional: true
     title: {fr: "Le temple de Mars", en: "The Mars temple"}
@@ -459,13 +454,12 @@ quests:
       - {type: "xp", amount: 90}
 
   - id: ostrum_usine
-    x: 6
-    y: -2.5
+    x: 1
+    y: 2.25
+    shape: octagon
     dependencies: [mars]
     title: {fr: "Le front d'ostrum", en: "The ostrum front"}
     icon: ad_astra:ostrum_ingot
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "L'&eostrum&r fait les moteurs et les réservoirs de rang 3, et il en faut beaucoup : une fusée en coûte des dizaines de plaques. &e64 lingots&r, ce n'est qu'une première tranche."
@@ -485,12 +479,12 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_ostrum
-    x: 6
-    y: -4
+    x: 0
+    y: 2.25
+    shape: gear
     dependencies: [ostrum_usine]
     title: {fr: "Le moteur d'ostrum", en: "The ostrum engine"}
     icon: ad_astra:ostrum_engine
-    shape: gear
     description:
       fr:
         - "L'&eostrum&r de Mars forme le moteur du rang 3. Les plaques demandent du courant, le cadre de la patience : comptez plusieurs lingots par pièce."
@@ -507,13 +501,12 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier3
-    x: 7.5
-    y: -2.5
+    x: 0
+    y: 3.25
+    shape: octagon
     dependencies: [ostrum_usine]
     title: {fr: "Fusée de rang 3", en: "Tier 3 rocket"}
     icon: ad_astra:tier_3_rocket
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le rang 3 mène aux mondes brûlants : Vénus, Mercure. Le moteur d'ostrum encaisse la chaleur, mais pas la précipitation. Vérifiez réservoir, ailerons et cône avant de décoller."
@@ -530,13 +523,12 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: venus
-    x: 7.5
-    y: -4
+    x: -1
+    y: 2.25
+    shape: octagon
     dependencies: [tier3]
     title: {fr: "Vénus, l'enfer acide", en: "Venus, the acid hell"}
     icon: ad_astra:venus_globe
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Vénus : pression écrasante, pluies d'acide, chaleur à fondre le plomb. Seules des créatures étranges y vivent, comme les &ecreepers sulfureux&r."
@@ -553,8 +545,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mercure
-    x: 9
-    y: -2.5
+    x: 1
+    y: 3.25
     dependencies: [tier3]
     optional: true
     title: {fr: "Mercure, la forge nue", en: "Mercury, the naked forge"}
@@ -574,13 +566,12 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: calorite_usine
-    x: 7.5
-    y: -5.5
+    x: -2
+    y: 1.25
+    shape: octagon
     dependencies: [venus]
     title: {fr: "La chaîne de calorite", en: "The calorite chain"}
     icon: ad_astra:calorite_ingot
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "La &ecalorite&r est la matière des moteurs de rang 4, et il en faut beaucoup. Elle ne se récolte qu'à Vénus, sous la pluie acide."
@@ -600,12 +591,12 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_calorite
-    x: 7.5
-    y: -7
+    x: -2
+    y: 0.25
+    shape: gear
     dependencies: [calorite_usine]
     title: {fr: "Le moteur de calorite", en: "The calorite engine"}
     icon: ad_astra:calorite_engine
-    shape: gear
     description:
       fr:
         - "Le dernier moteur est en &ecalorite&r, né sur Vénus. Il demande le carburant cryogénique pour fonctionner : le chapitre vous donne les deux côtés de la chaîne, la glace et le froid."
@@ -622,13 +613,12 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier4
-    x: 6
-    y: -5.5
+    x: -3
+    y: 0.25
+    shape: octagon
     dependencies: [calorite_usine]
     title: {fr: "Fusée de rang 4", en: "Tier 4 rocket"}
     icon: ad_astra:tier_4_rocket
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le rang 4 va jusqu'au monde de glace, &eGlacio&r. Moteur de calorite, réservoir renforcé, et un carburant plus froid que le premier : les fusées lourdes brûlent du &ecarburant cryogénique&r."
@@ -645,8 +635,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: cryo
-    x: 6
-    y: -7
+    x: -3
+    y: -0.75
     dependencies: [tier4]
     title: {fr: "Le froid qui pousse", en: "The cold that pushes"}
     icon: ad_astra:cryo_freezer
@@ -665,13 +655,12 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: glacio
-    x: 4.5
-    y: -5.5
+    x: -4
+    y: -0.75
+    shape: octagon
     dependencies: [tier4]
     title: {fr: "Glacio, la lune gelée", en: "Glacio, the frozen moon"}
     icon: ad_astra:glacio_globe
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Glacio : une lune de glace éternelle, des arbres pâles, des bêtes de fourrure. Le froid y tue plus vite que n'importe quel monstre."
@@ -688,14 +677,13 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: glace
-    x: 4.5
-    y: -7
+    x: -3
+    y: -1.75
+    shape: diamond
     dependencies: [glacio]
     optional: true
     title: {fr: "Des éclats de glace", en: "Ice shards"}
     icon: ad_astra:ice_shard
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Sur Glacio, la glace se brise en &eéclats&r. Ce sont eux qu'on met dans le congélateur cryogénique : le froid se fabrique, il ne se trouve pas."
@@ -712,12 +700,13 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: congelateur
-    x: 6
-    y: -8
+    x: -4
+    y: -1.75
+    shape: gear
+    hidden_lines: [cryo]
     dependencies: [cryo, glace]
     title: {fr: "Le congélateur cryogénique", en: "The cryo freezer"}
     icon: ad_astra:cryo_freezer
-    shape: gear
     description:
       fr:
         - "Le &econgélateur cryogénique&r transforme les éclats en carburant glacial, celui du rang 4. Il tourne lentement et demande du courant : installez-en plusieurs en parallèle."
@@ -733,14 +722,14 @@ quests:
       - {type: xp, amount: 70}
 
   - id: systeme
-    x: 4.5
-    y: -0.5
-    hidden_lines: [glacio, venus]
+    x: -2.5
+    y: 2.75
+    shape: hexagon
+    size: 2
+    hidden_lines: [mars, glacio]
     dependencies: [mars, venus, glacio]
     title: {fr: "Le système d'Ysora", en: "The Ysora system"}
     icon: ad_astra:desh_block
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Mars, Vénus, Glacio. Vous avez touché trois mondes, et la Lune par-dessus. Je ne suis qu'une IA de secours, mais je peux le dire : aucun colon de la Méridienne n'avait espéré aller si loin."

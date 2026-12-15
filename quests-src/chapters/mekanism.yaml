@@ -4,20 +4,13 @@ icon: mekanism:steel_casing
 order: 18
 title: {fr: "Mekanism", en: "Mekanism"}
 subtitle: {fr: "Machines et usines de Mekanism", en: "Mekanism machines and factories"}
+default_quest_shape: square
 images:
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 12, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_sps_casing.png", x: 15, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_thermal_evaporation_controller.png", x: 0, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 3, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 6, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_boiler_casing.png", x: 18, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/multibloc_block_dynamic_tank.png", x: 21, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/cadre_2x2_5.png", x: 9, y: 3, width: 2, height: 2.5, order: -2}
-  - {image: "gscore:textures/gui/quetes/cadres/panneau_mekanism_mekasuit.png", x: -3, y: 5.1, width: 4, height: 8.5, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_mekanism_mekasuit.png, x: -12, y: 2.6, width: 4, height: 8.5, order: -2}
 quests:
   - id: hazmat
-    x: 6.5
-    y: 5
+    x: -2.5
+    y: 2.5
     legacy: "equipement:hazmat"
     dependencies: [divers:armure5, energie:meka_fission]
     title: {fr: "La combinaison de radioprotection", en: "The hazmat suit"}
@@ -42,8 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mekanism_advanced_tier_installer
-    x: 13.5
-    y: 2.5
+    x: 4.5
+    y: 0
     dependencies: [mekanism_basic_tier_installer]
     title: {fr: "L'installateur de palier avancé", en: "The advanced tier installer"}
     subtitle: {fr: "Usines : monter en gamme", en: "Factories: stepping up"}
@@ -62,8 +55,8 @@ quests:
       - {type: item, item: mekanism:advanced_control_circuit, count: 2}
 
   - id: mekanism_basic_universal_cable
-    x: 10.5
-    y: 1.5
+    x: 1.5
+    y: -1
     dependencies: [biosphere:circuit_meka]
     title: {fr: "La tuyauterie de Mekanism", en: "Mekanism plumbing"}
     subtitle: {fr: "Câbles, tuyaux, tubes, transporteurs", en: "Cables, pipes, tubes, transporters"}
@@ -87,8 +80,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: mekanism_advanced_universal_cable
-    x: 10.5
-    y: 2.5
+    x: 1.5
+    y: 0
     dependencies: [mekanism_basic_universal_cable]
     title: {fr: "Les conduits avancés", en: "Advanced conduits"}
     subtitle: {fr: "Palier 2", en: "Tier 2"}
@@ -110,8 +103,8 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 8}
 
   - id: mekanism_basic_fluid_tank
-    x: 19.5
-    y: 1.5
+    x: 10.5
+    y: -1
     hidden_lines: [mekanism_basic_universal_cable]
     dependencies: [mekanism_basic_universal_cable]
     title: {fr: "Le réservoir de fluide", en: "The fluid tank"}
@@ -131,8 +124,8 @@ quests:
       - {type: item, item: minecraft:iron_block}
 
   - id: mekanism_advanced_fluid_tank
-    x: 19.5
-    y: 2.5
+    x: 10.5
+    y: 0
     dependencies: [mekanism_basic_fluid_tank]
     title: {fr: "Le réservoir avancé", en: "The advanced fluid tank"}
     subtitle: {fr: "Stockage de fluides", en: "Fluid storage"}
@@ -147,8 +140,8 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 4}
 
   - id: mekanism_advanced_chemical_tank
-    x: 7.5
-    y: 2.5
+    x: -1.5
+    y: 0
     dependencies: [mekanism_basic_chemical_tank]
     title: {fr: "Le réservoir chimique avancé", en: "The advanced chemical tank"}
     subtitle: {fr: "Stockage de gaz et d'infusions", en: "Gas and infusion storage"}
@@ -167,8 +160,8 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 4}
 
   - id: mekanism_mekasuit_helmet
-    x: -3
-    y: 0
+    x: -12
+    y: -2.5
     size: 1.5
     dependencies: [biosphere:circuit_meka, guide_nucleaire:construire]
     title: {fr: "L'armure MekaSuit", en: "The MekaSuit armor"}
@@ -192,11 +185,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: mekanism_module_magnetic_attraction_unit
-    x: -2
-    y: 8
-    hidden_lines: [mekanism_mekasuit_helmet]
+    x: -10.5
+    y: -1
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module d'attraction magnétique", en: "Magnetic attraction module"}
     subtitle: {fr: "MekaSuit : confort", en: "MekaSuit: comfort"}
     description:
@@ -210,11 +201,10 @@ quests:
       - {type: item, item: mekanism:module_magnetic_attraction_unit, random_bonus: 1}
 
   - id: mekanism_module_nutritional_injection_unit
-    x: -2
-    y: 7
+    x: -11
+    y: 4.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module d'injection nutritive", en: "Nutritional injection module"}
     subtitle: {fr: "MekaSuit : survie", en: "MekaSuit: survival"}
     description:
@@ -228,11 +218,10 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 2}
 
   - id: mekanism_module_dosimeter_unit
-    x: -2
-    y: 6
+    x: -11
+    y: 3.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module dosimètre", en: "Dosimeter module"}
     subtitle: {fr: "MekaSuit : protection", en: "MekaSuit: protection"}
     description:
@@ -246,11 +235,10 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet, random_bonus: 3}
 
   - id: mekanism_module_gravitational_modulating_unit
-    x: -3
-    y: 5
+    x: -12
+    y: 2.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [guide_machines:sps, mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de modulation gravitationnelle", en: "Gravitational modulating module"}
     subtitle: {fr: "MekaSuit : vol", en: "MekaSuit: flight"}
     description:
@@ -268,11 +256,10 @@ quests:
       - {type: item, item: mekanism:alloy_atomic, count: 2, random_bonus: 2}
 
   - id: mekanism_module_energy_unit
-    x: -2
-    y: 4
+    x: -11
+    y: 1.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module d'énergie", en: "Energy module"}
     subtitle: {fr: "MekaSuit : batterie", en: "MekaSuit: battery"}
     description:
@@ -286,11 +273,9 @@ quests:
       - {type: item, item: mekanism:module_energy_unit, random_bonus: 7}
 
   - id: mekanism_module_locomotive_boosting_unit
-    x: -4
-    y: 8
-    hidden_lines: [mekanism_mekasuit_helmet]
+    x: -11.5
+    y: -1
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de propulsion de course", en: "Locomotive boosting module"}
     subtitle: {fr: "MekaSuit : mobilité", en: "MekaSuit: mobility"}
     description:
@@ -304,11 +289,10 @@ quests:
       - {type: item, item: mekanism:module_locomotive_boosting_unit, random_bonus: 1}
 
   - id: mekanism_module_hydraulic_propulsion_unit
-    x: -3
-    y: 7
+    x: -12
+    y: 4.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de propulsion hydraulique", en: "Hydraulic propulsion module"}
     subtitle: {fr: "MekaSuit : mobilité", en: "MekaSuit: mobility"}
     description:
@@ -322,11 +306,9 @@ quests:
       - {type: item, item: mekanism:module_hydraulic_propulsion_unit, random_bonus: 1}
 
   - id: mekanism_module_radiation_shielding_unit
-    x: -3
-    y: 8
-    hidden_lines: [mekanism_mekasuit_helmet]
+    x: -12.5
+    y: -1
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de blindage anti-radiations", en: "Radiation shielding module"}
     subtitle: {fr: "MekaSuit : protection", en: "MekaSuit: protection"}
     description:
@@ -340,11 +322,10 @@ quests:
       - {type: item, item: mekanism:module_radiation_shielding_unit}
 
   - id: mekanismgenerators_module_solar_recharging_unit
-    x: -4
-    y: 4
+    x: -13
+    y: 1.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Module de recharge solaire", en: "Solar recharging module"}
     subtitle: {fr: "MekaSuit : batterie", en: "MekaSuit: battery"}
     description:
@@ -358,8 +339,8 @@ quests:
       - {type: item, item: mekanismgenerators:module_solar_recharging_unit, random_bonus: 3}
 
   - id: mekanism_module_vision_enhancement_unit
-    x: -2
-    y: 3
+    x: -11
+    y: 0.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     title: {fr: "Module de vision augmentée", en: "Vision enhancement module"}
@@ -375,8 +356,8 @@ quests:
       - {type: item, item: mekanism:module_vision_enhancement_unit, random_bonus: 1}
 
   - id: mekanism_cardboard_box
-    x: 13
-    y: -1.5
+    x: 4
+    y: -4
     hidden_lines: [mekanism_atomic_disassembler]
     dependencies: [mekanism_atomic_disassembler]
     title: {fr: "La boîte en carton", en: "The cardboard box"}
@@ -394,8 +375,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: mekanism_atomic_disassembler
-    x: 17.5
-    y: -1.5
+    x: 8.5
+    y: -4
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le désassembleur atomique", en: "The atomic disassembler"}
     subtitle: {fr: "Outil : tout-en-un", en: "Tool: all-in-one"}
@@ -416,8 +397,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: mekanism_hdpe_sheet
-    x: 3
-    y: -3.5
+    x: -6
+    y: -6
     dependencies: [mekanism_pressurized_reaction_chamber]
     title: {fr: "Les feuilles de plastique HDPE", en: "HDPE plastic sheets"}
     subtitle: {fr: "Chimie : matière", en: "Chemistry: material"}
@@ -436,8 +417,8 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet, count: 16, random_bonus: 16}
 
   - id: mekanism_pressurized_reaction_chamber
-    x: 1.5
-    y: -2
+    x: -7.5
+    y: -4.5
     dependencies: [mekanism_steel_casing]
     title: {fr: "La chambre de réaction pressurisée", en: "The pressurized reaction chamber"}
     subtitle: {fr: "Chimie : plastique", en: "Chemistry: plastics"}
@@ -456,8 +437,8 @@ quests:
       - {type: item, item: mekanism:pressurized_reaction_chamber}
 
   - id: mekanismgenerators_fusion_reactor_controller
-    x: 12
-    y: 1.5
+    x: 3
+    y: -1
     hidden_lines: [mekanismgenerators_fission_reactor_casing]
     dependencies: [mekanismgenerators_fission_reactor_casing, eveil:decode]
     title: {fr: "Le réacteur à fusion", en: "The fusion reactor"}
@@ -479,8 +460,8 @@ quests:
       - {type: item, item: mekanismgenerators:hohlraum}
 
   - id: mekanismgenerators_fusion_reactor_controller_laser_focus_matrix
-    x: 12
-    y: 2.5
+    x: 2.5
+    y: 0
     dependencies: [mekanismgenerators_fusion_reactor_controller]
     title: {fr: "La matrice de focalisation", en: "The focus matrix"}
     description:
@@ -498,8 +479,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fusion_reactor_controller_reactor_glass
-    x: 12
-    y: 3.5
+    x: 3.5
+    y: 0
     dependencies: [mekanismgenerators_fusion_reactor_controller_laser_focus_matrix]
     title: {fr: "Le verre du réacteur", en: "The reactor glass"}
     description:
@@ -517,8 +498,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fusion_reactor_controller_fusion_reactor_logic_adapter
-    x: 12
-    y: 4.5
+    x: 2.5
+    y: 1
     dependencies: [mekanismgenerators_fusion_reactor_controller_reactor_glass]
     title: {fr: "L'adaptateur logique à fusion", en: "The fusion logic adapter"}
     description:
@@ -536,8 +517,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fusion_reactor_controller_fusion_reactor_port
-    x: 12
-    y: 5.5
+    x: 3.5
+    y: 1
     dependencies: [mekanismgenerators_fusion_reactor_controller_fusion_reactor_logic_adapter]
     title: {fr: "Les ports du réacteur", en: "The reactor ports"}
     description:
@@ -555,8 +536,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fusion_reactor_controller_fusion_reactor_frame
-    x: 11
-    y: 5.5
+    x: 2.5
+    y: 2
     dependencies: [mekanismgenerators_fusion_reactor_controller_fusion_reactor_port]
     title: {fr: "L'ossature du réacteur", en: "The reactor frame"}
     description:
@@ -574,8 +555,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fusion_reactor_controller_hohlraum
-    x: 10
-    y: 5.5
+    x: 1.5
+    y: 3
     dependencies: [mekanismgenerators_fusion_reactor_controller_fusion_reactor_frame]
     title: {fr: "Le hohlraum", en: "The hohlraum"}
     description:
@@ -593,8 +574,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fission_reactor_casing
-    x: 6
-    y: 1.5
+    x: -3
+    y: -1
     hidden_lines: [mekanism_boiler_casing]
     dependencies: [mekanism_boiler_casing, biosphere:circuit_meka, magnetosphere:bobine]
     title: {fr: "Le réacteur à fission", en: "The fission reactor"}
@@ -616,8 +597,8 @@ quests:
       - {type: item, item: mekanismgenerators:reactor_glass, count: 4}
 
   - id: mekanismgenerators_fission_reactor_casing_control_rod_assembly
-    x: 6
-    y: 2.5
+    x: -2.5
+    y: 0
     dependencies: [mekanismgenerators_fission_reactor_casing]
     title: {fr: "Les barres de contrôle", en: "The control rods"}
     description:
@@ -635,8 +616,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fission_reactor_casing_fission_fuel_assembly
-    x: 6
-    y: 3.5
+    x: -3.5
+    y: 0
     dependencies: [mekanismgenerators_fission_reactor_casing_control_rod_assembly]
     title: {fr: "Les assemblages de combustible", en: "The fuel assemblies"}
     description:
@@ -654,9 +635,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fission_reactor_casing_reactor_glass
-    x: 3.5
-    y: 3.5
-    hidden_lines: [mekanismgenerators_fission_reactor_casing_fission_fuel_assembly]
+    x: -2.5
+    y: 1
     dependencies: [mekanismgenerators_fission_reactor_casing_fission_fuel_assembly]
     title: {fr: "Le verre à fission", en: "The fission glass"}
     description:
@@ -674,8 +654,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fission_reactor_casing_fission_reactor_logic_adapter
-    x: 3.5
-    y: 2.5
+    x: -3.5
+    y: 1
     dependencies: [mekanismgenerators_fission_reactor_casing_reactor_glass]
     title: {fr: "L'adaptateur logique à fission", en: "The fission logic adapter"}
     description:
@@ -693,8 +673,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_fission_reactor_casing_fission_reactor_port
-    x: 2.5
-    y: 2.5
+    x: -5.5
+    y: 0
+    hidden_lines: [mekanismgenerators_fission_reactor_casing_fission_reactor_logic_adapter]
     dependencies: [mekanismgenerators_fission_reactor_casing_fission_reactor_logic_adapter]
     title: {fr: "Les ports à fission", en: "The fission ports"}
     description:
@@ -712,12 +693,11 @@ quests:
       - {type: xp, amount: 15}
 
   - id: quest_c6c15f
-    x: 17.5
-    y: -2.5
+    x: 7.5
+    y: -5
     dependencies: [mekanism_atomic_disassembler]
     title: {fr: "Le jetpack", en: "The jetpack"}
     subtitle: {fr: "Mobilité : voler", en: "Mobility: flight"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -731,10 +711,10 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: quest_ec49aa
-    x: 16.5
-    y: 4.5
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 7.5
+    y: 2
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le lecteur de réseau", en: "The network reader"}
     subtitle: {fr: "Diagnostic", en: "Diagnostics"}
     optional: true
@@ -754,10 +734,10 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: quest_ec49aa_configuration_card
-    x: 16.5
-    y: 3.5
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 7.5
+    y: 1
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "La carte de configuration", en: "The configuration card"}
     description:
       fr:
@@ -774,8 +754,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: quest_3ef0ee
-    x: 2.5
-    y: -1
+    x: -6.5
+    y: -3.5
     dependencies: [mekanism_steel_casing]
     title: {fr: "La pompe électrique", en: "The electric pump"}
     subtitle: {fr: "Fluides : puiser", en: "Fluids: drawing"}
@@ -792,8 +772,8 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: mekanism_robit
-    x: 14.5
-    y: -1.5
+    x: 5.5
+    y: -4
     hidden_lines: [mekanism_atomic_disassembler]
     dependencies: [mekanism_atomic_disassembler]
     title: {fr: "Le Robit", en: "The Robit"}
@@ -813,8 +793,8 @@ quests:
       - {type: item, item: mekanism:chargepad}
 
   - id: mekanism_pigment_extractor
-    x: 10
-    y: -1.5
+    x: 1
+    y: -4
     hidden_lines: [mekanism_basic_universal_cable]
     dependencies: [mekanism_basic_universal_cable]
     title: {fr: "L'extracteur de pigments", en: "The pigment extractor"}
@@ -834,8 +814,8 @@ quests:
       - {type: item, item: mekanism:steel_casing}
 
   - id: mekanism_painting_machine
-    x: 11.5
-    y: -1.5
+    x: 2.5
+    y: -4
     dependencies: [mekanism_pigment_extractor]
     title: {fr: "La machine à peindre", en: "The painting machine"}
     subtitle: {fr: "Couleur : application", en: "Colour: application"}
@@ -855,8 +835,8 @@ quests:
       - {type: item, item: mekanism:dye_base, count: 32, random_bonus: 32}
 
   - id: mekanism_painting_machine_dye_base
-    x: 12
-    y: -2.5
+    x: 3.5
+    y: -5
     dependencies: [mekanism_painting_machine]
     title: {fr: "La base de teinture", en: "The dye base"}
     description:
@@ -874,8 +854,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_dosimeter
-    x: 16.5
-    y: 1.5
+    x: 7.5
+    y: -1
     hidden_lines: [mekanism_atomic_disassembler]
     dependencies: [mekanism_atomic_disassembler]
     title: {fr: "Le dosimètre", en: "The dosimeter"}
@@ -896,8 +876,8 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet, count: 4}
 
   - id: mekanismgenerators_turbine_casing
-    x: 9
-    y: 1.5
+    x: 0
+    y: -1
     hidden_lines: [mekanism_boiler_casing]
     dependencies: [mekanism_boiler_casing, magnetosphere:bobine]
     title: {fr: "La turbine industrielle", en: "The industrial turbine"}
@@ -919,8 +899,8 @@ quests:
       - {type: item, item: mekanismgenerators:turbine_blade, count: 2}
 
   - id: mekanismgenerators_turbine_casing_turbine_valve
-    x: 9
-    y: 2.5
+    x: -0.5
+    y: 0
     dependencies: [mekanismgenerators_turbine_casing]
     title: {fr: "La vanne de turbine", en: "The turbine valve"}
     description:
@@ -938,8 +918,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_turbine_vent
-    x: 9
-    y: 3.5
+    x: 0.5
+    y: 0
     dependencies: [mekanismgenerators_turbine_casing_turbine_valve]
     title: {fr: "La ventilation", en: "The turbine vents"}
     description:
@@ -957,8 +937,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_turbine_rotor
-    x: 9
-    y: 4.5
+    x: -0.5
+    y: 1
     dependencies: [mekanismgenerators_turbine_casing_turbine_vent]
     title: {fr: "Le rotor de turbine", en: "The turbine rotor"}
     description:
@@ -976,8 +956,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_turbine_blade
-    x: 9
-    y: 5.5
+    x: 0.5
+    y: 1
     dependencies: [mekanismgenerators_turbine_casing_turbine_rotor]
     title: {fr: "Les pales de turbine", en: "The turbine blades"}
     description:
@@ -995,8 +975,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_rotational_complex
-    x: 8
-    y: 5.5
+    x: -0.5
+    y: 2
     dependencies: [mekanismgenerators_turbine_casing_turbine_blade]
     title: {fr: "Le complexe de rotation", en: "The rotational complex"}
     description:
@@ -1014,8 +994,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_electromagnetic_coil
-    x: 8
-    y: 6.5
+    x: 0.5
+    y: 2
     dependencies: [mekanismgenerators_turbine_casing_rotational_complex]
     title: {fr: "La bobine électromagnétique", en: "The electromagnetic coil"}
     description:
@@ -1033,8 +1013,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_pressure_disperser
-    x: 13.5
-    y: 7
+    x: -0.5
+    y: 3
     dependencies: [mekanismgenerators_turbine_casing_electromagnetic_coil]
     title: {fr: "Le disperseur de pression", en: "The pressure disperser"}
     description:
@@ -1052,8 +1032,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanismgenerators_turbine_casing_structural_glass
-    x: 15
-    y: 1.5
+    x: 6
+    y: -1
+    hidden_lines: [mekanismgenerators_turbine_casing_pressure_disperser]
     dependencies: [mekanismgenerators_turbine_casing_pressure_disperser]
     title: {fr: "Le verre de la turbine", en: "The turbine glass"}
     description:
@@ -1071,8 +1052,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_boiler_casing
-    x: 18
-    y: 1.5
+    x: 9
+    y: -1
     dependencies: [biosphere:circuit_meka]
     title: {fr: "La chaudière thermoélectrique", en: "The thermoelectric boiler"}
     subtitle: {fr: "Vapeur", en: "Steam"}
@@ -1094,8 +1075,9 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: mekanism_boiler_casing_structural_glass
-    x: 21
-    y: 1.5
+    x: 12
+    y: -1
+    shape: circle
     hidden_lines: [mekanism_boiler_casing]
     dependencies: [mekanism_boiler_casing]
     title: {fr: "Le verre de la chaudière", en: "The boiler glass"}
@@ -1114,8 +1096,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_boiler_casing_boiler_valve
-    x: 22
-    y: 1.5
+    x: 11.5
+    y: 0
     dependencies: [mekanism_boiler_casing_structural_glass]
     title: {fr: "La vanne de chaudière", en: "The boiler valve"}
     description:
@@ -1133,8 +1115,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_boiler_casing_superheating_element
-    x: 23
-    y: 1.5
+    x: 12.5
+    y: 0
     dependencies: [mekanism_boiler_casing_boiler_valve]
     title: {fr: "L'élément de surchauffe", en: "The superheating element"}
     description:
@@ -1152,8 +1134,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_boiler_casing_pressure_disperser
-    x: 23
-    y: 0.5
+    x: 13.5
+    y: -1
     dependencies: [mekanism_boiler_casing_superheating_element]
     title: {fr: "Le disperseur de chaudière", en: "The boiler disperser"}
     description:
@@ -1171,8 +1153,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_basic_tier_installer
-    x: 13.5
-    y: 1.5
+    x: 4.5
+    y: -1
     dependencies: [biosphere:circuit_meka]
     title: {fr: "L'installateur de base", en: "The basic installer"}
     description:
@@ -1190,8 +1172,8 @@ quests:
       - {type: item, item: mekanism:basic_control_circuit}
 
   - id: mekanism_elite_tier_installer
-    x: 13.5
-    y: 3.5
+    x: 4.5
+    y: 1
     dependencies: [mekanism_advanced_tier_installer]
     title: {fr: "L'installateur élite", en: "The elite installer"}
     description:
@@ -1209,8 +1191,8 @@ quests:
       - {type: item, item: mekanism:elite_control_circuit, count: 2}
 
   - id: mekanism_ultimate_tier_installer
-    x: 13.5
-    y: 4.5
+    x: 4.5
+    y: 2
     dependencies: [mekanism_elite_tier_installer]
     title: {fr: "L'installateur ultime", en: "The ultimate installer"}
     description:
@@ -1228,8 +1210,8 @@ quests:
       - {type: item, item: mekanism:ultimate_control_circuit, count: 2}
 
   - id: mekanism_basic_energy_cube
-    x: 4.5
-    y: 1.5
+    x: -4.5
+    y: -1
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le cube énergétique", en: "The energy cube"}
     description:
@@ -1247,8 +1229,8 @@ quests:
       - {type: item, item: mekanism:steel_casing}
 
   - id: mekanism_advanced_energy_cube
-    x: 4.5
-    y: 2.5
+    x: -4.5
+    y: 0
     dependencies: [mekanism_basic_energy_cube]
     title: {fr: "Le cube avancé", en: "The advanced cube"}
     description:
@@ -1266,8 +1248,8 @@ quests:
       - {type: item, item: mekanism:alloy_infused, count: 4}
 
   - id: mekanism_elite_energy_cube
-    x: 4.5
-    y: 3.5
+    x: -4.5
+    y: 1
     dependencies: [mekanism_advanced_energy_cube]
     title: {fr: "Le cube d'élite", en: "The elite cube"}
     description:
@@ -1285,8 +1267,8 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 4}
 
   - id: mekanism_ultimate_energy_cube
-    x: 4.5
-    y: 4.5
+    x: -4.5
+    y: 2
     dependencies: [mekanism_elite_energy_cube]
     title: {fr: "Le cube ultime", en: "The ultimate cube"}
     description:
@@ -1304,8 +1286,8 @@ quests:
       - {type: item, item: mekanism:alloy_atomic, count: 4}
 
   - id: mekanism_elite_universal_cable
-    x: 10.5
-    y: 3.5
+    x: 1.5
+    y: 1
     dependencies: [mekanism_advanced_universal_cable]
     title: {fr: "Les conduits d'élite", en: "The elite conduits"}
     description:
@@ -1326,8 +1308,8 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 8}
 
   - id: mekanism_ultimate_universal_cable
-    x: 10.5
-    y: 4.5
+    x: 1.5
+    y: 2
     dependencies: [mekanism_elite_universal_cable]
     title: {fr: "Les conduits ultimes", en: "The ultimate conduits"}
     description:
@@ -1348,8 +1330,8 @@ quests:
       - {type: item, item: mekanism:alloy_atomic, count: 8}
 
   - id: mekanism_elite_fluid_tank
-    x: 19.5
-    y: 3.5
+    x: 10.5
+    y: 1
     dependencies: [mekanism_advanced_fluid_tank]
     title: {fr: "Le réservoir d'élite", en: "The elite fluid tank"}
     description:
@@ -1367,8 +1349,8 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 4}
 
   - id: mekanism_ultimate_fluid_tank
-    x: 19.5
-    y: 4.5
+    x: 10.5
+    y: 2
     dependencies: [mekanism_elite_fluid_tank]
     title: {fr: "Le réservoir ultime", en: "The ultimate fluid tank"}
     description:
@@ -1386,8 +1368,8 @@ quests:
       - {type: item, item: mekanism:alloy_atomic, count: 4}
 
   - id: mekanism_basic_chemical_tank
-    x: 7.5
-    y: 1.5
+    x: -1.5
+    y: -1
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le réservoir chimique", en: "The chemical tank"}
     description:
@@ -1405,8 +1387,8 @@ quests:
       - {type: item, item: mekanism:block_osmium}
 
   - id: mekanism_elite_chemical_tank
-    x: 7.5
-    y: 3.5
+    x: -1.5
+    y: 1
     dependencies: [mekanism_advanced_chemical_tank]
     title: {fr: "Le réservoir chimique d'élite", en: "The elite chemical tank"}
     description:
@@ -1424,8 +1406,8 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 4}
 
   - id: mekanism_ultimate_chemical_tank
-    x: 7.5
-    y: 4.5
+    x: -1.5
+    y: 2
     dependencies: [mekanism_elite_chemical_tank]
     title: {fr: "Le réservoir chimique ultime", en: "The ultimate chemical tank"}
     description:
@@ -1443,11 +1425,10 @@ quests:
       - {type: item, item: mekanism:alloy_atomic, count: 4}
 
   - id: mekanism_module_electrolytic_breathing_unit
-    x: -4
-    y: 6
+    x: -13
+    y: 3.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Respirer sous l'eau", en: "Breathing underwater"}
     description:
       fr:
@@ -1464,11 +1445,10 @@ quests:
       - {type: item, item: mekanism:module_electrolytic_breathing_unit, random_bonus: 1}
 
   - id: mekanism_module_charge_distribution_unit
-    x: -4
-    y: 7
+    x: -13
+    y: 4.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Recharger en marchant", en: "Charging on the move"}
     description:
       fr:
@@ -1485,8 +1465,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, random_bonus: 1}
 
   - id: mekanism_configurator
-    x: 20.5
-    y: -1.5
+    x: 11.5
+    y: -4
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le configurateur", en: "The configurator"}
     description:
@@ -1504,8 +1484,8 @@ quests:
       - {type: item, item: mekanism:energy_tablet}
 
   - id: mekanism_meka_tool
-    x: 19
-    y: -1.5
+    x: 10
+    y: -4
     dependencies: [mekanism_configurator, mekanism_atomic_disassembler]
     title: {fr: "L'outil Meka", en: "The Meka-Tool"}
     description:
@@ -1523,8 +1503,8 @@ quests:
       - {type: item, item: mekanism:ultimate_control_circuit, count: 2}
 
   - id: mekanism_qio_drive_array
-    x: 6.5
-    y: -3
+    x: -2.5
+    y: -5.5
     dependencies: [mekanism_pellet_polonium]
     title: {fr: "Le serveur de stockage", en: "The storage server"}
     description:
@@ -1544,8 +1524,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, count: 2, random_bonus: 2}
 
   - id: mekanism_qio_drive_base
-    x: 8
-    y: -3
+    x: -1
+    y: -5.5
     dependencies: [mekanism_qio_drive_array]
     title: {fr: "Le disque de base", en: "The base drive"}
     description:
@@ -1563,8 +1543,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium}
 
   - id: mekanism_qio_drive_hyper_dense
-    x: 9
-    y: -3
+    x: 0
+    y: -5.5
     dependencies: [mekanism_qio_drive_base]
     title: {fr: "Le disque hyper-dense", en: "The hyper-dense drive"}
     description:
@@ -1582,8 +1562,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, count: 2}
 
   - id: mekanism_qio_drive_time_dilating
-    x: 10
-    y: -3
+    x: 1
+    y: -5.5
     dependencies: [mekanism_qio_drive_hyper_dense]
     title: {fr: "Le disque dilateur", en: "The time-dilating drive"}
     description:
@@ -1601,8 +1581,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, count: 4}
 
   - id: mekanism_qio_drive_supermassive
-    x: 11
-    y: -3
+    x: 2
+    y: -5.5
     dependencies: [mekanism_qio_drive_time_dilating]
     title: {fr: "Le disque supermassif", en: "The supermassive drive"}
     description:
@@ -1620,8 +1600,8 @@ quests:
       - {type: item, item: mekanism:pellet_antimatter}
 
   - id: mekanism_radioactive_waste_barrel
-    x: 5.5
-    y: 5
+    x: -3.5
+    y: 2.5
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le baril de déchets", en: "The waste barrel"}
     description:
@@ -1639,8 +1619,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_upgrade_speed
-    x: 16
-    y: -1.5
+    x: 7
+    y: -4
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Les mises à niveau", en: "The upgrades"}
     description:
@@ -1663,8 +1643,8 @@ quests:
       - {type: item, item: mekanism:upgrade_energy, count: 8}
 
   - id: mekanism_qio_importer
-    x: 7.5
-    y: -4
+    x: -1.5
+    y: -6.5
     dependencies: [mekanism_qio_drive_array]
     title: {fr: "Entrer et sortir du OQO", en: "In and out of the QIO"}
     description:
@@ -1684,8 +1664,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, count: 2, random_bonus: 2}
 
   - id: mekanism_antiprotonic_nucleosynthesizer
-    x: -3
-    y: -1.5
+    x: -12
+    y: -4
     dependencies: [mekanism_chemical_crystallizer]
     title: {fr: "Le nucléosynthétiseur", en: "The nucleosynthesizer"}
     description:
@@ -1703,10 +1683,10 @@ quests:
       - {type: item, item: mekanism:pellet_antimatter, count: 2}
 
   - id: mekanism_energized_smelter
-    x: 15.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 6.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "La fonderie électrique", en: "The electric smelter"}
     description:
       fr:
@@ -1723,10 +1703,10 @@ quests:
       - {type: item, item: mekanism:energized_smelter}
 
   - id: mekanism_purification_chamber
-    x: 18.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 9.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "La chambre de purification", en: "The purification chamber"}
     description:
       fr:
@@ -1743,11 +1723,11 @@ quests:
       - {type: item, item: mekanism:clump_osmium, count: 16}
 
   - id: mekanism_metallurgic_infuser
-    x: 4.5
-    y: 0
+    x: -4.5
+    y: -2.5
     size: 1.5
-    dependencies: [mekanism_steel_casing]
     hidden_lines: [mekanism_steel_casing]
+    dependencies: [mekanism_steel_casing]
     title: {fr: "L'infuseur métallurgique", en: "The metallurgic infuser"}
     description:
       fr:
@@ -1764,10 +1744,10 @@ quests:
       - {type: item, item: mekanism:steel_casing}
 
   - id: mekanism_enrichment_chamber
-    x: 17.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 8.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "La chambre d'enrichissement", en: "The enrichment chamber"}
     description:
       fr:
@@ -1784,10 +1764,10 @@ quests:
       - {type: item, item: mekanism:enriched_refined_obsidian, count: 4}
 
   - id: mekanism_combiner
-    x: 14.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 5.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le combineur", en: "The combiner"}
     description:
       fr:
@@ -1804,10 +1784,10 @@ quests:
       - {type: item, item: mekanism:combiner}
 
   - id: mekanism_crusher
-    x: 16.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 7.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le broyeur", en: "The crusher"}
     description:
       fr:
@@ -1824,8 +1804,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_solar_neutron_activator
-    x: 3
-    y: -2
+    x: -6
+    y: -4.5
     dependencies: [mekanism_hdpe_sheet]
     title: {fr: "L'activateur solaire", en: "The solar neutron activator"}
     description:
@@ -1843,11 +1823,11 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet}
 
   - id: mekanism_digital_miner
-    x: 21.75
-    y: 0
+    x: 12.75
+    y: -2.5
     size: 1.5
-    dependencies: [mekanism_metallurgic_infuser]
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le mineur digital", en: "The digital miner"}
     description:
       fr:
@@ -1864,10 +1844,10 @@ quests:
       - {type: item, item: mekanism:teleportation_core}
 
   - id: mekanism_electrolytic_separator
-    x: 11.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 2.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le séparateur électrolytique", en: "The electrolytic separator"}
     description:
       fr:
@@ -1884,10 +1864,10 @@ quests:
       - {type: item, item: mekanism:electrolytic_separator}
 
   - id: mekanism_precision_sawmill
-    x: 19.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 10.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "La scierie de précision", en: "The precision sawmill"}
     description:
       fr:
@@ -1904,8 +1884,8 @@ quests:
       - {type: item, item: minecraft:oak_log, count: 32}
 
   - id: mekanism_chemical_dissolution_chamber
-    x: 0
-    y: -1.5
+    x: -9
+    y: -4
     dependencies: [mekanism_steel_casing, magnetosphere:processeur]
     title: {fr: "La chambre de dissolution", en: "The dissolution chamber"}
     description:
@@ -1923,8 +1903,8 @@ quests:
       - {type: item, item: mekanism:chemical_dissolution_chamber}
 
   - id: mekanism_chemical_washer
-    x: -1.5
-    y: -2
+    x: -10.5
+    y: -4.5
     dependencies: [mekanism_steel_casing]
     title: {fr: "La laveuse chimique", en: "The chemical washer"}
     description:
@@ -1942,8 +1922,8 @@ quests:
       - {type: item, item: mekanism:ultimate_control_circuit, random_bonus: 3}
 
   - id: mekanism_chemical_crystallizer
-    x: -1.5
-    y: 0
+    x: -10.5
+    y: -2.5
     dependencies: [mekanism_steel_casing]
     title: {fr: "Le cristalliseur chimique", en: "The chemical crystallizer"}
     description:
@@ -1961,10 +1941,10 @@ quests:
       - {type: item, item: mekanism:fluorite_gem, count: 32, random_bonus: 32}
 
   - id: mekanism_isotopic_centrifuge
-    x: 13.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 4.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "La centrifugeuse isotopique", en: "The isotopic centrifuge"}
     description:
       fr:
@@ -1981,10 +1961,10 @@ quests:
       - {type: item, item: mekanism:ultimate_control_circuit}
 
   - id: mekanism_chemical_injection_chamber
-    x: 20.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser, magnetosphere:processeur]
+    x: 11.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser, magnetosphere:processeur]
     title: {fr: "La chambre d'injection", en: "The injection chamber"}
     description:
       fr:
@@ -2001,10 +1981,10 @@ quests:
       - {type: item, item: mekanism:shard_osmium, count: 8}
 
   - id: mekanism_chemical_infuser
-    x: 0
-    y: -2.5
-    dependencies: [mekanism_steel_casing]
+    x: -9
+    y: -5
     hidden_lines: [mekanism_steel_casing]
+    dependencies: [mekanism_steel_casing]
     title: {fr: "L'infuseur chimique", en: "The chemical infuser"}
     description:
       fr:
@@ -2021,10 +2001,10 @@ quests:
       - {type: item, item: mekanism:chemical_infuser}
 
   - id: mekanism_rotary_condensentrator
-    x: 10.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 1.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le condensateur rotatif", en: "The rotary condensentrator"}
     description:
       fr:
@@ -2041,10 +2021,10 @@ quests:
       - {type: item, item: minecraft:water_bucket}
 
   - id: mekanism_chemical_oxidizer
-    x: 12.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 3.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "L'oxydateur chimique", en: "The chemical oxidizer"}
     description:
       fr:
@@ -2061,8 +2041,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_basic_induction_cell
-    x: 1.5
-    y: 1.5
+    x: -7.5
+    y: -1
     dependencies: [mekanism_thermal_evaporation_block]
     title: {fr: "La cellule d'induction", en: "The induction cell"}
     description:
@@ -2081,8 +2061,8 @@ quests:
       - {type: item, item: mekanism:basic_induction_provider}
 
   - id: mekanism_advanced_induction_cell
-    x: 1.5
-    y: 2.5
+    x: -7.5
+    y: 0
     dependencies: [mekanism_basic_induction_cell]
     title: {fr: "La cellule avancée", en: "The advanced cell"}
     description:
@@ -2101,8 +2081,8 @@ quests:
       - {type: item, item: mekanism:advanced_induction_provider}
 
   - id: mekanism_elite_induction_cell
-    x: 1.5
-    y: 3.5
+    x: -7.5
+    y: 1
     dependencies: [mekanism_advanced_induction_cell]
     title: {fr: "La cellule d'élite", en: "The elite cell"}
     description:
@@ -2121,8 +2101,8 @@ quests:
       - {type: item, item: mekanism:elite_induction_provider}
 
   - id: mekanism_ultimate_induction_cell
-    x: 1.5
-    y: 4.5
+    x: -7.5
+    y: 2
     dependencies: [mekanism_elite_induction_cell]
     title: {fr: "La cellule ultime", en: "The ultimate cell"}
     description:
@@ -2141,8 +2121,8 @@ quests:
       - {type: item, item: mekanism:ultimate_induction_provider}
 
   - id: mekanismgenerators_solar_generator
-    x: 3
-    y: 0
+    x: -6
+    y: -2.5
     dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le panneau solaire", en: "The solar generator"}
     description:
@@ -2160,8 +2140,8 @@ quests:
       - {type: item, item: mekanismgenerators:solar_generator}
 
   - id: mekanismgenerators_advanced_solar_generator
-    x: 2
-    y: 0
+    x: -7
+    y: -2.5
     dependencies: [mekanismgenerators_solar_generator, magnetosphere:processeur]
     title: {fr: "Le panneau solaire avancé", en: "The advanced solar generator"}
     description:
@@ -2179,8 +2159,8 @@ quests:
       - {type: item, item: mekanismgenerators:advanced_solar_generator}
 
   - id: mekanismgenerators_wind_generator
-    x: 6
-    y: 0
+    x: -3
+    y: -2.5
     dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "L'éolienne", en: "The wind generator"}
     description:
@@ -2198,10 +2178,10 @@ quests:
       - {type: item, item: mekanismgenerators:wind_generator}
 
   - id: mekanismgenerators_bio_generator
-    x: 9.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 0.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le bio-générateur", en: "The bio-generator"}
     description:
       fr:
@@ -2218,10 +2198,10 @@ quests:
       - {type: item, item: mekanism:bio_fuel, count: 8}
 
   - id: mekanismgenerators_gas_burning_generator
-    x: 8.5
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser, magnetosphere:processeur]
+    x: -0.5
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser, magnetosphere:processeur]
     title: {fr: "Le générateur à gaz", en: "The gas-burning generator"}
     description:
       fr:
@@ -2238,10 +2218,10 @@ quests:
       - {type: item, item: mekanism:electrolytic_core}
 
   - id: mekanismgenerators_heat_generator
-    x: 7
-    y: 0
-    dependencies: [mekanism_metallurgic_infuser]
+    x: -2
+    y: -2.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le générateur thermique", en: "The heat generator"}
     description:
       fr:
@@ -2258,8 +2238,8 @@ quests:
       - {type: item, item: mekanismgenerators:heat_generator}
 
   - id: mekanism_induction_casing
-    x: 3
-    y: 1.5
+    x: -6
+    y: -1
     dependencies: [mekanism_basic_induction_cell]
     title: {fr: "La matrice d'induction", en: "The induction matrix"}
     description:
@@ -2279,8 +2259,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_thermal_evaporation_block
-    x: 0
-    y: 1.5
+    x: -9
+    y: -1
     dependencies: [biosphere:circuit_meka]
     title: {fr: "L'évaporateur thermique", en: "The thermal evaporation plant"}
     description:
@@ -2301,10 +2281,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: mekanism_pellet_polonium
-    x: 4.5
-    y: -2
-    dependencies: [mekanism_pressurized_reaction_chamber]
+    x: -4.5
+    y: -4.5
     hidden_lines: [mekanism_pressurized_reaction_chamber]
+    dependencies: [mekanism_pressurized_reaction_chamber]
     title: {fr: "La pastille de polonium", en: "The polonium pellet"}
     description:
       fr:
@@ -2321,8 +2301,8 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, random_bonus: 3}
 
   - id: mekanism_modification_station
-    x: 4.5
-    y: -3.5
+    x: -4.5
+    y: -6
     dependencies: [mekanism_hdpe_sheet, mekanism_pellet_polonium]
     title: {fr: "La station de modification", en: "The modification station"}
     description:
@@ -2340,9 +2320,9 @@ quests:
       - {type: item, item: mekanism:pellet_polonium}
 
   - id: mekanism_steel_casing
-    x: 0
-    y: 0
-    shape: ysora_console_hex
+    x: -9
+    y: -2.5
+    shape: octagon
     size: 2
     dependencies: [biosphere:circuit_meka]
     title: {fr: "Le boîtier en acier", en: "The steel casing"}
@@ -2361,10 +2341,10 @@ quests:
       - {type: item, item: industrialforegoing:machine_frame_supreme}
 
   - id: mekanism_ingot_refined_obsidian
-    x: 7
-    y: -1
-    dependencies: [mekanism_metallurgic_infuser]
+    x: -2
+    y: -3.5
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Les lingots raffinés", en: "The refined ingots"}
     description:
       fr:
@@ -2383,8 +2363,8 @@ quests:
       - {type: item, item: mekanism:ingot_refined_glowstone, random_bonus: 3}
 
   - id: mekanism_hdpe_elytra
-    x: 1.5
-    y: -3.5
+    x: -7.5
+    y: -6
     dependencies: [mekanism_hdpe_sheet]
     title: {fr: "Les élytres renforcées", en: "The reinforced elytra"}
     description:
@@ -2402,8 +2382,8 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet, count: 4, random_bonus: 4}
 
   - id: mekanismgenerators_module_geothermal_generator_u
-    x: -4
-    y: 3
+    x: -13
+    y: 0.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     title: {fr: "L'énergie de la chaleur", en: "Energy from heat"}
@@ -2422,8 +2402,8 @@ quests:
       - {type: item, item: mekanismgenerators:module_geothermal_generator_unit, random_bonus: 3}
 
   - id: mekanism_module_laser_dissipation_unit
-    x: -3
-    y: 3
+    x: -12
+    y: 0.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
     title: {fr: "Dissiper les lasers", en: "Dissipating lasers"}
@@ -2442,11 +2422,10 @@ quests:
       - {type: item, item: mekanism:module_laser_dissipation_unit}
 
   - id: mekanism_module_geiger_unit
-    x: -2
-    y: 5
+    x: -11
+    y: 2.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Le détecteur intégré", en: "The built-in detector"}
     description:
       fr:
@@ -2463,11 +2442,10 @@ quests:
       - {type: item, item: mekanism:hdpe_sheet, random_bonus: 3}
 
   - id: mekanism_module_elytra_unit
-    x: -3
-    y: 4
+    x: -12
+    y: 1.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Voler en MekaSuit", en: "Flying in a MekaSuit"}
     description:
       fr:
@@ -2484,11 +2462,10 @@ quests:
       - {type: item, item: mekanism:pellet_polonium, random_bonus: 1}
 
   - id: mekanism_module_frost_walker_unit
-    x: -4
-    y: 5
+    x: -13
+    y: 2.5
     hidden_lines: [mekanism_mekasuit_helmet]
     dependencies: [mekanism_mekasuit_helmet]
-    hidden_lines: [mekanism_mekasuit_helmet]
     title: {fr: "Marcher sur l'eau", en: "Walking on water"}
     description:
       fr:
@@ -2505,8 +2482,8 @@ quests:
       - {type: item, item: mekanism:module_frost_walker_unit}
 
   - id: mekanism_pigment_mixer
-    x: 8.5
-    y: -1.5
+    x: -0.5
+    y: -4
     dependencies: [mekanism_pigment_extractor]
     title: {fr: "Le mélangeur de pigments", en: "The pigment mixer"}
     description:
@@ -2524,10 +2501,10 @@ quests:
       - {type: item, item: mekanism:steel_casing}
 
   - id: mekanism_geiger_counter
-    x: 16.5
-    y: 2.5
-    dependencies: [mekanism_metallurgic_infuser]
+    x: 7.5
+    y: 0
     hidden_lines: [mekanism_metallurgic_infuser]
+    dependencies: [mekanism_metallurgic_infuser]
     title: {fr: "Le compteur Geiger", en: "The Geiger counter"}
     description:
       fr:

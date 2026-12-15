@@ -2,17 +2,19 @@ id: ysora
 group: exploration
 icon: gscore:regolith
 order: 0
-layout: rows
 title: {fr: "Ysora", en: "Ysora"}
 subtitle: {fr: "Cratères, météorites, ruines", en: "Craters, meteorites, ruins"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: -0.5
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [naufrage:reveil]
     title: {fr: "Carnet d'exploration", en: "Exploration log"}
     subtitle: {fr: "Ysora", en: "Ysora"}
     icon: gscore:regolith
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Mes capteurs sont à moitié aveugles, mais la carte se remplit à mesure que vous marchez. Ce chapitre est votre &ecarnet d'exploration&r : les visages d'Ysora, les pierres tombées du ciel, les ruines laissées avant nous."
@@ -33,6 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: crateres
+    x: 1
+    y: -0.5
     dependencies: [intro]
     title: {fr: "Champs de cratères", en: "Crater fields"}
     icon: gscore:cobbled_regolith_stone
@@ -52,6 +56,8 @@ quests:
       - {type: "xp", amount: 40}
 
   - id: plateaux
+    x: -2
+    y: 0.5
     dependencies: [intro]
     title: {fr: "Hauts plateaux de basalte", en: "Basalt highlands"}
     icon: minecraft:smooth_basalt
@@ -70,6 +76,8 @@ quests:
       - {type: item, item: minecraft:coal, count: 12}
 
   - id: canyons
+    x: 1
+    y: 0.5
     dependencies: [intro]
     title: {fr: "Canyons morts", en: "Dead canyons"}
     icon: minecraft:deepslate
@@ -88,6 +96,8 @@ quests:
       - {type: item, item: minecraft:torch, count: 16}
 
   - id: glace
+    x: -1
+    y: -1.5
     dependencies: [intro]
     title: {fr: "Plaines de glace", en: "Ice plains"}
     icon: gscore:regolith_ice
@@ -107,6 +117,8 @@ quests:
       - {type: "xp", amount: 40}
 
   - id: epave
+    x: 0
+    y: -1.5
     dependencies: [intro]
     title: {fr: "Retour à l'épave", en: "Back to the wreck"}
     icon: gscore:hull_plating
@@ -126,6 +138,8 @@ quests:
       - {type: "xp", amount: 40}
 
   - id: boussole
+    x: 2
+    y: -0.5
     dependencies: [crateres]
     title: {fr: "La boussole de météorite", en: "The meteorite compass"}
     icon: ae2:meteorite_compass
@@ -144,11 +158,13 @@ quests:
       - {type: item, item: gscore:regolith_glass, count: 8, random_bonus: 4}
 
   - id: meteorite
+    x: 3.5
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [boussole]
     title: {fr: "Pierre tombée du ciel", en: "Stone from the sky"}
     icon: ae2:sky_stone_block
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Suivez l'aiguille jusqu'à une &emétorite&r : un cratère rond, une boule de pierre céleste sombre et très dure, parfois un coffre dans la cavité."
@@ -166,6 +182,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: puits
+    x: -1
+    y: 1.5
     dependencies: [intro]
     title: {fr: "Le puits des pleurs", en: "The weeping well"}
     icon: malum:tainted_rock
@@ -184,6 +202,9 @@ quests:
       - {type: item, item: gscore:regolith_ice, count: 8, random_bonus: 4}
 
   - id: savoir
+    x: 2
+    y: -1.5
+    hidden_lines: [puits]
     dependencies: [meteorite, puits]
     dependency_requirement: one
     title: {fr: "Premier site fouillé", en: "First site explored"}
@@ -203,11 +224,12 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: archives
+    x: 1
+    y: -1.5
+    shape: octagon
     dependencies: [savoir]
     title: {fr: "Fragments d'Archives", en: "Archive fragments"}
     icon: gscore:architect_fragment
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Les Architectes ont laissé des &efragments&r : des plaquettes de données gravées, lisibles par mon décodeur une fois traitées à l'&eorbe d'énergie&r de Powah. Pour l'instant, seuls les gardiens en portent. Mes cartes ne montrent pas encore de ruines à fouiller."
@@ -224,6 +246,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: abri
+    x: 2
+    y: 0.5
     dependencies: [crateres]
     title: {fr: "Un abri sous le régolithe", en: "A shelter under the regolith"}
     subtitle: {fr: "Abri de survivants", en: "Survivors' shelter"}
@@ -244,6 +268,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: poste
+    x: 1
+    y: 1.5
     dependencies: [abri]
     title: {fr: "Le poste des Veilleurs", en: "The Watchers' post"}
     subtitle: {fr: "Un lieu où l'on respire", en: "A place to breathe"}
@@ -264,6 +290,8 @@ quests:
       - {type: xp, amount: 70}
 
   - id: statues
+    x: 0
+    y: 1.5
     dependencies: [canyons]
     title: {fr: "Ruines de statues", en: "Statue ruins"}
     icon: minecraft:stone_bricks
@@ -283,6 +311,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: chateau
+    x: -1
+    y: 2.5
     dependencies: [statues]
     title: {fr: "Ruines de château", en: "Castle ruins"}
     icon: minecraft:cobblestone_wall
@@ -303,12 +333,13 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: temple
+    x: -2
+    y: 1.5
+    shape: diamond
     dependencies: [chateau]
     optional: true
     title: {fr: "Le temple abandonné", en: "The abandoned temple"}
     icon: minecraft:chiseled_sandstone
-    shape: diamond
-    size: 0.75
     description:
       fr:
         - "Sur les hauts plateaux de basalte et au fond des canyons morts, un &etemple&r d'un autre âge. Ses coffres rendent de la ferraille de la Méridienne et de la récupération, jamais un diamant : les Architectes n'ont rien laissé de précieux dehors."
@@ -326,6 +357,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: tamis_meca
+    x: -2
+    y: -1.5
     dependencies: [glace]
     title: {fr: "Le tamis mécanique", en: "The mechanical sieve"}
     icon: exdeorum:mechanical_sieve
@@ -345,11 +378,12 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: glace_usine
+    x: -1
+    y: -2.5
+    shape: octagon
     dependencies: [tamis_meca]
     title: {fr: "Une mine de glace", en: "An ice mine"}
     icon: gscore:regolith_ice
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le Cœur boit l'eau par seaux, les cultures aussi, et le creuset ne rend que 250 mB par morceau de glace. &e256 glaces de régolithe&r représentent plus de mille blocs tamisés : une corvée pour un bras, une promenade pour une machine."
@@ -369,6 +403,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: pylone
+    x: -2
+    y: -0.5
     dependencies: [atmosphere:palier1]
     title: {fr: "Un pylône de terraformation", en: "A terraforming pylon"}
     icon: gscore:terraforming_pylon
@@ -387,6 +423,8 @@ quests:
       - {type: item, item: minecraft:copper_ingot, count: 8, random_bonus: 4}
 
   - id: steppe
+    x: -3
+    y: -0.5
     dependencies: [pylone]
     title: {fr: "La steppe naît", en: "The steppe is born"}
     icon: minecraft:dirt
@@ -406,6 +444,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: prairie
+    x: -3
+    y: 0.5
     dependencies: [steppe, biosphere:palier3]
     title: {fr: "La prairie", en: "The meadow"}
     icon: minecraft:grass_block
@@ -425,6 +465,8 @@ quests:
       - {type: "xp", amount: 70}
 
   - id: foret
+    x: -4
+    y: -0.5
     dependencies: [prairie]
     optional: true
     title: {fr: "La forêt qui vieillit", en: "The aging forest"}

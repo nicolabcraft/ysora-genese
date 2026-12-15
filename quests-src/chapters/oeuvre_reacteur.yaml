@@ -2,17 +2,19 @@ id: oeuvre_reacteur
 group: oeuvres
 icon: gscore:heart_reactor
 order: 6
-layout: rows
 title: {fr: "Le Réacteur-Cœur", en: "The Heart Reactor"}
 subtitle: {fr: "Un noyau forgé pour que le noyau d'Ysora réponde", en: "A core forged so that Ysora's core answers"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 1.5
+    y: 1.5
+    shape: hexagon
+    size: 2
     dependencies: [synthese:synthese]
     title: {fr: "Le Réacteur-Cœur", en: "The Heart Reactor"}
     subtitle: {fr: "Grande œuvre de l'ère 6", en: "Great work of era 6"}
     icon: gscore:heart_reactor
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 500.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 3}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: 0
+    y: 1
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan du Réacteur-Cœur", en: "The Heart Reactor's plan"}
     subtitle: {fr: "Noyaux, induction, fusion", en: "Cores, induction, fusion"}
@@ -56,6 +59,8 @@ quests:
       - {type: xp_levels, amount: 6}
 
   - id: noyaux
+    x: 0
+    y: 2
     dependencies: [plan]
     title: {fr: "Deux noyaux et un alliage", en: "Two cores and an alloy"}
     subtitle: {fr: "L'héritage de l'ère 6", en: "Era 6 legacy"}
@@ -73,8 +78,9 @@ quests:
       - {type: xp_levels, amount: 12}
 
   - id: reacteur
-    shape: hexagon
-    size: 1.5
+    x: 1
+    y: 0
+    shape: octagon
     dependencies: [plan]
     title: {fr: "Un noyau de réacteur", en: "A reactor core"}
     subtitle: {fr: "Le cœur de la machine", en: "The heart of the machine"}
@@ -92,6 +98,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: induction
+    x: -1
+    y: 1
     shape: octagon
     dependencies: [plan]
     title: {fr: "La matrice d'induction", en: "The induction matrix"}
@@ -111,6 +119,8 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: fusion
+    x: -1
+    y: 2
     dependencies: [plan]
     title: {fr: "La chambre de fusion", en: "The fusion chamber"}
     subtitle: {fr: "Alchemistry", en: "Alchemistry"}
@@ -127,6 +137,8 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: catalyseur
+    x: 0
+    y: 0
     dependencies: [plan]
     title: {fr: "Un noyau éveillé", en: "An awakened core"}
     subtitle: {fr: "Le catalyseur de la fusion", en: "The fusion's catalyst"}
@@ -143,6 +155,9 @@ quests:
       - {type: xp_levels, amount: 10}
 
   - id: salle
+    x: -2
+    y: 1
+    hidden_lines: [catalyseur, fusion, noyaux, reacteur]
     dependencies: [catalyseur, fusion, induction, noyaux, reacteur]
     title: {fr: "La salle de fusion", en: "The fusion room"}
     subtitle: {fr: "Huit injecteurs, un cœur", en: "Eight injectors, one core"}
@@ -163,6 +178,8 @@ quests:
       - {type: xp_levels, amount: 15}
 
   - id: oeuvre
+    x: -1
+    y: 0
     dependencies: [salle]
     title: {fr: "Forger le Réacteur-Cœur", en: "Forge the Heart Reactor"}
     subtitle: {fr: "Un milliard de FE", en: "One billion FE"}
@@ -186,11 +203,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:reacteur"}}
 
   - id: offrande
+    x: 0
+    y: -1
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir le Réacteur-Cœur au Moteur", en: "Offer the Heart Reactor to the Engine"}
     subtitle: {fr: "Cinquième anneau du Moteur Stellaire", en: "Stellar Engine fifth ring"}
     icon: gscore:stellar_engine_core
-    shape: ysora_console_hex
     description:
       fr:
         - "Le Réacteur-Cœur est l'un des ingrédients du cinquième anneau du Moteur Stellaire (chapitre Moteur Stellaire). Déposez-le avec le reste."
@@ -208,12 +227,14 @@ quests:
       - {type: loot, reward_table: caisse_ere6}
 
   - id: journal
+    x: 1
+    y: -2
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : le noyau", en: "VESTA log: the core"}
     subtitle: {fr: "La dernière entrée avant le Silence", en: "The last entry before the Silence"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 6.&r"
@@ -231,6 +252,8 @@ quests:
       - {type: xp_levels, amount: 15}
 
   - id: injecteur
+    x: 2
+    y: 0
     dependencies: [reacteur]
     title: {fr: "L'injecteur de réacteur", en: "The reactor injector"}
     icon: draconicevolution:reactor_injector
@@ -250,6 +273,8 @@ quests:
       - {type: xp_levels, amount: 8}
 
   - id: stabilisateurs
+    x: 1
+    y: -1
     dependencies: [reacteur]
     title: {fr: "Quatre stabilisateurs", en: "Four stabilizers"}
     icon: draconicevolution:reactor_stabilizer
@@ -269,7 +294,8 @@ quests:
       - {type: xp_levels, amount: 8}
 
   - id: coeur_energie
-    size: 0.5
+    x: -2
+    y: 2
     dependencies: [induction]
     title: {fr: "Un cœur d'énergie", en: "An energy core"}
     icon: draconicevolution:energy_core

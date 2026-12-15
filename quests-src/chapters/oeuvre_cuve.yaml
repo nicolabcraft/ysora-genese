@@ -2,17 +2,19 @@ id: oeuvre_cuve
 group: oeuvres
 icon: gscore:glacial_vat
 order: 0
-layout: rows
 title: {fr: "La Cuve glacée", en: "The Glacial Vat"}
 subtitle: {fr: "Garder l'eau sur une planète qui la boit", en: "Keeping water on a planet that drinks it"}
+default_quest_shape: square
 quests:
   - id: annonce
+    x: 0
+    y: 0
+    shape: hexagon
+    size: 2
     dependencies: [naufrage:coeur]
     title: {fr: "La Cuve glacée", en: "The Glacial Vat"}
     subtitle: {fr: "Grande œuvre de l'ère 0", en: "Great work of era 0"}
     icon: gscore:glacial_vat
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&7Journal de VESTA, jour 2.&r"
@@ -35,8 +37,9 @@ quests:
       - {credits: 1}
 
   - id: plan
-    shape: hexagon
-    size: 1.5
+    x: -1.5
+    y: -0.5
+    shape: octagon
     dependencies: [annonce]
     title: {fr: "Le plan de la Cuve", en: "The Vat's plan"}
     subtitle: {fr: "Quatre étapes, aucune machine", en: "Four steps, no machine"}
@@ -60,6 +63,8 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: creusets
+    x: -1.5
+    y: 0.5
     shape: octagon
     dependencies: [plan]
     title: {fr: "Huit creusets", en: "Eight crucibles"}
@@ -82,6 +87,8 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: glace
+    x: -0.5
+    y: -1.5
     shape: octagon
     dependencies: [plan]
     title: {fr: "Soixante-quatre glaces", en: "Sixty-four ice"}
@@ -104,6 +111,9 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: givre
+    x: 0.5
+    y: -1.5
+    hidden_lines: [creusets]
     dependencies: [creusets, glace]
     title: {fr: "Huit creusets givrés", en: "Eight frozen crucibles"}
     subtitle: {fr: "L'établi, huit fois", en: "The crafting table, eight times"}
@@ -124,6 +134,8 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: tonneau
+    x: -2.5
+    y: -0.5
     dependencies: [plan]
     title: {fr: "Le tonneau de pierre", en: "The stone barrel"}
     subtitle: {fr: "Le cœur de la Cuve", en: "The heart of the Vat"}
@@ -140,6 +152,9 @@ quests:
       - {type: "item", item: "minecraft:coal", count: 8}
 
   - id: oeuvre
+    x: 1.5
+    y: -0.5
+    hidden_lines: [tonneau]
     dependencies: [givre, tonneau]
     title: {fr: "Assembler la Cuve", en: "Assemble the Vat"}
     subtitle: {fr: "Huit creusets, un tonneau", en: "Eight crucibles, one barrel"}
@@ -163,11 +178,13 @@ quests:
       - {type: item, item: trofers:medium_pillar, components: {"trofers:trophy": "gscore:cuve"}}
 
   - id: offrande
+    x: 1.5
+    y: 0.5
+    shape: hexagon
     dependencies: [oeuvre]
     title: {fr: "Offrir la Cuve au Cœur", en: "Offer the Vat to the Core"}
     subtitle: {fr: "Palier 1 : Atmosphère", en: "Stage 1: Atmosphere"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
     description:
       fr:
         - "La Cuve glacée est l'un des ingrédients du palier Atmosphère. Déposez-la dans le &eCœur de Genèse&r avec le reste de ses exigences (voir le chapitre Atmosphère)."
@@ -185,12 +202,14 @@ quests:
       - {type: loot, reward_table: caisse_ere0}
 
   - id: journal
+    x: 2.5
+    y: -0.5
+    shape: diamond
     dependencies: [offrande]
     title: {fr: "Journal de VESTA : l'eau", en: "VESTA log: the water"}
     subtitle: {fr: "Un souvenir de la Méridienne", en: "A memory from the Meridian"}
     icon: minecraft:writable_book
     optional: true
-    shape: diamond
     description:
       fr:
         - "&7Journal de VESTA, archive 0.&r"
@@ -208,6 +227,9 @@ quests:
       - {type: xp_levels, amount: 3}
 
   - id: essai
+    x: -0.5
+    y: 1.5
+    hidden_lines: [glace]
     dependencies: [creusets, glace]
     title: {fr: "Un creuset givré d'essai", en: "A trial frozen crucible"}
     icon: gscore:frozen_crucible
@@ -227,7 +249,8 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: ration
-    size: 0.5
+    x: -2.5
+    y: 0.5
     dependencies: [plan]
     title: {fr: "Nourrir l'équipe", en: "Feeding the crew"}
     icon: gscore:nutrient_bar

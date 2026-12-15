@@ -4,18 +4,18 @@ icon: gscore:genesis_core
 order: 0
 title: {fr: "Commencer ici", en: "Start here"}
 subtitle: {fr: "À lire d'abord : l'histoire, les commandes, la combinaison de secours, vos liens", en: "Read this first: the story, the commands, the emergency suit, your links"}
-default_quest_shape: ysora_console
+default_quest_shape: square
 images:
-  - {image: "gscore:textures/quests/logo.png", x: 0, y: -6, width: 12, height: 3, url: "https://nicolabcraft.xyz"}
+  - {image: gscore:textures/quests/logo.png, x: 0, y: -3, width: 12, height: 3, url: https://nicolabcraft.xyz}
 quests:
   - id: bienvenue
-    x: 0
-    y: -1.5
+    x: 0.5
+    y: 3.5
+    shape: hexagon
+    size: 2
     title: {fr: "Bienvenue sur Ysora", en: "Welcome to Ysora"}
     subtitle: {fr: "Lisez cette page, puis suivez les flèches", en: "Read this page, then follow the arrows"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 3
     description:
       fr:
         - "&6Ysora : Genèse&r est un modpack de progression. Vous n'avez pas un monde vierge : vous avez une &eplanète morte&r, un module de secours et une mission, la rendre vivante."
@@ -45,9 +45,9 @@ quests:
       - {type: xp_levels, amount: 2}
 
   - id: histoire
-    x: 0
-    y: 2
-    size: 1.5
+    x: -1
+    y: 3
+    shape: octagon
     dependencies: [bienvenue]
     title: {fr: "Pourquoi vous êtes là", en: "Why you are here"}
     subtitle: {fr: "La Méridienne, VESTA et les Architectes", en: "The Meridian, VESTA and the Architects"}
@@ -73,8 +73,8 @@ quests:
 
   - id: progression
     x: 0
-    y: 4
-    size: 1.5
+    y: 2
+    shape: octagon
     dependencies: [histoire]
     title: {fr: "Comment ce livre est rangé", en: "How this book is organised"}
     subtitle: {fr: "Histoire, guides, branches : par où commencer", en: "Story, guides, branches: where to start"}
@@ -103,14 +103,13 @@ quests:
       - {credits: 1}
 
   - id: depart
-    x: 0
-    y: 6.25
+    x: -1
+    y: 2
+    shape: octagon
     dependencies: [progression]
     title: {fr: "Premier pas : l'ère 0", en: "First step: era 0"}
     subtitle: {fr: "Ouvrez « Ère 0 : Naufrage », pas « Respirer sur Ysora »", en: "Open \"Era 0: Shipwreck\", not \"Breathing on Ysora\""}
     icon: gscore:meridian_scrap
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Dans le groupe &6Histoire&r, le premier chapitre à ouvrir est &e« Ère 0 : Naufrage »&r. Son premier jalon s'appelle &eRéveil&r."
@@ -131,9 +130,9 @@ quests:
       - {credits: 3}
 
   - id: commandes
-    x: -4
-    y: -1.5
-    size: 1.5
+    x: 2
+    y: 3
+    shape: octagon
     dependencies: [bienvenue]
     title: {fr: "Les commandes de base", en: "Basic commands"}
     subtitle: {fr: "/sethome, /home, /back, /spawn, /tpa, /rtp", en: "/sethome, /home, /back, /spawn, /tpa, /rtp"}
@@ -170,9 +169,9 @@ quests:
       - {type: xp_levels, amount: 1}
 
   - id: claims
-    x: -6.5
-    y: -1.5
-    size: 1.5
+    x: 1
+    y: 2
+    shape: octagon
     dependencies: [commandes]
     title: {fr: "Protéger sa base", en: "Protect your base"}
     subtitle: {fr: "Carte, claims, équipe", en: "Map, claims, team"}
@@ -201,9 +200,9 @@ quests:
       - {credits: 1}
 
   - id: raccourcis
-    x: 4
-    y: -1.5
-    size: 1.5
+    x: -1
+    y: 4
+    shape: octagon
     dependencies: [bienvenue]
     title: {fr: "Raccourcis utiles", en: "Useful shortcuts"}
     subtitle: {fr: "Livre, recettes, carte, minage en chaîne", en: "Book, recipes, map, vein mining"}
@@ -232,14 +231,13 @@ quests:
       - {type: xp_levels, amount: 1}
 
   - id: secours
-    x: -4
-    y: 2.5
+    x: 2
+    y: 4
+    shape: gear
     dependencies: [bienvenue]
     title: {fr: "Combinaison de secours", en: "Emergency suit"}
     subtitle: {fr: "Perdue ou détruite : VESTA vous en redonne une, toutes les 30 minutes", en: "Lost or destroyed: VESTA gives you another, every 30 minutes"}
     icon: ad_astra:space_helmet
-    shape: gear
-    size: 1.5
     repeatable: true
     repeat_cooldown: 1800
     description:
@@ -270,9 +268,9 @@ quests:
       - {type: item, item: ad_astra:space_boots}
 
   - id: liens
-    x: 6.5
-    y: -1.5
-    size: 1.5
+    x: -2
+    y: 3
+    shape: octagon
     dependencies: [raccourcis]
     title: {fr: "Communauté, site et bugs", en: "Community, website and bugs"}
     subtitle: {fr: "Discord, nicolabcraft.xyz, signaler un problème", en: "Discord, nicolabcraft.xyz, report a problem"}
@@ -301,8 +299,8 @@ quests:
       - {type: xp_levels, amount: 1}
 
   - id: ftb_team
-    x: -6.5
-    y: -3.5
+    x: 2
+    y: 2
     shape: gear
     dependencies: [claims]
     title: {fr: "Jouer en équipe", en: "Playing as a team"}
@@ -332,8 +330,8 @@ quests:
       - {type: item, item: minecraft:experience_bottle, count: 2}
 
   - id: fake_player
-    x: -9
-    y: -1.5
+    x: 0
+    y: 1
     shape: gear
     dependencies: [claims]
     title: {fr: "Machines et joueurs factices", en: "Machines and fake players"}
@@ -358,8 +356,8 @@ quests:
       - {type: item, item: minecraft:experience_bottle, count: 2}
 
   - id: ftb_essentials
-    x: -4
-    y: -3.5
+    x: 3
+    y: 3
     shape: gear
     dependencies: [commandes]
     title: {fr: "Les commandes en plus", en: "More commands"}

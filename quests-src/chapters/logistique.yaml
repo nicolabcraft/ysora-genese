@@ -4,16 +4,17 @@ icon: xnet:controller
 order: 7
 title: {fr: "RFTools et XNet", en: "RFTools and XNet"}
 subtitle: {fr: "XNet, Modular Routers, Entangled", en: "XNet, Modular Routers, Entangled"}
+default_quest_shape: square
 quests:
   - id: intro
-    x: -4
-    y: 2
+    x: 2
+    y: -0.5
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:circuit]
     title: {fr: "Faire circuler", en: "Keep it moving"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: xnet:controller
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "&eVESTA&r. Un entrepôt plein ne sert à rien si rien n'en sort. Ici deux familles : le &ecâble contrôlé&r de XNet et le &erouteur modulaire&r."
@@ -35,7 +36,7 @@ quests:
 
   - id: xnet
     x: 0.5
-    y: 1.5
+    y: 1
     dependencies: [rftoolsbase_machine_frame]
     title: {fr: "Le contrôleur XNet", en: "The XNet controller"}
     subtitle: {fr: "Tutoriel", en: "Tutorial"}
@@ -52,7 +53,7 @@ quests:
 
   - id: xnet_netcable_blue
     x: 0.5
-    y: 2.5
+    y: 2
     dependencies: [xnet]
     title: {fr: "Câble réseau bleu", en: "Blue network cable"}
     description:
@@ -71,7 +72,7 @@ quests:
 
   - id: xnet_connector_blue
     x: 0.5
-    y: 3.5
+    y: 3
     dependencies: [xnet_netcable_blue]
     title: {fr: "Connecteur bleu", en: "Blue connector"}
     description:
@@ -89,8 +90,9 @@ quests:
       - {type: xp, amount: 15}
 
   - id: xnet_adv
-    x: 1.5
+    x: -1.5
     y: 1
+    hidden_lines: [xnet]
     dependencies: [xnet, biosphere:circuit_org]
     title: {fr: "Connecteurs avancés", en: "Advanced connectors"}
     icon: xnet:advanced_connector_blue
@@ -105,8 +107,8 @@ quests:
       - {type: item, item: ars_nouveau:source_gem, count: 8, random_bonus: 4}
 
   - id: xnet_adv_router
-    x: 1.5
-    y: 0
+    x: -2.5
+    y: 1
     dependencies: [xnet_adv]
     title: {fr: "Routeur", en: "Router"}
     description:
@@ -125,8 +127,8 @@ quests:
 
   - id: rftoolsbase_machine_frame
     x: 0
-    y: 0
-    shape: ysora_console_hex
+    y: -0.5
+    shape: hexagon
     size: 2
     dependencies: [intro]
     title: {fr: "Le cadre de machine RFTools", en: "The RFTools machine frame"}
@@ -148,8 +150,8 @@ quests:
 
   - id: rftoolsbase_dimensionalshard
     x: -3
-    y: 0
-    shape: ysora_console_hex
+    y: -0.5
+    shape: octagon
     size: 1.5
     hidden_lines: [rftoolsbase_machine_frame]
     dependencies: [rftoolsbase_machine_frame]
@@ -171,7 +173,7 @@ quests:
 
   - id: rftoolsbuilder_builder
     x: -0.5
-    y: 1.5
+    y: 1
     dependencies: [magnetosphere:processeur, rftoolsbase_machine_frame]
     title: {fr: "Le bâtisseur", en: "The builder"}
     subtitle: {fr: "RFTools : chantier automatique", en: "RFTools: automated building"}
@@ -191,7 +193,7 @@ quests:
 
   - id: rftoolsbase_machine_infuser
     x: -1.5
-    y: 0
+    y: -0.5
     dependencies: [rftoolsbase_machine_frame, rftoolsbase_dimensionalshard]
     title: {fr: "Infuseur de machine", en: "Machine infuser"}
     description:
@@ -210,7 +212,7 @@ quests:
 
   - id: rftoolsbuilder_shape_card_def
     x: -0.5
-    y: 2.5
+    y: 2
     dependencies: [rftoolsbuilder_builder]
     title: {fr: "Cartes de forme", en: "Shape cards"}
     description:
@@ -232,7 +234,7 @@ quests:
 
   - id: xnet_netcable_red
     x: 1.5
-    y: 2
+    y: 1.5
     dependencies: [xnet]
     title: {fr: "Câbles réseau rouges", en: "Red network cables"}
     description:
@@ -251,7 +253,7 @@ quests:
 
   - id: xnet_connector_red
     x: 2.5
-    y: 2
+    y: 1.5
     dependencies: [xnet_netcable_red]
     title: {fr: "Connecteurs rouges", en: "Red connectors"}
     description:
@@ -270,7 +272,7 @@ quests:
 
   - id: xnet_advanced_connector_red
     x: 3.5
-    y: 2
+    y: 1.5
     dependencies: [xnet_connector_red, biosphere:circuit_org]
     title: {fr: "Connecteurs avancés", en: "Advanced connectors"}
     description:
@@ -289,7 +291,7 @@ quests:
 
   - id: rftoolsbase_tablet
     x: -0.5
-    y: -2.5
+    y: -3
     dependencies: [rftoolsbase_machine_frame]
     title: {fr: "Tablette de stockage à distance", en: "Remote storage tablet"}
     description:

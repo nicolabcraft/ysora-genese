@@ -2,17 +2,19 @@ id: energie
 group: guides
 icon: createaddition:alternator
 order: 3
-layout: rows
 title: {fr: "Énergie", en: "Energy"}
 subtitle: {fr: "Du premier alternateur au réacteur : produire, stocker, choisir", en: "From the first alternator to the reactor: produce, store, choose"}
+default_quest_shape: square
 quests:
   - id: intro
+    x: -1.5
+    y: -1
+    shape: hexagon
+    size: 2
     dependencies: [hydrosphere:courant]
     title: {fr: "Les watts d'Ysora", en: "Ysora's watts"}
     subtitle: {fr: "Introduction", en: "Introduction"}
     icon: createaddition:alternator
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Un alternateur tourne, et le Cœur a enfin un courant. C'est un début. Chaque palier qui vient demande plus : des machines qui chauffent, des réseaux qui ne dorment jamais, un champ magnétique à tenir."
@@ -37,6 +39,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: moteur
+    x: -3
+    y: -1.5
     dependencies: [intro]
     title: {fr: "Le moteur électrique", en: "The electric motor"}
     subtitle: {fr: "Tutoriel : du courant vers la rotation", en: "Tutorial: current into rotation"}
@@ -56,6 +60,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_lead, count: 3}
 
   - id: connecteurs
+    x: -3
+    y: -0.5
     dependencies: [moteur]
     title: {fr: "Connecteurs et bobines", en: "Connectors and spools"}
     subtitle: {fr: "Tutoriel : câbler à la Create", en: "Tutorial: Create wiring"}
@@ -76,6 +82,8 @@ quests:
       - {type: item, item: createaddition:copper_spool, count: 2}
 
   - id: accumulateur
+    x: -4
+    y: -1.5
     dependencies: [connecteurs]
     title: {fr: "L'accumulateur", en: "The accumulator"}
     subtitle: {fr: "Tutoriel : stockage de Create Additions", en: "Tutorial: Create Additions storage"}
@@ -95,6 +103,8 @@ quests:
       - {type: item, item: immersiveengineering:connector_hv, count: 2}
 
   - id: biocarburant
+    x: -4
+    y: -0.5
     dependencies: [accumulateur]
     title: {fr: "Le brûleur à paille", en: "The straw burner"}
     subtitle: {fr: "Tutoriel : chaleur de biocarburant", en: "Tutorial: biofuel heat"}
@@ -115,6 +125,8 @@ quests:
       - {type: item, item: createaddition:biomass_pellet, count: 16}
 
   - id: moulin
+    x: 0
+    y: -1.5
     dependencies: [intro]
     title: {fr: "Moulin et dynamo", en: "Windmill and dynamo"}
     subtitle: {fr: "Tutoriel : Immersive Engineering", en: "Tutorial: Immersive Engineering"}
@@ -135,6 +147,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: capacite
+    x: 0
+    y: -0.5
     dependencies: [moulin]
     title: {fr: "Moyenne tension", en: "Medium voltage"}
     subtitle: {fr: "Tutoriel : transformateurs", en: "Tutorial: transformers"}
@@ -155,6 +169,8 @@ quests:
       - {type: item, item: immersiveengineering:connector_hv, count: 2}
 
   - id: thermo
+    x: 1
+    y: -1.5
     dependencies: [capacite]
     title: {fr: "La pile de la chaleur", en: "The heat battery"}
     subtitle: {fr: "Tutoriel : générateur thermoélectrique", en: "Tutorial: thermoelectric generator"}
@@ -174,6 +190,8 @@ quests:
       - {type: item, item: immersiveengineering:wire_copper, count: 16, random_bonus: 8}
 
   - id: diesel
+    x: 1
+    y: -0.5
     dependencies: [thermo]
     title: {fr: "Le groupe électrogène", en: "The diesel generator"}
     subtitle: {fr: "Tutoriel : générateur diesel", en: "Tutorial: diesel generator"}
@@ -193,13 +211,16 @@ quests:
       - {type: item, item: immersiveengineering:tank}
 
   - id: reseau_stable
+    x: -1.5
+    y: 1
+    shape: hexagon
+    size: 2
+    hidden_lines: [accumulateur]
     dependencies: [accumulateur, capacite]
     dependency_requirement: one
     title: {fr: "Un réseau qui tient", en: "A network that holds"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: immersiveengineering:capacitor_lv
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Deux écoles, un même but : un réseau qui encaisse les pics. &eCreate Additions&r, avec ses accumulateurs empilables et ses câbles qui s'accrochent à la machinerie. &eImmersive Engineering&r, avec ses transformateurs et sa moyenne tension qui porte loin."
@@ -216,6 +237,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: ecran
+    x: -3
+    y: 0.5
     dependencies: [reseau_stable]
     title: {fr: "L'écran de tâche", en: "The task screen"}
     subtitle: {fr: "Tutoriel : livrer des FE", en: "Tutorial: delivering FE"}
@@ -237,12 +260,13 @@ quests:
       - {type: item, item: pneumaticcraft:ingot_iron_compressed, count: 4, random_bonus: 2}
 
   - id: usine_courant
+    x: -4
+    y: 0.5
+    shape: octagon
     dependencies: [ecran]
     title: {fr: "Une première centrale", en: "A first power plant"}
     subtitle: {fr: "Usine : 2 millions de FE", en: "Factory: 2 million FE"}
     icon: immersiveengineering:capacitor_mv
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Deux millions de FE ne se récoltent pas à la main. C'est la consommation d'une usine de taille moyenne pendant un quart d'heure, et le Cœur en voudra cinq fois plus pour le prochain palier."
@@ -262,6 +286,8 @@ quests:
       - {type: choice, reward_table: choix_confort}
 
   - id: meka_solaire
+    x: 0
+    y: 0.5
     dependencies: [reseau_stable, biosphere:circuit_meka]
     title: {fr: "Soleil de Mekanism", en: "Mekanism sun"}
     subtitle: {fr: "Tutoriel : générateur solaire", en: "Tutorial: solar generator"}
@@ -281,6 +307,8 @@ quests:
       - {type: item, item: mekanismgenerators:solar_panel, count: 4}
 
   - id: meka_bio
+    x: -3
+    y: 1.5
     dependencies: [reseau_stable, biosphere:circuit_meka]
     title: {fr: "Le biogénérateur", en: "The bio-generator"}
     subtitle: {fr: "Tutoriel : brûler le vivant", en: "Tutorial: burning the living"}
@@ -300,6 +328,8 @@ quests:
       - {type: item, item: mekanism:bio_fuel, count: 16}
 
   - id: meka_cubes
+    x: 1
+    y: 0.5
     dependencies: [meka_solaire]
     title: {fr: "Cubes d'énergie", en: "Energy cubes"}
     subtitle: {fr: "Tutoriel : stockage de Mekanism", en: "Tutorial: Mekanism storage"}
@@ -321,6 +351,8 @@ quests:
       - {type: item, item: mekanism:advanced_universal_cable, count: 8}
 
   - id: powah_furnator
+    x: 0
+    y: 1.5
     dependencies: [reseau_stable]
     title: {fr: "Fournaise et magma", en: "Furnator and magma"}
     subtitle: {fr: "Tutoriel : générateurs de Powah", en: "Tutorial: Powah generators"}
@@ -341,6 +373,8 @@ quests:
       - {type: item, item: powah:energy_cable_starter, count: 8}
 
   - id: powah_solaire
+    x: 1
+    y: 1.5
     dependencies: [powah_furnator]
     title: {fr: "Panneau solaire de Powah", en: "Powah solar panel"}
     subtitle: {fr: "Tutoriel : solaire modulaire", en: "Tutorial: modular solar"}
@@ -360,6 +394,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 3}
 
   - id: powah_orbe
+    x: 2
+    y: 0.5
     dependencies: [powah_solaire, magnetosphere:tempetes]
     title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
     subtitle: {fr: "Tutoriel : cristaux de Powah", en: "Tutorial: Powah crystals"}
@@ -380,6 +416,9 @@ quests:
       - {type: item, item: powah:crystal_blazing, count: 4}
 
   - id: powah_reacteur
+    x: 3
+    y: -0.5
+    hidden_lines: [powah_orbe]
     dependencies: [powah_orbe]
     title: {fr: "Le réacteur de Powah", en: "The Powah reactor"}
     subtitle: {fr: "Tutoriel : réacteur à uraninite", en: "Tutorial: uraninite reactor"}
@@ -401,6 +440,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: nc_solaire
+    x: -2
+    y: 2.5
     dependencies: [reseau_stable]
     title: {fr: "Soleil de NuclearCraft", en: "NuclearCraft sun"}
     subtitle: {fr: "Tutoriel : panneaux de NuclearCraft", en: "Tutorial: NuclearCraft panels"}
@@ -420,6 +461,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_nickel, count: 3}
 
   - id: nc_fission
+    x: -1
+    y: 2.5
     dependencies: [nc_solaire, magnetosphere:tempetes]
     title: {fr: "Fission de NuclearCraft", en: "NuclearCraft fission"}
     subtitle: {fr: "Tutoriel : réacteur de fission", en: "Tutorial: fission reactor"}
@@ -442,6 +485,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: nc_dissipateurs
+    x: -2
+    y: 3.5
     dependencies: [nc_fission]
     title: {fr: "Refroidir le cœur", en: "Cooling the core"}
     subtitle: {fr: "Tutoriel : dissipateurs thermiques", en: "Tutorial: heat sinks"}
@@ -462,6 +507,8 @@ quests:
       - {type: item, item: nuclearcraft:fission_reactor_glass, count: 4, random_bonus: 2}
 
   - id: meka_turbine
+    x: 2
+    y: -0.5
     dependencies: [meka_cubes, magnetosphere:bobine]
     title: {fr: "La turbine", en: "The turbine"}
     subtitle: {fr: "Tutoriel : turbine industrielle", en: "Tutorial: industrial turbine"}
@@ -484,6 +531,8 @@ quests:
       - {type: item, item: mekanismgenerators:turbine_vent, count: 2}
 
   - id: meka_fission
+    x: 3
+    y: 0.5
     dependencies: [meka_turbine, magnetosphere:tempetes]
     title: {fr: "Fission de Mekanism", en: "Mekanism fission"}
     subtitle: {fr: "Tutoriel : réacteur à eau", en: "Tutorial: water reactor"}
@@ -507,13 +556,15 @@ quests:
       - {type: xp, amount: 50}
 
   - id: soleil
+    x: 2
+    y: 1.5
+    shape: octagon
+    hidden_lines: [meka_solaire, nc_solaire]
     dependencies: [meka_solaire, powah_solaire, nc_solaire]
     dependency_requirement: one
     title: {fr: "Un soleil, trois chemins", en: "One sun, three paths"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: mekanismgenerators:advanced_solar_generator
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Mekanism, Powah, NuclearCraft : trois panneaux, trois logiques. Le premier est le plus généreux par case, le deuxième le plus facile à étendre, le troisième s'intègre dans une centrale nucléaire."
@@ -530,13 +581,15 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: atome
+    x: 4
+    y: -0.5
+    shape: octagon
+    hidden_lines: [nc_fission]
     dependencies: [meka_fission, nc_fission, powah_reacteur]
     dependency_requirement: one
     title: {fr: "L'atome, au choix", en: "The atom, your choice"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: mekanismgenerators:fission_reactor_casing
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Le réacteur de &ePowah&r, compact et simple. Le réacteur de &eMekanism&r, à eau et à turbine. Le réacteur de &eNuclearCraft&r, qui se dessine comme un puzzle. Trois manières de dompter la même énergie."
@@ -554,6 +607,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: meka_induction
+    x: 2
+    y: -1.5
+    hidden_lines: [meka_cubes]
     dependencies: [meka_cubes]
     title: {fr: "La matrice d'induction", en: "The induction matrix"}
     subtitle: {fr: "Tutoriel : stockage massif de Mekanism", en: "Tutorial: Mekanism bulk storage"}
@@ -577,6 +633,9 @@ quests:
       - {type: xp, amount: 50}
 
   - id: de_noyau
+    x: 3
+    y: -1.5
+    hidden_lines: [meka_cubes]
     dependencies: [meka_cubes, eveil:decode]
     title: {fr: "Le noyau d'énergie", en: "The energy core"}
     subtitle: {fr: "Tutoriel : stockage de Draconic Evolution", en: "Tutorial: Draconic Evolution storage"}
@@ -599,13 +658,15 @@ quests:
       - {type: xp, amount: 60}
 
   - id: reserve
+    x: 1
+    y: -2.5
+    shape: octagon
+    hidden_lines: [de_noyau]
     dependencies: [meka_induction, de_noyau]
     dependency_requirement: one
     title: {fr: "La grande réserve", en: "The great reserve"}
     subtitle: {fr: "Choix : l'un ou l'autre", en: "Choice: either one"}
     icon: mekanism:ultimate_energy_cube
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Une matrice d'induction de &eMekanism&r : solide, modulaire, bien connue. Un noyau d'énergie de &eDraconic Evolution&r : spectaculaire, énorme, un peu capricieux."
@@ -622,12 +683,15 @@ quests:
       - {type: loot, reward_table: caisse_ere3}
 
   - id: usine_finale
+    x: -0.5
+    y: -3
+    shape: hexagon
+    size: 2
+    hidden_lines: [atome, usine_courant]
     dependencies: [atome, reserve, usine_courant]
     title: {fr: "La centrale du Cœur", en: "The Core's power plant"}
     subtitle: {fr: "Usine : 100 millions de FE", en: "Factory: 100 million FE"}
     icon: draconicevolution:energy_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Cent millions de FE. Ce n'est plus de la production, c'est un équilibre : un réacteur qui consomme son combustible à un rythme sûr, une turbine qui absorbe sa vapeur, une réserve qui lisse les pics, et un câblage qui ne fond pas."
@@ -647,6 +711,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: alternateur
+    x: -2
+    y: -2.5
     dependencies: [moteur]
     title: {fr: "L'alternateur", en: "The alternator"}
     subtitle: {fr: "Courant : la rotation", en: "Power: rotation"}
@@ -666,10 +732,11 @@ quests:
       - {type: item, item: createaddition:copper_spool, count: 2}
 
   - id: interface_portable
+    x: -3
+    y: -2.5
     dependencies: [accumulateur]
     title: {fr: "L'interface d'énergie portable", en: "The portable energy interface"}
     subtitle: {fr: "Courant en mouvement", en: "Power on the move"}
-    size: 0.5
     optional: true
     description:
       fr:
@@ -683,6 +750,8 @@ quests:
       - {type: loot, reward_table: caisse_ere2}
 
   - id: powah_cellule
+    x: 0
+    y: 2.5
     dependencies: [powah_furnator]
     title: {fr: "La cellule et la batterie de Powah", en: "Powah's cell and battery"}
     subtitle: {fr: "Powah : réserve", en: "Powah: buffer"}
@@ -703,10 +772,11 @@ quests:
       - {type: item, item: powah:energy_cable_starter, count: 8}
 
   - id: powah_ender
+    x: 1
+    y: 2.5
     dependencies: [powah_solaire]
     title: {fr: "La porte d'Ender de Powah", en: "Powah's Ender gate"}
     subtitle: {fr: "Powah : sans câble", en: "Powah: cable-free"}
-    size: 0.5
     optional: true
     description:
       fr:

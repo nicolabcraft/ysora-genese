@@ -2,17 +2,19 @@ id: magnetosphere
 group: histoire
 icon: gscore:magnetic_coil
 order: 5
-layout: ligne                         # épine horizontale façon Destination Moon (Ragnamod VII)
 title: {fr: "Ère 4 : Magnétosphère", en: "Era 4: Magnetosphere"}
 subtitle: {fr: "Arrêter les tempêtes solaires", en: "Stopping the solar storms"}
+default_quest_shape: square
 quests:
   - id: tempetes
+    x: 2
+    y: -0.5
+    shape: hexagon
+    size: 2
     dependencies: [biosphere:palier3]
     title: {fr: "Le ciel qui brûle", en: "The burning sky"}
     subtitle: {fr: "Palier 4", en: "Stage 4"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Les herbes poussent, les bêtes reviennent, et tout cela grille par vagues. Les &etempêtes solaires&r d'Ysora ne se sont pas calmées : sans champ magnétique, elles rôtissent l'électronique et fatiguent le Cœur."
@@ -37,6 +39,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: meteorite
+    x: 0.5
+    y: -1
     dependencies: [tempetes]
     title: {fr: "Pierre tombée du ciel", en: "Stone from the sky"}
     icon: ae2:sky_stone_block
@@ -56,6 +60,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: quartz
+    x: -0.5
+    y: -1
     shape: octagon
     dependencies: [meteorite]
     title: {fr: "Quartz certus", en: "Certus quartz"}
@@ -76,6 +82,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: inscripteur
+    x: -1.5
+    y: -1
     dependencies: [quartz]
     title: {fr: "L'inscripteur", en: "The inscriber"}
     icon: ae2:inscriber
@@ -95,6 +103,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: silicium
+    x: -2.5
+    y: -1
     dependencies: [inscripteur]
     title: {fr: "Silicium gravé", en: "Printed silicon"}
     icon: ae2:printed_silicon
@@ -113,11 +123,12 @@ quests:
       - {type: item, item: ae2:printed_silicon, count: 3}
 
   - id: processeur
+    x: -3.5
+    y: -1
+    shape: octagon
     dependencies: [silicium, biosphere:circuit_org]
     title: {fr: "Processeur ionique", en: "Ionic processor"}
     icon: gscore:ionic_processor
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Dans l'&einscripteur&r, mode pressage : un &eprocesseur de calcul imprimé&r au-dessus, un &ecircuit organique&r au milieu et du &esilicium imprimé&r en dessous."
@@ -138,8 +149,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: reseau
-    shape: hexagon
-    size: 1.5
+    x: -3.5
+    y: 0
+    shape: octagon
     dependencies: [processeur]
     title: {fr: "Le réseau ME", en: "The ME network"}
     icon: ae2:controller
@@ -159,6 +171,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: electroaimant
+    x: 3.5
+    y: -1
     dependencies: [tempetes]
     title: {fr: "Électroaimants", en: "Electromagnets"}
     icon: nuclearcraft:basic_electromagnet
@@ -177,8 +191,10 @@ quests:
       - {type: item, item: mekanism:alloy_reinforced, count: 3}
 
   - id: nether
+    x: 2
+    y: -2.5
     shape: hexagon
-    size: 1.5
+    size: 2
     dependencies: [tempetes]
     title: {fr: "Le Manteau d'Ysora", en: "Ysora's Mantle"}
     icon: minecraft:netherrack
@@ -199,6 +215,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: brasier
+    x: 0.5
+    y: -2
     dependencies: [nether]
     title: {fr: "Le brûleur", en: "The burner"}
     icon: create:blaze_burner
@@ -218,6 +236,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: ames
+    x: 3.5
+    y: -2
     shape: octagon
     dependencies: [nether]
     title: {fr: "Acier d'âme", en: "Soul steel"}
@@ -238,8 +258,9 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: arcane
-    shape: hexagon
-    size: 1.5
+    x: 0.5
+    y: 0
+    shape: octagon
     dependencies: [tempetes]
     title: {fr: "Essence arcanique", en: "Arcane essence"}
     icon: irons_spellbooks:arcane_essence
@@ -259,11 +280,13 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: alliage
+    x: -0.5
+    y: -2
+    shape: octagon
+    hidden_lines: [ames, arcane]
     dependencies: [brasier, ames, arcane]
     title: {fr: "Alliage de Résonance", en: "Resonance alloy"}
     icon: gscore:resonance_alloy
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "Dans un &ebac de mélange&r de Create, chauffé par un &ebrûleur&r : un &elingot d'acier d'âme&r, &edeux essences arcaniques&r, une &egemme de Source&r et un &elingot d'osmium&r."
@@ -284,11 +307,13 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: bobine
+    x: -0.5
+    y: -3
+    shape: octagon
+    hidden_lines: [processeur, electroaimant]
     dependencies: [alliage, processeur, electroaimant]
     title: {fr: "Bobine magnétique", en: "Magnetic coil"}
     icon: gscore:magnetic_coil
-    shape: ysora_console_hex
-    size: 1.5
     description:
       fr:
         - "À l'établi : des &efils de cuivre&r aux quatre coins, deux &eélectroaimants&r en haut et en bas du centre, deux &ealliages de Résonance&r sur les côtés et un &eprocesseur ionique&r au milieu."
@@ -309,6 +334,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: circuits_av
+    x: 3.5
+    y: 0
     shape: octagon
     dependencies: [tempetes]
     title: {fr: "Circuits avancés", en: "Advanced circuits"}
@@ -329,6 +356,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: balise
+    x: 1.5
+    y: 1
     dependencies: [tempetes]
     title: {fr: "La Balise du Cratère", en: "The Crater Beacon"}
     subtitle: {fr: "Ce qui garde le Cœur", en: "What guards the Core"}
@@ -348,12 +377,13 @@ quests:
       - {type: item, item: ae2:certus_quartz_crystal, count: 8, random_bonus: 4}
 
   - id: gardien_cratere
+    x: 0.5
+    y: 1
+    shape: gear
     dependencies: [balise]
     title: {fr: "Le Gardien du Cratère", en: "The Crater Guardian"}
     subtitle: {fr: "Combat de boss en trois phases", en: "Three-phase boss fight"}
     icon: gscore:guardian_core
-    shape: gear
-    size: 1.5
     description:
       fr:
         - "&eCarapace&r : tant que ses quatre piliers de régolithe tiennent, il ne prend qu'une fraction des coups. Cassez les piliers d'abord."
@@ -372,12 +402,15 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: palier4
+    x: 0
+    y: 2.5
+    shape: hexagon
+    size: 2
+    hidden_lines: [bobine, circuits_av, reseau]
     dependencies: [bobine, circuits_av, reseau, gardien_cratere, oeuvre_arche:oeuvre, coeur_gardien]
     title: {fr: "Magnétosphère", en: "Magnetosphere"}
     subtitle: {fr: "Palier 4 du Cœur", en: "Core stage 4"}
     icon: gscore:genesis_core
-    shape: ysora_console_hex
-    size: 2
     description:
       fr:
         - "Déposez au Cœur &e8 bobines magnétiques&r, &e8 processeurs ioniques&r, &e8 alliages de Résonance&r, &e16 circuits avancés&r et &e1 Arche verte&r, puis donnez-lui &e10 000 000 FE&r. Il travaille cinq minutes."
@@ -401,6 +434,8 @@ quests:
       - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:magnetosphere"}}
 
   - id: ext_stockage
+    x: -4.5
+    y: 0
     shape: gear
     dependencies: [reseau]
     optional: true
@@ -418,6 +453,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_integrated
+    x: 4.5
+    y: -1
     shape: gear
     dependencies: [circuits_av]
     optional: true
@@ -435,6 +472,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_arcanus
+    x: -0.5
+    y: 0
     shape: gear
     dependencies: [arcane]
     optional: true
@@ -452,6 +491,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_psi
+    x: -1.5
+    y: -2
     shape: gear
     dependencies: [alliage]
     optional: true
@@ -469,6 +510,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_sang
+    x: 0.5
+    y: -3
     shape: gear
     dependencies: [nether]
     optional: true
@@ -486,6 +529,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_manteau
+    x: 3.5
+    y: -3
     shape: gear
     dependencies: [nether]
     optional: true
@@ -503,6 +548,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_explorateur
+    x: 2.5
+    y: 1
     shape: gear
     dependencies: [tempetes]
     optional: true
@@ -520,6 +567,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_powah
+    x: -2.5
+    y: -2
     shape: gear
     dependencies: [processeur]
     optional: true
@@ -537,6 +586,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: ext_alchimie
+    x: -4.5
+    y: -1
     shape: gear
     dependencies: [processeur]
     optional: true
@@ -554,6 +605,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: charger
+    x: -1.5
+    y: 0
     dependencies: [quartz]
     title: {fr: "Le chargeur", en: "The charger"}
     icon: ae2:charger
@@ -573,6 +626,9 @@ quests:
       - {credits: 1}
 
   - id: fluix
+    x: -2.5
+    y: 0
+    hidden_lines: [nether]
     dependencies: [charger, nether]
     title: {fr: "Le cristal de fluix", en: "Fluix crystal"}
     icon: ae2:fluix_crystal
@@ -592,6 +648,8 @@ quests:
       - {credits: 1}
 
   - id: disque
+    x: -2.5
+    y: 1
     dependencies: [reseau]
     title: {fr: "Un disque pour le réseau", en: "A disk for the network"}
     icon: ae2:drive
@@ -611,6 +669,8 @@ quests:
       - {credits: 1}
 
   - id: disque_item_storage_cell_1k
+    x: -3.5
+    y: 1
     dependencies: [disque]
     title: {fr: "Disque de stockage 1k", en: "1k storage cell"}
     description:
@@ -628,7 +688,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: terminal
-    size: 0.5
+    x: -1.5
+    y: 2
     dependencies: [disque]
     title: {fr: "Le terminal", en: "The terminal"}
     icon: ae2:terminal
@@ -650,6 +711,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: autel_esprits
+    x: 4.5
+    y: -2
     dependencies: [ames]
     title: {fr: "L'autel d'esprits", en: "The spirit altar"}
     icon: malum:spirit_altar
@@ -669,6 +732,8 @@ quests:
       - {credits: 1}
 
   - id: enclume
+    x: -0.5
+    y: 1
     dependencies: [arcane]
     title: {fr: "L'enclume arcanique", en: "The arcane anvil"}
     icon: irons_spellbooks:arcane_anvil
@@ -688,7 +753,8 @@ quests:
       - {credits: 1}
 
   - id: table_inscription
-    size: 0.5
+    x: -1.5
+    y: 1
     dependencies: [enclume]
     title: {fr: "La table d'inscription", en: "The inscription table"}
     icon: irons_spellbooks:inscription_table
@@ -710,6 +776,8 @@ quests:
       - {type: loot, reward_table: caisse_ere4}
 
   - id: coeur_gardien
+    x: 1.5
+    y: 2
     dependencies: [gardien_cratere]
     title: {fr: "Le Cœur de Gardien", en: "The Guardian Core"}
     subtitle: {fr: "Butin de boss", en: "Boss loot"}
