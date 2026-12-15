@@ -69,10 +69,12 @@ public final class OxygenRules {
     /**
      * Listener of {@code EnvironmentTickEvent} (random tick of an airless planet, before Ad Astra destroys plants): false spares
      * the block. A leaf survives when air lies within {@link #LEAF_SHELTER} blocks of it, so a tree that stands in a bubble keeps
-     * its whole canopy. Leaves out in the open still die, and so does a canopy whose bubble goes out.
+     * its whole canopy, and when an Oxygen Collector counts it among its leaves (see {@link OxygenCollectorBlockEntity#sees}): those are
+     * the leaves a base breathes from, and they must outlive a bubble that goes out for a moment (the distributor starting up, a power
+     * cut, a door left open), otherwise the base could not light its air again. Leaves out in the open still die.
      */
     private static boolean environmentTick(ServerLevel level, BlockPos pos, BlockState state, short temperature) {
-        return !state.is(BlockTags.LEAVES) || !airNear(level, pos, LEAF_SHELTER);
+        return !state.is(BlockTags.LEAVES) || !airNear(level, pos, LEAF_SHELTER) && !OxygenCollectorBlockEntity.sees(level, pos);
     }
 
     /** True when the block or a block up to {@code reach} away along one of the six axes has air (bubble or stage). */

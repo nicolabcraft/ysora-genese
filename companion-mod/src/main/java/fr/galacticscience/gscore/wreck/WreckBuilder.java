@@ -1795,22 +1795,40 @@ public final class WreckBuilder {
         return new Bay(p.floorY, p.distributor, p.collector, p.harvester, p.treeA, p.treeB, p.locker, p.leavesA, p.airCells);
     }
 
+    /** Energy given to the distributor of the module at the start, in FE (see {@link #primeBay}). */
+    private static final int PRIME_FE = 5000;
+
     /** Loads the harvester and fills the machines so the bubble holds at once. The blocks of the module must be written. */
     private void primeBay(BayPlan p) {
         if (level.getBlockEntity(p.harvester) instanceof StellarHarvesterBlockEntity harvester) {
             harvester.insert(new ItemStack(OxygenRegistry.STELLAR_SHARD.get()));
         }
         if (level.getBlockEntity(p.collector) instanceof OxygenCollectorBlockEntity collector) {
-            collector.prime(600, 300);
+            collector.prime(600, 2000);
         }
         Fluid oxygen = BuiltInRegistries.FLUID.getOptional(OxygenCollectorBlockEntity.OXYGEN_ID).orElse(null);
         IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, p.distributor, null);
         if (oxygen != null && tank != null) {
-            tank.fill(new FluidStack(oxygen, 500), IFluidHandler.FluidAction.EXECUTE);
+            // The distributor has two tanks: the oxygen it receives (first) and the oxygen it distributes (second, which the loader fills
+            // from the first, one batch per tick). With only the first one filled, the second is empty at the first tick and the
+            // distributor, which cannot distribute, switches the bubble off for three seconds: the room is airless, the planet tick of Ad
+            // Astra eats leaves of the oak and the collector can fall under the 40 leaves this bubble drinks (issue #14). So the first
+            // tank is filled to the brim and what it cannot hold goes into the second.
+            tank.fill(new FluidStack(oxygen, Math.max(0, tank.getTankCapacity(0)) + 500), IFluidHandler.FluidAction.EXECUTE);
         }
         IEnergyStorage battery = level.getCapability(Capabilities.EnergyStorage.BLOCK, p.distributor, null);
         if (battery != null) {
-            battery.receiveEnergy(300, false);
+            // The distributor burns 35 FE a tick for a bubble of this size, and the loader 30 FE a tick while it fills the second tank. The
+            // harvester only finds its machines at its next scan (up to a second away): 300 FE lasted 8 ticks and the bubble went out for
+            // eight seconds (issue #14). 5000 FE hold for over a minute whatever the order in which the machines start.
+            int given = 0;
+            for (int pass = 0; pass < 20 && given < PRIME_FE; pass++) {
+                int accepted = battery.receiveEnergy(PRIME_FE - given, false);
+                if (accepted <= 0) {
+                    break;
+                }
+                given += accepted;
+            }
         }
         // the bubble from the first tick: otherwise the room stays airless until the distributor's first refresh (up to 5 s), and
         // the planet tick of Ad Astra eats leaves of the first oak in the meantime (a quarter of them in 3 s)
