@@ -6,12 +6,12 @@ title: {fr: "Botania", en: "Botania"}
 subtitle: {fr: "Botania : fleurs magiques, mana, manasteel et terrasteel", en: "Botania: magic flowers, mana, manasteel and terrasteel"}
 default_quest_shape: square
 images:
-  - {image: gscore:textures/gui/quetes/cadres/panneau_botania_generatrices.png, x: 0, y: -5, width: 27, height: 1.5, order: -2}
-  - {image: gscore:textures/gui/quetes/cadres/panneau_botania_fonctionnelles.png, x: 0, y: 4.5, width: 27, height: 3, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_botania_generatrices.png, x: 0, y: -5.5, width: 27, height: 1.5, order: -2}
+  - {image: gscore:textures/gui/quetes/cadres/panneau_botania_fonctionnelles.png, x: 0, y: 4.75, width: 27, height: 3, order: -2}
 quests:
   - id: intro
     x: 5
-    y: -2
+    y: -2.25
     shape: circle
     dependencies: [biosphere:bio]
     title: {fr: "Une magie de jardinier", en: "A gardener's magic"}
@@ -36,7 +36,7 @@ quests:
 
   - id: lexicon
     x: 5.5
-    y: -3.5
+    y: -3.75
     shape: hexagon
     size: 2
     dependencies: [intro]
@@ -56,7 +56,7 @@ quests:
 
   - id: fleurs
     x: -5
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [botania_fertilizer]
@@ -75,7 +75,7 @@ quests:
 
   - id: fleurs_endoflame
     x: 8
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur qui brûle", en: "The burning flower"}
@@ -95,7 +95,7 @@ quests:
 
   - id: mana
     x: -1
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [vivants]
@@ -115,7 +115,7 @@ quests:
 
   - id: mana_mana_spreader
     x: -3
-    y: 2
+    y: 1.75
     hidden_lines: [mana]
     dependencies: [mana]
     title: {fr: "Le diffuseur de mana", en: "The mana spreader"}
@@ -135,7 +135,7 @@ quests:
 
   - id: botania_manastar
     x: 0
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le manastar", en: "The manastar"}
@@ -151,9 +151,8 @@ quests:
       - {type: loot, reward_table: caisse_magie_ere3}
 
   - id: apothicaire
-    x: -7
-    y: 3.3
-    hidden_lines: [lexicon]
+    x: 4
+    y: -3.95
     dependencies: [lexicon]
     title: {fr: "L'apothicaire", en: "The apothecary"}
     icon: botania:apothecary_default
@@ -170,7 +169,7 @@ quests:
 
   - id: manasteel
     x: -3
-    y: -3
+    y: -3.25
     shape: octagon
     hidden_lines: [mana]
     dependencies: [mana]
@@ -189,7 +188,7 @@ quests:
 
   - id: terrasteel
     x: 3
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     hidden_lines: [mana]
@@ -209,7 +208,7 @@ quests:
 
   - id: terrasteel_terrasteel_ingot
     x: 3
-    y: 2
+    y: 1.75
     hidden_lines: [terrasteel]
     dependencies: [terrasteel]
     title: {fr: "Le lingot de terracier", en: "The terrasteel ingot"}
@@ -229,7 +228,7 @@ quests:
 
   - id: etincelle
     x: 3
-    y: 1
+    y: 0.75
     shape: circle
     dependencies: [terrasteel]
     optional: true
@@ -248,7 +247,7 @@ quests:
 
   - id: baguette
     x: -3
-    y: -2
+    y: -2.25
     shape: circle
     dependencies: [vivants]
     title: {fr: "La baguette de brindille", en: "The twig wand"}
@@ -270,7 +269,7 @@ quests:
 
   - id: vivants
     x: -3
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [fleurs]
@@ -294,7 +293,8 @@ quests:
 
   - id: petales
     x: -6
-    y: 3
+    y: 2.75
+    hidden_lines: [apothicaire]
     dependencies: [apothicaire]
     title: {fr: "Fleurs mystiques et pétales", en: "Mystical flowers and petals"}
     icon: botania:white_mystical_flower
@@ -317,7 +317,7 @@ quests:
 
   - id: botania_jiyuulia
     x: 3
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La jiyuulia", en: "The jiyuulia"}
@@ -333,7 +333,7 @@ quests:
 
   - id: botania_medumone
     x: 7
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La médumone", en: "The medumone"}
@@ -349,7 +349,7 @@ quests:
 
   - id: botania_fallen_kanade
     x: 5
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La kanade déchue", en: "The fallen kanade"}
@@ -365,7 +365,7 @@ quests:
 
   - id: botania_bellethorn
     x: 1
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La belle-épine", en: "The bellethorn"}
@@ -382,7 +382,7 @@ quests:
 
   - id: fleur_therm
     x: -2
-    y: -5
+    y: -5.25
     dependencies: [botania_fertilizer]
     title: {fr: "Fleurs de chaleur", en: "Heat flowers"}
     icon: botania:thermalily
@@ -404,7 +404,7 @@ quests:
 
   - id: botania_exoflame
     x: -3
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "L'exoflamme", en: "The exoflame"}
@@ -420,7 +420,7 @@ quests:
 
   - id: fleur_entro
     x: 4
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     optional: true
@@ -443,7 +443,7 @@ quests:
 
   - id: botania_narslimmus
     x: 3
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le narslimmus", en: "The narslimmus"}
@@ -459,7 +459,7 @@ quests:
 
   - id: botania_shulk_me_not
     x: 6
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le shulk me not", en: "The shulk me not"}
@@ -475,7 +475,7 @@ quests:
 
   - id: fleur_nourriture
     x: 0
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     optional: true
@@ -499,7 +499,7 @@ quests:
 
   - id: botania_munchdew
     x: 7
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le mâchefeuille", en: "The munchdew"}
@@ -515,7 +515,7 @@ quests:
 
   - id: botania_rafflowsia
     x: 1
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La rafflowsia", en: "The rafflowsia"}
@@ -531,7 +531,7 @@ quests:
 
   - id: botania_spectrolus
     x: 5
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le spectrolus", en: "The spectrolus"}
@@ -547,7 +547,7 @@ quests:
 
   - id: fleur_arcana
     x: 11
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     optional: true
@@ -571,7 +571,7 @@ quests:
 
   - id: fleurs_ferme
     x: 7
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Fleurs de ferme", en: "Farm flowers"}
@@ -594,7 +594,7 @@ quests:
 
   - id: botania_pollidisiac
     x: 10
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La pollidisiac", en: "The pollidisiac"}
@@ -610,7 +610,7 @@ quests:
 
   - id: fleurs_logistique
     x: -1
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     optional: true
@@ -635,7 +635,7 @@ quests:
 
   - id: botania_solegnolia
     x: 9
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La solégnolia", en: "The solegnolia"}
@@ -651,7 +651,7 @@ quests:
 
   - id: botania_spectranthemum
     x: -2
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La spectranthème", en: "The spectranthemum"}
@@ -667,7 +667,7 @@ quests:
 
   - id: fleurs_sol
     x: 2
-    y: 4
+    y: 3.75
     hidden_lines: [apothicaire]
     dependencies: [apothicaire]
     optional: true
@@ -691,7 +691,7 @@ quests:
 
   - id: botania_fertilizer
     x: -9
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     hidden_lines: [fleurs_sol]
@@ -709,7 +709,7 @@ quests:
 
   - id: botania_orechid
     x: 6
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [magnetosphere:processeur, botania_fertilizer]
     title: {fr: "L'orchidée minière", en: "The orechid"}
@@ -725,7 +725,7 @@ quests:
 
   - id: botania_bubbell
     x: 11
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le bubbell", en: "The bubbell"}
@@ -742,7 +742,7 @@ quests:
 
   - id: botania_orechid_ignem
     x: 9
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [magnetosphere:processeur, botania_fertilizer]
     title: {fr: "L'orchidée minière ignée", en: "The orechid ignem"}
@@ -759,7 +759,7 @@ quests:
 
   - id: autel
     x: 1
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [mana]
@@ -783,7 +783,7 @@ quests:
 
   - id: runes_elem
     x: 1
-    y: -3
+    y: -3.25
     shape: circle
     hidden_lines: [autel]
     dependencies: [autel]
@@ -810,7 +810,7 @@ quests:
 
   - id: runes_saisons
     x: 2
-    y: 1.5
+    y: 1.25
     shape: circle
     hidden_lines: [mana]
     dependencies: [autel, mana]
@@ -836,7 +836,7 @@ quests:
 
   - id: runes_peches
     x: 1
-    y: 2
+    y: 1.75
     shape: circle
     dependencies: [runes_saisons]
     optional: true
@@ -865,7 +865,7 @@ quests:
 
   - id: matieres_mana
     x: 0
-    y: 2.5
+    y: 2.25
     shape: circle
     hidden_lines: [mana]
     dependencies: [mana]
@@ -891,7 +891,7 @@ quests:
 
   - id: diamant_mana
     x: -1
-    y: -3
+    y: -3.25
     shape: circle
     hidden_lines: [mana]
     dependencies: [mana]
@@ -915,7 +915,7 @@ quests:
 
   - id: catalyseurs
     x: 1
-    y: 3
+    y: 2.75
     dependencies: [matieres_mana]
     title: {fr: "Catalyseurs", en: "Catalysts"}
     icon: botania:alchemy_catalyst
@@ -937,7 +937,7 @@ quests:
 
   - id: bagues
     x: -1
-    y: -2
+    y: -2.25
     shape: circle
     dependencies: [mana]
     title: {fr: "Bagues de base", en: "Basic rings"}
@@ -961,7 +961,7 @@ quests:
 
   - id: bagues_sup
     x: 0
-    y: -2.5
+    y: -2.75
     shape: circle
     dependencies: [bagues]
     optional: true
@@ -986,7 +986,7 @@ quests:
 
   - id: armure_manasteel
     x: -1
-    y: 2
+    y: 1.75
     shape: circle
     hidden_lines: [mana]
     dependencies: [mana]
@@ -1012,7 +1012,7 @@ quests:
 
   - id: portail
     x: 5
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [terrasteel]
@@ -1037,7 +1037,7 @@ quests:
 
   - id: elfique
     x: 7
-    y: -3
+    y: -3.25
     shape: circle
     dependencies: [portail]
     title: {fr: "Le commerce elfique", en: "Elven trade"}
@@ -1061,7 +1061,7 @@ quests:
 
   - id: diffuseur_elfe
     x: 5
-    y: 1
+    y: 0.75
     shape: circle
     dependencies: [portail]
     title: {fr: "Le diffuseur elfique", en: "The elven spreader"}
@@ -1083,7 +1083,7 @@ quests:
 
   - id: armure_elementium
     x: 7
-    y: 1
+    y: 0.75
     shape: circle
     dependencies: [portail]
     optional: true
@@ -1109,7 +1109,7 @@ quests:
 
   - id: armure_terrasteel
     x: 4
-    y: -2.5
+    y: -2.75
     shape: circle
     dependencies: [terrasteel]
     optional: true
@@ -1135,7 +1135,7 @@ quests:
 
   - id: gaia_prep
     x: 10.5
-    y: 1.5
+    y: 1.25
     shape: circle
     hidden_lines: [botania_shimmerrock]
     dependencies: [botania_shimmerrock]
@@ -1160,7 +1160,7 @@ quests:
 
   - id: gaia
     x: 9
-    y: 1
+    y: 0.75
     dependencies: [gaia_prep]
     title: {fr: "Le Gardien de Gaïa", en: "The Gaia Guardian"}
     icon: botania:life_essence
@@ -1182,7 +1182,7 @@ quests:
 
   - id: gaia_lingot
     x: 9
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [gaia_prep]
@@ -1205,7 +1205,7 @@ quests:
 
   - id: tiare
     x: 11
-    y: 0.5
+    y: 0.25
     shape: circle
     dependencies: [gaia_prep]
     optional: true
@@ -1228,7 +1228,7 @@ quests:
 
   - id: halo
     x: 1
-    y: -2
+    y: -2.25
     shape: circle
     dependencies: [mana]
     optional: true
@@ -1252,7 +1252,7 @@ quests:
 
   - id: botania_spark_upgrade_recessive
     x: 4
-    y: 1.5
+    y: 1.25
     shape: circle
     dependencies: [portail, etincelle]
     title: {fr: "Les améliorations d'étincelle", en: "Spark augments"}
@@ -1275,7 +1275,7 @@ quests:
 
   - id: botania_mana_pylon
     x: 0
-    y: -3.5
+    y: -3.75
     shape: circle
     dependencies: [diamant_mana]
     title: {fr: "Le pylône de mana", en: "The mana pylon"}
@@ -1295,7 +1295,7 @@ quests:
 
   - id: botania_gaia_spreader
     x: 10.5
-    y: -0.5
+    y: -0.75
     shape: circle
     hidden_lines: [gaia_prep]
     dependencies: [gaia_prep]
@@ -1316,7 +1316,7 @@ quests:
 
   - id: botania_rainbow_rod
     x: 7
-    y: -2
+    y: -2.25
     shape: circle
     dependencies: [portail]
     title: {fr: "Le bâton du Bifrost", en: "The rod of the Bifrost"}
@@ -1336,7 +1336,7 @@ quests:
 
   - id: botania_water_rod
     x: 1
-    y: 1
+    y: 0.75
     shape: circle
     dependencies: [autel, mana]
     title: {fr: "Le bâton des mers", en: "The rod of the seas"}
@@ -1356,7 +1356,7 @@ quests:
 
   - id: botania_exchange_rod
     x: 0
-    y: 1.5
+    y: 1.25
     shape: circle
     dependencies: [runes_peches]
     title: {fr: "Le bâton d'échange", en: "The exchange rod"}
@@ -1376,7 +1376,7 @@ quests:
 
   - id: botania_mana_tablet
     x: 2
-    y: -2.5
+    y: -2.75
     shape: circle
     hidden_lines: [mana]
     dependencies: [mana]
@@ -1397,7 +1397,7 @@ quests:
 
   - id: botania_blacker_lotus
     x: -3
-    y: 1
+    y: 0.75
     shape: circle
     dependencies: [mana]
     title: {fr: "Le lotus obscur", en: "The blacker lotus"}
@@ -1417,7 +1417,7 @@ quests:
 
   - id: botania_mana_mirror
     x: 3
-    y: -2
+    y: -2.25
     shape: circle
     dependencies: [terrasteel, botania_mana_tablet]
     title: {fr: "Le miroir de mana", en: "The mana mirror"}
@@ -1437,7 +1437,7 @@ quests:
 
   - id: botania_mana_distributor
     x: -2
-    y: 1.5
+    y: 1.25
     shape: circle
     dependencies: [mana]
     title: {fr: "Le répartiteur de mana", en: "The mana splitter"}
@@ -1457,7 +1457,7 @@ quests:
 
   - id: botania_shimmerrock
     x: 7
-    y: -0.5
+    y: -0.75
     shape: circle
     size: 2
     dependencies: [portail, botania_rainbow_rod]
@@ -1479,7 +1479,7 @@ quests:
 
   - id: botania_teru_teru_bozu
     x: -2
-    y: -2.5
+    y: -2.75
     shape: circle
     dependencies: [mana]
     title: {fr: "Le petit talisman de pluie", en: "The little rain charm"}
@@ -1499,7 +1499,7 @@ quests:
 
   - id: botania_hourglass
     x: -1
-    y: 1
+    y: 0.75
     shape: circle
     dependencies: [mana]
     title: {fr: "Le sablier flottant", en: "The hovering hourglass"}
@@ -1521,7 +1521,7 @@ quests:
 
   - id: botania_cocoon
     x: 5
-    y: 2
+    y: 1.75
     shape: circle
     hidden_lines: [portail]
     dependencies: [portail]
@@ -1542,7 +1542,7 @@ quests:
 
   - id: botania_pixie_ring
     x: 6
-    y: 1.5
+    y: 1.25
     shape: circle
     dependencies: [portail]
     title: {fr: "Les anneaux d'élémentium", en: "The elementium rings"}
@@ -1563,7 +1563,7 @@ quests:
 
   - id: botania_dandelifeon
     x: 9
-    y: -5
+    y: -5.25
     hidden_lines: [botania_fertilizer, autel, mana]
     dependencies: [botania_fertilizer, autel, mana]
     title: {fr: "Dandevie, la fleur de la vie", en: "Dandelifeon, the flower of life"}
@@ -1583,7 +1583,7 @@ quests:
 
   - id: botania_bergamute
     x: 10
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur du silence", en: "The flower of silence"}
@@ -1603,7 +1603,7 @@ quests:
 
   - id: botania_heisei_dream
     x: 6
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "Le rêve de l'ère Heisei", en: "The Heisei dream"}
@@ -1623,7 +1623,7 @@ quests:
 
   - id: botania_labellia
     x: -4
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Labellia", en: "The Labellia flower"}
@@ -1643,7 +1643,7 @@ quests:
 
   - id: botania_loonium
     x: -4
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Loonium", en: "The Loonium flower"}
@@ -1663,7 +1663,7 @@ quests:
 
   - id: botania_hyacidus
     x: -2
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Hyacidus", en: "The Hyacidus flower"}
@@ -1683,7 +1683,7 @@ quests:
 
   - id: botania_tigerseye
     x: 4
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Tigerseye", en: "The Tigerseye flower"}
@@ -1703,7 +1703,7 @@ quests:
 
   - id: botania_dreadthorn
     x: 1
-    y: 5
+    y: 4.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Dreadthorn", en: "The Dreadthorn flower"}
@@ -1723,7 +1723,7 @@ quests:
 
   - id: botania_tangleberrie
     x: 3
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Tangleberrie", en: "The Tangleberrie flower"}
@@ -1743,7 +1743,7 @@ quests:
 
   - id: botania_vinculotus
     x: 5
-    y: 4
+    y: 3.75
     hidden_lines: [botania_fertilizer]
     dependencies: [botania_fertilizer]
     title: {fr: "La fleur Vinculotus", en: "The Vinculotus flower"}
@@ -1760,3 +1760,48 @@ quests:
       - {type: item, item: botania:vinculotus}
     rewards:
       - {type: item, item: minecraft:ender_pearl, count: 8, random_bonus: 8}
+
+  - id: halo_auto
+    x: 3
+    y: -3.25
+    hidden_lines: [halo]
+    dependencies: [halo]
+    optional: true
+    title: {fr: "Le halo automatique", en: "The automated crafting halo"}
+    icon: botania:auto_crafting_halo
+    description:
+      fr:
+        - "Le &ehalo automatique&r fabrique seul les recettes rangées dans son anneau dès que vous portez les ingrédients."
+        - ""
+        - "Plus besoin de viser : il travaille pendant que vous marchez."
+      en:
+        - "The &eautomated crafting halo&r crafts the recipes stored in its ring on its own as soon as you carry the ingredients."
+        - ""
+        - "No more aiming: it works while you walk."
+    tasks:
+      - {type: item, item: botania:auto_crafting_halo}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_magie_ere3}
+
+  - id: botania_black_lotus
+    x: -4
+    y: 0.75
+    hidden_lines: [mana]
+    dependencies: [mana]
+    optional: true
+    title: {fr: "Le lotus noir", en: "The black lotus"}
+    icon: botania:black_lotus
+    description:
+      fr:
+        - "Le &elotus noir&r se jette dans un bassin de mana : il s'y dissout en une bonne dose de mana d'un coup."
+        - ""
+        - "Ysora n'a pas de donjons où le trouver. Le fabricateur de Hostile Neural Networks en tire du modèle du Gardien de Gaïa, avec le lotus obscur."
+      en:
+        - "The &eblack lotus&r is tossed into a mana pool: it dissolves into a good dose of mana at once."
+        - ""
+        - "Ysora has no dungeons to find it in. The Hostile Neural Networks fabricator draws it from the Gaia Guardian model, along with the blacker lotus."
+    tasks:
+      - {type: item, item: botania:black_lotus}
+    rewards:
+      - {type: item, item: botania:black_lotus, count: 2}

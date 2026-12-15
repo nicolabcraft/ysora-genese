@@ -8,7 +8,7 @@ default_quest_shape: square
 quests:
   - id: calme
     x: 0.5
-    y: 0
+    y: 0.5
     shape: hexagon
     size: 2
     dependencies: [magnetosphere:palier4]
@@ -39,9 +39,10 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: nasa
-    x: -1
-    y: -0.5
-    shape: octagon
+    x: -1.5
+    y: 0.5
+    shape: hexagon
+    size: 2
     dependencies: [calme]
     title: {fr: "La table de la NASA", en: "The NASA workbench"}
     icon: ad_astra:nasa_workbench
@@ -61,8 +62,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: fusee
-    x: -2
-    y: -0.5
+    x: -1
+    y: -1
     shape: octagon
     dependencies: [nasa]
     title: {fr: "Fusée de rang 1", en: "Tier 1 rocket"}
@@ -83,8 +84,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: combinaison
-    x: -2
-    y: 0.5
+    x: -3
+    y: 0
     shape: octagon
     dependencies: [nasa]
     title: {fr: "Respirer ailleurs", en: "Breathing elsewhere"}
@@ -105,8 +106,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: combinaison_space_suit
-    x: -3
-    y: -0.5
+    x: -4
+    y: 0
     dependencies: [combinaison]
     title: {fr: "La combinaison spatiale", en: "The space suit"}
     description:
@@ -124,8 +125,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: combinaison_space_pants
-    x: -2
-    y: -1.5
+    x: -5
+    y: 0
     dependencies: [combinaison_space_suit]
     title: {fr: "Le pantalon de l'espace", en: "The space pants"}
     description:
@@ -143,8 +144,8 @@ quests:
       - {type: xp, amount: 15}
 
   - id: combinaison_space_boots
-    x: -1
-    y: -2.5
+    x: -5
+    y: 1
     dependencies: [combinaison_space_pants]
     title: {fr: "Les bottes spatiales", en: "The space boots"}
     description:
@@ -162,10 +163,10 @@ quests:
       - {type: xp, amount: 15}
 
   - id: lune
-    x: -3
-    y: 0.5
+    x: 0
+    y: -2
     shape: octagon
-    hidden_lines: [fusee]
+    hidden_lines: [combinaison]
     dependencies: [fusee, combinaison]
     title: {fr: "La première lune", en: "The first moon"}
     icon: ad_astra:desh_block
@@ -185,8 +186,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: desh
-    x: -4
-    y: -0.5
+    x: 0
+    y: -3
     dependencies: [lune]
     title: {fr: "Le desh", en: "Desh"}
     icon: ad_astra:desh_ingot
@@ -206,7 +207,7 @@ quests:
 
   - id: orbe
     x: 2
-    y: -0.5
+    y: 0
     shape: octagon
     dependencies: [calme]
     title: {fr: "L'orbe d'énergie", en: "The energizing orb"}
@@ -227,8 +228,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: chasse_ignis
-    x: -1
-    y: 0.5
+    x: 2
+    y: 1
     dependencies: [calme]
     optional: true
     title: {fr: "Chasse : Ignis", en: "Hunt: Ignis"}
@@ -248,8 +249,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: chasse_monstrosity
-    x: 2
-    y: 0.5
+    x: 0
+    y: -1
     dependencies: [calme]
     optional: true
     title: {fr: "Chasse : la Monstruosité", en: "Hunt: the Monstrosity"}
@@ -269,8 +270,8 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: chasse_harbinger
-    x: 0
-    y: -1.5
+    x: 1
+    y: -1
     dependencies: [calme]
     optional: true
     title: {fr: "Chasse : le Messager", en: "Hunt: the Harbinger"}
@@ -290,10 +291,10 @@ quests:
       - {type: item, item: minecraft:ender_pearl, count: 4}
 
   - id: gardien
-    x: 0
-    y: 1.5
+    x: 3
+    y: 0
     shape: octagon
-    hidden_lines: [chasse_monstrosity, chasse_harbinger]
+    hidden_lines: [chasse_ignis, chasse_monstrosity, chasse_harbinger]
     dependencies: [chasse_ignis, chasse_monstrosity, chasse_harbinger]
     dependency_requirement: one
     title: {fr: "Les gardiens", en: "The guardians"}
@@ -318,8 +319,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: fragment
-    x: 1
-    y: 1.5
+    x: 4
+    y: 0
     shape: octagon
     dependencies: [gardien]
     title: {fr: "Fragment d'Architecte", en: "Architect fragment"}
@@ -340,8 +341,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: decode
-    x: 2
-    y: 1.5
+    x: 4
+    y: 1
     shape: octagon
     hidden_lines: [orbe]
     dependencies: [fragment, orbe]
@@ -367,8 +368,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: cle
-    x: 1
-    y: 2.5
+    x: 5
+    y: 0
     shape: octagon
     hidden_lines: [desh]
     dependencies: [decode, desh]
@@ -394,8 +395,8 @@ quests:
       - {type: loot, reward_table: caisse_ere5}
 
   - id: elite
-    x: 1
-    y: -1.5
+    x: 0
+    y: 2
     dependencies: [calme]
     title: {fr: "Circuits élites", en: "Elite circuits"}
     icon: mekanism:elite_control_circuit
@@ -414,8 +415,8 @@ quests:
       - {type: item, item: ad_astra:desh_ingot, count: 3}
 
   - id: palier5
-    x: 2.5
-    y: -2
+    x: 1.5
+    y: 2.5
     shape: hexagon
     size: 2
     hidden_lines: [cle]
@@ -446,8 +447,8 @@ quests:
       - {type: item, item: trofers:small_plate, components: {"trofers:trophy": "gscore:eveil"}}
 
   - id: ext_ordinateurs
-    x: 3
-    y: 1.5
+    x: 5
+    y: 1
     shape: gear
     dependencies: [decode]
     optional: true
@@ -466,7 +467,7 @@ quests:
 
   - id: ext_reacteurs
     x: 3
-    y: -0.5
+    y: 1
     shape: gear
     dependencies: [orbe]
     optional: true
@@ -484,8 +485,8 @@ quests:
       - {type: xp, amount: 20}
 
   - id: raffinerie
-    x: -1
-    y: -1.5
+    x: -3
+    y: 1
     dependencies: [nasa]
     title: {fr: "La raffinerie de carburant", en: "The fuel refinery"}
     icon: ad_astra:fuel_refinery
@@ -505,8 +506,8 @@ quests:
       - {credits: 1}
 
   - id: chargeur
-    x: -1
-    y: 1.5
+    x: -4
+    y: 1
     dependencies: [combinaison]
     title: {fr: "Le chargeur d'oxygène", en: "The oxygen loader"}
     icon: ad_astra:oxygen_loader
@@ -526,8 +527,8 @@ quests:
       - {credits: 1}
 
   - id: tiges
-    x: 3
-    y: 0.5
+    x: 2
+    y: -1
     dependencies: [orbe]
     title: {fr: "Les tiges d'énergisation", en: "The energizing rods"}
     icon: powah:energizing_rod_basic
@@ -547,8 +548,8 @@ quests:
       - {credits: 1}
 
   - id: cellule_powah
-    x: 4
-    y: -0.5
+    x: 1
+    y: -2
     dependencies: [tiges]
     title: {fr: "Une cellule d'énergie", en: "An energy cell"}
     icon: powah:energy_cell_basic
@@ -568,8 +569,8 @@ quests:
       - {credits: 1}
 
   - id: rover
-    x: -4
-    y: 0.5
+    x: 1
+    y: -3
     dependencies: [lune]
     title: {fr: "Un rover pour la Lune", en: "A rover for the Moon"}
     icon: ad_astra:tier_1_rover
@@ -588,4 +589,130 @@ quests:
     rewards:
       - {type: xp, amount: 40}
       - {credits: 1}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: cadre_moteur
+    x: -1
+    y: 2
+    dependencies: [nasa]
+    title: {fr: "Le cadre du moteur", en: "The engine frame"}
+    icon: ad_astra:engine_frame
+    description:
+      fr:
+        - "Un moteur de fusée commence par un &ecadre&r : des plaques et des tiges d'acier qui tiendront la poussée sans se tordre."
+        - ""
+        - "Rien de compliqué, mais rien d'improvisé non plus. La Méridienne avait les siens ; il faut refaire les vôtres."
+      en:
+        - "A rocket engine starts with a &eframe&r: steel plates and rods that will hold the thrust without bending."
+        - ""
+        - "Nothing complicated, but nothing improvised either. The Meridian had its own; you have to make yours again."
+    tasks:
+      - {type: item, item: ad_astra:engine_frame}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: immersiveengineering:ingot_steel, count: 4}
+
+  - id: moteur_acier
+    x: 0
+    y: 3
+    dependencies: [cadre_moteur]
+    title: {fr: "Le moteur d'acier", en: "The steel engine"}
+    icon: ad_astra:steel_engine
+    description:
+      fr:
+        - "Le cadre, un ventilateur et des plaques d'acier : voilà le &emoteur d'acier&r, celui de la fusée de rang 1."
+        - ""
+        - "Il ne vous emmènera pas loin, mais il vous emmènera là-haut. C'est déjà beaucoup."
+      en:
+        - "The frame, a fan and steel plates: here is the &esteel engine&r, the one of the tier 1 rocket."
+        - ""
+        - "It will not take you far, but it will take you up there. That is already a lot."
+    tasks:
+      - {type: item, item: ad_astra:steel_engine}
+    rewards:
+      - {type: xp, amount: 60}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: reservoir_gaz
+    x: -2
+    y: -1
+    dependencies: [nasa]
+    title: {fr: "Le réservoir à gaz", en: "The gas tank"}
+    icon: ad_astra:gas_tank
+    description:
+      fr:
+        - "Le &eréservoir à gaz&r est une petite bouteille de fer. Il sert partout : dans les réservoirs de fusée, dans les pompes, dans les combinaisons plus lourdes."
+        - ""
+        - "Fabriquez-en d'avance, vous en manquerez."
+      en:
+        - "The &egas tank&r is a small iron bottle. It is used everywhere: in rocket tanks, in pumps, in heavier suits."
+        - ""
+        - "Make a few in advance, you will run short."
+    tasks:
+      - {type: item, item: ad_astra:gas_tank}
+    rewards:
+      - {type: xp, amount: 30}
+      - {type: item, item: minecraft:iron_ingot, count: 8}
+
+  - id: reservoir_acier
+    x: -1
+    y: -2
+    dependencies: [reservoir_gaz]
+    title: {fr: "Le réservoir d'acier", en: "The steel tank"}
+    icon: ad_astra:steel_tank
+    description:
+      fr:
+        - "Deux &eréservoirs d'acier&r porteront le carburant de la fusée. Un réservoir à gaz gainé d'acier, une tige pour le tenir."
+        - ""
+        - "Il en faut deux par fusée de rang 1."
+      en:
+        - "Two &esteel tanks&r will carry the rocket's fuel. A gas tank sheathed in steel, a rod to hold it."
+        - ""
+        - "A tier 1 rocket needs two of them."
+    tasks:
+      - {type: item, item: ad_astra:steel_tank, count: 2}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: loot, reward_table: caisse_ere5}
+
+  - id: coiffe
+    x: -2
+    y: 2
+    dependencies: [nasa]
+    title: {fr: "La coiffe", en: "The nose cone"}
+    icon: ad_astra:rocket_nose_cone
+    description:
+      fr:
+        - "La &ecoiffe&r ferme le haut de la fusée. Un paratonnerre la surmonte : sur Ysora, les orages ne préviennent pas."
+        - ""
+        - "Elle se pose en tête de la recette de la table de la NASA."
+      en:
+        - "The &enose cone&r closes the top of the rocket. A lightning rod sits on it: on Ysora, storms give no warning."
+        - ""
+        - "It goes at the head of the NASA workbench recipe."
+    tasks:
+      - {type: item, item: ad_astra:rocket_nose_cone}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: minecraft:copper_ingot, count: 8}
+
+  - id: ailerons
+    x: -3
+    y: -1
+    dependencies: [nasa]
+    title: {fr: "Les ailerons", en: "The fins"}
+    icon: ad_astra:rocket_fin
+    description:
+      fr:
+        - "Quatre &eailerons&r gardent la fusée droite pendant la montée. Sans eux, elle tourne sur elle-même et retombe."
+        - ""
+        - "Ce sont de simples plaques d'acier, mais je ne veux pas en voir un seul de travers."
+      en:
+        - "Four &efins&r keep the rocket straight during the climb. Without them, it spins on itself and falls back."
+        - ""
+        - "They are simple steel plates, but I do not want to see a single one crooked."
+    tasks:
+      - {type: item, item: ad_astra:rocket_fin, count: 4}
+    rewards:
+      - {type: xp, amount: 40}
       - {type: loot, reward_table: caisse_ere5}

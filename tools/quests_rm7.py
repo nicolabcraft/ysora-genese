@@ -13,10 +13,14 @@ Modes (table PLAN) :
   comblant d'abord les cases RVII restées vides (même nombre de branches, mêmes positions relatives que RVII) ;
 - garde : positions gardées (tableau périodique, pentacle, feuille de route, Immersive Engineering) ;
 - radial : poulets, disposés comme le chapitre Chickens de RVII (anneaux autour de la quête centrale) ;
-- auto : chapitre propre à Ysora. Les jalons (taille >= 1,5) forment une épine horizontale ; chaque jalon porte
-  sa grappe de tuiles jointives au-dessus et au-dessous de lui, comme les machines du chapitre Create de RVII.
+- auto : chapitre propre à Ysora. Une seule grappe de tuiles jointives pousse depuis la racine, chaque quête contre
+  son parent, en largeur (rapport 2) ; quelques jalons (un pour douze quêtes) restent des hexagones de 2, les
+  autres quêtes de taille >= 1,5 deviennent des octogones de 1. Le logo éventuel est posé juste au-dessus.
 Partout : panneaux et fausses images de multiblocs retirés, lignes qui croisent ou traversent masquées, contenu
-centré (le milieu de la boîte englobante, images comprises, est l'origine du chapitre).
+centré (le milieu de la boîte englobante, images comprises, est l'origine du chapitre). Les panneaux titrés gardés
+(MekaSuit, modules Draconic) sont recalés sur leurs quêtes (titre libre, côtés rentrés) ; un bandeau qui mord sur
+une quête voisine s'écarte ; une quête à cheval sur le bord d'une image en sort.
+RM7_DEBUG=1 affiche les quêtes déplacées par la résolution des chevauchements.
 
 Outil de migration : il lit des positions « à la Ragnamod » (cases des quêtes RVII) ; on le relance sur une copie
 d'origine du livre, pas sur sa propre sortie (les cases RVII ne coïncident plus une fois le chapitre centré).
@@ -316,7 +320,7 @@ def layout_auto(ids, deps, sizes, shapes, aspect=2.0):
 
 
 def layout_radial(ids, deps, sizes, shapes, rch: dict, data: dict):
-    """Poulets : la quête d'entrée au centre (octogone de 3), l'équipement sur le premier anneau, puis les
+    """Poulets : la quête d'entrée au centre (octogone de 2), l'équipement sur le premier anneau, puis les
     poulets par ère, sur les cases des anneaux de RVII prises du centre vers l'extérieur ; les jalons d'ère en
     hexagones au-dessus, comme les trois hexagones du haut du chapitre RVII."""
     slots = []
@@ -344,7 +348,7 @@ def layout_radial(ids, deps, sizes, shapes, rch: dict, data: dict):
     caps = [q for q in ids if q.startswith("capture_")]
     seq = equip + birds + caps
     pos = {centre: (0.0, 0.0)}
-    sizes[centre], shapes[centre] = 3.0, "octagon"
+    sizes[centre], shapes[centre] = 2.0, "octagon"     # 2 : les diagonales du premier anneau restent jointives
     ring1 = [p for p in slots if math.hypot(*p) < 2.3]
     rest_slots = [p for p in slots if math.hypot(*p) >= 2.3]
     for q, p in zip(seq, ring1 + rest_slots):
@@ -362,6 +366,65 @@ def layout_radial(ids, deps, sizes, shapes, rch: dict, data: dict):
 # --------------------------------------------------------------------------
 # Écriture
 # --------------------------------------------------------------------------
+
+PANEL_FIT = re.compile(r"cadres/panneau_(mekanism_mekasuit|draconic_evolution_modules)")
+PANEL_TITLE = 0.14      # part de la hauteur occupée par le titre en haut du panneau
+
+
+def fit_panels(images: list, pos: dict, sizes: dict) -> None:
+    """Panneau titré (MekaSuit, modules) recalé sur les quêtes qu'il contient : haut gardé, quêtes sous le titre, côtés rentrés."""
+    for im in images:
+        if "x" not in im or not PANEL_FIT.search(im["image"]):
+            continue
+        hw, hh = im["width"] / 2, im["height"] / 2
+        inside = [q for q, p in pos.items() if abs(p[0] - im["x"]) <= hw - sizes[q] / 2 + 0.05
+                  and abs(p[1] - im["y"]) <= hh - sizes[q] / 2 + 0.05]
+        if not inside:
+            continue
+        x0 = min(pos[q][0] - sizes[q] / 2 for q in inside)
+        x1 = max(pos[q][0] + sizes[q] / 2 for q in inside)
+        y0 = min(pos[q][1] - sizes[q] / 2 for q in inside)
+        y1 = max(pos[q][1] + sizes[q] / 2 for q in inside)
+        h = (y1 - y0 + 0.5) / (1 - PANEL_TITLE)
+        # le panneau garde son haut ; ses quêtes descendent sous le titre
+        top = im["y"] - hh
+        dy = math.ceil(max(0.0, top + PANEL_TITLE * h + 0.25 - y0) * 2) / 2
+        for q in inside:
+            pos[q] = (pos[q][0], pos[q][1] + dy)
+        h = y1 + dy + 0.25 - top
+        im["y"], im["height"] = round(top + h / 2, 4), round(h, 4)
+        # bords gauche et droit rentrés jusqu'à ses quêtes au plus, et devant une quête voisine qu'ils couvriraient
+        left, right = max(im["x"] - hw, x0), min(im["x"] + hw, x1)
+        cy, hh = im["y"], h / 2
+        for q, p in pos.items():
+            s = sizes[q] / 2
+            if q in inside or abs(p[1] - cy) >= hh + s or not (left - s < p[0] < right + s):
+                continue
+            if p[0] < (left + right) / 2:
+                left = max(left, p[0] + s)
+            else:
+                right = min(right, p[0] - s)
+        im["x"], im["width"] = round((left + right) / 2, 4), round(right - left, 4)
+
+
+def nudge_banners(images: list, pos: dict, sizes: dict) -> None:
+    """Bandeau qui mord d'un quart ou d'un demi sur une quête voisine : il s'écarte, si ses quêtes y tiennent encore."""
+    for im in images:
+        if "x" not in im:
+            continue
+        hw, hh = im["width"] / 2, im["height"] / 2
+        members = [q for q, p in pos.items() if abs(p[0] - im["x"]) <= hw and abs(p[1] - im["y"]) <= hh - 0.4]
+        for q, p in pos.items():
+            s = sizes[q] / 2
+            if q in members or abs(p[0] - im["x"]) >= hw + s:
+                continue
+            over = hh + s - abs(p[1] - im["y"])
+            if not 0 < over <= 0.5 + 1e-6:
+                continue
+            ny = im["y"] - over if p[1] > im["y"] else im["y"] + over
+            if all(abs(pos[m][1] - ny) <= hh - sizes[m] / 2 + 1e-6 for m in members):
+                im["y"] = ny
+
 
 def shift_value(v: float) -> float:
     return round(v * 4) / 4
@@ -449,13 +512,31 @@ def process(yc: "qr.YChapter", zpath, report: list) -> bytes:
     for q in ids:
         if shapes[q] == "ysora_console":
             shapes[q] = "square"
-    # chevauchements restants (tailles changées en mode garde) : la quête la plus tardive cherche une case libre
+    fit_panels(images, pos, sizes)
+    nudge_banners(images, pos, sizes)
+    # chevauchements restants (tailles changées en mode garde) : la quête la plus tardive cherche une case libre ;
+    # une quête à cheval sur le bord d'une image gardée (bandeau) en sort aussi
+    boxes = [(im["x"], im["y"], im["width"] / 2, im["height"] / 2) for im in images
+             if "x" in im and mode != "auto"]
+
+    def on_image(c, s, _q=None, edge_only=False):
+        for x, y, hw, hh in boxes:
+            if abs(c[0] - x) < hw + s / 2 - 1e-6 and abs(c[1] - y) < hh + s / 2 - 1e-6:
+                inside = abs(c[0] - x) <= hw and abs(c[1] - y) <= hh - 0.4      # centre bien dedans : quête du panneau
+                if not (edge_only and inside):
+                    return True
+        return False
+    stable = {q: p for q, p in pos.items()
+              if not collide(p, sizes[q], pos, sizes, skip=q) and not on_image(p, sizes[q], edge_only=True)}
     fixed = {}
     for q in ids:
         p = pos[q]
-        if collide(p, sizes[q], fixed, {k: sizes[k] for k in fixed}):
-            tmp = dict(fixed)
-            grow([q], {q: deps[q]}, sizes, tmp, (p[0] % 1.0, p[1] % 1.0), centre=p)
+        if collide(p, sizes[q], fixed, {k: sizes[k] for k in fixed}) or on_image(p, sizes[q], edge_only=True):
+            tmp = {k: v for k, v in stable.items() if k != q}   # une case libre, sans prendre celle d'une autre
+            tmp.update(fixed)
+            grow([q], {q: deps[q]}, sizes, tmp, (p[0] % 1.0, p[1] % 1.0), centre=p, forbid=on_image)
+            if os.environ.get("RM7_DEBUG"):
+                print(f"  {yc.id}: {q} {p} -> {tmp[q]}", file=sys.stderr)
             p = tmp[q]
         fixed[q] = p
     pos = fixed

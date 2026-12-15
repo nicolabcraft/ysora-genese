@@ -7,8 +7,8 @@ subtitle: {fr: "Fusées, oxygène, métaux d'ailleurs", en: "Rockets, oxygen, me
 default_quest_shape: square
 quests:
   - id: intro
-    x: 0.5
-    y: -0.75
+    x: -2
+    y: 0.5
     shape: hexagon
     size: 2
     dependencies: [eveil:nasa]
@@ -35,8 +35,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: oxygene
-    x: 0.5
-    y: -2.25
+    x: -2
+    y: -1
     dependencies: [intro]
     title: {fr: "Fabriquer de l'air", en: "Making air"}
     icon: ad_astra:oxygen_loader
@@ -55,8 +55,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: distributeur
-    x: 0.5
-    y: -3.25
+    x: -2
+    y: -2
     dependencies: [oxygene]
     title: {fr: "Une pièce où respirer", en: "A room to breathe in"}
     icon: ad_astra:oxygen_distributor
@@ -76,8 +76,8 @@ quests:
       - {type: item, item: minecraft:emerald, count: 4}
 
   - id: capteur
-    x: -1
-    y: -2.75
+    x: -3.5
+    y: -1.5
     shape: diamond
     dependencies: [distributeur]
     optional: true
@@ -95,8 +95,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: gravite
-    x: 2
-    y: -2.75
+    x: -0.5
+    y: -1.5
     dependencies: [distributeur]
     title: {fr: "Peser comme chez soi", en: "Weighing like home"}
     icon: ad_astra:gravity_normalizer
@@ -115,8 +115,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 4, random_bonus: 2}
 
   - id: carburant
-    x: -1
-    y: -0.75
+    x: -3.5
+    y: 0.5
     dependencies: [intro]
     title: {fr: "Carburant de fusée", en: "Rocket fuel"}
     icon: ad_astra:fuel_refinery
@@ -136,8 +136,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: compresseur
-    x: -1
-    y: -1.75
+    x: -3.5
+    y: -0.5
     dependencies: [carburant]
     title: {fr: "Le compresseur", en: "The compressor"}
     icon: ad_astra:compressor
@@ -156,8 +156,8 @@ quests:
       - {type: xp, amount: 50}
 
   - id: raffinerie
-    x: -2
-    y: -0.75
+    x: -4.5
+    y: 0.5
     shape: gear
     dependencies: [carburant]
     title: {fr: "Un raffineur de carburant", en: "A fuel refinery"}
@@ -177,8 +177,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: lanceur
-    x: -2
-    y: -1.75
+    x: -4.5
+    y: -0.5
     dependencies: [raffinerie]
     title: {fr: "La rampe de lancement", en: "The launch pad"}
     icon: ad_astra:launch_pad
@@ -198,8 +198,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: astrodux
-    x: 2
-    y: -0.75
+    x: -0.5
+    y: 0.5
     dependencies: [intro]
     title: {fr: "L'Astrodux", en: "The Astrodux"}
     icon: patchouli:guide_book
@@ -218,8 +218,8 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: cle
-    x: 2
-    y: -1.75
+    x: -0.5
+    y: -0.5
     dependencies: [astrodux]
     optional: true
     title: {fr: "La clé de l'ingénieur", en: "The engineer's wrench"}
@@ -236,8 +236,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: rover
-    x: 0.5
-    y: 0.75
+    x: -2
+    y: 2
     dependencies: [eveil:lune]
     title: {fr: "Le rover", en: "The rover"}
     icon: ad_astra:tier_1_rover
@@ -256,8 +256,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: jetpack
-    x: -1
-    y: 0.25
+    x: -3.5
+    y: 1.5
     dependencies: [eveil:lune]
     title: {fr: "Le jetpack", en: "The jetpack"}
     icon: mekanism:jetpack
@@ -276,8 +276,8 @@ quests:
       - {type: item, item: ad_astra:desh_plate, count: 2}
 
   - id: mobilite
-    x: -1
-    y: 1.25
+    x: -3.5
+    y: 2.5
     dependencies: [rover, jetpack]
     dependency_requirement: one
     title: {fr: "Rouler ou voler", en: "Roll or fly"}
@@ -298,8 +298,8 @@ quests:
       - {type: "xp", amount: 60}
 
   - id: lunariens
-    x: 2
-    y: 0.25
+    x: -0.5
+    y: 1.5
     dependencies: [eveil:lune]
     title: {fr: "Les villages lunaires", en: "Lunar villages"}
     icon: ad_astra:lunarian_wandering_trader_spawn_egg
@@ -319,8 +319,8 @@ quests:
       - {type: "xp", amount: 80}
 
   - id: desh_usine
-    x: 3
-    y: -0.75
+    x: 0.5
+    y: 0.5
     shape: octagon
     dependencies: [eveil:desh]
     title: {fr: "Une mine de desh", en: "A desh mine"}
@@ -344,8 +344,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_desh
-    x: 3
-    y: -1.75
+    x: 0.5
+    y: -0.5
     shape: gear
     dependencies: [desh_usine]
     title: {fr: "Le moteur de desh", en: "The desh engine"}
@@ -365,8 +365,8 @@ quests:
       - {type: xp, amount: 60}
 
   - id: tier2
-    x: 3
-    y: 0.25
+    x: 0.5
+    y: 1.5
     shape: octagon
     hidden_lines: [carburant]
     dependencies: [desh_usine, carburant]
@@ -388,8 +388,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: orbite
-    x: 4
-    y: -0.75
+    x: 1.5
+    y: 0.5
     dependencies: [tier2]
     optional: true
     title: {fr: "Une station en orbite", en: "A station in orbit"}
@@ -409,10 +409,9 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: mars
-    x: 2.5
-    y: 1.75
-    shape: hexagon
-    size: 2
+    x: -0.5
+    y: 2.5
+    shape: octagon
     dependencies: [tier2]
     title: {fr: "Mars, la planète rouge", en: "Mars, the red planet"}
     icon: ad_astra:mars_globe
@@ -432,8 +431,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mars_temple
-    x: 4
-    y: 0.25
+    x: -1.5
+    y: 3.5
     dependencies: [mars]
     optional: true
     title: {fr: "Le temple de Mars", en: "The Mars temple"}
@@ -455,8 +454,9 @@ quests:
 
   - id: ostrum_usine
     x: 1
-    y: 2.25
-    shape: octagon
+    y: 3
+    shape: hexagon
+    size: 2
     dependencies: [mars]
     title: {fr: "Le front d'ostrum", en: "The ostrum front"}
     icon: ad_astra:ostrum_ingot
@@ -479,8 +479,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_ostrum
-    x: 0
-    y: 2.25
+    x: 1.5
+    y: 1.5
     shape: gear
     dependencies: [ostrum_usine]
     title: {fr: "Le moteur d'ostrum", en: "The ostrum engine"}
@@ -501,8 +501,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier3
-    x: 0
-    y: 3.25
+    x: 2.5
+    y: 1.5
     shape: octagon
     dependencies: [ostrum_usine]
     title: {fr: "Fusée de rang 3", en: "Tier 3 rocket"}
@@ -523,8 +523,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: venus
-    x: -1
-    y: 2.25
+    x: 2.5
+    y: 0.5
     shape: octagon
     dependencies: [tier3]
     title: {fr: "Vénus, l'enfer acide", en: "Venus, the acid hell"}
@@ -545,8 +545,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: mercure
-    x: 1
-    y: 3.25
+    x: 3.5
+    y: 0.5
     dependencies: [tier3]
     optional: true
     title: {fr: "Mercure, la forge nue", en: "Mercury, the naked forge"}
@@ -566,8 +566,8 @@ quests:
       - {type: item, item: immersiveengineering:ingot_steel, count: 4, random_bonus: 2}
 
   - id: calorite_usine
-    x: -2
-    y: 1.25
+    x: 1.5
+    y: -0.5
     shape: octagon
     dependencies: [venus]
     title: {fr: "La chaîne de calorite", en: "The calorite chain"}
@@ -591,8 +591,8 @@ quests:
       - {type: choice, reward_table: choix_lingots}
 
   - id: moteur_calorite
-    x: -2
-    y: 0.25
+    x: 0.5
+    y: -1.5
     shape: gear
     dependencies: [calorite_usine]
     title: {fr: "Le moteur de calorite", en: "The calorite engine"}
@@ -613,8 +613,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: tier4
-    x: -3
-    y: 0.25
+    x: 2.5
+    y: -0.5
     shape: octagon
     dependencies: [calorite_usine]
     title: {fr: "Fusée de rang 4", en: "Tier 4 rocket"}
@@ -635,8 +635,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: cryo
-    x: -3
-    y: -0.75
+    x: 1.5
+    y: -1.5
     dependencies: [tier4]
     title: {fr: "Le froid qui pousse", en: "The cold that pushes"}
     icon: ad_astra:cryo_freezer
@@ -655,8 +655,8 @@ quests:
       - {type: item, item: minecraft:diamond, count: 2}
 
   - id: glacio
-    x: -4
-    y: -0.75
+    x: 3.5
+    y: -0.5
     shape: octagon
     dependencies: [tier4]
     title: {fr: "Glacio, la lune gelée", en: "Glacio, the frozen moon"}
@@ -677,8 +677,8 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: glace
-    x: -3
-    y: -1.75
+    x: 4.5
+    y: 0.5
     shape: diamond
     dependencies: [glacio]
     optional: true
@@ -700,10 +700,10 @@ quests:
       - {type: loot, reward_table: caisse_aventure_ere5}
 
   - id: congelateur
-    x: -4
-    y: -1.75
+    x: 2.5
+    y: -1.5
     shape: gear
-    hidden_lines: [cryo]
+    hidden_lines: [glace]
     dependencies: [cryo, glace]
     title: {fr: "Le congélateur cryogénique", en: "The cryo freezer"}
     icon: ad_astra:cryo_freezer
@@ -722,11 +722,11 @@ quests:
       - {type: xp, amount: 70}
 
   - id: systeme
-    x: -2.5
-    y: 2.75
+    x: 4
+    y: 2
     shape: hexagon
     size: 2
-    hidden_lines: [mars, glacio]
+    hidden_lines: [mars, venus, glacio]
     dependencies: [mars, venus, glacio]
     title: {fr: "Le système d'Ysora", en: "The Ysora system"}
     icon: ad_astra:desh_block
@@ -746,3 +746,199 @@ quests:
       - {type: "item", item: "minecraft:golden_apple", count: 2}
       - {type: "xp_levels", amount: 10}
       - {type: loot, reward_table: caisse_aventure_ere5}
+
+  - id: grand_reservoir
+    x: -3.5
+    y: -2.5
+    hidden_lines: [oxygene]
+    dependencies: [oxygene]
+    title: {fr: "Le grand réservoir", en: "The large gas tank"}
+    icon: ad_astra:large_gas_tank
+    description:
+      fr:
+        - "Le &egrand réservoir&r tient bien plus d'air que la bouteille de base. Il entre dans les combinaisons lourdes et dans le pistolet à air."
+        - ""
+        - "Remplissez-le au chargeur d'oxygène avant chaque sortie longue."
+      en:
+        - "The &elarge gas tank&r holds far more air than the basic bottle. It goes into heavy suits and the zip gun."
+        - ""
+        - "Fill it at the oxygen loader before every long trip."
+    tasks:
+      - {type: item, item: ad_astra:large_gas_tank}
+    rewards:
+      - {type: xp, amount: 40}
+      - {type: item, item: ad_astra:gas_tank, count: 2}
+
+  - id: engrenage_oxygene
+    x: -0.5
+    y: -2.5
+    hidden_lines: [oxygene]
+    dependencies: [oxygene]
+    title: {fr: "L'engrenage à oxygène", en: "The oxygen gear"}
+    icon: ad_astra:oxygen_gear
+    description:
+      fr:
+        - "L'&eengrenage à oxygène&r fait circuler l'air dans une combinaison renforcée. C'est la pièce qui manque à la combinaison de netherite."
+        - ""
+        - "Des plaques et une tige d'acier suffisent."
+      en:
+        - "The &eoxygen gear&r moves air through a reinforced suit. It is the missing part of the netherite space suit."
+        - ""
+        - "Steel plates and a rod are enough."
+    tasks:
+      - {type: item, item: ad_astra:oxygen_gear}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: combinaison_netherite
+    x: -2.5
+    y: -3.5
+    hidden_lines: [ostrum_usine, engrenage_oxygene]
+    dependencies: [ostrum_usine, engrenage_oxygene, grand_reservoir]
+    optional: true
+    title: {fr: "La combinaison de netherite", en: "The netherite space suit"}
+    icon: ad_astra:netherite_space_suit
+    description:
+      fr:
+        - "La &ecombinaison de netherite&r résiste à la chaleur de Vénus et de Mercure, là où la combinaison simple vous laisserait cuire."
+        - ""
+        - "Plastron de netherite, plaques d'ostrum, grand réservoir, engrenage à oxygène : la recette est dans JEI."
+      en:
+        - "The &enetherite space suit&r resists the heat of Venus and Mercury, where the plain suit would leave you to cook."
+        - ""
+        - "Netherite chestplate, ostrum plates, large tank, oxygen gear: the recipe is in JEI."
+    tasks:
+      - {type: item, item: ad_astra:netherite_space_suit}
+    rewards:
+      - {type: xp_levels, amount: 5}
+      - {type: loot, reward_table: caisse_aventure_ere5}
+
+  - id: combinaison_jet
+    x: -1.5
+    y: -3.5
+    hidden_lines: [calorite_usine]
+    dependencies: [calorite_usine, combinaison_netherite]
+    optional: true
+    title: {fr: "La combinaison à réaction", en: "The jet suit"}
+    icon: ad_astra:jet_suit
+    description:
+      fr:
+        - "La &ecombinaison à réaction&r ajoute un moteur de calorite et ses réservoirs sur votre dos : vous volez, sur toutes les planètes."
+        - ""
+        - "C'est la meilleure tenue que je connaisse. Gardez-la chargée."
+      en:
+        - "The &ejet suit&r puts a calorite engine and its tanks on your back: you fly, on every planet."
+        - ""
+        - "It is the best outfit I know of. Keep it charged."
+    tasks:
+      - {type: item, item: ad_astra:jet_suit}
+    rewards:
+      - {type: xp_levels, amount: 8}
+      - {type: loot, reward_table: caisse_aventure_ere5}
+
+  - id: roue
+    x: -4.5
+    y: 1.5
+    hidden_lines: [intro]
+    dependencies: [intro]
+    title: {fr: "Une roue", en: "A wheel"}
+    icon: ad_astra:wheel
+    description:
+      fr:
+        - "Une &eroue&r de laine noire et d'acier. Le rover en demande quatre."
+        - ""
+        - "La Lune n'a pas de route : prévoyez des pneus solides."
+      en:
+        - "A &ewheel&r of black wool and steel. The rover takes four."
+        - ""
+        - "The Moon has no roads: plan for solid tyres."
+    tasks:
+      - {type: item, item: ad_astra:wheel, count: 4}
+    rewards:
+      - {type: xp, amount: 30}
+
+  - id: pompe_eau
+    x: 2.5
+    y: 2.5
+    hidden_lines: [desh_usine]
+    dependencies: [desh_usine]
+    title: {fr: "La pompe à eau", en: "The water pump"}
+    icon: ad_astra:water_pump
+    description:
+      fr:
+        - "La &epompe à eau&r aspire l'eau sous elle et la pousse dans vos tuyaux, sans seau ni source à entretenir."
+        - ""
+        - "Avec elle, le chargeur d'oxygène et la raffinerie ne manquent jamais d'eau."
+      en:
+        - "The &ewater pump&r draws the water beneath it and pushes it into your pipes, with no bucket or source to tend."
+        - ""
+        - "With it, the oxygen loader and the refinery never run out of water."
+    tasks:
+      - {type: item, item: ad_astra:water_pump}
+    rewards:
+      - {type: xp, amount: 50}
+      - {type: item, item: ad_astra:desh_plate, count: 4}
+
+  - id: energiseur
+    x: -0.5
+    y: 3.5
+    dependencies: [ostrum_usine]
+    title: {fr: "L'énergiseur", en: "The energizer"}
+    icon: ad_astra:energizer
+    description:
+      fr:
+        - "L'&eénergiseur&r stocke une énorme quantité d'énergie et recharge les objets posés dessus."
+        - ""
+        - "Des plaques et des blocs d'ostrum, un bloc de diamant, deux condensateurs étrioniques : c'est cher, mais c'est la batterie de la base."
+      en:
+        - "The &eenergizer&r stores a huge amount of energy and recharges the items placed on it."
+        - ""
+        - "Ostrum plates and blocks, a diamond block, two etrionic capacitors: it is costly, but it is the base's battery."
+    tasks:
+      - {type: item, item: ad_astra:energizer}
+    rewards:
+      - {type: xp, amount: 80}
+      - {type: loot, reward_table: caisse_aventure_ere5}
+
+  - id: pistolet_air
+    x: -4.5
+    y: -1.5
+    dependencies: [grand_reservoir]
+    optional: true
+    title: {fr: "Le pistolet à air", en: "The zip gun"}
+    icon: ad_astra:zip_gun
+    description:
+      fr:
+        - "Le &epistolet à air&r vous pousse en arrière d'une bouffée d'oxygène. En faible gravité, c'est le meilleur moyen de changer de direction."
+        - ""
+        - "Chaque tir coûte de l'air : gardez un œil sur le réservoir."
+      en:
+        - "The &ezip gun&r pushes you back with a puff of oxygen. In low gravity, it is the best way to change direction."
+        - ""
+        - "Every shot costs air: keep an eye on the tank."
+    tasks:
+      - {type: item, item: ad_astra:zip_gun}
+    rewards:
+      - {type: xp, amount: 40}
+
+  - id: radio
+    x: -4.5
+    y: 2.5
+    hidden_lines: [intro]
+    dependencies: [intro]
+    optional: true
+    title: {fr: "La radio", en: "The radio"}
+    icon: ad_astra:radio
+    description:
+      fr:
+        - "Une &eradio&r d'acier. Elle ne capte que du bruit pour l'instant."
+        - ""
+        - "Posez-la dans la base. Je l'écouterai : si un survivant émet un jour, c'est par elle que nous l'entendrons."
+      en:
+        - "A steel &eradio&r. It only picks up noise for now."
+        - ""
+        - "Put it in the base. I will listen: if a survivor ever transmits, this is how we will hear them."
+    tasks:
+      - {type: item, item: ad_astra:radio}
+    rewards:
+      - {type: xp, amount: 20}

@@ -10,7 +10,7 @@ quests:
     x: 0
     y: 1
     shape: octagon
-    size: 3
+    size: 2
     dependencies: [agriculture:elevage, biosphere:circuit_org]
     title: {fr: "La basse-cour d'Ysora", en: "Ysora's henhouse"}
     subtitle: {fr: "Des poulets qui pondent des ressources", en: "Chickens that lay resources"}
@@ -131,7 +131,7 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: oeuf
-    x: 2.5
+    x: 1.5
     y: -0.5
     shape: rsquare
     dependencies: [premiers]
@@ -155,7 +155,7 @@ quests:
       - {credits: 1}
 
   - id: nid
-    x: 2.5
+    x: 1.5
     y: 2.5
     shape: rsquare
     dependencies: [roost]
@@ -178,9 +178,10 @@ quests:
       - {credits: 1}
 
   - id: collecteur
-    x: 3.5
+    x: -1.5
     y: 2.5
     shape: rsquare
+    hidden_lines: [roost]
     dependencies: [roost]
     title: {fr: "Le collecteur", en: "The collector"}
     subtitle: {fr: "Récolter les pontes de plusieurs perchoirs", en: "Gather the output of several roosts"}
@@ -203,9 +204,10 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere3}
 
   - id: poulailler
-    x: 3.5
+    x: -1.5
     y: -0.5
     shape: rsquare
+    hidden_lines: [roost]
     dependencies: [roost]
     title: {fr: "Le poulailler", en: "The henhouse"}
     subtitle: {fr: "Récupérer les oeufs des poules libres", en: "Collect eggs from free-range hens"}
@@ -643,8 +645,8 @@ quests:
       - {type: loot, reward_table: caisse_nature_ere4}
 
   - id: convertisseur_fluide
-    x: -1
-    y: -4.5
+    x: 3
+    y: -0.5
     hidden_lines: [ere4]
     dependencies: [ere4]
     title: {fr: "Le convertisseur de fluides", en: "The fluid converter"}
@@ -665,8 +667,9 @@ quests:
       - {credits: 2}
 
   - id: bain
-    x: -2
-    y: -4.5
+    x: 3
+    y: 2.5
+    hidden_lines: [ere4]
     dependencies: [ere4, magnetosphere:bobine]
     title: {fr: "Le bain aviaire", en: "The avian bath"}
     subtitle: {fr: "Fabriquer la machine du bain", en: "Craft the bath machine"}
@@ -1573,7 +1576,7 @@ quests:
 
   - id: minecraft_player_head
     x: -2
-    y: -0.5
+    y: -4.5
     hidden_lines: [intro]
     dependencies: [intro]
     title: {fr: "Tête de poulet", en: "Chicken head"}
