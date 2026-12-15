@@ -159,6 +159,15 @@ class QuestTests(Helpers):
         q = quest("a", title=T("Un " + chr(0x2014) + " tiret", "Title"))
         self.assertError([chapter(quests_=[q])], "dash")
 
+    def test_ampersand_space_forbidden(self):
+        q = quest("a", title=T("Forbidden & Arcanus", "Title"))
+        self.assertError([chapter(quests_=[q])], "Invalid formatting")
+        q = quest("a", description=T(["Fin &"], ["End"]))
+        self.assertError([chapter(quests_=[q])], "Invalid formatting")
+        q = quest("a", title=T("&eJaune&r et &6or", "Title"))
+        _, errs = self.load([chapter(quests_=[q])])
+        self.assertFalse(errs, errs.items)
+
     def test_missing_group(self):
         self.assertError([chapter(group="zzz")], "unknown or missing group")
 

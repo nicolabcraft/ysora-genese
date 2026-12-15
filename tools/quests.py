@@ -265,6 +265,11 @@ def _unknown(where: str, d: dict, allowed: set, errs: Errors) -> None:
             errs.add(where, f"unknown field '{k}'")
 
 
+# FTB Quests lit « & » comme un code de format : suivi d'une espace (ou en fin de texte), il affiche
+# « Invalid formatting! You must escape whitespace after & with \\& » (issue #9).
+BAD_AMP_RE = re.compile(r"&(\s|$)")
+
+
 def _has_dash(v) -> bool:
     if isinstance(v, str):
         return any(d in v for d in DASHES)
@@ -366,6 +371,8 @@ def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool =
                 continue
             if any(_has_dash(x) for x in txt):
                 errs.add(where, f"'{field}.{lang}' contains an em or en dash (forbidden)")
+            if any(isinstance(x, str) and BAD_AMP_RE.search(x) for x in txt):
+                errs.add(where, f"'{field}.{lang}': '&' followed by a space shows 'Invalid formatting' in game (write 'et'/'and')")
             out[lang] = txt
         else:
             if not isinstance(t, str):
@@ -377,6 +384,8 @@ def _text(where: str, v, field: str, errs: Errors, required: bool, lines: bool =
                 continue
             if any(d in t for d in DASHES):
                 errs.add(where, f"'{field}.{lang}' contains an em or en dash (forbidden)")
+            if BAD_AMP_RE.search(t):
+                errs.add(where, f"'{field}.{lang}': '&' followed by a space shows 'Invalid formatting' in game (write 'et'/'and')")
             out[lang] = t
     extra = set(v) - set(LANGS)
     if extra:
