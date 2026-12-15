@@ -29,6 +29,9 @@ public final class OxygenConfig {
     public static final ModConfigSpec.IntValue COLLECTOR_ENERGY_PER_TICK;
     public static final ModConfigSpec.IntValue COLLECTOR_TANK;
 
+    public static final ModConfigSpec.IntValue TANK_SMALL_UNITS;
+    public static final ModConfigSpec.IntValue TANK_LARGE_UNITS;
+
     public static final ModConfigSpec.IntValue HARVESTER_RADIUS;
     public static final ModConfigSpec.IntValue HARVESTER_MAX_OUTPUT_PER_TICK;
     public static final ModConfigSpec.IntValue SHARD_TOTAL_ENERGY;
@@ -116,6 +119,17 @@ public final class OxygenConfig {
                 .defineInRange("tank", 6000, 100, 1_000_000);
         builder.pop();
 
+        builder.comment("Oxygen tanks of the space suit (space equipment page of the inventory). One unit is one mB of oxygen, like the",
+                "internal reserve of the suit (1000 units, 10 minutes outside the air at 100 percent consumption). The suit spends its own",
+                "reserve first, then the tanks.").push("tanks");
+        TANK_SMALL_UNITS = builder
+                .comment("Units of oxygen a small tank holds.")
+                .defineInRange("smallUnits", 500, 50, 1_000_000);
+        TANK_LARGE_UNITS = builder
+                .comment("Units of oxygen a large tank holds.")
+                .defineInRange("largeUnits", 1500, 50, 1_000_000);
+        builder.pop();
+
         builder.comment("Stellar Harvester and Star Shard.").push("harvester");
         HARVESTER_RADIUS = builder
                 .comment("Machines (anything that takes FE) within this many blocks of the harvester are powered without cables.")
@@ -135,6 +149,14 @@ public final class OxygenConfig {
     /** {@code suitConsumptionPercent}, or its default while the server config is not loaded (client before joining). */
     public static int suitConsumptionPercent() {
         return SPEC.isLoaded() ? SUIT_CONSUMPTION_PERCENT.get() : 50;
+    }
+
+    /** Capacity of a small or large oxygen tank, or its default while the server config is not loaded (client before joining). */
+    public static int tankUnits(boolean large) {
+        if (!SPEC.isLoaded()) {
+            return large ? 1500 : 500;
+        }
+        return (large ? TANK_LARGE_UNITS : TANK_SMALL_UNITS).get();
     }
 
     private OxygenConfig() {

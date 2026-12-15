@@ -153,7 +153,7 @@ public final class VestaAlertHud {
 
         int textX = x + 10;
         if (alert.suit != null) {
-            drawBottle(graphics, x + 9, y + 3, alert.suit.level());
+            drawBottle(graphics, x + 9, y + 3, alert.suit.suitLevel());
             textX += bottle;
         }
         graphics.drawString(font, alert.title, textX, y + 5, ink, false);

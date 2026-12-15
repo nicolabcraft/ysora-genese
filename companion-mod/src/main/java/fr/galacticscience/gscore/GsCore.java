@@ -19,6 +19,7 @@ import fr.galacticscience.gscore.registry.ModMenus;
 import fr.galacticscience.gscore.registry.ModProfessions;
 import fr.galacticscience.gscore.registry.ModStructures;
 import fr.galacticscience.gscore.silence.SilenceConfig;
+import fr.galacticscience.gscore.suit.SuitRegistry;
 import fr.galacticscience.gscore.vesta.VestaAttachments;
 import fr.galacticscience.gscore.vesta.VestaSounds;
 import net.neoforged.bus.api.IEventBus;
@@ -42,6 +43,7 @@ public final class GsCore {
         ModStructures.PIECES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         OxygenRegistry.register(modBus);
+        SuitRegistry.register(modBus);
         StageCondition.register(modBus);
         VestaSounds.SOUNDS.register(modBus);
         VestaAttachments.ATTACHMENTS.register(modBus);
